@@ -1,0 +1,36 @@
+== xlate1
+coarse chromium take1 (2) onset 13.1 ms -> pass; (1) the write 6.5 ms bound one interval 7.8 ms -> pass
+dark chromium take1 (2) onset 1.7 ms -> pass; (1) the write 4.8 ms bound one interval 7.9 ms -> pass
+fine chromium take1 (2) onset 12.4 ms -> pass; (1) the write 5.6 ms bound one interval 7.9 ms -> pass
+coarse chromium take2 (2) onset 6.2 ms -> pass; (1) the write 7.2 ms bound one interval 7.8 ms -> pass
+dark chromium take2 (2) onset 8.3 ms -> pass; (1) the write 2.6 ms bound one interval 7.9 ms -> pass
+fine chromium take2 (2) onset 12.6 ms -> pass; (1) the write 5.4 ms bound one interval 7.8 ms -> pass
+coarse webkit take1 (2) onset 13 ms -> pass; (1) the write 5.0 ms bound one interval 10.0 ms -> pass
+dark webkit take1 (2) onset 11 ms -> pass; (1) the write 3.0 ms bound one interval 10.0 ms -> pass
+fine webkit take1 (2) onset 1 ms -> pass; (1) the write 2.0 ms bound one interval 10.0 ms -> pass
+coarse webkit take2 (2) onset 2 ms -> pass; (1) the write 3.0 ms bound one interval 10.0 ms -> pass
+dark webkit take2 (2) onset 2 ms -> pass; (1) the write 2.0 ms bound one interval 10.0 ms -> pass
+fine webkit take2 (2) onset 10 ms -> pass; (1) the write 10.0 ms bound one interval 10.0 ms -> pass
+== xlate2
+coarse chromium take1 (2) onset 13.6 ms -> pass; (1) the write 6.8 ms bound one interval 7.8 ms -> pass
+dark chromium take1 (2) onset 1.7 ms -> pass; (1) the write 3.3 ms bound one interval 7.8 ms -> pass
+fine chromium take1 (2) onset 2.4 ms -> pass; (1) the write 3.6 ms bound one interval 7.8 ms -> pass
+coarse chromium take2 (2) onset 12.0 ms -> pass; (1) the write 5.4 ms bound one interval 7.9 ms -> pass
+dark chromium take2 (2) onset 16.2 ms -> FAIL; (1) the write 9.6 ms bound one interval 7.8 ms -> FAIL
+fine chromium take2 (2) onset 0.6 ms -> pass; (1) the write 3.9 ms bound one interval 7.8 ms -> pass
+coarse webkit take1 (2) onset 8 ms -> pass; (1) the write 9.0 ms bound one interval 10.0 ms -> pass
+dark webkit take1 (2) onset 17 ms -> pass; (1) the write 9.0 ms bound one interval 10.0 ms -> pass
+fine webkit take1 (2) onset 3 ms -> pass; (1) the write 3.0 ms bound one interval 10.0 ms -> pass
+coarse webkit take2 (2) onset 10 ms -> pass; (1) the write 11.0 ms bound one interval 10.0 ms -> FAIL
+dark webkit take2 (2) onset 5 ms -> pass; (1) the write 6.0 ms bound one interval 10.0 ms -> pass
+fine webkit take2 (2) onset 13 ms -> pass; (1) the write 5.0 ms bound one interval 10.0 ms -> pass
+
+== (1) by frame: the exchange's write before the first frame after the pointerup (the press's own frame), else frames late
+  turn-tip chromium: 8 takes write in the press's own frame, 1 later ([1])
+  turn-tip webkit: 9 takes write in the press's own frame, 0 later ([])
+  turn-late1 chromium: 7 takes write in the press's own frame, 2 later ([1, 1])
+  turn-late1 webkit: 9 takes write in the press's own frame, 0 later ([])
+  turn-xlate1 chromium: 0 takes write in the press's own frame, 6 later ([1, 1, 1, 1, 1, 1])
+  turn-xlate1 webkit: 2 takes write in the press's own frame, 4 later ([1, 1, 1, 1])
+  turn-xlate2 chromium: 0 takes write in the press's own frame, 6 later ([1, 1, 1, 1, 1, 1])
+  turn-xlate2 webkit: 1 takes write in the press's own frame, 5 later ([1, 1, 1, 1, 1])

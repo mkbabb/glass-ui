@@ -77,6 +77,8 @@ const FREEZE = () => {
     const raf0 = window.requestAnimationFrame.bind(window); const held = [];
     window.__frozen = false;
     window.requestAnimationFrame = (cb) => { if (window.__frozen) { held.push(cb); return 0; } return raf0(cb); };
+    // MEASURE-13 (g10f): let the page go again, the frame callbacks the freeze held run on the next frame
+    window.__thaw = () => { window.__frozen = false; for (const cb of held.splice(0)) raf0(cb); for (const an of document.getAnimations()) if (an.playState === "paused") an.play(); };
     window.__armAt = (pred, maxMs) => new Promise((res) => {
         const t0 = performance.now(); const probe = document.createElement("div"); probe.style.cssText = "position:fixed;left:0;top:0;width:1px;height:1px;visibility:hidden;pointer-events:none"; document.body.appendChild(probe);
         let flip = 0, done = false; const f = new Function("t", `return (${pred})(t)`);
@@ -269,12 +271,14 @@ async function cellG10f(b, label, dist) {
             if (act === "fold") await p.mouse.click(8, 120); else await p.mouse.move(s.x, s.y, { steps: 1 });
             const t = await armed; await sleep(250);
             const m = await MEDIAN(p, region);
-            await p.evaluate(UNFREEZE); await sleep(1100);
+            const fb = await p.evaluate(BOXES);
+            await p.evaluate(() => window.__thaw()); await sleep(1100);
             await p.evaluate(() => window.__armAt("() => true", 0)); await sleep(250);
+            const rb = await p.evaluate(BOXES);
             const ref = await MEDIAN(p, region);
-            const rec = { cell: "g10f", label, bd, act, at, frozenAt: t, ink: m, ref, againstSameFrozenRest: CR13(m, ref), ok: CR13(m, ref) <= 1.02 };
+            const rec = { cell: "g10f", label, bd, act, at, frozenAt: t, frameBox: fb, refBox: rb, ink: m, ref, againstSameFrozenRest: CR13(m, ref), ok: CR13(m, ref) <= 1.02 };
             results.push(rec);
-            say(`g10f ${label} ${bd}${PLATE2 ? " plate2" : ""} ${act} +${at} ms (frozen at ${t}): the overlap ${m} against the rest shot frozen in the same page ${ref}: ${rec.againstSameFrozenRest}:1 -> ${rec.ok ? "within 1.02" : "OVER 1.02"}`);
+            say(`g10f ${label} ${bd}${PLATE2 ? " plate2" : ""} ${act} +${at} ms (frozen at ${t}, the outline ${fb.join(",")}): the overlap ${m} against the rest shot frozen in the same page ${ref} (its outline ${rb.join(",")}): ${rec.againstSameFrozenRest}:1 -> ${rec.ok ? "within 1.02" : "OVER 1.02"}`);
         } finally { await c.close(); }
     }
   }
@@ -321,7 +325,7 @@ async function cellCapCorner(b, label, dist) {
                 if (!r.main) continue; frames++;
                 // the dock shape's corner in that frame: the source's own `--_dock-capsule-lead` (the dock's corner the
                 // plates take), each plate's outer corners clamped to half its own cross
-                const mw = Math.min(r.lead, r.main.cap), mo = Math.max(...r.main.r.map((v) => Math.abs(v - mw)));
+                const mw = Math.min(r.lead, r.main.cap), outer = r.cap ? [r.main.r[0], r.main.r[3]] : r.main.r, mo = Math.max(...outer.map((v) => Math.abs(v - mw)));
                 if (mo > worst) { worst = mo; at = `${act} +${r.t} ms the dock plate ${r.main.r.join("/")} against ${mw}`; }
                 if (r.cap) { capFrames++; const cw = Math.min(r.lead, r.cap.cap); const off = Math.max(Math.abs(r.cap.r[1] - cw), Math.abs(r.cap.r[2] - cw)); if (off > worst) { worst = off; at = `${act} +${r.t} ms the capsule plate's outer corners ${r.cap.r[1]}/${r.cap.r[2]} against ${cw}`; } }
             }

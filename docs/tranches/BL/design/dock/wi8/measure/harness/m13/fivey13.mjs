@@ -92,7 +92,7 @@ try {
             const r = await p.evaluate(READ, { b64 });
             const pick = (arr, k, key) => arr.filter((x) => (x.text ?? x.name) === k).map((x) => x[key]);
             const words = r.label.filter((x) => x.wordsOnCurrent != null);
-            const rec = { page: PAGE, ground: GROUND, minInk: Math.min(...r.ink.filter((x) => /[A-Za-z0-9]/.test(x.text)).map((x) => x.cr)), minLabel: words.length ? Math.min(...words.map((x) => x.wordsOnCurrent)) : null, dpr, take, open, fiveY: { ink: pick(r.ink, "5Y", "cr"), label: pick(r.label, "5Y", "wordsOnCurrent") }, lin: { ink: pick(r.ink, "Lin", "cr"), label: pick(r.label, "Lin", "wordsOnCurrent") }, under: r.ink.filter((x) => x.cr < 4.5), label: r.label };
+            const rec = { ink: r.ink.filter((x) => /[A-Za-z0-9]/.test(x.text)).map((x) => ({ text: x.text, cr: x.cr })), page: PAGE, ground: GROUND, minInk: Math.min(...r.ink.filter((x) => /[A-Za-z0-9]/.test(x.text)).map((x) => x.cr)), minLabel: words.length ? Math.min(...words.map((x) => x.wordsOnCurrent)) : null, dpr, take, open, fiveY: { ink: pick(r.ink, "5Y", "cr"), label: pick(r.label, "5Y", "wordsOnCurrent") }, lin: { ink: pick(r.ink, "Lin", "cr"), label: pick(r.label, "Lin", "wordsOnCurrent") }, under: r.ink.filter((x) => x.cr < 4.5), label: r.label };
             out.frames.push(rec);
             console.log(`fivey13 ${engine} ${PAGE}@${GROUND} cstep ${CSTEP ?? "build"} dpr ${dpr} take ${take}${open ? "" : " (NOT OPEN)"}: 5Y ink reader ${rec.fiveY.ink.join("/") || "-"}, labeller ${rec.fiveY.label.join("/") || "-"}; Lin ink ${rec.lin.ink.join("/") || "-"}, labeller ${rec.lin.label.join("/") || "-"}; current seats by the labeller ${r.label.map((x) => `${x.name} ${x.wordsOnCurrent}`).join(", ")}; runs under 4.5 by the ink reader ${rec.under.map((x) => `${x.text} ${x.cr}`).join(", ") || "none"}`);
         } finally { await c.close(); }
@@ -106,7 +106,7 @@ try {
         const fr = out.frames.filter((f) => f.page === PAGE && f.ground === GROUND && f.dpr === dpr);
         const mi = med(fr.map((f) => f.label.length ? Math.min(...f.label.filter((x) => x.wordsOnCurrent != null).map((x) => x.wordsOnCurrent)) : null));
         const names = [...new Set(fr.flatMap((f) => f.label.map((x) => x.name)))].join("/");
-        const inkCur = med(fr.map((f) => { const cur = new Set(f.label.map((x) => x.name)); const v = f.ink.filter((x) => cur.has(x.text)).map((x) => x.cr); return v.length ? Math.min(...v) : null; }));
+        const inkCur = med(fr.map((f) => { const cur = new Set(f.label.map((x) => x.name)); const v = (f.ink ?? []).filter((x) => cur.has(x.text)).map((x) => x.cr); return v.length ? Math.min(...v) : null; }));
         const w = Math.min(...[mi, inkCur].filter((x) => x != null));
         worst = Math.min(worst, w);
         out.cells.push({ page: PAGE, ground: GROUND, dpr, current: names, labellerMedian: mi, inkMedian: inkCur, open: fr.every((f) => f.open) });
