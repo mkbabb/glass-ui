@@ -236,9 +236,7 @@ export function useDockClickIntegrity(
     }
 
     function now(): number {
-        return typeof performance !== "undefined" && typeof performance.now === "function"
-            ? performance.now()
-            : Date.now();
+        return performance.now();
     }
 
     /** Is the dock currently in a settle window — a morph in flight, or within the
