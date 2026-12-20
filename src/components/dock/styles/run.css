@@ -466,6 +466,9 @@
     }
     .glass-dock.expanded:not(.vertical) > .dock-controls > .dock-layers:has(> [data-run-whole]) {
         flex: 0 0 auto;
+        /* The window's length, not a dock's full width (layers.css): beside persistent seats a
+           full-width region would push them out of the room. */
+        inline-size: auto;
     }
     .glass-dock.expanded:not(.vertical):has(> .dock-controls > .dock-layers > [data-run-whole]) {
         pointer-events: none;
