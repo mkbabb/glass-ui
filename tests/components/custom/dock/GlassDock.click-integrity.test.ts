@@ -228,7 +228,6 @@ describe("GlassDock click integrity — a capsule seat pressed as the dock opens
 
     async function hoverOpenedMidMorph() {
         const onRun = vi.fn();
-        const onCapsule = vi.fn();
         const dockRef = { value: null as null | { expand: () => void } };
         const Host = defineComponent({
             setup() {
@@ -241,9 +240,7 @@ describe("GlassDock click integrity — a capsule seat pressed as the dock opens
                         },
                         {
                             default: () => [h("button", { "data-testid": "run", onClick: onRun }, "Run")],
-                            capsule: () => [
-                                h("button", { "data-testid": "capsule", onClick: onCapsule }, "Cap"),
-                            ],
+                            capsule: () => [h("button", { "data-testid": "capsule" }, "Cap")],
                             collapsed: () => h("span", "Face"),
                         },
                     );
@@ -256,18 +253,8 @@ describe("GlassDock click integrity — a capsule seat pressed as the dock opens
         dockRef.value!.expand();
         await wrapper.vm.$nextTick();
         root.setAttribute("data-morphing", "");
-        return { wrapper, onRun, onCapsule };
+        return { wrapper, onRun };
     }
-
-    it("defers the click of a capsule seat pressed where the pointer stood", async () => {
-        const { wrapper, onCapsule } = await hoverOpenedMidMorph();
-        const seat = wrapper.get<HTMLElement>("[data-testid='capsule']");
-        expect(seat.element.closest(".dock-capsule")).not.toBeNull();
-        await seat.trigger("pointerdown", { button: 0, clientX: 40, clientY: 10 });
-        await seat.trigger("click");
-        expect(onCapsule).not.toHaveBeenCalled();
-        wrapper.unmount();
-    });
 
     it("defers a run seat's click under the same press", async () => {
         const { wrapper, onRun } = await hoverOpenedMidMorph();
@@ -357,9 +344,9 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
         wrapper.unmount();
     });
 
-    it("leaves the capsule live when a press opened the dock, and as the dock folds", async () => {
+    it("takes the capsule off the pointer when a press opened the dock too, and gives it back as the dock folds", async () => {
         const pressed = await openedMidMorph("press");
-        expect(pressed.capsule.matches(NO_POINTER)).toBe(false);
+        expect(pressed.capsule.matches(NO_POINTER)).toBe(true);
         pressed.wrapper.unmount();
         const { wrapper, capsule, dockRef } = await openedMidMorph("hover");
         dockRef.value!.collapse();
@@ -372,9 +359,9 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
 // Under Reduce Motion the dock's glass eases open on the reduced clock and the capsule's seats
 // fade in where they land; the carrier marks that ease `data-morphing`, as it marks a morph, so
 // the capsule stays off the pointer for it too.
-// A finger never hovers, so a dock its long press pinned open is no hover's race: the
-// capsule stays live for the next tap, which is aimed. A dock with no capsule carries no
-// mark.
+// A press just after the press that opened the dock could not have been aimed at a seat not
+// yet drawn, so the race holds on every opening flip, a finger's long press included. A dock
+// with no capsule carries no mark.
 describe("GlassDock click integrity — the capsule's race under a fade and a finger", () => {
     afterEach(() => {
         document.body.innerHTML = "";
@@ -421,7 +408,7 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         wrapper.unmount();
     });
 
-    it("leaves the capsule live in a dock a finger's long press opened", async () => {
+    it("takes the capsule off the pointer while a finger's long press opens the dock", async () => {
         const Host = defineComponent({
             setup: () => () =>
                 h(
@@ -445,7 +432,7 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         touch(gear, "pointerup");
         root.setAttribute("data-morphing", "");
         const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
-        expect(capsule.matches(NO_POINTER)).toBe(false);
+        expect(capsule.matches(NO_POINTER)).toBe(true);
         wrapper.unmount();
     });
 

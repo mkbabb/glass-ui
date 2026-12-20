@@ -5,6 +5,7 @@ import { isTeleportedTarget } from "../../_shared/overlay/isTeleportedTarget";
 import type { DockHoldKind } from "./dockContext";
 import {
     DOCK_COLLAPSE_DELAY_MS,
+    DOCK_HOVER_LINGER_MS,
     DOCK_LONG_PRESS_MS,
     DOCK_LONG_PRESS_SLOP_PX,
     HOVER_INTENT_MS,
@@ -267,6 +268,13 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     const isPinned = computed(() => state.value === "pinned");
 
     let collapseTimer: ReturnType<typeof setTimeout> | null = null;
+    /* Why the dock is open, for its wait: a hover or a focus (`DOCK_HOVER_LINGER_MS`), or a
+       press, a mount open or a host's `expand()` (the idle window). */
+    let byHover = false;
+    const open = (hover: boolean) => {
+        byHover = hover;
+        setState("hover");
+    };
     /* TWO COUNTS, TWO FACTS. `keepOpenCount` is POSTURE — every token, of either
        kind, suppresses timer-based collapse and click-away. `graspCount` is the
        HAND — only a live pointer hold takes one (`keepOpen("grasp")`, acquired by
@@ -460,7 +468,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         }
         if (deferred && !isQuiet() && state.value === "collapsed") {
             clearTimer();
-            setState("hover");
+            open(true);
         }
     }
 
@@ -703,7 +711,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                 return;
             }
             setState("collapsed");
-        }, tokenMs("--dock-linger", collapseDelay));
+        }, byHover ? DOCK_HOVER_LINGER_MS : tokenMs("--dock-linger", collapseDelay));
     }
 
     /* `scheduleCollapse`/`collapse` must NOT fire a synthetic
@@ -745,7 +753,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         }
         clearTimer();
         clearHoverIntent();
-        setState("hover");
+        open(false);
+        scheduleCollapse();
     }
 
     /* A FOLDED DOCK'S PERSISTENT END IS NOT ITS FACE. The hover wait opens a folded
@@ -859,7 +868,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         if (isTransitioning?.value) {
             clearHoverIntent();
             onMouseEnter();
-            setState("hover");
+            open(true);
             return;
         }
         // A folded dock's persistent end is not its face: the wait drops on a persistent
@@ -899,7 +908,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                         expandOnPressEnd ??= "hover";
                         return;
                     }
-                    setState("hover");
+                    open(true);
                 }
             }, intentMs());
         }
@@ -960,7 +969,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
                 expandOnPressEnd = "focus";
                 return;
             }
-            setState("hover");
+            open(true);
         }
     }
 
@@ -995,7 +1004,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         clearHoverIntent();
         if (lastPointerType === "touch") {
             // A tap opens by the clock and lingers from the lift (R-2, touch).
-            setState("hover");
+            open(false);
             scheduleCollapse();
             return;
         }
@@ -1120,7 +1129,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // A dock that stops being always open (a one-seat controls
         // dock given a second seat) does not fold in that frame: it lingers like any
         // open dock, and folds as its collapse says.
-        setState("hover");
+        open(false);
         if (!pointerInside) scheduleCollapse();
     });
 

@@ -60,6 +60,10 @@ export const DOCK_LONG_PRESS_SLOP_PX = 10;
  */
 export const DOCK_COLLAPSE_DELAY_MS = 6000;
 
+/** The wait of a dock a hover or a focus opened: 2.4 s after both leave it. A press, a mount
+ *  open and a host's `expand()` keep the one idle window above (the `--dock-linger` token). */
+export const DOCK_HOVER_LINGER_MS = 2400;
+
 /* Morph-settle window for the click-integrity guard
  * (`useDockClickIntegrity`). After the dock flips collapsed→expanded (a tap or a
  * hover-approach click that initiated the expand), the layer swap shifts every

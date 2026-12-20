@@ -1,5 +1,6 @@
-// The linger: a dock the pointer or focus leaves folds six seconds after (choice 36's fixed
-// wait, question 32's default; 11.2.1's wait by dwell is out). A pointer resting
+// The linger: a dock a hover or a focus opened folds 2.4 s after the pointer and focus leave
+// it (question 32's default, VEHICLES question 4); a dock a press, a mount open or a host's
+// `expand()` opened keeps the six-second idle window (11.2.1's wait by dwell is out). A pointer resting
 // on it, or the keyboard's focus resting in it or in a menu of its own, holds it open.
 // Focus is the keyboard's where the keyboard put it since the dock last folded: where
 // Tab, an arrow, Home or End moved it, where another key moved it on from focus the
@@ -17,12 +18,12 @@ import {
     useDockState,
     type UseDockStateReturn,
 } from "@glass/components/dock/composables/useDockState";
-import { DOCK_COLLAPSE_DELAY_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
+import { DOCK_COLLAPSE_DELAY_MS, DOCK_HOVER_LINGER_MS, HOVER_INTENT_MS } from "@glass/components/dock/constants";
 
-/* W-I.8 RU-221 on question 32's default (choice 36): a site's dock folds a fixed six seconds
-   after the pointer and focus leave, every time. 11.2.1's growing wait and its own cases are
-   out; its keyboard, portal and Escape cases stand, each restated to the fixed wait. */
-const LINGER = DOCK_COLLAPSE_DELAY_MS;
+/* The wait by the open's cause: 2.4 s for a dock a hover or a focus opened, the six-second
+   idle window for one a press, a mount open or a host's `expand()` opened. 11.2.1's growing
+   wait and its own cases are out; its keyboard, portal and Escape cases stand. */
+const LINGER = DOCK_HOVER_LINGER_MS;
 
 const undo: Array<() => void> = [];
 
@@ -68,6 +69,7 @@ function mountDock(collapse: "closed" | "open" = "closed", persistentFace = fals
         keepOpen: () => void;
         release: () => void;
         collapse: () => void;
+        expand: () => void;
     };
     const expanded = () => w.classes().includes("expanded");
     // RU-3's move test reads client coordinates against the page-wide record, so each
@@ -372,7 +374,8 @@ it("a linger that lapses under a resting pointer folds nothing; the leave starts
     expect(handle.expanded.value, "a resting pointer holds it").toBe(true);
     resting.v = false;
     handle.onMouseLeave();
-    vi.advanceTimersByTime(LINGER - 50);
+    // `expand()` opened it: the idle window, not a hover's wait.
+    vi.advanceTimersByTime(DOCK_COLLAPSE_DELAY_MS - 50);
     expect(handle.expanded.value, "open just before the linger ends").toBe(true);
     vi.advanceTimersByTime(100);
     expect(handle.expanded.value, "folded just after it").toBe(false);
@@ -396,23 +399,31 @@ it("keyboard focus in a dock inside a shadow root holds it too", () => {
     expect(handle.expanded.value, "folded once focus has gone").toBe(false);
 });
 
+it("a dock a host's expand() opened folds after the idle window, with no pointer or focus on it", async () => {
+    const d = mountDock();
+    d.vm.expand();
+    await nextTick();
+    expect(d.expanded(), "expand() opened it").toBe(true);
+    await foldsAt(d, DOCK_COLLAPSE_DELAY_MS);
+});
+
 it("a dock no pointer or focus has reached keeps the idle window on its release", async () => {
     const d = mountDock("open");
     d.vm.keepOpen();
     await d.wait(10_000);
     d.vm.release();
-    await foldsAt(d, LINGER);
+    await foldsAt(d, DOCK_COLLAPSE_DELAY_MS);
 });
 
-it("a dock mounted open folds six seconds after mount, and by its dwell once visited", async () => {
+it("a dock mounted open folds six seconds after mount, and six after a visit's leave", async () => {
     const a = mountDock("open");
-    await foldsAt(a, LINGER);
+    await foldsAt(a, DOCK_COLLAPSE_DELAY_MS);
     const b = mountDock("open");
     await b.wait(1000);
     b.root.dispatchEvent(new MouseEvent("mouseenter"));
     await b.wait(200);
     b.leave();
-    await foldsAt(b, LINGER);
+    await foldsAt(b, DOCK_COLLAPSE_DELAY_MS);
 });
 
 // THE KEYBOARD'S FOCUS, as a whole: focus holds the dock only where the keyboard put
