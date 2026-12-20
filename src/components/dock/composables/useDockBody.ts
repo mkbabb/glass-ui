@@ -16,7 +16,7 @@
 import { inject, onBeforeUnmount, onMounted, provide, type InjectionKey, type Ref } from "vue";
 import { DOCK_SPRING } from "../constants";
 import { frameStep, readExitClock, type ExitClock } from "../../../composables/motion/spring/exitClock";
-import { isRunSeat } from "./useDockRunMark";
+import { isMarkRecord, isRunSeat } from "./useDockRunMark";
 
 const OMEGA = (2 * Math.PI) / DOCK_SPRING.response;
 const ZETA = DOCK_SPRING.dampingFraction;
@@ -234,6 +234,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let uv = 0;
     let travelling = false;
     let postureTravel = false;
+    /** A removed seat paints where the kept seats come to rest: they wait until it fades. */
+    let crossing = false;
     let lastPosture = o.expanded();
     // The posture coordinate (R-1, C-3): a quantity of its own on the same spring, 0
     // collapsed and 1 open, moved by a posture change and by nothing else.
@@ -892,6 +894,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             }
             readRegions();
             readCapsule(el, posture);
+            // A seat the host removed that paints inside the kept seats' new box would be
+            // crossed by them as it fades: every edge and seat waits until it is under 0.1.
+            const g = regions.get("layers");
+            const vert = o.vertical();
+            if (g && !reduce && pendingLeaves.some((p) => ghosts.has(p.el) && (vert ? p.rect.t < g.cy + g.h / 2 && p.rect.b > g.cy - g.h / 2 : p.rect.l < g.cx + g.w / 2 && p.rect.r > g.cx - g.w / 2))) crossing = true;
             // Every read of this sync before its first write. The returned faces'
             // rectangles, the run's resting offset and the leaving faces' containing blocks
             // are read here; placeLeaves, the offset and write() come after.
@@ -1139,9 +1146,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                     dip = null;
                 }
             }
+            if (crossing && !faces.some((f) => f.ghost && f.role === "leave" && f.from * w(1 - u) >= 0.1)) crossing = false;
             for (const q of quantities()) {
                 if (eases.has(q)) continue;
-                if (dipped.has(q)) continue;
+                if (dipped.has(q) || crossing) continue;
                 const d0 = q.d;
                 [q.d, q.v] = step(q.d, q.v, dt);
                 // A quantity lands on the first frame its displacement reaches or crosses
@@ -1515,6 +1523,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const run = o.run?.value;
         if (run && typeof MutationObserver !== "undefined") {
             mo = new MutationObserver((recs) => {
+                // The run's mark drawn or taken off is no change of content.
+                if (recs.every(isMarkRecord)) return;
                 onRunRecords(recs);
                 sync("content");
             });

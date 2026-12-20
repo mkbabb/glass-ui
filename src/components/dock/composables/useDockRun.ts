@@ -44,7 +44,7 @@ import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "
 
 import { FOCUSABLE_SELECTOR, deepActive } from "../../_shared/focus";
 import { DOCK_RUN_READING_ATTRS, DOCK_SEAT_ATTR, dockRunReadingOf } from "../constants";
-import { isRunSeat } from "./useDockRunMark";
+import { isMarkRecord, isRunSeat } from "./useDockRunMark";
 
 export interface UseDockRunOptions {
     /** The scroll port — `.dock-run`, the element the seats are children of. */
@@ -582,8 +582,12 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return null;
     }
 
-    /** The current seat last brought to the centre, and the run's posture at its last read. */
-    let current: HTMLElement | null = null;
+    /** The seat the tree declares current, read with no box (the tab stop's predicate). */
+    const declaredSeatOf = (run: HTMLElement) => seatsOf(run)[openIndexOf(seatsOf(run))] ?? null;
+
+    /** The seat declared current when the run last centred, and the run's posture at its last
+     *  read. */
+    let declared: HTMLElement | null = null;
     let open = false;
     let painted = false;
 
@@ -608,7 +612,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const run = runEl.value;
         if (!run) return;
         const seat = currentSeatOf(run);
-        current = seat;
+        declared = declaredSeatOf(run);
         strayed = false;
         if (!isPort(run)) return;
         let target = seat;
@@ -659,9 +663,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function followCurrent(): void {
         const run = runEl.value;
         if (!run || !open) return;
+        if (declaredSeatOf(run) === declared) return;
         const held = run.style.getPropertyValue("scroll-snap-type") !== "";
         holdSnap(run, true);
-        if (currentSeatOf(run) !== current) centreCurrent(true);
+        centreCurrent(true);
         if (!held && glideSeat === null && !holding()) holdSnap(run, false);
     }
 
@@ -1127,7 +1132,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // current seat to the centre (`followCurrent`).
         mo = new MutationObserver((records) => {
             if (records.some((record) => feedsRun(run, record))) syncRoving();
-            if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
+            if (records.some((r) => (r.type === "childList" && !isMarkRecord(r)) || r.attributeName === "aria-current")) {
                 followCurrent();
                 watchCurrent(run);
             }

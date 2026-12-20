@@ -60,6 +60,10 @@ export function isRunSeat(el: Element): boolean {
     return !el.classList.contains(DOCK_RUN_MARK_CLASS);
 }
 
+/** A record of the mark alone, added or removed with the comment `v-if` leaves: no seat change. */
+export const isMarkRecord = (r: MutationRecord): boolean =>
+    r.type === "childList" && [...r.addedNodes, ...r.removedNodes].every((n) => n instanceof Comment || (n instanceof Element && !isRunSeat(n)));
+
 const CURRENT = '[aria-current]:not([aria-current="false"])';
 
 /** Where the run's destination stands: a current child of the run, or a declared seat
@@ -266,7 +270,7 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
         // size, if it changes, reaches the mark through that seat's resize, whichever
         // seat it is.
         mutations = new MutationObserver((records) => {
-            const seats = records.some((r) => r.type === "childList" && r.target === run);
+            const seats = records.some((r) => r.type === "childList" && r.target === run && !isMarkRecord(r));
             if (seats) observe(run);
             // A run with no mark yet (a dock that mounts folded: its face has no box)
             // glides from the seat the destination leaves, so its first change of page
@@ -303,6 +307,9 @@ export function useDockRunMark({ runEl }: UseDockRunMarkOptions): UseDockRunMark
             resizes = new ResizeObserver(() => {
                 if (!spring.live) sync();
             });
+            // From the mount: a dock that mounts folded has no destination to observe, and the
+            // open that gives the run its box is what re-reads it.
+            observe(run);
         }
         firstFrame = requestAnimationFrame(() => {
             firstFrame = 0;
