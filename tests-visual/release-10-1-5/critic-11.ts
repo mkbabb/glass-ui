@@ -40,6 +40,13 @@ import Input from "../../src/components/input/Input.vue";
 import SegmentedTabs from "../../src/components/tabs/SegmentedTabs.vue";
 
 const params = new URLSearchParams(location.search);
+/* The docks' shape: `shape=` in the query, or a test's `__dockShape` (the tests of the stadium
+   itself take `shape="pill"`, the default being the rounded dock since the dock redesign). */
+const dockShape = (params.get("shape") ?? (window as unknown as { __dockShape?: string }).__dockShape) as
+    | "pill"
+    | "rounded"
+    | "card"
+    | undefined;
 const scene = params.get("scene") ?? "";
 const w = window as unknown as Record<string, unknown>;
 if (params.get("dir")) document.documentElement.dir = params.get("dir")!;
@@ -70,6 +77,7 @@ const scenes: Record<string, Component> = {
                 h(
                     GlassDock,
                     {
+                        shape: dockShape,
                         fitContent: true,
                         collapse: params.get("collapse") === "false" ? false : "closed",
                         ref: (d: unknown) => (w.__dock = d),
@@ -109,6 +117,7 @@ const scenes: Record<string, Component> = {
                 h(
                     GlassDock,
                     {
+                        shape: dockShape,
                         fitContent: true,
                         collapse: false,
                         style: params.get("maxw") ? `max-inline-size:${params.get("maxw")}px` : undefined,

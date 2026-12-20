@@ -20,6 +20,13 @@ import { installPaintReads } from "./dock-paint";
 // W-I.8 (RU-22 (a)): a corner is read as it paints, its used value.
 test.beforeEach(({ page }) => installPaintReads(page));
 
+/* The tests of the stadium itself mount `shape="pill"` (RU-343): since the dock redesign a dock
+   that names no shape rests on the card's corner. */
+const pill = (page: Page) =>
+    page.addInitScript(() => {
+        (window as unknown as { __dockShape?: string }).__dockShape = "pill";
+    });
+
 const OUT = process.env.OWNER_OUT;
 
 async function open(page: Page, query: string): Promise<void> {
@@ -103,6 +110,7 @@ for (const radius of ["", "1.875rem"]) {
     const rq = radius ? `&radius-dock=${radius}` : "";
     test.describe(`o2 the dock's end, ${tag}`, () => {
         test(`o2 ${tag}: open at rest, the plate and the box are round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=open${rq}`);
             const plate = await corners(page, PLATE);
             const root = await corners(page, ROOT);
@@ -113,6 +121,7 @@ for (const radius of ["", "1.875rem"]) {
         });
 
         test(`o2 ${tag}: collapsed with a persistent seat beside the summary, the plate and the box are round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=closed${rq}`);
             await expect(page.locator(ROOT)).toHaveClass(/collapsed/);
             const plate = await corners(page, PLATE);
@@ -124,6 +133,7 @@ for (const radius of ["", "1.875rem"]) {
         });
 
         test(`o2 ${tag}: open on the narrow face beside a wider one, with a #persistent-end seat, the plate is round`, async ({ page }, info) => {
+            await pill(page);
             await open(page, `scene=figure&collapse=open&active=page&end=1${rq}`);
             const plate = await corners(page, PLATE);
             const root = await corners(page, ROOT);
@@ -140,6 +150,7 @@ for (const radius of ["", "1.875rem"]) {
 }
 
 test("o3 every frame of the expand and of the collapse paints a round end", async ({ page }, info) => {
+    await pill(page);
     await open(page, "scene=figure&collapse=closed&end=1");
     const sample = (ms: number) =>
         page.evaluate(

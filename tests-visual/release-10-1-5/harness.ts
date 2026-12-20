@@ -29,6 +29,13 @@ import {
 } from "../../src/components/menu";
 
 const params = new URLSearchParams(location.search);
+/* The docks' shape: `shape=` in the query, or a test's `__dockShape` (the tests of the stadium
+   itself take `shape="pill"`, the default being the rounded dock since the dock redesign). */
+const dockShape = (params.get("shape") ?? (window as unknown as { __dockShape?: string }).__dockShape) as
+    | "pill"
+    | "rounded"
+    | "card"
+    | undefined;
 const scene = params.get("scene") ?? "";
 const w = window as unknown as Record<string, unknown>;
 
@@ -94,6 +101,7 @@ const scenes: Record<string, Component> = {
                 h(
                     GlassDock,
                     {
+                        shape: dockShape,
                         fitContent: true,
                         collapse: collapseProp(),
                         ref: (dock: unknown) => {
@@ -173,6 +181,7 @@ const scenes: Record<string, Component> = {
                     h(
                         GlassDock,
                         {
+                            shape: dockShape,
                             fitContent: params.get("fit") !== "0",
                             collapse: false,
                             orientation,
@@ -225,7 +234,7 @@ const scenes: Record<string, Component> = {
             stage(
                 h(
                     GlassDock,
-                    { fitContent: true, collapse: collapseProp() },
+                    { shape: dockShape, fitContent: true, collapse: collapseProp() },
                     {
                         default: () =>
                             h(

@@ -80,6 +80,13 @@ import { installPaintReads } from "./dock-paint";
 // W-I.8 (RU-22 (a)): the corner is read as the plate paints it, its used value.
 test.beforeEach(({ page }) => installPaintReads(page));
 
+/* The tests of the stadium itself mount `shape="pill"` (RU-343, RU-332, RU-373): since the dock
+   redesign a dock that names no shape rests on the card's corner. */
+const pill = (page: Page) =>
+    page.addInitScript(() => {
+        (window as unknown as { __dockShape?: string }).__dockShape = "pill";
+    });
+
 async function open(page: Page, query: string): Promise<void> {
     await page.goto(`/tests-visual/release-10-1-5/harness.html?${query}`);
     await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
@@ -217,6 +224,7 @@ function g1(width: number): void {
     test(`g1 rest dock at ${width}: one corner = half its height, nothing to scroll, pointer off and on the trailing seat`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         await open(page, "scene=dock");
         if (test.info().project.use.isMobile) await expectCoarse(page);
@@ -294,6 +302,7 @@ g1(1280);
 test("g1 an overflowing run at scroll 0: the leading cap rests at half the block extent, a length; the trailing cap is cut", async ({
     page,
 }) => {
+    await pill(page);
     await page.setViewportSize({ width: 390, height: 844 });
     await open(page, "scene=dock&seats=12");
     await pointerOff(page);
@@ -316,6 +325,7 @@ test("g1 an overflowing run at scroll 0: the leading cap rests at half the block
 /* ── g2 · the collapsed seal, and every other posture ────────────────────────── */
 
 test("g2 collapsed: the plate is a circle, half its extent on both axes", async ({ page }) => {
+    await pill(page);
     await open(page, "scene=dock&collapse=closed");
     await pointerOff(page);
     await settle(page, 400);
@@ -334,6 +344,7 @@ test("g2 collapsed: the plate is a circle, half its extent on both axes", async 
 });
 
 test("g2 expanded (collapsible), each layer and input mode hold g1", async ({ page }) => {
+    await pill(page);
     await open(page, "scene=dock&collapse=open");
     await pointerOff(page);
     const expanded = await readPlate(page);
@@ -647,6 +658,7 @@ function e1(width: number): void {
     test(`e1 at ${width}: a label-wide tab under the pointer gives the run no reach and cuts no corner`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         await openSeats(page, LONG_TAB);
         const tab = page.locator('[data-witness="S2"]');
@@ -732,6 +744,7 @@ function e4(width: number): void {
     test(`e4 at ${width}: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         const kinds = "persistent=1&kinds=icon,icon,tab:Settings";
         await openSeats(page, kinds);
@@ -849,6 +862,7 @@ test.describe("h1 at 2x", () => {
         test(`h1 ${preset} at 390: a seat cut by the trailing clip paints nothing past the plate's corner arc`, async ({
             page,
         }) => {
+            await pill(page);
             await page.setViewportSize({ width: 390, height: 400 });
             const kinds = ["tab:Home", ...Array(6).fill("icon"), "tab:Settings", "tab:Library", "icon", "icon", "tab:Profile"];
             await openSeats(page, `maxw=360&kinds=${encodeURIComponent(kinds.join(","))}${preset === "cockpit" ? "&preset=cockpit" : ""}`);
@@ -997,6 +1011,7 @@ test("h3 a ticking seat label constructs no ResizeObserver", async ({ page }) =>
 
 /** h4 (H4): the rest corner is measured when the dock attaches, observer or not. */
 test("h4 with no ResizeObserver the plate rests at half its block extent", async ({ page }) => {
+    await pill(page);
     await page.setViewportSize({ width: 390, height: 800 });
     await openSeats(page, "noro=1&kinds=icon,icon,icon");
     expect(await page.evaluate(() => typeof ResizeObserver), "no ResizeObserver").toBe("undefined");
@@ -1226,6 +1241,7 @@ test("k2 vertical: a wide tab at a flush edge keeps its whole ring, at the start
    unchanged: the dock is capped by the viewport, then the fit law. */
 function k3(width = 320, glyphs = "&tabglyph=24"): void {
     test(`k3 at ${width}${glyphs ? "" : ", unsized tab glyphs"}: a capped dock whose seats all show holds the fit law and rests round`, async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 800 });
         await openSeats(page, `kinds=tab:Home,icon,icon,tab:Settings${glyphs}`);
         const read = await readPlate(page);
@@ -1317,6 +1333,7 @@ function l1(): void {
     for (const kinds of ["tab:Home,icon,icon,icon,tab:Settings", "icon,icon,icon,icon,icon,icon"]) {
         for (const pos of ["end", "mid"] as const) {
             test(`l1 a cap lifted under a run scrolled to its ${pos} rests round (${kinds})`, async ({ page }) => {
+                await pill(page);
                 await page.setViewportSize({ width: 390, height: 800 });
                 await openSeats(page, `kinds=${kinds}&maxw=200`);
                 expect((await runAt(page)).max, "the capped run overflows").toBeGreaterThan(0);
@@ -1334,6 +1351,7 @@ function l1(): void {
     }
 
     test("l1 a viewport resize 390 → 844 under a run scrolled to its end rests round", async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width: 390, height: 800 });
         await openSeats(page, `kinds=tab:Home,${Array.from({ length: 6 }, () => "icon").join(",")},tab:Settings&maxw=360`);
         await page.evaluate(() => {
@@ -1350,6 +1368,7 @@ function l1(): void {
     });
 
     test("l1 a vertical run's stage grown under a run scrolled to its end rests round", async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width: 1280, height: 900 });
         await openSeats(page, `kinds=${Array.from({ length: 8 }, () => "icon").join(",")}&orientation=vertical&stageH=240`);
         expect((await runAt(page)).max, "the vertical run overflows").toBeGreaterThan(0);
@@ -1422,6 +1441,7 @@ function expectCircleFrame(f: { w: number; h: number; radii: string[] }, at: str
 function m1(): void {
     for (const [width, pos] of [[390, "mid"], [390, "end"], [1440, "end"]] as const) {
         test(`m1 at ${width}: a collapse from a run scrolled to its ${pos} seals round`, async ({ page }) => {
+            await pill(page);
             await page.setViewportSize({ width, height: 800 });
             await open7(page, "scene=dock&collapse=closed&maxw=220&kinds=" + encodeURIComponent("tab:Home,icon,icon,icon,icon,icon,icon,icon,tab:Settings"));
             await page.mouse.move(2, 2);
@@ -1451,6 +1471,7 @@ function m1(): void {
 /** M2: a vertical run whose seats fit has nothing to scroll; the flag says so too. */
 function m2(): void {
     test("m2 a vertical run whose seats fit scrolls at most the ring floor's shortfall, across the fit edge", async ({ page }) => {
+        await pill(page);
         test.setTimeout(240_000);
         await page.setViewportSize({ width: 600, height: 900 });
         const bad: unknown[] = [];
@@ -1472,6 +1493,7 @@ function m2(): void {
 function m4(): void {
     for (const width of [390, 1440]) {
         test(`m4 at ${width}: a layered overflowing run rests at its start, the leading corner round`, async ({ page }) => {
+            await pill(page);
             await page.setViewportSize({ width, height: 800 });
             await open7(page, "scene=layers&maxw=260");
             await page.mouse.move(2, 2);
@@ -2081,6 +2103,7 @@ for (const width of [1440, 390]) {
     test(`q1 O-186 at ${width}: a fit-content static dock under hover on every control keeps one rest corner, half its cross extent, no percentage`, async ({
         page,
     }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 800 });
         // Every read is banked and judged at the end, so a RED names each path that fails
         // (the rest corner, and each hovered control's lens), not only the first.
@@ -2273,6 +2296,7 @@ function runRead(page: Page) {
 /** s1 (R1, O-205): a run's scrollable overflow is exactly the active face's content. */
 function s1(width: number): void {
     test(`s1 O-205 at ${width}: no collapsed dock has a scrolling run, and a hidden wider face adds nothing to a fitting run`, async ({ page }) => {
+        await pill(page);
         await page.setViewportSize({ width, height: 844 });
         const bad: unknown[] = [];
         for (const layers of [1, 0]) {
@@ -2382,6 +2406,7 @@ async function expectFitting(page: Page, cell: string): Promise<void> {
  */
 function s2(width: number): void {
     test(`s2 O-201 at ${width}: at every cap through the fit edge the first and end seats keep their whole ring, and a run that hides nothing rests round`, async ({ page }) => {
+        await pill(page);
         test.setTimeout(420_000);
         await page.setViewportSize({ width, height: 844 });
         await open11(page, "scene=o201&at=end", 1000);
@@ -2422,6 +2447,7 @@ function s2(width: number): void {
  */
 function t1(): void {
     test("t1 O-201 vertical: through the fit edge the end seats keep their whole ring, bounded in the yield band", async ({ page }) => {
+        await pill(page);
         test.setTimeout(420_000);
         await page.goto("/tests-visual/release-10-1-5/critic-10.html?scene=seats&collapse=false&orientation=vertical&stageH=420&kinds=icon,icon,icon,icon,icon,icon");
         await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
