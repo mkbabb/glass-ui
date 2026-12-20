@@ -50,7 +50,8 @@ its own entry below:
   corner (`min(var(--radius-control), var(--radius-pill))`): an Input, a Textarea, a
   NumberField, a Select trigger, the Command's field, `.input-pill`, `.input-bar` and
   `--radius-field` keep 16 px under that line, as in 11.3, rather than taking round ends.
-  A few parts still differ from 11.3 under it, and MIGRATION.md gives each its own line: a
+  A control past its rung and a vertical strip are bounded at 12 px, so they keep 11.3's
+  12 px under the line rather than turning into capsules. A few parts still differ from 11.3 under it, and MIGRATION.md gives each its own line: a
   Badge stays at 4 px and a menu row at 4 px inside its menu, and `.glass-well`, a
   DataTable's sort button and a Toast's action button take round ends where 11.3 drew 6,
   4 and 10 px. `--radius-control: var(--radius-pill)` instead gives 16 px corners: a full
@@ -91,9 +92,10 @@ its own entry below:
   the control corner; `shape="cell"` reads the card's corner. A site that wants 11.3's chip
   back passes `shape="pill"`.
 - **A wrapped control's corner is 6 px.** A Button, a toggle item or a strip that wraps
-  (`data-shape="bar"`) reads `--radius-bar`, now `var(--radius-control)` (12 px before);
-  the vertical strip's `--radius-strip` the same. Both names stay until 12.0.0, and
-  `--radius-bar` set at a root still reaches a wrapped control.
+  (`data-shape="bar"`) reads `--radius-bar`, now the control corner bounded at 12 px,
+  `min(var(--radius-control), var(--radius-xl))` (12 px before); the vertical strip's
+  `--radius-strip` the same. Both names stay until 12.0.0, and `--radius-bar` set at a root
+  still reaches a wrapped control.
 - **A dock's own corners and seats do not change, with two exceptions that follow the
   card.** A pill dock's scrolled edge cuts to `--radius-card`, and a dock with
   `shape="rounded"` rests at `--radius-card`, so both draw 10 px where they drew 16. The

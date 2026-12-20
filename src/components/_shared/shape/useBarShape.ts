@@ -1,8 +1,8 @@
 import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
 
 /* THE BAR SHAPE (U/B7 G1-7). A control on its rung is a stadium. Past its rung it
- * is a bar, and a bar takes `--radius-bar` (the panel corner, 12px): the owner's
- * order of 2026-10-19 says a pill that large is too round.
+ * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
+ * owner's order of 2026-10-19 says a pill that large is too round.
  *
  * A control is past its rung when its label wraps, when its box is taller than the
  * rung (its own `min-block-size`, which every rung-sized control declares), or when

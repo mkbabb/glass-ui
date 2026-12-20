@@ -235,9 +235,9 @@
         grid-auto-flow: unset;
         grid-auto-columns: unset;
         align-items: stretch;
-        /* The vertical arm reads `--radius-strip`, the control corner unless a site
-           sets it; the concentric track calc (`--bouncy-track-radius`, above)
-           re-resolves the track corner off it. */
+        /* The vertical arm reads `--radius-strip`, the control corner bounded at 12 px;
+           the concentric track calc (`--bouncy-track-radius`, above) re-resolves the
+           track corner off it. */
         --bouncy-slider-radius: var(--radius-strip);
         /* Law 1 — the concentric relay. The vertical track is the concentric CONTAINER:
            it publishes its resolved outer radius as `--radius-ctx` + its trim inset as

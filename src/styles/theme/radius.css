@@ -35,7 +35,8 @@
                                                           `cell` shape
 
    The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`,
-   `--radius-bar` and `--radius-strip` read `--radius-control`; `--radius-badge` and
+   `--radius-bar` and `--radius-strip` read `--radius-control` (the last three
+   bounded); `--radius-badge` and
    `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
    `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
    `--radius-card`. A theme sets the three role tokens and reaches every corner
@@ -43,7 +44,9 @@
    at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
    the Dialog's close button draws half its own height, and a field (Input, Textarea,
    the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
-   it keeps 16 px. A menu row and a Select option stay within their plate
+   it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+   (`--radius-strip`) are bounded at `--radius-xl`, so they keep 11.3's 12 px rather
+   than round ends. A menu row and a Select option stay within their plate
    (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
    corners: a full pill only on a control 32 px tall or less.
 
@@ -102,9 +105,10 @@
    control.css`, imported through a Vue SFC `<style src>`, NOT the index.css
    Tailwind cascade) vanished from runtime :root and ~~TagsInput/~~Textarea/dialog
    fields fell back to 0px instead of the ruled 16px. [2026-08-09 · BK #66 CLOSE · RT-18A] the
-   tags-input reader is deleted; `_shared/field/control.css:184` is the sole
-   surviving `var(--radius-field)` reader and the `static` keyword still carries it. Static keeps the whole
-   canon present so a receiver's `var(--radius-field)` always resolves. */
+   tags-input reader is deleted; glass's own fields now draw their bound at the element,
+   so no glass file reads `var(--radius-field)`. Sites read it for their own tiles, and
+   `static` keeps the whole canon present so a receiver's `var(--radius-field)` always
+   resolves. */
 @theme static {
     /* THE ROOT OF THE LADDER. `0.625rem` (10px) is shadcn's literal default, carried
        verbatim; it is the SURFACE rung (`--radius-surface`). `--radius-lg` also reads
@@ -140,9 +144,9 @@
     --radius-panel:   var(--radius-surface);
     /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
        label, a box taller than its rung, or wider than 20rem) carries
-       `data-shape="bar"` and takes this corner, the control corner unless a site sets
-       it. */
-    --radius-bar:     var(--radius-control);
+       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
+       so a control that rounds its ends does not round a bar into a capsule. */
+    --radius-bar:     min(var(--radius-control), var(--radius-xl));
     /* The dialog's corner follows the card's. */
     --radius-dialog:  var(--radius-card);
     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
@@ -151,9 +155,10 @@
     /* The field corner: the control corner, bounded at the pill, as glass's own fields
        draw it at their element (_shared/field/control.css). */
     --radius-field:   min(var(--radius-control), var(--radius-pill));
-    /* The vertical SegmentedTabs strip's corner, the control corner unless a site
-       sets it; the concentric track calc re-resolves the track's corner off it. */
-    --radius-strip:   var(--radius-control);
+    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at
+       12 px as the bar is; the concentric track calc re-resolves the track's corner
+       off it. */
+    --radius-strip:   min(var(--radius-control), var(--radius-xl));
     /* The control role: a finite corner on every control at every height, the
        touch floor included. A badge is a count or a tag, so it reads the mark role. */
     --radius-control: var(--radius-md);

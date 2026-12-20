@@ -30,8 +30,8 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
 | `--radius-field` | `var(--radius-2xl)`, 16 px | `min(var(--radius-control), var(--radius-pill))`, 6 px | `--radius-field: var(--radius-2xl);` (no glass field reads it now; it is the field corner for a field of your own) |
 | `--radius-tab` | `var(--radius-pill)`, 16 px | `var(--radius-control)`, 6 px | `--radius-tab: var(--radius-pill);` |
 | `--radius-badge` | `var(--radius-pill)`, a stadium | `var(--radius-mark)`, 4 px | `--radius-badge: var(--radius-pill);` |
-| `--radius-bar` | `var(--radius-panel)`, 12 px | `var(--radius-control)`, 6 px | `--radius-bar: var(--radius-xl);` (the name leaves in 12.0.0) |
-| `--radius-strip` | `0.75rem`, 12 px | `var(--radius-control)`, 6 px | `--radius-strip: 0.75rem;` (the name leaves in 12.0.0) |
+| `--radius-bar` | `var(--radius-panel)`, 12 px | `min(var(--radius-control), var(--radius-xl))`, 6 px | `--radius-bar: var(--radius-xl);`; under the stadium line it is 12 px already (the name leaves in 12.0.0) |
+| `--radius-strip` | `0.75rem`, 12 px | `min(var(--radius-control), var(--radius-xl))`, 6 px | `--radius-strip: 0.75rem;`; under the stadium line it is 12 px already (the name leaves in 12.0.0) |
 | `--radius-card` | `var(--radius-2xl)`, 16 px | `var(--radius-surface)`, 10 px | `--radius-card: var(--radius-2xl);` |
 | `--radius-dialog` | `var(--radius-card)`, 16 px | `var(--radius-card)`, 10 px | follows `--radius-card`; no part reads it |
 | `--radius-panel` | `var(--radius-xl)`, 12 px | `var(--radius-surface)`, 10 px | `--radius-panel: var(--radius-xl);` |
@@ -40,8 +40,10 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
 | `--radius-dock`, `--radius-dock-card`, `--radius-pill`, `--radius-circle`, `--radius-stadium` | | unchanged | |
 
 - **The parts the stadium line leaves different from 11.3.** Under
-  `--radius-control: var(--radius-stadium);` each of these takes a corner 11.3 did not
-  draw; the line after each gives 11.3's back.
+  `--radius-control: var(--radius-stadium);` a Button, toggle item or SegmentedTabs past
+  its rung (a wrapped label, a tall box, or one wider than 20rem) and a vertical strip keep
+  12 px, as 11.3 drew them, since their corners are bounded at `--radius-xl`. Each of these
+  takes a corner 11.3 did not draw; the line after each gives 11.3's back.
   - A Badge reads `--radius-mark`, 4 px, where 11.3 drew a stadium:
     `--radius-badge: var(--radius-pill);`.
   - A menu row and a Select's option stay inside their plate, 4 px in a menu and 6 px in a

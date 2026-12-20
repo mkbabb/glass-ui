@@ -69,7 +69,7 @@ stops; everything else changes state without moving.
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
 | Phone (`:responsive`) | The `<Select>` form, unchanged. |
-| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, which is the control corner unless a site sets it. A vertical strip reads `--radius-strip`, also the control corner by default. |
+| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, the control corner bounded at 12px. A vertical strip reads `--radius-strip`, bounded the same way. |
 
 The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
 reached through `useSelectionGroup`. It writes geometry only; nothing in the engine

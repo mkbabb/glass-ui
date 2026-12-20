@@ -374,7 +374,9 @@ A site that wants 11.3's round ends back sets `--radius-control: var(--radius-st
 root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
 height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
 `.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
-element, so it keeps 16 px. A menu row and a Select option stay within their plate.
+element, so it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+(`--radius-strip`) read `min(var(--radius-control), var(--radius-xl))`, so they keep 11.3's
+12 px rather than turning into capsules. A menu row and a Select option stay within their plate.
 `--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
 32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
 `--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
@@ -409,8 +411,8 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
 | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
 | `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
 | `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
-| `--radius-bar`      | var(--radius-control) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`) |
-| `--radius-strip`    | var(--radius-control) | 6 px | The vertical segmented track                             |
+| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`); never past 12 px |
+| `--radius-strip`    | min(var(--radius-control), var(--radius-xl)) | 6 px | The vertical segmented track; never past 12 px             |
 | `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
 | `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
 | `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |

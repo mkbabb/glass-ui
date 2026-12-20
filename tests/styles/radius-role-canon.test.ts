@@ -286,6 +286,17 @@ describe("3. exact W1 bindings", () => {
         expect(RADIUS_DECLS.get("--radius-field")).toBe(B);
     });
 
+    it("bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there", () => {
+        const B = "min(var(--radius-control), var(--radius-xl))";
+        expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
+        expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
+        // Under `--radius-control: var(--radius-stadium)` (a radius past any half-height).
+        const stadium = new Map(RADIUS_DECLS).set("--radius-control", "100000px");
+        for (const t of ["--radius-bar", "--radius-strip"]) expect(px(resolveAlias(stadium, t)), t).toBe(12);
+        for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
+        expect(px(resolveAlias(stadium, "--radius-field"))).toBe(16);
+    });
+
     it("reads one name on both fields, so a subtree's control corner reaches a whole form", () => {
         const field = strip(read("src/components/_shared/field/control.css"));
         const corner = (kind: string) =>
