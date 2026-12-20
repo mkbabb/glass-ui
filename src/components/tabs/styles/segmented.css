@@ -198,13 +198,28 @@
         border-inline-start: var(--paper-ink-mark-weight) solid var(--paper-ink-mark-color);
     }
 
-    /* The pill's rest paint: the capsule rim over the inset recess it sits in. It is
-       one paint, never transitioned, in both themes. */
+    /* The pill's rest paint: its 1 px rim is an edge in the perimeter ink, over the inset
+       recess it sits in. It is one paint, never transitioned, in both themes. The fill
+       alone sets the pill off its track by 1.6:1 at most, so the edge is what shows the
+       choice without colour (WCAG 1.4.11 and 1.4.1). It is an inset ring, so the pill
+       keeps its size, and its ink is one `color-mix()` of `--foreground`, as a checkbox's
+       edge is. In dark the perimeter rung stands at 4.0:1 or more against the track. In
+       light a glass Dialog's plate is darker than the page, and there that rung read
+       1.9:1, so light takes its own share, which stands at 3.3:1 or more there, on a card
+       and on the page. */
     .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
         box-shadow:
-            var(--glass-rim-top),
-            var(--glass-rim-bottom),
+            inset 0 0 0 1px
+                color-mix(
+                    in oklab,
+                    var(--foreground) calc(var(--_segmented-edge, var(--ink-perimeter)) * 100%),
+                    transparent
+                ),
             inset 0 1px 2px var(--tab-track-recess-ink);
+    }
+
+    .segmented-tabs:not(.segmented-tabs--underline):not(.dark *) .segmented-indicator {
+        --_segmented-edge: 0.72;
     }
 
     /* The JS-measured glide. The indicator is moved by inline `translate`/`width`

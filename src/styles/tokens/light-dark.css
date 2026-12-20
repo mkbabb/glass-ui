@@ -169,12 +169,12 @@
            `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
            under the warm ink. The ink flips off-white → warm with the other three
            tones (ink polarity is derived from the plate, never chosen). The light arm
-           is UNCHANGED: cream ink 4.70:1 on the plate (the ink is `--neutral-0`, not
-           pure white — that pair would read 4.89), and as ink it reads 4.70 over the
-           page / 4.53 over `--card` [2026-08-05: the old cell quoted 4.70 as the CARD
-           figure; 4.70 is the PAGE figure and 4.53 is the card one — both stated now].
-           Lockstep with the `.dark` fallback floor below (§2c). */
-        --destructive:             light-dark(hsl(0 72% 50%), oklch(0.702 0.184 27.5));
+           is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
+           as an error line on a resting glass card. Cream ink reads 6.95:1 on the plate
+           (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
+           as ink it reads 6.95 over the page / 6.69 over `--card`. Lockstep with the
+           `.dark` fallback floor below (§2c) and with color-radius.css. */
+        --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
         /* The light-dark() arm of the house focus-accent
            register (off the shadcn `--ring`; both halves byte-identical). */

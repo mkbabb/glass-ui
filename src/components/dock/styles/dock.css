@@ -262,6 +262,15 @@
         --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--dock-hover-step), transparent);
         --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 10%, transparent);
         --glass-capsule-fill: var(--dock-control-active-bg);
+        /* What is current in a dock shows by a 1 px inset edge in the dock's ink beside its
+           fill, at 3:1 against the dock and a hovered neighbour: 72 % of the ink in light and
+           76 % in dark, read on the dock's plate. `--dock-active-shadow` on a dock replaces
+           it, and `none` takes it off. */
+        --_dock-current-edge: inset 0 0 0 1px color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-edge-step, 72%), transparent);
+    }
+    .dark .glass-dock,
+    .glass-dock.dark {
+        --_dock-edge-step: 76%;
     }
 
     /* Inside a dock a press is the seat's press scale and 2 % of the ink over its own
@@ -302,14 +311,14 @@
 
     /* Inside a dock a segmented control has no channel of its own: the plate is its track
        and each segment a seat, at the seat's height, its selected mark the current step and its
-       hover the hover step. Neither the track nor the indicator draws a shadow (its lens goes in
-       adaptive-legibility.css). */
+       hover the hover step. The track draws no shadow, and the indicator draws no recess: its
+       one layer is the dock's current edge (its lens goes in adaptive-legibility.css). */
     .glass-dock .glass-capsule-track {
         background: none;
         box-shadow: none;
     }
     .glass-dock .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
-        box-shadow: none;
+        box-shadow: var(--dock-active-shadow, var(--_dock-current-edge));
     }
     .glass-dock .segmented-tab {
         min-block-size: var(--dock-control-size);

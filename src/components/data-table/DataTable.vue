@@ -513,7 +513,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                         <TableHead
                             v-for="col in tableColumns"
                             :key="col.key"
-                            :class="col.headerClass"
+                            :class="['text-muted-foreground-strong', col.headerClass]"
                             :style="foldStyle(col, 'head') ?? cellWidth(col)"
                             :data-fold="foldSlot(col)"
                             :data-align="col.align ?? 'left'"

@@ -243,16 +243,17 @@
     --dock-layer-tab-size: calc(1.75rem * var(--dock-scale));
 
     /* Dock active-state ladder — token-overridable active paint for
-       `.dock-icon-button`. Defaults hold the visual contract (no transform, no border,
-       no shadow); overrides take effect per-instance via `:root` or a parent scope,
+       `.dock-icon-button`. Defaults hold the visual contract (no transform, no border);
+       overrides take effect per-instance via `:root` or a parent scope,
        e.g. `.tools-layer { --dock-active-scale: 1.2; }`. The background is the
        glass-correct translucent tint a ladder step above hover, never an opaque plate
-       stamping a solid rectangle over the dock glass. */
+       stamping a solid rectangle over the dock glass. `--dock-active-shadow` has no
+       default: unset, what is current in a dock draws the dock's edge (dock.css), and
+       `none` takes it off. */
     --dock-active-bg: var(--dock-control-active-bg);
     --dock-active-color: var(--foreground);
     --dock-active-scale: 1;
     --dock-active-border: none;
-    --dock-active-shadow: none;
 
     /* THE SELECTED register: a luminance lift, never a saturated brand hue. This is
        the SINGLE retint knob for the selected affordance, defaulting to a translucent

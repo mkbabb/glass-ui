@@ -164,7 +164,13 @@
 
     --primary: hsl(24 10% 10%);
     --primary-foreground: var(--neutral-0);
-    --destructive: hsl(0 72% 50%);
+    /* The error red is text as well as a plate: a field's error line and a quiet
+       destructive Button's words. A glass card darkens the page under it, and at
+       `hsl(0 72% 50%)` the error line read 3.6:1 on the resting card and under 4.5:1
+       on a warm cream page. A step darker at the same hue holds 4.5:1 on the page, the
+       card and the popover, and the cream label on the plate gains. Lockstep with
+       light-dark.css. */
+    --destructive: oklch(0.48 0.19 27.5);
     --destructive-foreground: var(--neutral-0);
     /* The house focus-accent register, off the shadcn
        `--ring` token (clean break, no alias — the de-shadcn break). Every
@@ -376,8 +382,8 @@
          info     dark ink 4.82  ·  white ink 3.49   ← the tranche's thinnest pair
        So all three take dark ink and NO HUE MOVES: the plates are the library's
        identity ~~and a contrast defect is not a licence to retune them~~. Destructive
-       keeps white ink because red is the one dark-ceiling hue here — white ink 4.70
-       beats dark ink 3.58 at `hsl(0 72% 50%)`. Every figure re-derivable by
+       keeps white ink because red is the one dark-ceiling hue here — white ink 6.95
+       beats dark ink 2.42 at `oklch(0.48 0.19 27.5)`. Every figure re-derivable by
        `tests/styles/contrast-computed.test.ts`, which reads THESE bytes.
        [2026-09-22 · register-wave N-2: the hue still does not move; L does. A labelled
        StatusDot is painted wholly in its tone, so the tone owes WCAG 1.4.11's 3:1
