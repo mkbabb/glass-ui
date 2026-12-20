@@ -440,7 +440,57 @@
     }
 }
 
-/* Keep the non-transitioned UI interactive while the snapshot animates. */
+/* Let a press through the pictures to whatever of the page the engine still hit-tests. An
+ * engine skips a captured element, and a captured root is the whole page, so an ordinary
+ * transition still takes every press to `<html>` while it runs; the theme's, below, captures
+ * nothing of the live page. For the frame or so in which it takes the old picture, Chromium
+ * gives every press to `<html>` all the same: `useGlobalDark` holds such a press and gives it
+ * whole to its control once the page is live. */
 @layer components {
     ::view-transition { pointer-events: none; }
+}
+
+/* ═══ THE THEME'S ONE CROSSFADE ═════════════════════════════════════════════════════
+ * `useGlobalDark` turns the theme inside a view transition (typed `theme` where the engine
+ * takes a type) and marks `<html>` with `data-glass-theme-turn="view"` for its length. The
+ * whole page is one picture, so no element keeps a name of its own (`data-glass-unnamed`, on
+ * each that has one), and the root drops its name with the theme's write, so the new page is never captured: the old picture fades over
+ * the live page, which draws, moves and takes the pointer as it does at rest. Over an opaque
+ * ground that is a crossfade of every pixel on one clock. A site's own rules for its
+ * transitions would meet this one, so the fade is stated `!important`, which outranks an
+ * unlayered rule. `--_theme-turn` is its clock, shorter under Reduce Motion; a page without it
+ * does not hold this sheet, and its theme lands at once.
+ *
+ * Without view transitions the mark is `color`: the page's ground and text turn on the
+ * same clock. Only `<html>` and `<body>` take the transition; the text below inherits
+ * the turning colour, where a transition of its own would restart from the colour it
+ * inherits on every frame in WebKit and trail the page. */
+@layer components {
+    :root {
+        --_theme-turn: var(--duration-fast);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        :root {
+            --_theme-turn: 150ms;
+        }
+    }
+
+    [data-glass-unnamed] {
+        view-transition-name: none !important;
+    }
+
+    :root[data-glass-theme-turn="view"]::view-transition-group(root) {
+        animation: none !important;
+    }
+    :root[data-glass-theme-turn="view"]::view-transition-old(root) {
+        animation: gl-vt-route-out var(--_theme-turn) var(--ease-standard) both !important;
+    }
+
+    :root[data-glass-theme-turn="color"],
+    :root[data-glass-theme-turn="color"] > body {
+        transition-property: color, background-color !important;
+        transition-duration: var(--_theme-turn) !important;
+        transition-timing-function: var(--ease-standard) !important;
+        transition-delay: 0s !important;
+    }
 }

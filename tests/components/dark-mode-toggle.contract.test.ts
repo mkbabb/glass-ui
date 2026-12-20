@@ -37,12 +37,15 @@ describe("DarkModeToggle", () => {
         wrapper.unmount();
     });
 
-    it("uses the shared cancellable press response without a second command path", async () => {
+    it("marks its state with its glyph alone and runs three legs on a tap", async () => {
         const wrapper = mount(DarkModeToggle);
         const button = wrapper.get("button");
 
-        await nextTick();
-        expect(button.attributes("data-press-armed")).toBe("");
+        expect(button.attributes("data-glyph-mark")).toBe("");
+        expect(button.attributes("data-motion-count")).toBe("3");
+        expect(button.attributes("data-press-armed")).toBeUndefined();
+        expect(button.attributes("style")).toBeUndefined();
+        expect(button.get("svg").attributes("data-allow-motion")).toBe("");
 
         await button.trigger("pointerdown", { button: 0, pointerType: "touch" });
         await button.trigger("pointercancel");
@@ -51,37 +54,29 @@ describe("DarkModeToggle", () => {
         wrapper.unmount();
     });
 
-    it("runs a wrapper's own pointer, key and blur handlers beside the press", async () => {
+    it("gives each toggle on a page its own night mask", () => {
+        const page = mount({ components: { DarkModeToggle }, template: "<div><DarkModeToggle /><DarkModeToggle /></div>" });
+        const masks = page.findAll("mask").map((m) => m.attributes("id"));
+        expect(new Set(masks).size).toBe(2);
+        expect(page.findAll("g").map((g) => g.attributes("mask"))).toEqual(masks.map((id) => `url(#${id})`));
+        page.unmount();
+    });
+
+    it("runs a wrapper's own handlers beside its click", async () => {
         const calls: string[] = [];
-        const names = [
-            "onPointerdown",
-            "onPointerup",
-            "onPointercancel",
-            "onPointerleave",
-            "onPointerenter",
-            "onKeydown",
-            "onKeyup",
-            "onBlur",
-        ] as const;
+        const names = ["onPointerdown", "onPointerup", "onKeydown", "onBlur", "onClick"] as const;
         const attrs = Object.fromEntries(names.map((n) => [n, () => calls.push(n)]));
         const wrapper = mount(DarkModeToggle, { attrs, attachTo: document.body });
         const button = wrapper.get("button");
-        await nextTick();
 
-        await button.trigger("pointerenter", { buttons: 0 });
         await button.trigger("pointerdown", { button: 0, pointerType: "mouse" });
-        // The press still answers: its drive climbs while the button is down.
-        await new Promise((r) => setTimeout(r, 80));
-        const drive = Number(/--press-t:\s*([\d.]+)/.exec(button.attributes("style") ?? "")?.[1]);
-        expect(drive).toBeGreaterThan(0);
         await button.trigger("pointerup");
-        await button.trigger("pointercancel");
-        await button.trigger("pointerleave");
         await button.trigger("keydown", { key: "Enter" });
-        await button.trigger("keyup", { key: "Enter" });
         await button.trigger("blur");
+        await button.trigger("click");
 
-        expect(calls).toEqual([...names.slice(4, 5), ...names.slice(0, 4), ...names.slice(5)]);
+        expect(calls).toEqual([...names]);
+        expect(dark.isDark.value).toBe(true);
         wrapper.unmount();
     });
 });

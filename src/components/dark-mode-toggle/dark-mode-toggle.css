@@ -2,6 +2,8 @@
     .dark-mode-toggle-button {
         --dark-mode-toggle-size: 2.25rem;
         --dark-mode-toggle-padding: 0.375rem;
+        position: relative;
+        isolation: isolate;
         appearance: none;
         display: inline-grid;
         place-items: center;
@@ -17,15 +19,30 @@
         /* The ring at rest (`.focus-ring`). */
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    /* The plate: one fill behind the glyph that answers hover and focus, fading in as it
+       grows from four fifths. The glyph marks the state, so the plate holds none. */
+    .dark-mode-toggle-button::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        border-radius: inherit;
+        background: var(--dock-control-hover-bg);
+        opacity: 0;
+        scale: 0.8;
+        pointer-events: none;
         transition:
-            background-color var(--duration-fast) var(--ease-standard),
-            box-shadow var(--duration-fast) var(--ease-standard),
-            outline-color var(--duration-instant) var(--ease-standard);
+            opacity var(--duration-control) var(--ease-standard),
+            scale var(--duration-fast) var(--ease-out);
     }
 
     @media (hover: hover) {
-        .dark-mode-toggle-button:hover {
-            background: var(--dock-control-hover-bg);
+        .dark-mode-toggle-button:hover::before {
+            opacity: 1;
+            scale: 1;
         }
     }
 
@@ -34,11 +51,69 @@
         outline-offset: 2px;
     }
 
+    .dark-mode-toggle-button:focus-visible::before {
+        opacity: 1;
+        scale: 1;
+    }
+
+    /* The glyph's colour: a warm sun and a cool night, each the palette's section colour
+       for its theme. `--toggle-tone` on an ancestor draws both in one ink. It turns on the
+       glyph's clock and trails the shapes: the shapes leave rest on `--ease-out`, the
+       colour later on `--ease-standard`, and both land at 200 ms. The `svg` carries
+       `data-allow-motion`, so the colour still turns when a page keeps its own
+       transitions still. */
     .dark-mode-toggle-button > svg {
         display: block;
         width: 100%;
         height: 100%;
         fill: currentColor;
+        color: var(--toggle-tone, var(--section-color-5));
+        transition: color var(--duration-fast) var(--ease-standard);
+    }
+
+    :where(.dark) .dark-mode-toggle-button > svg {
+        color: var(--toggle-tone, var(--section-color-2));
+    }
+
+    /* Under forced colours the glyph takes the button's system ink: an `svg` that sets
+       its own colour keeps it there, and the palette's colours need not stand off the
+       system's ground. The mask keeps its own white and black, so the night still carves. */
+    @media (forced-colors: active) {
+        .dark-mode-toggle-button > svg {
+            color: inherit;
+        }
+    }
+
+    .dark-mode-toggle-button mask {
+        forced-color-adjust: none;
+    }
+
+    .dark-mode-toggle-button .toggle-rays {
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+    }
+
+    .dark-mode-toggle-button .toggle-rays,
+    .dark-mode-toggle-button .toggle-night {
+        transform-box: view-box;
+        transform-origin: 12px 12px;
+        transition:
+            scale var(--duration-fast) var(--ease-out),
+            translate var(--duration-fast) var(--ease-out);
+    }
+
+    .dark-mode-toggle-button .toggle-night {
+        translate: 9px -9px;
+    }
+
+    :where(.dark) .dark-mode-toggle-button .toggle-rays {
+        scale: 0.5;
+    }
+
+    :where(.dark) .dark-mode-toggle-button .toggle-night {
+        translate: 0 0;
     }
 
     .dark-mode-toggle-button[data-size="sm"] {
@@ -86,28 +161,17 @@
         }
     }
 
-    .toggle-sun,
-    .toggle-circle {
-        transform-origin: center;
-        transition-property: transform;
-        transition-duration: var(--spring-dock-duration);
-        transition-timing-function: var(--spring-dock);
-    }
-
-    :where(.dark) .dark-mode-toggle-button .toggle-sun {
-        transform: rotate(0.5turn);
-    }
-
-    :where(.dark) .dark-mode-toggle-button .toggle-circle {
-        transform: translateX(-15%);
-    }
-}
-
-@layer components {
+    /* Under Reduce Motion the plate fades where it stands, and the glyph's rays and night
+       land at once: its change rides the page's crossfade (view-transition.css). Stated
+       here, since a reduced clock may still run a transition. */
     @media (prefers-reduced-motion: reduce) {
-        .dark-mode-toggle-button,
-        .dark-mode-toggle-button .toggle-sun,
-        .dark-mode-toggle-button .toggle-circle {
+        .dark-mode-toggle-button::before {
+            scale: 1;
+            transition: opacity var(--duration-control) var(--ease-standard) !important;
+        }
+
+        .dark-mode-toggle-button .toggle-rays,
+        .dark-mode-toggle-button .toggle-night {
             transition: none;
         }
     }

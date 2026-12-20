@@ -149,16 +149,17 @@
 
 @layer components {
     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
-       The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
-       `.no-transition` to `<html>` for the flip's single style recalc so the page's
-       incidental transitions (colour cross-fades, glass surfaces) don't jank, then
-       rAF-removes it. The kill is BLANKET by design — every descendant snaps.
+       With `disableTransitions` set, `useGlobalDark` adds `.no-transition` to `<html>`
+       for the style change that turns the theme, so the page's own transitions (colour
+       fades, glass surfaces) sit out while the page crosses, and removes it after that
+       change is styled. It adds it too when a turn made inside the crossfade writes the
+       old theme back. The kill is BLANKET by design — every descendant snaps.
 
        — THE CARVE
        (`*:not([data-allow-motion])`): an element may declare `data-allow-motion` to
        keep its OWN authored transition through the flip — the suppression is for
        INCIDENTAL motion, never a control whose whole purpose IS an animation (the
-       DarkModeToggle's half-turn icon spring). This reuses the SAME carve attribute
+       DarkModeToggle's glyph and its colour). This reuses the SAME carve attribute
        the reduced-motion block reads, generalized into a single
        "motion-allowed-during-suppression" capability (any element may opt in; no
        toggle-special-case, no `!important` re-enable arms race). Reduced-motion still

@@ -7,18 +7,18 @@
 // storm) is the binding truth, never the source diff alone.
 //
 // THE BINDING ARMS (the W3 readback). We read the REAL `<DarkModeToggle>` mounted on
-// the `/display/atoms` story (its scoped `.toggle-sun[data-v-…]` rule +
+// the `/display/atoms` story (its scoped `.toggle-rays[data-v-…]` rule +
 // the `data-allow-motion` carve attribute are the SHIPPED bytes — a hand-mounted
 // node could not match the scope-hashed selector). The flip window is reproduced by
 // the exact DOM sequence `toggleDark({disableTransitions})` runs (`.no-transition` +
 // `.dark` on `<html>`), so the cascade we read is the genuine one:
-//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-sun`
-//       resolves its authored non-zero transition-duration (~750ms — the half-turn
-//       spring is ALIVE, the "dark mode does not animate the icon" defect GONE).
+//   (a) THE ICON MORPH RUNS — in the suppression window the real `.toggle-rays`
+//       resolves its authored non-zero transition-duration (200ms — the rays'
+//       draw is ALIVE, the "dark mode does not animate the icon" defect GONE).
 //   (b) THE SIBLING STORM IS DEAD — a sibling `.glass-card` carrying a plain
 //       (data-allow-motion-FREE) transition resolves `0s` in the SAME window.
 //   (c) THE PRM ABSOLUTE SNAP — under prefers-reduced-motion the carve is OVERRIDDEN
-//       and the `.toggle-sun` snaps to a near-zero duration (accessibility absolute).
+//       and the `.toggle-rays` snaps to a near-zero duration (accessibility absolute).
 //
 // At ≥2 viewports. Fail-CLOSED: an icon morph 0s during the flip (gagged) OR a
 // sibling NON-zero (storm leaked) reds.
@@ -43,7 +43,7 @@ function toMs(raw: string): number {
     return raw.includes("ms") ? Number(m[1]) : Number(m[1]) * 1000;
 }
 
-// Read the REAL toggle's `.toggle-sun` transition-duration in the genuine flip
+// Read the REAL toggle's `.toggle-rays` transition-duration in the genuine flip
 // window, + a sibling glass card's. Returns the raw values for the assert + capture.
 async function readFlipWindow(page: Page): Promise<{
     iconMs: number;
@@ -56,7 +56,7 @@ async function readFlipWindow(page: Page): Promise<{
         document.documentElement.classList.remove("dark", "no-transition");
 
         // The REAL component's glyph (scope-hashed selector + the shipped carve).
-        const sun = document.querySelector(".dark-mode-toggle-button .toggle-sun") as
+        const sun = document.querySelector(".dark-mode-toggle-button .toggle-rays") as
             | HTMLElement
             | null;
 
@@ -114,11 +114,11 @@ for (const vp of VIEWPORTS) {
 
         const r = await readFlipWindow(page);
 
-        expect(r.foundReal, "a real <DarkModeToggle> .toggle-sun is on the page").toBe(true);
+        expect(r.foundReal, "a real <DarkModeToggle> .toggle-rays is on the page").toBe(true);
         expect(r.noTransitionUp, "the .no-transition suppression window is up").toBe(true);
         expect(r.darkUp, ".dark landed in the window").toBe(true);
 
-        // (a) THE ICON MORPH RUNS — non-zero, the authored ~750ms spring survives.
+        // (a) THE ICON MORPH RUNS — non-zero, the authored 200ms draw survives.
         expect(
             r.iconMs,
             `the toggle icon morph is ALIVE during the flip (got ${r.iconMs}ms — the carve keeps it; the gag is gone)`,
@@ -146,10 +146,10 @@ for (const vp of VIEWPORTS) {
 
 // (c) THE PRM ABSOLUTE SNAP — under reduced motion the carve is OVERRIDDEN. The
 // `@media (prefers-reduced-motion: reduce)` [data-allow-motion] override is an
-// `!important` rule that beats even the scoped `.toggle-sun[data-v-…]`, so the icon
+// `!important` rule that beats even the scoped `.toggle-rays[data-v-…]`, so the icon
 // snaps despite the carve. CONFIRMED PAINTED in a fresh reduced-motion context
 // (a standalone `browser.newContext({reducedMotion:"reduce"})` reads the real
-// `.toggle-sun` at `1e-05s` — the snap). The π here reads the LIVE rule from the
+// `.toggle-rays` at `1e-05s` — the snap). The π here reads the LIVE rule from the
 // page's own stylesheets — Chromium-headless does NOT re-resolve already-parsed
 // `@media` blocks for `getComputedStyle` after a post-load preference flip (the WebGL
 // project pins no-preference), so a runtime computed-style read is unreliable; the

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { nextTick } from "vue";
+import { nextTick, watch } from "vue";
 
 // `useGlobalDark` is a module-level singleton, so every case imports a fresh copy
 // of the module. The system scheme is a stubbed `prefers-color-scheme` query.
@@ -109,5 +109,64 @@ describe("useGlobalDark toggles with an initialValue", () => {
         await nextTick();
         expect(isDark.value).toBe(true);
         expect(localStorage.getItem("vueuse-color-scheme")).toBe("auto");
+    });
+});
+
+// happy-dom has no view transitions, so a turn here takes the colour form on a page that
+// holds glass's sheet, whose clock the root carries.
+describe("useGlobalDark without view transitions", () => {
+    beforeEach(() => document.documentElement.style.setProperty("--_theme-turn", "0.2s"));
+    afterEach(() => document.documentElement.removeAttribute("style"));
+
+    it("lands at once on a page without glass's sheet", async () => {
+        document.documentElement.removeAttribute("style");
+        document.documentElement.removeAttribute("data-glass-theme-turn");
+        const { isDark, toggleDark } = (await freshUseGlobalDark())();
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        toggleDark();
+        expect(isDark.value).toBe(true);
+        expect(document.documentElement.classList.contains("dark")).toBe(true);
+        expect(document.documentElement.hasAttribute("data-glass-theme-turn")).toBe(false);
+    });
+
+    it("turns isDark with the class and the scheme, after both", async () => {
+        const { isDark, toggleDark } = (await freshUseGlobalDark())();
+        const root = document.documentElement;
+        const seen: unknown[] = [];
+        watch(isDark, (dark) => seen.push([dark, root.classList.contains("dark"), root.style.colorScheme]), {
+            flush: "sync",
+        });
+        toggleDark();
+        expect(seen).toEqual([[true, true, "dark"]]);
+    });
+
+    it("marks a turn for the colour transition, and not the first apply", async () => {
+        document.documentElement.removeAttribute("data-glass-theme-turn");
+        const useGlobalDark = await freshUseGlobalDark();
+        const { isDark, toggleDark } = useGlobalDark();
+        await nextTick();
+        const root = document.documentElement;
+        expect(root.hasAttribute("data-glass-theme-turn")).toBe(false);
+        // A write before the first frame lands as part of the first apply.
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        toggleDark();
+        expect(root.getAttribute("data-glass-theme-turn")).toBe("color");
+        await nextTick();
+        expect(isDark.value).toBe(true);
+        expect(root.classList.contains("dark")).toBe(true);
+        expect(root.style.colorScheme).toBe("dark");
+    });
+
+    it("drains onFlipSettled once per flip, after the class lands", async () => {
+        const useGlobalDark = await freshUseGlobalDark();
+        const { toggleDark, onFlipSettled } = useGlobalDark();
+        await nextTick();
+        const seen: [boolean, boolean][] = [];
+        onFlipSettled((dark) => seen.push([dark, document.documentElement.classList.contains("dark")]));
+        toggleDark();
+        await nextTick();
+        await new Promise((r) => requestAnimationFrame(() => r(null)));
+        await new Promise((r) => setTimeout(r, 20));
+        expect(seen).toEqual([[true, true]]);
     });
 });

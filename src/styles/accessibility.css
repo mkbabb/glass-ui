@@ -5,7 +5,10 @@
 @import "./utilities/a11y-overrides.css";
 
 /* Selection and validation keep a non-hue boundary when contrast is requested.
-   The system-color arm yields fully to the user's forced palette. */
+   The system-color arm yields fully to the user's forced palette. A control whose glyph
+   is its on-mark (`data-glyph-mark`, the dark-mode toggle) already shows its state in
+   the glyph, so it takes no second mark and no border that would shrink the glyph in
+   the frame the state changes. */
 @layer components {
     @media (prefers-contrast: more) {
         :is(
@@ -15,7 +18,7 @@
             [aria-checked="true"],
             [data-state="checked"],
             [data-state="on"]
-        ) {
+        ):not([data-glyph-mark]) {
             border-color: currentColor !important;
             border-style: solid !important;
             border-width: 2px !important;
@@ -36,7 +39,7 @@
             [aria-checked="true"],
             [data-state="checked"],
             [data-state="on"]
-        ) {
+        ):not([data-glyph-mark]) {
             border-color: Highlight !important;
             border-style: solid !important;
             border-width: 2px !important;
