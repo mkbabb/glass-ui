@@ -1,0 +1,101 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another
+READ chromium drag off a button onto another: [{"rest":"da:down","turn":"da:down db:click*","met":true,"crossed":true,"dark":true}]
+
+ × tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another 2148ms
+   → expected 'da:down db:click*' to deeply equal 'da:down'
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link
+READ chromium drag off a button onto a link: [{"rest":"none","turn":"#landed","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root
+READ chromium a button in a shadow root: [{"rest":"sh:down sh:click","turn":"","met":true,"crossed":true,"dark":true}]
+
+ × tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link 2160ms
+   → expected '#landed' to deeply equal 'none'
+ × tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root 2066ms
+   → expected '' to deeply equal 'sh:down sh:click'
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu
+READ chromium a right press on a target with its own menu: [{"rest":"cx:menu","turn":"","met":true,"crossed":true,"dark":true}]
+
+ × tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu 2047ms
+   → expected '' to deeply equal 'cx:menu'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another
+AssertionError: expected 'da:down db:click*' to deeply equal 'da:down'
+
+Expected: "da:down"
+Received: "da:down db:click*"
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link
+AssertionError: expected '#landed' to deeply equal 'none'
+
+Expected: "none"
+Received: "#landed"
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root
+AssertionError: expected '' to deeply equal 'sh:down sh:click'
+
+- Expected
++ Received
+
+- sh:down sh:click
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu
+AssertionError: expected '' to deeply equal 'cx:menu'
+
+- Expected
++ Received
+
+- cx:menu
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  23:30:37
+   Duration  9.17s (transform 18ms, setup 32ms, import 173ms, tests 8.79s, environment 90ms)
+

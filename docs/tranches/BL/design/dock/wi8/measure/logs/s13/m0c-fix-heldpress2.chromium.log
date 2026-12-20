@@ -1,0 +1,26 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another
+READ chromium drag off a button onto another: [{"rest":"da:down","turn":"da:down","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another 2140ms
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link
+READ chromium drag off a button onto a link: [{"rest":"none","turn":"none","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root
+READ chromium a button in a shadow root: [{"rest":"sh:down sh:click","turn":"sh:down sh:click","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link 2167ms
+ ✓ tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root 2057ms
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu
+READ chromium a right press on a target with its own menu: [{"rest":"cx:menu","turn":"cx:menu","met":true,"crossed":true,"dark":true}]
+
+ ✓ tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu 2054ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  23:36:54
+   Duration  9.19s (transform 19ms, setup 32ms, import 176ms, tests 8.80s, environment 91ms)
+
