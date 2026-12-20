@@ -1,0 +1,23 @@
+== g2-nocut [chromium] page demo 2026-12-20 15:54:00 (load { 3.88 3.54 3.39 })
+OK   g2-nocut
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 15:54:07 (load { 3.65 3.49 3.37 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":256.9,"lastChange":1439.6,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":564,"firstChange":230.2,"lastChange":4296.4,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+-- judge8 chromium
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.59 | f30-f62 268ms | L 76px first 2% max 7% last 0.08px; R 76px first 2% max 7% last 0.08px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a region's clip is off its lane in 102 region-rows, up to 252.00 px (persistent f62); regions overlap in 14 unit-rows, up to 38.2 px (pend×seat#3 f42)
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.59 | f127-f159 267ms | L 76px first 1.4% max 8% last 0.09px; R 76px first 1.4% max 8% last 0.1px | op60 0.25 | out 0px | first row: full leaving 0.00 px | FAIL: a region's clip is off its lane in 102 region-rows, up to 252.00 px (persistent f127); regions overlap in 10 unit-rows, up to 22.5 px (persistent×seat#0 f135)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f26-f58 267ms | L 74px first 1.4% max 7.1% last 0.09px; R 74px first 1.4% max 7.1% last 0.1px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a region's clip is off its lane in 68 region-rows, up to 202.00 px (pend f58); regions overlap in 12 unit-rows, up to 39.2 px (pend×seat#3 f38)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f124-f156 267ms | L 25px first 1.4% max 7.4% last 0.03px; R 25px first 1.4% max 7.4% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f206-f238 267ms | L 25px first 1.4% max 7% last 0.03px; R 25px first 1.4% max 7% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: a region's clip is off its lane in 64 region-rows, up to 201.97 px (pend f237); regions overlap in 11 unit-rows, up to 15.0 px (pend×seat#3 f206)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f291-f323 267ms | L 74px first 1.2% max 7.9% last 0.09px; R 74px first 1.2% max 7.9% last 0.1px | op60 0.25 | out 0px | first row: full leaving 0.00 px | FAIL: a region's clip is off its lane in 68 region-rows, up to 202.00 px (pend f291); regions overlap in 5 unit-rows, up to 21.3 px (pend×seat#3 f299)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f399-f431 267ms | L 23px first 1.4% max 7% last 0.03px; R 23px first 1.4% max 7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 3.59/3.47 | f482-f514 267ms | L 23px first 1.4% max 7% last 0.03px; R 23px first 1.4% max 7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | FAIL: a region's clip is off its lane in 64 region-rows, up to 53.97 px (pend f513)
+-- judge8 webkit
+== done 2026-12-20 15:54:23

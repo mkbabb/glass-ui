@@ -1,0 +1,1 @@
+node m10/level10.mjs 5592 m13m-plant-s3-moresel --engine chromium | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>{const o=JSON.parse(s);for(const r of o.rows)console.log(r.id,"want",r.want,"level",r.level,r.ok?"ok":"FAIL");console.log("level10:",JSON.stringify(o.summary))})'

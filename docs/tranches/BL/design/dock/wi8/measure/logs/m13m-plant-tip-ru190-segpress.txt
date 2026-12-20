@@ -1,0 +1,34 @@
+== tip-ru190-segpress [chromium] page demo 2026-12-20 15:55:35 (load { 4.34 3.70 3.46 })
+-- chromium 15:55:36 (load { 4.34 3.70 3.46 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cells":6,"failing":4,"minText":4.18,"minIcon":2.45,"marks":4,"markFails":1,"minMark":1.244,"hoverReads":3,"hoverFails":1,"hoverNotes":3,"unsettledFails":0,"unsettledSteady":0,"notOpened":0,"minHover":1.052,"looseFails":0,"schemeMismatch":0}
+nav field dark rest (no dock folds): text Reports 4.18, icon svg 2.45
+nav field dark open Site: text Reports 4.18, icon svg 2.45
+nav field light open Site: mark Reports 1.244 < v11.0.2 1.369, hover Home against its ground 1.14 < v11.0.2 1.263
+dials field dark rest (no dock folds): text Lin 4.35
+dials field dark open Fund balance filters: text Lin 4.35
+plate nav field dark rest (no dock folds): 
+plate nav field dark open Site: Site 1.492 (spread 0)
+plate nav field light rest (no dock folds): 
+plate nav field light open Site: Site 1.304 (spread 0)
+plate dials field dark rest (no dock folds): 
+plate dials field dark open Fund balance filters: Fund balance filters 1.397 (spread 0)
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 60000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-story-stage] .glass-dock') to be visible[22m
+
+    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m9/ink9.mjs:241:21 {
+  log: [
+    "  - waiting for locator('[data-story-stage] .glass-dock') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+chromium rc=1
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 16:13:55
