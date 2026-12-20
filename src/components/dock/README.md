@@ -44,7 +44,7 @@ group or a `role="group"` frame in the run leaves it a plain scroll, with no car
 | Prop | Values | Default |
 | --- | --- | --- |
 | `orientation` | `horizontal`, `vertical` | `horizontal` |
-| `shape` | `pill`, `rounded`, `card` | `pill` |
+| `shape` | `pill`, `rounded`, `card` | `rounded` |
 | `collapse` | `"closed"`, `"open"`, `false` | `"closed"` |
 | `expandOn` | `hover`, `press` | `hover` |
 | `hoverIntent` | ms | `60` |
@@ -82,8 +82,11 @@ the persistent seats, or the plate around them, leaves the dock folded, so the f
 click acts on the seat; a move from there onto the face starts the wait. A dock whose
 folded face is its persistent seats (an empty summary) opens on a hover anywhere on it.
 
-A collapsible dock folds after one idle window, `DOCK_COLLAPSE_DELAY_MS` (6000 ms),
-once the pointer and focus have left it. Coming back within the wait cancels it. A
+A collapsible dock waits by what opened it before it folds. One a hover or a focus opened
+folds `DOCK_HOVER_LINGER_MS` (2400 ms) after the pointer and focus have left it. One a
+press opened, one mounted `"open"` and one `expand()` opened folds after the idle window,
+`DOCK_COLLAPSE_DELAY_MS` (6000 ms; `ControlsDock` 3000 ms), once the pointer and focus
+have left it: `--dock-linger` on the dock sets that window. Coming back within the wait cancels it. A
 pointer resting on the dock holds it open, and so does keyboard focus in it or in a menu
 or popover of its own. A press in the dock counts as the pointer resting there. A leave
 the pointer did not make starts no wait: when a page lays a view transition's picture
@@ -112,7 +115,13 @@ hover and focus are inert, and Escape, a press outside or focus leaving the dock
 it. Use it where a page carries many docks (one per figure). Under it, a dock open
 without a press folds on the idle window only where the window is armed: one window after
 mount for a dock mounted `"open"`, and a short grace and one window after the `release()`
-that lets its last hold go. `expand()` arms no window, and `keepOpen()` holds the dock open.
+that lets its last hold go. `expand()` arms the idle window, and `keepOpen()` holds the dock open.
+A dock with something beside it on its line in the page's flow keeps its folded box in its
+row and opens over the row from the edge it rests against, so nothing beside it moves while
+it opens or folds; it paints over its neighbours while open. A dock alone in its row,
+centred in its wrapper, fixed, or over the page grows as before. A host that lifts its own
+dock out of the row on `data-morphing` keeps its lift: the dock reads its row after it.
+
 `anchor` is a hook for your own CSS: a value other than `center` is written to the root as
 `data-anchor`, and that is all it does. It does not move the dock or change its morph.
 The morph grows from the edge your layout lays the dock at, because its origin is
@@ -223,7 +232,7 @@ fold runs the same frames backwards, and the capsule merges into the dock and hi
 the root's box is the pair's box, so you lay out one element. Under reduced motion each
 body's glass fades out where it stood and in where it stands, held at full strength
 wherever the glass covers the same place before and after, its tint and a static dock's
-veil easing across, the pair's shadow fades from its old outline to its new one, and the
+veil easing across, each plate's shadow going with its glass, and the
 capsule's seats fade in where they land and out where they stood. The capsule's seats
 are of the dock's face, as the run's are: a popover, a menu or a tooltip a capsule seat
 opened closes as the dock folds, and focus on a capsule seat, or inside what it opened,
@@ -243,8 +252,9 @@ not the dock's to close: hold the dock open while it is up (`keepOpen()` on its 
   opens and out as it folds. A `border` or `border-color` on `.dock-plate` overrides
   that fade, and the seam shows as a line at full strength from the first frame of an
   expand to the last frame of a fold.
-- The root casts one shadow for the pair, so a host's `box-shadow` goes on
-  `.glass-dock`.
+- Each plate casts the dock's one shadow, the dock's own and the capsule's, and the root
+  casts none, so no shadow is drawn around the room the glass sheds. A host's shadow goes on
+  `--shadow-dock-override` on the dock, which both plates read, not on `.glass-dock`.
 - Where the pair sits is your CSS. Centred, the folded dock and the open pair share one
   centre and the capsule rides the pair's trailing edge out, with no width reserved for
   the open pair.
@@ -258,7 +268,11 @@ A dock rests on a finite corner, `--radius-card`, folded and open (`shape="round
 default); `shape="card"` rests on `--dock-card-radius` the same way. `shape="pill"` rests as a
 capsule: its corner is half its cross extent in every posture and through the morph,
 bounded by `--radius-dock` (the stadium), and a host sets `--radius-dock: 1rem` for the bar
-corner. Each persistent region keeps `--dock-layer-gap` toward the run, in both
+corner. A seat follows the dock's corner across its padding, never under the control corner
+(`--radius-md`): the dock's corner less `--dock-padding-block`, 8 px in a 16 px rounded dock
+at the comfortable padding, a circle in a pill. A Select trigger, a segmented control and a
+trigger seated in a dock take the same corner, and `--dock-control-radius` on the dock sets
+it for all of them. Each persistent region keeps `--dock-layer-gap` toward the run, in both
 orientations. A host may read `--dock-expand-t` (0 folded, 1 open) for paint, never to size,
 scale, place or offset the dock's own box or its regions: the dock draws those.
 
@@ -273,6 +287,15 @@ scale, place or offset the dock's own box or its regions: the dock draws those.
   the dock spring; a control inside its own scrolling strip keeps its own selected fill,
   and a composite that is not a declared seat, such as `PagerDots`, keeps its own
   marker on its current item.
+- What is current in a dock (an `aria-current` seat or tab, an `active` one, the run's
+  plate, a segmented control's selected segment) shows by a 1 px inset edge in the dock's
+  ink beside its fill, at 3:1 against the dock and a hovered neighbour: 72 % of the ink in
+  light, 76 % in dark. A hover, a trigger whose menu is open and a seat given `aria-pressed`
+  alone draw none. `--dock-active-shadow` on the dock replaces the edge, and `none` takes it
+  off. A seat's fills, ink and edge fade on the control clock, `--duration-control`
+  (120 ms).
+- Every dock casts one shadow from its glass. Flatten a dock that sits in the page with
+  `--shadow-dock-override: 0 0 0 transparent` on it; `none` would drop the dock's rims too.
 - A `ScrollProgressRim edge="border"` in the `persistent` slot draws progress on the
   dock's own border, at the plate's border width and corner.
 - A press on a persistent seat is the seat's own act: it never expands the dock, by any

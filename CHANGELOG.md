@@ -31,6 +31,37 @@ These defaults change how a page looks or answers without you doing anything:
   fills the tab's whole box, as a mouse's does.
 - **A dock seat passed `as="a"`** keeps its anchor host and takes no `type`; a seat with
   no `as` stays a `button` with `type="button"`.
+- **What is current in a dock shows by an edge.** An `aria-current` seat or tab, an `active`
+  one, a navigation run's plate and a segmented control's selected segment draw a 1 px inset
+  edge in the dock's ink beside their fill (72 % of it in light, 76 % in dark), at 3:1
+  against the dock and a hovered neighbour. A hover, a trigger whose menu is open and a seat
+  with `aria-pressed` alone draw none. `--dock-active-shadow` replaces it, and `none` takes it
+  off; it no longer has a declared default. A segmented control in a dock draws that edge in
+  place of 11.3.1's, and no recess.
+- **A dock's seats follow its corner.** A seat's corner is the dock's less its block padding,
+  never under `--radius-md`: rounded squares in a rounded or card dock, circles in a pill. A
+  Select trigger, a segmented control and a trigger seated in a dock take the same corner.
+  `--dock-control-radius` still sets it.
+- **Hovers in a dock fade in 120 ms**, the control clock, where they took 200.
+- **How long a dock waits depends on what opened it.** A dock a hover or a focus opened folds
+  2.4 s after the pointer and focus leave it (`DOCK_HOVER_LINGER_MS`); one a press opened,
+  one mounted open and one `expand()` opened keep the six-second idle window (three for
+  `ControlsDock`). `expand()` now arms that window: a dock it opened with no pointer on it
+  used never to fold.
+- **A dock in a row opens over it.** A dock with something beside it on its line keeps its
+  folded box in the row and opens over its neighbours from the edge it rests against, so
+  nothing beside it moves. A dock alone in its row, centred, fixed or over the page grows as
+  before.
+- **Each plate casts the dock's shadow.** A dock with a capsule casts from its two plates and
+  no longer from its root, which drew a pale band beside the glass where the run sheds. Put
+  a host shadow on `--shadow-dock-override`, not on `.glass-dock`; flatten a dock with
+  `--shadow-dock-override: 0 0 0 transparent`, never `none`, which drops its rims.
+- **A run that mounts folded marks its current page when it opens.**
+- **Seats removed from an open dock fade before the rest close up** when the kept seats would
+  pass over them, so no icon is drawn across a leaving one.
+- **A press just after the press that opened a capsule dock** no longer lands on a capsule
+  seat that has not appeared yet, whatever opened the dock.
+- **Under forced colours the dock is opaque** with every other surface.
 
 ### Dark mode
 

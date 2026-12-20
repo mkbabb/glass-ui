@@ -698,7 +698,7 @@
 
        `from` IS A LENGTH: half the plate's cross extent, `--dock-cross / 2`, from the
        density tokens the plate is laid out by (`--dock-plate-cross-px` is
-       an output the carrier writes on the root, read by no rule of glass). Never a percentage: a percentage radius resolves
+       an output the carrier writes on the root). Never a percentage: a percentage radius resolves
        per axis, so on a 188x60 plate `50%` is a 94x30 px ellipse inside the ring. Never
        a length larger than the half extent either: `from: 9999px` is pinned by the
        half-box clamp until t≈0.999 (t=0.999 still reads 25.98px), an animation that
