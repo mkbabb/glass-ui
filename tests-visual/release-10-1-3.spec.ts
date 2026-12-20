@@ -33,6 +33,9 @@ type W = {
 type Box = { left: number; right: number; top: number; bottom: number };
 type Frame = {
     morphing: boolean;
+    /** The frame's time from the recording's start, and the root's box (RU-276). */
+    t: number;
+    root: Box;
     dock: Box;
     edit: Box;
     summary: Box;
@@ -109,6 +112,8 @@ async function record(page: Page, ms: number): Promise<void> {
             const tick = () => {
                 w.__frames.push({
                     morphing: dock.hasAttribute("data-morphing"),
+                    t: performance.now() - t0,
+                    root: box(dock),
                     dock: box(plate),
                     edit: box(edit),
                     summary: box(summary),
@@ -502,31 +507,42 @@ for (const anchor of ["right", "left", "bottom"] as const) {
     });
 }
 
-// D-3: under `prefers-reduced-motion: reduce` the morph jumps (useDockSpring): no frame
-// paints a box between the two rests. `reducedMotion` is a context option, not a test
-// option: `test.use({ reducedMotion })` is ignored without a word and the page reads
-// no-preference, which is how critique-1 saw a 530 ms morph. Under a real reduce the
-// morph jumps on 10.1.2 and on 10.1.3; the cell guards that.
+// D-3: under `prefers-reduced-motion: reduce` nothing travels on the dock spring. Restated by the
+// dock redesign (RU-276, RU-278): the root's box lands in its new size at once, and the glass
+// eases to it over the reduced clock while the faces fade, so the plate's frames between the
+// two rests all fall within 150 ms and one frame of its first move. `reducedMotion` is a
+// context option, not a test option: `test.use({ reducedMotion })` is ignored without a word
+// and the page reads no-preference, which is how critique-1 saw a 530 ms morph.
 test.describe("10.1.3 · 390 · reduced motion", () => {
     test.use({ viewport: { width: 390, height: 844 }, contextOptions: { reducedMotion: "reduce" } });
-    test("D-3 · under reduced motion the expand jumps to its rest", async ({ page }) => {
+    test("D-3 · under reduced motion the expand's box lands at once and its glass eases on the reduced clock", async ({ page }) => {
         await open(page, "right");
         expect(
             await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches),
             "the page reads reduce",
         ).toBe(true);
         const rest = await rect(page, PLATE);
+        const restRoot = await rect(page, ".glass-dock");
         const { x, y } = mid(await rect(page, SUMMARY));
         await record(page, 900);
         await page.mouse.move(x, y);
         await page.waitForTimeout(1000);
         const all = await frames(page);
         const settled = await rect(page, PLATE);
+        const settledRoot = await rect(page, ".glass-dock");
         expect(boxDistance(rest, settled), "the hover expanded the dock").toBeGreaterThan(10);
+        const rootBetween = all.filter(
+            (f) => boxDistance(f.root, restRoot) > 0.5 && boxDistance(f.root, settledRoot) > 0.5,
+        );
+        expect(rootBetween.length, "frames whose root box lies between its two rests").toBe(0);
+        const gaps = all.slice(1).map((f, i) => f.t - all[i]!.t).sort((a, b) => a - b);
+        const frame = gaps[gaps.length >> 1] ?? 17;
+        const first = all.findIndex((f) => boxDistance(f.dock, rest) > 0.5);
         const between = all.filter(
             (f) => boxDistance(f.dock, rest) > 0.5 && boxDistance(f.dock, settled) > 0.5,
         );
-        expect(between.length, "frames that paint a box between the two rests").toBe(0);
+        const span = between.length ? between.at(-1)!.t - all[first]!.t : 0;
+        expect(span, `the glass eases between the rests for ${span.toFixed(1)} ms (frame ${frame.toFixed(1)} ms)`).toBeLessThanOrEqual(150 + frame);
     });
 });
 
