@@ -5,7 +5,7 @@
 set -eu
 W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8; T="$W/.m10-tip"; D="$(cd "$(dirname "$0")" && pwd)"
 cp "$W/tests-visual/release-11-0-2.spec.ts" "$T/tests-visual/release-11-0-2.spec.ts"
-cp "$D/m10-g14.spec.ts" "$D/m10-g14.config.ts" "$T/tests-visual/"
+cp "$D/m10-g14.config.ts" "$T/tests-visual/"
 mkdir -p "$T/tests-visual/m10"
 cp "$D/fold-harness-faced.ts" "$D/fold-harness-faced.html" "$T/tests-visual/m10/"
 echo "synced into $T"

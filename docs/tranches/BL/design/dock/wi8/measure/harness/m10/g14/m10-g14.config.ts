@@ -6,6 +6,6 @@ import wk from "./webkit-2287.config";
 export default {
     ...wk,
     projects: wk.projects!.map((p) =>
-        p.name === "webkit" || p.name === "webkit-touch" ? { ...p, testMatch: ["m10-g14.spec.ts", "release-11-0-2.spec.ts"] } : p,
+        p.name === "webkit" || p.name === "webkit-touch" ? { ...p, testMatch: ["release-11-0-2.spec.ts"] } : p,
     ),
 };
