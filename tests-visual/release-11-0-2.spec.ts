@@ -1352,9 +1352,14 @@ async function plateCorners(page: Page, seat: ReturnType<Page["locator"]>, groun
             clip: cs.backgroundClip, radius: parseFloat(cs.borderTopLeftRadius),
         };
     });
-    const png = await page.screenshot({ clip: { x: geo.x, y: geo.y, width: geo.w, height: geo.h }, scale: "css" });
+    // A crop on whole pixels around the box (a fractional clip resamples its edge pixels), each
+    // corner then read from the box's own edge inside it (RU-351).
+    const x0 = Math.floor(geo.x);
+    const y0 = Math.floor(geo.y);
+    const png = await page.screenshot({ clip: { x: x0, y: y0, width: Math.ceil(geo.x + geo.w) - x0, height: Math.ceil(geo.y + geo.h) - y0 }, scale: "css" });
+    const at = { ox: Math.round(geo.x - x0), oy: Math.round(geo.y - y0), bw: Math.round(geo.w), bh: Math.round(geo.h) };
     return page.evaluate(
-        async ({ b64, ground, geo }) => {
+        async ({ b64, ground, geo, at }) => {
             const img = new Image();
             img.src = `data:image/png;base64,${b64}`;
             await img.decode();
@@ -1367,7 +1372,7 @@ async function plateCorners(page: Page, seat: ReturnType<Page["locator"]>, groun
             const inset = geo.clip === "content-box";
             const pi = inset ? Math.round(geo.pi) : 0;
             const pb = inset ? Math.round(geo.pb) : 0;
-            const L = pi, T = pb, W = c.width - 2 * pi, H = c.height - 2 * pb;
+            const L = at.ox + pi, T = at.oy + pb, W = at.bw - 2 * pi, H = at.bh - 2 * pb;
             const px = (x: number, y: number) => {
                 const i = (y * c.width + x) * 4;
                 return [d[i]!, d[i + 1]!, d[i + 2]!];
@@ -1392,7 +1397,7 @@ async function plateCorners(page: Page, seat: ReturnType<Page["locator"]>, groun
             const used = (r: number) => Math.max(0, Math.min(r, geo.h / 2, geo.w / 2) - pi) * Math.max(0, Math.min(r, geo.h / 2, geo.w / 2) - pb) * k;
             return { geo, span, areas, measured: areas.reduce((a, b) => a + b, 0) / 4, expected: used(geo.h / 2), flat: used(geo.radius) };
         },
-        { b64: png.toString("base64"), ground, geo },
+        { b64: png.toString("base64"), ground, geo, at },
     );
 }
 

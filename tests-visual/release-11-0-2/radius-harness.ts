@@ -31,7 +31,9 @@ const trigger = (label: string, kind: string, active = false) =>
 createApp({
     setup: () => () =>
         h("div", { style: "position:fixed;inset-inline:0;bottom:24px;display:flex;justify-content:center" }, [
-            h(GlassDock, { backdropMode: "static", collapse: false, class: "radius-dock" }, {
+            // A pill dock: its seats are circles, half their block size (since the dock redesign a dock
+            // that names no shape rests on the card's corner and its seats follow that corner, RU-342).
+            h(GlassDock, { shape: "pill", backdropMode: "static", collapse: false, class: "radius-dock" }, {
                 default: () => [
                     trigger("Home", "trigger"),
                     trigger("Paper", "trigger-active", true),
