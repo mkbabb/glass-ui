@@ -395,9 +395,9 @@ its own entry below:
     back): the browser reverses a transition at the speed it went, so that glide ends
     sooner.
   - **A value written during or after a long task** (a click handler that writes and then
-    works, a reset that re-renders a dashboard) starts its glide no more than a frame before
-    the write, so it glides from where the thumb was rather than landing most of the way
-    there.
+    works, a reset that re-renders a dashboard) starts its glide no more than 1000/60 ms
+    before the write (a frame at 60 Hz, two at 120), so it glides from where the thumb was
+    rather than landing most of the way there.
   - **A value equal to the one shown** isn't a write, so a page that re-renders a stepped
     clock every frame starts a glide only when the step changes. A change your page makes
     to its own array in place is a write.
