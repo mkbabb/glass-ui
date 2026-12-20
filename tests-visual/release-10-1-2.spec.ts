@@ -341,6 +341,8 @@ interface Frame {
     size: number;
     /** W-I.8 RU-112: the plate's painted extent on the dock's axis in this frame. */
     plate: number;
+    /** RU-281 (i): what the glass sheds of the root at its start and its end, on the axis. */
+    shed: [number, number];
     scroll: number;
     client: number;
 }
@@ -354,7 +356,7 @@ interface Frame {
  * the travel's own largest step, and it lands on the root's rest within 0.5 px. A stale
  * target shows as the snap at the landing (O-101a's round-1 cure: 586 px).
  */
-function plateLanding(seq: Frame[]): { travel: number; landing: number; plate: number; size: number } {
+function plateLanding(seq: Frame[]): { travel: number; landing: number; plate: number; size: number; shed: [number, number] } {
     const rest = seq[seq.length - 1]!;
     const after = seq.slice(Math.max(0, seq.findIndex((f) => f.changed)));
     let travel = 0;
@@ -364,13 +366,18 @@ function plateLanding(seq: Frame[]): { travel: number; landing: number; plate: n
         if (after[i - 1]!.morphing && after[i]!.morphing) travel = Math.max(travel, step);
         else if (after[i - 1]!.morphing) landing = Math.max(landing, step);
     }
-    return { travel, landing, plate: rest.plate, size: rest.size };
+    return { travel, landing, plate: rest.plate, size: rest.size, shed: rest.shed };
 }
 
 function expectPlateLanding(seq: Frame[]): void {
     const r = plateLanding(seq);
     expect.soft(r.landing, `the plate lands by a step of ${r.landing.toFixed(1)} px, the travel's largest ${r.travel.toFixed(1)} px`).toBeLessThanOrEqual(r.travel + 0.5);
-    expect.soft(Math.abs(r.plate - r.size), `the plate rests at ${r.plate} px, the root at ${r.size} px`).toBeLessThanOrEqual(0.5);
+    // RU-281 (i): the root keeps the host's room and the glass sheds the leftover, half at each
+    // outer end, so the plate rests at the root less the shed, equal at both ends.
+    const [a, b] = r.shed;
+    expect.soft(Math.min(a, b), `the plate rests inside the root (shed ${a.toFixed(1)}/${b.toFixed(1)} px)`).toBeGreaterThanOrEqual(-0.5);
+    expect.soft(Math.abs(a - b), `the plate rests at ${r.plate} px, the root at ${r.size} px, the shed ${a.toFixed(1)}/${b.toFixed(1)} px`).toBeLessThanOrEqual(0.5);
+    expect.soft(Math.abs(r.plate + a + b - r.size), `the plate is the root less the shed`).toBeLessThanOrEqual(0.5);
 }
 
 type Axis = "horizontal" | "vertical";
@@ -431,6 +438,7 @@ async function driveStaleEndpoint(
                 const el = document.querySelector<HTMLElement>(".glass-dock")!;
                 const root = document.documentElement;
                 const pb = el.querySelector(".dock-plate")!.getBoundingClientRect();
+                const rb = el.getBoundingClientRect();
                 w.__frames.push({
                     morphing: el.hasAttribute("data-morphing"),
                     expanded: el.classList.contains("expanded"),
@@ -440,6 +448,7 @@ async function driveStaleEndpoint(
                     // travel, and the box that travels is the plate.
                     size: vertical ? el.offsetHeight : el.offsetWidth,
                     plate: vertical ? pb.height : pb.width,
+                    shed: vertical ? [pb.top - rb.top, rb.bottom - pb.bottom] : [pb.left - rb.left, rb.right - pb.right],
                     scroll: vertical ? root.scrollHeight : root.scrollWidth,
                     client: vertical ? root.clientHeight : root.clientWidth,
                 });
