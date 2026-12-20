@@ -183,6 +183,7 @@ const PRESS = [
     "pointercancel",
     "click",
     "dblclick",
+    "contextmenu",
 ];
 
 /** Focus as a press at a point does: the nearest element under it that takes focus, or none.
@@ -204,17 +205,26 @@ function focusAt(el: Element | null, x: number, y: number): void {
 
 /** While the engine takes the old picture (a frame or so, longer on a slow device or while the
  *  page's own work on the turn runs) it gives every press to `<html>`. A press that begins then
- *  is held, and given whole to the control under it once the page is live: its down, the focus
- *  the down moves, its up and its click, in order. The click of a press still held as the page
- *  goes live comes to `<html>` too, and follows. */
+ *  is held, and given whole once the page is live, as the engine would have sent it: its down
+ *  to the element under it, found through open shadow roots, with the focus the down moves;
+ *  its up to the element under the up; its click to the nearest element that holds both; a
+ *  right press's context menu with it. The click of a press still held as the page goes live
+ *  comes to `<html>` too, and follows. A control inside an iframe cannot be reached from the
+ *  page, so a press on one in that frame is lost. */
 function handOn(live: Promise<unknown>): void {
     const root = document.documentElement;
     const held: MouseEvent[] = [];
     let open = true;
     let begun = false;
     const stop = () => PRESS.forEach((k) => removeEventListener(k, take, true));
+    let down: Element | null = null;
     const give = (e: MouseEvent): [Element, boolean] => {
-        const to = document.elementFromPoint(e.clientX, e.clientY) ?? root;
+        let to: Element = document.elementFromPoint(e.clientX, e.clientY) ?? root;
+        for (let inner; (inner = to.shadowRoot?.elementFromPoint(e.clientX, e.clientY)) && inner !== to; )
+            to = inner;
+        if (e.type === "pointerdown") down = to;
+        else if (down && e.type.endsWith("click"))
+            while (to !== root && !to.contains(down)) to = to.parentElement ?? root;
         return [to, to.dispatchEvent(new (e.constructor as typeof MouseEvent)(e.type, e))];
     };
     function take(e: Event): void {
@@ -227,7 +237,7 @@ function handOn(live: Promise<unknown>): void {
         begun = true;
         m.stopImmediatePropagation();
         // Focus moves once, when the press is given.
-        if (m.type === "mousedown") m.preventDefault();
+        if (m.type === "mousedown" || m.type === "contextmenu") m.preventDefault();
         if (open) held.push(m);
         else give(m);
     }

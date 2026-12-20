@@ -60,14 +60,18 @@ These defaults change how a page looks or answers without you doing anything:
   the picture fades.
 - **A press as the turn starts.** For the frame or so in which the browser takes the picture
   (longer on a slow device, or while your own code in the same task runs), Chromium sends
-  every press to `<html>`. Glass holds such a press and gives it to the control under it as
-  the page goes live, a frame or so late: its `pointerdown` and `mousedown`, the focus a press
-  moves (with the caret under the pointer in a text field, and a focus ring only where a press
-  shows one), its `pointerup`, `mouseup` and `click`. So a menu or tab that opens on its down
-  opens, and a field takes focus and typing. These events are dispatched by script, so
+  every press to `<html>`. Glass holds such a press and gives it on as the page goes live, a
+  frame or so late, where the browser would have sent it: its `pointerdown` and `mousedown` to
+  the element under it, inside an open shadow root too, with the focus a press moves (with the
+  caret under the pointer in a text field, and a focus ring only where a press shows one); its
+  `pointerup` and `mouseup` where it lifts; its `click` to the nearest element that holds both,
+  so a press dragged off a control clicks neither it nor what it was dragged onto; and a right
+  press with its `contextmenu`, so a page's own menu opens. So a menu or tab that opens on its
+  down opens, and a field takes focus and typing. These events are dispatched by script, so
   `isTrusted` is false on them, and the browser's own action on a down does not run for them:
   a native `<select>` does not open its list, a native range input does not follow the
-  pointer, and a drag does not select text. A click's action does run: a link, a checkbox, a
+  pointer, and a drag does not select text. A control inside an iframe gets nothing, since a
+  page cannot send a press into a frame. A click's action does run: a link, a checkbox, a
   button. Where a browser sends the press to its control itself, as WebKit did in every test,
   nothing is held.
 - **Where the turn lands at once, or as a colour turn.** A write made inside a view
