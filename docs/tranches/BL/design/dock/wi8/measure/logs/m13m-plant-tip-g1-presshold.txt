@@ -1,0 +1,12 @@
+== tip-g1-presshold [chromium] page demo 2026-12-20 14:47:51 (load { 3.78 3.50 3.40 })
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 10ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+-- chromium 14:47:56 (load { 3.72 3.49 3.40 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"finger":{"how":"CDP touchStart/touchEnd","restsFolded":true,"opened":true,"foldedWhileHeld":false,"heldFoldAtMs":null,"foldAfterLiftMs":3027,"pass":true}}
+chromium rc=0
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 14:48:27

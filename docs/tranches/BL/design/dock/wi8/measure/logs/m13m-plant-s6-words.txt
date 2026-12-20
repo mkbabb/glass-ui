@@ -1,0 +1,14 @@
+== s6-words [chromium] page demo 2026-12-20 14:54:51 (load { 3.30 3.30 3.30 })
+OK   s6-words
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:54:57 (load { 4.05 3.47 3.36 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":229,"firstChange":377.9,"lastChange":1404.9,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 26.50 RED (seat#1 glyph over seat#2 glyph, row 50) [1374 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.33 | overlap 85 | whole {"row":228,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.33 px in the window's first row (seat#1 row 43); two seats overlap by 85.00 px (seat#1 over seat#2 row 43)
+== done 2026-12-20 14:55:06

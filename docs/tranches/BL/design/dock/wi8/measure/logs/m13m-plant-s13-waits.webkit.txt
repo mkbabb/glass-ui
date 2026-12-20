@@ -1,0 +1,19 @@
+== s13-waits [webkit] page demo 2026-12-20 14:38:47 (load { 3.26 3.61 3.44 })
+OK   s13-waits
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- webkit 14:38:54 (load { 3.32 3.62 3.45 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+waits hover: folds 6011 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> FAIL
+waits focus: folds 1 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame undefined ms) -> FAIL
+waits expand: folds null ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame null ms) -> FAIL
+waits ctl-hover: folds 3013 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> FAIL
+waits press: folds 6008 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> pass
+waits ctl-press: folds 3007 ms after its cause ends (the ruling's window 3000 to 3000 + 120 + one frame 10 ms) -> pass
+waits mount: folds 6002 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> pass
+webkit waits focus (DIV.dock-layer focused true): opened true, folds 6012.0 ms after its cause ends (window 2400 to 2400 + 120 + one frame 10.0) -> FAIL
+webkit waits expand: opened true, folds undefined ms after its cause ends (window 6000 to 6000 + 120 + one frame undefined) -> FAIL
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 14:40:18

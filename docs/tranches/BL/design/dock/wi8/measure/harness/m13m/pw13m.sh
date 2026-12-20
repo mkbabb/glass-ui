@@ -4,9 +4,9 @@
 # Playwright (workers 1, retries 0) against the tree's dev server (m13m/dev13m.sh, 5594, which reads src live), with
 # <state> `tip` or a plant of m13m/plant13m.py applied before and reverted after (also on exit). A test that ended on its
 # own timeout is read once more alone (RU-167) and the re-read counts. Out: logs/m10-pw/<label>.<state>.<engine>.{log,json}
-# (and .reread.*); the tree is checked equal to its ref after. PW_GREP (env) narrows the run to the tests it matches.
+# (and .reread.*); the tree is checked equal to its ref after. PW_TREE (env) names another tree (its ref in <tree>/.ref). PW_GREP (env) narrows the run to the tests it matches.
 set -u; export PYTHONDONTWRITEBYTECODE=1
-H="$(cd "$(dirname "$0")/.." && pwd)"; L="$H/../logs"; T=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree
+H="$(cd "$(dirname "$0")/.." && pwd)"; L="$H/../logs"; T="${PW_TREE:-/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree}"
 LAB="$1"; ST="$2"; EN="$3"; CFG="$4"; PR="$5"; shift 5; SITES=("$@")
 mkdir -p "$L/m10-pw"; out="$L/m10-pw/$LAB.$ST.$EN"
 revert() { [ "$ST" != tip ] && python3 -I "$H/m13m/plant13m.py" "$T" "$ST" revert >> "$out.log" 2>&1; return 0; }
@@ -26,6 +26,6 @@ if [ -s "$out.json" ]; then
   fi
 fi
 revert; trap - EXIT
-CLEAN_REF="$(cat "$T/.s13-ref")" python3 -I "$H/pm/clean.py" "$T" >> "$out.log" 2>&1 || { echo "TREE NOT CLEAN" >> "$out.log"; exit 3; }
+CLEAN_REF="$(cat "$T/.s13-ref" 2>/dev/null || cat "$T/.ref")" python3 -I "$H/pm/clean.py" "$T" >> "$out.log" 2>&1 || { echo "TREE NOT CLEAN" >> "$out.log"; exit 3; }
 grep -E "^\s+[0-9]+ (passed|failed|skipped|flaky|did not run)" "$out.log" | sed 's/^/  /'
 exit 0

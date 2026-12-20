@@ -1,0 +1,17 @@
+== g6-flow [chromium] page demo 2026-12-20 14:56:52 (load { 4.92 3.93 3.54 })
+OK   g6-flow
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:56:58 (load { 4.69 3.90 3.54 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":1212,"firstChange":239.4,"lastChange":9419.9,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.chromium.390-fine-light.rows.json","strips":[],"frames":1212,"firstChange":252.6,"lastChange":9438,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":397,"firstChange":94.4,"lastChange":468.8,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+FAIL p3-hover-fine.wi8.chromium.1440-fine-light.rows.json: rows 1059, largest box change 24.03 px (seat#1 row 1013), folded rows 0
+FAIL p4-hover-390.wi8.chromium.390-fine-light.rows.json: rows 1059, largest box change 24.03 px (seat#1 row 1013), folded rows 0
+pass p4-hover-key.wi8.chromium.1440-fine-light.rows.json: rows 293, largest box change 0.00 px (-), folded rows 0
+== done 2026-12-20 14:57:36

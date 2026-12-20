@@ -1,0 +1,14 @@
+== tip-g1-lift [chromium] page demo 2026-12-20 14:49:09 (load { 2.89 3.31 3.33 })
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 10ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+-- chromium 14:49:14 (load { 3.14 3.35 3.35 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":6026,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false},"events":[[842,"pointerdown","touch"],[842,"pointerup","touch"],[842,"touchend",""],[843,"focusin",""],[843,"click","touch"],[1762,"pointerdown","touch"],[10768,"pointerup","touch"],[10768,"touchend",""],[10770,"focusin",""],[10771,"click","touch"],[16794,"focusin",""]],"tDown":1759,"tUp":10766}}
+{"tapseat":{"foldAfterSeatTapMs":6020,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6018},"hOutside":{"opened":true,"foldAfterTapOutsideMs":8}}}
+chromium rc=0
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 14:50:15

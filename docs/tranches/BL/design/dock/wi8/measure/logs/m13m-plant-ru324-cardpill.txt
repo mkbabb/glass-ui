@@ -1,0 +1,16 @@
+== ru324-cardpill [chromium] page demo 2026-12-20 14:22:40 (load { 3.20 3.21 3.27 })
+OK   ru324-cardpill
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:22:46 (load { 3.27 3.23 3.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+corners w-rounded (shape-rounded): over 267 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-card (shape-card): over 265 frames of an open and a fold the used corner is at most 8 px off its token (open +0 ms folded used 16.00 want 24.00 (56x56)); at rest open 24 (token 24), folded 16 (token 24) -> FAIL
+corners w-pill (shape-rounded): over 265 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-vert (shape-rounded): over 265 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-rounded --radius-card: 12px (shape-rounded): over 265 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 12 (token 12), folded 12 (token 12) -> pass
+corners w-pill --radius-dock: 1rem (shape-rounded): over 264 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 14:23:19

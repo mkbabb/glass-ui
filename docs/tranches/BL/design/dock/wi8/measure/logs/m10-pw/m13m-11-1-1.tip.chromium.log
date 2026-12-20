@@ -1,0 +1,715 @@
+== m13m-11-1-1 [tip] chromium release-11-1-1.config.ts chromium-phone,chromium-desktop  2026-12-20 08:54:05 load { 8.08 6.00 5.35 }
+
+Running 294 tests using 1 worker
+
+  ✓    1 [chromium-phone] › tests-visual/release-11-1-1-controls.spec.ts:24:5 › round · a compact SegmentedTabs strip is round-ended on touch (1.8s)
+  ✓    2 [chromium-phone] › tests-visual/release-11-1-1-controls.spec.ts:24:5 › round · a wide SegmentedTabs strip is round-ended on touch (537ms)
+  ✓    3 [chromium-phone] › tests-visual/release-11-1-1-controls.spec.ts:48:1 › weight · selecting a word-labelled ToggleGroupItem moves no item box (1.4s)
+  ✓    4 [chromium-phone] › tests-visual/release-11-1-1-controls.spec.ts:71:1 › lift · a scale-on-hover element lifts under a hovering mouse and returns to rest after a tap (1.4s)
+  ✓    5 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:133:1 › site · a site's own opacity fade keeps its clock under reduced motion (2.1s)
+  ✓    6 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Popover appears and leaves on a fade (2.8s)
+  ✓    7 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a DropdownMenu appears and leaves on a fade (2.6s)
+  ✓    8 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a dock Select appears and leaves on a fade (2.6s)
+  ✓    9 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a plain Select appears and leaves on a fade (2.6s)
+  -   10 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Tooltip appears and leaves on a fade
+  ✘   11 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade (2.6s)
+  ✘   12 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet right appears and leaves on a fade (4.4s)
+  ✘   13 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet bottom appears and leaves on a fade (4.4s)
+  ✘   14 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade (4.4s)
+  ✓   15 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Toast appears and leaves on a fade (4.4s)
+  ✓   16 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Collapsible appears and leaves on a fade (2.6s)
+  ✓   17 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Accordion appears and leaves on a fade (2.6s)
+  ✓   18 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a ExpandableContainer appears and leaves on a fade (2.6s)
+  ✓   19 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:286:1 › fold · a dock unfolds and folds by cross-fading its faces, its box landing at once (2.8s)
+  ✘   20 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:305:1 › mark · a run's selected plate moves to a new seat by a cross-fade (1.7s)
+  ✓   21 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (16.3s)
+  ✓   22 [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion (593ms)
+  ✓   23 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · pick (2.2s)
+  ✓   24 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · pick (2.2s)
+  ✓   25 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · outside (2.2s)
+  ✓   26 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · outside (2.2s)
+  ✓   27 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · escape (2.2s)
+  ✓   28 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · escape (2.2s)
+  ✓   29 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · trigger (2.2s)
+  ✓   30 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · trigger (2.2s)
+  ✓   31 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · current (2.2s)
+  -   32 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · current
+  ✓   33 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (1.9s)
+  ✓   34 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (1.9s)
+  ✓   35 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:250:5 › glass · a phone Select is solid under reduced transparency (1.2s)
+  ✓   36 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (1.9s)
+  ✓   37 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓   38 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:250:5 › glass · a phone dock DropdownMenu is solid under reduced transparency (1.2s)
+  ✓   39 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Select leaves on the exit curve, shorter than it entered (3.2s)
+  ✓   40 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · DropdownMenu leaves on the exit curve, shorter than it entered (3.2s)
+  ✓   41 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Popover leaves on the exit curve, shorter than it entered (3.2s)
+  -   42 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Tooltip leaves on the exit curve, shorter than it entered
+  ✓   43 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Dialog leaves on the exit curve, shorter than it entered (3.2s)
+  ✘   44 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered (3.2s)
+  ✓   45 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet bottom leaves on the exit curve, shorter than it entered (5.1s)
+  ✓   46 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:448:5 › exit · a Popover enters and leaves on opacity and its slide alone (2.2s)
+  -   47 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:448:5 › exit · a Tooltip leaves on opacity and its slide alone
+  ✓   48 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:506:5 › routes · a detented Sheet leaves whole by escape (3.4s)
+  ✓   49 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:506:5 › routes · a detented Sheet leaves whole by outside (3.4s)
+  ✓   50 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:532:1 › routes · a detented Sheet dragged off leaves from where the drag left it (3.8s)
+  ✓   51 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by pick (3.8s)
+  ✓   52 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by escape (3.1s)
+  ✓   53 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by outside (3.1s)
+  ✓   54 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open Select's trigger closes it once (2.3s)
+  ✓   55 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open DropdownMenu's trigger closes it once (2.3s)
+  ✓   56 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open Popover's trigger closes it once (2.3s)
+  ✘   57 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:752:1 › sheet · a detented Sheet rises into place at its rung's size (2.2m)
+  ✘   58 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it (6.9s)
+  ✓   59 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at rest springs on from where the finger left it (6.9s)
+  ✘   60 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (4.5s)
+  ✓   61 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is (4.9s)
+  ✓   62 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is (4.0s)
+  ✓   63 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (3.0s)
+  ✓   64 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Popover closed while it opens turns from where it is (2.1s)
+  ✓   65 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Popover reopened while it closes turns from where it is (3.0s)
+  ✓   66 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Toast closed while it opens turns from where it is (3.9s)
+  -   67 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Tooltip closed while it opens turns from where it is
+  -   68 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Tooltip reopened while it closes turns from where it is
+  ✓   69 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1234:1 › reverse · a disclosure reopened while it closes finishes its reopen (4.9s)
+  ✓   70 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is (3.1s)
+  ✓   71 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is (3.1s)
+  ✓   72 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (3.1s)
+  ✓   73 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1294:1 › reverse · a press on the page while a sheet leaves reaches the page (2.2s)
+  ✓   74 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1382:1 › tooltip · a hint keeps its size as it comes and goes (2.1s)
+  -   75 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1415:1 › tooltip · a Tooltip enters on a tween
+  -   76 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, incoming
+  -   77 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, outgoing
+  ✓   78 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1525:1 › expand · an ExpandableContainer enters on a tween (3.6s)
+  ✓   79 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by exit (4.6s)
+  ✓   80 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by escape (4.5s)
+  ✓   81 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by open (4.5s)
+  ✓   82 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1563:1 › expand · an ExpandableContainer closed while it enters turns from where it is (3.7s)
+  ✓   83 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1580:1 › expand · an ExpandableContainer reopened while it leaves turns from where it is (4.6s)
+  ✓   84 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1596:1 › expand · Escape is live from the entrance's first frame (1.3s)
+  ✓   85 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Dialog says once that its leave has finished, after its last seen frame (2.7s)
+  ✓   86 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Dialog closed and reopened mid-exit says nothing (2.5s)
+  ✓   87 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Sheet says once that its leave has finished, after its last seen frame (2.6s)
+  ✓   88 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Sheet closed and reopened mid-exit says nothing (2.5s)
+  ✓   89 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Popover says once that its leave has finished, after its last seen frame (2.7s)
+  ✓   90 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Popover closed and reopened mid-exit says nothing (2.4s)
+  ✓   91 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a DropdownMenu says once that its leave has finished, after its last seen frame (2.7s)
+  ✓   92 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a DropdownMenu closed and reopened mid-exit says nothing (2.4s)
+  ✓   93 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Select says once that its leave has finished, after its last seen frame (2.7s)
+  ✓   94 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Select closed and reopened mid-exit says nothing (2.5s)
+  -   95 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame
+  -   96 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Tooltip closed and reopened mid-exit says nothing
+  ✓   97 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Toast says once that its leave has finished, after its last seen frame (2.7s)
+  -   98 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Toast closed and reopened mid-exit says nothing
+  ✓   99 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1759:1 › leave · a Popover inside a shadow root says so to its host (3.4s)
+  -  100 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by escape
+  -  101 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by pick
+  -  102 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1801:1 › leave · a hover card says once that its leave has finished
+  ✓  103 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1819:1 › leave · a Dialog unmounted mid-exit says so once, at the unmount (3.0s)
+  ✓  104 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  105 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  106 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  107 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  108 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  109 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  110 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  111 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  112 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  113 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  114 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  115 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  116 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  117 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  118 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by focus: no exit in under two frames, no frame over a fifth (3.0s)
+  -  119 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by escape: no exit in under two frames, no frame over a fifth
+  -  120 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth
+  -  121 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth
+  ✓  122 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · brief Toast by timeout: no exit in under two frames, no frame over a fifth (2.9s)
+  ✓  123 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  124 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  125 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  126 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  127 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  128 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  129 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  130 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  131 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  132 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  133 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  134 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  135 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  136 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  137 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  138 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · detented Sheet by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  139 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · detented Sheet by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  140 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Toast by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  141 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Collapsible by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  142 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Accordion by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  143 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · ExpandableContainer by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  144 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · ExpandableContainer by escape: no exit in under two frames, no frame over a fifth (2.9s)
+  ✓  145 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by pick: no exit in under two frames, no frame over a fifth (3.7s)
+  ✓  146 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth (3.6s)
+  ✓  147 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by escape: no exit in under two frames, no frame over a fifth (3.6s)
+  -  148 [chromium-desktop] › tests-visual/release-11-1-1-controls.spec.ts:24:5 › round · a compact SegmentedTabs strip is round-ended on touch
+  -  149 [chromium-desktop] › tests-visual/release-11-1-1-controls.spec.ts:24:5 › round · a wide SegmentedTabs strip is round-ended on touch
+  ✓  150 [chromium-desktop] › tests-visual/release-11-1-1-controls.spec.ts:48:1 › weight · selecting a word-labelled ToggleGroupItem moves no item box (1.9s)
+  ✓  151 [chromium-desktop] › tests-visual/release-11-1-1-controls.spec.ts:71:1 › lift · a scale-on-hover element lifts under a hovering mouse and returns to rest after a tap (1.4s)
+  ✓  152 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:133:1 › site · a site's own opacity fade keeps its clock under reduced motion (2.0s)
+  ✓  153 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Popover appears and leaves on a fade (2.7s)
+  ✓  154 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a DropdownMenu appears and leaves on a fade (2.6s)
+  ✓  155 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a dock Select appears and leaves on a fade (2.6s)
+  ✓  156 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a plain Select appears and leaves on a fade (2.6s)
+  ✓  157 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Tooltip appears and leaves on a fade (2.6s)
+  ✘  158 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade (2.6s)
+  ✓  159 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet right appears and leaves on a fade (4.4s)
+  ✓  160 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet bottom appears and leaves on a fade (2.6s)
+  ✘  161 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade (2.6s)
+  ✓  162 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Toast appears and leaves on a fade (4.4s)
+  ✓  163 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Collapsible appears and leaves on a fade (2.6s)
+  ✓  164 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Accordion appears and leaves on a fade (2.6s)
+  ✓  165 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a ExpandableContainer appears and leaves on a fade (2.6s)
+  ✓  166 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:286:1 › fold · a dock unfolds and folds by cross-fading its faces, its box landing at once (2.7s)
+  ✓  167 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:305:1 › mark · a run's selected plate moves to a new seat by a cross-fade (1.7s)
+  ✓  168 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:443:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (10.0s)
+  ✓  169 [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:482:1 › still · a Slider holds still under reduced motion (1.8s)
+  ✓  170 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · pick (2.2s)
+  ✓  171 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · pick (2.2s)
+  ✓  172 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · outside (2.2s)
+  ✓  173 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · outside (2.2s)
+  ✓  174 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · escape (2.2s)
+  ✓  175 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · escape (2.2s)
+  ✓  176 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · trigger (2.2s)
+  ✓  177 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · trigger (2.2s)
+  ✓  178 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:77:5 › form · a dock Select leaves in the form it opened in · current (2.2s)
+  -  179 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:110:5 › form · a dock DropdownMenu keeps its material through the exit · current
+  -  180 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light
+  -  181 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark
+  -  182 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:250:5 › glass · a phone Select is solid under reduced transparency
+  -  183 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light
+  -  184 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:213:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark
+  -  185 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:250:5 › glass · a phone dock DropdownMenu is solid under reduced transparency
+  ✓  186 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Select leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  187 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · DropdownMenu leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  188 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Popover leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  189 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Tooltip leaves on the exit curve, shorter than it entered (3.2s)
+  ✘  190 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Dialog leaves on the exit curve, shorter than it entered (3.2s)
+  ✘  191 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered (5.1s)
+  ✓  192 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet bottom leaves on the exit curve, shorter than it entered (5.1s)
+  ✓  193 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:448:5 › exit · a Popover enters and leaves on opacity and its slide alone (2.2s)
+  ✓  194 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:448:5 › exit · a Tooltip leaves on opacity and its slide alone (1.6s)
+  ✓  195 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:506:5 › routes · a detented Sheet leaves whole by escape (3.4s)
+  ✓  196 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:506:5 › routes · a detented Sheet leaves whole by outside (3.4s)
+  ✓  197 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:532:1 › routes · a detented Sheet dragged off leaves from where the drag left it (4.1s)
+  ✘  198 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by pick (4.1s)
+  ✓  199 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by escape (5.8s)
+  ✓  200 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by outside (3.2s)
+  ✓  201 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open Select's trigger closes it once (2.3s)
+  ✓  202 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open DropdownMenu's trigger closes it once (2.3s)
+  ✓  203 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:647:5 › routes · a press on an open Popover's trigger closes it once (2.3s)
+  -  204 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:752:1 › sheet · a detented Sheet rises into place at its rung's size
+  -  205 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it
+  -  206 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at rest springs on from where the finger left it
+  ✓  207 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is (2.0s)
+  ✓  208 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Select reopened while it closes turns from where it is (3.0s)
+  ✓  209 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a DropdownMenu closed while it opens turns from where it is (2.0s)
+  ✓  210 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (3.0s)
+  ✓  211 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Popover closed while it opens turns from where it is (2.1s)
+  ✓  212 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Popover reopened while it closes turns from where it is (2.9s)
+  ✘  213 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Toast closed while it opens turns from where it is (3.8s)
+  ✓  214 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Tooltip closed while it opens turns from where it is (5.9s)
+  ✓  215 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1214:9 › reverse · a Tooltip reopened while it closes turns from where it is (3.0s)
+  ✘  216 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1234:1 › reverse · a disclosure reopened while it closes finishes its reopen (4.9s)
+  ✘  217 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is (7.9s)
+  ✘  218 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is (6.8s)
+  ✓  219 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (7.9s)
+  ✓  220 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1294:1 › reverse · a press on the page while a sheet leaves reaches the page (2.2s)
+  ✓  221 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1382:1 › tooltip · a hint keeps its size as it comes and goes (2.1s)
+  ✓  222 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1415:1 › tooltip · a Tooltip enters on a tween (1.5s)
+  ✓  223 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, incoming (2.0s)
+  ✓  224 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1431:5 › tooltip · a hint handed to its neighbour fades, outgoing (2.0s)
+  ✓  225 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1525:1 › expand · an ExpandableContainer enters on a tween (3.6s)
+  ✓  226 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by exit (4.5s)
+  ✓  227 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by escape (4.5s)
+  ✓  228 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1540:5 › expand · an ExpandableContainer leaves on a tween by open (4.5s)
+  ✓  229 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1563:1 › expand · an ExpandableContainer closed while it enters turns from where it is (3.7s)
+  ✓  230 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1580:1 › expand · an ExpandableContainer reopened while it leaves turns from where it is (4.6s)
+  ✓  231 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1596:1 › expand · Escape is live from the entrance's first frame (1.3s)
+  ✓  232 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Dialog says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  233 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Dialog closed and reopened mid-exit says nothing (2.5s)
+  ✓  234 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Sheet says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  235 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Sheet closed and reopened mid-exit says nothing (2.5s)
+  ✓  236 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Popover says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  237 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Popover closed and reopened mid-exit says nothing (2.4s)
+  ✓  238 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a DropdownMenu says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  239 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a DropdownMenu closed and reopened mid-exit says nothing (2.4s)
+  ✓  240 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Select says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  241 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Select closed and reopened mid-exit says nothing (2.5s)
+  ✓  242 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  243 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Tooltip closed and reopened mid-exit says nothing (2.4s)
+  ✓  244 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1655:5 › leave · a Toast says once that its leave has finished, after its last seen frame (2.7s)
+  -  245 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1684:5 › leave · a Toast closed and reopened mid-exit says nothing
+  ✓  246 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1759:1 › leave · a Popover inside a shadow root says so to its host (3.4s)
+  ✓  247 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by escape (3.1s)
+  ✓  248 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1783:5 › leave · a ContextMenu says once that its leave has finished, by pick (3.1s)
+  ✓  249 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1801:1 › leave · a hover card says once that its leave has finished (3.3s)
+  ✓  250 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1819:1 › leave · a Dialog unmounted mid-exit says so once, at the unmount (3.0s)
+  ✓  251 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  252 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  253 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  254 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Select by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  255 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  256 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  257 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  258 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · DropdownMenu by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  259 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  260 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  261 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · plain Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  262 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  263 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  264 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  265 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Popover by focus: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  266 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  267 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  268 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  269 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · brief Toast by timeout: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  270 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  271 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✘  272 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  273 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by close: no exit in under two frames, no frame over a fifth (5.4s)
+  ✓  274 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  275 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet right by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  276 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  277 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  278 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet bottom by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  279 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  280 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  281 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet top by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  282 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  283 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  284 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Sheet left by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  285 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · detented Sheet by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  286 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · detented Sheet by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  287 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Toast by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  288 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Collapsible by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  289 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Accordion by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  290 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · ExpandableContainer by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  291 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · ExpandableContainer by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  292 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by pick: no exit in under two frames, no frame over a fifth (4.3s)
+  ✓  293 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth (3.7s)
+  ✓  294 [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · CommandDialog by escape: no exit in under two frames, no frame over a fifth (3.6s)
+
+
+  1) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade 
+
+    Error: in: the fade is over within 200 ms {"in":{"fading":9,"rises":true,"falls":true,"span":433,"boxSteps":0,"stepped":[],"from":0,"to":1},"out":{"fading":14,"rises":true,"falls":true,"span":150,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[14]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 220.66666666666666
+    Received:    433
+
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+    > 107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+          |                                                                           ^
+      108 | }
+      109 |
+      110 | const opacity = (f: Frame) => (f.present ? (f.op ?? 0) : 0);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:107:75)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-ed693-ppears-and-leaves-on-a-fade-chromium-phone/error-context.md
+
+  2) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet right appears and leaves on a fade 
+
+    Error: in: the fade spans at least two frames {"in":{"fading":1,"rises":true,"falls":true,"span":8,"boxSteps":0,"stepped":[],"from":0,"to":0.06},"out":{"fading":9,"rises":true,"falls":true,"span":142,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[32],"frost":{"in":{"frames":3,"bare":0,"gap":0,"first":0,"last":0.06,"plateLast":0.06,"leg":{"fading":1,"rises":true,"falls":true,"span":8,"boxSteps":0,"stepped":[],"from":0,"to":0.06}},"out":{"frames":13,"bare":0,"gap":0,"first":1,"last":0,"plateLast":0,"leg":{"fading":9,"rises":true,"falls":true,"span":142,"boxSteps":0,"stepped":[],"from":1,"to":0}}}}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 2
+    Received:    1
+
+      102 |
+      103 | function expectFade(leg: Leg, dir: "in" | "out", at: string): void {
+    > 104 |     expect(leg.fading, `${dir}: the fade spans at least two frames ${at}`).toBeGreaterThanOrEqual(2);
+          |                                                                            ^
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+      107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:104:76)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-cfeca-ppears-and-leaves-on-a-fade-chromium-phone/error-context.md
+
+  3) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet bottom appears and leaves on a fade 
+
+    Error: in: the fade is over within 200 ms {"in":{"fading":2,"rises":true,"falls":true,"span":675,"boxSteps":0,"stepped":[],"from":0,"to":0.109},"out":{"fading":14,"rises":true,"falls":true,"span":150,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[17],"frost":{"in":{"frames":4,"bare":0,"gap":0,"first":0,"last":0.109,"plateLast":0.109,"leg":{"fading":2,"rises":true,"falls":true,"span":675,"boxSteps":0,"stepped":[],"from":0,"to":0.109}},"out":{"frames":17,"bare":0,"gap":0,"first":1,"last":0,"plateLast":0,"leg":{"fading":14,"rises":true,"falls":true,"span":150,"boxSteps":0,"stepped":[],"from":1,"to":0}}}}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 220.66666666666666
+    Received:    675
+
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+    > 107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+          |                                                                           ^
+      108 | }
+      109 |
+      110 | const opacity = (f: Frame) => (f.present ? (f.op ?? 0) : 0);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:107:75)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-1f21c-ppears-and-leaves-on-a-fade-chromium-phone/error-context.md
+
+  4) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade 
+
+    Error: in: the fade spans at least two frames {"in":{"fading":1,"rises":true,"falls":true,"span":7,"boxSteps":0,"stepped":[],"from":0,"to":0.066},"out":{"fading":11,"rises":true,"falls":true,"span":150,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[20],"frost":{"in":{"frames":3,"bare":0,"gap":0,"first":0,"last":0.066,"plateLast":0.066,"leg":{"fading":1,"rises":true,"falls":true,"span":7,"boxSteps":0,"stepped":[],"from":0,"to":0.066}},"out":{"frames":14,"bare":0,"gap":0,"first":1,"last":0,"plateLast":0,"leg":{"fading":11,"rises":true,"falls":true,"span":150,"boxSteps":0,"stepped":[],"from":1,"to":0}}}}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 2
+    Received:    1
+
+      102 |
+      103 | function expectFade(leg: Leg, dir: "in" | "out", at: string): void {
+    > 104 |     expect(leg.fading, `${dir}: the fade spans at least two frames ${at}`).toBeGreaterThanOrEqual(2);
+          |                                                                            ^
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+      107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:104:76)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-ccbe5-ppears-and-leaves-on-a-fade-chromium-phone/error-context.md
+
+  5) [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:305:1 › mark · a run's selected plate moves to a new seat by a cross-fade 
+
+    Error: in: the fade is over within 200 ms new seat {"in":{"fading":3,"rises":true,"falls":true,"span":266,"boxSteps":0,"stepped":[],"from":0,"to":0.1},"out":{"fading":2,"rises":true,"falls":true,"span":259,"boxSteps":0,"stepped":[],"from":0.1,"to":0},"travel":0}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 220.66666666666666
+    Received:    266
+
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+    > 107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+          |                                                                           ^
+      108 | }
+      109 |
+      110 | const opacity = (f: Frame) => (f.present ? (f.op ?? 0) : 0);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:107:75)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:364:5
+
+    Error Context: .pw-out/release-11-1-1-reduce-mark-1e12c--a-new-seat-by-a-cross-fade-chromium-phone/error-context.md
+
+  6) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered 
+
+    Error: the exit follows the exit curve {"entrance":451,"exit":288,"painted":11,"seenShare":0.136,"curve":"cubic-bezier(0.3, 0.2, 0.7, 0.8)","stray":0.136,"travel":290,"travelShare":0.137,"frames":[[0,1,98],[6,1,98],[14,0.988,101],[22,0.96,109],[47,0.93,118],[89,0.824,149],[122,0.664,196],[156,0.494,245],[188,0.324,295],[221,0.174,339],[229,0.038,379],[254,0.01,387],[288,0,390]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.06
+    Received:    0.136
+
+      399 |         // 0.11); a floating surface's fade rides with a hold, a clip or a slide.
+      400 |         const scripted = c.name === "Dialog" || c.name.startsWith("Sheet");
+    > 401 |         expect(read.stray, `the exit follows the exit curve ${at}`).toBeLessThanOrEqual(scripted ? 0.06 : 0.12);
+          |                                                                     ^
+      402 |     });
+      403 | }
+      404 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:401:69
+
+    Error Context: .pw-out/release-11-1-1-exit-·-Shee-4a00a-rve-shorter-than-it-entered-chromium-phone/error-context.md
+
+  7) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:752:1 › sheet · a detented Sheet rises into place at its rung's size 
+
+    Error: at open plus 120 ms twenty presses land where the frame draws the button [{"after":120,"aimed":false,"at":138,"dy":226.2,"events":"pointerdown:00:f2:117px click:00:f2:117px","hit":false,"closed":false},{"after":120,"aimed":false,"at":141,"dy":253.9,"events":"pointerdown:00:f2:132px click:00:f2:132px","hit":false,"closed":false},{"after":120,"aimed":false,"at":131,"dy":281.6,"events":"pointerdown:00:f2:96px click:00:f2:96px","hit":false,"closed":false},{"after":120,"aimed":false,"at":125,"dy":310.7,"events":"pointerdown:00:f1:60px click:00:f1:60px","hit":false,"closed":false},{"after":120,"aimed":false,"at":136,"dy":252.3,"events":"pointerdown:00:f2:131px click:00:f2:131px","hit":false,"closed":false},{"after":120,"aimed":false,"at":136,"dy":287.3,"events":"pointerdown:00:f2:152px click:00:f2:152px","hit":false,"closed":false},{"after":120,"aimed":false,"at":132,"dy":281.3,"events":"pointerdown:00:f2:96px click:00:f2:96px","hit":false,"closed":false},{"after":120,"aimed":false,"at":132,"dy":281.6,"events":"pointerdown:00:f2:96px click:00:f2:96px","hit":false,"closed":false},{"after":120,"aimed":false,"at":140,"dy":249.3,"events":"pointerdown:00:f2:101px click:00:f2:101px","hit":false,"closed":false},{"after":120,"aimed":false,"at":138,"dy":223.1,"events":"pointerdown:00:f2:103px click:00:f2:103px","hit":false,"closed":false},{"after":120,"aimed":false,"at":136,"dy":251.4,"events":"pointerdown:00:f2:130px click:00:f2:131px","hit":false,"closed":false},{"after":120,"aimed":false,"at":135,"dy":252,"events":"pointerdown:00:f2:131px click:00:f2:131px","hit":false,"closed":false},{"after":120,"aimed":false,"at":136,"dy":225.9,"events":"pointerdown:00:f2:105px click:00:f2:105px","hit":false,"closed":false},{"after":120,"aimed":false,"at":130,"dy":281.6,"events":"pointerdown:00:f1:55px click:00:f1:55px","hit":false,"closed":false},{"after":120,"aimed":false,"at":124,"dy":281.6,"events":"pointerdown:00:f2:131px click:00:f2:131px","hit":false,"closed":false},{"after":120,"aimed":false,"at":150,"dy":203.2,"events":"pointerdown:00:f2:105px click:00:f2:105px","hit":false,"closed":false},{"after":120,"aimed":false,"at":146,"dy":230.7,"events":"pointerdown:00:f2:121px click:00:f2:122px","hit":false,"closed":false},{"after":120,"aimed":false,"at":135,"dy":252,"events":"pointerdown:00:f2:131px click:00:f2:131px","hit":false,"closed":false},{"after":120,"aimed":false,"at":132,"dy":251.1,"events":"pointerdown:00:f2:130px click:00:f2:130px","hit":false,"closed":false},{"after":120,"aimed":false,"at":125,"dy":304.2,"events":"pointerdown:00:f1:59px click:00:f1:58px","hit":false,"closed":false}]
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 20
+    Received: 0
+
+      901 |         const these = taps.filter((r) => r.after === after && r.aimed);
+      902 |         const said = JSON.stringify(taps.filter((r) => r.after === after && (!r.aimed || !r.hit || !r.closed)));
+    > 903 |         expect(these.length, `at open plus ${after} ms twenty presses land where the frame draws the button ${said}`).toBe(20);
+          |                                                                                                                       ^
+      904 |         expect(these.filter((r) => r.hit).length, `at open plus ${after} ms the tap hits the button, twenty in twenty ${said}`).toBe(20);
+      905 |         expect(these.filter((r) => r.closed).length, `and closes the sheet, twenty in twenty ${said}`).toBe(20);
+      906 |     }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:903:119
+
+    Error Context: .pw-out/release-11-1-1-sheet-·-a-d-cc72f-to-place-at-its-rung-s-size-chromium-phone/error-context.md
+
+  8) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it 
+
+    Error: the drag carried the sheet past the midpoint {"half":0.5,"from":257,"end":84,"fromRung":0.695,"endRung":0.9,"share":0.155,"frames":[[-26,257],[8,242],[33,242],[66,242],[91,221],[124,188],[149,148],[191,125],[224,105],[258,93],[299,88],[341,85],[382,84],[416,84],[458,84],[491,84],[533,84],[565,84],[599,84],[625,84],[658,84],[681,84],[708,84],[741,84],[766,84],[799,84],[808,84],[824,84],[832,84],[841,84],[849,84],[858,84],[866,84],[874,84],[883,84],[891,84],[899,84],[908,84],[916,84],[924,84]]}
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.7
+    Received:   0.695
+
+      967 |         await info.attach("sheet", { body: at, contentType: "application/json" });
+      968 |         expect(Math.abs(read.half - 0.5), `the first drag left the sheet on its 0.5 rung ${at}`).toBeLessThanOrEqual(0.01);
+    > 969 |         expect(read.fromRung, `the drag carried the sheet past the midpoint ${at}`).toBeGreaterThan(0.7);
+          |                                                                                     ^
+      970 |         expect(read.fromRung, `and short of the 0.9 rung ${at}`).toBeLessThan(0.88);
+      971 |         expect(read.share, `from the release no frame carries more than a fifth of the travel left ${at}`).toBeLessThanOrEqual(0.2);
+      972 |         expect(Math.abs(read.endRung - 0.9), `it settles on the 0.9 rung ${at}`).toBeLessThanOrEqual(0.01);
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:969:85
+
+    Error Context: .pw-out/release-11-1-1-sheet-·-a-d-26991-om-where-the-finger-left-it-chromium-phone/error-context.md
+
+  9) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.31,"turnedAt":0.589,"share":0.11,"end":0,"hole":42,"frames":[[0,0.31],[17,0.42],[42,0.575],[67,0.589],[92,0.528],[133,0.342],[150,0.261],[175,0.149],[192,0.091],[217,0.034],[234,0.012],[250,0.002],[267,0],[292,0],[300,0],[308,0],[317,0],[325,0],[334,0],[342,0],[350,0],[358,0],[367,0],[375,0],[384,0],[392,0],[400,0],[408,0],[417,0],[425,0],[432,0],[442,0],[450,0],[458,0],[467,0],[475,0],[483,0],[492,0],[500,0],[508,0],[517,0],[525,0],[533,0],[542,0],[549,0],[559,0],[567,0],[575,0],[582,0],[592,0],[600,0],[608,0],[617,0],[625,0],[633,0],[642,0],[650,0],[658,0],[667,0],[675,0],[683,0],[692,0],[700,0],[708,0],[717,0],[725,0],[733,0],[742,0],[750,0],[758,0],[767,0],[775,0],[783,0],[792,0],[800,0],[808,0],[817,0],[825,0],[833,0],[842,0],[850,0],[858,0],[867,0],[875,0],[883,0],[892,0],[900,0],[908,0],[917,0],[925,0],[933,0],[942,0],[950,0],[958,0],[967,0],[975,0],[983,0],[992,0],[1000,0],[1008,0],[1017,0],[1025,0],[1033,0],[1042,0],[1050,0],[1058,0],[1067,0],[1075,0],[1083,0],[1092,0],[1100,0],[1108,0],[1117,0],[1125,0],[1133,0],[1142,0],[1150,0],[1158,0],[1167,0],[1175,0],[1183,0],[1192,0],[1200,0],[1208,0],[1217,0],[1225,0],[1232,0],[1241,0],[1250,0],[1258,0],[1267,0],[1274,0],[1283,0],[1292,0],[1300,0],[1308,0],[1317,0],[1324,0],[1332,0],[1342,0],[1350,0],[1358,0],[1367,0],[1375,0],[1383,0],[1392,0],[1400,0],[1408,0],[1415,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    42
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: .pw-out/release-11-1-1-reverse-·-a-ed757-pens-turns-from-where-it-is-chromium-phone/error-context.md
+
+  10) [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade 
+
+    Error: in: the fade is over within 200 ms {"in":{"fading":7,"rises":true,"falls":true,"span":567,"boxSteps":0,"stepped":[],"from":0,"to":1},"out":{"fading":7,"rises":true,"falls":true,"span":183,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[37]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 220.66666666666666
+    Received:    567
+
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+    > 107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+          |                                                                           ^
+      108 | }
+      109 |
+      110 | const opacity = (f: Frame) => (f.present ? (f.op ?? 0) : 0);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:107:75)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-ed693-ppears-and-leaves-on-a-fade-chromium-desktop/error-context.md
+
+  11) [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade 
+
+    Error: in: the fade is over within 200 ms {"in":{"fading":6,"rises":true,"falls":true,"span":342,"boxSteps":0,"stepped":[],"from":0,"to":1},"out":{"fading":6,"rises":true,"falls":true,"span":200,"boxSteps":0,"stepped":[],"from":1,"to":0},"leave":[10],"frost":{"in":{"frames":45,"bare":0,"gap":0,"first":0,"last":1,"plateLast":1,"leg":{"fading":6,"rises":true,"falls":true,"span":342,"boxSteps":0,"stepped":[],"from":0,"to":1}},"out":{"frames":8,"bare":0,"gap":0,"first":1,"last":0,"plateLast":0,"leg":{"fading":6,"rises":true,"falls":true,"span":200,"boxSteps":0,"stepped":[],"from":1,"to":0}}}}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 220.66666666666666
+    Received:    342
+
+      105 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      106 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+    > 107 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+          |                                                                           ^
+      108 | }
+      109 |
+      110 | const opacity = (f: Frame) => (f.present ? (f.op ?? 0) : 0);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:107:75)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1-reduce.spec.ts:229:9
+
+    Error Context: .pw-out/release-11-1-1-reduce-fade-ccbe5-ppears-and-leaves-on-a-fade-chromium-desktop/error-context.md
+
+  12) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Dialog leaves on the exit curve, shorter than it entered 
+
+    Error: the exit follows the exit curve {"entrance":339,"exit":270,"painted":9,"seenShare":0.106,"curve":"cubic-bezier(0.3, 0.2, 0.7, 0.8)","stray":0.103,"travel":12,"travelShare":null,"frames":[[0,1,464],[3,1,464],[10,1,464],[20,0.977,464],[45,0.931,465],[86,0.802,467],[120,0.6,469],[153,0.39,472],[195,0.19,474],[228,0.024,476],[270,0,477]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.06
+    Received:    0.103
+
+      399 |         // 0.11); a floating surface's fade rides with a hold, a clip or a slide.
+      400 |         const scripted = c.name === "Dialog" || c.name.startsWith("Sheet");
+    > 401 |         expect(read.stray, `the exit follows the exit curve ${at}`).toBeLessThanOrEqual(scripted ? 0.06 : 0.12);
+          |                                                                     ^
+      402 |     });
+      403 | }
+      404 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:401:69
+
+    Error Context: .pw-out/release-11-1-1-exit-·-Dial-279d3-rve-shorter-than-it-entered-chromium-desktop/error-context.md
+
+  13) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered 
+
+    Error: the exit follows the exit curve {"entrance":3234,"exit":430,"painted":8,"seenShare":0.153,"curve":"cubic-bezier(0.3, 0.2, 0.7, 0.8)","stray":0.073,"travel":369,"travelShare":0.16,"frames":[[0,1,1056],[46,1,1056],[95,0.879,1103],[105,0.725,1161],[155,0.676,1180],[221,0.506,1246],[271,0.336,1311],[329,0.176,1373],[380,0.04,1425],[430,0,1440]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.06
+    Received:    0.073
+
+      399 |         // 0.11); a floating surface's fade rides with a hold, a clip or a slide.
+      400 |         const scripted = c.name === "Dialog" || c.name.startsWith("Sheet");
+    > 401 |         expect(read.stray, `the exit follows the exit curve ${at}`).toBeLessThanOrEqual(scripted ? 0.06 : 0.12);
+          |                                                                     ^
+      402 |     });
+      403 | }
+      404 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:401:69
+
+    Error Context: .pw-out/release-11-1-1-exit-·-Shee-4a00a-rve-shorter-than-it-entered-chromium-desktop/error-context.md
+
+  14) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by pick 
+
+    Error: no frame takes more than a fifth of what is seen [[0,0.995,451],[50,0.998,451],[108,0.999,451],[166,1,451],[225,1,451],[283,1,451],[342,1,451],[400,1,451],[458,1,451],[467,1,451],[508,1,451],[516,0.831,447],[525,0.781,446],[575,0.73,445],[641,0.518,441],[700,0.31,436],[758,0.127,432],[816,0,428]]
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.2
+    Received:    0.22
+
+      626 |             expect(f.h!, `the plate keeps its height ${at}`).toBeGreaterThanOrEqual(read.rest.h! * 0.9);
+      627 |         }
+    > 628 |         expect(read.share, `no frame takes more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+          |                                                                                      ^
+      629 |         if (route === "pick") {
+      630 |             // Opened again, the palette starts from an empty query with every row.
+      631 |             await page.locator(".command-dialog__content").waitFor({ state: "detached" });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:628:86
+
+    Error Context: .pw-out/release-11-1-1-routes-·-a--79dcb-st-through-its-exit-by-pick-chromium-desktop/error-context.md
+
+  15) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Toast closed while it opens turns from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.19,"turnedAt":0.318,"share":0.071,"end":0,"hole":42,"frames":[[0,0.19],[8,0.24],[16,0.271],[25,0.298],[33,0.311],[42,0.318],[50,0.316],[67,0.295],[74,0.279],[84,0.257],[108,0.192],[125,0.176],[133,0.163],[142,0.148],[150,0.13],[192,0.03],[200,0.011],[217,0],[225,0],[292,0],[342,0],[350,0],[358,0],[367,0],[375,0],[383,0],[392,0],[400,0],[408,0],[417,0],[425,0],[433,0],[442,0],[450,0],[458,0],[467,0],[475,0],[483,0],[492,0],[500,0],[508,0],[517,0],[525,0],[533,0],[542,0],[550,0],[558,0],[567,0],[575,0],[583,0],[592,0],[600,0],[607,0],[615,0],[625,0],[633,0],[642,0],[650,0],[657,0],[666,0],[675,0],[683,0],[692,0],[700,0],[708,0],[717,0],[725,0],[733,0],[740,0],[748,0],[759,0],[766,0],[775,0],[783,0],[792,0],[800,0],[808,0],[817,0],[825,0],[833,0],[842,0],[850,0],[858,0],[867,0],[875,0],[882,0],[892,0],[900,0],[908,0],[917,0],[925,0],[933,0],[942,0],[950,0],[958,0],[967,0],[975,0],[983,0],[992,0],[1000,0],[1008,0],[1017,0],[1024,0],[1032,0],[1041,0],[1050,0],[1057,0],[1067,0],[1075,0],[1083,0],[1092,0],[1100,0],[1108,0],[1115,0],[1124,0],[1133,0],[1142,0],[1149,0],[1158,0],[1167,0],[1174,0],[1184,0],[1192,0],[1200,0],[1208,0],[1217,0],[1225,0],[1233,0],[1242,0],[1250,0],[1258,0],[1267,0],[1274,0],[1283,0],[1292,0],[1300,0],[1308,0],[1317,0],[1324,0],[1333,0],[1342,0],[1350,0],[1359,0],[1367,0],[1375,0],[1383,0],[1392,0],[1400,0],[1408,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    42
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1205:26
+
+    Error Context: .pw-out/release-11-1-1-reverse-·-a-96d04-pens-turns-from-where-it-is-chromium-desktop/error-context.md
+
+  16) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1234:1 › reverse · a disclosure reopened while it closes finishes its reopen 
+
+    Error: the film is read, with no hole of more than two frames before it rests {"hole":42,"end":1,"state":"open","frames":[[0,1],[16,1],[25,1],[33,1],[42,0.974],[50,0.915],[58,0.839],[92,0.505],[125,0.264],[167,0],[200,0.247],[233,0.567],[267,0.778],[300,0.893],[333,0.951],[342,0.959],[375,0.982],[417,0.994],[450,0.997],[483,0.999],[525,1],[567,1],[608,1],[617,1],[650,1],[658,1],[667,1],[675,1],[683,1],[692,1],[700,1],[708,1],[717,1],[725,1],[733,1],[742,1],[750,1],[758,1],[767,1],[775,1],[783,1],[792,1],[800,1],[808,1],[817,1]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    42
+
+      1256 |     await info.attach("reopen", { body: JSON.stringify(read), contentType: "application/json" });
+      1257 |     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
+    > 1258 |     expect(read.hole, `the film is read, with no hole of more than two frames before it rests ${at}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                       ^
+      1259 |     expect(read.end, `it ends open ${at}`).toBeGreaterThan(0.95);
+      1260 |     expect(read.state, `it is open ${at}`).toBe("open");
+      1261 | });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1258:103
+
+    Error Context: .pw-out/release-11-1-1-reverse-·-a-afe55--closes-finishes-its-reopen-chromium-desktop/error-context.md
+
+  17) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is 
+
+    Error: the film is read: no hole of more than two frames before it comes to rest, in either of two films {"atTurn":0.755,"turnedAt":0.705,"share":0.048,"end":1,"hole":50,"frames":[[0,0.755],[33,0.705],[67,0.767],[100,0.864],[125,0.93],[175,0.959],[208,0.981],[242,0.991],[283,0.996],[317,0.998],[350,0.999],[392,1],[425,1],[458,1],[500,1],[533,1],[542,1],[567,1],[575,1],[583,1],[592,1],[600,1],[608,1],[617,1],[625,1],[633,1],[642,1],[650,1],[658,1],[667,1],[675,1],[683,1],[692,1],[700,1],[708,1],[715,1],[725,1],[733,1],[742,1],[750,1],[758,1],[767,1],[775,1],[783,1],[792,1],[800,1],[807,1],[817,1],[825,1],[833,1],[842,1],[850,1],[858,1],[867,1],[875,1],[883,1],[892,1],[900,1],[908,1],[916,1],[925,1],[933,1],[942,1],[949,1],[958,1],[967,1],[975,1],[983,1],[992,1],[1000,1],[1008,1],[1017,1],[1023,1],[1032,1],[1042,1],[1050,1],[1058,1],[1067,1],[1075,1],[1082,1],[1091,1],[1100,1],[1108,1],[1117,1],[1125,1],[1133,1],[1142,1],[1150,1],[1158,1],[1167,1],[1175,1],[1183,1],[1192,1],[1200,1],[1208,1],[1217,1],[1225,1],[1233,1],[1242,1],[1250,1],[1258,1],[1267,1],[1275,1],[1283,1],[1292,1],[1300,1],[1308,1],[1317,1],[1324,1],[1334,1],[1340,1],[1350,1],[1358,1],[1367,1],[1375,1],[1383,1],[1392,1],[1400,1]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 33.333333333333336
+    Received:    50
+
+      1107 |     }
+      1108 |     await info.attach("turn", { body: JSON.stringify(read), contentType: "application/json" });
+    > 1109 |     expect(read.hole, `the film is read: no hole of more than two frames before it comes to rest, in either of two films ${JSON.stringify(read)}`).toBeLessThanOrEqual(HOLE);
+           |                                                                                                                                                    ^
+      1110 |     return read;
+      1111 | }
+      1112 |
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1109:148)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1273:22
+
+    Error Context: .pw-out/release-11-1-1-reverse-·-a-ff9dd-reopens-it-from-where-it-is-chromium-desktop/error-context.md
+
+  18) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is 
+
+    Error: the second input lands mid-motion {"atTurn":0.961,"turnedAt":0.93,"share":0.01,"end":1,"hole":9,"frames":[[0,0.961],[50,0.93],[92,0.93],[100,0.94],[150,0.943],[200,0.957],[258,0.969],[308,0.979],[358,0.987],[400,0.992],[450,0.995],[507,0.997],[550,0.999],[608,0.999],[658,1],[708,1],[767,1],[774,1],[817,1],[825,1],[833,1],[842,1],[850,1],[857,1],[867,1],[875,1],[883,1],[892,1],[899,1],[909,1],[917,1],[925,1],[933,1],[942,1],[950,1],[958,1],[967,1],[975,1],[983,1],[992,1],[998,1],[1007,1],[1017,1],[1025,1],[1033,1]]}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.96
+    Received:   0.961
+
+      1118 |     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
+      1119 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeGreaterThan(0.04);
+    > 1120 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeLessThan(0.96);
+           |                                                                    ^
+      1121 |     expect(read.share, `no frame after the turn moves more than a fifth ${at}`).toBeLessThanOrEqual(0.2);
+      1122 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeGreaterThan(0.02);
+      1123 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeLessThan(0.98);
+        at expectTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1120:68)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:1289:9
+
+    Error Context: .pw-out/release-11-1-1-reverse-·-a-9f4cc-reopens-it-from-where-it-is-chromium-desktop/error-context.md
+
+  19) [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by escape: no exit in under two frames, no frame over a fifth 
+
+    Error: no frame carries more than a fifth of what is seen {"painted":9,"share":0.212,"travel":13,"travelShare":null,"gone":true,"frames":[[-11,1],[6,1],[14,0.994],[22,0.957],[55,0.915],[89,0.722],[97,0.509],[130,0.457],[164,0.255],[197,0.081],[239,0]]}
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.2
+    Received:    0.212
+
+      2019 |             expect(read.gone, `it leaves ${at}`).toBe(true);
+      2020 |             expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+    > 2021 |             expect(read.share, `no frame carries more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+           |                                                                                            ^
+      2022 |             if (read.travelShare !== null) expect(read.travelShare, `no frame carries more than a fifth of the travel ${at}`).toBeLessThanOrEqual(0.2);
+      2023 |         });
+      2024 |     }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-11-1-1.spec.ts:2021:92
+
+    Error Context: .pw-out/release-11-1-1-standing-·--4ccdd-rames-no-frame-over-a-fifth-chromium-desktop/error-context.md
+
+  19 failed
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade 
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet right appears and leaves on a fade 
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Sheet bottom appears and leaves on a fade 
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade 
+    [chromium-phone] › tests-visual/release-11-1-1-reduce.spec.ts:305:1 › mark · a run's selected plate moves to a new seat by a cross-fade 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:752:1 › sheet · a detented Sheet rises into place at its rung's size 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:935:5 › sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Select closed while it opens turns from where it is 
+    [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a Dialog appears and leaves on a fade 
+    [chromium-desktop] › tests-visual/release-11-1-1-reduce.spec.ts:200:5 › fade · a detented Sheet appears and leaves on a fade 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Dialog leaves on the exit curve, shorter than it entered 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:319:5 › exit · Sheet right leaves on the exit curve, shorter than it entered 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:596:5 › routes · a CommandDialog keeps its list through its exit by pick 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1202:9 › reverse · a Toast closed while it opens turns from where it is 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1234:1 › reverse · a disclosure reopened while it closes finishes its reopen 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1270:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is 
+    [chromium-desktop] › tests-visual/release-11-1-1.spec.ts:1976:9 › standing · Dialog by escape: no exit in under two frames, no frame over a fifth 
+  31 skipped
+  244 passed (15.8m)
+rc=1 2026-12-20 09:09:54
+tree clean: 715 src files equal da809e2d1

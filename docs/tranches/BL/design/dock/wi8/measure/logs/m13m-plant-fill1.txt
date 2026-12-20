@@ -1,0 +1,17 @@
+== fill1 [chromium] page demo 2026-12-20 14:55:18 (load { 4.03 3.50 3.37 })
+OK   fill1
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:55:24 (load { 3.95 3.49 3.37 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":233,"firstChange":375.8,"lastChange":1413.9,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":234,"firstChange":374.1,"lastChange":1418.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 24.72 RED (seat#1 mark over seat#2 glyph, row 50) [1398 glyph readings] | carriage held 116.00 RED (changed seat's fill (mark) row 43 (changed: seat#1)) over 2 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1386 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 116 | overlap 230.55 | whole {"row":232,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":352.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 116.00 px in the window's first row (seat#3 row 43); two seats overlap by 230.55 px (seat#1 over seat#3 row 75)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.32 | whole {"row":233,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 138)
+== done 2026-12-20 14:55:37

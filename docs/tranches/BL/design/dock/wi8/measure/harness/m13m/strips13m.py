@@ -55,6 +55,7 @@ def grid(items, cols, title, dest, scale=0.5, minw=300):
     c.save(dest, optimize=True); wrote.append(dest); print("wrote", dest, c.size)
 def plain(lab):
     lab = re.sub(r"moves (0\.\d+) px \((?:all in one frame|over \d+ frames[^)]*)\)", lambda m: f"moves under half a pixel ({m.group(1)} px at most) in every frame", lab)
+    lab = re.sub(r"\d+\.\d{3,}(?=:1)", lambda m: f"{float(m.group(0)):.2f}", lab)
     return re.sub(r"\ba (8|11|18)\b", r"an \1", lab)
 def load(p):
     return json.load(open(p)) if os.path.exists(p) else []
@@ -125,7 +126,7 @@ for E in ("chromium", "webkit"):
          f"{out}/strip-q20-13.{E}.png", 0.5)
     recs = load(f"{own}/q31.{E}.json")
     for w in ("360", "390", "430", "440"):
-        items = [(r["text"].replace("(c) ", "(c) 11.2.2: "), r["file"] if os.path.isabs(r["file"]) else fix(own, r)) for r in recs if r["set"] == "q31" and str(r["w"]) == w and ok(r)]
+        items = [(r["text"], r["file"] if os.path.isabs(r["file"]) else fix(own, r)) for r in recs if r["set"] == "q31" and str(r["w"]) == w and ok(r)]
         grid(items, 3, f"The dock on a phone (question 31) at {w} px, on {BUILD}. Left to right: (a) 44 px pages, (b) 48 px pages, (c) 11.2.2 as published; page 1, page 3 and the last page current, light then dark. Each label gives the whole pages that show and any page the edge cuts. Each piece of glass draws its own shadow, so no pale band shows beside the glass. The day-and-night button carries its new coloured face. {EN}.",
              f"{out}/strip-q31-{w}-13.{E}.png", 0.5)
     w13 = load(f"{own}/w-{E}/owner12w.{E}.json")
@@ -139,16 +140,17 @@ for E in ("chromium", "webkit"):
     items = [(p33(r["label"]), fix(f"{own}/w-{E}", r)) for r in w13 if r["set"] == "q33"]
     grid(items, 2, f"The folded dock with Home kept in it (question 33), on {BUILD}: (A) as built, and (B) where the site gives the dock a folded face of its own, that face alone until the dock opens; folded on the left, open on the right, at 390 px. Open, the current page is marked. Each label names what the frame shows: the pages wholly inside the row, and Home, the divider and the capsule's buttons inside the glass. {EN}.",
          f"{out}/strip-q33-13.{E}.png", 1.0)
-    # row184: the 184 px route, the take with the largest overlap (none is expected), as painted
-    rf = f"{logs}/m13m-row128-fine.{E}.json"
+    # row184: the 184 px route on this build, frozen at fixed times after the press (m13m/row184m.mjs), the dock whole
+    rf = f"{logs}/m13m/row184m.{E}.json"
     if os.path.exists(rf):
-        ts = [t for t in json.load(open(rf))["takes"] if t.get("frozen", {}).get("found")]
-        if ts:
-            t = max(ts, key=lambda t: t["frozen"]["overlap"]); z = t["frozen"]
-            p = t["crop"].replace("{painted,cleared}", "painted")
-            lab = f"{z['t']:.0f} ms after the change: the leaving icon at {z['glyph']['op'] * 100:.0f} %, the arriving hover tint {z['fill']['alpha'] * 100:.1f} % of the text colour, overlapping {z['overlap']:.1f} px of it"
-            grid([(lab, p)], 1, f"A row of nine buttons loses its last four (the 184 px route), on {BUILD}: the five that stay wait for the leaving icons to fade before they slide to the middle, so no icon passes over a fading one. The frame of the largest overlap the run found, enlarged. {EN}.",
-                 f"{out}/strip-row184-13.{E}.png", 2.0)
-        else: refused.append(f"row184 {E}: no frozen frame found")
+        ts = json.load(open(rf))["takes"]
+        items = []
+        for t in ts:
+            z = t["frozen"]; p = os.path.join(logs, "m13m", "row184m", os.path.basename(t["dock"]))
+            what = (f"a moving seat's fill over a leaving icon by {z['overlap']:.1f} px" if z.get("found") else "no moving seat's fill over a leaving icon")
+            items.append((f"{z['t']:.0f} ms after the press: {what}", p))
+        grid(items, 2, f"A row of nine buttons loses its last four, on {BUILD}, frozen at six moments after the press: the four leaving buttons fade first, and the five that stay slide to the middle only once those icons have faded, so no icon passes over a fading one. {EN}.",
+             f"{out}/strip-row184-13.{E}.png", 1.0)
+    else: refused.append(f"row184 {E}: no frames")
 print("refused:", refused or "none")
 print("wrote", len(wrote), "strips")

@@ -1,0 +1,18 @@
+== s13-clock [chromium] page demo 2026-12-20 14:15:41 (load { 3.74 3.48 3.40 })
+OK   s13-clock
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:15:47 (load { 3.60 3.46 3.39 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+clock hover in w-std-search background: 206 ms from its first changing frame to its rest (bound 120 + one frame 8.3) rgba(0, 0, 0, 0) -> oklab(0 0 0 / 0.065) -> FAIL
+clock hover in w-std-search colour: 206 ms from its first changing frame to its rest (bound 120 + one frame 8.3) color(srgb 0 0 0 / 0.8) -> rgb(28, 25, 23) -> FAIL
+clock hover out w-std-search background: 191.7 ms from its first changing frame to its rest (bound 120 + one frame 8.3) oklab(0 0 0 / 0.065) -> rgba(0, 0, 0, 0) -> FAIL
+clock hover out w-std-search colour: 199.7 ms from its first changing frame to its rest (bound 120 + one frame 8.3) rgb(28, 25, 23) -> color(srgb 0 0 0 / 0.8) -> FAIL
+clock made current, the run's mark the mark's background: no change
+clock made current, the run's mark the mark's edge: no change
+clock made current w-std-search background: no change
+clock made current w-std-search edge: no change
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+== done 2026-12-20 14:15:57

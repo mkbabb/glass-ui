@@ -1,0 +1,38 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+2026-12-20 10:58:35 ref-tip built rc=0
+tree clean: 715 src files equal da809e2d1
+applied s13-race - RU-348 (S4): the capsule's race mark set only on a hover's flip again (8ae5c93d2's !flipByPress, a53c70d69's hunks)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted s13-race
+2026-12-20 12:40:35 ref-m13p built with s13-race rc=0
+tree clean: 715 src files equal da809e2d1
+applied s13-guard - RU-351 (S4): 6414dddec's click guard back (a53c70d69's hunk)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted s13-guard
+2026-12-20 13:00:04 ref-m13p built with s13-guard rc=0
+tree clean: 715 src files equal da809e2d1
+applied rex-8ae5c93d2 - RU-351's path out: the capsule's race rule lets the press through (8ae5c93d2 re-expressed as S3 keys it)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted rex-8ae5c93d2
+2026-12-20 13:54:10 ref-m13p built with rex-8ae5c93d2 rc=0
+tree clean: 715 src files equal da809e2d1
+applied rex-0f8134cdf - RU-313 plant, re-expressed: 0f8134cdf reverted in every file but the command palette's styles (rewritten since; not a dock ring): the rings at 48 % again, the dock's included
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted rex-0f8134cdf
+2026-12-20 13:57:14 ref-m13p built with rex-0f8134cdf rc=0
+tree clean: 715 src files equal da809e2d1
+applied rex-dcb0fa0c6 - RU-313 plant, re-expressed: dcb0fa0c6 reverted on the dock's paths (the select arm records no pointer open; a Select's pointer pick hands focus back with its ring; a segmented tab's ring the browser's own, outside); FadingScroll's ring (base-misc.css) not reverted [re-anchored on 01bbb68e7: M0's deepActive() in `lost`]
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted rex-dcb0fa0c6
+2026-12-20 13:58:55 ref-m13p built with rex-dcb0fa0c6 rc=0
+tree clean: 715 src files equal da809e2d1
+applied rev-5dc0a0a45 - RU-313 plant: 11.2.1's 5dc0a0a45 reverted on the merged tree (a drag or double press on the dock selects no text (rows: drag4, cedit4, capgap))
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted rev-5dc0a0a45
+2026-12-20 13:59:13 ref-m13p built with rev-5dc0a0a45 rc=0
+tree clean: 715 src files equal da809e2d1
+applied s13-cast - RU-352 (S3): the root's cast on a capsule dock back, with the folded capsule root's corner (4a59a7057's capsule.css hunk)
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted s13-cast
+2026-12-20 13:59:31 ref-m13p built with s13-cast rc=0
+tree clean: 715 src files equal da809e2d1

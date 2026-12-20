@@ -1,0 +1,23 @@
+== g2-curve [chromium] page demo 2026-12-20 14:52:48 (load { 3.56 3.25 3.28 })
+OK   g2-curve
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- chromium 14:52:55 (load { 3.59 3.26 3.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p9-tall-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":257.4,"lastChange":1434.6,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p9-tall-dark.wi8.chromium.1440-fine-dark.rows.json","strips":[],"frames":220,"firstChange":251.6,"lastChange":1416.5,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-layers-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":334,"firstChange":246.3,"lastChange":2287.3,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-flow-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":256.6,"lastChange":1431.4,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+p3-fold-flow-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | pass
+p3-swap-layers-fine | chromium | 1440-fine-light | curve 0 | held 0 | pass
+p9-tall-dark | chromium | 1440-fine-dark | curve 0.01 | held 0 | pass
+p9-tall-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | pass
+p3-fold-flow-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":137.72,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p3-swap-layers-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":267.23,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-dark chromium 1440-fine-dark: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+p9-tall-fine chromium 1440-fine-light: folded {"w":56,"h":56,"computed":16,"used":16,"halfCross":28,"short":12} open {"w":255.06,"h":108,"computed":16,"used":16,"halfCross":54,"short":38} shape rounded: recorded
+== done 2026-12-20 14:53:14

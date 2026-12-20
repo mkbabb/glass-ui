@@ -1,0 +1,99 @@
+== m13m-683 [s13-region] chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-5.spec.ts 2026-12-20 14:02:55 load { 2.71 3.20 3.37 }
+applied s13-region - RU-373 (S6): under the whole-seat window the layers region takes the dock's full width again (6b7d13190)
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (2.0s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (1.6s)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (1.6s)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (1.6s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: 390 start ({"range":464,"scroll":0,"run":[169,329],"lead":[23,67],"tail":[431,475],"leadHit":"lead","tailHit":null}): the tail seat owns its own edge
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tail"
+    Received: null
+
+      724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);
+      725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe("lead");
+    > 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe("tail");
+          |                                                                              ^
+      727 |         }
+      728 |         // The run's edge seats beside the persistent regions still keep their whole ring.
+      729 |         await openSeats(page, "persistent=1&kinds=tab:Home,icon,tab:Settings");
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78
+
+    Error Context: .pw-out/release-10-1-5-critique-2--d0cb9--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: 390 start ({"range":332,"scroll":0,"run":[123,367],"lead":[23,63],"tail":[427,467],"leadHit":"lead","tailHit":null}): the tail seat owns its own edge
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tail"
+    Received: null
+
+      724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);
+      725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe("lead");
+    > 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe("tail");
+          |                                                                              ^
+      727 |         }
+      728 |         // The run's edge seats beside the persistent regions still keep their whole ring.
+      729 |         await openSeats(page, "persistent=1&kinds=tab:Home,icon,tab:Settings");
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78
+
+    Error Context: .pw-out/release-10-1-5-e3-at-390-t-1ec7a--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: 390 start ({"range":464,"scroll":0,"run":[169,329],"lead":[23,67],"tail":[431,475],"leadHit":"lead","tailHit":null}): the tail seat owns its own edge
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tail"
+    Received: null
+
+      724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);
+      725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe("lead");
+    > 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe("tail");
+          |                                                                              ^
+      727 |         }
+      728 |         // The run's edge seats beside the persistent regions still keep their whole ring.
+      729 |         await openSeats(page, "persistent=1&kinds=tab:Home,icon,tab:Settings");
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78
+
+    Error Context: .pw-out/release-10-1-5-critique-2--d0cb9--seats-at-rest-and-scrolled-coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: 390 start ({"range":464,"scroll":0,"run":[169,329],"lead":[23,67],"tail":[431,475],"leadHit":"lead","tailHit":null}): the tail seat owns its own edge
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "tail"
+    Received: null
+
+      724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);
+      725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe("lead");
+    > 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe("tail");
+          |                                                                              ^
+      727 |         }
+      728 |         // The run's edge seats beside the persistent regions still keep their whole ring.
+      729 |         await openSeats(page, "persistent=1&kinds=tab:Home,icon,tab:Settings");
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78
+
+    Error Context: .pw-out/release-10-1-5-e3-at-390-t-1ec7a--seats-at-rest-and-scrolled-coarse-touch/error-context.md
+
+  4 failed
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+    [coarse-touch] › tests-visual/release-10-1-5.spec.ts:695:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+rc=1 2026-12-20 14:03:04
+reverted s13-region
+tree clean: 715 src files equal da809e2d1

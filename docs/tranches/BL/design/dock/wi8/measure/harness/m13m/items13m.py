@@ -153,7 +153,7 @@ def g14():
 @phase
 def g14_snap():
     # after the tip's runs: each tip failure's test run on v11.3.1 by title in the projects it failed in (raw: it guards each run)
-    item(2190, "g14-snapshot-run", "raw", 0, f"{L}/m13m/g14m.done", f"python3 m13m/g14snap13m.py run > {L}/m13m/g14snap-run.txt 2>&1 && date > {L}/m13m/g14m.done")
+    item(2190, "g14-snapshot-run", "raw", 0, f"{L}/m13m/g14m.done", f"env PI_ANGLE=swiftshader python3 m13m/g14snap13m.py run > {L}/m13m/g14snap-run.txt 2>&1 && date > {L}/m13m/g14m.done")
     item(2191, "g14-compare", "light", 5, f"{L}/m13m/g14clause.txt", f"python3 m13m/g14snap13m.py compare > {L}/m13m/g14title.txt 2>&1; python3 m13m/g14clause13m.py > {L}/m13m/g14clause.txt 2>&1")
 
 # ---- units, types and the browser files, on the tip's tree and on v11.3.1's -------------------------------------------

@@ -1,0 +1,21 @@
+== s13-route [webkit] page demo 2026-12-20 14:25:17 (load { 3.59 3.27 3.28 })
+OK   s13-route
+build rc=0
+tree clean: 715 src files equal da809e2d1
+-- webkit 14:25:23 (load { 3.62 3.28 3.28 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":250,"firstChange":224,"lastChange":2140,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":151,"firstChange":68,"lastChange":1124,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal da809e2d1
+-- judge
+m13m-plant-s13-route p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 77, 'seat#6': 77, 'seat#7': 77, 'seat#8': 77} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 52, 'seat#1': 52, 'seat#2': 52, 'seat#3': 52, 'seat#4': 52} ms; overlap at 0.1 or more 0.00 px 
+m13m-plant-s13-route p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 92, 'seat#6': 92, 'seat#7': 92, 'seat#8': 92} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 61, 'seat#1': 61, 'seat#2': 61, 'seat#3': 61, 'seat#4': 61} ms; overlap at 0.1 or more 0.00 px 
+m13m-plant-s13-route p10-seatset184-fine: pointer on seat#4; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 78.9, 'seat#6': 78.9, 'seat#7': 78.9, 'seat#8': 78.9} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 12.3, 'seat#1': 12.3, 'seat#2': 12.3, 'seat#3': 12.3, 'seat#4': 12.3} ms; overlap at 0.1 or more 29.76 px (70.5, 'seat#4', 'seat#5', 0.21)
+m13m-plant-s13-route p10-seatset184-fine: pointer on None; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 88, 'seat#6': 88, 'seat#7': 88, 'seat#8': 88} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 17, 'seat#1': 17, 'seat#2': 17, 'seat#3': 17, 'seat#4': 17} ms; overlap at 0.1 or more 30.83 px (78, 'seat#4', 'seat#5', 0.19)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json      webkit   rows  151  interval median 10 p90 12 max 20 ms  load 3.92,3.92  counts
+p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  250  interval median 10 p90 12 max 22 ms  load 3.73,3.73  counts
+clock10: 2 cells, 0 void
+== done 2026-12-20 14:25:37

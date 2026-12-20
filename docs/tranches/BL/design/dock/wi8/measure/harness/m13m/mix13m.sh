@@ -25,3 +25,4 @@ for pair in "tip:$W/.s13-tree" "v1131:$W/.m13-1131"; do
     [ $rc = 75 ] && exit 75
   done
 done
+exit 0
