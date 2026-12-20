@@ -1,0 +1,41 @@
+srv:tip-cells:dist-tip@chromium:node m13/cells13.mjs {P} tip --engine chromium --only clock,relay,shadows,bscope,corners
+srv:tip-hostcells:dist-tip@webkit:node m13/cells13.mjs {P} tip-host --engine webkit --only corners,relay
+build:proto13+clock13:dist-h13d
+srv:proto-fix:dist-h13d@chromium:node m13/cells13.mjs {P} proto-fix --engine chromium --only relay,edge,clock
+node:band-shadow-cast1:chromium,webkit:BAND_Q='&shadow=1' node m13/band13.mjs {E} /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 cast1-shadow ../logs/m13-band.cast1-shadow.{E}.json
+node:band-shadow-tip:chromium,webkit:BAND_Q='&shadow=1' node m13/band13.mjs {E} /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-tip tip-shadow ../logs/m13-band.tip-shadow.{E}.json
+node:inv-tip:chromium,webkit:node m13/inv13.mjs {E} tip=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-tip ../logs/m13-inv13-tip.{E}.json --only g10f,start,capcorner
+node:inv-plate2:chromium,webkit:node m13/inv13.mjs {E} tip=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-tip ../logs/m13-inv13-plate2.{E}.json --only g10f --plate2
+wbuild:ru324-capinherit:wdist-h13
+node:inv-capinherit:chromium,webkit:node m13/inv13.mjs {E} capinherit=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-inv13-capinherit.{E}.json --only capcorner
+wbuild:ru346-window:wdist-h13
+node:ends-window:chromium,webkit:node m12/ends12.mjs {E} tip=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-tip,window=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-ends-window.{E}.json 'form=phone,width=390,capn=2,scheme=light,dpr=1|form=phone,width=360,capn=2,scheme=light,dpr=1|form=site,width=1000,capn=2,scheme=light,dpr=1|form=site,width=1440,capn=2,scheme=light,dpr=1'
+wbuild:ru346-ghosts:wdist-h13
+node:ends-ghosts:chromium,webkit:node m12/ends12.mjs {E} ghosts=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-ends-ghosts.{E}.json 'form=phone,width=390,capn=2,scheme=light,dpr=1|form=phone,width=360,capn=2,scheme=light,dpr=1|form=site,width=1000,capn=2,scheme=light,dpr=1|form=site,width=1440,capn=2,scheme=light,dpr=1'
+wbuild:diag13-halt:wdist-h13
+node:press-halt:chromium,webkit:node m13/press13.mjs {E} halt=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-press-halt.{E}.json --takes 8 --only glide
+node:press-halt-wk2:webkit:node m13/press13.mjs {E} halt=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-press-halt-dpr2.{E}.json --takes 3 --only glide --dpr 2
+node:ha:chromium,webkit:node m13/ha13.mjs {E} tip=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/hadist13,v1122=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m11-1122/hadist13 ../logs/m13-ha13.{E}.json
+wb:h13t:tip
+wb:h13a:ru351-caprule
+wr:restcorner:h13t,h13a
+wb:h13b:rex-8ae5c93d2
+wb:h13c:rex-8ae5c93d2+rev-6414dddec
+wb:h13d:rev-6414dddec
+wr:expandpress,menupress,pressprobe:h13t,h13b,h13c,h13d
+wr:dblpress:h13t,h13d
+srv:g15-10:dist-tip:node m13/fivey13.mjs {P} ../logs/m13-fivey-10.{E}.json --engine {E} --takes 3
+srv:g15-8:dist-tip:node m13/fivey13.mjs {P} ../logs/m13-fivey-8.{E}.json --engine {E} --takes 3 --cstep 8
+srv:g15-7:dist-tip:node m13/fivey13.mjs {P} ../logs/m13-fivey-7.{E}.json --engine {E} --takes 3 --cstep 7
+srv:segpress-tip:dist-tip:node m9/ink9.mjs {P} m13-segpress-tip --engine {E} --pages nav,dials --grounds field
+srv:segpress-plant:dist-plant-ru190-segpress:node m9/ink9.mjs {P} m13-segpress-plant --engine {E} --pages nav,dials --grounds field
+srv:hasym-tip:dist-tip:node m13/hasym13.mjs {P} tip --engine {E}
+build:ru291-lf14:dist-h13
+srv:hasym-plant:dist-h13:node m13/hasym13.mjs {P} lf14 --engine {E}
+srv:tail:hdist-tip:node m13/tail13.mjs {P} tip --engine {E}
+node:ring1122:chromium,webkit:bash m13/ring1122.sh {E}
+srv:g11:dist-tip@chromium:node m10/cost10.mjs {P} m13-g11 --cells w-seat --reps 20
+srv:cov:dist-tip@chromium:mkdir -p /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/m13-cov && node m13/cov13.mjs {P} /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/m13-cov/tour.json
+node:pillhost-tip:chromium,webkit:node m13/inv13.mjs {E} tip=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-tip ../logs/m13-inv13-pillhost-tip.{E}.json --only pillhost
+wbuild:ru324-nomin:wdist-h13
+node:pillhost-nomin:chromium,webkit:node m13/inv13.mjs {E} nomin=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m10-tip/wdist-h13 ../logs/m13-inv13-pillhost-nomin.{E}.json --only pillhost

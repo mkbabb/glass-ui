@@ -334,6 +334,31 @@ async function cellCapCorner(b, label, dist) {
   }
 }
 
+
+async function cellPillHost(b, label, dist) {
+  // RU-324's pill host cell: a pill dock (the invitation page's default shape) whose host sets `--radius-dock: 1rem` on
+  // `.glass-dock` from the page's first paint: its one-row corner reads min(--radius-dock, half its cross), 16 px, open
+  // and folded, on every frame of an open and a fold; the one-row rule without min() (ru324-nomin) reads half its cross.
+  for (const o of [{ w: 1440 }, { w: 390, coarse: true }]) {
+    const c = await ctxFor(b, dist, o);
+    try {
+      await c.addInitScript(() => { const st = document.createElement("style"); st.textContent = ".glass-dock { --radius-dock: 1rem; }"; const put = () => { if (document.head && !st.isConnected) { document.head.appendChild(st); return true; } return false; }; if (!put()) { const mo = new MutationObserver(() => { if (put()) mo.disconnect(); }); mo.observe(document, { childList: true, subtree: true }); } });
+      const p = await open(c, "n=6&mount=closed&compact=0&cur=1&toggle=run&shape=pill");
+      const R = () => { const d = window.__root.querySelector(".glass-dock"); const pl = d.querySelector(":scope > .dock-plate:not(.dock-capsule-plate)"); const r = pl.getBoundingClientRect(); const cross = Math.min(r.width, r.height); return { used: Math.min(parseFloat(getComputedStyle(pl).borderTopLeftRadius) || 0, cross / 2), want: Math.min(16, cross / 2), cross, open: d.classList.contains("expanded") }; };
+      const s = await p.evaluate(() => { const r = window.__root.querySelector(".glass-dock").getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + r.height / 2 }; });
+      let worst = 0, at = "", n = 0;
+      for (const act of ["open", "fold"]) {
+        const rp = series(p, R, 900); await sleep(30);
+        if (o.coarse) await p.touchscreen.tap(act === "open" ? s.x : 6, act === "open" ? s.y : 120); else if (act === "open") await p.mouse.move(s.x, s.y, { steps: 2 }); else await p.mouse.click(6, 120);
+        for (const r of await rp) { n++; const off = Math.abs(r.used - r.want); if (off > worst) { worst = off; at = `${act} +${r.t} ms ${r.open ? "open" : "folded"} used ${r.used.toFixed(2)} want ${r.want.toFixed(2)} (cross ${r.cross.toFixed(1)})`; } }
+        await sleep(500);
+      }
+      results.push({ cell: "pillhost", label, w: o.w, frames: n, worst: +worst.toFixed(2), at, ok: worst <= 0.5 });
+      say(`pillhost ${label} ${o.w}: a pill dock with --radius-dock: 1rem, over ${n} frames of an open and a fold its corner at most ${worst.toFixed(2)} px off min(16, half its cross)${at ? ` (${at})` : ""} -> ${worst <= 0.5 ? "pass" : "FAIL"}`);
+    } finally { await c.close(); }
+  }
+}
+
 const b = await pw[eng].launch(eng === "webkit" ? { executablePath: `${process.env.HOME}/Library/Caches/ms-playwright/webkit-2287/pw_run.sh` } : {});
 try {
     for (const [label, dist] of Object.entries(DIST)) {
@@ -343,5 +368,6 @@ try {
         if (ONLY.includes("g10f")) await cellG10f(b, label, dist);
         if (ONLY.includes("start")) await cellStart(b, label, dist);
         if (ONLY.includes("capcorner")) await cellCapCorner(b, label, dist);
+        if (ONLY.includes("pillhost")) await cellPillHost(b, label, dist);
     }
 } finally { await b.close(); writeFileSync(outFile, JSON.stringify(results, null, 1)); }

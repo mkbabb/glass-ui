@@ -1,0 +1,57 @@
+{
+ "engine": "webkit",
+ "tag": "waits-tip",
+ "port": "5631",
+ "extra": "",
+ "waits": [
+  {
+   "cause": "hover",
+   "foldMs": 6006,
+   "frame": 10,
+   "want": 2400,
+   "ok": false
+  },
+  {
+   "cause": "focus",
+   "foldMs": 1,
+   "want": 2400,
+   "ok": false
+  },
+  {
+   "cause": "expand",
+   "foldMs": null,
+   "frame": null,
+   "want": 6000,
+   "ok": false
+  },
+  {
+   "cause": "ctl-hover",
+   "foldMs": 3010,
+   "frame": 10,
+   "want": 2400,
+   "ok": false
+  },
+  {
+   "cause": "press",
+   "foldMs": 6005,
+   "frame": 10,
+   "want": 6000,
+   "ok": true
+  },
+  {
+   "cause": "ctl-press",
+   "foldMs": 3003,
+   "frame": 10,
+   "want": 3000,
+   "ok": true
+  },
+  {
+   "cause": "mount",
+   "foldMs": 5980,
+   "frame": 10,
+   "want": 6000,
+   "ok": false,
+   "note": "mounted open; timed from the cell's first read, not the mount itself (the mount precedes it by the page's load)"
+  }
+ ]
+}

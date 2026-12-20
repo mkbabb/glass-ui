@@ -265,6 +265,15 @@ add("diag13-face", "RU-338's offset path read: each region track's translate per
           "        for (const t of order) {\n            t.tx = t.x.d;\n            t.ty = t.y.d;\n            t.el.style.translate = `${t.tx}px ${t.ty}px`;\n            " + LOG + "({ k: \"reg\", t: performance.now(), key: t.key, cls: t.el.className.slice(0, 30), tx: t.tx, ty: t.ty, vx: t.x.v });\n        }\n"),
     (B13, "        const prevPainted = painted();\n", "        const prevPainted = painted();\n        " + LOG + "({ k: \"pp\", t: performance.now(), pp: prevPainted ? { ...prevPainted } : null });\n")])
 
+# RU-339's plants on the path the swap's target takes: the crossfade's `exchange` sync (DockCrossfade.vue:156), which the
+# built takes' marks name as the read that writes the new target (`dock:read` reason "exchange"); the content sync the
+# twelfth's ru314-late defers is not on this path.
+XF = D + "DockCrossfade.vue"
+add("ru339-xlate1", "RU-339 (1)'s plant on the swap's own path: the exchange sync deferred one frame", [
+    (XF, '    watch(activeId, () => dockBody.sync("exchange"), { flush: "post" });', '    watch(activeId, () => requestAnimationFrame(() => dockBody.sync("exchange")), { flush: "post" });')])
+add("ru339-xlate2", "RU-339 (2)'s plant on the swap's own path: the exchange sync deferred two frames", [
+    (XF, '    watch(activeId, () => dockBody.sync("exchange"), { flush: "post" });', '    watch(activeId, () => requestAnimationFrame(() => requestAnimationFrame(() => dockBody.sync("exchange"))), { flush: "post" });')])
+
 def stage(tree, names):
     files, bad = {}, []
     for n in names:

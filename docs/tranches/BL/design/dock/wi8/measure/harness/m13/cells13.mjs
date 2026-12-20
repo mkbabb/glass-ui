@@ -47,7 +47,9 @@ const engine = a.includes("--engine") ? a[a.indexOf("--engine") + 1] : "chromium
 const only = a[a.indexOf("--only") + 1].split(",");
 const extra = a.includes("--q") ? a[a.indexOf("--q") + 1] : "";
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${c}${x}${extra}`;
+// a dock whose test id is not its page cell's name: the cell that mounts it
+const CELLOF = { "w-trigr-h": "w-trigr", "w-daraksha-site": "w-daraksha" };
+const U = (c, x = "") => `http://127.0.0.1:${port}/?c=dock-wi8&cell=${CELLOF[c] ?? c}${x}${extra}`;
 const out = { engine, tag, port, extra };
 const log = (s) => console.log(s);
 const fx = (v) => (v == null ? v : +(+v).toFixed(2));
@@ -65,7 +67,7 @@ try {
     };
     const load = async (p, url, sel) => { await p.goto(url); await p.waitForSelector(sel, { timeout: 30000 }); await p.evaluate(() => document.fonts.ready); await p.mouse.move(4, 890); await sleep(900); };
     // in-page: from now, the time the root next drops `expanded` (rAF-polled), with the frame interval median
-    const FOLDWATCH = (sel) => new Promise((res) => { const d = document.querySelector(sel); const t0 = performance.now(); let last = t0; const gaps = []; const tick = (t) => { gaps.push(t - last); last = t; if (!d.classList.contains("expanded")) { gaps.sort((x, y) => x - y); res({ at: performance.now() - t0, med: gaps[gaps.length >> 1] }); } else if (performance.now() - t0 < 12000) requestAnimationFrame(tick); else res({ at: null, med: null }); }; requestAnimationFrame(tick); });
+    const FOLDWATCH = (sel) => new Promise((res) => { const d = document.querySelector(sel); const t0 = performance.now(); let last = t0; const gaps = []; const tick = (t) => { if (last !== t0) gaps.push(t - last); last = t; if (!d.classList.contains("expanded")) { gaps.sort((x, y) => x - y); res({ at: performance.now() - t0, med: gaps[gaps.length >> 1] }); } else if (performance.now() - t0 < 12000) requestAnimationFrame(tick); else res({ at: null, med: null }); }; requestAnimationFrame(tick); });
 
     if (only.includes("vpane")) {
         const [c, p] = await ctx();
@@ -121,10 +123,13 @@ try {
             const [c, p] = await ctx();
             try {
                 const sel = "[data-testid=w-valuejs]";
+                // the mount's time: an init script notes performance.now() when the dock's root first exists
+                await c.addInitScript(() => { const mo = new MutationObserver(() => { if (!window.__h13mount && document.querySelector("[data-testid=w-valuejs]")) { window.__h13mount = performance.now(); mo.disconnect(); } }); mo.observe(document, { childList: true, subtree: true }); });
                 await p.goto(U("w-valuejs")); await p.waitForSelector(sel, { timeout: 30000 });
                 const open = await p.evaluate((s) => document.querySelector(s).classList.contains("expanded"), sel);
+                const w0 = await p.evaluate(() => performance.now() - (window.__h13mount ?? performance.now()));
                 const w = await p.evaluate(FOLDWATCH, sel);
-                judge("mount", w);
+                judge("mount", { at: w.at == null ? null : w.at + w0, med: w.med });
                 out.waits.at(-1).note = `mounted ${open ? "open" : "folded"}; timed from the cell's first read, not the mount itself (the mount precedes it by the page's load)`;
             } finally { await c.close(); }
         }
@@ -147,7 +152,11 @@ try {
                 const rp = p.evaluate(REC, { id: other, ms: 500 }); await sleep(20); await act(); const rows = await rp; const m = med(rows);
                 for (const [k, f] of [["background", (r) => r.bg], ["colour", (r) => r.col], ["edge", (r) => r.bs]]) { const s = span(rows, f); if (!s) continue; const ok = s.ms <= 120 + m; out.clock.push({ phase, seat: other, k, ms: fx(s.ms), frame: fx(m), from: s.a, to: s.b, ok }); log(`clock ${phase} ${other} ${k}: ${fx(s.ms)} ms from its first changing frame to its rest (bound 120 + one frame ${fx(m)}) ${s.a.slice(0, 40)} -> ${s.b.slice(0, 40)} -> ${ok ? "pass" : "FAIL"}`); }
             }
+            const RECM = ({ sel, ms }) => new Promise((res) => { const rows = [], t0 = performance.now(); const tick = () => { const e = document.querySelector(`${sel} .dock-run-mark`); const cs = e ? getComputedStyle(e) : null; rows.push({ t: performance.now() - t0, bg: cs ? cs.backgroundColor : "none", col: "", bs: cs ? cs.boxShadow : "none" }); if (performance.now() - t0 < ms) requestAnimationFrame(tick); else res(rows); }; requestAnimationFrame(tick); });
+            const mp = p.evaluate(RECM, { sel, ms: 600 });
             const rp = p.evaluate(REC, { id: other, ms: 600 }); await sleep(20); await p.locator(`[data-testid=${other}]`).click(); const rows = await rp; const m = med(rows);
+            const mrows = await mp;
+            for (const [k, f] of [["the mark's background", (r) => r.bg], ["the mark's edge", (r) => r.bs]]) { const sp = span(mrows, f); if (!sp) { log(`clock made current, the run's mark ${k}: no change`); continue; } const ok = sp.ms <= 120 + m; out.clock.push({ phase: "made current", seat: "mark", k, ms: fx(sp.ms), frame: fx(m), from: sp.a, to: sp.b, ok }); log(`clock made current, the run's mark ${k}: ${fx(sp.ms)} ms (bound 120 + one frame ${fx(m)}) ${sp.a.slice(0, 50)} -> ${sp.b.slice(0, 50)} -> ${ok ? "pass" : "FAIL"}`); }
             for (const [k, f] of [["background", (r) => r.bg], ["edge", (r) => r.bs]]) { const s = span(rows, f); if (!s) { log(`clock made current ${other} ${k}: no change`); continue; } const ok = s.ms <= 120 + m; out.clock.push({ phase: "made current", seat: other, k, ms: fx(s.ms), frame: fx(m), from: s.a, to: s.b, ok }); log(`clock made current ${other} ${k}: ${fx(s.ms)} ms (bound 120 + one frame ${fx(m)}) ${s.a.slice(0, 50)} -> ${s.b.slice(0, 50)} -> ${ok ? "pass" : "FAIL"}`); }
         } finally { await c.close(); }
     }
@@ -177,7 +186,7 @@ try {
         { // a shape="tab" seat with `active` (its attribute, data-active)
             const [c, p] = await ctx();
             try {
-                const sel = "[data-testid=w-pwords]"; await load(p, U("w-pwords"), sel); await openByHover(p, sel);
+                const sel = "[data-testid=w-ha]"; await load(p, U("w-ha"), sel); await openByHover(p, sel);
                 const bs = await p.evaluate((s) => { const tabs = [...document.querySelectorAll(`${s} .dock-tab-button`)]; const e = tabs.find((t) => !t.hasAttribute("aria-current")) ?? tabs[0]; if (!e) return "no tab"; e.setAttribute("data-active", ""); return new Promise((r) => setTimeout(() => r(getComputedStyle(e).boxShadow), 400)); }, sel);
                 rec("a shape=tab seat with data-active", true, bs);
             } finally { await c.close(); }
@@ -199,8 +208,9 @@ try {
         for (const [id, host] of cells) {
             const [c, p] = await ctx();
             try {
-                const sel = `[data-testid=${id}]`; await load(p, U(id), sel);
-                if (host) await p.evaluate(([s, v]) => document.querySelector(s).style.setProperty("--radius-card", v), [sel, host]);
+                const sel = `[data-testid=${id}]`;
+                if (host) await p.addInitScript(([s, v]) => { const st = document.createElement("style"); st.textContent = `${s} { --radius-card: ${v}; }`; const put = () => { if (document.head && !st.isConnected) { document.head.appendChild(st); return true; } return false; }; if (!put()) { const mo = new MutationObserver(() => { if (put()) mo.disconnect(); }); mo.observe(document, { childList: true, subtree: true }); } }, [sel, host]);
+                await load(p, U(id), sel);
                 await openByHover(p, sel);
                 const s = await p.evaluate(READ, sel);
                 const law = s.pill ? null : Math.max(s.md, s.dockR - s.padB);
@@ -229,7 +239,7 @@ try {
     if (only.includes("shadows")) {
         out.shadows = [];
         const COUNT = (sel) => { const d = document.querySelector(sel); if (!d) return null; const split = (bs) => (bs && bs !== "none" ? bs.split(/,(?![^(]*\))/).map((x) => x.trim()) : []); const parts = [["root", d], ["plate", d.querySelector(":scope > .dock-plate")], ["capsule", d.querySelector(".dock-capsule-plate")]].filter(([, e]) => e); const r = {}; for (const [k, e] of parts) { const L = split(getComputedStyle(e).boxShadow); r[k] = { outer: L.filter((x) => !/inset/.test(x) && !/^(?:transparent|rgba\(0, 0, 0, 0\))\s+0px\s+0px\s+0px/.test(x) && !/0px 0px 0px( 0px)?$/.test(x)).length, inset: L.filter((x) => /inset/.test(x)).length }; } return r; };
-        const cells = ["w-std", "w-pill", "w-gregg", "w-greggfig", "w-kf", "w-kfcode", "w-valuejs", "w-films", "w-fourier", "w-daraksha", "w-ha"];
+        const cells = ["w-std", "w-pill", "w-gregg", "w-greggfig", "w-kf", "w-kfcode", "w-valuejs", "w-films", "w-fourier", "w-daraksha-site", "w-ha"];
         for (const id of cells) {
             const [c, p] = await ctx();
             try {
@@ -254,8 +264,11 @@ try {
         for (const [id, prop, val] of [["w-rounded"], ["w-card"], ["w-pill"], ["w-vert"], ["w-rounded", "--radius-card", "12px"], ["w-pill", "--radius-dock", "1rem"]]) {
             const [c, p] = await ctx();
             try {
-                const sel = `[data-testid=${id}]`; await load(p, U(id), sel);
-                if (prop) await p.evaluate(([s, k, v]) => document.querySelector(s).style.setProperty(k, v), [sel, prop, val]);
+                const sel = `[data-testid=${id}]`;
+                // the host's token is CSS the page has before the dock mounts (an init script adds the rule), as a site's
+                // stylesheet is; set at run time it reaches no sync until something else moves the dock
+                if (prop) await p.addInitScript(([s, k, v]) => { const st = document.createElement("style"); st.textContent = `${s} { ${k}: ${v}; }`; const put = () => { if (document.head && !st.isConnected) { document.head.appendChild(st); return true; } return false; }; if (!put()) { const mo = new MutationObserver(() => { if (put()) mo.disconnect(); }); mo.observe(document, { childList: true, subtree: true }); } }, [sel, prop, val]);
+                await load(p, U(id), sel);
                 await p.evaluate((src) => { window.__h13probe = src; }, PROBE.toString());
                 await sleep(200);
                 const b = await p.locator(sel).boundingBox();

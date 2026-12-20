@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+clock hover in w-std-search background: 212.2 ms from its first changing frame to its rest (bound 120 + one frame 7.5) rgba(0, 0, 0, 0) -> oklab(0 0 0 / 0.065) -> FAIL
+clock hover in w-std-search colour: 212.2 ms from its first changing frame to its rest (bound 120 + one frame 7.5) color(srgb 0 0 0 / 0.8) -> rgb(28, 25, 23) -> FAIL
+clock hover out w-std-search background: 203.4 ms from its first changing frame to its rest (bound 120 + one frame 7.8) oklab(0 0 0 / 0.065) -> rgba(0, 0, 0, 0) -> FAIL
+clock hover out w-std-search colour: 213.2 ms from its first changing frame to its rest (bound 120 + one frame 7.8) rgb(28, 25, 23) -> color(srgb 0 0 0 / 0.8) -> FAIL
+clock made current w-std-search background: no change
+clock made current w-std-search edge: no change
+relay w-seat (shape-rounded): dock 16 px, block padding 8, the law 8; seats 6, worst 12 px (w-seat-home 20 against 8); concentric ends 12 px -> FAIL
+relay w-std (shape-rounded): dock 16 px, block padding 8, the law 8; seats 6, worst 12 px (w-std-home 20 against 8); concentric ends 12 px -> FAIL
+relay w-vert (shape-rounded): dock 16 px, block padding 12, the law 6; seats 3, worst 14 px (Home 20 against 6); concentric ends do not apply (4 under 6) -> FAIL
+relay w-cockpit (shape-rounded): dock 16 px, block padding 4, the law 12; seats 3, worst 10 px (Table 22 against 12); concentric ends 10 px -> FAIL
+relay w-ctl (shape-rounded): dock 16 px, block padding 4, the law 12; seats 4, worst 10 px (Table 22 against 12); concentric ends 10 px -> FAIL
+relay w-rounded (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 12 px (Home 20 against 8); concentric ends 12 px -> FAIL
+relay w-roundf (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 12 px (Home 20 against 8); concentric ends 12 px -> FAIL
+relay w-pill (shape-rounded): dock 16 px, block padding 8, the law 8; seats 4, worst 12 px (w-pill-read 20 against 8); concentric ends 12 px -> FAIL
+relay w-rounded --radius-card 16px (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 12 px (Home 20 against 8); concentric ends 12 px -> FAIL
+relay w-rounded --radius-card 28px (shape-rounded): dock 28 px, block padding 8, the law 20; seats 3, worst 0 px (); concentric ends 0 px -> pass
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-trigr-h]') to be visible[22m
+
+    at load (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m13/cells13.mjs:66:70)
+    at async file:///Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m13/cells13.mjs:224:56 {
+  log: [
+    "  - waiting for locator('[data-testid=w-trigr-h]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0
+2026-12-19 19:43:12 cells tip chromium (dist-tip: clock,relay,shadows,bscope,corners) rc=1

@@ -1,0 +1,586 @@
+{
+ "engine": "webkit",
+ "tag": "proto",
+ "port": "5631",
+ "extra": "",
+ "clock": [
+  {
+   "phase": "hover in",
+   "seat": "w-std-search",
+   "k": "background",
+   "ms": 132,
+   "frame": 10,
+   "from": "rgba(0, 0, 0, 0)",
+   "to": "oklab(0 0 0 / 0.065)",
+   "ok": false
+  },
+  {
+   "phase": "hover in",
+   "seat": "w-std-search",
+   "k": "colour",
+   "ms": 132,
+   "frame": 10,
+   "from": "color(srgb 0 0 0 / 0.8)",
+   "to": "rgb(28, 25, 23)",
+   "ok": false
+  },
+  {
+   "phase": "hover out",
+   "seat": "w-std-search",
+   "k": "background",
+   "ms": 131,
+   "frame": 10,
+   "from": "oklab(0 0 0 / 0.065)",
+   "to": "rgba(0, 0, 0, 0)",
+   "ok": false
+  },
+  {
+   "phase": "hover out",
+   "seat": "w-std-search",
+   "k": "colour",
+   "ms": 143,
+   "frame": 10,
+   "from": "rgb(28, 25, 23)",
+   "to": "color(srgb 0 0 0 / 0.8)",
+   "ok": false
+  }
+ ],
+ "edge": [
+  {
+   "cell": "aria-pressed alone, dark (fourier's theme seat)",
+   "want": "bare",
+   "has": false,
+   "bs": "none",
+   "ok": true,
+   "note": "w-std-settings given aria-pressed=true, no data-active"
+  },
+  {
+   "cell": "an icon trigger with its menu open",
+   "want": "bare",
+   "has": false,
+   "bs": "none",
+   "ok": true,
+   "note": "aria-expanded=true"
+  },
+  {
+   "cell": "a shape=tab seat with data-active",
+   "want": "edge",
+   "has": true,
+   "bs": "oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset",
+   "ok": true,
+   "note": ""
+  },
+  {
+   "cell": "the current seat under Reduce Motion",
+   "want": "edge",
+   "has": true,
+   "bs": "oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset",
+   "ok": true,
+   "note": ""
+  }
+ ],
+ "relay": [
+  {
+   "cell": "w-seat",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-std",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-vert",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 12,
+   "law": 6,
+   "worst": 0,
+   "at": "",
+   "concentric": "does not apply",
+   "ok": true
+  },
+  {
+   "cell": "w-cockpit",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 4,
+   "law": 12,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-ctl",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 4,
+   "law": 12,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-rounded",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-roundf",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-pill",
+   "host": null,
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-rounded",
+   "host": "16px",
+   "shape": "shape-rounded",
+   "dockR": 16,
+   "padB": 8,
+   "law": 8,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-rounded",
+   "host": "28px",
+   "shape": "shape-rounded",
+   "dockR": 28,
+   "padB": 8,
+   "law": 20,
+   "worst": 0,
+   "at": "",
+   "concentric": 0,
+   "ok": true
+  },
+  {
+   "cell": "w-trigr-h",
+   "controls": [
+    "w-trigr-h-start 8px (66x40)",
+    "w-trigr-h-run 8px (40x40)",
+    "w-trigr-h-end 8px (63x40)"
+   ]
+  },
+  {
+   "cell": "w-segpair",
+   "controls": [
+    "w-segpair-seg indicator 12px (92x44)"
+   ]
+  }
+ ],
+ "shadows": [
+  {
+   "cell": "w-std",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-pill",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-gregg",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-greggfig",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-kf",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-kfcode",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-valuejs",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-films",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-fourier",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-daraksha-site",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  },
+  {
+   "cell": "w-ha",
+   "folded": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "open": {
+    "root": {
+     "outer": 0,
+     "inset": 0
+    },
+    "plate": {
+     "outer": 1,
+     "inset": 3
+    }
+   },
+   "ok": true
+  }
+ ],
+ "bscope": [
+  {
+   "cell": "w-kf",
+   "width": 1440,
+   "siblings": 0,
+   "siblingMove": 0,
+   "growth": 194,
+   "startMove": 97,
+   "endMove": 97,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-kf",
+   "width": 390,
+   "siblings": 0,
+   "siblingMove": 0,
+   "growth": 194,
+   "startMove": 97,
+   "endMove": 97,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-greggfig",
+   "width": 1440,
+   "siblings": 1,
+   "siblingMove": 0,
+   "growth": 0,
+   "startMove": 0,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-greggfig",
+   "width": 390,
+   "siblings": 1,
+   "siblingMove": 0,
+   "growth": 0,
+   "startMove": 0,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-valuejs",
+   "width": 1440,
+   "siblings": 1,
+   "siblingMove": 0,
+   "growth": 0,
+   "startMove": 78.03,
+   "endMove": 78.02,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-valuejs",
+   "width": 390,
+   "siblings": 1,
+   "siblingMove": 0,
+   "growth": 0,
+   "startMove": 0,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-kfcode",
+   "width": 1440,
+   "siblings": 0,
+   "siblingMove": 0,
+   "growth": 104,
+   "startMove": 104,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "w-kfcode",
+   "width": 390,
+   "siblings": 0,
+   "siblingMove": 0,
+   "growth": 104,
+   "startMove": 104,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "pager",
+   "width": 1440,
+   "siblings": 3,
+   "siblingMove": 0,
+   "growth": 0,
+   "startMove": 0,
+   "endMove": 0,
+   "shadowValues": 1
+  },
+  {
+   "cell": "pager",
+   "width": 390,
+   "siblings": 3,
+   "siblingMove": 0,
+   "growth": 51.27,
+   "startMove": 25.63,
+   "endMove": 25.64,
+   "shadowValues": 1
+  }
+ ]
+}
