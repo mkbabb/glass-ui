@@ -652,8 +652,16 @@
             display: none;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css) takes the halo away as the
+       brackets do, and a flip at run time fades it first: its opacity (over the inline
+       fade glass writes on a detented or reduced sheet) on the effect clock, then
+       `display: none`, so it leaves no backdrop filter at rest. */
     :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
+        opacity: 0 !important;
         display: none;
+        transition:
+            opacity var(--duration-fast) var(--ease-standard),
+            display var(--duration-fast) allow-discrete;
     }
 
     /* Top/bottom sheets span the full width and anchor to their edge. */

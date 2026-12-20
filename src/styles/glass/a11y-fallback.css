@@ -23,29 +23,56 @@
         --glass-grain-opacity: 0;
     }
 }
+/* ── The level's clock ──────────
+   The level and the grain are cascading scalars declared at `:root`, and the plate
+   colours, the rims and the five blurs are composed there from the level, so a change
+   of either at the root (the site's switch below, or one of the brackets) eases every
+   surface that reads them over the effect clock, a site's own included, rather than in
+   one frame. Zero weight in `components`, so a site's own `transition` on `<html>`
+   replaces it. */
+@layer components {
+    :where(:root) {
+        transition:
+            --glass-level var(--duration-fast) var(--ease-standard),
+            --glass-grain-opacity var(--duration-fast) var(--ease-standard);
+    }
+}
+
 /* ── The opaque tier, chosen by the site ──────────
    `data-glass="opaque"` on `<html>` is the reduced-transparency path a site chooses for
-   every reader. It sets what the bracket above sets, and also the five blur tokens to
-   `none`, as `.glass-opaque` does, so no plate samples a backdrop at level 0, and the
-   three under-shadow tokens to a clear zero layer (each is read inside a shadow list,
-   where `none` would void the list). It sets custom properties only, so the root paints
-   what it painted. The rule sits on `:root`, where the plate tokens are declared, so they
-   re-resolve at level 0; on any other element the attribute does nothing. The surfaces
-   that answer the media query with a bracket of their own answer the attribute with a
-   twin of it, and the deep rung and the veil, which hold their blur at their own
-   element, read it there (glass/deep.css). `data-surface="opaque"` is a different
-   thing: it paints the one element that carries it as a card. */
+   every reader. It sets what the bracket above sets, and the three under-shadow tokens to
+   a clear zero layer (each is read inside a shadow list, where `none` would void the
+   list). It sets custom properties only, so the root paints what it painted. The rule
+   sits on `:root`, where the plate tokens are declared, so they re-resolve at level 0;
+   on any other element the attribute does nothing. A flip at run time eases: the level
+   falls to 0 over its clock, each plate firms and its blur thins to `blur(0)`, and only
+   then do the five blur tokens (and `--control-surface-blur`, composed from one of them)
+   become `none`, as `.glass-opaque` sets them, so no plate samples a backdrop at rest.
+   A style query reads the root's level from `<body>` (a query never matches its own
+   element), so `none` lands in the frame the level reaches 0, and a flip back lifts it in
+   the first frame the level leaves 0. The surfaces that answer the media query with a
+   bracket of their own answer the attribute with a twin of it, and the deep rung and
+   the veil, which hold their blur at their own element, take `none` there by the same
+   query (glass/deep.css). `data-surface="opaque"` is a different thing: it paints the
+   one element that carries it as a card. */
 :root[data-glass="opaque"] {
     --glass-level: 0;
     --glass-grain-opacity: 0;
-    --glass-blur-wash: none;
-    --glass-blur-quiet: none;
-    --glass-blur-resting: none;
-    --glass-blur-floating: none;
-    --glass-blur-overlay: none;
     --glass-under-shadow-quiet: 0 0 0 0 transparent;
     --glass-under-shadow-default: 0 0 0 0 transparent;
     --glass-under-shadow-vivid: 0 0 0 0 transparent;
+}
+@layer components {
+    @container style(--glass-level: 0) {
+        :where(:root[data-glass="opaque"]) > body {
+            --glass-blur-wash: none;
+            --glass-blur-quiet: none;
+            --glass-blur-resting: none;
+            --glass-blur-floating: none;
+            --glass-blur-overlay: none;
+            --control-surface-blur: none;
+        }
+    }
 }
 
 /* ── Accessibility: high contrast ─────────────────

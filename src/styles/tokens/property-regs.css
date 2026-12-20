@@ -157,6 +157,15 @@
     initial-value: 1;
 }
 
+/* The grain's alpha, a cascading scalar beside the level: registered so the root's clock
+   (glass/a11y-fallback.css) eases it when the site's opaque switch or a bracket takes the
+   grain away, rather than dropping it in one frame. */
+@property --glass-grain-opacity {
+    syntax: "<number>";
+    inherits: true;
+    initial-value: 0.025;
+}
+
 /* The OBSERVER's measured backdrop relative-luminance. `useGlassBackdropLuminance`
    WRITES this (0..1) on the glass target; the ONE clamp that reads it lives in
    `@utility glass-plate` (glass/veil.css) and composes AT THE ELEMENT, so every surface

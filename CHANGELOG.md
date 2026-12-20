@@ -144,11 +144,18 @@ its own entry below:
   leaves them: a Toast that dissolves as it leaves runs a zero-radius blur until it is
   gone, and the `::backdrop` of a `<dialog class="glass-top-layer">` keeps its blur (no
   glass part uses that class). The page's own background does not change. A page that sets
-  or clears the attribute while it is shown sees each plate firm or clear, its edge change
-  and its blur ease out or in over 200 ms (150 ms under Reduce Motion), and a modal
-  Dialog's frost fade out, rather than in one frame; a strong-scrim Sheet's edge halo still
-  leaves at once. On any element but `<html>` the attribute does nothing. A GlassDock is left
-  to the dock redesign.
+  or clears the attribute while it is shown sees every surface ease over 200 ms (150 ms
+  under Reduce Motion) rather than in one frame. The level and the grain tween at the root,
+  so each plate firms or clears, its edge changes and its blur thins to nothing or comes
+  back, a surface of your own that reads glass's plate or blur tokens included; a blur
+  leaves the page only once the level has reached 0. A modal Dialog's frost and a
+  strong-scrim Sheet's edge halo fade out and then leave the page. Two small steps remain:
+  cleared while a strong-scrim Sheet is open, the halo comes back in one frame, and a Select
+  or menu open as a phone-width sheet, whose plate is already three quarters of the way to
+  solid, takes the last quarter in the flip's frame. glass sets `transition` on `<html>` for
+  the root's tween, at zero weight, so a `transition` of your own on `<html>` replaces it;
+  list `--glass-level` and `--glass-grain-opacity` in yours to keep the ease. On any element
+  but `<html>` the attribute does nothing. A GlassDock is left to the dock redesign.
 - **`--border` and `--input` are documented as hairlines**, about 1.9:1 on the page and
   never a control's only edge; a control's edge is the perimeter ink, 3:1 on the page.
 
