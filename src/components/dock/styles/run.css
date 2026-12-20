@@ -636,6 +636,7 @@
         height: var(--dock-run-mark-h);
         border-radius: var(--dock-run-mark-r);
         background: var(--dock-control-active-bg);
+        box-shadow: var(--dock-active-shadow, var(--_dock-current-edge));
         pointer-events: none;
     }
 
@@ -659,6 +660,7 @@
         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat][aria-current]:not([aria-current="false"]),
         .glass-dock :where(.dock-layers) > .dock-run[data-marked] [data-glass-dock-seat] [aria-current]:not([aria-current="false"]) {
             background-color: var(--dock-control-active-bg);
+            box-shadow: var(--dock-active-shadow, var(--_dock-current-edge));
         }
     }
 

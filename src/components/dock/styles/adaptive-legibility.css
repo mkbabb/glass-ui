@@ -89,6 +89,15 @@
        glass's ink, and a rim its light, so each still reads on the plate:
        `--control-surface-bg-hover`, the two rims and the dock's control fills stay as
        `:root` composed them. */
+    /* Under forced colours every surface is opaque (glass/a11y-fallback.css), and the dock
+       sets its own level, so it answers there itself: level 0 and no grain. */
+    @media (forced-colors: active) {
+        .glass-dock {
+            --glass-level: 0;
+            --glass-grain-opacity: 0;
+        }
+    }
+
     .glass-dock[data-backdrop-mode="static"] {
         --glass-level: 0;
         --glass-backdrop-luma: 0;

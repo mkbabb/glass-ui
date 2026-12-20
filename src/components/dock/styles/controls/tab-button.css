@@ -48,7 +48,7 @@
            every seat taller than 32px. */
         border-radius: var(
             --dock-control-radius,
-            calc(var(--dock-control-size, var(--size-icon-btn)) / 2)
+            var(--_dock-seat-corner, calc(var(--dock-control-size, var(--size-icon-btn)) / 2))
         );
         /* Default font-size carries through to text-only tab content; consumers
            wrapping content in an explicit type utility (e.g. `text-hero`,

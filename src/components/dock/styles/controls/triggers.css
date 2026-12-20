@@ -55,7 +55,7 @@
            every seat taller than 32px. */
         border-radius: var(
             --dock-control-radius,
-            calc(var(--dock-control-size, var(--size-icon-btn)) / 2)
+            var(--_dock-seat-corner, calc(var(--dock-control-size, var(--size-icon-btn)) / 2))
         );
         /* The dock-icon-button legibility base (`--dock-fg-on-aurora`), at full ink: nothing in
            a dock is drawn dimmer to rank it. */
@@ -90,9 +90,8 @@
         /* One gap. A trigger in a run keeps 10.1.5's icon-to-label gap, the
            tab's (tab-button.css), so choosing a seat still changes no width. */
         gap: var(--icon-label-gap);
-        /* Under the tab's padding the trigger's painted plate is a stadium
-           of its own box. */
-        border-radius: var(--radius-stadium);
+        /* Under the tab's padding the trigger's painted plate takes a seat's corner. */
+        border-radius: var(--dock-control-radius, var(--_dock-seat-corner, var(--radius-stadium)));
         padding: var(--dock-tab-padding-block, 0.375rem) var(--dock-tab-padding-inline, 0.75rem);
         font-size: var(--type-small);
         line-height: 1;

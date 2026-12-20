@@ -155,20 +155,9 @@
         pointer-events: none;
     }
 
-    /* Folded and still, the root takes the plates' corner (morph.css draws a capsule-less
-       folded card or rounded dock as a circle), so the cast it draws is the plates' shape
-       and the first frame of a morph keeps it. */
-    .glass-dock[data-capsule].collapsed:not([data-morphing]):not(.vertical):not(.shape-pill) {
-        border-radius: var(--_dock-capsule-lead);
-    }
-
-    /* ── THE CAST ────────────────────────────────────────────────────────────────
-       One cast for the pair, on the root, as today. The root's two inset rims follow
-       its box, which is the pair's, so open they would draw across the gap: the open
-       dock keeps its cast alone. Folded, the cast has no rims already (morph.css). */
-    .glass-dock[data-capsule]:not(.collapsed) {
-        box-shadow: var(--shadow-dock-override, var(--shadow-dock));
-    }
+    /* THE CAST. Each plate casts the dock's one shadow, the dock's own and the capsule's,
+       and the root casts none: the root keeps its host's room, wider than the glass where
+       the run sheds, and a cast there drew a band of empty page beside the glass. */
 
     /* ── THE DOCK'S OWN PLATE ────────────────────────────────────────────────────
        Open or morphing, it stops K and G short of the root's trailing edge, and its

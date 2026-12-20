@@ -272,6 +272,22 @@
     .glass-dock.dark {
         --_dock-edge-step: 76%;
     }
+    /* The edge draws on what is current: an `aria-current` seat or tab, an `active` one, the
+       run's mark and, under reduced motion, the seat that paints in its place (run.css), and a
+       selected segment (below); never on an open menu's trigger or a bare `aria-pressed`. */
+    .glass-dock :is(.dock-icon-button, .dock-tab-button, .dock-trigger, .dock-select-trigger, .dock-dropdown-trigger):is([aria-current]:not([aria-current="false"]), [data-active], .is-active, .active) {
+        box-shadow: var(--dock-active-shadow, var(--_dock-current-edge));
+    }
+
+    /* A seat follows the dock's corner across its padding, never under the control corner
+       (`--radius-md` until the control rung is named): a rounded square in a rounded or card
+       dock, a circle in a pill, where the seat's own half-size default stands. */
+    .glass-dock.shape-rounded {
+        --_dock-seat-corner: max(var(--radius-md), calc(var(--radius-card) - var(--dock-padding-block)));
+    }
+    .glass-dock.shape-card {
+        --_dock-seat-corner: max(var(--radius-md), calc(var(--dock-card-radius) - var(--dock-padding-block)));
+    }
 
     /* Inside a dock a press is the seat's press scale and 2 % of the ink over its own
        fill, and a seat that is not current is pressed over the hover step at every pointer, so a
@@ -303,10 +319,9 @@
         background-clip: border-box;
     }
 
-    /* Inside a dock a Select's trigger and a SegmentedTabs take a seat's
-       stadium, half their block size, as every dock seat does. */
+    /* Inside a dock a Select's trigger and a SegmentedTabs take a seat's corner. */
     .glass-dock :is(button[role="combobox"].control-surface, .segmented-tabs:not(.segmented-tabs--underline) :is(.segmented-tab, .segmented-indicator), .glass-capsule-track) {
-        border-radius: var(--radius-stadium);
+        border-radius: var(--dock-control-radius, var(--_dock-seat-corner, var(--radius-stadium)));
     }
 
     /* Inside a dock a segmented control has no channel of its own: the plate is its track

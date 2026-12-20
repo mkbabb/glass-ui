@@ -56,7 +56,7 @@
            an ellipse on every wide seat's hover and active plate. */
         border-radius: var(
             --dock-control-radius,
-            calc(var(--dock-control-size, var(--size-icon-btn)) / 2)
+            var(--_dock-seat-corner, calc(var(--dock-control-size, var(--size-icon-btn)) / 2))
         );
         /* Foreground base routes through `--dock-fg-on-aurora` (defaults to
            `--foreground`, byte-identical to before) so a consumer floating the
