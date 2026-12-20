@@ -1,0 +1,50 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+v11.1.0: 80 names  {"component":8,"function":6,"prop":33,"slot":11,"exposed":10,"emit":1,"attribute":11}
+v11.3.0: 83 names  {"component":8,"function":6,"prop":35,"slot":12,"exposed":10,"emit":1,"attribute":11}
+v11.3.1: 83 names  {"component":8,"function":6,"prop":35,"slot":12,"exposed":10,"emit":1,"attribute":11}
+da809e2d1: 79 names  {"component":9,"function":1,"prop":31,"slot":17,"exposed":10,"attribute":11}
+
+v11.3.0 against v11.1.0: +3 -0 net +3
+  + prop GlassDock.run
+  + prop GlassDock.hoverIntent
+  + slot GlassDock#capsule
+
+v11.3.1 against v11.1.0: +3 -0 net +3
+  + prop GlassDock.run
+  + prop GlassDock.hoverIntent
+  + slot GlassDock#capsule
+
+da809e2d1 against v11.1.0: +16 -17 net -1
+  + component DockOutlet
+  + component ControlsDock
+  + prop GlassDock.run
+  + prop GlassDock.hoverIntent
+  + slot GlassDock#rim
+  + slot GlassDock#capsule
+  + prop DockOutlet.to
+  + prop DockOutlet.region
+  + slot DockOutlet#default
+  + prop ControlsDock.label
+  + prop ControlsDock.corner
+  + prop ControlsDock.within
+  + slot ControlsDock#default
+  + slot ControlsDock#collapsed
+  + slot ControlsDock#persistent
+  + slot ControlsDock#persistent-end
+  - component DockBackgroundToggle
+  - function DOCK_CONTEXT_KEY
+  - function useDockContext
+  - function provideDockContext
+  - function useDockCtaReceive
+  - function useDockSearch
+  - slot GlassDock#search
+  - prop DockLayerGroup.orientation
+  - prop DockLayerGroup.switcherPosition
+  - prop DockLayerGroup.motion
+  - prop DockControl.as
+  - prop DockControl.asChild
+  - prop DockBackgroundToggle.paused
+  - prop DockBackgroundToggle.pauseLabel
+  - prop DockBackgroundToggle.playLabel
+  - emit DockBackgroundToggle@update:paused
+  - prop DockSeparator.anchor

@@ -1,0 +1,45 @@
+sweep w-seat: 56 steps from 375 px; the fit flag flips at 326 px
+   cap 330: fits true, port 256, span 253, overflow 1 px (overflow-x visible), dock 314, open true
+   cap 329: fits true, port 255, span 253, overflow 2 px (overflow-x visible), dock 313, open true
+   cap 328: fits true, port 254, span 253, overflow 3 px (overflow-x visible), dock 312, open true
+   cap 327: fits true, port 253, span 253, overflow 4 px (overflow-x visible), dock 311, open true
+   cap 326: fits false, port 252, span 253, overflow 9 px (overflow-x auto), dock 310, open true
+   fresh at cap 330: fits true, port 256, span 253, overflow 1 px, dock 314, open true
+   fresh at cap 329: fits true, port 255, span 253, overflow 2 px, dock 313, open true
+   fresh at cap 328: fits true, port 254, span 253, overflow 3 px, dock 312, open true
+   fresh at cap 327: fits true, port 253, span 253, overflow 4 px, dock 311, open true
+sweep w-seat: the widths where the run fits and overflows its port by 1 to 8 px, loaded fresh: 330 (1 px), 329 (2 px), 328 (3 px), 327 (4 px)
+sweep w-fourier-app: 56 steps from 365 px; the fit flag flips at 316 px
+   cap 320: fits true, port 296, span 293, overflow 1 px (overflow-x visible), dock 304, open true
+   cap 319: fits true, port 295, span 293, overflow 2 px (overflow-x visible), dock 303, open true
+   cap 318: fits true, port 294, span 293, overflow 3 px (overflow-x visible), dock 302, open true
+   cap 317: fits true, port 293, span 293, overflow 4 px (overflow-x visible), dock 301, open true
+   cap 316: fits false, port 292, span 293, overflow 9 px (overflow-x auto), dock 300, open true
+   fresh at cap 320: fits true, port 296, span 293, overflow 1 px, dock 304, open true
+   fresh at cap 319: fits true, port 295, span 293, overflow 2 px, dock 303, open true
+   fresh at cap 318: fits true, port 294, span 293, overflow 3 px, dock 302, open true
+   fresh at cap 317: fits true, port 293, span 293, overflow 4 px, dock 301, open true
+sweep w-fourier-app: the widths where the run fits and overflows its port by 1 to 8 px, loaded fresh: 320 (1 px), 319 (2 px), 318 (3 px), 317 (4 px)
+w-seat caps: 330 329 328 327; fourier caps: 320,319,318,317
+{"cell":"1440-fine-light","rows":"p11m-press-cap330.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":731,"firstChange":255.6,"lastChange":6105.2,"sc
+{"cell":"1440-fine-light","rows":"p11m-key-cap330.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":398,"firstChange":99.4,"lastChange":471.5,"screen
+{"cell":"1440-fine-light","rows":"p11m-press-cap329.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":733,"firstChange":251.1,"lastChange":6123.2,"sc
+{"cell":"1440-fine-light","rows":"p11m-key-cap329.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":398,"firstChange":91.8,"lastChange":467.9,"screen
+{"cell":"1440-fine-light","rows":"p11m-press-cap328.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":730,"firstChange":252.9,"lastChange":6094.3,"sc
+{"cell":"1440-fine-light","rows":"p11m-key-cap328.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":398,"firstChange":84.8,"lastChange":461.3,"screen
+{"cell":"1440-fine-light","rows":"p11m-press-cap327.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":732,"firstChange":257.7,"lastChange":6115.3,"sc
+{"cell":"1440-fine-light","rows":"p11m-key-cap327.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":398,"firstChange":93,"lastChange":468.2,"screenca
+== g6d (the press)
+pass p11m-press-cap327.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 548 to the lift; largest box change 0.01 px (seat#2 row 394 (press-library)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p11m-press-cap328.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 546 to the lift; largest box change 0.01 px (seat#1 row 305 (press-search)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p11m-press-cap329.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 549 to the lift; largest box change 0.01 px (seat#1 row 297 (press-search)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+pass p11m-press-cap330.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 548 to the lift; largest box change 0.01 px (seat#0 row 206 (press-read)); folded rows 0; per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 0.00
+== g6c (the keyboard)
+pass p11m-key-cap327.wi8.chromium.1440-fine-light.rows.json: rows 292, largest box change 0.00 px (-), folded rows 0
+pass p11m-key-cap328.wi8.chromium.1440-fine-light.rows.json: rows 293, largest box change 0.00 px (-), folded rows 0
+pass p11m-key-cap329.wi8.chromium.1440-fine-light.rows.json: rows 292, largest box change 0.00 px (-), folded rows 0
+pass p11m-key-cap330.wi8.chromium.1440-fine-light.rows.json: rows 293, largest box change 0.00 px (-), folded rows 0
+theme w-fourier-app at cap 320: fits true (port 296, span 293, overflow 1 px), offset 0 before the press; over 108 frames the offset moves 0 px and the first seat 0 px -> pass
+theme w-fourier-app at cap 319: fits true (port 295, span 293, overflow 2 px), offset 0 before the press; over 109 frames the offset moves 0 px and the first seat 0 px -> pass
+theme w-fourier-app at cap 318: fits true (port 294, span 293, overflow 3 px), offset 0 before the press; over 108 frames the offset moves 0 px and the first seat 0 px -> pass
+theme w-fourier-app at cap 317: fits true (port 293, span 293, overflow 4 px), offset 0 before the press; over 107 frames the offset moves 0 px and the first seat 0 px -> pass

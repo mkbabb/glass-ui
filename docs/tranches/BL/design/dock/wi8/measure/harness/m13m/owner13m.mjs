@@ -32,7 +32,7 @@
 //             highlight against the dock, and the edge.
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync, readFileSync } from "node:fs";
-import { MARK, EDGE_READ, WORDS_READ } from "./edgeread13.mjs";
+import { MARK, EDGE_READ, WORDS_READ } from "../m13/edgeread13.mjs";
 const require = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
 const pw = require("playwright");
 const a = process.argv.slice(2);

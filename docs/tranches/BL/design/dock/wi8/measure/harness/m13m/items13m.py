@@ -80,6 +80,8 @@ def cells12(E):
     out = []
     for n, s, d, cmd in c + ink:
         cmd = f"{cmd} >> {L}/m13m/cells12-{n}.{E}.txt 2>&1" if ">" not in cmd else cmd
+        if s in ("prev", "plant", "base") and ";" in cmd:   # a chain runs whole inside the server's run
+            assert "'" not in cmd, n; cmd = f"sh -c '{cmd}'"
         out.append((n, d, {"prev": SRV, "plant": DEV, "base": BASE}.get(s, lambda x: x)(cmd)))
     return out
 LONG = ("ends12", "inv11", "cellsw12", "press12", "inv12", "ends12-h")

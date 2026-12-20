@@ -1,0 +1,52 @@
+conc w-seat folded: start 12 end 12 (cross 0/0), r 16, plate 102x56, w-seat-home .. face, padding block 8px inline 8px -> FAIL
+conc w-seat open: start 12 end 12 (cross 0/0), r 16, plate 319x56, w-seat-home .. w-seat-settings, padding block 8px inline 8px -> FAIL
+conc w-vert folded: start 16 end 16 (cross 0/0), r 16, plate 64x64, face .. face, padding block 12px inline 12px -> FAIL
+conc w-vert open: start 16 end 16 (cross 0/0), r 16, plate 64x160, Home .. Library, padding block 12px inline 12px -> FAIL
+conc w-cockpit folded: start 10 end 10 (cross 0/0), r 16, plate 52x52, face .. face, padding block 4px inline 4px -> FAIL
+conc w-cockpit open: start 10 end 10 (cross 0/0), r 16, plate 156x52, Table .. Chart, padding block 4px inline 4px -> FAIL
+conc w-blockpad folded: start 10 end 10 (cross 0/0), r 16, plate 52x52, face .. face, padding block 6px inline 6px -> FAIL
+conc w-blockpad open: start 10 end 10 (cross 0/0), r 16, plate 148x52, Home .. Library, padding block 6px inline 6px -> FAIL
+conc w-ctl folded: start 10 end 10 (cross 0/0), r 16, plate 52x52, face .. face, padding block 4px inline 4px -> FAIL
+conc w-ctl open: start 10 end 10 (cross 0/0), r 16, plate 208x52, Table .. Panel, padding block 4px inline 4px -> FAIL
+conc demo-rail open: start 16 end 16 (cross 0/0), r 16, plate 64x661, Foundations .. Open the configurator, padding block 12px inline 12px -> FAIL
+glyph w-seat: 6 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-slides: 3 icon seats, seat 36 (--dock-control-size 36), glyph 32.39 against .9 of it, 32.4; worst Previous -0.01 px -> pass
+glyph w-vert: 3 icon seats, seat 40 (--dock-control-size 40), glyph 36 against .9 of it, 36; worst Home 0 px -> pass
+glyph w-cockpit: 3 icon seats, seat 44 (--dock-control-size 44), glyph 39.59 against .9 of it, 39.6; worst Table -0.01 px -> pass
+glyph w-ctl: 4 icon seats, seat 44 (--dock-control-size 44), glyph 22 against .5 of it, 22; worst Table 0 px -> pass
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 7 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 0.00 px (none) over 5 choices; marks past their seat 0 of 1 -> pass
+o427 w-ha&chev=ha: largest width change 28.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+rail w-arail (hover: none true): rest open 68.0x280.0 | collapse() folded 68.0x118.0 | expand() open 68.0x280.0 | 6.5 s later open 68.0x280.0; want open, folded, open, open -> pass
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 108 frames, reserve 187px | to short: host 205..205 over 109 frames, reserve 187px; largest change 0.00 px -> pass
+ringd open: 107 frames with a current seat (Reader), gaps median 8.3 largest 33.3 ms, shadows rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 4; the ring cut on a whole seat where it paints at 0.1 or more on 0 (and under 0.1 on 8, printed) -> pass
+ringd current changes: 109 frames with a current seat (Search), gaps median 8.3 largest 10.4 ms, shadows rgba(0, 0, 0, 0) 0px 0px 0px 0px / rgba(194, 65, 12, 0.01) 0px 0px 0px 0.0153128px / rgba(194, 65, 12, 0.05) 0px 0px 0px 0.0787597px / rgba(194, 65, 12, 0.145) 0px 0px 0px 0.214934px / rgba(194, 65, 12, 0.3) 0px 0px 0px 0.451224px / rgba(194, 65, 12, 0.486) 0px 0px 0px 0.729412px / rgba(194, 65, 12, 0.643) 0px 0px 0px 0.963383px / rgba(194, 65, 12, 0.753) 0px 0px 0px 1.12961px / rgba(194, 65, 12, 0.835) 0px 0px 0px 1.2518px / rgba(194, 65, 12, 0.894) 0px 0px 0px 1.33861px / rgba(194, 65, 12, 0.933) 0px 0px 0px 1.40089px / rgba(194, 65, 12, 0.965) 0px 0px 0px 1.44461px / rgba(194, 65, 12, 0.984) 0px 0px 0px 1.47408px / rgba(194, 65, 12, 0.996) 0px 0px 0px 1.49145px / rgba(194, 65, 12, 1) 0px 0px 0px 1.49926px / rgb(194, 65, 12) 0px 0px 0px 1.5px; the seat itself cut on 0; the ring cut on a whole seat where it paints at 0.1 or more on 0 (and under 0.1 on 0, printed) -> pass
+hc1 w-atlas-preset head row: open 143 frames, largest move 0 px | fold 146 frames, largest move 0 px -> pass; out-of-flow docks: cannot fail on this build
+hasym w-ha home (ink, device scale 2): mark 100.00 px, room before the ink 13.81, after it 2.83 -> FAIL
+hasym w-ha rooms (ink, device scale 2): mark 107.00 px, room before the ink 14.82, after it 1.83 -> FAIL
+hasym w-ha energy (ink, device scale 2): mark 107.00 px, room before the ink 12.78, after it 2.83 -> FAIL
+hasym w-ha media (ink, device scale 2): mark 100.00 px, room before the ink 13.81, after it 1.83 -> FAIL
+indic w-flow unfold: 107 frames, the indicator shows on 91; first shown x 679.26 w 28, rest x 661.13 w 28; 0 shown frames off the rest -> pass; the drawer and scaled-parent forms: not built
+gregg folded: start 8 end 8, r 16, plate 48x48, padding block 4px inline 4px -> FAIL
+gregg open: start 10 end 10, r 16, plate 148x48, padding block 4px inline 6px -> FAIL (wanted inline 6 px)
+toolbar folded: 40 height steps, the plate's bottom off the root's by at most 0 px; 80 layouts traced, 0 with a stack (forced), 0 with a frame in the dock's chunk () -> pass
+toolbar open: 40 height steps, the plate's bottom off the root's by at most 0 px; 80 layouts traced, 0 with a stack (forced), 0 with a frame in the dock's chunk () -> pass
+vpane w-vpane fold: the pane's cross start moves 0 px in the fold's first frame (bound 0.5); across the frames it shows it spans 0 px -> pass
+writes w-pill fold: 93 style writes in the fold's first second, 26 of them the value already there ({"--dock-expand-t":14,"--dock-morph-t":12}); at rest after it 0 writes, 0 unchanged
+films 1440: open (hover) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 149 | close (press outside) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 46 | open again 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 158 -> pass
+films 390: open (hover) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (press outside) 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 46 | open again 157 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 150 | close (Escape) 158 frames, beside the dock 0 px, the seat 0 px off its rest width, lifted on 158 -> pass
+selexit w-trigr-h start Select: the list's box in its first exit frame 0 px off its open box, at most 0 px over 30 exit frames -> pass
+popnb 1440 w-trigr-h-run: the dock's 5 other seats move at most 0.00 px over 84 frames -> pass
+popnb 1440 w-trigr-h-pop: the dock's 5 other seats move at most 0.00 px over 83 frames -> pass
+popnb 1440 w-trigr-h-start: the dock's 5 other seats move at most 0.00 px over 83 frames -> pass
+popnb 390 w-trigr-h-run: the dock's 5 other seats move at most 0.00 px over 84 frames -> pass
+popnb 390 w-trigr-h-pop: the dock's 5 other seats move at most 0.00 px over 82 frames -> pass
+popnb 390 w-trigr-h-start: the dock's 5 other seats move at most 0.00 px over 82 frames -> pass
+indscale w-indscale: the indicator shows on 69 frames, first dx -0.01 dw -0.01, rest dx -0.01 dw -0.01; 0 shown frames off its rest -> pass
+drawer w-drawer: the strip mounts at 60.8 ms; the indicator shows on 96 frames, first dx 0 dw 0 (w 111.33), rest dx 0 dw 0; 0 shown frames off its rest (gaps 8.399999999999977/44.7) -> pass
+arail11 open (hover on the crest): 130 frames (63 morphing, gaps 8.3/40.2); root width [44,44,48.47,50.16,52.28,72]; plate edges against the rail's box at rest {"dl":0,"dr":0,"dt":0,"db":0}, the inline edges' worst off that rest through the phase 7.3 px (t 206.5: l 7.3 r -7.28 t 7.3 b -92.78, width 63.94, expand-t 0.7124, translate none); the plate's inline edges' largest one-frame step on screen 0.83 px (t 273.2); the block axis's travel (the morph) 348 px; root box read 24 times on 24 of 63 morph frames (at most 1 in one); 88 layouts, 3 forced, 3 in the dock's chunk (GlassDock-CgOrtxWg.js:1 de | :4 Element.getBoundingClientRect | GlassDock-CgOrtxWg.js:1 J)
+arail11 close (press outside): 133 frames (95 morphing, gaps 8.3/13.3); root width [72,72,71.44,70.39,68.88,44]; plate edges against the rail's box at rest {"dl":0,"dr":0,"dt":0,"db":0}, the inline edges' worst off that rest through the phase 7.19 px (t 142.9: l -7.17 r 7.19 t -7.17 b 90.36, width 51.84, expand-t 0.2803, translate none); the plate's inline edges' largest one-frame step on screen 0.88 px (t 201.1); the block axis's travel (the morph) 348 px; root box read 29 times on 28 of 95 morph frames (at most 2 in one); 123 layouts, 2 forced, 2 in the dock's chunk (:4 Element.getBoundingClientRect)
+arail11 -> FAIL (the plate's inline edges against the rail's box, bound 0.5 px off their rest)
+insert w-rounded, an element appended to body: 12 style invalidations traced, 0 on the dock's nodes; UpdateLayoutTree element counts [4] -> pass
+insert w-rounded, an element appended to [data-testid=wi8-stage]: 15 style invalidations traced, 7 on the dock's nodes (ScheduleStyle:  DIV class='glass-dock horizontal shape-r | StyleInvalidator: Invalidation set invalidates self DIV class='glass-dock horizontal shape-r | StyleRecalc: Related style rule DIV class='glass-dock horizontal shape-r | StyleRecalc: Affected by :has() DIV class='glass-dock horizontal shape-r); UpdateLayoutTree element counts [7] -> FAIL
