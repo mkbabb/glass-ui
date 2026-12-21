@@ -279,7 +279,17 @@ for (const c of glassCases) {
             reduced = await solid();
             await lift();
         }
-        await page.addInitScript(() => document.documentElement.setAttribute("data-glass", "opaque"));
+        // Set as the root element appears: WebKit runs an init script before it exists.
+        await page.addInitScript(() => {
+            const set = () => document.documentElement?.setAttribute("data-glass", "opaque");
+            if (document.documentElement) set();
+            else
+                new MutationObserver((_, o) => {
+                    if (!document.documentElement) return;
+                    set();
+                    o.disconnect();
+                }).observe(document, { childList: true });
+        });
         await openHarness(page);
         const opaque = await solid();
         await info.attach("solid", { body: JSON.stringify({ reduced, opaque }), contentType: "application/json" });
