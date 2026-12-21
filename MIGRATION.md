@@ -158,7 +158,7 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
 - **`CarouselContext` gains `moving`.** A page that builds the context object itself adds
   the field.
 - **A Select of seven options or fewer opens at its trigger on a phone**, where it rose as
-  a sheet. There is no switch in 11.4.0.
+  a sheet. It keeps the sheet's firm plate. There is no switch in 11.4.0.
 
 ## 11.0.0
 

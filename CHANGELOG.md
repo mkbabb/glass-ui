@@ -29,7 +29,7 @@ its own entry below:
   and a view transition cross-fades;
 - on a touch screen controls scale by 1.25, where they scaled by 1.5;
 - a Carousel's current slide moves when the finger lifts, and on a phone a Select of seven
-  options or fewer opens at its field;
+  options or fewer opens at its field, on the plate its sheet wore;
 - chart marks land from 0.8 of their size with a fade.
 
 ### Corners
@@ -596,7 +596,10 @@ its own entry below:
 - **A short Select opens at its field on a phone.** Below 30rem a Select of seven options or
   fewer opens beside its trigger, as it does on a wide screen; a longer list still rises as
   a sheet. The options are counted as the list opens, and the list closes in the form it
-  opened in.
+  opened in. The short list keeps the firm plate the sheet wears, not the lighter plate of a
+  wide screen's list, so its rows read 4.5:1 or more over a busy page in light and in dark.
+  Under Reduce Transparency, or with `data-glass="opaque"` on the root, it is solid with no
+  backdrop filter, as the sheet is.
 - **A Select's group label is never under 14 px.** `SelectLabel` reads
   `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
   1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
