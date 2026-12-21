@@ -149,10 +149,13 @@ its own entry below:
   so each plate firms or clears, its edge changes and its blur thins to nothing or comes
   back, a surface of your own that reads glass's plate or blur tokens included; a blur
   leaves the page only once the level has reached 0. A modal Dialog's frost and a
-  strong-scrim Sheet's edge halo fade out and then leave the page. Two small steps remain:
-  cleared while a strong-scrim Sheet is open, the halo comes back in one frame, and a Select
-  or menu open as a phone-width sheet, whose plate is already three quarters of the way to
-  solid, takes the last quarter in the flip's frame. glass sets `transition` on `<html>` for
+  strong-scrim Sheet's edge halo fade out and then leave the page, a Dialog's frost from
+  where it stands when the Dialog is opening or closing. Three small steps remain: cleared
+  while a strong-scrim Sheet is open, the halo comes back in one frame; cleared while a modal
+  Dialog opens or closes, its frost comes back in one frame at the dim's opacity of that
+  moment and then follows the dim; and a Select or menu open as a phone-width sheet, whose
+  plate is already three quarters of the way to solid, takes the last quarter in the flip's
+  frame. glass sets `transition` on `<html>` for
   the root's tween, at zero weight, so a `transition` of your own on `<html>` replaces it;
   list `--glass-level` and `--glass-grain-opacity` in yours to keep the ease. On any element
   but `<html>` the attribute does nothing. A GlassDock is left to the dock redesign.

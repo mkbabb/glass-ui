@@ -102,7 +102,7 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
   Transparency, and no glass surface outside a dock keeps a backdrop filter at rest, the
   deep rung and the veil included; a dissolving Toast's exit and a
   `dialog.glass-top-layer`'s `::backdrop` keep theirs, as under Reduce Transparency. A flip
-  at run time eases over 200 ms, but for the two small steps the CHANGELOG names. glass
+  at run time eases over 200 ms, but for the three small steps the CHANGELOG names. glass
   sets `transition` on `<html>` (zero weight, in `components`) for `--glass-level` and
   `--glass-grain-opacity`; a `transition` of your own on `<html>` replaces it, so list
   those two in yours to keep the ease. `--glass-grain-opacity` is now a registered
