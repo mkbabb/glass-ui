@@ -250,8 +250,24 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 550 KiB = 563,200 B, 656 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-19 · 11.4.0, the hint that takes no pointer] 550 -> 551 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds after each of the landing's rows in turn: 562,544 B
+//    at the five groups' head, 563,779 B at the release's, 58 + 1 files each, 579 B past
+//    550 KiB. Of the 1,235 B, 1,206 come from one row, the hint that takes no pointer unless
+//    it reaches its height cap or lies over another hint's trigger: the reading of where the
+//    hint stands against the triggers round it is the Tooltip's own code, and the shell mounts
+//    its hints at boot, so it rides the entry chunk. The hint's 300 ms opening and the pager
+//    dots' hints on glass's provider bring 21 (372 into the provider, 351 out of the entry),
+//    and the corners' rows 8. The strips, the latch and the glide add none: their readers sit
+//    in chunks the shell does not load at boot. The bytes are the hint's behaviour, which every
+//    site that mounts a hint pays, so there is no cut that keeps it.
+//
+//    SO: the byte ceiling is rebound to 551 KiB = 564,224 B, 445 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 550 * 1024;
+const MAX_EAGER_JS_BYTES = 551 * 1024;
 
 export interface BootGraphViolation {
     file: string;

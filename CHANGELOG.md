@@ -616,6 +616,9 @@ its own entry below:
 - **A page that draws the aurora's still ground at boot loads about 44 KB more script
   there.** keyframes.js 6.6.1 pins value.js 4.3.0, whose colour conversions share a module
   with its CSS colour reader, and the still ground converts a colour at boot.
+- **A page that mounts a hint at boot loads about 1.2 KB more script**, the hint's reading
+  of where it stands against the triggers round it, which decides whether it takes the
+  pointer.
 
 ## 11.3.1 — 2026-12-16
 
