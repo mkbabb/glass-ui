@@ -5,8 +5,8 @@
 // THE FACE. The large toggle's glyph is read by pixels: in light a full amber sun with its
 // rays; in dark an indigo crescent, the bite and the rays showing the page. Under forced
 // colours the night still carves, with a dark-text and a light-text system theme. The glyph's
-// colour is the palette's section colour for its theme, or `--toggle-tone`, at 3:1 or more
-// against the page and against the plate. A tap runs three legs that start together and land
+// colour is a step of the palette's section colour for its theme (the one that reads 3:1 on a
+// dock's glass), or `--toggle-tone`, at 3:1 or more against the page and against the plate. A tap runs three legs that start together and land
 // by 200 ms, the colour behind the shapes on every frame. A hover runs two, the plate's fade
 // and its growth from four fifths; under Reduce Motion the fade alone. In dark, at rest, the
 // toggle shows no fill, and More Contrast and forced colours draw no border on it.
@@ -1631,7 +1631,7 @@ describe("the page stays live through the turn", () => {
                 await page.waitForTimeout(800);
                 const r = await page.evaluate(() => ({
                     reads: (window as unknown as { reads: Read[] }).reads,
-                    now: getComputedStyle(document.getElementById("amber")!)
+                    now: getComputedStyle(document.getElementById("token")!)
                         .backgroundColor,
                 }));
                 readings[`reads ${how} ${scheme}`] = r;

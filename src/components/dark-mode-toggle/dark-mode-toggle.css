@@ -56,30 +56,35 @@
         scale: 1;
     }
 
-    /* The glyph's colour: a warm sun and a cool night, each the palette's section colour
-       for its theme. `--toggle-tone` on an ancestor draws both in one ink. It turns on the
-       glyph's clock and trails the shapes: the shapes leave rest on `--ease-out`, the
-       colour later on `--ease-standard`, and both land at 200 ms. The `svg` carries
-       `data-allow-motion`, so the colour still turns when a page keeps its own
-       transitions still. */
     .dark-mode-toggle-button > svg {
         display: block;
         width: 100%;
         height: 100%;
         fill: currentColor;
-        color: var(--toggle-tone, var(--section-color-5));
+    }
+
+    /* The glyph's colour, on glass's own glyph (`data-glyph-mark`), so a site's own icon in
+       a button of this class keeps its ink: a warm sun and a cool night, each a step of the
+       palette's section colour for its theme, the one at which the face reads 3:1 on a
+       dock's glass. `--toggle-tone` on an ancestor draws both in one ink. It turns on the
+       glyph's clock and trails the shapes: the shapes leave rest on `--ease-out`, the
+       colour later on `--ease-standard`, and both land at 200 ms. The `svg` carries
+       `data-allow-motion`, so the colour still turns when a page keeps its own
+       transitions still. */
+    .dark-mode-toggle-button[data-glyph-mark] > svg {
+        color: var(--toggle-tone, oklch(from var(--section-color-5) 0.49 c h));
         transition: color var(--duration-fast) var(--ease-standard);
     }
 
-    :where(.dark) .dark-mode-toggle-button > svg {
-        color: var(--toggle-tone, var(--section-color-2));
+    :where(.dark) .dark-mode-toggle-button[data-glyph-mark] > svg {
+        color: var(--toggle-tone, oklch(from var(--section-color-2) 0.76 c h));
     }
 
     /* Under forced colours the glyph takes the button's system ink: an `svg` that sets
        its own colour keeps it there, and the palette's colours need not stand off the
        system's ground. The mask keeps its own white and black, so the night still carves. */
     @media (forced-colors: active) {
-        .dark-mode-toggle-button > svg {
+        .dark-mode-toggle-button[data-glyph-mark] > svg {
             color: inherit;
         }
     }
