@@ -746,11 +746,8 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         isCollapsing = false;
     }
 
+    // A dock that never folds is re-pinned by every write of its state (`syncDerived`).
     function expand() {
-        if (getAlwaysExpanded()) {
-            setState("pinned");
-            return;
-        }
         clearTimer();
         clearHoverIntent();
         open(false);

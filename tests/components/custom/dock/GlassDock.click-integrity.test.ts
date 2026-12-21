@@ -360,8 +360,9 @@ describe("GlassDock click integrity — a capsule menu seat as a hover opens the
 // fade in where they land; the carrier marks that ease `data-morphing`, as it marks a morph, so
 // the capsule stays off the pointer for it too.
 // A press just after the press that opened the dock could not have been aimed at a seat not
-// yet drawn, so the race holds on every opening flip, a finger's long press included. A dock
-// with no capsule carries no mark.
+// yet drawn, so the race holds on every opening flip but a finger's long press. A finger never
+// hovers, so a dock its long press pinned open is no hover's race: the capsule stays live for
+// the next tap, which is aimed. A dock with no capsule carries no mark.
 describe("GlassDock click integrity — the capsule's race under a fade and a finger", () => {
     afterEach(() => {
         document.body.innerHTML = "";
@@ -408,7 +409,7 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         wrapper.unmount();
     });
 
-    it("takes the capsule off the pointer while a finger's long press opens the dock", async () => {
+    it("leaves the capsule live in a dock a finger's long press opened", async () => {
         const Host = defineComponent({
             setup: () => () =>
                 h(
@@ -432,7 +433,7 @@ describe("GlassDock click integrity — the capsule's race under a fade and a fi
         touch(gear, "pointerup");
         root.setAttribute("data-morphing", "");
         const capsule = wrapper.get("[data-testid='cap']").element.closest(".dock-capsule")!;
-        expect(capsule.matches(NO_POINTER)).toBe(true);
+        expect(capsule.matches(NO_POINTER)).toBe(false);
         wrapper.unmount();
     });
 
