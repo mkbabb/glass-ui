@@ -696,3 +696,10 @@ The answers went to atlas at 00:26, ahead of its Dec 21 and Dec 22 dates. These 
 
 - **A gate clause for the phone Select's plate:** at 390, for the dock's Select and the plain Select (`x-select` and `x-plain-select`), in each engine, assert the firm plate (`data-plate="firm"`, or alpha 0.75 or more). Today only the dock's Select is read in the committed gate, and its WebKit cells don't fail on e107a8169. It goes with the 11.4.1 tests lane's next round.
 - **Two comments:** `SelectContent.vue` and `sheet-width.ts` say the width is held while a list is open. It is followed while open, and held only through the exit.
+
+## 2026-12-21 18:04: two rows from atlas's rc.12 check, for the 11.5.0 minor ("Comprehensive audit of Codex agent and library architecture")
+
+atlas 8.0.0-rc.12 is cut on glass 11.3.1, with the two-row dock and the one sheet with two panels built as glass's answers describe.
+- **The Slider's thumb is 20 px**, under WCAG 2.5.8's 24 px, on fine and coarse pointers. Read glass's hit area as well as the drawn thumb: a coarse pointer has a 44 px target since 11.2.1, while a fine pointer's target is unread. Cure the target where it is under 24 px.
+- **`--type-caption`** is `clamp(0.75rem, 0.71rem + 0.21vw, 1rem)`, under 14 px from 768 px to about 1,250 px wide (13.5 px at 1024), against the owner's 14 px rule of 2026-12-15. atlas's `/ecf` note shows it. Floor it at 14 px with the `--dropdown-text-secondary` family that part 3 of the 11.4.0 landing left for the next minor.
+- **Routed:** the 11.5.0 minor's `a11y-minor` lane (`design/v1200/briefs/a11y-minor.txt`, amended).
