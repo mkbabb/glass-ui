@@ -22,10 +22,6 @@ These defaults change how a page looks or answers without you doing anything:
   the folded circle and the two-cell bar corner are gone, and a card no longer returns to
   a pill as it folds. A one-row pill's capsule is bounded by `--radius-dock` again, as its
   taller rows are.
-- **A static dock's folded edge, with one knob set.** A static dock
-  (`backdropMode="static"`) that sets `--dock-plate-expanded-border` alone draws its
-  folded end in the dock's own hairline, `--glass-border-dock`, as its open end rests
-  without the knob. A live dock's folded end stays `--glass-border-floating`.
 - **A press inside a dock under reduced motion** darkens the seat by 6 % (was 8 %), the
   weakest step that still stands apart from the hover. A finger's press on a dock tab
   fills the tab's whole box, as a mouse's does.
@@ -35,14 +31,20 @@ These defaults change how a page looks or answers without you doing anything:
   one, a navigation run's plate and a segmented control's selected segment draw a 1 px inset
   edge in the dock's ink beside their fill (72 % of it in light, 76 % in dark), at 3:1
   against the dock and a hovered neighbour. A hover, a trigger whose menu is open and a seat
-  with `aria-pressed` alone draw none. `--dock-active-shadow` replaces it, and `none` takes it
-  off; it no longer has a declared default. A segmented control in a dock draws that edge in
-  place of 11.3.1's, and no recess.
+  with `aria-pressed` alone draw none; a word toggle, whose state shows in no glyph, passes
+  `active` beside `aria-pressed` to draw it while on. `--dock-active-shadow` replaces it, and
+  `none` takes it off; it no longer has a declared default. A segmented control in a dock
+  draws that edge in place of 11.3.1's, and no recess.
+- **In dark a dock's selected seat takes a hovered seat's fill** (5 % of the dock's ink, where
+  it took 10 %), so every selected name reads 4.5:1 or more, resting and pressed; its edge
+  tells it from a hovered seat. Light keeps 10 %. A dock that sets `--dock-control-active-bg`
+  keeps its own fill.
 - **A dock's seats follow its corner.** A seat's corner is the dock's less its block padding,
   never under `--radius-md`: rounded squares in a rounded or card dock, circles in a pill. A
   Select trigger, a segmented control and a trigger seated in a dock take the same corner.
   `--dock-control-radius` still sets it.
-- **Hovers in a dock fade in 120 ms**, the control clock, where they took 200.
+- **Hovers in a dock fade in 120 ms**, the control clock, where they took 200, and the current
+  edge fades with the fill on every seat, tabs and triggers included.
 - **How long a dock waits depends on what opened it.** A dock a hover or a focus opened folds
   2.4 s after the pointer and focus leave it (`DOCK_HOVER_LINGER_MS`); one a press opened,
   one mounted open and one `expand()` opened keep the six-second idle window (three for
@@ -60,7 +62,10 @@ These defaults change how a page looks or answers without you doing anything:
 - **Seats removed from an open dock fade before the rest close up** when the kept seats would
   pass over them, so no icon is drawn across a leaving one.
 - **A press just after the press that opened a capsule dock** no longer lands on a capsule
-  seat that has not appeared yet, whatever opened the dock.
+  seat that has not appeared yet, whatever opened it but a finger's long press: a tap after a
+  long press is aimed, and lands on the seat as in 11.2.1.
+- **A navigation run's plate sits on its seat to the fraction of a pixel.** It read whole
+  pixels, so on a seat whose width is not whole it stood up to a pixel off its words.
 - **Under forced colours the dock is opaque** with every other surface.
 
 ### Dark mode
@@ -69,8 +74,10 @@ These defaults change how a page looks or answers without you doing anything:
   rays, in light; in dark its rays draw in under the disc as a night slides across and
   carves an indigo crescent. The rays, the night and the colour start together and land
   together in 200 ms, the colour a little behind the shapes. Under Reduce Motion the shapes
-  change at once, inside the page's crossfade. The amber and the indigo are
-  `--section-color-5` and `--section-color-2`; set `--toggle-tone` on an ancestor to draw
+  change at once, inside the page's crossfade. The amber and the indigo are steps of
+  `--section-color-5` and `--section-color-2` (lightness 0.49 in light and 0.76 in dark), the
+  ones at which the face reads 3:1 on a dock's glass, and the colour reaches only the toggle's
+  own glyph, so a site's icon in a button of the toggle's class keeps its ink. Set `--toggle-tone` on an ancestor to draw
   both faces in one ink, your text colour say. A hover or keyboard focus brings up a round
   fill behind the glyph that grows from four fifths as it fades in; under Reduce Motion it
   only fades. The glyph is the toggle's state, so the button takes no fill when dark is on

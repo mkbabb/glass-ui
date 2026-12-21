@@ -20,7 +20,7 @@ const formatted = ref(true);
                     <GlassDock :collapse="false" fit-content aria-label="Stylesheet actions">
                         <DockControl shape="tab">Apply</DockControl>
                         <DockControl shape="tab">Copy</DockControl>
-                        <DockControl shape="tab" :aria-pressed="formatted" @click="formatted = !formatted">
+                        <DockControl shape="tab" :active="formatted" :aria-pressed="formatted" @click="formatted = !formatted">
                             Format
                         </DockControl>
                     </GlassDock>

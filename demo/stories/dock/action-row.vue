@@ -9,7 +9,7 @@ const snippet = `<header class="flex items-center justify-between">
     <GlassDock :collapse="false" fit-content aria-label="Stylesheet actions">
         <DockControl shape="tab" @click="apply">Apply</DockControl>
         <DockControl shape="tab" @click="copy">Copy</DockControl>
-        <DockControl shape="tab" @click="format">Format</DockControl>
+        <DockControl shape="tab" :active="formatted" :aria-pressed="formatted" @click="formatted = !formatted">Format</DockControl>
     </GlassDock>
 </header>`;
 </script>

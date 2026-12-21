@@ -170,8 +170,7 @@ The plate's edge mixes two colours by how far the dock is open. The open colour 
 is `--dock-plate-collapsed-border`, or with it unset `--glass-border-floating`. Set them
 on `.glass-dock` or an ancestor. A live dock that is held, with no open colour set, takes
 `--glass-border-floating` as its open colour, and a static dock with neither set draws
-`--glass-border-dock` alone. A static dock with only the open colour set draws its folded
-end in `--glass-border-dock`. Glass writes both rings as relative colours of the root's
+`--glass-border-dock` alone. Glass writes both rings as relative colours of the root's
 `--foreground`, so a root `--foreground` that holds a `color-mix()`, as a mix or a
 `light-dark()` of mixes does, makes both of them hold one. The WebKit build that
 Playwright 1.61.0 and 1.61.1 install (build 2311) crashes the page when both colours the
@@ -187,10 +186,13 @@ or a bare plate, applies the `glass-plate` utility with
 The dock's level is 1 in light and 0.7 in dark, and it falls to 0 under reduced
 transparency and 0.3 under more contrast, so the plate follows the dock in each.
 
-A selected seat's highlight is the faintest that still reads as selected, so on a warm
-dark page a selected name can read under 4.5:1. Read in Chromium on the demo's warm dark
-ground: the navigation dock's Reports at 4.24:1 resting and 4.25:1 open, and the dials
-dock's Lin at 4.37:1 resting and 4.39:1 open, and its 5Y at 4.48:1.
+A selected seat's fill is a step of the dock's ink: 10 % in light, and in dark a hovered
+seat's fill, 5 %, the strongest step at which every selected name reads 4.5:1 or more,
+resting and pressed. In dark the 1 px edge (below) is what tells the selected seat from a
+hovered one. Read in Chromium with the glass's blur on the demo's warm dark ground, the
+dimmest is the navigation dock's Reports, at 4.76:1 resting and 4.57:1 pressed. Under
+Reduce Motion a press lays 6 % of the ink over the seat, and a pressed selected name in dark
+then reads about 4.2:1.
 
 A horizontal dock's end pad follows `--dock-density-comfortable-padding-inline` where a
 site sets it, and the block pad otherwise, so a dock with only a block pad keeps its ends
@@ -291,7 +293,8 @@ scale, place or offset the dock's own box or its regions: the dock draws those.
   plate, a segmented control's selected segment) shows by a 1 px inset edge in the dock's
   ink beside its fill, at 3:1 against the dock and a hovered neighbour: 72 % of the ink in
   light, 76 % in dark. A hover, a trigger whose menu is open and a seat given `aria-pressed`
-  alone draw none. `--dock-active-shadow` on the dock replaces the edge, and `none` takes it
+  alone draw none. A word toggle, whose state shows in no glyph, passes `active` beside
+  `aria-pressed`, so it draws the edge while on. `--dock-active-shadow` on the dock replaces the edge, and `none` takes it
   off. A seat's fills, ink and edge fade on the control clock, `--duration-control`
   (120 ms).
 - Every dock casts one shadow from its glass. Flatten a dock that sits in the page with
