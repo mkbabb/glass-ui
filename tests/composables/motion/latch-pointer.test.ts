@@ -1,6 +1,6 @@
 // The pointer while a latched unit is out: the stylesheet takes it from every box of the unit
-// (its own `::before` and `::after` and its descendants'), and a unit a site keeps live with
-// `pointer-events` of its own is marked by `v-latch`, so each of its parts keeps its own.
+// (the unit's own, its `::before` and `::after`, and every descendant's), whatever
+// `pointer-events` the site gives them, and `v-latch` writes nothing but the state and the edge.
 import { readFileSync } from "node:fs";
 import { effectScope } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -34,30 +34,43 @@ describe("the pointer while a latched unit is out", () => {
         vi.unstubAllGlobals();
     });
 
-    it("is taken from every box of an out unit that is not live, its pseudo-elements included", () => {
-        const rule = css.match(/([^{}]*)\{ pointer-events: inherit !important; \}/)?.[1] ?? "";
-        const selectors = rule.split(",").map((s) => s.trim());
-        expect(selectors).toEqual([
-            '[data-latch="out"]:not([data-latch-live]) *',
-            '[data-latch="out"]:not([data-latch-live]) *::before',
-            '[data-latch="out"]:not([data-latch-live]) *::after',
-            '[data-latch="out"]:not([data-latch-live])::before',
-            '[data-latch="out"]:not([data-latch-live])::after',
+    it("is taken from every box of an out unit, with no exception", () => {
+        const latch = [...css.matchAll(/([^{}]*\[data-latch[^{}]*)\{([^{}]*)\}/g)].map(([, sel, body]) => ({
+            selectors: sel!.split(",").map((s) => s.trim()),
+            body: body!.trim(),
+        }));
+        const pointer = latch.filter((r) => r.body.includes("pointer-events"));
+        expect(pointer).toEqual([
+            {
+                selectors: [
+                    '[data-latch="out"]',
+                    '[data-latch="out"]::before',
+                    '[data-latch="out"]::after',
+                    '[data-latch="out"] *',
+                    '[data-latch="out"] *::before',
+                    '[data-latch="out"] *::after',
+                ],
+                body: "pointer-events: none !important;",
+            },
         ]);
+        expect(css).not.toMatch(/data-latch-live|:not\(\[data-latch/);
     });
 
-    it("marks a unit out that still takes the pointer live, and only that one", async () => {
+    it("writes only the state and the edge, and reads no style after its writes", async () => {
         vi.stubGlobal("matchMedia", (q: string) => ({ matches: true, media: q, addEventListener() {}, removeEventListener() {} }));
         const root = document.body.appendChild(document.createElement("section"));
-        const live = root.appendChild(document.createElement("article"));
+        const own = root.appendChild(document.createElement("article"));
         const plain = root.appendChild(document.createElement("article"));
         const real = window.getComputedStyle.bind(window);
+        const reads: Element[] = [];
         vi.spyOn(window, "getComputedStyle").mockImplementation((el: Element, pseudo?: string | null) => {
+            reads.push(el);
             const cs = real(el, pseudo);
             const tokens: Record<string, string> = { "--exit-curve": "ease", "--spring-present": "ease", "--motion-tempo": "1" };
             return new Proxy(cs, {
                 get(target, key) {
-                    if (key === "pointerEvents") return el === live ? "auto" : "none";
+                    // A site's own `pointer-events: auto` on one unit.
+                    if (key === "pointerEvents") return el === own ? "auto" : "none";
                     // happy-dom resolves neither; the hidden state's values stand in.
                     if (key === "translate") return "none";
                     if (key === "opacity") return "0";
@@ -70,26 +83,21 @@ describe("the pointer while a latched unit is out", () => {
         const scope = effectScope();
         const before = TestIntersectionObserver.instances.length;
         scope.run(() => useScrollLatch({ root, inset: 56 }));
-        for (const el of [live, plain]) vLatch.mounted!(el, { value: "rise" } as never, null as never, null as never);
+        for (const el of [own, plain]) vLatch.mounted!(el, { value: "rise" } as never, null as never, null as never);
         await Promise.resolve();
         const [edge] = TestIntersectionObserver.instances.slice(before);
-        // In view, then wholly past the foot: out.
-        deliver(edge!, [entry(live, 300, 200), entry(plain, 300, 200)]);
+        // In view, then wholly past the foot: out, with one style read a unit, before the writes.
+        deliver(edge!, [entry(own, 300, 200), entry(plain, 300, 200)]);
         await frame();
         await Promise.resolve();
-        deliver(edge!, [entry(live, 900, 200), entry(plain, 900, 200)]);
+        reads.length = 0;
+        deliver(edge!, [entry(own, 900, 200), entry(plain, 900, 200)]);
         await frame();
         await Promise.resolve();
-        expect([live.dataset.latch, plain.dataset.latch]).toEqual(["out", "out"]);
-        expect(live.hasAttribute("data-latch-live")).toBe(true);
-        expect(plain.hasAttribute("data-latch-live")).toBe(false);
-        // In again: the mark goes.
-        deliver(edge!, [entry(live, 300, 200)]);
-        await frame();
-        await Promise.resolve();
-        expect(live.dataset.latch).toBe("in");
-        expect(live.hasAttribute("data-latch-live")).toBe(false);
-        for (const el of [live, plain]) vLatch.beforeUnmount!(el, {} as never, null as never, null as never);
+        expect([own.dataset.latch, plain.dataset.latch]).toEqual(["out", "out"]);
+        expect(reads.filter((el) => el === own || el === plain)).toEqual([own, plain]);
+        for (const el of [own, plain]) expect(el.getAttributeNames().sort()).toEqual(["data-latch", "data-latch-from"]);
+        for (const el of [own, plain]) vLatch.beforeUnmount!(el, {} as never, null as never, null as never);
         scope.stop();
     });
 });

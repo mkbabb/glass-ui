@@ -270,10 +270,9 @@ its own entry below:
 - **A unit you keep visible stays where it is.** Your own `opacity` on a unit, unlayered or
   in `utilities`, and an entrance that holds its opacity (glass's Alert) show it while it is
   out, so the latch neither fades nor moves it: it is on screen already. It still takes no
-  pointer while it is out. `pointer-events: auto` of your own on the unit keeps it live, and
-  each part of it then keeps its own `pointer-events`, so a layer that lets clicks through
-  still does (`v-latch` marks such a unit `data-latch-live`). To reveal an Alert as it
-  arrives, put `v-latch` on a box around it.
+  pointer while it is out, nor does any part of it, whatever `pointer-events` you give them;
+  a unit that must stay live takes no `v-latch`. To reveal an Alert as it arrives, put
+  `v-latch` on a box around it.
 - **An element can carry `v-latch` and a listener of yours.** `useScrollLatch().observe(el,
   …)` on an element that also has `v-latch` (a figure's frame and its marks) tells both,
   each from its own first reading, in either order. A listener that throws is reported as

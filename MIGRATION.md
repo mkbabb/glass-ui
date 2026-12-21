@@ -111,9 +111,9 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
 - `data-seats` on a plate: the glass controls inside it draw no plate of their own. The
   Popover's content carries it; a GlassDock is seated by its own class until the dock
   redesign gives it the attribute.
-- `data-latch` and `data-latch-from` on a `v-latch` unit, and `data-latch-live` on one that
-  is out while your own `pointer-events: auto` keeps it live. An element of your own that
-  carries `data-latch="out"` for another purpose is hidden by glass's sheet; rename yours.
+- `data-latch` and `data-latch-from` on a `v-latch` unit. An element of your own that
+  carries `data-latch="out"` for another purpose is hidden by glass's sheet and takes no
+  pointer; rename yours.
 
 ### Hints and strips
 

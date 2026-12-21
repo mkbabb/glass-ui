@@ -187,29 +187,27 @@
  * unit that is out and takes the pointer from it and from every box in it, its own and
  * its descendants' `::before` and `::after` included, so the part of it still on screen
  * (less than a quarter at the foot, less than the line under the bar at the top) is
- * neither seen nor hovered nor pressed. A descendant's own `pointer-events` yields to
- * the unit's while it is out. Its motion is the directive's, played on the element from
- * the value on screen. Under Reduce Motion, in print and in forced colours no unit is
- * hidden.
+ * neither seen nor hovered nor pressed. Its motion is the directive's, played on the
+ * element from the value on screen. Under Reduce Motion, in print and in forced colours
+ * no unit is hidden.
  *
  * In `@layer components` with the register's other reveals, so a site's own `opacity`
- * on a unit, unlayered or in `utilities`, shows it while it is out, and its own
- * `pointer-events: auto` on the unit keeps it live: `v-latch` reads that at the flip and
- * marks the unit `data-latch-live`, and every part of a live unit keeps its own
- * `pointer-events`, so a layer that lets clicks through still does.
+ * on a unit, unlayered or in `utilities`, shows it while it is out. The pointer rule is
+ * `!important`, so no `pointer-events` of a site's, on the unit or in it, keeps a unit
+ * that is out live; a unit that must stay live is not latched.
  * ─────────────────────────────────────────────────────────────────────────── */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
     @layer components {
         [data-latch="out"] {
             opacity: 0;
-            pointer-events: none;
         }
-        [data-latch="out"]:not([data-latch-live]) *,
-        [data-latch="out"]:not([data-latch-live]) *::before,
-        [data-latch="out"]:not([data-latch-live]) *::after,
-        [data-latch="out"]:not([data-latch-live])::before,
-        [data-latch="out"]:not([data-latch-live])::after {
-            pointer-events: inherit !important;
+        [data-latch="out"],
+        [data-latch="out"]::before,
+        [data-latch="out"]::after,
+        [data-latch="out"] *,
+        [data-latch="out"] *::before,
+        [data-latch="out"] *::after {
+            pointer-events: none !important;
         }
     }
 }
