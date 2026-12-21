@@ -1,0 +1,14 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+=== regen-exports — MODE=real ===
+
+[component] disk=58  PUBLISH=53 INTERNAL=5 CURATED=0  unclassified=0 stale=0
+[composable] disk=10  PUBLISH=3 INTERNAL=3 CURATED=4  unclassified=0 stale=0
+
+FAIL-CLOSED CHECK: PASS — every dir classified
+
+SYMBOL-FIDELITY EXISTENCE: 69 sources checked, 0 failed
+
+REGEN (PUBLISH-driven): exportKeys 75/75  jsSubpaths=68  drops=0 adds=0 targetMismatch=0 tvDrops=0 tvAdds=0 collisions=(none)
+  >>> EXACT REPRODUCTION: YES
+
+EXIT 0 — fail-closed PASS + fidelity PASS + regen exact.

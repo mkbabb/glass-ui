@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/components/ui/slider/no-web-animations.test.ts (3 tests | 1 failed) 32ms
+     × is hovered by a mouse and left, and lets go of a key's focus, without throwing 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/no-web-animations.test.ts > a Slider where the page has no getAnimations > is hovered by a mouse and left, and lets go of a key's focus, without throwing
+AssertionError: expected [Function run] to not throw an error but 'TypeError: shellRef.value?.getAnimati…' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"TypeError: shellRef.value?.getAnimations is not a function"
+
+ ❯ tests/components/ui/slider/no-web-animations.test.ts:71:25
+     69|         root.dispatchEvent(new PointerEvent("pointerleave", { pointerT…
+     70|         await nextTick();
+     71|         expect(run).not.toThrow();
+       |                         ^
+     72|         // In use from a key, then the focus leaves.
+     73|         const thumb = root.querySelector<HTMLElement>(".slider-thumb")…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  18:56:31
+   Duration  809ms (transform 267ms, setup 39ms, import 476ms, tests 32ms, environment 164ms)
+

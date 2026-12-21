@@ -1,0 +1,137 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/gates/dev-warnings.test.ts (2 tests | 1 failed) 54ms
+     × keeps each warning in dist, behind process.env.NODE_ENV, each read in a try 3ms
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 3 failed) 66ms
+     × the built demo has a dist-demo to measure 3ms
+     × the dist-demo it measures is NEWER than every source it is built from 1ms
+     × the eager graph stays under the modulepreload and byte ceilings 0ms
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts (4 tests | 1 failed) 7ms
+     × ships every backdrop-filter as an adjacent -webkit-/standard pair 2ms
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts (1 test | 1 failed) 4ms
+     × declares every --lightningcss-light / --lightningcss-dark it references 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the built demo has a dist-demo to measure
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:665:34
+    663|
+    664|     it("the built demo has a dist-demo to measure", () => {
+    665|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    666|     });
+    667|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:669:34
+    667|
+    668|     it("the dist-demo it measures is NEWER than every source it is bui…
+    669|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    670|         const builtAt = statSync(indexHtml).mtimeMs;
+    671|         const newestSrc = newestSourceMtime();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: dist-demo/index.html is absent — run `npm run demo:dist:build` first; `npm test` does not build it (CI builds it before the tests): expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/boot-graph.test.ts:679:34
+    677|
+    678|     it("the eager graph stays under the modulepreload and byte ceiling…
+    679|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    680|         const html = readFileSync(indexHtml, "utf8");
+    681|         const graph = measureEagerGraph(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/gates/dev-warnings.test.ts > the dev warnings reach a site's development build > keeps each warning in dist, behind process.env.NODE_ENV, each read in a try
+AssertionError: build dist first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/dev-warnings.test.ts:50:54
+     48|
+     49|     it("keeps each warning in dist, behind process.env.NODE_ENV, each …
+     50|         expect(existsSync(DIST), "build dist first").toBe(true);
+       |                                                      ^
+     51|         const files = scripts(DIST).map((f) => readFileSync(f, "utf8")…
+     52|         expect(files.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/gates/no-orphan-lightningcss-polyfill.test.ts > the shipped CSS has no orphan lightningcss polyfill variable > declares every --lightningcss-light / --lightningcss-dark it references
+AssertionError: build dist first: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/gates/no-orphan-lightningcss-polyfill.test.ts:20:54
+     18| describe("the shipped CSS has no orphan lightningcss polyfill variable…
+     19|     it("declares every --lightningcss-light / --lightningcss-dark it r…
+     20|         expect(existsSync(DIST), "build dist first").toBe(true);
+       |                                                      ^
+     21|         const sheets = css(DIST).map((f) => ({ f: f.slice(DIST.length …
+     22|         expect(sheets.length).toBeGreaterThan(10);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  4 failed | 88 passed | 4 skipped (96)
+      Tests  6 failed | 936 passed | 2 expected fail | 14 skipped (958)
+   Start at  19:17:19
+   Duration  38.05s (transform 1.25s, setup 2.25s, import 8.65s, tests 46.95s, environment 9.00s)
+

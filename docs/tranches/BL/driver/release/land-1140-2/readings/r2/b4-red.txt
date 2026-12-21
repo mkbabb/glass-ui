@@ -1,0 +1,107 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/styles/opaque-flip.test.ts (4 tests | 4 failed) 6ms
+     × eases the level and the grain at the root, on the effect clock 3ms
+     × sets no blur token at the root, so each blur thins with the level 2ms
+     × lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil 0ms
+     × fades the strong scrim's halo and then takes it away 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/opaque-flip.test.ts > a runtime flip of the opaque switch > eases the level and the grain at the root, on the effect clock
+AssertionError: expected '' to match /--glass-level var\(--duration-fast\) …/
+
+- Expected:
+/--glass-level var\(--duration-fast\) var\(--ease-standard\)/
+
++ Received:
+""
+
+ ❯ tests/styles/opaque-flip.test.ts:31:22
+     29|     it("eases the level and the grain at the root, on the effect clock…
+     30|         const root = block(fallback, /:where\(:root\)\s*\{/);
+     31|         expect(root).toMatch(new RegExp(`--glass-level ${CLOCK.replace…
+       |                      ^
+     32|         expect(root).toMatch(new RegExp(`--glass-grain-opacity ${CLOCK…
+     33|         const regs = read("src/styles/tokens/property-regs.css");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/styles/opaque-flip.test.ts > a runtime flip of the opaque switch > sets no blur token at the root, so each blur thins with the level
+AssertionError: --glass-blur-wash: expected '\n    --glass-level: 0;\n    --glass-…' not to contain '--glass-blur-wash'
+
+- Expected
++ Received
+
+- --glass-blur-wash
++
++     --glass-level: 0;
++     --glass-grain-opacity: 0;
++     --glass-blur-wash: none;
++     --glass-blur-quiet: none;
++     --glass-blur-resting: none;
++     --glass-blur-floating: none;
++     --glass-blur-overlay: none;
++     --glass-under-shadow-quiet: 0 0 0 0 transparent;
++     --glass-under-shadow-default: 0 0 0 0 transparent;
++     --glass-under-shadow-vivid: 0 0 0 0 transparent;
++
+
+ ❯ tests/styles/opaque-flip.test.ts:42:50
+     40|         expect(sw).toMatch(/--glass-level:\s*0;/);
+     41|         expect(sw).toMatch(/--glass-grain-opacity:\s*0;/);
+     42|         for (const t of BLURS) expect(sw, t).not.toContain(t);
+       |                                                  ^
+     43|     });
+     44|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/styles/opaque-flip.test.ts > a runtime flip of the opaque switch > lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil
+AssertionError: --glass-blur-wash: expected '' to match /--glass-blur-wash:\s*none;/
+
+- Expected:
+/--glass-blur-wash:\s*none;/
+
++ Received:
+""
+
+ ❯ tests/styles/opaque-flip.test.ts:48:79
+     46|         const q = block(fallback, /@container style\(--glass-level: 0\…
+     47|         const body = block(q, /:where\(:root\[data-glass="opaque"\]\) …
+     48|         for (const t of [...BLURS, "--control-surface-blur"]) expect(b…
+       |                                                                               ^
+     49|         const deep = block(read("src/styles/glass/deep.css"), /@contai…
+     50|         expect(deep).toMatch(/:where\(:root\[data-glass="opaque"\]\) :…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/styles/opaque-flip.test.ts > a runtime flip of the opaque switch > fades the strong scrim's halo and then takes it away
+AssertionError: expected '\n        display: none;\n    ' to match /opacity:\s*0 !important;/
+
+- Expected:
+/opacity:\s*0 !important;/
+
++ Received:
+"
+        display: none;
+    "
+
+ ❯ tests/styles/opaque-flip.test.ts:57:22
+     55|         const sheet = read("src/components/sheet/styles.css");
+     56|         const halo = block(sheet, /:where\(:root\[data-glass="opaque"\…
+     57|         expect(halo).toMatch(/opacity:\s*0 !important;/);
+       |                      ^
+     58|         expect(halo).toMatch(/display:\s*none;/);
+     59|         expect(halo).toMatch(/opacity var\(--duration-fast\) var\(--ea…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  19:15:38
+   Duration  263ms (transform 16ms, setup 35ms, import 6ms, tests 6ms, environment 119ms)
+

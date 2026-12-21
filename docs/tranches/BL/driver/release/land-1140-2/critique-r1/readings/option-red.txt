@@ -1,0 +1,553 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/components/select/picker-lane.test.ts (10 tests | 1 failed) 73ms
+     × G4 — the option radius is the list row's rule, not a literal 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/select/picker-lane.test.ts > W-PICKER lane battery > G4 — the option radius is the list row's rule, not a literal
+AssertionError: expected '/* ══════════════════════════════════…' to match /--overlay-option-radius:\s*min\(\s*va…/
+
+- Expected:
+/--overlay-option-radius:\s*min\(\s*var\(--radius-control\),\s*max\(var\(--radius-floor\),\s*calc\(var\(--radius-ctx\)\s*-\s*var\(--radius-inset\)\)\)\s*\)/
+
++ Received:
+"/* ═══════════════════════════════════════════════════════════════════════════
+   THE OVERLAY PLATE REGISTER — the material every portalled listbox and panel
+   paints, stated once, in precompiled CSS.
+
+   WHY PRECOMPILED, AND NOT UTILITIES. A portalled surface's material used to be
+   authored as Tailwind utilities on the component. Those compile into a
+   `dist/*.js` render-function chunk, and no consumer's content scan reaches a
+   render chunk — so in every consumer the rules simply were not there. The
+   collision bound is the case that was measured: `getComputedStyle(content)
+   .maxHeight` read `\"none\"` and a 16-item dropdown rendered 745px tall inside a
+   900px viewport. Everything in this file is a plain attribute-selector or class
+   rule, so it ships in the `/styles` cascade whatever the consumer's JIT does.
+
+   ONE PLATE, ONE OWNER. The component composes the RUNG (`.glass-floating` — the
+   blur, the base shadow stack, the backdrop bucket). This file states only what a
+   rung cannot know it is: that it is an overlay (the veil tier), that it stands
+   over a warm field (the floor, the portal spine), how tall it may grow, where it
+   blooms from, and what its boundary ink is.
+
+   A partial of the glass.css cascade; its own `@layer components`.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+@layer components {
+    /* ── .glass-overlay-plate — THE ONE OVERLAY REGISTER ────────────────────
+       Three surfaces that are one register used to paint through THREE cascade
+       origins: the unlayered `.dropdown-menu-content` block that used to sit at
+       the tail of `_shared/menu/menu.css`, the whole of
+       `components/dropdown-menu/styles.css` pulled in by an SFC `<style src>`
+       (also unlayered), and Tailwind utilities authored on each component. All
+       three outranked the rung they sat on and re-authored background, border,
+       shadow and padding that `.glass-floating` already owns. They are ONE
+       block now, in ONE layer, and what they re-authored is simply gone.
+
+       THE ROLE RIDES `data-reveal`, the axis that already exists — nothing
+       parallel is minted. `overlayContentAttrs()` (_shared/overlay/content.ts)
+       is the sole writer of both the class and the attribute:
+         hint  → `data-reveal=\"tooltip\"` — an annotation: the tight pad, the
+                 smaller corner, no measure of its own.
+         menu  → `data-reveal=\"menu\"`    — an anchored list: the card corner, the
+                 minimum measure, the collision ceiling, its own scroll.
+         panel → `data-reveal=\"overlay\"` — a body: the card corner, a real
+                 measure that yields on a narrow viewport.
+
+       ONE BOUNDARY AUTHORITY. THE REGISTER — `.glass-overlay-plate` and its
+       three roles — declares no `border` and no `box-shadow`: the rung is the
+       only author of the plate's edge. The tooltip's bare `border` utility and
+       the menu's `border: 1px solid var(--border)` (raw shadcn ink, under the
+       abrogation edict) were the second and third authors, and they painted the
+       2px black rule and the double shadow the codex stills measured. Scoped to
+       the register on purpose, because the FILE declares both further down and
+       neither is a plate boundary: `.menu__trigger:focus-visible`
+       ~~paints the focus ring's `box-shadow`~~ — [2026-08-28 · BK π-CURE · R3] paints
+       the focus ring's `outline`; the shadow form was the third site of the
+       one-property collision and is struck at the rule itself — and #81's `[data-slot=
+       \"select-content\"]` block carries its own `--ink-edge` border plus the
+       cartoon under-stamp.
+
+       RADIUS THROUGH THE RELAY, not over it. The rung paints
+       `border-radius: var(--radius-ctx)`, so the register sets `--radius-ctx`
+       rather than a second `border-radius` — one declaration paints, and the
+       concentric relay (Law 1) still publishes the resolved corner + inset to
+       nested cards instead of being bypassed. */
+    .glass-overlay-plate {
+        --radius-ctx: var(--radius-card);
+        --radius-inset: var(--overlay-pad);
+        padding: var(--overlay-pad);
+        color: var(--popover-foreground);
+        overflow: hidden;
+    }
+
+    /* THE INLINE BOUND, one statement for every anchored plate (DropdownMenu, Select,
+       Popover). A plate is at least as wide as its anchor and grows to 22rem for its own
+       content, but never past the room reka measured from its inline-start edge to the
+       collision padding (`--reka-popper-available-width`: the layout viewport, so a
+       reserved scrollbar gutter is never counted as room, less the 16px pad). A trigger
+       wider than 22rem therefore widens its plate rather than forcing the list past it,
+       and the plate and the rows inside it answer to this one bound. */
+    .glass-overlay-plate,
+    [data-slot=\"select-content\"] {
+        --overlay-inline-cap: min(
+            max(22rem, var(--reka-popper-anchor-width)),
+            var(--reka-popper-available-width)
+        );
+    }
+
+    /* THE SIZING LAW (U/B7 D-1..D-3), one statement for DropdownMenu, Select and
+       Popover. The plate's inline size answers to the inline bound above. Its height is the room reka measured on the side it opened, which
+       already excludes the 16px collision padding every one of the three passes
+       (`collisionPadding: 16`), so the plate ends 16px short of the viewport edge.
+       There is no fixed ceiling under it: a list that fits the room shows whole,
+       and a longer one scrolls inside the plate without scrolling the page. Before
+       reka measures, the plate takes the dynamic viewport height. */
+    .glass-overlay-plate[data-reveal=\"menu\"],
+    .glass-overlay-plate[data-reveal=\"overlay\"] {
+        max-inline-size: var(--overlay-inline-cap);
+        max-block-size: var(--reka-popper-available-height, 100dvh);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+    }
+
+    /* The MENU role — an anchored list with a minimum measure. */
+    .glass-overlay-plate[data-reveal=\"menu\"] {
+        min-inline-size: var(--overlay-min-width);
+    }
+
+    /* The PANEL role — a body with a real measure. The retired `w-72` was a flat
+       18rem that overflowed a 320px viewport; the measure now yields to the
+       viewport minus its own two pads, so the panel is never wider than the room
+       it has. */
+    .glass-overlay-plate[data-reveal=\"overlay\"] {
+        inline-size: min(21rem, calc(100dvw - 2 * var(--overlay-pad)));
+    }
+
+    /* The HINT role — an annotation. Its pad is the register's
+       `--overlay-pad-hint`, declared ONCE at the token root; the three inline
+       `[--overlay-pad-inline:…]` mints and every √φ block multiplier that rode
+       them are gone (block = inline per role — the ~20px popover pad and the ~5px
+       hint pad they produced were sub-pixel theatre). The corner is
+       `--radius-panel`, the surface role, so the overlay family has one corner. The
+       type is the caption rung, size and leading: `--tooltip-text` with
+       `--type-leading-caption`, the pairing `@utility text-caption` applies; the size
+       alone let the chip ride body's 1.5.
+
+       THE BLOCK CEILING is the menu arm's, verbatim, and for the same reason: a hint
+       long enough to outgrow the viewport had nothing stopping it, because the base
+       rung's `overflow: hidden` clips rather than scrolls. The channel is
+       `--reka-popper-available-height` — reka sets it on the floating WRAPPER, so one
+       declaration serves every role, where the per-component
+       `--reka-tooltip-content-available-height` alias is minted on the inner node and
+       would need one spelling per role. Two costs, stated rather than hidden: a hint
+       tall enough to hit the cap becomes a focusable scroll container, and the popper
+       measure is PLACEMENT-derived, so a short hint pinned against a viewport edge is
+       clamped too. Capping without the scroller would clip the tail silently, which is
+       the masking fallback house law bars. */
+    .glass-overlay-plate[data-reveal=\"tooltip\"] {
+        --radius-ctx: var(--radius-panel);
+        --radius-inset: var(--overlay-pad-hint);
+        padding: var(--overlay-pad-hint);
+        font-size: var(--tooltip-text);
+        line-height: var(--type-leading-caption);
+        /* THE INLINE CEILING is the menu arm's too. Without it a hint was as wide as
+           its text on one line, so a long one ran off the screen; at the cap its
+           lines wrap and the line law breaks a word longer than the cap. */
+        max-inline-size: var(--overlay-inline-cap);
+        max-block-size: min(
+            var(--overlay-max-block),
+            var(--reka-popper-available-height, var(--overlay-max-block))
+        );
+        overflow-y: auto;
+    }
+
+    /* ── The menu family's INTERIOR ─────────────────────────────────────────
+       Folded verbatim from `components/dropdown-menu/styles.css`, which an SFC
+       `<style src>` used to inject UNLAYERED. Only the plate-material rows were
+       dropped on the way in (border, border-radius, colour, z-index, the
+       collision bound, the `min-width: 8rem` literal) — every one of them is
+       either the rung's or the register's above. The row RECIPES are unchanged:
+       they never fought the rung, they were merely in the wrong origin.
+
+       ~~The class spellings keep the `dropdown` namespace until C-10's batched
+       export cut renames the family (`./menu` mints there, with the four
+       consumer MIGRATION tables)~~; this row's job was the ORIGIN, and the origin
+       is now one. [2026-08-09 · BK #66 CLOSE · RT-65-C — SPENT. The batched
+       export cut landed: the family is `components/menu/`, the subpath is
+       `./menu`, and the class spellings are `.menu__*`. The four consumer
+       MIGRATION tables fire at #76 (RT-89-F); glass-ui's own rows are
+       `MIGRATION.md` §8.0.0.] */
+    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
+       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
+    .menu__trigger {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: var(--focus-ring-width);
+    }
+    :where(.menu__trigger) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    .menu__trigger:focus-visible {
+        /* The trigger's KEYBOARD FOCUS INDICATOR (A11Y · G-FOCUS-VISIBLE). The
+           only focus statement this family carried was a bare `outline: none` —
+           an ACTIVE suppression of the UA ring with nothing painted in its
+           place, on a component that renders a bare `<button>`: 2.4.7 by
+           commission, not omission. `:focus-visible`, never `:focus`, so a
+           pointer-opened menu never paints the keyboard ring.
+
+           [2026-08-28 · BK π-CURE · R3 · owner #47 W8 MATERIAL] ~~`outline: none;
+           box-shadow: var(--focus-ring-shadow);`~~ — THE THIRD SITE OF THE ONE-PROPERTY
+           COLLISION, and the one W8 did not know it had. A `.dock-dropdown-trigger` that
+           is ALSO a `.menu__trigger` (`DockTrigger.vue:46` + `DropdownMenuTrigger.vue:72`
+           on one element) painted THREE concentric rings at a single `:focus-visible`:
+           the dock's `outline` at 2px/2px, plus this shadow's two stops — accent/0.30 at
+           0 0 0 2px and the accent/0.15 8px halo — with a resting `box-shadow` of `none`,
+           so all three were focus paint and none of it was elevation
+           (`pi-MATERIAL-dropdown-doublering-1440-light.json`; the paired captures show it
+           against a plain `.dock-dropdown-trigger`, which is clean). The dock's rule wins
+           the `outline` channel — this file is `@import`-ed before `dock/styles/index.css`
+           and the two selectors are equally specific — so the `outline: none` above
+           suppressed nothing while the shadow doubled the ring beside it.
+
+           CURED THE WAY THE OTHER TWO WERE: the ring moves to `outline`, the property
+           nothing else competes for, and the `outline: none` goes with the shadow it was
+           pairing. On a dock trigger the dock's later rule now takes the one channel and
+           exactly one ring paints; standalone, the family keeps a ring of its own — the
+           house one, which is also the form forced-colors honours, where a `box-shadow`
+           ring vanishes entirely.
+
+           The recipe RESTATES `.focus-ring:focus-visible` (`utilities/base.css:144`, the
+           source of record) rather than composing the class, and the
+           reason is the cascade, not preference: `.focus-ring` is authored LATER than
+           `dock/styles/index.css` at equal specificity, so putting the utility on the
+           trigger would take the outline channel away from the DOCK ring on every dock
+           dropdown — trading three rings for one wrong one. `border-radius` STAYS: it is
+           the trigger's own rung, not part of the indicator, and an outline traces the
+           border box without restating its shape. */
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-width);
+        border-radius: var(--radius-control);
+    }
+
+    .menu__item,
+    .menu__sub-trigger {
+        position: relative;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        /* The icon slot: a bare icon component beside its label (tokens/sizing.css
+           `--icon-label-gap`, the dock trigger's own rung). */
+        gap: var(--icon-label-gap);
+        padding-block: 0.375rem;
+        padding-inline: 0.5rem;
+        cursor: default;
+        outline: none;
+        color: inherit;
+        font-size: var(--dropdown-text);
+        user-select: none;
+    }
+
+    .menu__item[data-inset],
+    .menu__item[data-indicator=\"wide\"] {
+        padding-inline-start: 2rem;
+    }
+
+    .menu__item[data-indicator=\"start\"] {
+        padding-inline-start: 1.75rem;
+    }
+
+    .menu__item[data-disabled],
+    .menu__sub-trigger[data-disabled] {
+        pointer-events: none;
+        cursor: not-allowed;
+        opacity: var(--opacity-disabled);
+    }
+
+    .menu__indicator {
+        position: absolute;
+        inset-inline-start: 0.5rem;
+        display: inline-flex;
+        width: 0.875rem;
+        height: 0.875rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu__indicator > svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* ONE ICON COLUMN. A checkable row (`data-indicator`) reserves a check column before
+       its content, which pushed its leading icon 24 px past the icons of the plain rows
+       beside it. Where its own row or any row of its group (a `group`, or the menu
+       itself for the rows set directly in it) leads with an icon, the check moves to the
+       trailing slot, before any shortcut, and the row starts where a plain row does. A
+       group with no icon keeps its check leading. */
+    :is(
+            .menu__item[data-indicator]:has(> svg),
+            :is([role=\"group\"], [role=\"menu\"]):has(
+                    > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
+                )
+                > .menu__item[data-indicator]
+        ) {
+        padding-inline-start: 0.5rem;
+
+        & > .menu__indicator {
+            position: static;
+            order: 1;
+            margin-inline-start: auto;
+        }
+
+        & > .menu__shortcut {
+            order: 2;
+            margin-inline-start: 0;
+        }
+    }
+
+    .menu__radio-dot {
+        display: inline-block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-circle);
+        background: currentColor;
+    }
+
+    .menu__label {
+        padding: 0.375rem 0.5rem;
+        color: var(--muted-foreground);
+        font-size: var(--dropdown-text-secondary);
+        font-weight: 600;
+    }
+
+    .menu__label[data-inset] {
+        padding-inline-start: 2rem;
+    }
+
+    /* The shortcut is a muted line, so it takes the plate's muted ink at full opacity,
+       as the label does. An alpha over the row's ink falls below 4.5:1 wherever the
+       plate's ground moves toward the ink, and no plate can seat a muted ink for it. */
+    .menu__shortcut {
+        margin-inline-start: auto;
+        color: var(--muted-foreground);
+        font-size: var(--dropdown-text-secondary);
+        letter-spacing: var(--type-tracking-caps);
+    }
+
+    .menu__sub-chevron {
+        width: 1rem;
+        height: 1rem;
+        margin-inline-start: auto;
+    }
+
+    /* ── The listbox plate ──────────────────────────────────────────────────
+       The overlay rung's veil with the capsule's warm floor over it — two flat
+       layers, both reading the ONE recipe. There is no adaptive-tint layer and no
+       `--select-plate-alpha` solidity knob: the veil already carries the earned
+       darken, and a second layer pushing the same plate the same way is the
+       double-writer the material law forbids. A menu that needs more body needs a
+       heavier RUNG. `prefers-reduced-transparency` reaches this plate through
+       `--glass-level`, like every other. */
+    [data-slot=\"select-content\"] {
+        --glass-veil-tier: var(--glass-veil-overlay);
+
+        /* THE INSET IS THE LAW'S ONE INPUT. A rounded box inside a rounded box is
+           concentric only when outer = inner + inset — so the option corner is not
+           a taste, it is `--radius-card` minus the inset the viewport actually
+           pads by (4), and it is written as that subtraction so retuning either end
+           keeps the two concentric instead of silently breaking them. The former
+           hand-set 10 implied an inset of 6 the same listbox never had. */
+        --overlay-viewport-inset: 4px;
+        --overlay-option-radius: calc(
+            var(--radius-card) - var(--overlay-viewport-inset)
+        );
+        background-image: linear-gradient(
+            color-mix(
+                in oklab,
+                oklch(0.9 0.05 75 / 0),
+                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+            ),
+            color-mix(
+                in oklab,
+                oklch(0.9 0.05 75 / 0),
+                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+            )
+        );
+
+        /* THE BOUNDARY IS ONE INK, and it is the library's own figure for the edge
+           of a floating plate: `--ink-edge` (0.16, color-radius.css §ink — the
+           rung where a drop shadow sits outside the boundary). The rung's generic
+           accent border is overridden here rather than composed beside, so exactly
+           one declaration decides what this edge looks like. */
+        border: 1px solid
+            color-mix(
+                in oklab,
+                var(--foreground) calc(var(--ink-edge) * 100%),
+                transparent
+            );
+
+        /* The rim and the floating tier's one outer layer, as every anchored plate. */
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
+
+        /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
+           measured below or above the trigger, less the 16px collision padding it
+           already subtracted, with no fixed clamp. A twelve-row list that fits the
+           room shows whole. The plate clips; the viewport inside is the only scroll
+           owner, which is what keeps reka's active-option scrolling correct. */
+        min-inline-size: min(
+            max(var(--overlay-min-width), var(--reka-popper-anchor-width)),
+            var(--overlay-inline-cap)
+        );
+        max-inline-size: var(--overlay-inline-cap);
+        max-block-size: var(--reka-select-content-available-height, 100dvh);
+        overflow: hidden;
+
+        /* THE BLOOM ANCHOR. Reka writes the measured anchor edge into this custom
+           on every popper-positioned content node; reading it here means the
+           spring-clocked scale-in of `.glass-reveal` grows FROM the trigger rather
+           than from the box's own centre, so an off-centre trigger opens without a
+           lateral settle. Authored as a utility it never emitted at all. */
+        transform-origin: var(--reka-select-content-transform-origin);
+    }
+
+    /* The scroll port pads by the inset the law reads, and the rows it holds take
+       the corner that inset implies. Both are precompiled for the same reason the
+       plate is: a portalled surface may not depend on a consumer's content scan. */
+    [data-slot=\"select-viewport\"] {
+        padding: var(--overlay-viewport-inset);
+        overscroll-behavior: contain;
+    }
+
+    /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of
+       the viewport at full width. Only the top corners round; the bottom edge
+       meets the screen edge. A sheet that stands above its trigger (`data-seated`,
+       SelectContent.vue) is a card: all four corners, its bottom edge, and the width
+       of its reference, the screen less a 16 px gutter each side. */
+    [data-slot=\"select-content\"][data-form=\"sheet\"] {
+        inline-size: 100vw;
+        max-inline-size: none;
+        transform-origin: bottom center;
+    }
+    [data-slot=\"select-content\"][data-form=\"sheet\"]:not([data-seated]) {
+        border-end-start-radius: 0;
+        border-end-end-radius: 0;
+        border-block-end: 0;
+    }
+    [data-slot=\"select-content\"][data-form=\"sheet\"][data-seated] {
+        inline-size: var(--reka-popper-anchor-width);
+    }
+    /* The sheet's line naming its field sits over the rows' text. */
+    [data-slot=\"select-name\"] {
+        padding-block: 0.5rem 0.125rem;
+        padding-inline: calc(var(--overlay-viewport-inset) + 1.75rem)
+            calc(var(--overlay-viewport-inset) + 0.5rem);
+    }
+    [data-slot=\"select-viewport\"] [role=\"option\"] {
+        border-radius: var(--overlay-option-radius);
+    }
+
+    /* ── .glass-field-portal — the portal-local warm field (route identity) ──
+       The menu portals to `<body>`, OUTSIDE the route's field, so its
+       `backdrop-filter` has nothing warm to transmit. A clipped menu-local layer
+       BEHIND the plate (z -1, and carrying NO `backdrop-filter` of its own — glass
+       cannot sample glass, avoided by construction) paints a 3-stop warm spine
+       keyed to `--field-h`. `inset: 0` clips it INSIDE, so the blur bends it
+       THROUGH the plate as real L-variance rather than leaking a halo around the
+       box. `--field-h` is a documented custom property: set it on any ancestor to
+       re-key the spine; unset it falls to 48, the forms terracotta, so a bare
+       Select still reads warm. */
+    .glass-field-portal {
+        position: relative;
+    }
+    .glass-field-portal::before {
+        content: \"\";
+        position: absolute;
+        inset: 0;
+        z-index: -1;
+        pointer-events: none;
+        border-radius: inherit;
+        background:
+            radial-gradient(
+                70% 60% at 24% 22%,
+                oklch(0.92 0.08 var(--field-h, 48) / 0.55),
+                transparent 72%
+            ),
+            radial-gradient(
+                64% 58% at 82% 80%,
+                oklch(0.88 0.07 calc(var(--field-h, 48) + 18) / 0.5),
+                transparent 70%
+            ),
+            radial-gradient(
+                60% 62% at 60% 40%,
+                oklch(0.9 0.06 calc(var(--field-h, 48) - 14) / 0.48),
+                transparent 74%
+            );
+    }
+    /* DARK arm (PLAIN per-mode ancestor, never `:global()` or `light-dark()`) — the
+       dark field stops lift to a real glow band (L ~0.22–0.30, higher chroma) so
+       the field reads in dark instead of washing out into near-black. */
+    .dark .glass-field-portal::before {
+        background:
+            radial-gradient(
+                70% 60% at 24% 22%,
+                oklch(0.3 0.1 var(--field-h, 48) / 0.55),
+                transparent 72%
+            ),
+            radial-gradient(
+                64% 58% at 82% 80%,
+                oklch(0.26 0.09 calc(var(--field-h, 48) + 18) / 0.5),
+                transparent 70%
+            ),
+            radial-gradient(
+                60% 62% at 60% 40%,
+                oklch(0.28 0.08 calc(var(--field-h, 48) - 14) / 0.48),
+                transparent 74%
+            );
+    }
+    /* Honest-degraded arm — an engine without `oklch()` gets an hsl warm spine,
+       never a gray one. */
+    @supports not (color: oklch(0.9 0.08 48)) {
+        .glass-field-portal::before {
+            background: radial-gradient(
+                70% 60% at 24% 22%,
+                hsl(var(--field-h, 48) 60% 88% / 0.5),
+                transparent 72%
+            );
+        }
+        .dark .glass-field-portal::before {
+            background: radial-gradient(
+                70% 60% at 24% 22%,
+                hsl(var(--field-h, 48) 45% 26% / 0.55),
+                transparent 72%
+            );
+        }
+    }
+}
+
+/* PRM is colour-static here — the field, the floor and the cartoon stamp are
+   PAINT, not motion, so they REMAIN under `prefers-reduced-motion: reduce`
+   (un-graying and selection legibility need no motion). The reveal and chevron
+   motion legs live in their own recipes (glass/reveal.css, menu.css); this file
+   introduces no motion to gate. */
+"
+
+ ❯ tests/components/select/picker-lane.test.ts:241:23
+    239|         // and a Command's rows are: the list publishes both to the re…
+    240|         const plate = read("src/styles/glass/overlay-plate.css");
+    241|         expect(plate).toMatch(
+       |                       ^
+    242|             /--overlay-option-radius:\s*min\(\s*var\(--radius-control\…
+    243|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 9 passed (10)
+   Start at  18:44:30
+   Duration  482ms (transform 29ms, setup 49ms, import 39ms, tests 73ms, environment 190ms)
+

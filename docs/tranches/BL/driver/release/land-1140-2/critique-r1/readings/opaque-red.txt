@@ -1,0 +1,39 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts (17 tests | 1 failed) 202ms
+     × tweens the plate's level and the sheet's muted inks on the scrim's clock 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > tweens the plate's level and the sheet's muted inks on the scrim's clock
+AssertionError: expected [ '--glass-level', …(2) ] to deeply equal [ '--glass-level', …(4) ]
+
+- Expected
++ Received
+
+  [
+    "--glass-level",
+    "--_plate-muted",
+    "--_plate-muted-strong",
+-   "border-color",
+-   "backdrop-filter",
+  ]
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:242:53
+    240|         // The edge and the frost ride with them, so a site's runtime …
+    241|         // firms the plate over the same clock.
+    242|         expect(named.map(([property]) => property)).toEqual([
+       |                                                     ^
+    243|             "--glass-level",
+    244|             "--_plate-muted",
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  18:44:59
+   Duration  852ms (transform 341ms, setup 33ms, import 438ms, tests 202ms, environment 91ms)
+

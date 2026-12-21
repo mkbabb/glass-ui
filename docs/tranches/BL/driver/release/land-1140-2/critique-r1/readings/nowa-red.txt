@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/components/ui/slider/no-web-animations.test.ts (2 tests | 1 failed) 23ms
+     × writes a value from outside and steps a key without throwing 20ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/ui/slider/no-web-animations.test.ts > a Slider where the page has no getAnimations > writes a value from outside and steps a key without throwing
+AssertionError: expected [Function run] to not throw an error but 'TypeError: root.getAnimations is not …' was thrown
+
+- Expected:
+undefined
+
++ Received:
+"TypeError: root.getAnimations is not a function"
+
+ ❯ tests/components/ui/slider/no-web-animations.test.ts:49:25
+     47|         await nextTick();
+     48|         expect(wrapper.element.hasAttribute("data-travel")).toBe(true);
+     49|         expect(run).not.toThrow();
+       |                         ^
+     50|         const thumb = (wrapper.element as HTMLElement).querySelector<H…
+     51|         thumb.dispatchEvent(new KeyboardEvent("keydown", { key: "Arrow…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  18:45:51
+   Duration  627ms (transform 258ms, setup 34ms, import 388ms, tests 23ms, environment 93ms)
+

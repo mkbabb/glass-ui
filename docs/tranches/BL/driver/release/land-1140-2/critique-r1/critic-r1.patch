@@ -1,0 +1,69 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 5029ffd..121711a 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -897,7 +897,8 @@ function anchorReadsTransforms(): boolean {
+     script while one runs. */
+ function moving(): boolean {
+     const els = new Set(lineage.map(([el]) => el));
+-    for (const animation of document.getAnimations()) {
++    // A page with no Web Animations (a site's unit test) runs nothing to wait on.
++    for (const animation of document.getAnimations?.() ?? []) {
+         const effect = animation.effect as KeyframeEffect | null;
+         if (animation.playState !== "running" || !effect?.target || !els.has(effect.target)) continue;
+         let moves = movesBox.get(animation);
+@@ -1248,7 +1249,7 @@ function landBody(): void {
+ function landWhenFolded(): void {
+     requestAnimationFrame(() => {
+         if (inUse.value) return;
+-        if (!shellRef.value?.getAnimations().length) landBody();
++        if (!shellRef.value?.getAnimations?.().length) landBody();
+     });
+ }
+ 
+@@ -1258,7 +1259,7 @@ function onShellEnd(event: TransitionEvent): void {
+     const shell = shellRef.value;
+     if (event.target !== shell || inUse.value) return;
+     if (event.propertyName !== "clip-path" && event.propertyName !== "opacity") return;
+-    if (!shell?.getAnimations().length) landBody();
++    if (!shell?.getAnimations?.().length) landBody();
+ }
+ 
+ watch(
+diff --git a/tests/components/ui/slider/no-web-animations.test.ts b/tests/components/ui/slider/no-web-animations.test.ts
+index 2047bc1..fb62b37 100644
+--- a/tests/components/ui/slider/no-web-animations.test.ts
++++ b/tests/components/ui/slider/no-web-animations.test.ts
+@@ -53,4 +53,32 @@ describe("a Slider where the page has no getAnimations", () => {
+         expect(run).not.toThrow();
+         wrapper.unmount();
+     });
++
++    it("is hovered by a mouse and left, and lets go of a key's focus, without throwing", async () => {
++        const wrapper = mount(Slider, {
++            props: { modelValue: [20], "aria-label": "Level" },
++            attachTo: document.body,
++        });
++        await nextTick();
++        run();
++        const root = wrapper.element as HTMLElement;
++        // In use while a mouse rests on it; once it leaves, the body lands when its fold ends.
++        root.dispatchEvent(new PointerEvent("pointerenter", { pointerType: "mouse" }));
++        await nextTick();
++        expect(run).not.toThrow();
++        root.dispatchEvent(new PointerEvent("pointerleave", { pointerType: "mouse" }));
++        await nextTick();
++        expect(run).not.toThrow();
++        // In use from a key, then the focus leaves.
++        const thumb = root.querySelector<HTMLElement>(".slider-thumb")!;
++        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Tab", bubbles: true }));
++        thumb.focus();
++        thumb.dispatchEvent(new FocusEvent("focusin", { bubbles: true }));
++        await nextTick();
++        expect(run).not.toThrow();
++        thumb.dispatchEvent(new FocusEvent("focusout", { bubbles: true, relatedTarget: null }));
++        await nextTick();
++        expect(run).not.toThrow();
++        wrapper.unmount();
++    });
+ });

@@ -1,0 +1,57 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts (10 tests | 2 failed) 21ms
+     × keeps the feather after the strip fits until both ramps have closed 2ms
+     × reads no animation for the public reader, which draws no feather 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the feather's sides and its lifetime > keeps the feather after the strip fits until both ramps have closed
+AssertionError: expected "vi.fn()" to be called with arguments: []
+
+Number of calls: 0
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:206:31
+    204|         expect(result.overflow.value).toBeUndefined();
+    205|         await nextTick();
+    206|         expect(getAnimations).toHaveBeenCalledWith();
+       |                               ^
+    207|         // One ramp closed: the feather holds.
+    208|         start.finish();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the feather's sides and its lifetime > reads no animation for the public reader, which draws no feather
+AssertionError: expected "vi.fn()" to not be called at all, but actually been called 1 times
+
+Received:
+
+  1st vi.fn() call:
+
+    Array [
+      Object {
+        "subtree": true,
+      },
+    ]
+
+
+Number of calls: 1
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:265:35
+    263|         await new Promise((r) => setTimeout(r, 0));
+    264|         expect(result.overflow.value).toBeUndefined();
+    265|         expect(getAnimations).not.toHaveBeenCalled();
+       |                                   ^
+    266|         unmount();
+    267|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 8 passed (10)
+   Start at  18:45:24
+   Duration  309ms (transform 72ms, setup 34ms, import 77ms, tests 21ms, environment 92ms)
+

@@ -1,0 +1,255 @@
+docs(changelog): 11.4.0's opaque switch names the one step left, and the boot line drops the demo's figure
+
+The opaque switch's line said a run-time flip changes nothing in one frame; a strong-scrim
+Sheet's edge halo still leaves at once, and the line now says so. The boot line gave the
+demo's eager graph as part 1 measured it, before this release's last lanes; it keeps the cost
+a site pays and drops the figure.
+
+docs(design): the radius section gives the stadium line for 11.3's round ends, and the field corner's bound
+
+DESIGN.md's radius section still offered `--radius-control: var(--radius-pill)` as the way to
+rounder controls and gave `--radius-field` as the control corner. It now gives
+`--radius-control: var(--radius-stadium)` for 11.3's round ends, with every field bounded at
+the pill, and says what the pill line does instead; `--radius-field`'s row reads the bound.
+
+test(motion): the pointer rule reaches an out unit's pseudo-elements, and v-latch marks only a unit kept live
+
+The two halves of the latch's pointer fix, held in the unit suite: the stylesheet's rule
+names every box of an out unit that is not live, its own `::before` and `::after` and its
+descendants', and `v-latch` marks `data-latch-live` on a unit out that still takes the
+pointer under glass's sheet, and on no other, and takes the mark away when the unit comes
+in.
+
+docs(migration): 11.4.0 — each default that moved, with the line that keeps 11.3's
+
+chore(release): 11.4.0 — version and CHANGELOG entry
+
+fix(slider): a travel's frame check reads no animation where the page has none
+
+A key step, and from this release a value written from outside after quiet, mark a
+travel and check two frames later whether it still runs. That check called
+`getAnimations` with no guard, so in a site's own unit test (happy-dom implements it on no
+element, jsdom not at all) the frame callback threw `root.getAnimations is not a
+function` and the run failed. Glass's own setup stubs the call, so its suite never saw
+it. The check now finds no travel running where the page has no Web Animations, and a
+unit without the stub writes a value and steps a key.
+
+fix(slider): a glide written in or after a long task starts no more than a frame before its write
+
+Each glide a value from outside starts takes the document timeline's current time, so a
+value written between frames does not hold a frame still. While a page asks for frames
+(a playing clock, a chart's loop), Chromium's timeline keeps the last frame's time through
+a long task, so a set written during or after 150 ms of work started its glide 150 ms in
+and drew 0.93 to 0.95 of its travel on its first frame, and under Reduce Motion it
+landed. The start is now the timeline's time or a frame before the write, whichever is
+later. WebKit's timeline already reads the clock there, so it glides as before.
+
+feat(slider): a value written from outside glides there
+
+A value the page writes into a Slider glided nowhere: it landed on the frame
+it arrived, so a preset or a reset jumped, a 20 Hz clock stepped across its
+frames, and a slider fed by a slow drag on another control stepped too.
+
+The slider now tells a set from a stream by the time since the page's
+previous write, never by its source, and needs no prop.
+
+- After a quiet of two travels' length (400 ms at the default tempo), the
+  write is a set and travels as a key step does, on the present spring,
+  which comes to rest at the value without passing it.
+- Sooner, it is one value of a stream. It glides on a linear curve over one
+  and a half times the stream's interval, up to a travel's length. The
+  interval is the longest of the stream's recent intervals: a longer one
+  raises it at once, a shorter one brings it an eighth of the way down, and
+  a gap of more than three intervals, or of a travel's length, is a pause,
+  after which it is taken afresh. So the thumb is still moving when the next value comes,
+  even on an uneven or jittery stream. No value lands, a clock that writes
+  every frame included: it trails by a frame and a half and moves on every
+  frame.
+- A write during a glide turns it from where the thumb is drawn and never
+  ends it sooner, save a write back to where the running glide set out from,
+  which the browser returns at the speed it went. When the glide in flight
+  has longer left than the write's own glide (a set's travel, the glide
+  after a pause, a slower cadence's), the turn eases out over the time left,
+  so a stream that starts or speeds up is met without a jump.
+- The glide's length and curve are written on the root with the value, and
+  come off once no part's glide runs: at its end or cancel, or two frames
+  after a write that starts none.
+- Each glide starts at the time of the frame before the write, so a value
+  written between frames does not hold a frame still.
+- A value equal to the one shown is no write; a change the page makes to its
+  own array in place is one. A grab ends any glide a write left running.
+
+The sheet's comment says that a site rule setting `transition` on the thumb
+or the fill keeps the glide only if it lists `translate`.
+
+fix(motion): a latched unit that is out takes the pointer from every box in it, and a unit kept live keeps each part's own pointer-events
+
+The rule that takes the pointer from an out unit's descendants matched elements, not
+their `::before` and `::after`, so a stretched link's `::after` with `pointer-events:
+auto` was still hit, hovered and clicked through a hidden card. The rule now reaches the
+unit's own pseudo-elements and its descendants'.
+
+A site keeps a unit live with `pointer-events: auto` of its own on it, and the rule then
+handed that `auto` to every part of it, so a layer that sets `pointer-events: none` to let
+clicks through to a button under it took the click itself. `v-latch` now reads, after the
+flip's writes, whether a unit that is out still takes the pointer under glass's sheet, and
+marks it `data-latch-live`; the descendant rule leaves a live unit's parts alone, each with
+its own `pointer-events`.
+
+fix(motion): a latched unit the focus leaves is read again, and a unit the focus reaches is read rather than set
+
+A unit that held the focus stayed in while it was scrolled wholly out of view, as
+designed, but only a reading ended the hold, and a unit wholly out of view gets none
+until it crosses a line again, which is when it comes back. So after a click elsewhere
+or a Tab onward it came back already in, with no arrival. The root now hears `focusout`
+and reads the units on its path again: one wholly out of view goes out, and arrives with
+its siblings when it comes back.
+
+The root heard `focusin` as it bubbled, so a handler inside a unit that stopped it kept
+the root from hearing; both listeners are now in the capture phase. And a focus set a
+unit in where it was, so a focus that does not scroll (reka's FocusScope returns focus
+with `preventScroll`) brought a unit in wholly out of view, where it later arrived with
+no motion. A focus now asks for a reading too: a unit that holds the focus comes in as
+soon as any of it shows, where it is, and one wholly out of view stays out until it is
+seen.
+
+docs(design): tunable-anim lists the six spring rows, their clocks and the latch's rise
+
+feat(viz): a viz mark lands from 0.8 of its size with a fade
+
+feat(motion): useScrollLatch and v-latch bring a unit in and out as it scrolls, both ways
+
+refactor(tabs): the feather's settle reads the port's own transitions, and only for SegmentedTabs
+
+When a strip stopped overflowing, the reader every `useStripOverflow` caller shares read
+`getAnimations({ subtree: true })` on the scroller, which flushes style over a site's
+rail that draws no feather, and it found the ramps by matching `--fade-start` and
+`--fade-end`, names segmented.css also holds. The settle now waits for the port's own
+transitions of a custom property: SegmentedTabs hands its port to the reader, the public
+reader has none and reads no animation, and the ramps are named in segmented.css alone.
+
+fix(tabs): a strip with no layout gives no reading, so a strip shown again after display: none keeps its last
+
+Under `display: none` a strip's width and every tab's offset read 0, so the overflow
+reading found the tabs' span past the room its padding leaves and set the feather, and the
+end observer read both ends out of view. A fitting strip shown again then drew both ends'
+feather at 16 px on its first frame and narrowed it over 120 ms, and an overflowing one
+showed a start feather where no tab was hidden. A reading with no layout now changes
+nothing, and the end observer's reading is ignored while the strip has no box, so each
+keeps its last reading until the strip is laid out again. That also drops the
+`data-overflow` a hidden strip carried.
+
+docs(selection-group): select() reveals its item, and a model written from outside scrolls nothing
+
+feat(tabs): a SegmentedTabs strip feathers each end that hides tabs, and its track stays whole
+
+feat(motion): useStripOverflow on /motion-core reads each end of a strip and pans it by members
+
+feat(tooltip): a hint takes no pointer unless it reaches its height cap or covers another hint's trigger
+
+feat(tooltip): a hint stands 8 px from its trigger
+
+feat(tooltip): hint text is never under 14 px
+
+feat(tooltip): a hint fades in over 120 ms and out over 100 ms
+
+feat(tooltip): a hint opens after 300 ms, and the pager dots' hints take glass's provider
+
+fix(glass): a runtime flip of data-glass="opaque" firms each plate over its clock, never in one frame
+
+The switch sets custom properties at the root, so each plate's fill, edge and blur
+re-resolve at once. The rungs tweened their fill and their shadow, not their edge or their
+backdrop filter, and a Card and `.glass-card` state lists of their own that left out the
+fill too, so a page that flips the switch while it is shown changed every surface in one
+frame.
+
+Each rung now lists its edge and its backdrop filter beside its fill, on the effect clock
+(200 ms, 150 ms under Reduce Motion); a filter list interpolates to `none` through its
+identity functions. The Card's three lists and `.glass-card`'s add the fill and the frost
+on the same clock. The Dialog's and the Sheet's plate legs, which their springs write
+inline, add the edge and the frost on the scrim's clock. Under the switch a focus veil
+that is up fades out on its own out clock rather than leaving the page.
+
+feat(field): every field is bounded at the pill corner, so --radius-control: var(--radius-stadium) alone brings back 11.3's round ends
+
+A site that wants 11.3's round-ended controls back sets one line at its root,
+`--radius-control: var(--radius-stadium)`. Every Button, icon Button, toggle item, touch
+Button and the Dialog's close button then draws half its own height. The fields read
+min(var(--radius-control), var(--radius-pill)) at their element, so under that line they
+keep 16 px, as 11.3 drew them, where a 40 px Input and the Select trigger would have
+taken round ends they never had and a two-row Textarea a capsule. The bound reaches the
+Input, the Textarea, the NumberField, the Select trigger, the Command's field, the
+`.input-pill` and `.input-bar` recipes, and `--radius-field`. At the default 6 px nothing
+moves. A class a site passes to the Select trigger still sets its corner.
+
+The radius canon's sentence now gives the stadium line, and says that the pill line gives
+16 px corners, a full pill only on a control 32 px tall or less. The search bar's comment
+said its corner was the stadium; it is the control corner, bounded at the pill.
+
+fix(field): the Textarea reads --radius-control, as the Input does, so a theme on a subtree reaches both fields of a form
+
+The Input read `--radius-control` and the Textarea `--radius-field`, an alias resolved at
+the root. A site that set `--radius-control` on one part of a page rounded that part's
+Inputs and not its Textareas. Both fields now read the one name.
+
+fix(select): an option takes the list row's corner rule, so a theme that rounds its controls cannot round an option past its list
+
+A Select's option drew the list's corner less the viewport's 4 px inset, whatever the
+control corner was, while a menu's and a Command's rows read the control corner bounded
+by their plate's relay. So `--radius-control: 2px` left the options at 6 px, and the
+three role tokens set to 4 px left them at 0. The list now publishes its corner and its
+inset to the relay, and an option reads
+min(var(--radius-control), max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))),
+as every list row does: 6 px by default, 2 px under a 2 px control corner, 4 px when the
+three roles are 4 px. The offsets token's note gave the option's corner as 16 less 4;
+it now says what bounds it.
+
+test(radius): DESIGN.md's radius table and the corner tests follow the three roles
+
+docs(tokens): --border and --input are hairlines, never a control's only edge
+
+feat(glass): a Popover and a GlassDock seat their controls, so a seated field is one 3:1 edge with no plate of its own
+
+feat(glass): a surface draws one outer shadow layer, and .glass-card holds its shadow on focus
+
+feat(glass): data-glass="opaque" on the root element turns every glass surface solid, with no backdrop blur
+
+feat(slider): the readout reads the mark corner
+
+feat(overlay): a media tile and every overlay, the hint included, read the surface corner
+
+feat(card): the Card, the room Card, the Dialog and the Sheet read --radius-surface
+
+feat(tokens): --radius-bar and --radius-strip take the control corner, and the bar rules stay
+
+feat(tabs): a touch tab keeps the desktop tab's corner, and the track stays concentric round it
+
+feat(chip): every control reads --radius-control, a Chip rests rounded by default, and a menu row stays inside its plate's corner
+
+feat(tokens): controls take the 6 px control corner; the badge, the checkbox, the keycap and the Metric's loading bar take the 4 px mark
+
+feat(tokens): --radius-mark and --radius-surface join --radius-control as the three corner roles
+
+fix(slider): a clipping box lets out the whole of a readout longer than its slider while the slider is inside it
+
+A clipping box lets the floating body out on each side by as far as the body reaches past the
+slider, and closes that side as the slider passes it. The closing was capped at the slider's
+own size plus its distance from the box's edge, so a reach longer than the slider (a readout
+wider than a short slider, or one that stands back from a deep cut, or the readout beside a
+vertical slider) was cut while the slider was still inside: 5 px where the screen cuts 70 px of
+a 90 px slider, and 83 of the 135 px of a vertical slider's readout in a 60 px card. Such a reach
+now closes in step with the slider, from the whole reach while the slider is inside to none
+once it has left; a reach no longer than the slider closes as before.
+
+fix(slider): a readout that stands back from the screen's edge is let out by every clip it stands past
+
+Where the screen's edge cuts a slider, the room on that side is negative and the readout stands
+back on the screen, further past the slider's other end than it is wider than the band. The
+body's reach on that side, which each clipping box round the slider lets out, still stopped at
+the readout's width less the band's. So in a card that clips its overflow (a rounded plate in a
+row that scrolls across, or on a page that clips its overflow) the card cut the readout's far
+side by as much as the cut passes the card's padding: 18 px of 135 where the screen cuts 28 px
+of a 90 px slider, 20 px where it cuts 30 px of a 100 px slider in a row that scrolls, 48 px
+at 58. The reach on each side now takes the room the other side lacks, and the clip is read
+after the rooms.
+

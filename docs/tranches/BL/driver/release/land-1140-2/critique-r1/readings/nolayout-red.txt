@@ -1,0 +1,42 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts (9 tests | 1 failed) 25ms
+     × gives no reading while the strip has no layout, so a strip shown again keeps its last 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/tabs/useStripOverflow.test.ts > useStripReading: the feather's sides and its lifetime > gives no reading while the strip has no layout, so a strip shown again keeps its last
+AssertionError: expected [ '', true, true, true ] to deeply equal [ undefined, false, false, false ]
+
+- Expected
++ Received
+
+  [
+-   undefined,
+-   false,
+-   false,
+-   false,
++   "",
++   true,
++   true,
++   true,
+  ]
+
+ ❯ tests/components/custom/tabs/useStripOverflow.test.ts:272:14
+    270|         await nextTick();
+    271|         expect([result.overflow.value, result.feather.value, result.st…
+    272|             .toEqual([undefined, false, false, false]);
+       |              ^
+    273|         unmount();
+    274|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  18:45:15
+   Duration  328ms (transform 82ms, setup 34ms, import 89ms, tests 25ms, environment 92ms)
+

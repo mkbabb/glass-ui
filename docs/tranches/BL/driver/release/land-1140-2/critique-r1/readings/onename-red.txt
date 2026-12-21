@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/styles/radius-role-canon.test.ts (46 tests | 1 failed) 112ms
+     × reads one name on both fields, so a subtree's control corner reaches a whole form 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/radius-role-canon.test.ts > 3. exact W1 bindings > reads one name on both fields, so a subtree's control corner reaches a whole form
+AssertionError: expected 'var(--radius-field)' to be 'var(--radius-control)' // Object.is equality
+
+Expected: "var(--radius-control)"
+Received: "var(--radius-field)"
+
+ ❯ tests/styles/radius-role-canon.test.ts:278:36
+    276|         const corner = (kind: string) =>
+    277|             field.match(new RegExp(`\\.field-control\\[data-kind="${ki…
+    278|         expect(corner("textarea")).toBe(corner("input"));
+       |                                    ^
+    279|         expect(field).not.toContain("var(--radius-field)");
+    280|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 45 passed (46)
+   Start at  18:44:40
+   Duration  436ms (transform 39ms, setup 55ms, import 30ms, tests 112ms, environment 128ms)
+

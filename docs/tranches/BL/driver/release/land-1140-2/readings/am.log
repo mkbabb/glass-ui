@@ -1,0 +1,54 @@
+2026-12-19 18:02:23 56c905c74 fix(slider): a readout that stands back from the screen's edge is let out by every clip it stands past
+2026-12-19 18:02:23 5a8037766 fix(slider): a clipping box lets out the whole of a readout longer than its slider while the slider is inside it
+2026-12-19 18:02:23 393482246 feat(tokens): --radius-mark and --radius-surface join --radius-control as the three corner roles
+2026-12-19 18:02:23 f7818e03b feat(tokens): controls take the 6 px control corner; the badge, the checkbox, the keycap and the Metric's loading bar take the 4 px mark
+2026-12-19 18:02:23 9fb5a16d3 feat(chip): every control reads --radius-control, a Chip rests rounded by default, and a menu row stays inside its plate's corner
+2026-12-19 18:02:23 26faba0f5 feat(tabs): a touch tab keeps the desktop tab's corner, and the track stays concentric round it
+2026-12-19 18:02:24 255e17a01 feat(tokens): --radius-bar and --radius-strip take the control corner, and the bar rules stay
+2026-12-19 18:02:24 deebef88d feat(card): the Card, the room Card, the Dialog and the Sheet read --radius-surface
+2026-12-19 18:02:24 dce4c06c8 feat(overlay): a media tile and every overlay, the hint included, read the surface corner
+2026-12-19 18:02:24 cdccded2d feat(slider): the readout reads the mark corner
+2026-12-19 18:02:24 bf8971c57 feat(glass): data-glass="opaque" on the root element turns every glass surface solid, with no backdrop blur
+2026-12-19 18:02:24 79faa758a feat(glass): a surface draws one outer shadow layer, and .glass-card holds its shadow on focus
+2026-12-19 18:02:24 91d9ca562 feat(glass): a Popover and a GlassDock seat their controls, so a seated field is one 3:1 edge with no plate of its own
+2026-12-19 18:02:25 fe5502a3c docs(tokens): --border and --input are hairlines, never a control's only edge
+2026-12-19 18:02:25 f261ebcf9 test(radius): DESIGN.md's radius table and the corner tests follow the three roles
+2026-12-19 18:02:25 0c2cf6ccc fix(select): an option takes the list row's corner rule, so a theme that rounds its controls cannot round an option past its list
+2026-12-19 18:02:25 90dbe70fb fix(field): the Textarea reads --radius-control, as the Input does, so a theme on a subtree reaches both fields of a form
+2026-12-19 18:02:25 3446c8ec8 feat(field): every field is bounded at the pill corner, so --radius-control: var(--radius-stadium) alone brings back 11.3's round ends
+2026-12-19 18:02:25 940b3345a fix(glass): a runtime flip of data-glass="opaque" firms each plate over its clock, never in one frame
+2026-12-19 18:02:25 4368506ea feat(tooltip): a hint opens after 300 ms, and the pager dots' hints take glass's provider
+2026-12-19 18:02:26 ba305d8e9 feat(tooltip): a hint fades in over 120 ms and out over 100 ms
+2026-12-19 18:02:26 1a4d80df1 feat(tooltip): hint text is never under 14 px
+2026-12-19 18:02:26 03ab497d6 feat(tooltip): a hint stands 8 px from its trigger
+2026-12-19 18:02:26 16f0a0bf8 feat(tooltip): a hint takes no pointer unless it reaches its height cap or covers another hint's trigger
+2026-12-19 18:02:26 abce7424f feat(motion): useStripOverflow on /motion-core reads each end of a strip and pans it by members
+2026-12-19 18:02:26 6e418efba feat(tabs): a SegmentedTabs strip feathers each end that hides tabs, and its track stays whole
+2026-12-19 18:02:26 13e1f92bf docs(selection-group): select() reveals its item, and a model written from outside scrolls nothing
+2026-12-19 18:02:27 b0dc18f5c fix(tabs): a strip with no layout gives no reading, so a strip shown again after display: none keeps its last
+2026-12-19 18:02:27 f5d27075c refactor(tabs): the feather's settle reads the port's own transitions, and only for SegmentedTabs
+2026-12-19 18:02:27 05a396420 feat(motion): useScrollLatch and v-latch bring a unit in and out as it scrolls, both ways
+2026-12-19 18:02:27 5952bb7c5 feat(viz): a viz mark lands from 0.8 of its size with a fade
+2026-12-19 18:02:27 8e0c512f7 docs(design): tunable-anim lists the six spring rows, their clocks and the latch's rise
+2026-12-19 18:02:27 0c2e18ced fix(motion): a latched unit the focus leaves is read again, and a unit the focus reaches is read rather than set
+2026-12-19 18:02:27 f161409ca fix(motion): a latched unit that is out takes the pointer from every box in it, and a unit kept live keeps each part's own pointer-events
+2026-12-19 18:02:27 f59677d32 feat(slider): a value written from outside glides there
+2026-12-19 18:02:28 fd224c808 fix(slider): a glide written in or after a long task starts no more than a frame before its write
+2026-12-19 18:02:28 702a8e8ec fix(slider): a travel's frame check reads no animation where the page has none
+2026-12-19 18:02:28 7fda34014 chore(release): 11.4.0 — version and CHANGELOG entry
+2026-12-19 18:02:28 b011f7263 docs(migration): 11.4.0 — each default that moved, with the line that keeps 11.3's
+branch b011f7263: outside docs/ f3072f9c7d345272, scratch 688ac749e9b55618; docs files: all equal
+branch b011f7263 outside docs/ 688ac749e9b55618, scratch land 688ac749e9b55618 (paths read unquoted)
+2026-12-19 18:20:03 65d6c5b58 test(motion): the pointer rule reaches an out unit's pseudo-elements, and v-latch marks only a unit kept live
+branch 65d6c5b58: outside docs/ 3da332340bfdef02, scratch 3da332340bfdef02; docs files: all equal
+2026-12-19 18:22:38 b9f275071 docs(design): the radius section gives the stadium line for 11.3's round ends, and the field corner's bound
+branch b9f275071: outside docs/ 1c31d9a5efa50130, scratch 1c31d9a5efa50130; docs files: all equal
+2026-12-19 18:25:10 df9374dc1 docs(changelog): 11.4.0's opaque switch names the one step left, and the boot line drops the demo's figure
+branch df9374dc1: outside docs/ 4d94b8a3e04625a5, scratch 4d94b8a3e04625a5; docs files: all equal
+--- round 2
+2026-12-19 19:19:10 78af6a547 fix(slider): a mouse that leaves and a focus that goes read no animation where the page has none
+2026-12-19 19:19:10 1c5a7ade9 fix(tokens): a bar and the vertical strip are bounded at 12 px, so the stadium line keeps 11.3's corner there
+2026-12-19 19:19:10 9cc9609e8 fix(glass): under data-glass="opaque" the focus veil fades and then leaves the page, so a modal mounts no backdrop filter
+2026-12-19 19:19:10 edb327e62 fix(glass): a runtime flip of data-glass="opaque" eases the level at the root, so every surface firms over its clock and a blur leaves only at level 0
+2026-12-19 19:19:10 aeff7b39b docs(slider): a glide's start is bounded at 1000/60 ms before its write, a frame at 60 Hz and two at 120
+branch aeff7b39b: outside docs/ 945852b70121f471, scratch 945852b70121f471; docs files: all equal

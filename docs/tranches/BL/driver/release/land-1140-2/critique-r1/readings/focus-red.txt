@@ -1,0 +1,90 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts (40 tests | 4 failed) 60ms
+     × is read again, comes in where any of it shows, with no room, and goes out once wholly out of view 5ms
+     × is read again when the focus leaves it, so one wholly out of view goes out at once 3ms
+     × hears the focus in the capture phase, so a handler that stops it inside the unit does not hide its control 5ms
+     × stays out when the focus reaches it wholly out of view, and comes in once any of it shows 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit that takes the focus while it is out > is read again, comes in where any of it shows, with no room, and goes out once wholly out of view
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:555:39
+    553|         button.focus();
+    554|         focusIn(button);
+    555|         expect(edgeObserver!.observe).toHaveBeenCalledWith(card);
+       |                                       ^
+    556|         deliver(edgeObserver!, [entry(card, 760, 200, edgeObserver!)]);
+    557|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit that holds the focus > is read again when the focus leaves it, so one wholly out of view goes out at once
+AssertionError: expected "vi.fn()" to be called with arguments: [ Array(1) ]
+
+Number of calls: 0
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:648:39
+    646|         elsewhere.focus();
+    647|         card.dispatchEvent(new FocusEvent("focusout", { bubbles: true,…
+    648|         expect(edgeObserver!.observe).toHaveBeenCalledWith(card);
+       |                                       ^
+    649|         deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+    650|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit that holds the focus > hears the focus in the capture phase, so a handler that stops it inside the unit does not hide its control
+AssertionError: expected [ 'out' ] to deeply equal [ 'out', 'in' ]
+
+- Expected
++ Received
+
+  [
+    "out",
+-   "in",
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:672:22
+    670|         deliver(edgeObserver!, [entry(card, 760, 200, edgeObserver!)]);
+    671|         await frame();
+    672|         expect(seen).toEqual(["out", "in"]);
+       |                      ^
+    673|         scope.stop();
+    674|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit that holds the focus > stays out when the focus reaches it wholly out of view, and comes in once any of it shows
+AssertionError: expected [ 'out', 'in' ] to deeply equal [ 'out' ]
+
+- Expected
++ Received
+
+  [
+    "out",
++   "in",
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:690:42
+    688|         deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+    689|         await frame();
+    690|         expect(seen.map((f) => f.state)).toEqual(["out"]);
+       |                                          ^
+    691|         // Seen: it comes in where it is.
+    692|         deliver(edgeObserver!, [entry(card, 790, 200, edgeObserver!)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed | 36 passed (40)
+   Start at  18:45:33
+   Duration  364ms (transform 85ms, setup 33ms, import 93ms, tests 60ms, environment 91ms)
+

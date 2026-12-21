@@ -1,0 +1,60 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r1
+
+ ❯ tests/composables/motion/latch-pointer.test.ts (2 tests | 2 failed) 12ms
+     × is taken from every box of an out unit that is not live, its pseudo-elements included 4ms
+     × marks a unit out that still takes the pointer live, and only that one 7ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-pointer.test.ts > the pointer while a latched unit is out > is taken from every box of an out unit that is not live, its pseudo-elements included
+AssertionError: expected [ '[data-latch="out"] *' ] to deeply equal [ …(5) ]
+
+- Expected
++ Received
+
+  [
+-   "[data-latch=\"out\"]:not([data-latch-live]) *",
+-   "[data-latch=\"out\"]:not([data-latch-live]) *::before",
+-   "[data-latch=\"out\"]:not([data-latch-live]) *::after",
+-   "[data-latch=\"out\"]:not([data-latch-live])::before",
+-   "[data-latch=\"out\"]:not([data-latch-live])::after",
++   "[data-latch=\"out\"] *",
+  ]
+
+ ❯ tests/composables/motion/latch-pointer.test.ts:40:27
+     38|         const rule = css.match(/([^{}]*)\{ pointer-events: inherit !im…
+     39|         const selectors = rule.split(",").map((s) => s.trim());
+     40|         expect(selectors).toEqual([
+       |                           ^
+     41|             '[data-latch="out"]:not([data-latch-live]) *',
+     42|             '[data-latch="out"]:not([data-latch-live]) *::before',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/motion/latch-pointer.test.ts > the pointer while a latched unit is out > marks a unit out that still takes the pointer live, and only that one
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/composables/motion/latch-pointer.test.ts:84:54
+     82|         await Promise.resolve();
+     83|         expect([live.dataset.latch, plain.dataset.latch]).toEqual(["ou…
+     84|         expect(live.hasAttribute("data-latch-live")).toBe(true);
+       |                                                      ^
+     85|         expect(plain.hasAttribute("data-latch-live")).toBe(false);
+     86|         // In again: the mark goes.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  18:45:42
+   Duration  239ms (transform 24ms, setup 32ms, import 20ms, tests 12ms, environment 89ms)
+

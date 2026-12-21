@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/styles/radius-role-canon.test.ts (48 tests | 1 failed | 47 skipped) 5ms
+     × bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/radius-role-canon.test.ts > 3. exact W1 bindings > bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there
+AssertionError: expected 'var(--radius-control)' to be 'min(var(--radius-control), var(--radi…' // Object.is equality
+
+Expected: "min(var(--radius-control), var(--radius-xl))"
+Received: "var(--radius-control)"
+
+ ❯ tests/styles/radius-role-canon.test.ts:291:50
+    289|     it("bounds a bar and the vertical strip at 12 px, so the stadium l…
+    290|         const B = "min(var(--radius-control), var(--radius-xl))";
+    291|         expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
+       |                                                  ^
+    292|         expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
+    293|         // Under `--radius-control: var(--radius-stadium)` (a radius p…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 47 skipped (48)
+   Start at  19:08:18
+   Duration  250ms (transform 27ms, setup 36ms, import 22ms, tests 5ms, environment 97ms)
+
