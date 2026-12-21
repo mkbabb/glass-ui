@@ -594,6 +594,11 @@ its own entry below:
   fewer opens beside its trigger, as it does on a wide screen; a longer list still rises as
   a sheet. The options are counted as the list opens, and the list closes in the form it
   opened in.
+- **A Select's group label is never under 14 px.** `SelectLabel` reads
+  `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
+  1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
+  there; in a wider window, on a touch screen and in a narrower window it reads as before. A
+  rule of your own that floors it can go.
 - **A ToggleGroup can wait for Enter.** `activation="manual"` on a `type="single"`
   ToggleGroup moves focus on an arrow key without choosing; Enter or Space chooses. The
   default stays `"automatic"`, where an arrow chooses the item it reaches. A `multiple`
