@@ -6,7 +6,7 @@ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
 defineOptions({ inheritAttrs: false });
 
 export type CardSize = "sm" | "md";
-/** A Card's corner: the page card's 16 px, or the room's 24 px that a Dialog and a Sheet have. */
+/** A Card's room: the page card's padding, or the room's wider padding that a Dialog and a Sheet have. Both draw the surface corner. */
 export type CardCorner = "card" | "room";
 
 /**
@@ -39,8 +39,9 @@ export interface CardProps extends SurfaceProps {
     selected?: boolean;
     /**
      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
-     * room's corner, 24 px, as a Dialog and a Sheet have. Default `"card"`, 16 px. The
-     * corner only: the material stays `tier`'s.
+     * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
+     * `"card"`, 12 px (8 px). Both draw the surface corner, `--radius-surface`. The padding
+     * only: the material stays `tier`'s.
      */
     corner?: CardCorner;
 }

@@ -1,4 +1,4 @@
-// `corner="room"`: a Card over the page takes the room's corner, 24 px, on the radius relay.
+// `corner="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
 import { mount } from "@vue/test-utils";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";

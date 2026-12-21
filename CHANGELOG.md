@@ -108,9 +108,9 @@ its own entry below:
   reads `--radius-ctx` now reads that Card's corner rather than the Dialog's round it, and a
   box that takes the concentric corner (`--radius-ctx` less `--radius-inset`) draws the
   Card's corner less its padding. Card's README has the recipe for a ruled Card.
-- **A room Card has the room's padding.** `corner="room"` pads the Card one family step
-  under its corner: 20 px on a wide screen and 12 px on a narrow one (12 px and 8 px at
-  `size="sm"`). In 11.3.0 a room Card kept a plain Card's padding.
+- **A room Card has the room's padding.** `corner="room"` pads the Card at the room's step,
+  20 px on a wide screen and 12 px on a narrow one (12 px and 8 px at `size="sm"`), and draws
+  the surface corner as every Card does. In 11.3.0 a room Card kept a plain Card's padding.
 
 ### Glass
 
