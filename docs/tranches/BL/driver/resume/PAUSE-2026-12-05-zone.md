@@ -620,3 +620,10 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - B6: the stadium line misses bar and strip;
   - B7: a new public attribute, data-latch-live.
   Build 2 and critic 2 were cut by the weekly limit ("resets Dec 26") at about 20:35 on 12-19. **2026-12-20 19:51, the owner: "Continue. Re-deploy all workflows. The limit has been reset."** The disk read 63 GB (flag clear) and the zone 5.9M. **B7, ruled:** data-latch-live and the keep-live path go. A latched unit out of view takes no pointer, with no exception and no new name. Part 2 resumed with that note (`wyfyu9h5r`; args in the registry and `driver/resume/args-land1140b-2026-12-20.json`). The thirteenth dock pass was live at verify-13 and needed nothing. The critic's own trees under `land-1140-2/trees/` were refused rm -rf and stay for the owner.
+- **2026-12-20 20:12, the thirteenth pass closed** (`wf_af073211-19e`): NOT READY. Code lines are 6,658 and G-16 is 112,804 B. M0 merged v11.3.1 and M0c landed BM-1 with its fix; bl/dock/wi8 is at `1ac730457`. verify-13 holds and refutes ten claims:
+  - part M's Chromium ran without the GPU flags (no blur), so its q21 and q23 strips and dark-word readings are artefacts; with blur, 8 % reads 4.50, so the q21 figure sent to the owner stands;
+  - the published long-press cure regressed (its unit test was inverted);
+  - B's glass steps 33 px in one frame;
+  - about 98 plants' WebKit legs never ran;
+  - the queue stopped when the Mac slept at 18:59.
+  **The thirteenth rulings launched** (`dock-rulings-13.js`, `wf_2137679e-86d`, task `wo89w1dy4`; generator `driver/tools/gen_rulings13.py`).
