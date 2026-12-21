@@ -16,11 +16,11 @@
 // reading on the root changes: the reserves' yield (run.css, THE RESERVE YIELDS) moves
 // every seat along the run and resizes none.
 //
-// THE MARK READS LAYOUT BOXES, NEVER RECTS. Its lengths are laid out in the run's own
-// coordinates and then carried by every transform and zoom above the run, so they are
-// measured in those coordinates too (`layoutBoxOf`). A viewport rect would carry the
-// scale twice: under a zoom or a scaled stage, a pressed seat, or a dialog still
-// blooming in when the mark first lands.
+// THE MARK READS LAYOUT BOXES. Its lengths are laid out in the run's own coordinates and
+// then carried by every transform and zoom above the run, so they are measured in those
+// coordinates too, to the fraction a layout lays them out (`layoutBoxOf`). A viewport rect
+// taken as it is would carry the scale twice: under a zoom or a scaled stage, a pressed
+// seat, or a dialog still blooming in when the mark first lands.
 //
 // WHY IT TRACKS THE ARRIVING SEAT LIVE. The open seat widens as it is reached (run.css,
 // the volume transfer on `--spring-dock`), so the arriving seat's final box does not exist
@@ -104,29 +104,34 @@ const px = (value: string): number => {
     return Number.isFinite(n) ? n : 0;
 };
 
+/** A box's border-box length on one axis, from its style: the fraction layout gives it, no transform. */
+function sizeOf(cs: CSSStyleDeclaration, axis: "width" | "height"): number {
+    const edge = (side: string) => px(cs.getPropertyValue(`padding-${side}`)) + px(cs.getPropertyValue(`border-${side}-width`));
+    const [a, b] = axis === "width" ? ["left", "right"] : ["top", "bottom"];
+    return px(cs[axis]) + (cs.boxSizing === "border-box" ? 0 : edge(a) + edge(b));
+}
+
 /**
  * The seat's border box in the run's scrolled content coordinates, in the run's own
- * layout px: offsets summed up the offset-parent chain to the run (the run is always
- * positioned, layers.css, so the chain reaches it). A layout box carries no transform
- * and no zoom of any ancestor or of the seat itself, so the plate written from it is
- * scaled once, by whatever scales the run, and a box read mid-entrance (a dialog that
- * blooms in) is already the box at rest.
+ * layout px, to the fraction layout gives it (an offset is whole pixels): its size from its
+ * own style; its centre from the two boxes as drawn, divided by the scale every ancestor
+ * and zoom puts on the run, less the seat's own translate (a press's scale keeps the
+ * centre). It carries no transform and no zoom of any ancestor or of the seat itself, so
+ * the plate written from it is scaled once, by whatever scales the run, and a box read
+ * mid-entrance (a dialog that blooms in) is already the box at rest.
  */
 function layoutBoxOf(run: HTMLElement, seat: HTMLElement) {
-    let left = 0;
-    let top = 0;
-    for (let node: HTMLElement = seat; node !== run; ) {
-        left += node.offsetLeft;
-        top += node.offsetTop;
-        const parent = node.offsetParent as HTMLElement | null;
-        if (!parent) break;
-        if (parent !== run) {
-            left += parent.clientLeft;
-            top += parent.clientTop;
-        }
-        node = parent;
-    }
-    return { left, top, width: seat.offsetWidth, height: seat.offsetHeight };
+    const r = run.getBoundingClientRect();
+    const b = seat.getBoundingClientRect();
+    const cs = getComputedStyle(seat);
+    const runW = sizeOf(getComputedStyle(run), "width");
+    const k = runW > 0 && r.width > 0 ? r.width / runW : 1;
+    const [tx = "", ty = ""] = !cs.translate || cs.translate === "none" ? [] : cs.translate.split(" ");
+    const width = sizeOf(cs, "width");
+    const height = sizeOf(cs, "height");
+    const left = ((b.left + b.right) / 2 - r.left) / k - px(tx) - width / 2 - run.clientLeft + run.scrollLeft;
+    const top = ((b.top + b.bottom) / 2 - r.top) / k - px(ty) - height / 2 - run.clientTop + run.scrollTop;
+    return { left, top, width, height };
 }
 
 /**

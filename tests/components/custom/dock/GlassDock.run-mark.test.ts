@@ -136,13 +136,6 @@ describe("the run's active mark", () => {
         // A composite in the run (a pager, a step list) marks its own current item; it is
         // no seat, so the mark neither lands there nor passes over a current seat after it.
         const spy = visibleOverflow();
-        const width = Object.getOwnPropertyDescriptor(HTMLElement.prototype, "offsetWidth");
-        Object.defineProperty(HTMLElement.prototype, "offsetWidth", {
-            configurable: true,
-            get(this: HTMLElement) {
-                return this.matches("a") ? 77 : 24;
-            },
-        });
         const home = ref(false);
         const wrapper = mount(GlassDock, {
             props: { collapse: "open" as const },
@@ -153,7 +146,7 @@ describe("the run's active mark", () => {
                         h("button", { type: "button" }, "1"),
                         h("button", { type: "button", "aria-current": "true" }, "2"),
                     ]),
-                    h("a", { href: "#home", "aria-current": home.value ? "page" : undefined }, "Home"),
+                    h("a", { href: "#home", style: "width: 77px", "aria-current": home.value ? "page" : undefined }, "Home"),
                 ],
             },
             attachTo: document.body,
@@ -171,8 +164,6 @@ describe("the run's active mark", () => {
         } finally {
             wrapper.unmount();
             spy.mockRestore();
-            if (width) Object.defineProperty(HTMLElement.prototype, "offsetWidth", width);
-            else delete (HTMLElement.prototype as unknown as Record<string, unknown>).offsetWidth;
         }
     });
 
@@ -289,40 +280,29 @@ describe("the run's active mark", () => {
     it("measures layout boxes, so a zoom or a transform above the run scales the plate once", async () => {
         // The dock sits in a stage scaled by 1.25: every viewport rect is the layout box
         // times 1.25, and the run lays out and then scales the mark's lengths itself. So
-        // the lengths written on the run are the seat's layout box, not its rect.
+        // the lengths written on the run are the seat's layout box, to the fraction layout
+        // gives it, not its rect.
         const K = 1.25;
-        const seatBox = { left: 40, top: 4, width: 100, height: 36 };
-        const proto = HTMLElement.prototype;
-        const saved = new Map<PropertyKey, PropertyDescriptor | undefined>();
-        const stub = (key: string, get: (el: HTMLElement) => unknown) => {
-            saved.set(key, Object.getOwnPropertyDescriptor(proto, key));
-            Object.defineProperty(proto, key, { configurable: true, get() { return get(this); } });
-        };
-        const current = (el: HTMLElement) => el.matches('[aria-current="page"]');
-        stub("offsetParent", (el) => (current(el) ? el.closest(".dock-run") : null));
-        stub("offsetLeft", (el) => (current(el) ? seatBox.left : 0));
-        stub("offsetTop", (el) => (current(el) ? seatBox.top : 0));
-        stub("offsetWidth", (el) => (current(el) ? seatBox.width : 0));
-        stub("offsetHeight", (el) => (current(el) ? seatBox.height : 0));
+        const seatBox = { left: 40.4, top: 4, width: 100.34, height: 36 };
+        const runBox = { left: 0, top: 0, width: 320, height: 44 };
         const rect = Element.prototype.getBoundingClientRect;
         Element.prototype.getBoundingClientRect = function (this: Element) {
-            const b = current(this as HTMLElement) ? seatBox : { left: 0, top: 0, width: 0, height: 0 };
+            const b = this.matches('[aria-current="page"]') ? seatBox : this.matches(".dock-run") ? runBox : { left: 0, top: 0, width: 0, height: 0 };
             return DOMRect.fromRect({ x: b.left * K, y: b.top * K, width: b.width * K, height: b.height * K });
         };
         try {
             const wrapper = navDock(ref<number | null>(1));
+            const run = wrapper.find(".dock-run").element as HTMLElement;
+            const seat = run.querySelector<HTMLElement>('[aria-current="page"]')!;
+            Object.assign(run.style, { boxSizing: "border-box", width: `${runBox.width}px` });
+            Object.assign(seat.style, { boxSizing: "border-box", width: `${seatBox.width}px`, height: `${seatBox.height}px` });
             await settle();
             await nextTick();
-            const run = wrapper.find(".dock-run").element as HTMLElement;
-            const read = (k: string) => run.style.getPropertyValue(`--dock-run-mark-${k}`);
-            expect([read("x"), read("y"), read("w"), read("h")]).toEqual(["40px", "4px", "100px", "36px"]);
+            const read = (k: string) => Number.parseFloat(run.style.getPropertyValue(`--dock-run-mark-${k}`));
+            for (const [k, v] of [["x", 40.4], ["y", 4], ["w", 100.34], ["h", 36]] as const) expect(read(k)).toBeCloseTo(v, 6);
             wrapper.unmount();
         } finally {
             Element.prototype.getBoundingClientRect = rect;
-            for (const [key, desc] of saved) {
-                if (desc) Object.defineProperty(proto, key, desc);
-                else delete (proto as unknown as Record<PropertyKey, unknown>)[key];
-            }
         }
     });
 

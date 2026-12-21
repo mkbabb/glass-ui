@@ -326,9 +326,15 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     }
 
     // The root's own corner (a pill's is `--dock-cap-rest`, half one row's cross extent, run.css).
+    // A dock with a capsule rests its plates on the shape's corner (capsule.css), which a host's
+    // `border-radius` on the root never reaches: read from its own plate where no write of the
+    // carrier's stands, and kept through the travel.
     let cap = Infinity;
+    let capsuleR = "";
     function restRadius(el: HTMLElement, w: number, h: number): number {
-        const r = getComputedStyle(el).borderTopLeftRadius;
+        const plate = o.plate.value;
+        if (el.hasAttribute("data-capsule") && plate && !plate.style.borderRadius) capsuleR = getComputedStyle(plate).borderTopLeftRadius;
+        const r = (el.hasAttribute("data-capsule") && capsuleR) || getComputedStyle(el).borderTopLeftRadius;
         cap = Number.isNaN(Number.parseFloat(r)) ? Infinity : pxOf(r, Math.min(w, h));
         // A one-line pill's corner is half the cross this sync writes later; read through
         // the cross written before, its rest is the half of the box this sync holds.

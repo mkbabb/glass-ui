@@ -148,8 +148,7 @@
            neither set both `--_dock-edge-by-*` below hold an unset reference, are
            invalid at computed-value time, and the edge is the lerp of the two library
            ends. With one set, the edge mixes the host's colour toward the other end's
-           library colour by t: the folded end is `--glass-border-floating`, a static
-           dock's its hairline (`--_dock-edge-collapsed-ink`, adaptive-legibility.css). */
+           library colour by t. */
         --_dock-edge-lerp: color-mix(
             in srgb,
             var(--_dock-edge-expanded-ink) calc(var(--dock-expand-t) * 100%),
@@ -158,7 +157,7 @@
         --_dock-edge-by-expanded: color-mix(
             in srgb,
             var(--dock-plate-expanded-border) calc(var(--dock-expand-t) * 100%),
-            var(--dock-plate-collapsed-border, var(--_dock-edge-collapsed-ink, var(--glass-border-floating)))
+            var(--dock-plate-collapsed-border, var(--glass-border-floating))
         );
         --_dock-edge-by-collapsed: color-mix(
             in srgb,
@@ -254,13 +253,16 @@
        segmented control's selected mark are the dock's own ink over whatever the plate is, so they
        keep their distance from the plate at any level and in both schemes. The current step is the
        weakest of 10, 12 and 14 % whose current and pressed seats' words read 4.5 and whose marks read
-       1.2; the hover step is the scheme's (tokens/glass.css). The `:root` lines (tokens/sizing.css)
-       stay for a DockControl outside any dock. */
+       1.2 in light; in dark it is the strongest of 8, 7 and 5 % at which every current and pressed
+       current word reads 4.5 by its lowest reading, 5 %, a hovered seat's fill, so there the edge
+       tells the current seat from a hovered one. Under Reduce Motion a pressed current word reads
+       4.2 in dark (the 6 % press layer). The hover step is the scheme's (tokens/glass.css). The
+       `:root` lines (tokens/sizing.css) stay for a DockControl outside any dock. */
     .glass-dock {
         pointer-events: none;
         --glass-level: var(--glass-level-dock);
         --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--dock-hover-step), transparent);
-        --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) 10%, transparent);
+        --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-current-step, 10%), transparent);
         --glass-capsule-fill: var(--dock-control-active-bg);
         /* What is current in a dock shows by a 1 px inset edge in the dock's ink beside its
            fill, at 3:1 against the dock and a hovered neighbour: 72 % of the ink in light and
@@ -271,6 +273,7 @@
     .dark .glass-dock,
     .glass-dock.dark {
         --_dock-edge-step: 76%;
+        --_dock-current-step: 5%;
     }
     /* The edge draws on what is current: an `aria-current` seat or tab, an `active` one, the
        run's mark and, under reduced motion, the seat that paints in its place (run.css), and a

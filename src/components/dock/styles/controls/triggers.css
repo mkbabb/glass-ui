@@ -66,7 +66,9 @@
             color var(--dock-motion-fast),
             /* Press micro-feedback spring (transform-scoped). */ scale
                 var(--dock-press-spring),
-            opacity var(--dock-motion-fast);
+            opacity var(--dock-motion-fast),
+            /* The current edge fades with the fill. */
+            box-shadow var(--dock-motion-fast);
     }
 
     /* The trigger's seat: a trigger anywhere in a dock, in the run or either
