@@ -90,8 +90,8 @@ useScrollLatch({ inset: 56 });
   (an Alert's). Such a unit is on screen while it is out, so the latch neither fades
   nor moves it. To reveal an Alert, latch a box around it.
 - A latched unit that is out takes no pointer, nor does any box in it, whatever
-  `pointer-events` the site gives it or its parts; a unit that must stay live is not
-  latched.
+  `pointer-events` a normal declaration of the site's gives it or its parts; a unit that
+  must stay live is not latched.
 - Headless: `useScrollLatch().observe(el, ({ state, from, first, step, room }) => …)`
   gives the same flips to a motion of your own, under the root the unit belongs to, as
   `v-latch` finds it (pass `root` to choose one). `room` is how far a unit that comes in
