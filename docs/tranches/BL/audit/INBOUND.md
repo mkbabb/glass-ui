@@ -703,3 +703,9 @@ atlas 8.0.0-rc.12 is cut on glass 11.3.1, with the two-row dock and the one shee
 - **The Slider's thumb is 20 px**, under WCAG 2.5.8's 24 px, on fine and coarse pointers. Read glass's hit area as well as the drawn thumb: a coarse pointer has a 44 px target since 11.2.1, while a fine pointer's target is unread. Cure the target where it is under 24 px.
 - **`--type-caption`** is `clamp(0.75rem, 0.71rem + 0.21vw, 1rem)`, under 14 px from 768 px to about 1,250 px wide (13.5 px at 1024), against the owner's 14 px rule of 2026-12-15. atlas's `/ecf` note shows it. Floor it at 14 px with the `--dropdown-text-secondary` family that part 3 of the 11.4.0 landing left for the next minor.
 - **Routed:** the 11.5.0 minor's `a11y-minor` lane (`design/v1200/briefs/a11y-minor.txt`, amended).
+
+## 2026-12-21 18:53: two more rows from atlas, for the 11.5.0 minor ("Comprehensive audit of Codex agent and library architecture"; measured by /school-grades on 11.3.0 in headless Chromium; `.u-formation-scratch/ednc-grades-2026-12-14/notes/ATLAS-R12-FAULTS.md`, AF-14 at :28 and AF-19 at :33)
+
+- **AF-14, the Slider's label (WCAG 4.1.2):** a site's `aria-label` lands on the wrapper span, which has no role, as well as on the thumb (`role=slider`). axe flags `aria-prohibited-attr`. Asked: the thumb alone carries the label.
+- **AF-19, SelectTrigger under text zoom (WCAG 1.4.4):** the trigger button has a fixed height (`h-(--control-h-md)`) and a 20 px line, and SelectValue is clamped to one line, so at 200 % text-only zoom 26 px text sits in 20 px boxes. A site's `class` on SelectTrigger doesn't reach the button either. Asked: a minimum height in place of the fixed one; a value line sized from its words, or no clamp at larger text; `class` passed through to the button.
+- **Routed:** the 11.5.0 minor's `a11y-minor` lane (brief amended). Read each on v11.4.0 first: 11.4.0's corners and field changes may have moved the trigger's height and line.
