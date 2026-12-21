@@ -1,0 +1,37 @@
+From 319aba37e6df74084625e0b1565fa14396a9b7fb Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 13:15:39 -0500
+Subject: [PATCH 6/7] test(exits): the cell sets the opaque switch as the root
+ element appears
+
+The cell set data-glass="opaque" from an init script on document.documentElement. WebKit runs an init script before the root element exists, so there the switch was never set and the cell read the plate as it is without it. The script now sets the switch at once where the root exists and, where it does not yet, as soon as it appears, so the plate is read under the switch from the first frame in each engine.
+---
+ tests-visual/release-11-1-1.spec.ts | 12 +++++++++++-
+ 1 file changed, 11 insertions(+), 1 deletion(-)
+
+diff --git a/tests-visual/release-11-1-1.spec.ts b/tests-visual/release-11-1-1.spec.ts
+index 01bfc4679..aded5e97c 100644
+--- a/tests-visual/release-11-1-1.spec.ts
++++ b/tests-visual/release-11-1-1.spec.ts
+@@ -279,7 +279,17 @@ for (const c of glassCases) {
+             reduced = await solid();
+             await lift();
+         }
+-        await page.addInitScript(() => document.documentElement.setAttribute("data-glass", "opaque"));
++        // Set as the root element appears: WebKit runs an init script before it exists.
++        await page.addInitScript(() => {
++            const set = () => document.documentElement?.setAttribute("data-glass", "opaque");
++            if (document.documentElement) set();
++            else
++                new MutationObserver((_, o) => {
++                    if (!document.documentElement) return;
++                    set();
++                    o.disconnect();
++                }).observe(document, { childList: true });
++        });
+         await openHarness(page);
+         const opaque = await solid();
+         await info.attach("solid", { body: JSON.stringify({ reduced, opaque }), contentType: "application/json" });
+-- 
+2.50.1 (Apple Git-155)
+

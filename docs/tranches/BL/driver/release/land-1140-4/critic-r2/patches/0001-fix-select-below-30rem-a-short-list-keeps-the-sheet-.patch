@@ -1,0 +1,135 @@
+From b816aae38ddb6b81ae9ebe45f7b03eb16a318066 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 09:40:44 -0500
+Subject: [PATCH 1/7] fix(select): below 30rem a short list keeps the sheet's
+ firm plate
+
+A Select of seven options or fewer opens at its field on a phone, and there it took the floating plate a wide screen's list wears: alpha 0.22 in light and 0.26 in dark, so over a busy page its rows read as low as 3.75:1 in light and 2.97:1 in dark, and under reduced transparency its backdrop filter stayed, blur(0px) saturate(1.5). The ruling that opened a short list at its field put it on the firm plate, and the plate went with the sheet form alone. It now follows the width: below 30rem a list wears the firm plate in either form, its rows read as the sheet's do, and reduced transparency or the opaque switch leaves it solid with no backdrop filter. sheet-plate.test.ts asks for the firm plate on the short list.
+---
+ src/components/_shared/overlay/sheet-width.ts |  3 ++-
+ src/components/select/SelectContent.vue       | 19 +++++++++++-------
+ src/styles/glass/surface-axis.css             |  3 ++-
+ tests/components/select/sheet-plate.test.ts   | 20 ++++++++++---------
+ 4 files changed, 27 insertions(+), 18 deletions(-)
+
+diff --git a/src/components/_shared/overlay/sheet-width.ts b/src/components/_shared/overlay/sheet-width.ts
+index 28d31a5fb..ce19ac81c 100644
+--- a/src/components/_shared/overlay/sheet-width.ts
++++ b/src/components/_shared/overlay/sheet-width.ts
+@@ -5,7 +5,8 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
+  * what the reader was choosing for, so it covers the page as a sheet. A sheet covers
+  * more of the page than an anchored popup, so it wears the firm plate (`data-plate=
+  * "firm"`, glass/surface-axis.css): the overlay rung's glass, firmed toward the card so
+- * its rows read over any ground. The width is a fact of the viewport, read here once for
++ * its rows read over any ground. A Select's short list, which opens at its field at this
++ * width, wears it too. The width is a fact of the viewport, read here once for
+  * every overlay that has a sheet form; no content component carries a material prop
+  * for it.
+  *
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 164d0dbb0..7aa8367fd 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -65,9 +65,10 @@ const selectRoot = injectSelectRootContext(null);
+ /* THE SHEET FORM (U/B7 D-6). Below 30rem (`useSheetWidth`) a listbox anchored to a
+  * trigger has no width to grow into and covers what the reader was choosing for, so
+  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
+- * opening upward, at full width, on the firm plate; the anchored form keeps the
+- * floating plate. On touch, at any width, its outside takes the touch and the page
+- * behind it holds still (`useOverlayOutside`).
++ * opening upward, at full width. Below 30rem every list wears the firm plate, the sheet
++ * and the short list below alike; above it the anchored form keeps the floating plate.
++ * On touch, at any width, its outside takes the touch and the page behind it holds still
++ * (`useOverlayOutside`).
+  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
+  * re-anchors it through floating-ui's own update. */
+ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+@@ -75,9 +76,13 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+ );
+ 
+ /* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
+- * field they set, and the sheet form above is for a longer list. The count is read as the list opens
+- * and held, as the width is, so the list leaves in the form it opened in. A list whose
+- * options are not counted yet (one open from its first render) takes the sheet. The count
++ * field they set, and the sheet form above is for a longer list. Below 30rem the short
++ * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
++ * field, and its rows read 4.5:1 over any of it, where the floating plate's do not. Under
++ * reduced transparency, or the site's opaque switch, that plate is solid with no backdrop.
++ * The count is read as the list opens and held, as the width is, so the list leaves in the
++ * form it opened in. A list whose options are not counted yet (one open from its first
++ * render) takes the sheet. The count
+  * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
+  * a release that renames it throws here as the list opens. */
+ const SHORT_LIST = 7;
+@@ -267,7 +272,7 @@ const onEscapeKeyDown = useLayerEscape({
+             data-slot="select-content"
+             :data-form="sheet ? 'sheet' : undefined"
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+-            :data-plate="sheet ? 'firm' : undefined"
++            :data-plate="narrow ? 'firm' : undefined"
+             :data-open-input="openInput?.input.value"
+             :aria-labelledby="sheetName ? nameId : undefined"
+             :class="
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index b1962da4a..f7029f007 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -111,7 +111,8 @@
+     }
+ 
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+-       Below 30rem a Select's sheet and a dock's menu cover much of the page, so they
++       Below 30rem a Select's list (its sheet, or a short list at its field) and a dock's
++       menu stand over much of the page, so they
+        wear the overlay rung's ink and blur on a plate firmed toward the card: still
+        glass, tinted by what is behind it, with every line on it at 4.5:1 over a busy
+        ground in both schemes, the muted ones included. Its level is 0.25 of glass's,
+diff --git a/tests/components/select/sheet-plate.test.ts b/tests/components/select/sheet-plate.test.ts
+index 8cef382d1..361d084c7 100644
+--- a/tests/components/select/sheet-plate.test.ts
++++ b/tests/components/select/sheet-plate.test.ts
+@@ -1,9 +1,10 @@
+-// Below 30rem the Select listbox rises from the viewport foot at full width (the sheet
+-// form) and takes the firm plate (`data-plate="firm"`: the overlay rung's glass, firmed
+-// toward the card); the anchored popover form above 30rem keeps the floating plate. A
+-// DropdownMenu a dock opened covers the page the same way below 30rem, so the register
+-// stamps the firm plate from the dock stamp and the width. Neither is the opaque surface
+-// rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
++// Below 30rem the Select listbox takes the firm plate (`data-plate="firm"`: the overlay
++// rung's glass, firmed toward the card) in either form: a long list rises from the
++// viewport foot at full width (the sheet form), and a short one opens at its trigger, over
++// whatever ground the page has there. Above 30rem the anchored form keeps the floating
++// plate. A DropdownMenu a dock opened covers the page the same way below 30rem, so the
++// register stamps the firm plate from the dock stamp and the width. Neither is the opaque
++// surface rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
+ import { mount } from "@vue/test-utils";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { defineComponent, h, nextTick, ref } from "vue";
+@@ -65,7 +66,7 @@ async function openSelect(n = 8) {
+     return openPlate("select-content");
+ }
+ 
+-describe("Select sheet form takes the firm plate", () => {
++describe("below 30rem a Select takes the firm plate in either form", () => {
+     it("below 30rem the sheet-form plate is the firm plate", async () => {
+         narrow(true);
+         const plate = await openSelect();
+@@ -75,12 +76,13 @@ describe("Select sheet form takes the firm plate", () => {
+         expect(plate!.hasAttribute("data-surface")).toBe(false);
+     });
+ 
+-    it("below 30rem a short list, seven options or fewer, opens at its trigger on the glass rung", async () => {
++    it("below 30rem a short list, seven options or fewer, opens at its trigger on the firm plate", async () => {
+         narrow(true);
+         const plate = await openSelect(7);
+         expect(plate).not.toBeNull();
+         expect(plate!.hasAttribute("data-form")).toBe(false);
+-        expect(plate!.hasAttribute("data-plate")).toBe(false);
++        expect(plate!.getAttribute("data-plate")).toBe("firm");
++        expect(plate!.hasAttribute("data-surface")).toBe(false);
+     });
+ 
+     it("above 30rem the anchored plate keeps the glass rung (no surface stamp)", async () => {
+-- 
+2.50.1 (Apple Git-155)
+

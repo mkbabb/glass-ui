@@ -1,0 +1,53 @@
+From 789334306aacb392184a079d62ffac0ee0db8fb3 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 09:41:05 -0500
+Subject: [PATCH 5/7] docs(select): a short Select on a phone opens at its
+ field on the firm plate its sheet wore
+
+The CHANGELOG's entry and its list of changed defaults say the short list keeps the sheet's firm plate, so its rows read 4.5:1 or more over a busy page in light and in dark, and that under Reduce Transparency or data-glass="opaque" it is solid with no backdrop filter, as the sheet is. MIGRATION's line says the plate holds.
+---
+ CHANGELOG.md | 7 +++++--
+ MIGRATION.md | 2 +-
+ 2 files changed, 6 insertions(+), 3 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index e555ad86d..05aa7f73f 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -29,7 +29,7 @@ its own entry below:
+   and a view transition cross-fades;
+ - on a touch screen controls scale by 1.25, where they scaled by 1.5;
+ - a Carousel's current slide moves when the finger lifts, and on a phone a Select of seven
+-  options or fewer opens at its field;
++  options or fewer opens at its field, on the plate its sheet wore;
+ - chart marks land from 0.8 of their size with a fade.
+ 
+ ### Corners
+@@ -596,7 +596,10 @@ its own entry below:
+ - **A short Select opens at its field on a phone.** Below 30rem a Select of seven options or
+   fewer opens beside its trigger, as it does on a wide screen; a longer list still rises as
+   a sheet. The options are counted as the list opens, and the list closes in the form it
+-  opened in.
++  opened in. The short list keeps the firm plate the sheet wears, not the lighter plate of a
++  wide screen's list, so its rows read 4.5:1 or more over a busy page in light and in dark.
++  Under Reduce Transparency, or with `data-glass="opaque"` on the root, it is solid with no
++  backdrop filter, as the sheet is.
+ - **A Select's group label is never under 14 px.** `SelectLabel` reads
+   `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
+   1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
+diff --git a/MIGRATION.md b/MIGRATION.md
+index c05e3b32b..c1e58d638 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -158,7 +158,7 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
+ - **`CarouselContext` gains `moving`.** A page that builds the context object itself adds
+   the field.
+ - **A Select of seven options or fewer opens at its trigger on a phone**, where it rose as
+-  a sheet. There is no switch in 11.4.0.
++  a sheet. It keeps the sheet's firm plate. There is no switch in 11.4.0.
+ 
+ ## 11.0.0
+ 
+-- 
+2.50.1 (Apple Git-155)
+

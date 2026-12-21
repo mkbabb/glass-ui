@@ -1,0 +1,680 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/.critic-exits.config.ts",
+      "--project=chromium-phone",
+      "--workers=1",
+      "-g",
+      "critic · live ground"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/.critic-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/critic-r1/cg-cure.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .critic-vite.config.ts --host localhost --port 61214",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/",
+      "url": "http://localhost:61214",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "critic-r1.spec.ts",
+      "file": "critic-r1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "critic · live ground /substrates/aurora · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 9046,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /substrates/aurora light: [{\"n\":5,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":false,\"ratios\":[10.33,12.41]},{\"n\":10,\"hi\":1,\"plate\":\"firm\",\"form\":\"sheet\",\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":false,\"ratios\":[10.56,13.12]},{\"n\":5,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":false,\"ratios\":[10.2,12.33]}]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:10:49.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W3sibiI6NSwiaGkiOjEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsImEiOjAuODA0LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImRhcmsiOmZhbHNlLCJyYXRpb3MiOlsxMC4zMywxMi40MV19LHsibiI6MTAsImhpIjoxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJkYXJrIjpmYWxzZSwicmF0aW9zIjpbMTAuNTYsMTMuMTJdfSx7Im4iOjUsImhpIjoxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJkYXJrIjpmYWxzZSwicmF0aW9zIjpbMTAuMiwxMi4zM119XQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-531f082ba438bdf246f4",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/aurora · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 8853,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /substrates/aurora dark: [{\"n\":5,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.816,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":true,\"ratios\":[8.99,7.48]},{\"n\":10,\"hi\":1,\"plate\":\"firm\",\"form\":\"sheet\",\"a\":0.816,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":true,\"ratios\":[8.42,7.31]},{\"n\":5,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.816,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":true,\"ratios\":[9.07,7.73]}]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:10:58.892Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W3sibiI6NSwiaGkiOjEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsImEiOjAuODE2LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImRhcmsiOnRydWUsInJhdGlvcyI6WzguOTksNy40OF19LHsibiI6MTAsImhpIjoxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJhIjowLjgxNiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJkYXJrIjp0cnVlLCJyYXRpb3MiOls4LjQyLDcuMzFdfSx7Im4iOjUsImhpIjoxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJhIjowLjgxNiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJkYXJrIjp0cnVlLCJyYXRpb3MiOls5LjA3LDcuNzNdfV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-b6ff15669157d4830a9b",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/blob · light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12898,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                      "column": 31,
+                      "line": 183
+                    },
+                    "snippet": "  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                        "column": 31,
+                        "line": 183
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n\n  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:07.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure/critic-r1-critic-·-live-ground-substrates-blob-·-light-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                    "column": 31,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-436c3f1f3658074c7b99",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/blob · dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12890,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                      "column": 31,
+                      "line": 183
+                    },
+                    "snippet": "  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                        "column": 31,
+                        "line": 183
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n\n  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:21.008Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure/critic-r1-critic-·-live-ground-substrates-blob-·-dark-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                    "column": 31,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-218d92f590aa39aaf2b5",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/constellation · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2794,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /substrates/constellation light: []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:34.254Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-071917e9bf4dec9243b4",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/constellation · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2754,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /substrates/constellation dark: []\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:37.121Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W10="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-7aaa649f9ee23f70c05e",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/fourier-field · light",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 12028,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                      "column": 31,
+                      "line": 183
+                    },
+                    "snippet": "  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                        "column": 31,
+                        "line": 183
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n\n  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:39.880Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure/critic-r1-critic-·-live-gr-4df31-rates-fourier-field-·-light-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                    "column": 31,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-42dfa58580efd83c8f20",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /substrates/fourier-field · dark",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 10868,
+                  "error": {
+                    "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n",
+                    "stack": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                      "column": 31,
+                      "line": 183
+                    },
+                    "snippet": "  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                        "column": 31,
+                        "line": 183
+                      },
+                      "message": "TimeoutError: locator.waitFor: Timeout 6000ms exceeded.\nCall log:\n\u001b[2m  - waiting for locator('[data-slot=\"select-content\"][data-state=\"open\"]').first() to be visible\u001b[22m\n\n\n  181 |                 await pressOn(page, info.project.name, \"[data-critic-trigger]\");\n  182 |                 const content = page.locator('[data-slot=\"select-content\"][data-state=\"open\"]').first();\n> 183 |                 await content.waitFor({ timeout: 6000 });\n      |                               ^\n  184 |                 await page.waitForTimeout(700);\n  185 |                 await page.keyboard.press(\"ArrowDown\");\n  186 |                 await page.waitForTimeout(250);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:11:52.200Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-cg-cure/critic-r1-critic-·-live-gr-b21e8-trates-fourier-field-·-dark-chromium-phone/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts",
+                    "column": 31,
+                    "line": 183
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-e0b2fc32c13e00c49162",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /containers/configurator · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4776,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /containers/configurator light: [{\"n\":3,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":false,\"ratios\":[9.12,11.19]}]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:12:03.398Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W3sibiI6MywiaGkiOjEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsImEiOjAuODA0LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImRhcmsiOmZhbHNlLCJyYXRpb3MiOls5LjEyLDExLjE5XX1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-d93ddebed061327ba5ad",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        },
+        {
+          "title": "critic · live ground /containers/configurator · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-phone",
+              "projectName": "chromium-phone",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4721,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC ground /containers/configurator dark: [{\"n\":3,\"hi\":1,\"plate\":\"firm\",\"form\":null,\"a\":0.816,\"bf\":\"blur(22px) saturate(1.5)\",\"dark\":true,\"ratios\":[9.67,9.07]}]\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:12:08.248Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "ground",
+                      "contentType": "application/json",
+                      "body": "W3sibiI6MywiaGkiOjEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsImEiOjAuODE2LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImRhcmsiOnRydWUsInJhdGlvcyI6WzkuNjcsOS4wN119XQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-5c98066e5aec3eb376e4",
+          "file": "critic-r1.spec.ts",
+          "line": 165,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T21:10:48.036Z",
+    "duration": 84979.84300000001,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

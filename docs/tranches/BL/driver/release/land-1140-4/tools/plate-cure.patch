@@ -1,0 +1,72 @@
+diff --git a/src/components/_shared/overlay/sheet-width.ts b/src/components/_shared/overlay/sheet-width.ts
+index 28d31a5fb..ce19ac81c 100644
+--- a/src/components/_shared/overlay/sheet-width.ts
++++ b/src/components/_shared/overlay/sheet-width.ts
+@@ -5,7 +5,8 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
+  * what the reader was choosing for, so it covers the page as a sheet. A sheet covers
+  * more of the page than an anchored popup, so it wears the firm plate (`data-plate=
+  * "firm"`, glass/surface-axis.css): the overlay rung's glass, firmed toward the card so
+- * its rows read over any ground. The width is a fact of the viewport, read here once for
++ * its rows read over any ground. A Select's short list, which opens at its field at this
++ * width, wears it too. The width is a fact of the viewport, read here once for
+  * every overlay that has a sheet form; no content component carries a material prop
+  * for it.
+  *
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 164d0dbb0..7aa8367fd 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -65,9 +65,10 @@ const selectRoot = injectSelectRootContext(null);
+ /* THE SHEET FORM (U/B7 D-6). Below 30rem (`useSheetWidth`) a listbox anchored to a
+  * trigger has no width to grow into and covers what the reader was choosing for, so
+  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
+- * opening upward, at full width, on the firm plate; the anchored form keeps the
+- * floating plate. On touch, at any width, its outside takes the touch and the page
+- * behind it holds still (`useOverlayOutside`).
++ * opening upward, at full width. Below 30rem every list wears the firm plate, the sheet
++ * and the short list below alike; above it the anchored form keeps the floating plate.
++ * On touch, at any width, its outside takes the touch and the page behind it holds still
++ * (`useOverlayOutside`).
+  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
+  * re-anchors it through floating-ui's own update. */
+ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+@@ -75,9 +76,13 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+ );
+ 
+ /* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
+- * field they set, and the sheet form above is for a longer list. The count is read as the list opens
+- * and held, as the width is, so the list leaves in the form it opened in. A list whose
+- * options are not counted yet (one open from its first render) takes the sheet. The count
++ * field they set, and the sheet form above is for a longer list. Below 30rem the short
++ * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
++ * field, and its rows read 4.5:1 over any of it, where the floating plate's do not. Under
++ * reduced transparency, or the site's opaque switch, that plate is solid with no backdrop.
++ * The count is read as the list opens and held, as the width is, so the list leaves in the
++ * form it opened in. A list whose options are not counted yet (one open from its first
++ * render) takes the sheet. The count
+  * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
+  * a release that renames it throws here as the list opens. */
+ const SHORT_LIST = 7;
+@@ -267,7 +272,7 @@ const onEscapeKeyDown = useLayerEscape({
+             data-slot="select-content"
+             :data-form="sheet ? 'sheet' : undefined"
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+-            :data-plate="sheet ? 'firm' : undefined"
++            :data-plate="narrow ? 'firm' : undefined"
+             :data-open-input="openInput?.input.value"
+             :aria-labelledby="sheetName ? nameId : undefined"
+             :class="
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index b1962da4a..f7029f007 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -111,7 +111,8 @@
+     }
+ 
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+-       Below 30rem a Select's sheet and a dock's menu cover much of the page, so they
++       Below 30rem a Select's list (its sheet, or a short list at its field) and a dock's
++       menu stand over much of the page, so they
+        wear the overlay rung's ink and blur on a plate firmed toward the card: still
+        glass, tinted by what is behind it, with every line on it at 4.5:1 over a busy
+        ground in both schemes, the muted ones included. Its level is 0.25 of glass's,

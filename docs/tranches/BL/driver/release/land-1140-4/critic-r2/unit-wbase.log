@@ -1,0 +1,34 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic-r2
+
+ ❯ tests/components/select/sheet-plate.test.ts (7 tests | 1 failed) 205ms
+     × below 30rem a short list, seven options or fewer, opens at its trigger on the firm plate 29ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/select/sheet-plate.test.ts > below 30rem a Select takes the firm plate in either form > below 30rem a short list, seven options or fewer, opens at its trigger on the firm plate
+AssertionError: expected null to be 'firm' // Object.is equality
+
+- Expected:
+"firm"
+
++ Received:
+null
+
+ ❯ tests/components/select/sheet-plate.test.ts:84:51
+     82|         expect(plate).not.toBeNull();
+     83|         expect(plate!.hasAttribute("data-form")).toBe(false);
+     84|         expect(plate!.getAttribute("data-plate")).toBe("firm");
+       |                                                   ^
+     85|         expect(plate!.hasAttribute("data-surface")).toBe(false);
+     86|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 6 passed (7)
+   Start at  16:31:34
+   Duration  2.21s (transform 1.14s, setup 54ms, import 1.52s, tests 205ms, environment 298ms)
+

@@ -1,0 +1,4 @@
+test(exits): the cell sets the opaque switch as the root element appears
+
+The cell set data-glass="opaque" from an init script on document.documentElement. WebKit runs an init script before the root element exists, so there the switch was never set and the cell read the plate as it is without it. The script now sets the switch at once where the root exists and, where it does not yet, as soon as it appears, so the plate is read under the switch from the first frame in each engine.
+

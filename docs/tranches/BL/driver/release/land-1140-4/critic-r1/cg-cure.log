@@ -1,0 +1,100 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 10 tests using 1 worker
+
+CRITIC ground /substrates/aurora light: [{"n":5,"hi":1,"plate":"firm","form":null,"a":0.804,"bf":"blur(22px) saturate(1.5)","dark":false,"ratios":[10.33,12.41]},{"n":10,"hi":1,"plate":"firm","form":"sheet","a":0.804,"bf":"blur(22px) saturate(1.5)","dark":false,"ratios":[10.56,13.12]},{"n":5,"hi":1,"plate":"firm","form":null,"a":0.804,"bf":"blur(22px) saturate(1.5)","dark":false,"ratios":[10.2,12.33]}]
+  ✓   1 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/aurora · light (9.0s)
+CRITIC ground /substrates/aurora dark: [{"n":5,"hi":1,"plate":"firm","form":null,"a":0.816,"bf":"blur(22px) saturate(1.5)","dark":true,"ratios":[8.99,7.48]},{"n":10,"hi":1,"plate":"firm","form":"sheet","a":0.816,"bf":"blur(22px) saturate(1.5)","dark":true,"ratios":[8.42,7.31]},{"n":5,"hi":1,"plate":"firm","form":null,"a":0.816,"bf":"blur(22px) saturate(1.5)","dark":true,"ratios":[9.07,7.73]}]
+  ✓   2 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/aurora · dark (8.9s)
+  ✘   3 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · light (12.9s)
+  ✘   4 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · dark (12.9s)
+CRITIC ground /substrates/constellation light: []
+  ✓   5 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/constellation · light (2.8s)
+CRITIC ground /substrates/constellation dark: []
+  ✓   6 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/constellation · dark (2.8s)
+  ✘   7 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · light (12.0s)
+  ✘   8 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · dark (10.9s)
+CRITIC ground /containers/configurator light: [{"n":3,"hi":1,"plate":"firm","form":null,"a":0.804,"bf":"blur(22px) saturate(1.5)","dark":false,"ratios":[9.12,11.19]}]
+  ✓   9 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /containers/configurator · light (4.8s)
+CRITIC ground /containers/configurator dark: [{"n":3,"hi":1,"plate":"firm","form":null,"a":0.816,"bf":"blur(22px) saturate(1.5)","dark":true,"ratios":[9.67,9.07]}]
+  ✓  10 [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /containers/configurator · dark (4.7s)
+
+
+  1) [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · light 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('[data-slot="select-content"][data-state="open"]').first() to be visible
+
+
+      181 |                 await pressOn(page, info.project.name, "[data-critic-trigger]");
+      182 |                 const content = page.locator('[data-slot="select-content"][data-state="open"]').first();
+    > 183 |                 await content.waitFor({ timeout: 6000 });
+          |                               ^
+      184 |                 await page.waitForTimeout(700);
+      185 |                 await page.keyboard.press("ArrowDown");
+      186 |                 await page.waitForTimeout(250);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31
+
+    Error Context: .cache/out-cg-cure/critic-r1-critic-·-live-ground-substrates-blob-·-light-chromium-phone/error-context.md
+
+  2) [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · dark 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('[data-slot="select-content"][data-state="open"]').first() to be visible
+
+
+      181 |                 await pressOn(page, info.project.name, "[data-critic-trigger]");
+      182 |                 const content = page.locator('[data-slot="select-content"][data-state="open"]').first();
+    > 183 |                 await content.waitFor({ timeout: 6000 });
+          |                               ^
+      184 |                 await page.waitForTimeout(700);
+      185 |                 await page.keyboard.press("ArrowDown");
+      186 |                 await page.waitForTimeout(250);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31
+
+    Error Context: .cache/out-cg-cure/critic-r1-critic-·-live-ground-substrates-blob-·-dark-chromium-phone/error-context.md
+
+  3) [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · light 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('[data-slot="select-content"][data-state="open"]').first() to be visible
+
+
+      181 |                 await pressOn(page, info.project.name, "[data-critic-trigger]");
+      182 |                 const content = page.locator('[data-slot="select-content"][data-state="open"]').first();
+    > 183 |                 await content.waitFor({ timeout: 6000 });
+          |                               ^
+      184 |                 await page.waitForTimeout(700);
+      185 |                 await page.keyboard.press("ArrowDown");
+      186 |                 await page.waitForTimeout(250);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31
+
+    Error Context: .cache/out-cg-cure/critic-r1-critic-·-live-gr-4df31-rates-fourier-field-·-light-chromium-phone/error-context.md
+
+  4) [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · dark 
+
+    TimeoutError: locator.waitFor: Timeout 6000ms exceeded.
+    Call log:
+      - waiting for locator('[data-slot="select-content"][data-state="open"]').first() to be visible
+
+
+      181 |                 await pressOn(page, info.project.name, "[data-critic-trigger]");
+      182 |                 const content = page.locator('[data-slot="select-content"][data-state="open"]').first();
+    > 183 |                 await content.waitFor({ timeout: 6000 });
+          |                               ^
+      184 |                 await page.waitForTimeout(700);
+      185 |                 await page.keyboard.press("ArrowDown");
+      186 |                 await page.waitForTimeout(250);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/critic-r1.spec.ts:183:31
+
+    Error Context: .cache/out-cg-cure/critic-r1-critic-·-live-gr-b21e8-trates-fourier-field-·-dark-chromium-phone/error-context.md
+
+  4 failed
+    [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · light 
+    [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/blob · dark 
+    [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · light 
+    [chromium-phone] › tests-visual/critic-r1.spec.ts:165:9 › critic · live ground /substrates/fourier-field · dark 
+  6 passed (1.4m)

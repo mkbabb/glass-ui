@@ -1,0 +1,876 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/.glass-release-1140/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=webkit-desktop",
+      "--workers=1",
+      "-g",
+      "(site|fade|fold|mark|press|still) · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/readings/x-webkit-desktop-4.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 62912",
+      "cwd": "/Users/mkbabb/Programming/.glass-release-1140/",
+      "url": "http://localhost:62912",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1-reduce.spec.ts",
+      "file": "release-11-1-1-reduce.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "site · a site's own opacity fade keeps its clock under reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1659,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:29.871Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "site",
+                      "contentType": "application/json",
+                      "body": "eyJkdXJhdGlvbiI6IjAuMTQ0cyIsImZhZGluZyI6MTMsInJpc2VzIjp0cnVlLCJmYWxscyI6dHJ1ZSwic3BhbiI6MTQzLCJib3hTdGVwcyI6MCwic3RlcHBlZCI6W10sImZyb20iOjEsInRvIjowfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-a1e4f27a1b7d0f01cd9a",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 134,
+          "column": 1
+        },
+        {
+          "title": "fade · a Popover appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2866,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:31.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0NCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTFdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-6dc356db79ee48578ab0",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a DropdownMenu appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2826,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:34.621Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjEzLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE1MywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTFdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-913c10559cfedc2d69a5",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a dock Select appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2847,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:37.451Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE1LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE1NiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTNdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-407b937570dc0cfaaf4e",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a plain Select appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2852,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:40.304Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE1LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0NiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTBdfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-b8df081a89e7bbff2c83",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Tooltip appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2810,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:43.160Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjksInJpc2VzIjp0cnVlLCJmYWxscyI6dHJ1ZSwic3BhbiI6OTAsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9LCJsZWF2ZSI6WzExXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-51f8f62c250db7e569d2",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Dialog appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2872,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:45.973Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE1LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0NywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0NSwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbOV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-79efae4f5f0cb8b2d281",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Sheet right appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2862,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:48.849Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjEyLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExOCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTBdLCJmcm9zdCI6eyJpbiI6eyJmcmFtZXMiOjcwLCJiYXJlIjowLCJnYXAiOjAsImZpcnN0IjowLCJsYXN0IjoxLCJwbGF0ZUxhc3QiOjEsImxlZyI6eyJmYWRpbmciOjEyLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExOCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX19LCJvdXQiOnsiZnJhbWVzIjoxMywiYmFyZSI6MCwiZ2FwIjowLCJmaXJzdCI6MSwibGFzdCI6MCwicGxhdGVMYXN0IjowLCJsZWciOnsiZmFkaW5nIjoxMSwicmlzZXMiOnRydWUsImZhbGxzIjp0cnVlLCJzcGFuIjoxMTMsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9fX19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-9552bae32e988289f851",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Sheet bottom appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2886,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:51.716Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEyMSwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEyNSwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTNdLCJmcm9zdCI6eyJpbiI6eyJmcmFtZXMiOjcwLCJiYXJlIjowLCJnYXAiOjAsImZpcnN0IjowLCJsYXN0IjoxLCJwbGF0ZUxhc3QiOjEsImxlZyI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEyMSwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX19LCJvdXQiOnsiZnJhbWVzIjoxNCwiYmFyZSI6MCwiZ2FwIjowLCJmaXJzdCI6MSwibGFzdCI6MCwicGxhdGVMYXN0IjowLCJsZWciOnsiZmFkaW5nIjoxMSwicmlzZXMiOnRydWUsImZhbGxzIjp0cnVlLCJzcGFuIjoxMjUsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9fX19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-8ef6478344b822cf0b69",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a detented Sheet appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2861,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:54.607Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjEyLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExNywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExMywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbMTJdLCJmcm9zdCI6eyJpbiI6eyJmcmFtZXMiOjcxLCJiYXJlIjowLCJnYXAiOjAsImZpcnN0IjowLCJsYXN0IjoxLCJwbGF0ZUxhc3QiOjEsImxlZyI6eyJmYWRpbmciOjEyLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjExNywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX19LCJvdXQiOnsiZnJhbWVzIjoxMywiYmFyZSI6MCwiZ2FwIjowLCJmaXJzdCI6MSwibGFzdCI6MCwicGxhdGVMYXN0IjowLCJsZWciOnsiZmFkaW5nIjoxMSwicmlzZXMiOnRydWUsImZhbGxzIjp0cnVlLCJzcGFuIjoxMTMsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9fX19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-d8d328209351a6cc65df",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Toast appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2823,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:04:57.472Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MSwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjgsInJpc2VzIjp0cnVlLCJmYWxscyI6dHJ1ZSwic3BhbiI6ODEsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9LCJsZWF2ZSI6WzQzXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-79f9ada4380482201f36",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Collapsible appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2802,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:00.299Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-8dc2ed3df6f626ea3956",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a Accordion appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2805,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:03.105Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjE0LCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjE0MywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-b66f7ffe001e01b0b38b",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fade · a ExpandableContainer appears and leaves on a fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2827,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:05.915Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fade",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEyMywiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjExLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEyMiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH0sImxlYXZlIjpbXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-c9729d3821b54081887a",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 201,
+          "column": 5
+        },
+        {
+          "title": "fold · a dock unfolds and folds by cross-fading its faces, its box landing at once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2799,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:08.748Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "fold",
+                      "contentType": "application/json",
+                      "body": "eyJ1bmZvbGQiOnsiaW4iOnsiZmFkaW5nIjoxMywicmlzZXMiOnRydWUsImZhbGxzIjp0cnVlLCJzcGFuIjoxNDMsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MCwidG8iOjF9LCJvdXQiOnsiZmFkaW5nIjoxMywicmlzZXMiOnRydWUsImZhbGxzIjp0cnVlLCJzcGFuIjoxNDMsImJveFN0ZXBzIjowLCJzdGVwcGVkIjpbXSwiZnJvbSI6MSwidG8iOjB9fSwiZm9sZCI6eyJpbiI6eyJmYWRpbmciOjEzLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEzNCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MX0sIm91dCI6eyJmYWRpbmciOjEzLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEzNCwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjoxLCJ0byI6MH19fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-70e7d6215c0b6b73781e",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 287,
+          "column": 1
+        },
+        {
+          "title": "mark · a run's selected plate moves to a new seat by a cross-fade",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2003,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:11.552Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "mark",
+                      "contentType": "application/json",
+                      "body": "eyJpbiI6eyJmYWRpbmciOjEzLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEzMiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLCJ0byI6MC4xOH0sIm91dCI6eyJmYWRpbmciOjEzLCJyaXNlcyI6dHJ1ZSwiZmFsbHMiOnRydWUsInNwYW4iOjEzMiwiYm94U3RlcHMiOjAsInN0ZXBwZWQiOltdLCJmcm9tIjowLjE4LCJ0byI6MH0sInRyYXZlbCI6MH0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-42f165bfa096daa75dc1",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 306,
+          "column": 1
+        },
+        {
+          "title": "press · a pressed control shows its press by colour, not by size, under reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10051,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:13.560Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "press",
+                      "contentType": "application/json",
+                      "body": "eyJCdXR0b24iOnsicmVzdCI6NjkuNDIsImFjdGl2ZSI6MjksInNjYWxlcyI6WyIxIl0sInRyYW5zZm9ybXMiOlsibm9uZSJdLCJ3aWR0aHMiOls2OS40Ml0sImZpbGwiOlsib2tsYWIoMC41MzcxMjQgMC4wMTc5MzIgMC4wNjAxODkgLyAwLjM3MzM2KSBub25lIiwib2tsYWIoMC40OTc5MDQgMC4wMTcwMjMgMC4wNTYwMjUgLyAwLjQ0MDU2KSBub25lIl0sInBhaW50ZWQiOjAuODI2fSwiaWNvbiBzZWF0Ijp7InJlc3QiOjQwLCJhY3RpdmUiOjMwLCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbNDBdLCJmaWxsIjpbImNvbG9yKHNyZ2IgMC4yMDM5OTMgMC4xNDgyNTIgMC4wODI5NiAvIDAuMTQpIG5vbmUiLCJva2xhYigwLjI1NzY2NyAwLjAwOTAwNiAwLjAyMzIwMiAvIDAuMjAwMikgbm9uZSJdLCJwYWludGVkIjowLjQwOX0sInRhYiBzZWF0Ijp7InJlc3QiOjUxLjc3LCJhY3RpdmUiOjMwLCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbNTEuNzddLCJmaWxsIjpbImNvbG9yKHNyZ2IgMC4yMDM5OTMgMC4xNDgyNTIgMC4wODI5NiAvIDAuMTQpIG5vbmUiLCJva2xhYigwLjI1NzY2NyAwLjAwOTAwNiAwLjAyMzIwMiAvIDAuMjAwMikgbm9uZSJdLCJwYWludGVkIjowLjY3MX0sInByZXNzYWJsZSBDYXJkIjp7InJlc3QiOjc4LjkxLCJhY3RpdmUiOjMwLCJzY2FsZXMiOlsiMSJdLCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwid2lkdGhzIjpbNzguOTFdLCJmaWxsIjpbImNvbG9yKHNyZ2IgMC4yMDM5OTMgMC4xNDgyNTIgMC4wODI5NiAvIDAuMTQpIGxpbmVhci1ncmFkaWVudChva2xjaCgwLjIxNjEyOSAwLjAwNjI0OSA1Ni4wMzU1OTEgLyAwLjA1KSwgb2tsY2goMC4yMTYxMjkgMC4wMDYyNDkgNTYuMDM1NTkxIC8gMC4wNSkpIiwiY29sb3Ioc3JnYiAwLjIwMzk5MyAwLjE0ODI1MiAwLjA4Mjk2IC8gMC4xNCkgbGluZWFyLWdyYWRpZW50KG9rbGNoKDAuMjE2MTI5IDAuMDA2MjQ5IDU2LjAzNTU5MSAvIDAuMSksIG9rbGNoKDAuMjE2MTI5IDAuMDA2MjQ5IDU2LjAzNTU5MSAvIDAuMSkpIl0sInBhaW50ZWQiOjAuODQxfSwiU29ydGFibGVMaXN0IGhhbmRsZSI6eyJyZXN0IjozMiwiYWN0aXZlIjoyOSwic2NhbGVzIjpbIm5vbmUiLCIxIl0sInRyYW5zZm9ybXMiOlsibm9uZSJdLCJ3aWR0aHMiOlszMl0sImZpbGwiOlsicmdiYSgwLCAwLCAwLCAwKSBub25lIiwib2tsY2goMC4yMTYxMjkgMC4wMDYyNDkgNTYuMDM1NTkxIC8gMC4xMikgbm9uZSJdLCJwYWludGVkIjowLjc0NH0sIm1lbnUgcm93Ijp7InJlc3QiOjEwMiwiYWN0aXZlIjozMCwic2NhbGVzIjpbIjEiXSwidHJhbnNmb3JtcyI6WyJub25lIl0sIndpZHRocyI6WzEwMl0sImZpbGwiOlsiY29sb3Ioc3JnYiAwLjIwMzk5MyAwLjE0ODI1MiAwLjA4Mjk2IC8gMC4xKSBub25lIiwiY29sb3Ioc3JnYiAwLjIwMzk5MyAwLjE0ODI1MiAwLjA4Mjk2IC8gMC4xNCkgbm9uZSJdLCJwYWludGVkIjowLjQzNH0sIkRpYWxvZyBjbG9zZSBwbGF0ZSI6eyJyZXN0Ijo0NCwiYWN0aXZlIjozMSwic2NhbGVzIjpbIjEiXSwidHJhbnNmb3JtcyI6WyJub25lIl0sIndpZHRocyI6WzQ0XSwiZmlsbCI6WyJva2xhYigwLjIxNjEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuMDUpIG5vbmUiLCJva2xhYigwLjIxNjEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuMTIpIG5vbmUiXSwicGFpbnRlZCI6MC44MjZ9fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-7c94c4c015f40129e479",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 444,
+          "column": 1
+        },
+        {
+          "title": "still · a Slider changes nothing in one frame under reduced motion",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2169,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T20:05:23.616Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "still",
+                      "contentType": "application/json",
+                      "body": "eyJjbG9ja3MiOnsicm9vdCI6ImNvbG9yIDAuMXMiLCJ0cmFjayI6ImJvcmRlci1jb2xvciAwLjFzLCBvdXRsaW5lLWNvbG9yIDAuMXMiLCJmaWxsIjoidHJhbnNsYXRlIDBzLCBiYWNrZ3JvdW5kLWNvbG9yIDAuMXMiLCJwbGF0ZSI6ImJhY2tncm91bmQtY29sb3IgMC4xcyIsInRodW1iIjoidHJhbnNsYXRlIDBzLCBib3gtc2hhZG93IDAuMXMsIG91dGxpbmUtY29sb3IgMC4xcyJ9LCJ0cmFuc2Zvcm1zIjpbIm5vbmUiXSwicnVucyI6W3sidmFsdWUiOiJyZ2JhKDAsIDAsIDAsIDApIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMCAwIDAgLyAwKSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjAzOTEwOCkiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC4yMzY1ODcpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuNDIxNzQ5KSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjY1MjQ3NCkiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC44NTA2NTgpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuODk3OTE4KSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjk1OTM2OCkiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC45ODAzNDYpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuOTk3MzAyKSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGNoKDAuMzAxMjkgMC4wMDYyNDkgNTYuMDM1NTkxKSIsImZyYW1lcyI6NDB9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyKSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjk2MDg5MikiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC44NjYwNTMpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuNTI1NDAxKSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjM2NjUwOSkiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC4xODkxODQpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuMTE2MzY0KSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6Im9rbGFiKDAuMzAxMjkgMC4wMDM0OTEgMC4wMDUxODIgLyAwLjA1NzA2OCkiLCJmcmFtZXMiOjF9LHsidmFsdWUiOiJva2xhYigwLjMwMTI5IDAuMDAzNDkxIDAuMDA1MTgyIC8gMC4wMjIxMDcpIiwiZnJhbWVzIjoxfSx7InZhbHVlIjoib2tsYWIoMC4zMDEyOSAwLjAwMzQ5MSAwLjAwNTE4MiAvIDAuMDAzNTUzKSIsImZyYW1lcyI6MX0seyJ2YWx1ZSI6InJnYmEoMCwgMCwgMCwgMCkiLCJmcmFtZXMiOjUwfV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "bbff1f60af46f4e6e427-0c8631ec39b7c97cdd7c",
+          "file": "release-11-1-1-reduce.spec.ts",
+          "line": 483,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T20:04:28.254Z",
+    "duration": 57597.229,
+    "expected": 18,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

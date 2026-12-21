@@ -1,0 +1,38 @@
+== 14:35:27 browser at 380ec2b57
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+14:35:57 seat taken: npx vitest run --config vitest.browser.config.ts --maxWorkers=2
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/.glass-release-1140
+
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts (60 tests | 1 failed) 196455ms
+         × while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off 3611ms
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+[warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/constellation/constellation-rerender.browser.test.ts > at 1440 px > dark true > the node already pinned, named again by pinNode > while Reduce Motion holds it mid-leg, runs its leg on when Reduce Motion turns off
+AssertionError: {"before":[0.20653992487105555,0.2030421348311595,0.1935101226552682,0.2384417442466581],"after":[0,0,0,0,0,0.22984626042912512,0.23883595549128805,0.24213907971344695]}: expected 5 to be less than or equal to 4
+ ❯ tests/components/custom/constellation/constellation-rerender.browser.test.ts:390:38
+    388|                 // Let go, it moves within a few frames, on the leg it…
+    389|                 expect(moving, note).toBeGreaterThanOrEqual(0);
+    390|                 expect(moving, note).toBeLessThanOrEqual(4);
+       |                                      ^
+    391|                 expect(end.leg, "the same leg runs on").toBe(before.at…
+    392|             }, 30_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 19 passed (20)
+      Tests  1 failed | 544 passed (545)
+   Start at  14:35:57
+   Duration  500.01s (transform 430ms, setup 1.84s, import 8.16s, tests 974.03s, environment 9.76s)
+
+14:44:18 seat let go: rc 1
+rc=1

@@ -691,3 +691,8 @@ The answers went to atlas at 00:26, ahead of its Dec 21 and Dec 22 dates. These 
   - a cancellable focus return at the logical close;
   - a `closeLabel` prop;
   - `motion="reduced"` fading a sheet in place as Reduce Motion does (`SheetContent.vue:180`, `:234-240`).
+
+## 2026-12-21 16:46: two rows for 11.4.1 from the 11.4.0 landing's fourth part (`driver/release/land-1140-4/critique.md`, round 2)
+
+- **A gate clause for the phone Select's plate:** at 390, for the dock's Select and the plain Select (`x-select` and `x-plain-select`), in each engine, assert the firm plate (`data-plate="firm"`, or alpha 0.75 or more). Today only the dock's Select is read in the committed gate, and its WebKit cells don't fail on e107a8169. It goes with the 11.4.1 tests lane's next round.
+- **Two comments:** `SelectContent.vue` and `sheet-width.ts` say the width is held while a list is open. It is followed while open, and held only through the exit.

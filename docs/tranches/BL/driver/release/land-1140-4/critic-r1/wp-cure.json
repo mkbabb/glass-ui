@@ -1,0 +1,1172 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/.critic-exits.config.ts",
+      "--project=webkit-phone",
+      "--workers=1",
+      "-g",
+      "(form · a (long )?dock Select|glass · |round · |critic · )"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/.critic-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-wp-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-wp-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-wp-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/.cache/out-wp-cure",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts",
+          "critic-r1.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/critic-r1/wp-cure.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .critic-vite.config.ts --host localhost --port 59623",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/",
+      "url": "http://localhost:59623",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "critic-r1.spec.ts",
+      "file": "critic-r1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "critic · a short phone list turned to landscape while open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2794,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC rotate short webkit-phone: first {\"t\":0,\"plate\":\"firm\",\"form\":null,\"state\":\"open\",\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"vw\":390} last {\"t\":1008,\"plate\":null,\"form\":null,\"state\":\"open\",\"a\":0.22,\"bf\":\"blur(20px) saturate(1.5)\",\"vw\":844} worst alpha step 0.584 frames 99\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:38.254Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rotate",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjE5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjI4LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjQxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjUwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjYxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjczLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjgwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjkwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjgwNCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjEwMiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxMjAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTM0LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjE0MSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoxNTIsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTYzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjE3MiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoxODMsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTkzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjIwMywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyMTQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MjIzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjIzNSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyNDQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MjU1LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjI2NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyNzUsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Mjg1LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjI5NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozMDQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MzE2LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjMyNiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozMzYsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MzQ1LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjM1NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozNjYsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Mzc5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjM4NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozOTksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDA4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQxOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0MjgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDM3LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQ0NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0NjAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDY5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQ3NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0ODgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTAwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjUxMCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1MjAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTI4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjU0MCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1NTEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTYwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjU3MSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1ODEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTkzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjYwMSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2MTQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjIxLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjYzMywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2NDIsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjUzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjY2MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2NzEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjgzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjY5MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3MDMsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NzE0LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjcyNCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3MzMsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NzQ0LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjc1MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3NjQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Nzc1LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjc4NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3OTUsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODA4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjgxNiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4MjYsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODM2LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjg0NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4NTcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODY3LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjg3NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4ODcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODk3LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjkwOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5MTgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTI4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjkzOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5NDgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTU5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjk2OSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5NzksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTg5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjEwMDAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTAwOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-28a91034b1a52082a86a",
+          "file": "critic-r1.spec.ts",
+          "line": 74,
+          "column": 5
+        },
+        {
+          "title": "critic · a long phone list turned to landscape while open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2499,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC rotate long webkit-phone: first {\"t\":0,\"plate\":\"firm\",\"form\":\"sheet\",\"state\":\"open\",\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"vw\":390} last {\"t\":1003,\"plate\":null,\"form\":null,\"state\":\"open\",\"a\":0.22,\"bf\":\"blur(20px) saturate(1.5)\",\"vw\":844} worst alpha step 0.584 frames 96\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:41.260Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "rotate",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxMywicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyNCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjozMiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo0NCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo1NCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo2NiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo3NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo4NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo5NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxMzQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTQ4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjE1NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoxNjcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTc3LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjE4NywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoxOTYsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MjA5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjIxOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyMjgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MjM4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjI0OCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyNTgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MjY5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjI3OSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjoyOTEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Mjk5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjMwNywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozMjAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MzMwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjMzOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozNDgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MzYxLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjM3MSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0IjozNzksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MzkxLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQwMSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0MTAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDIzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQzMCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0NDIsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDUxLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQ2MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo0NzIsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NDg0LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjQ5MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1MDUsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTEzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjUyMywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1MzQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTQzLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjU1NiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1NjQsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NTc1LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjU4NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo1OTUsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjA3LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjYxNiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2MjYsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjM2LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjY0NiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2NTcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NjY2LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjY3NSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo2ODcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Njk2LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjcwNywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3MTksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NzI4LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjczOCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3NDcsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6NzU5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjc2OSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo3NzksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6Nzg5LCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjc5OSwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4MDksInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODIwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjgzMCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4MzgsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODUwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjg2MCwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo4NzEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6ODgwLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjg5MiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5MDAsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTEyLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjkyMiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5MzIsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTQyLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjk1MiwicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5NjEsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6OTczLCJwbGF0ZSI6bnVsbCwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC4yMiwiYmYiOiJibHVyKDIwcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6ODQ0fSx7InQiOjk4MywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH0seyJ0Ijo5OTMsInBsYXRlIjpudWxsLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjowLjIyLCJiZiI6ImJsdXIoMjBweCkgc2F0dXJhdGUoMS41KSIsInZ3Ijo4NDR9LHsidCI6MTAwMywicGxhdGUiOm51bGwsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuMjIsImJmIjoiYmx1cigyMHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjg0NH1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-336d081b3106bc36acc6",
+          "file": "critic-r1.spec.ts",
+          "line": 74,
+          "column": 5
+        },
+        {
+          "title": "critic · a short phone list under reduced motion opens and leaves on one plate",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2432,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC reduce webkit-phone: {\"plate\":\"firm\",\"open\":[[48,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0],[52,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.023529],[56,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.038809],[66,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.095056],[76,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.157919],[87,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.239788],[96,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.304516],[107,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.378698],[117,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.454317],[127,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.530467],[139,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.6288],[147,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.688157],[158,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.76725],[168,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.835497],[178,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.898925],[188,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.955921],[198,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[209,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[218,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[230,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[239,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[250,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[259,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[271,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[280,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[290,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[300,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[309,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[321,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[331,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[341,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[351,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[363,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[372,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[382,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[392,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[401,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[413,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[423,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[431,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[444,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[454,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[464,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[473,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[484,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[494,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[505,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[515,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[523,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[535,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[546,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[556,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[565,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[574,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[587,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[595,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[606,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[619,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[627,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[637,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[648,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[656,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[668,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[678,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[689,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[699,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[708,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[719,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[729,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[739,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[750,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1]],\"exit\":[[12,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",1],[19,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.950565],[28,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.885151],[39,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.795038],[48,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.724538],[59,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.613789],[70,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.519045],[79,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.423956],[91,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.311843],[100,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.230996],[111,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.146518],[121,\"blur(22px) saturate(1.5)\",\"color(srgb 0.940024 0.904539 0.868401 / 0.805)\",0.070232]]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:43.764Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reduce",
+                      "contentType": "application/json",
+                      "body": "eyJwbGF0ZSI6ImZpcm0iLCJvcGVuIjpbWzQ4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwXSxbNTIsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMDIzNTI5XSxbNTYsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMDM4ODA5XSxbNjYsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMDk1MDU2XSxbNzYsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMTU3OTE5XSxbODcsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMjM5Nzg4XSxbOTYsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMzA0NTE2XSxbMTA3LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwLjM3ODY5OF0sWzExNywiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC40NTQzMTddLFsxMjcsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuNTMwNDY3XSxbMTM5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwLjYyODhdLFsxNDcsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuNjg4MTU3XSxbMTU4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwLjc2NzI1XSxbMTY4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwLjgzNTQ5N10sWzE3OCwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC44OTg5MjVdLFsxODgsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuOTU1OTIxXSxbMTk4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjA5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjE4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjMwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjM5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjUwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjU5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjcxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjgwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMjkwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzAwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzA5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzIxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzMxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzQxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzUxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzYzLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzcyLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzgyLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbMzkyLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDAxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDEzLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDIzLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDMxLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDQ0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDU0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDY0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDczLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDg0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNDk0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTA1LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTE1LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTIzLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTM1LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTQ2LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTU2LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTY1LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTc0LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTg3LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNTk1LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjA2LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjE5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjI3LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjM3LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjQ4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjU2LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjY4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjc4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjg5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNjk5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNzA4LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNzE5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNzI5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNzM5LCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXSxbNzUwLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwxXV0sImV4aXQiOltbMTIsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDFdLFsxOSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC45NTA1NjVdLFsyOCwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC44ODUxNTFdLFszOSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC43OTUwMzhdLFs0OCwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC43MjQ1MzhdLFs1OSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC42MTM3ODldLFs3MCwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC41MTkwNDVdLFs3OSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC40MjM5NTZdLFs5MSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC4zMTE4NDNdLFsxMDAsImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkiLDAuMjMwOTk2XSxbMTExLCJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIiwwLjE0NjUxOF0sWzEyMSwiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSIsMC4wNzAyMzJdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-a5fd5e767c95bbce1458",
+          "file": "critic-r1.spec.ts",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "critic · a short phone list as the site turns the opaque switch on",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2300,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC flip short webkit-phone: first {\"t\":1,\"plate\":\"firm\",\"form\":null,\"state\":\"open\",\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"vw\":390} last {\"t\":806,\"plate\":\"firm\",\"form\":null,\"state\":\"open\",\"a\":1,\"bf\":\"none\",\"vw\":390} worst alpha step 0.196 frames 79\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:46.200Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "flip",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxOSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjozMSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo0MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo1MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo2MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo3MiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo4MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo5MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxMDEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjAuODA0LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTEyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTIyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMjEuODczMDZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTMyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMjEuNDMxMDEzcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjE0MiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDIwLjU0ODYxNnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxNTIsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigxOS4wNTMxNjVweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTYzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMTYuNTI4NDAycHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjE3MywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDEzLjYxODcyNnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxODMsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigxMC43MjczMzJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTkzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoOC4yNzk1MjRweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjAzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoNi4zMzE2NDRweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjE0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoNC44MDA1NTRweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjI0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMy40ODkzNzZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjM0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMi41NjAwMDhweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjQ0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMS44Mjc3ODJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjU0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMS4yNTU0OTZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MjY1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC43Nzc3NjZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6Mjc1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC40NTg4OThweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6Mjg1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC4yMzMzOThweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6Mjk1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC4wODg2MTZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MzA0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC4wMTg5MnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjozMTYsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6MzI3LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjMzNiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0IjozNDUsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6MzU2LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjM2NywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0IjozNzYsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6Mzg4LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjM5NywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0MDgsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDE2LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQyOCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0MzgsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDQ4LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQ1OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0NjksInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDc5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQ4OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0OTksInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTEwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjUyMCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1MzAsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTQwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjU1MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1NjEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTcxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjU4MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1OTEsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjAxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjYxMSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2MjMsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjMyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjY0MiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2NTIsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjYxLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjY3MywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2ODMsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjkzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjcwMywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3MTQsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NzI0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjczNCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3NDQsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NzU0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjc2MywicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3NzQsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6Nzg2LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjpudWxsLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjc5NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6bnVsbCwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo4MDYsInBsYXRlIjoiZmlybSIsImZvcm0iOm51bGwsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9XQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-ce96c0c406084473b11f",
+          "file": "critic-r1.spec.ts",
+          "line": 121,
+          "column": 5
+        },
+        {
+          "title": "critic · a long phone list as the site turns the opaque switch on",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2302,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRITIC flip long webkit-phone: first {\"t\":0,\"plate\":\"firm\",\"form\":\"sheet\",\"state\":\"open\",\"a\":0.804,\"bf\":\"blur(22px) saturate(1.5)\",\"vw\":390} last {\"t\":804,\"plate\":\"firm\",\"form\":\"sheet\",\"state\":\"open\",\"a\":1,\"bf\":\"none\",\"vw\":390} worst alpha step 0.196 frames 79\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:48.506Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "flip",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxNywicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyOSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjozOSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo0OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo1OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo3MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo3OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0Ijo5MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MC44MDQsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxMDAsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjAuODA0LCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTEyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTIwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMjEuOTIwNDY5cHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjEzMiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDIxLjQzMTAxM3B4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxNDMsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigyMC40Mjk4MTVweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTU1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMTguNDU4Mzc0cHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjE2NiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDE1LjY5MzEwNnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoxNzEsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigxNC4yMTk5ODZweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTgyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMTFweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6MTkyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoOC41MDA5MXB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyMDMsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cig2LjMzMTY0NHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyMTIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cig0LjkzNzY1OHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyMjQsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigzLjQ4OTM3NnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyMzIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigyLjcyODcwNHB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyNDQsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigxLjgyNzc4MnB4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjoyNTUsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigxLjIwNTkzcHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjI2NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDAuNzc3NzY2cHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjI3NCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDAuNDg2MzU0cHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjI4NCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJibHVyKDAuMjUyMTJweCkgc2F0dXJhdGUoMS41KSIsInZ3IjozOTB9LHsidCI6Mjk0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6ImJsdXIoMC4wOTk3N3B4KSBzYXR1cmF0ZSgxLjUpIiwidnciOjM5MH0seyJ0IjozMDYsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoiYmx1cigwLjAxMDU2cHgpIHNhdHVyYXRlKDEuNSkiLCJ2dyI6MzkwfSx7InQiOjMxNSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0IjozMjYsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6MzM1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjM0NSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0IjozNTUsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6MzY3LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjM3NiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0IjozODYsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6Mzk3LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQwNywicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0MTcsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDI3LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQzNiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0NDcsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDU4LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQ2OCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo0NzgsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NDg3LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjQ5NywicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1MTAsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTE5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjUyOSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1MzksInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTQ5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjU2MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo1NzAsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NTc5LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjU4OSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2MDIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjExLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjYyMCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2MzIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjQwLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjY1MCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2NjIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NjcyLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjY4MSwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo2OTQsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NzAzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjcxMiwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3MjMsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NzMzLCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjc0MywicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3NTIsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6NzY0LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjc3NCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH0seyJ0Ijo3ODMsInBsYXRlIjoiZmlybSIsImZvcm0iOiJzaGVldCIsInN0YXRlIjoib3BlbiIsImEiOjEsImJmIjoibm9uZSIsInZ3IjozOTB9LHsidCI6Nzk1LCJwbGF0ZSI6ImZpcm0iLCJmb3JtIjoic2hlZXQiLCJzdGF0ZSI6Im9wZW4iLCJhIjoxLCJiZiI6Im5vbmUiLCJ2dyI6MzkwfSx7InQiOjgwNCwicGxhdGUiOiJmaXJtIiwiZm9ybSI6InNoZWV0Iiwic3RhdGUiOiJvcGVuIiwiYSI6MSwiYmYiOiJub25lIiwidnciOjM5MH1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "4a7426a5c1e886e543fe-369e214025596a9f3ed2",
+          "file": "critic-r1.spec.ts",
+          "line": 121,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "release-11-1-1-controls.spec.ts",
+      "file": "release-11-1-1-controls.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "round · a compact SegmentedTabs strip on touch seats its ends round tabs at the control corner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:50.822Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "corners",
+                      "contentType": "application/json",
+                      "body": "eyJjb250cm9sIjo2LCJ0cmltIjozLCJzdHJpcCI6eyJ3aGF0Ijoic3RyaXAiLCJoIjo1MCwiciI6OX0sImlubmVyIjpbeyJ3aGF0IjoicGxhdGUiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDAiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDEiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDIiLCJoIjo0NCwiciI6Nn1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb8d16cc229feb6ea1bb-af94ff1c962d2b76e498",
+          "file": "release-11-1-1-controls.spec.ts",
+          "line": 31,
+          "column": 5
+        },
+        {
+          "title": "round · a wide SegmentedTabs strip on touch seats its ends round tabs at the control corner",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 737,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:51.678Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "corners",
+                      "contentType": "application/json",
+                      "body": "eyJjb250cm9sIjo2LCJ0cmltIjozLCJzdHJpcCI6eyJ3aGF0Ijoic3RyaXAiLCJoIjo1MCwiciI6OX0sImlubmVyIjpbeyJ3aGF0IjoicGxhdGUiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDAiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDEiLCJoIjo0NCwiciI6Nn0seyJ3aGF0IjoidGFiIDIiLCJoIjo0NCwiciI6Nn1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "cb8d16cc229feb6ea1bb-d90dab072c67a60a8ce2",
+          "file": "release-11-1-1-controls.spec.ts",
+          "line": 31,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "form · a dock Select leaves in the form it opened in · pick",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2419,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:52.433Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTMsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjI0LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjEsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyNSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjoxLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjgsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjQyLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjEsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo1NCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjk1NzA2OCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjU4LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuOTQyNDUzLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NjUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC45MTU1MTYsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo3NSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjg3NDM5NywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjg1LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuODMwNjYzLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6OTQsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC43ODk0NTUsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMDYsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC43MzIzMTYsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMTQsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC42OTMxMSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEyNiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjYzMzA0OSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEzNiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjU4MjE4MywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE0NywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjUzMDg3OCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE1NywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQ3OTQxMSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE2NywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQyODA1MiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE3NywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjM3MjAwOSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE4NywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjMyMTc4LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTk3LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMjc3NDExLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjA5LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMjE1MjE4LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjE2LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMTgyODk1LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjI4LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMTI5ODY3LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjM4LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMDg4NDYzLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjUwLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMDQyOTMyLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjU5LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMDE1NjIxLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9XQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e037fc119ad6fd17f846",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a long dock Select leaves in the form it opened in · pick",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2480,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:54.859Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTAsIngiOjAsInkiOjQ1MiwidyI6MzkwLCJvcCI6MSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE5LCJ4IjowLCJ5Ijo0NTIsInciOjM5MCwib3AiOjEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMCwieCI6MCwieSI6NDUyLCJ3IjozOTAsIm9wIjoxLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjMsIngiOjAsInkiOjQ1MiwidyI6MzkwLCJvcCI6MSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjM2LCJ4IjowLCJ5Ijo0NTIsInciOjM5MCwib3AiOjEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo0NywieCI6MCwieSI6NDY3LjQzNDcyMjkwMDM5MDYsInciOjM5MCwib3AiOjAuOTYwNjI2LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NTAsIngiOjAsInkiOjQ3MS42NjQ1ODEyOTg4MjgxLCJ3IjozOTAsIm9wIjowLjk0OTgzNSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjYwLCJ4IjowLCJ5Ijo0ODUuMTE3NzA2Mjk4ODI4MSwidyI6MzkwLCJvcCI6MC45MTU1MTYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo3MSwieCI6MCwieSI6NTA0LjU4OTQ3NzUzOTA2MjUsInciOjM5MCwib3AiOjAuODY1ODQzLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6ODEsIngiOjAsInkiOjUyMC4xNDM2MTU3MjI2NTYyLCJ3IjozOTAsIm9wIjowLjgyNjE2NCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjkxLCJ4IjowLCJ5Ijo1MzguMjA0MDQwNTI3MzQzOCwidyI6MzkwLCJvcCI6MC43ODAwOTIsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMDAsIngiOjAsInkiOjU1NS4wMzMzMjUxOTUzMTI1LCJ3IjozOTAsIm9wIjowLjczNzE2LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTEwLCJ4IjowLCJ5Ijo1NzYuMTg3OTI3MjQ2MDkzOCwidyI6MzkwLCJvcCI6MC42ODMxOTQsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMjEsIngiOjAsInkiOjU5Ny44Mjc3NTg3ODkwNjI1LCJ3IjozOTAsIm9wIjowLjYyNzk5LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTMyLCJ4IjowLCJ5Ijo2MTcuNzg5NTUwNzgxMjUsInciOjM5MCwib3AiOjAuNTc3MDY3LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTQzLCJ4IjowLCJ5Ijo2NDEuOTQ2NDExMTMyODEyNSwidyI6MzkwLCJvcCI6MC41MTU0NDMsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxNTAsIngiOjAsInkiOjY1Ni4wNzA5MjI4NTE1NjI1LCJ3IjozOTAsIm9wIjowLjQ3OTQxMSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE2MiwieCI6MCwieSI6NjgwLjIxNTYzNzIwNzAzMTIsInciOjM5MCwib3AiOjAuNDE3ODE3LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTcxLCJ4IjowLCJ5Ijo2OTguMTcyMjQxMjEwOTM3NSwidyI6MzkwLCJvcCI6MC4zNzIwMDksImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxODMsIngiOjAsInkiOjcyMS43NTc2OTA0Mjk2ODc1LCJ3IjozOTAsIm9wIjowLjMxMTg0MywiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE5MywieCI6MCwieSI6NzQwLjk2NjY3NDgwNDY4NzUsInciOjM5MCwib3AiOjAuMjYyODQsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMDMsIngiOjAsInkiOjc1OS42MzQ0NjA0NDkyMTg4LCJ3IjozOTAsIm9wIjowLjIxNTIxOCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIxMywieCI6MCwieSI6Nzc3LjYxOTg3MzA0Njg3NSwidyI6MzkwLCJvcCI6MC4xNjkzMzcsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMjIsIngiOjAsInkiOjc5My4wOTIwNDEwMTU2MjUsInciOjM5MCwib3AiOjAuMTI5ODY3LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjM0LCJ4IjowLCJ5Ijo4MTIuNDI5ODA5NTcwMzEyNSwidyI6MzkwLCJvcCI6MC4wODA1MzYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyNDQsIngiOjAsInkiOjgyNy4xNzA0NzExOTE0MDYyLCJ3IjozOTAsIm9wIjowLjA0MjkzMiwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f45e51b3a0c5fa9cfc94",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a dock Select leaves in the form it opened in · outside",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                    "line": 88,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:57.345Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                        "line": 88,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c7851f09a93967929814",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a long dock Select leaves in the form it opened in · outside",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                    "line": 88,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:57.530Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                        "line": 88,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e51aa7e4219cf69624bb",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a dock Select leaves in the form it opened in · escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2410,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:07:57.719Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTMsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIzLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuOTY0MTQ0LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MzMsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC45MjcyNjIsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo0NCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjg4NzAzLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NTQsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC44NDQwMjgsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo2NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjc4OTQ1NSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjc0LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuNzQ2ODA2LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6ODQsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC42OTgwNTIsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo5NCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjY0ODE4MiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEwNiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjU4NzI5NCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjExNSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjU0MTE2MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEyNSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQ4OTcwNCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEzNSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQzODMwMiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE0NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjM4NzIyNywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE1NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjMzMTc1NiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE2NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjI4MjI5NCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE3NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjIzODgzNSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE4NiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjE5MjAzNiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE5OCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjEzODQ3MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIwNywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjEwMDU4NSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIxNywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjA1NzU0NywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIyNywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjAyMjE5NCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b2fde761cb5e798b5065",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a long dock Select leaves in the form it opened in · escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2427,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:00.134Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTQsIngiOjAsInkiOjQ1MiwidyI6MzkwLCJvcCI6MSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjI1LCJ4IjowLCJ5Ijo0NjYuMDU1NDUwNDM5NDUzMSwidyI6MzkwLCJvcCI6MC45NjQxNDQsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjozNSwieCI6MCwieSI6NDgyLjAzNTI0NzgwMjczNDQsInciOjM5MCwib3AiOjAuOTIzMzc5LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NDUsIngiOjAsInkiOjQ5Ny45MjQzNDY5MjM4MjgxLCJ3IjozOTAsIm9wIjowLjg4Mjg0NiwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjU1LCJ4IjowLCJ5Ijo1MTQuODc4NjAxMDc0MjE4OCwidyI6MzkwLCJvcCI6MC44Mzk1OTUsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo2NSwieCI6MCwieSI6NTMyLjcwOTA0NTQxMDE1NjIsInciOjM5MCwib3AiOjAuNzk0MTEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo3NSwieCI6MCwieSI6NTUxLjI1MjE5NzI2NTYyNSwidyI6MzkwLCJvcCI6MC43NDY4MDYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo4NywieCI6MCwieSI6NTc0LjI0MjMwOTU3MDMxMjUsInciOjM5MCwib3AiOjAuNjg4MTU3LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6OTUsIngiOjAsInkiOjU4OS45MTI2NTg2OTE0MDYyLCJ3IjozOTAsIm9wIjowLjY0ODE4MiwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEwNSwieCI6MCwieSI6NjA5Ljc3OTQxODk0NTMxMjUsInciOjM5MCwib3AiOjAuNTk3NTAxLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTE1LCJ4IjowLCJ5Ijo2MjkuODUwNzA4MDA3ODEyNSwidyI6MzkwLCJvcCI6MC41NDYyOTksImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMjcsIngiOjAsInkiOjY1Mi4wMzU4ODg2NzE4NzUsInciOjM5MCwib3AiOjAuNDg5NzA0LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTM3LCJ4IjowLCJ5Ijo2NzQuMTk1MzEyNSwidyI6MzkwLCJvcCI6MC40MzMxNzUsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxNDcsIngiOjAsInkiOjY5NC4xOTc5OTgwNDY4NzUsInciOjM5MCwib3AiOjAuMzgyMTQ4LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTU3LCJ4IjowLCJ5Ijo3MTMuOTUxNjYwMTU2MjUsInciOjM5MCwib3AiOjAuMzMxNzU2LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTY3LCJ4IjowLCJ5Ijo3MzMuMzQwNTc2MTcxODc1LCJ3IjozOTAsIm9wIjowLjI4MjI5NCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE3OCwieCI6MCwieSI6NzUyLjI0MDk2Njc5Njg3NSwidyI6MzkwLCJvcCI6MC4yMjkzMzksImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxODgsIngiOjAsInkiOjc3Mi4zMDQ5MzE2NDA2MjUsInciOjM5MCwib3AiOjAuMTgyODk1LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTk3LCJ4IjowLCJ5Ijo3ODguMDE4MTg4NDc2NTYyNSwidyI6MzkwLCJvcCI6MC4xNDI4MTEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMDgsIngiOjAsInkiOjgwNi4xNjYzODE4MzU5Mzc1LCJ3IjozOTAsIm9wIjowLjA5NjUxNCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIxOCwieCI6MCwieSI6ODIxLjQ0MTY1MDM5MDYyNSwidyI6MzkwLCJvcCI6MC4wNTc1NDcsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMjksIngiOjAsInkiOjgzNS4zMDAxNzA4OTg0Mzc1LCJ3IjozOTAsIm9wIjowLjAyMjE5NCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifV0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f47be8e402990884e4fd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a dock Select leaves in the form it opened in · trigger",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                    "line": 88,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:02.565Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                        "line": 88,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fec489e45d41b56bab2e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a long dock Select leaves in the form it opened in · trigger",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                    "line": 88,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 176,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:02.749Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/trees/critic/tests-visual/release-11-1-1.spec.ts",
+                        "line": 88,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a558175bc6d0f3f19509",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a dock Select leaves in the form it opened in · current",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2406,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:02.929Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTEsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIxLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjEsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyNCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjoxLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MzYsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjQzLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuOTc0NDU0LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NTEsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC45NDYxNjMsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo2MiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjkwNzUyNiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjcyLCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuODY1ODQzLCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6ODIsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC44MjE2NDUsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo5MiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjc3MDY2MSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEwMiwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjcyMjU4OSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjExMywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjY3MzIzNywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEyMywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjYyMjkyNSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjEzMywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjU2NjgyNSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE0MywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjUxNTQ0MywiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE1NCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQ2Mzk3OSwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE2MywieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjQxMjcwNiwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE3NSwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjM1MTgxOCwiZm9ybSI6bnVsbCwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE4NCwieCI6MTYxLjY2NjY3MTc1MjkyOTcsInkiOjY2LCJ3IjoxMjguMDAwMDE1MjU4Nzg5MDYsIm9wIjowLjMwNjg5LCJmb3JtIjpudWxsLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTk0LCJ4IjoxNjEuNjY2NjcxNzUyOTI5NywieSI6NjYsInciOjEyOC4wMDAwMTUyNTg3ODkwNiwib3AiOjAuMjU4MDEsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMDUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC4yMTA1NDUsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMTUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC4xNjA0MDUsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMjUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC4xMTcxNTQsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMzUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC4wNzY2MjEsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyNDUsIngiOjE2MS42NjY2NzE3NTI5Mjk3LCJ5Ijo2NiwidyI6MTI4LjAwMDAxNTI1ODc4OTA2LCJvcCI6MC4wMzkzNzQsImZvcm0iOm51bGwsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn1d"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-73646cfb1a973d117a19",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "form · a long dock Select leaves in the form it opened in · current",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:05.338Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "film",
+                      "contentType": "application/json",
+                      "body": "W3sidCI6MTEsIngiOjAsInkiOjQ1MiwidyI6MzkwLCJvcCI6MSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIxLCJ4IjowLCJ5Ijo0NTIsInciOjM5MCwib3AiOjEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyMiwieCI6MCwieSI6NDUyLCJ3IjozOTAsIm9wIjoxLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjUsIngiOjAsInkiOjQ1MiwidyI6MzkwLCJvcCI6MSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjM3LCJ4IjowLCJ5Ijo0NTIsInciOjM5MCwib3AiOjEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo0NSwieCI6MCwieSI6NDYzLjM0NDcyNjU2MjUsInciOjM5MCwib3AiOjAuOTcxMDU5LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6NTEsIngiOjAsInkiOjQ3MS42NjQ1ODEyOTg4MjgxLCJ3IjozOTAsIm9wIjowLjk0OTgzNSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjYyLCJ4IjowLCJ5Ijo0ODguMjQ5NjY0MzA2NjQwNiwidyI6MzkwLCJvcCI6MC45MDc1MjYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0Ijo3MiwieCI6MCwieSI6NTA0LjU4OTQ3NzUzOTA2MjUsInciOjM5MCwib3AiOjAuODY1ODQzLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6ODEsIngiOjAsInkiOjUyMC4xNDM2MTU3MjI2NTYyLCJ3IjozOTAsIm9wIjowLjgyNjE2NCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjkzLCJ4IjowLCJ5Ijo1NDEuOTAwOTM5OTQxNDA2MiwidyI6MzkwLCJvcCI6MC43NzA2NjEsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMDIsIngiOjAsInkiOjU1OC44MzYxMjA2MDU0Njg4LCJ3IjozOTAsIm9wIjowLjcyNzQ1OSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjExMSwieCI6MCwieSI6NTc2LjE4NzkyNzI0NjA5MzgsInciOjM5MCwib3AiOjAuNjgzMTk0LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTIzLCJ4IjowLCJ5Ijo1OTkuODEzNTM3NTk3NjU2MiwidyI6MzkwLCJvcCI6MC42MjI5MjUsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxMzMsIngiOjAsInkiOjYxOS43OTYzODY3MTg3NSwidyI6MzkwLCJvcCI6MC41NzE5NDgsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxNDMsIngiOjAsInkiOjYzOS45MjkwNzcxNDg0Mzc1LCJ3IjozOTAsIm9wIjowLjUyMDU4OSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE1MywieCI6MCwieSI6NjYwLjEwNDMwOTA4MjAzMTIsInciOjM5MCwib3AiOjAuNDY5MTIyLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTY0LCJ4IjowLCJ5Ijo2ODIuMjE5MTE2MjEwOTM3NSwidyI6MzkwLCJvcCI6MC40MTI3MDYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoxNzQsIngiOjAsInkiOjcwMi4xMzU2ODExNTIzNDM4LCJ3IjozOTAsIm9wIjowLjM2MTg5OSwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjE4NCwieCI6MCwieSI6NzIxLjc1NzY5MDQyOTY4NzUsInciOjM5MCwib3AiOjAuMzExODQzLCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MTk0LCJ4IjowLCJ5Ijo3NDAuOTY2Njc0ODA0Njg3NSwidyI6MzkwLCJvcCI6MC4yNjI4NCwiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIwNSwieCI6MCwieSI6NzU5LjYzNDQ2MDQ0OTIxODgsInciOjM5MCwib3AiOjAuMjE1MjE4LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjE0LCJ4IjowLCJ5Ijo3NzcuNjE5ODczMDQ2ODc1LCJ3IjozOTAsIm9wIjowLjE2OTMzNywiZm9ybSI6InNoZWV0IiwiYmYiOiJibHVyKDIycHgpIHNhdHVyYXRlKDEuNSkiLCJiZyI6ImNvbG9yKHNyZ2IgMC45NDAwMjQgMC45MDQ1MzkgMC44Njg0MDEgLyAwLjgwNSkifSx7InQiOjIyNSwieCI6MCwieSI6Nzk2LjQyNDgwNDY4NzUsInciOjM5MCwib3AiOjAuMTIxMzY1LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9LHsidCI6MjM1LCJ4IjowLCJ5Ijo4MTIuNDI5ODA5NTcwMzEyNSwidyI6MzkwLCJvcCI6MC4wODA1MzYsImZvcm0iOiJzaGVldCIsImJmIjoiYmx1cigyMnB4KSBzYXR1cmF0ZSgxLjUpIiwiYmciOiJjb2xvcihzcmdiIDAuOTQwMDI0IDAuOTA0NTM5IDAuODY4NDAxIC8gMC44MDUpIn0seyJ0IjoyNDcsIngiOjAsInkiOjgyOS45NDQ1ODAwNzgxMjUsInciOjM5MCwib3AiOjAuMDM1ODU2LCJmb3JtIjoic2hlZXQiLCJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImJnIjoiY29sb3Ioc3JnYiAwLjk0MDAyNCAwLjkwNDUzOSAwLjg2ODQwMSAvIDAuODA1KSJ9XQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-58d6fb63fa157e0721db",
+          "file": "release-11-1-1.spec.ts",
+          "line": 86,
+          "column": 9
+        },
+        {
+          "title": "glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1984,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:07.795Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glass",
+                      "contentType": "application/json",
+                      "body": "eyJwbGF0ZSI6eyJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImFscGhhIjowLjgwMzkyMTU2ODYyNzQ1MSwibmVzdGVkIjpbXX0sInJlYWRzIjpbeyJpZCI6Ingtb3B0LVBhbGV0dGVzIiwiaGkiOnRydWUsInJhdGlvIjo3Ljk0MzUwNTAxMDk3NDYzOCwiaW5rIjpbMjgsMjUsMjMsMjU1XX0seyJpZCI6Ingtb3B0LVBpY2tlciIsImhpIjpmYWxzZSwicmF0aW8iOjkuMzk3OTQ3ODMxNjQ0NTMxLCJpbmsiOlsyOCwyNSwyMywyNTVdfV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-21d3476f3fc4f0d5580c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 228,
+          "column": 9
+        },
+        {
+          "title": "glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:09.785Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glass",
+                      "contentType": "application/json",
+                      "body": "eyJwbGF0ZSI6eyJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImFscGhhIjowLjgxNTY4NjI3NDUwOTgwMzksIm5lc3RlZCI6W119LCJyZWFkcyI6W3siaWQiOiJ4LW9wdC1QYWxldHRlcyIsImhpIjp0cnVlLCJyYXRpbyI6Ny40OTgyMDcxMjAzMDE4OTEsImluayI6WzIzMywyMzAsMjI2LDI1NV19LHsiaWQiOiJ4LW9wdC1QaWNrZXIiLCJoaSI6ZmFsc2UsInJhdGlvIjo2LjQ3OTE0NDI5NzI0NTg1OCwiaW5rIjpbMjMzLDIzMCwyMjYsMjU1XX1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ecab3a5d17b8e3f78715",
+          "file": "release-11-1-1.spec.ts",
+          "line": 228,
+          "column": 9
+        },
+        {
+          "title": "glass · a phone Select is solid under reduced transparency and the opaque switch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1438,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:11.765Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "solid",
+                      "contentType": "application/json",
+                      "body": "eyJyZWR1Y2VkIjpudWxsLCJvcGFxdWUiOnsiYmYiOiJub25lIiwiYWxwaGEiOjEsIm5lc3RlZCI6W119fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-82020f389d32a7a2c00b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 265,
+          "column": 5
+        },
+        {
+          "title": "glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2000,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:13.207Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glass",
+                      "contentType": "application/json",
+                      "body": "eyJwbGF0ZSI6eyJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImFscGhhIjowLjgwMzkyMTU2ODYyNzQ1MSwibmVzdGVkIjpbXX0sInJlYWRzIjpbeyJpZCI6IngtaXRlbS1Db3B5IiwiaGkiOnRydWUsInJhdGlvIjo3LjY5NDc3NTk2NTk4MTAwNiwiaW5rIjpbMjgsMjUsMjMsMjU1XX0seyJpZCI6IngtaXRlbS1TaGFyZSIsImhpIjpmYWxzZSwicmF0aW8iOjYuMjIyOTU3MTY2OTc0MzUzNSwiaW5rIjpbMjgsMjUsMjMsMjU1XX1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5e4ccce5ee243428a0bc",
+          "file": "release-11-1-1.spec.ts",
+          "line": 228,
+          "column": 9
+        },
+        {
+          "title": "glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1938,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:15.211Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "glass",
+                      "contentType": "application/json",
+                      "body": "eyJwbGF0ZSI6eyJiZiI6ImJsdXIoMjJweCkgc2F0dXJhdGUoMS41KSIsImFscGhhIjowLjgxNTY4NjI3NDUwOTgwMzksIm5lc3RlZCI6W119LCJyZWFkcyI6W3siaWQiOiJ4LWl0ZW0tQ29weSIsImhpIjp0cnVlLCJyYXRpbyI6Ny41MjA1MDY3MjIyMjA4MzQsImluayI6WzIzMywyMzAsMjI2LDI1NV19LHsiaWQiOiJ4LWl0ZW0tU2hhcmUiLCJoaSI6ZmFsc2UsInJhdGlvIjo0LjI3NjI0MzU5MjA1MDMyNSwiaW5rIjpbMjMzLDIzMCwyMjYsMjU1XX1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fc69765c11e93cb89f6b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 228,
+          "column": 9
+        },
+        {
+          "title": "glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1441,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:08:17.152Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "solid",
+                      "contentType": "application/json",
+                      "body": "eyJyZWR1Y2VkIjpudWxsLCJvcGFxdWUiOnsiYmYiOiJub25lIiwiYWxwaGEiOjEsIm5lc3RlZCI6W119fQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-cf7a6e2c23a15ac2738f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 265,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T21:07:36.612Z",
+    "duration": 42036.849,
+    "expected": 19,
+    "skipped": 4,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

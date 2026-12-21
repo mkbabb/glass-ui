@@ -1,0 +1,2028 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/.glass-release-1140/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=webkit-phone",
+      "--workers=1",
+      "-g",
+      "(reverse|tooltip|expand|leave) · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-4/readings/x-webkit-phone-2.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 55114",
+      "cwd": "/Users/mkbabb/Programming/.glass-release-1140/",
+      "url": "http://localhost:55114",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "reverse · a Select closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2484,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:15.350Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNDQ2LCJ0dXJuZWRBdCI6MC42NDIsInNoYXJlIjowLjA5NywiZW5kIjowLCJob2xlIjoyMywiZnJhbWVzIjpbWzAsMC40NDZdLFsyMCwwLjU2M10sWzI0LDAuNTc1XSxbMzIsMC42MDJdLFs0MiwwLjYyMl0sWzUyLDAuNjM4XSxbNjMsMC42NDJdLFs3MywwLjYzOF0sWzgyLDAuNjIzXSxbOTEsMC42MDddLFsxMDQsMC41NzVdLFsxMTIsMC41NTZdLFsxMjQsMC41MTVdLFsxMzIsMC40ODRdLFsxNDMsMC40MzhdLFsxNTIsMC4zODddLFsxNjMsMC4zMzJdLFsxNzQsMC4yODJdLFsxODMsMC4yMzRdLFsxOTYsMC4xNzhdLFsyMDUsMC4xMzRdLFsyMTUsMC4wOTJdLFsyMjYsMC4wNTRdLFsyMzYsMC4wMTldLFsyNDYsMF0sWzI2MSwwXSxbMjY2LDBdLFsyNzcsMF0sWzI4OCwwXSxbMjk1LDBdLFszMDUsMF0sWzMxNiwwXSxbMzI4LDBdLFszMzgsMF0sWzM1MCwwXSxbMzU3LDBdLFszNjcsMF0sWzM3OCwwXSxbMzg4LDBdLFs0MDAsMF0sWzQwOSwwXSxbNDIwLDBdLFs0MzAsMF0sWzQ0MCwwXSxbNDUwLDBdLFs0NTksMF0sWzQ2OSwwXSxbNDgyLDBdLFs0OTEsMF0sWzUwMSwwXSxbNTExLDBdLFs1MjIsMF0sWzUzMSwwXSxbNTQyLDBdLFs1NTEsMF0sWzU2MiwwXSxbNTc0LDBdLFs1ODIsMF0sWzU5NSwwXSxbNjAzLDBdLFs2MTMsMF0sWzYyNCwwXSxbNjM0LDBdLFs2NDQsMF0sWzY1MywwXSxbNjY1LDBdLFs2NzUsMF0sWzY4NSwwXSxbNjkzLDBdLFs3MDMsMF0sWzcxNCwwXSxbNzI0LDBdLFs3MzQsMF0sWzc0NiwwXSxbNzU2LDBdLFs3NjUsMF0sWzc3NiwwXSxbNzg4LDBdLFs3OTcsMF0sWzgwOCwwXSxbODE2LDBdLFs4MjgsMF0sWzgzOCwwXSxbODQ4LDBdLFs4NTksMF0sWzg2OSwwXSxbODc5LDBdLFs4ODcsMF0sWzg5OSwwXSxbOTA4LDBdLFs5MTksMF0sWzkzMSwwXSxbOTQwLDBdLFs5NDksMF0sWzk2MCwwXSxbOTcxLDBdLFs5ODEsMF0sWzk5MSwwXSxbMTAwMSwwXSxbMTAxMSwwXSxbMTAyMiwwXSxbMTAzMiwwXSxbMTA0MCwwXSxbMTA1MSwwXSxbMTA2MSwwXSxbMTA3MywwXSxbMTA4MiwwXSxbMTA5MiwwXSxbMTEwNCwwXSxbMTExMywwXSxbMTEyNCwwXSxbMTEzNiwwXSxbMTE0NCwwXSxbMTE1NCwwXSxbMTE2NSwwXSxbMTE3NSwwXSxbMTE4NCwwXSxbMTE5NiwwXSxbMTIwNSwwXSxbMTIxNCwwXSxbMTIyNiwwXSxbMTIzNCwwXSxbMTI0NiwwXSxbMTI1NiwwXSxbMTI2NywwXSxbMTI3NSwwXSxbMTI4NSwwXSxbMTI5NywwXSxbMTMwNywwXSxbMTMxNywwXSxbMTMyOSwwXSxbMTMzOCwwXSxbMTM0OCwwXSxbMTM1OCwwXSxbMTM2OSwwXSxbMTM3OSwwXSxbMTM4OSwwXSxbMTM5OSwwXSxbMTQxMCwwXSxbMTQxOSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5517915e1cb906c4014b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1243,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Select reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3185,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:18.023Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzE4LCJ0dXJuZWRBdCI6MC43MTgsInNoYXJlIjowLjA4OSwiZW5kIjoxLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC43MThdLFs5LDAuNzIzXSxbMTUsMC43NDddLFsyNCwwLjc4N10sWzM3LDAuODQ3XSxbNDUsMC44OTNdLFs1NCwwLjkzN10sWzY2LDAuOTg1XSxbNzYsMV0sWzg0LDFdLFs5NiwxXSxbMTA2LDFdLFsxMTcsMV0sWzEyNywxXSxbMTM4LDFdLFsxNDcsMV0sWzE1NiwxXSxbMTY2LDFdLFsxNzgsMV0sWzE4NywxXSxbMTk5LDFdLFsyMDcsMV0sWzIxNywxXSxbMjI4LDFdLFsyMzcsMV0sWzI0NywxXSxbMjU5LDFdLFsyNjgsMV0sWzI3OSwxXSxbMjkwLDFdLFsyOTksMV0sWzMxMSwxXSxbMzE5LDFdLFszMjksMV0sWzM0MCwxXSxbMzUzLDFdLFszNjEsMV0sWzM3MCwxXSxbMzgyLDFdLFszOTEsMV0sWzQwMCwxXSxbNDEzLDFdLFs0MjMsMV0sWzQzMiwxXSxbNDQzLDFdLFs0NTMsMV0sWzQ2MiwxXSxbNDcyLDFdLFs0ODIsMV0sWzQ5NCwxXSxbNTAzLDFdLFs1MTQsMV0sWzUyMywxXSxbNTMzLDFdLFs1NDUsMV0sWzU1NCwxXSxbNTY1LDFdLFs1NzYsMV0sWzU4NSwxXSxbNTk3LDFdLFs2MDYsMV0sWzYxNywxXSxbNjI1LDFdLFs2MzcsMV0sWzY0NywxXSxbNjU3LDFdLFs2NjcsMV0sWzY3OSwxXSxbNjg4LDFdLFs2OTgsMV0sWzcwNywxXSxbNzE5LDFdLFs3MjksMV0sWzczOSwxXSxbNzQ5LDFdLFs3NTksMV0sWzc3MCwxXSxbNzc5LDFdLFs3OTAsMV0sWzgwMCwxXSxbODA5LDFdLFs4MTksMV0sWzgyOSwxXSxbODQxLDFdLFs4NTEsMV0sWzg2MiwxXSxbODcyLDFdLFs4ODAsMV0sWzg5MiwxXSxbOTAxLDFdLFs5MTMsMV0sWzkyMywxXSxbOTMzLDFdLFs5NDMsMV0sWzk1MywxXSxbOTYzLDFdLFs5NzIsMV0sWzk4MywxXSxbOTk1LDFdLFsxMDA2LDFdLFsxMDE1LDFdLFsxMDI1LDFdLFsxMDM1LDFdLFsxMDQ1LDFdLFsxMDU1LDFdLFsxMDY1LDFdLFsxMDc1LDFdLFsxMDg3LDFdLFsxMDk2LDFdLFsxMTA3LDFdLFsxMTE3LDFdLFsxMTI3LDFdLFsxMTM2LDFdLFsxMTQ5LDFdLFsxMTU2LDFdLFsxMTY5LDFdLFsxMTc3LDFdLFsxMTkwLDFdLFsxMTk4LDFdLFsxMjA4LDFdLFsxMjE4LDFdLFsxMjMwLDFdLFsxMjM5LDFdLFsxMjQ5LDFdLFsxMjYxLDFdLFsxMjcxLDFdLFsxMjgwLDFdLFsxMjkwLDFdLFsxMzAwLDFdLFsxMzA5LDFdLFsxMzIxLDFdLFsxMzMxLDFdLFsxMzQxLDFdLFsxMzUxLDFdLFsxMzYyLDFdLFsxMzcyLDFdLFsxMzgyLDFdLFsxMzkyLDFdLFsxNDAyLDFdLFsxNDExLDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-013034b5df0b275dd77b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1255,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2259,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:21.212Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNTU2LCJ0dXJuZWRBdCI6MC42OSwic2hhcmUiOjAuMDg1LCJlbmQiOjAsImhvbGUiOjE4LCJmcmFtZXMiOltbMCwwLjU1Nl0sWzExLDAuNjE5XSxbMjMsMC42NTNdLFszMSwwLjY3XSxbNDMsMC42ODhdLFs1MSwwLjY5XSxbNjIsMC42ODFdLFs3MywwLjY3XSxbODEsMC42NV0sWzkzLDAuNjE4XSxbMTAyLDAuNTk0XSxbMTEzLDAuNTQxXSxbMTIzLDAuNDldLFsxMzMsMC40NDNdLFsxNDUsMC4zNzddLFsxNTUsMC4zMzJdLFsxNjUsMC4yODJdLFsxNzUsMC4yMzRdLFsxODUsMC4xODNdLFsxOTUsMC4xMzhdLFsyMDYsMC4wOTddLFsyMTUsMC4wNjFdLFsyMjYsMC4wMjJdLFsyMzYsMF0sWzI0NSwwXSxbMjU3LDBdLFsyNjYsMF0sWzI3OSwwXSxbMjg3LDBdLFsyOTcsMF0sWzMwOCwwXSxbMzE4LDBdLFszMjgsMF0sWzMzOCwwXSxbMzQ4LDBdLFszNTcsMF0sWzM2OSwwXSxbMzc5LDBdLFszODgsMF0sWzM5OCwwXSxbNDEwLDBdLFs0MjAsMF0sWzQzMCwwXSxbNDQyLDBdLFs0NTAsMF0sWzQ2MSwwXSxbNDcxLDBdLFs0ODEsMF0sWzQ5MSwwXSxbNTAyLDBdLFs1MTQsMF0sWzUyMiwwXSxbNTMyLDBdLFs1NDIsMF0sWzU1MiwwXSxbNTYzLDBdLFs1NzIsMF0sWzU4MSwwXSxbNTk0LDBdLFs2MDQsMF0sWzYxNCwwXSxbNjI0LDBdLFs2MzMsMF0sWzY0MywwXSxbNjU1LDBdLFs2NjQsMF0sWzY3NCwwXSxbNjg2LDBdLFs2OTQsMF0sWzcwNCwwXSxbNzE0LDBdLFs3MjYsMF0sWzczNSwwXSxbNzQ3LDBdLFs3NTUsMF0sWzc2NywwXSxbNzc3LDBdLFs3ODUsMF0sWzc5NywwXSxbODA2LDBdLFs4MTcsMF0sWzgyOCwwXSxbODM3LDBdLFs4NDksMF0sWzg1OSwwXSxbODY5LDBdLFs4NzksMF0sWzg4OCwwXSxbOTAxLDBdLFs5MDgsMF0sWzkxOCwwXSxbOTI5LDBdLFs5NDIsMF0sWzk1MSwwXSxbOTU5LDBdLFs5NzEsMF0sWzk4MCwwXSxbOTkyLDBdLFsxMDAyLDBdLFsxMDExLDBdLFsxMDIzLDBdLFsxMDMwLDBdLFsxMDQzLDBdLFsxMDUxLDBdLFsxMDYzLDBdLFsxMDczLDBdLFsxMDgzLDBdLFsxMDkyLDBdLFsxMTAyLDBdLFsxMTE0LDBdLFsxMTI0LDBdLFsxMTMzLDBdLFsxMTQ2LDBdLFsxMTU1LDBdLFsxMTY1LDBdLFsxMTc1LDBdLFsxMTg0LDBdLFsxMTk2LDBdLFsxMjA2LDBdLFsxMjE2LDBdLFsxMjI2LDBdLFsxMjM2LDBdLFsxMjQ3LDBdLFsxMjU2LDBdLFsxMjY4LDBdLFsxMjc2LDBdLFsxMjg3LDBdLFsxMjk4LDBdLFsxMzA2LDBdLFsxMzE4LDBdLFsxMzMwLDBdLFsxMzM4LDBdLFsxMzQ5LDBdLFsxMzU3LDBdLFsxMzY5LDBdLFsxMzc5LDBdLFsxMzg5LDBdLFsxNDAwLDBdLFsxNDEwLDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a7e3ae2d055667c9533f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1243,
+          "column": 9
+        },
+        {
+          "title": "reverse · a DropdownMenu reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3190,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:23.475Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNjgzLCJ0dXJuZWRBdCI6MC42ODMsInNoYXJlIjowLjA4NCwiZW5kIjoxLCJob2xlIjoxNCwiZnJhbWVzIjpbWzAsMC42ODNdLFs3LDAuNjgzXSxbMTYsMC43MTZdLFsyNiwwLjc2XSxbMzYsMC44MV0sWzQ2LDAuODYxXSxbNTgsMC45MjFdLFs2NiwwLjk1OF0sWzc4LDFdLFs4NywxXSxbOTUsMV0sWzEwNywxXSxbMTE3LDFdLFsxMjgsMV0sWzEzOCwxXSxbMTQ3LDFdLFsxNTksMV0sWzE2OSwxXSxbMTc5LDFdLFsxODksMV0sWzE5OSwxXSxbMjA5LDFdLFsyMjAsMV0sWzIzMCwxXSxbMjQwLDFdLFsyNDgsMV0sWzI2MSwxXSxbMjcxLDFdLFsyODEsMV0sWzI5MCwxXSxbMzAwLDFdLFszMDksMV0sWzMyMiwxXSxbMzMyLDFdLFszNDIsMV0sWzM1MiwxXSxbMzYyLDFdLFszNzEsMV0sWzM4NCwxXSxbMzkzLDFdLFs0MDMsMV0sWzQxMywxXSxbNDI1LDFdLFs0MzQsMV0sWzQ0NSwxXSxbNDU0LDFdLFs0NjUsMV0sWzQ3NCwxXSxbNDgzLDFdLFs0OTUsMV0sWzUwNCwxXSxbNTE2LDFdLFs1MjQsMV0sWzUzNSwxXSxbNTQ3LDFdLFs1NTQsMV0sWzU2NywxXSxbNTc3LDFdLFs1ODcsMV0sWzU5NywxXSxbNjA3LDFdLFs2MTYsMV0sWzYyNiwxXSxbNjM2LDFdLFs2NDgsMV0sWzY1NywxXSxbNjY3LDFdLFs2NzksMV0sWzY4NywxXSxbNjk5LDFdLFs3MDksMV0sWzcyMiwxXSxbNzI5LDFdLFs3NDEsMV0sWzc1MCwxXSxbNzU5LDFdLFs3NjksMV0sWzc4MSwxXSxbNzkxLDFdLFs4MDEsMV0sWzgxMSwxXSxbODIzLDFdLFs4MzAsMV0sWzg0MiwxXSxbODUyLDFdLFs4NjEsMV0sWzg3MSwxXSxbODgzLDFdLFs4OTUsMV0sWzkwMywxXSxbOTE0LDFdLFs5MjQsMV0sWzkzNCwxXSxbOTQ0LDFdLFs5NTMsMV0sWzk2NSwxXSxbOTc1LDFdLFs5ODUsMV0sWzk5NSwxXSxbMTAwNywxXSxbMTAxNCwxXSxbMTAyNiwxXSxbMTAzNiwxXSxbMTA0NiwxXSxbMTA1NiwxXSxbMTA2NywxXSxbMTA3NywxXSxbMTA4NywxXSxbMTA5NywxXSxbMTEwNywxXSxbMTExOCwxXSxbMTEyOCwxXSxbMTEzOCwxXSxbMTE0OCwxXSxbMTE1OSwxXSxbMTE2OSwxXSxbMTE3OSwxXSxbMTE4OSwxXSxbMTE5OSwxXSxbMTIxMSwxXSxbMTIyMCwxXSxbMTIyOCwxXSxbMTI0MSwxXSxbMTI1MCwxXSxbMTI2MSwxXSxbMTI3MiwxXSxbMTI4MSwxXSxbMTI5MSwxXSxbMTMwMCwxXSxbMTMxMiwxXSxbMTMyMiwxXSxbMTMzMCwxXSxbMTM0MSwxXSxbMTM1MywxXSxbMTM2MywxXSxbMTM3MywxXSxbMTM4MywxXSxbMTM5MywxXSxbMTQwMywxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4a03752526c68fac1f47",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1255,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2356,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:26.671Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzE1LCJ0dXJuZWRBdCI6MC43MTUsInNoYXJlIjowLjA4OSwiZW5kIjowLCJob2xlIjoxNywiZnJhbWVzIjpbWzAsMC43MTVdLFsxMCwwLjcxNV0sWzIyLDAuNjddLFszMCwwLjYzOV0sWzQxLDAuNTk2XSxbNTEsMC41NV0sWzYxLDAuNDk2XSxbNzEsMC40NDZdLFs4MSwwLjM5NV0sWzkzLDAuMzM4XSxbMTAyLDAuMjkyXSxbMTEyLDAuMjM3XSxbMTIyLDAuMTg3XSxbMTMyLDAuMTQ1XSxbMTQxLDAuMTA0XSxbMTUxLDAuMDYyXSxbMTYzLDAuMDE1XSxbMTczLDBdLFsxODQsMF0sWzE5MiwwXSxbMjA0LDBdLFsyMTQsMF0sWzIyNCwwXSxbMjM1LDBdLFsyNDUsMF0sWzI1NSwwXSxbMjY0LDBdLFsyNzYsMF0sWzI4NiwwXSxbMjk1LDBdLFszMDQsMF0sWzMxNiwwXSxbMzI1LDBdLFszMzcsMF0sWzM0NSwwXSxbMzU2LDBdLFszNjksMF0sWzM3NywwXSxbMzg4LDBdLFszOTcsMF0sWzQxMCwwXSxbNDE4LDBdLFs0MjgsMF0sWzQ0MCwwXSxbNDQ3LDBdLFs0NTksMF0sWzQ2OSwwXSxbNDgwLDBdLFs0OTAsMF0sWzUwMCwwXSxbNTEwLDBdLFs1MjAsMF0sWzUzMSwwXSxbNTM5LDBdLFs1NTEsMF0sWzU2MSwwXSxbNTY5LDBdLFs1ODIsMF0sWzU5MCwwXSxbNjAzLDBdLFs2MTAsMF0sWzYyMiwwXSxbNjMzLDBdLFs2NDMsMF0sWzY1MywwXSxbNjYzLDBdLFs2NzMsMF0sWzY4NCwwXSxbNjk0LDBdLFs3MDQsMF0sWzcxNCwwXSxbNzI1LDBdLFs3MzUsMF0sWzc0NSwwXSxbNzU1LDBdLFs3NjUsMF0sWzc3NCwwXSxbNzg0LDBdLFs3OTQsMF0sWzgwNiwwXSxbODE2LDBdLFs4MjUsMF0sWzgzNSwwXSxbODQ3LDBdLFs4NTUsMF0sWzg2NSwwXSxbODc4LDBdLFs4ODYsMF0sWzg5OCwwXSxbOTA3LDBdLFs5MTcsMF0sWzkyNywwXSxbOTM5LDBdLFs5NDgsMF0sWzk2MSwwXSxbOTY5LDBdLFs5ODEsMF0sWzk5MCwwXSxbMTAwMCwwXSxbMTAxMCwwXSxbMTAyMCwwXSxbMTAzMSwwXSxbMTAzOSwwXSxbMTA1MiwwXSxbMTA2MSwwXSxbMTA3MSwwXSxbMTA4MiwwXSxbMTA5MiwwXSxbMTEwMiwwXSxbMTExMiwwXSxbMTEyNCwwXSxbMTEzMiwwXSxbMTE0MywwXSxbMTE1MywwXSxbMTE2NSwwXSxbMTE3NCwwXSxbMTE4MiwwXSxbMTE5NCwwXSxbMTIwNCwwXSxbMTIxNCwwXSxbMTIyNSwwXSxbMTIzMywwXSxbMTI0NSwwXSxbMTI1NiwwXSxbMTI2NSwwXSxbMTI3NiwwXSxbMTI4NCwwXSxbMTI5NiwwXSxbMTMwNiwwXSxbMTMxNiwwXSxbMTMyNywwXSxbMTMzNSwwXSxbMTM0NiwwXSxbMTM1OCwwXSxbMTM2NywwXSxbMTM3NiwwXSxbMTM4OCwwXSxbMTM5OCwwXSxbMTQwNywwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-955cee158bc49685994f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1243,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Popover reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3137,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:29.032Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzMyLCJ0dXJuZWRBdCI6MC43MzIsInNoYXJlIjowLjEyOSwiZW5kIjoxLCJob2xlIjoxMiwiZnJhbWVzIjpbWzAsMC43MzJdLFs3LDAuNzMyXSxbMTcsMC44MjhdLFsyNywwLjg4N10sWzM4LDAuOTMxXSxbNDgsMC45NTldLFs1OCwwLjk3OV0sWzY4LDAuOTkxXSxbNzksMC45OThdLFs4OSwxXSxbOTgsMV0sWzEwOSwxXSxbMTE5LDFdLFsxMjksMV0sWzEzOCwxXSxbMTUwLDFdLFsxNjAsMV0sWzE2OSwxXSxbMTgxLDFdLFsxOTEsMV0sWzIwMCwxXSxbMjExLDFdLFsyMjEsMV0sWzIzMSwxXSxbMjQyLDFdLFsyNTIsMV0sWzI2MiwxXSxbMjcyLDFdLFsyODIsMV0sWzI5MSwxXSxbMzAyLDFdLFszMTMsMV0sWzMyMiwxXSxbMzMyLDFdLFszNDQsMV0sWzM1MywxXSxbMzYzLDFdLFszNzQsMV0sWzM4MywxXSxbMzk1LDFdLFs0MDUsMV0sWzQxNSwxXSxbNDI0LDFdLFs0MzYsMV0sWzQ0NCwxXSxbNDU2LDFdLFs0NjYsMV0sWzQ3NiwxXSxbNDg1LDFdLFs0OTcsMV0sWzUwNSwxXSxbNTE3LDFdLFs1MjcsMV0sWzUzOCwxXSxbNTQ4LDFdLFs1NTgsMV0sWzU2OCwxXSxbNTc3LDFdLFs1OTAsMV0sWzU5OSwxXSxbNjA5LDFdLFs2MTgsMV0sWzYzMCwxXSxbNjM4LDFdLFs2NTAsMV0sWzY2MCwxXSxbNjcwLDFdLFs2ODAsMV0sWzY5MSwxXSxbNjk5LDFdLFs3MTEsMV0sWzcyMSwxXSxbNzMyLDFdLFs3NDIsMV0sWzc1MiwxXSxbNzYyLDFdLFs3NzIsMV0sWzc4MSwxXSxbNzkzLDFdLFs4MDMsMV0sWzgxMywxXSxbODIzLDFdLFs4MzQsMV0sWzg0NCwxXSxbODU0LDFdLFs4NjQsMV0sWzg3NCwxXSxbODg1LDFdLFs4OTUsMV0sWzkwNSwxXSxbOTE0LDFdLFs5MjUsMV0sWzkzNCwxXSxbOTQ2LDFdLFs5NTYsMV0sWzk2NiwxXSxbOTc1LDFdLFs5ODcsMV0sWzk5NSwxXSxbMTAwNiwxXSxbMTAxOCwxXSxbMTAyNiwxXSxbMTAzOCwxXSxbMTA0NiwxXSxbMTA1NiwxXSxbMTA2NywxXSxbMTA3OCwxXSxbMTA4NywxXSxbMTA5OSwxXSxbMTEwOCwxXSxbMTExNywxXSxbMTEyOCwxXSxbMTEzOSwxXSxbMTE0OCwxXSxbMTE1OSwxXSxbMTE2OCwxXSxbMTE4MSwxXSxbMTE5MSwxXSxbMTIwMCwxXSxbMTIxMSwxXSxbMTIyMSwxXSxbMTIzMiwxXSxbMTI0MiwxXSxbMTI1MiwxXSxbMTI2MiwxXSxbMTI3MiwxXSxbMTI4MywxXSxbMTI5MywxXSxbMTMwMywxXSxbMTMxMywxXSxbMTMyMywxXSxbMTMzMywxXSxbMTM0NCwxXSxbMTM1NCwxXSxbMTM2NCwxXSxbMTM3NCwxXSxbMTM4NSwxXSxbMTM5MywxXSxbMTQwNSwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-657847c4583e7e70d90b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1255,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Toast closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2176,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:32.173Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuMjcyLCJ0dXJuZWRBdCI6MC4zOTMsInNoYXJlIjowLjA3NSwiZW5kIjowLCJob2xlIjoxMywiZnJhbWVzIjpbWzAsMC4yNzJdLFs1LDAuMzEyXSxbMTQsMC4zNl0sWzI2LDAuMzg5XSxbMzYsMC4zOTNdLFs0OCwwLjM3OF0sWzU1LDAuMzZdLFs2OCwwLjMyMV0sWzc3LDAuMjgzXSxbODYsMC4yNTNdLFs5OCwwLjIyMV0sWzEwNiwwLjIwOV0sWzExOSwwLjE4Ml0sWzEyOCwwLjE1NV0sWzEzOSwwLjEyNV0sWzE0OSwwLjA5M10sWzE1OCwwLjA2XSxbMTY5LDAuMDI3XSxbMTc5LDAuMDAzXSxbMTkxLDBdLFsxOTksMF0sWzIxMSwwXSxbMjIwLDBdLFsyMzEsMF0sWzI0MSwwXSxbMjUxLDBdLFsyNjEsMF0sWzI3MCwwXSxbMjgyLDBdLFsyOTIsMF0sWzMwMSwwXSxbMzEyLDBdLFszMjAsMF0sWzMzMiwwXSxbMzQ1LDBdLFszNTIsMF0sWzM2NCwwXSxbMzczLDBdLFszODMsMF0sWzM5NSwwXSxbNDAyLDBdLFs0MTUsMF0sWzQyNCwwXSxbNDM1LDBdLFs0NDUsMF0sWzQ1NCwwXSxbNDY2LDBdLFs0NzUsMF0sWzQ4NiwwXSxbNDk2LDBdLFs1MDYsMF0sWzUxNiwwXSxbNTI2LDBdLFs1MzcsMF0sWzU0NSwwXSxbNTU1LDBdLFs1NjcsMF0sWzU3OCwwXSxbNTg4LDBdLFs1OTcsMF0sWzYwOCwwXSxbNjE4LDBdLFs2MjksMF0sWzYzOSwwXSxbNjQ5LDBdLFs2NTksMF0sWzY2OSwwXSxbNjgwLDBdLFs2ODgsMF0sWzY5OCwwXSxbNzA5LDBdLFs3MTksMF0sWzcyOSwwXSxbNzM5LDBdLFs3NDksMF0sWzc2MCwwXSxbNzcwLDBdLFs3ODIsMF0sWzc5MiwwXSxbODAyLDBdLFs4MTIsMF0sWzgyMSwwXSxbODMyLDBdLFs4NDMsMF0sWzg1MywwXSxbODYzLDBdLFs4NzMsMF0sWzg4NCwwXSxbODk0LDBdLFs5MDQsMF0sWzkxNCwwXSxbOTIzLDBdLFs5MzMsMF0sWzk0NCwwXSxbOTUzLDBdLFs5NjUsMF0sWzk3NCwwXSxbOTg2LDBdLFs5OTYsMF0sWzEwMDQsMF0sWzEwMTYsMF0sWzEwMjYsMF0sWzEwMzYsMF0sWzEwNDcsMF0sWzEwNTUsMF0sWzEwNjgsMF0sWzEwNzgsMF0sWzEwODcsMF0sWzEwOTcsMF0sWzExMDksMF0sWzExMTgsMF0sWzExMjgsMF0sWzExMzksMF0sWzExNDksMF0sWzExNTksMF0sWzExNjksMF0sWzExODAsMF0sWzExODgsMF0sWzEyMDAsMF0sWzEyMTAsMF0sWzEyMjAsMF0sWzEyMzEsMF0sWzEyMzksMF0sWzEyNTEsMF0sWzEyNjEsMF0sWzEyNzIsMF0sWzEyODEsMF0sWzEyOTAsMF0sWzEzMDAsMF0sWzEzMTMsMF0sWzEzMjMsMF0sWzEzMzMsMF0sWzEzNDMsMF0sWzEzNTMsMF0sWzEzNjMsMF0sWzEzNzQsMF0sWzEzODIsMF0sWzEzOTIsMF0sWzE0MDIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1f90820a4901d80d9ae5",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1243,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip closed while it opens turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "it does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1245,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:34.353Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "it does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1245,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-570b77cd0eb8c7875e01",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1243,
+          "column": 9
+        },
+        {
+          "title": "reverse · a Tooltip reopened while it closes turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "it does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1257,
+                    "column": 18
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:34.536Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "it does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1257,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-bdffe5e86ddabba28aeb",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1255,
+          "column": 9
+        },
+        {
+          "title": "reverse · a disclosure reopened while it closes finishes its reopen",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5025,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:34.720Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "reopen",
+                      "contentType": "application/json",
+                      "body": "eyJob2xlIjoxMiwiZW5kIjoxLCJzdGF0ZSI6Im9wZW4iLCJmcmFtZXMiOltbMCwxXSxbNywxXSxbMTksMV0sWzIwLDFdLFsyMiwxXSxbMjgsMV0sWzM4LDAuOTcxXSxbNDgsMC44OTFdLFs1OCwwLjc4NF0sWzY3LDAuNjg2XSxbNzksMC41NjZdLFs4OSwwLjQ3OF0sWzk5LDAuNDAyXSxbMTAwLDAuMzk1XSxbMTA0LDAuMzY4XSxbMTA5LDBdLFsxMjAsMC4wMzVdLFsxMzAsMC4xMTldLFsxMzksMC4yMTZdLFsxNTEsMC4zNDVdLFsxNTksMC40MjVdLFsxNzAsMC41MjFdLFsxODIsMC42MTJdLFsxOTEsMC42N10sWzIwMCwwLjcyMl0sWzIxMiwwLjc4MV0sWzIyMSwwLjgxOV0sWzIzMCwwLjg1M10sWzI0MiwwLjg5MV0sWzI1MiwwLjkxN10sWzI2MywwLjk0Ml0sWzI3MywwLjk2XSxbMjgzLDAuOTc1XSxbMjkyLDAuOTg2XSxbMzAzLDAuOTk2XSxbMzE0LDFdLFszMjIsMV0sWzMzNCwxXSxbMzQ1LDFdLFszNTQsMV0sWzM2MywxXSxbMzc1LDFdLFszODUsMV0sWzM5NSwxXSxbNDA0LDFdLFs0MTYsMV0sWzQyNiwxXSxbNDM2LDFdLFs0NDYsMV0sWzQ1NiwxXSxbNDY3LDFdLFs0NzUsMV0sWzQ4NywxXSxbNDk2LDFdLFs1MDcsMV0sWzUxNiwxXSxbNTI4LDFdLFs1MzcsMV0sWzU0NiwxXSxbNTU5LDFdLFs1NjksMV0sWzU3OCwxXSxbNTg3LDFdLFs1OTgsMV0sWzYxMCwxXSxbNjE4LDFdLFs2MjgsMV0sWzYzOCwxXSxbNjQ5LDFdLFs2NTksMV0sWzY2OSwxXSxbNjgwLDFdLFs2OTIsMV0sWzcwMCwxXSxbNzEwLDFdLFs3MjIsMV0sWzczMywxXSxbNzQxLDFdLFs3NTIsMV0sWzc2MSwxXSxbNzczLDFdLFs3ODMsMV0sWzc5MiwxXSxbODAyLDFdLFs4MTQsMV0sWzgyNCwxXSxbODM0LDFdLFs4NDQsMV0sWzg1NSwxXSxbODY1LDFdLFs4NzMsMV0sWzg4MywxXSxbODk1LDFdLFs5MDQsMV0sWzkxNiwxXSxbOTI1LDFdLFs5MzgsMV0sWzk0NSwxXSxbOTU1LDFdLFs5NjcsMV0sWzk3NiwxXSxbOTg4LDFdLFs5OTYsMV0sWzEwMDksMV0sWzEwMTgsMV0sWzEwMjgsMV0sWzEwMzgsMV0sWzEwNDgsMV0sWzEwNTksMV0sWzEwNjcsMV0sWzEwNzksMV0sWzEwODgsMV0sWzEwOTksMV0sWzExMDksMV0sWzExMTksMV0sWzExMzAsMV0sWzExNDAsMV0sWzExNDksMV0sWzExNjEsMV0sWzExNzAsMV0sWzExODIsMV0sWzExOTAsMV0sWzEyMDAsMV0sWzEyMTIsMV0sWzEyMjIsMV0sWzEyMzAsMV0sWzEyNDIsMV0sWzEyNTMsMV0sWzEyNjMsMV0sWzEyNzMsMV0sWzEyODMsMV0sWzEyOTUsMV0sWzEzMDIsMV0sWzEzMTQsMV0sWzEzMjIsMV0sWzEzMzIsMV0sWzEzNDQsMV0sWzEzNTQsMV0sWzEzNjMsMV0sWzEzNzUsMV0sWzEzODMsMV0sWzEzOTQsMV0sWzE0MDYsMV0sWzE0MTQsMV0sWzE0MjQsMV0sWzE0MzYsMV0sWzE0NDUsMV0sWzE0NTUsMV0sWzE0NjcsMV0sWzE0NzYsMV0sWzE0ODUsMV0sWzE0OTYsMV0sWzE1MDYsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4ada96303872cb18e71d",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1275,
+          "column": 1
+        },
+        {
+          "title": "reverse · a press on a leaving Dialog's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:39.749Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODIzLCJ0dXJuZWRBdCI6MC43NjYsInNoYXJlIjowLjA1NywiZW5kIjoxLCJob2xlIjoxMiwiZnJhbWVzIjpbWzAsMC44MjNdLFsxMiwwLjc2Nl0sWzIwLDAuNzY2XSxbMzIsMC43NzRdLFs0MSwwLjc5N10sWzUxLDAuODE4XSxbNjIsMC44NDNdLFs3MiwwLjg2OF0sWzgxLDAuODldLFs5MywwLjkwN10sWzEwNCwwLjkyNl0sWzExMiwwLjk0MV0sWzEyNCwwLjk1XSxbMTM0LDAuOTYyXSxbMTQzLDAuOTY5XSxbMTU1LDAuOTc1XSxbMTYzLDAuOTgxXSxbMTc1LDAuOTg0XSxbMTgzLDAuOTg4XSxbMTk2LDAuOTldLFsyMDYsMC45OTNdLFsyMTYsMC45OTRdLFsyMjUsMC45OTZdLFsyMzYsMC45OTZdLFsyNDUsMC45OTddLFsyNTcsMC45OThdLFsyNjcsMC45OThdLFsyNzcsMC45OTldLFsyODcsMC45OTldLFsyOTgsMC45OTldLFszMDcsMC45OTldLFszMTksMV0sWzMyOCwxXSxbMzM4LDFdLFszNDksMV0sWzM1OSwxXSxbMzY5LDFdLFszNzksMV0sWzM4OSwxXSxbMzk4LDFdLFs0MTAsMV0sWzQyMCwxXSxbNDI4LDFdLFs0NDAsMV0sWzQ0OSwxXSxbNDYxLDFdLFs0NzEsMV0sWzQ3OSwxXSxbNDkxLDFdLFs1MDIsMV0sWzUxMiwxXSxbNTIxLDFdLFs1MzMsMV0sWzU0MiwxXSxbNTUzLDFdLFs1NjMsMV0sWzU3MywxXSxbNTgzLDFdLFs1OTIsMV0sWzYwNCwxXSxbNjE0LDFdLFs2MjIsMV0sWzYzNCwxXSxbNjQ0LDFdLFs2NTUsMV0sWzY2NSwxXSxbNjc1LDFdLFs2ODUsMV0sWzY5NiwxXSxbNzA2LDFdLFs3MTYsMV0sWzcyNSwxXSxbNzM2LDFdLFs3NDcsMV0sWzc1NSwxXSxbNzY3LDFdLFs3NzUsMV0sWzc4OCwxXSxbNzk4LDFdLFs4MDgsMV0sWzgxNiwxXSxbODI3LDFdLFs4MzksMV0sWzg0OSwxXSxbODU3LDFdLFs4NjcsMV0sWzg3OSwxXSxbODg5LDFdLFs4OTgsMV0sWzkwOSwxXSxbOTIxLDFdLFs5MjksMV0sWzk0MCwxXSxbOTQ5LDFdLFs5NjEsMV0sWzk2OSwxXSxbOTgyLDFdLFs5OTAsMV0sWzEwMDAsMV0sWzEwMTIsMV0sWzEwMjIsMV0sWzEwMzIsMV0sWzEwNDMsMV0sWzEwNTIsMV0sWzEwNjQsMV0sWzEwNzMsMV0sWzEwODMsMV0sWzEwOTMsMV0sWzExMDYsMV0sWzExMTQsMV0sWzExMjQsMV0sWzExMzQsMV0sWzExNDUsMV0sWzExNTUsMV0sWzExNjQsMV0sWzExNzUsMV0sWzExODMsMV0sWzExOTYsMV0sWzEyMDQsMV0sWzEyMTYsMV0sWzEyMjYsMV0sWzEyMzYsMV0sWzEyNDcsMV0sWzEyNTcsMV0sWzEyNjUsMV0sWzEyNzcsMV0sWzEyODYsMV0sWzEyOTgsMV0sWzEzMDgsMV0sWzEzMTgsMV0sWzEzMjgsMV0sWzEzNDAsMV0sWzEzNDksMV0sWzEzNTgsMV0sWzEzNzAsMV0sWzEzNzksMV0sWzEzODgsMV0sWzEzOTksMV0sWzE0MTEsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0fca2e7f9e0189b05c1c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1311,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Sheet's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3249,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:42.989Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuODQ4LCJ0dXJuZWRBdCI6MC44MDMsInNoYXJlIjowLjA0NSwiZW5kIjoxLCJob2xlIjoxMywiZnJhbWVzIjpbWzAsMC44NDhdLFsxMSwwLjgwM10sWzE4LDAuODAzXSxbMzAsMC44MDVdLFs0MSwwLjgxMl0sWzUxLDAuODIxXSxbNjAsMC44MzFdLFs3MCwwLjg0MV0sWzgyLDAuODUyXSxbOTAsMC44NjZdLFsxMDIsMC44NzVdLFsxMTIsMC44ODldLFsxMjEsMC44OTldLFsxMzEsMC45MDldLFsxNDMsMC45MThdLFsxNTMsMC45MjldLFsxNjUsMC45MzddLFsxNzIsMC45NDZdLFsxODUsMC45NV0sWzE5NCwwLjk1OF0sWzIwNCwwLjk2M10sWzIxNCwwLjk2OF0sWzIyNSwwLjk3M10sWzIzNSwwLjk3N10sWzI0NSwwLjk4XSxbMjU1LDAuOTgzXSxbMjY0LDAuOTg2XSxbMjc2LDAuOTg4XSxbMjg1LDAuOTldLFsyOTYsMC45OTJdLFszMDYsMC45OTNdLFszMTUsMC45OTRdLFszMjUsMC45OTVdLFszMzcsMC45OTZdLFszNDcsMC45OTddLFszNTcsMC45OThdLFszNjcsMC45OThdLFszNzcsMC45OTldLFszODgsMC45OTldLFszOTgsMC45OTldLFs0MDgsMV0sWzQxNywxXSxbNDI3LDFdLFs0MzgsMV0sWzQ1MCwxXSxbNDU5LDFdLFs0NjgsMV0sWzQ4MCwxXSxbNDg4LDFdLFs1MDAsMV0sWzUwOSwxXSxbNTIxLDFdLFs1MzEsMV0sWzUzOSwxXSxbNTUyLDFdLFs1NjEsMV0sWzU3MiwxXSxbNTgwLDFdLFs1OTAsMV0sWzYwMiwxXSxbNjExLDFdLFs2MjMsMV0sWzYzMywxXSxbNjQzLDFdLFs2NTEsMV0sWzY2MywxXSxbNjc0LDFdLFs2ODIsMV0sWzY5NCwxXSxbNzAyLDFdLFs3MTQsMV0sWzcyNCwxXSxbNzM2LDFdLFs3NDMsMV0sWzc1MywxXSxbNzY1LDFdLFs3NzQsMV0sWzc4NCwxXSxbNzk1LDFdLFs4MDQsMV0sWzgxNywxXSxbODI1LDFdLFs4MzUsMV0sWzg0NiwxXSxbODU4LDFdLFs4NjgsMV0sWzg3NywxXSxbODg3LDFdLFs4OTcsMV0sWzkwNywxXSxbOTE5LDFdLFs5MjksMV0sWzkzOSwxXSxbOTQ4LDFdLFs5NjAsMV0sWzk3MCwxXSxbOTc4LDFdLFs5ODksMV0sWzEwMDAsMV0sWzEwMTAsMV0sWzEwMjMsMV0sWzEwMzEsMV0sWzEwNDAsMV0sWzEwNTEsMV0sWzEwNjEsMV0sWzEwNzIsMV0sWzEwODIsMV0sWzEwOTIsMV0sWzExMDQsMV0sWzExMTIsMV0sWzExMjMsMV0sWzExMzIsMV0sWzExNDMsMV0sWzExNTIsMV0sWzExNjIsMV0sWzExNzMsMV0sWzExODUsMV0sWzExOTQsMV0sWzEyMDMsMV0sWzEyMTUsMV0sWzEyMjUsMV0sWzEyMzUsMV0sWzEyNDcsMV0sWzEyNTQsMV0sWzEyNjYsMV0sWzEyNzYsMV0sWzEyODYsMV0sWzEyOTYsMV0sWzEzMDYsMV0sWzEzMTcsMV0sWzEzMjcsMV0sWzEzMzcsMV0sWzEzNDUsMV0sWzEzNTcsMV0sWzEzNjgsMV0sWzEzNzcsMV0sWzEzODcsMV0sWzEzOTgsMV0sWzE0MDgsMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1291496db8e3cbc12537",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1311,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on a leaving Select's trigger reopens it from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:46.244Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJhdFR1cm4iOjAuNzg5LCJ0dXJuZWRBdCI6MC43ODksInNoYXJlIjowLjA4OCwiZW5kIjoxLCJob2xlIjoxMywiZnJhbWVzIjpbWzAsMC43ODldLFsxMSwwLjc5NF0sWzIxLDAuODMzXSxbMzEsMC44ODhdLFs0MSwwLjkzOF0sWzUwLDAuOTc1XSxbNjEsMV0sWzcyLDFdLFs4MiwxXSxbOTIsMV0sWzEwMywxXSxbMTExLDFdLFsxMjEsMV0sWzEzNCwxXSxbMTQzLDFdLFsxNTQsMV0sWzE2NCwxXSxbMTc0LDFdLFsxODYsMV0sWzE5NCwxXSxbMjAzLDFdLFsyMTUsMV0sWzIyNCwxXSxbMjM1LDFdLFsyNDUsMV0sWzI1NiwxXSxbMjY1LDFdLFsyNzcsMV0sWzI4NSwxXSxbMjk2LDFdLFszMDcsMV0sWzMxNywxXSxbMzI3LDFdLFszMzcsMV0sWzM0NiwxXSxbMzU2LDFdLFszNjksMV0sWzM3OCwxXSxbMzg3LDFdLFszOTksMV0sWzQwOCwxXSxbNDE4LDFdLFs0MjcsMV0sWzQzOCwxXSxbNDQ5LDFdLFs0NTksMV0sWzQ3MiwxXSxbNDc4LDFdLFs0OTEsMV0sWzQ5OSwxXSxbNTExLDFdLFs1MTksMV0sWzUyOSwxXSxbNTQxLDFdLFs1NTAsMV0sWzU2MCwxXSxbNTcxLDFdLFs1ODAsMV0sWzU5MCwxXSxbNjAzLDFdLFs2MTMsMV0sWzYyMSwxXSxbNjM0LDFdLFs2NDIsMV0sWzY1NCwxXSxbNjYzLDFdLFs2NzIsMV0sWzY4MywxXSxbNjk1LDFdLFs3MDQsMV0sWzcxMywxXSxbNzI1LDFdLFs3MzUsMV0sWzc0NCwxXSxbNzU0LDFdLFs3NjQsMV0sWzc3NiwxXSxbNzg3LDFdLFs3OTcsMV0sWzgwNSwxXSxbODE3LDFdLFs4MjcsMV0sWzgzNSwxXSxbODQ2LDFdLFs4NTgsMV0sWzg2OCwxXSxbODc5LDFdLFs4ODYsMV0sWzg5NywxXSxbOTA5LDFdLFs5MTgsMV0sWzkzMCwxXSxbOTM5LDFdLFs5NDksMV0sWzk1OCwxXSxbOTcwLDFdLFs5NzksMV0sWzk5MCwxXSxbMTAwMSwxXSxbMTAxMSwxXSxbMTAyMSwxXSxbMTAzMCwxXSxbMTA0MiwxXSxbMTA1MSwxXSxbMTA2MSwxXSxbMTA3MywxXSxbMTA4MiwxXSxbMTA5MSwxXSxbMTEwMywxXSxbMTExMywxXSxbMTEyNSwxXSxbMTEzMywxXSxbMTE0MiwxXSxbMTE1MywxXSxbMTE2NCwxXSxbMTE3NCwxXSxbMTE4NCwxXSxbMTE5MywxXSxbMTIwMywxXSxbMTIxNSwxXSxbMTIyMywxXSxbMTIzNiwxXSxbMTI0NCwxXSxbMTI1NiwxXSxbMTI2NiwxXSxbMTI3NiwxXSxbMTI4NCwxXSxbMTI5NywxXSxbMTMwNSwxXSxbMTMxOCwxXSxbMTMyNiwxXSxbMTMzNiwxXSxbMTM0NywxXSxbMTM1NywxXSxbMTM2OCwxXSxbMTM4MCwxXSxbMTM4NywxXSxbMTM5OCwxXSxbMTQwOSwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b5142036c729ee597d39",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1311,
+          "column": 5
+        },
+        {
+          "title": "reverse · a press on the page while a sheet leaves reaches the page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2462,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:49.495Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-adcf8f36d338da800a7f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1335,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint keeps its size as it comes and goes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2287,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:51.961Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "size",
+                      "contentType": "application/json",
+                      "body": "eyJlbnRlciI6eyJmcmFtZXMiOjg5LCJzY2FsZSI6MCwiYm94IjowLCJmaWx0ZXJzIjpbXSwiZmlyc3QiOltbMTIsMCwiMSIsIm5vbmUiLDU0LjgsMzYuMl0sWzE4LDAuMDQzLCIxIiwibm9uZSIsNTQuOCwzNi4yXSxbMjksMC4xMTUsIjEiLCJub25lIiw1NC44LDM2LjJdLFszOSwwLjE5NiwiMSIsIm5vbmUiLDU0LjgsMzYuMl0sWzQ4LDAuMjc1LCIxIiwibm9uZSIsNTQuOCwzNi4yXSxbNTksMC4zNzcsIjEiLCJub25lIiw1NC44LDM2LjJdXX0sImV4aXQiOnsiZnJhbWVzIjoxMCwic2NhbGUiOjAsImJveCI6MCwiZmlsdGVycyI6W10sImZpcnN0IjpbWzExLDEsIjEiLCJub25lIiw1NC44LDM2LjJdLFsyMCwwLjkyMywiMSIsIm5vbmUiLDU0LjgsMzYuMl0sWzMyLDAuODA5LCIxIiwibm9uZSIsNTQuOCwzNi4yXSxbNDIsMC43MTQsIjEiLCJub25lIiw1NC44LDM2LjJdLFs1MiwwLjYwMiwiMSIsIm5vbmUiLDU0LjgsMzYuMl0sWzYyLDAuNDg5LCIxIiwibm9uZSIsNTQuOCwzNi4yXV19LCJmaXJzdE9wIjowLCJiZXR3ZWVuIjoxMSwiZ29uZSI6dHJ1ZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a5fae258b56e8615d5c8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1423,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a Tooltip enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1457,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:54.252Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1457,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-731fbf0be8062ae58d70",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1456,
+          "column": 1
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, incoming",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1473,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:54.434Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1473,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9f92f05f39612fb37b89",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1472,
+          "column": 5
+        },
+        {
+          "title": "tooltip · a hint handed to its neighbour fades, outgoing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1473,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 183,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:54.616Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1473,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-46e6cfecf1f8d1bcf741",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1472,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer enters on a tween",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3821,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:54.804Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "enter",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MCwiYmV0d2VlbiI6MTgsInNoYXJlIjowLjE2NSwiZW5kIjoxLCJmcmFtZXMiOltbLTMsMF0sWzUsMF0sWzE3LDBdLFsxOCwwXSxbMjEsMF0sWzI5LDBdLFszNiwwLjA4NV0sWzQ2LDAuMTY5XSxbNTUsMC4yMjldLFs2NSwwLjMwMl0sWzc3LDAuMzg3XSxbODYsMC40NDldLFs5NywwLjUyOV0sWzEwOSwwLjYwM10sWzExOCwwLjY0OV0sWzEyOSwwLjcxM10sWzEzOCwwLjc1N10sWzE0OCwwLjc5Nl0sWzE2MCwwLjg0NF0sWzE2OCwwLjg3Ml0sWzE3OSwwLjkwNV0sWzE4OSwwLjkzNF0sWzE5OSwwLjk1NV0sWzIwOCwwLjk2OV0sWzIyMCwwLjk4NV0sWzIzMCwwLjk5NV0sWzI0MCwxXSxbMjUxLDFdLFsyNjEsMV0sWzI3MSwxXSxbMjgxLDFdLFsyOTEsMV0sWzMwMCwxXSxbMzEyLDFdLFszMjIsMV0sWzMzMiwxXSxbMzQyLDFdLFszNTMsMV0sWzM2NSwxXSxbMzczLDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-aa125461fd226f575ed4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1566,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by exit",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4800,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:51:58.629Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTIsInNoYXJlIjowLjE3NiwiZW5kIjowLCJmcmFtZXMiOltbLTIsMV0sWzksMV0sWzIxLDFdLFsyMiwxXSxbMjUsMV0sWzMyLDFdLFs0MCwwLjkzNF0sWzQ4LDAuODU5XSxbNjAsMC43MjldLFs2OCwwLjY0OF0sWzgwLDAuNTI4XSxbOTEsMC40MzJdLFsxMDEsMC4zNDRdLFsxMTEsMC4yNTRdLFsxMjEsMC4xODJdLFsxMzIsMC4xMTldLFsxNDIsMC4wNjVdLFsxNTIsMC4wMjFdLFsxNjAsMF0sWzE3MiwwXSxbMTgzLDBdLFsxOTMsMF0sWzIwMywwXSxbMjEzLDBdLFsyMjIsMF0sWzIzNCwwXSxbMjQ0LDBdLFsyNTQsMF0sWzI2NSwwXSxbMjczLDBdLFsyODUsMF0sWzI5NSwwXSxbMzA1LDBdLFszMTUsMF0sWzMyOCwwXSxbMzM2LDBdLFszNDYsMF0sWzM1NSwwXSxbMzY1LDBdLFszNzcsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-323db2a3caf09095879e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1581,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4841,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:03.434Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTEsInNoYXJlIjowLjE3NywiZW5kIjowLCJmcmFtZXMiOltbLTIsMV0sWzUsMV0sWzE0LDAuOTI1XSxbMjMsMC44NF0sWzM1LDAuNzE5XSxbNDUsMC42MTddLFs1MywwLjUyOF0sWzY2LDAuNDE0XSxbNzQsMC4zNDRdLFs4NiwwLjI0N10sWzk0LDAuMTgyXSxbMTA2LDAuMTA4XSxbMTE3LDAuMDU2XSxbMTI2LDAuMDE3XSxbMTM1LDBdLFsxNDcsMF0sWzE1NiwwXSxbMTY4LDBdLFsxNzcsMF0sWzE4NywwXSxbMTk2LDBdLFsyMDksMF0sWzIxNywwXSxbMjI5LDBdLFsyMzksMF0sWzI0OSwwXSxbMjYwLDBdLFsyNjgsMF0sWzI4MCwwXSxbMjg5LDBdLFszMDEsMF0sWzMwOSwwXSxbMzIxLDBdLFszMzEsMF0sWzM0MCwwXSxbMzUyLDBdLFszNjIsMF0sWzM3MiwwXSxbMzgyLDBdLFszOTIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-340252a4171a45534f51",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1581,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer leaves on a tween by open",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4726,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:08.280Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MSwiYmV0d2VlbiI6MTEsInNoYXJlIjowLjE2OSwiZW5kIjowLCJmcmFtZXMiOltbLTIsMV0sWzUsMV0sWzEzLDAuOTM0XSxbMjQsMC44M10sWzM0LDAuNzI5XSxbNDQsMC42MjddLFs1NCwwLjUyOF0sWzY0LDAuNDMyXSxbNzMsMC4zNDRdLFs4NSwwLjI1NF0sWzk1LDAuMTgyXSxbMTA1LDAuMTEzXSxbMTE1LDAuMDZdLFsxMjYsMC4wMTddLFsxMzUsMF0sWzE0NywwXSxbMTU2LDBdLFsxNjYsMF0sWzE3OCwwXSxbMTg2LDBdLFsxOTgsMF0sWzIwNiwwXSxbMjE4LDBdLFsyMjcsMF0sWzIzOCwwXSxbMjQ4LDBdLFsyNTgsMF0sWzI2OSwwXSxbMjc5LDBdLFsyODksMF0sWzI5OSwwXSxbMzA5LDBdLFszMjAsMF0sWzMyOSwwXSxbMzQwLDBdLFszNDksMF0sWzM2MCwwXSxbMzcxLDBdLFszODEsMF0sWzM5MSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3de0f464a19c340fdbce",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1581,
+          "column": 5
+        },
+        {
+          "title": "expand · an ExpandableContainer closed while it enters turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3903,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:13.010Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MC40MDgsImJldHdlZW4iOjgsInNoYXJlIjowLjExMywiZW5kIjowLCJmcmFtZXMiOltbLTExLDAuNDA4XSxbNSwwLjQwOF0sWzEwLDAuMzgxXSxbMjAsMC4zMTVdLFsyOSwwLjI1Ml0sWzQxLDAuMTczXSxbNTAsMC4xMTZdLFs2MSwwLjA2NV0sWzcxLDAuMDJdLFs3OSwwXSxbOTEsMF0sWzEwMSwwXSxbMTEyLDBdLFsxMjEsMF0sWzEzMiwwXSxbMTQyLDBdLFsxNTIsMF0sWzE2MywwXSxbMTczLDBdLFsxODIsMF0sWzE5NCwwXSxbMjA0LDBdLFsyMTQsMF0sWzIyNCwwXSxbMjM0LDBdLFsyNDQsMF0sWzI1NCwwXSxbMjY1LDBdLFsyNzUsMF0sWzI4NSwwXSxbMjk1LDBdLFszMDYsMF0sWzMxNiwwXSxbMzI2LDBdLFszMzgsMF0sWzM0NiwwXSxbMzU3LDBdLFszNjYsMF0sWzM3OCwwXSxbMzg1LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-83da110c4e0921f77a46",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1604,
+          "column": 1
+        },
+        {
+          "title": "expand · an ExpandableContainer reopened while it leaves turns from where it is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4851,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:16.916Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "turn",
+                      "contentType": "application/json",
+                      "body": "eyJ0b3AiOjEsImF0VHVybiI6MC42MDcsImJldHdlZW4iOjE2LCJzaGFyZSI6MC4xOSwiZW5kIjoxLCJmcmFtZXMiOltbLTgsMC42MDddLFsyLDAuNTA4XSxbMTIsMC40MTRdLFsyMSwwLjMzNV0sWzI1LDAuMzAyXSxbMzIsMC4zMDJdLFs0MywwLjQzMl0sWzUxLDAuNTE4XSxbNjQsMC42MjRdLFs3MywwLjcwMl0sWzgyLDAuNzU4XSxbOTQsMC44MjldLFsxMDQsMC44NzhdLFsxMTIsMC45MTRdLFsxMjMsMC45NDhdLFsxMzUsMC45NzRdLFsxNDQsMC45ODhdLFsxNTMsMC45OTddLFsxNjMsMV0sWzE3MywxXSxbMTg1LDFdLFsxOTYsMV0sWzIwNiwxXSxbMjE1LDFdLFsyMjQsMV0sWzIzNywxXSxbMjQ3LDFdLFsyNTcsMV0sWzI2NywxXSxbMjc3LDFdLFsyODgsMV0sWzI5NiwxXSxbMzA4LDFdLFszMTgsMV0sWzMyOCwxXSxbMzM4LDFdLFszNTAsMV0sWzM1OSwxXSxbMzY5LDFdLFszNzksMV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-22fd1b93697a9d790b8e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1621,
+          "column": 1
+        },
+        {
+          "title": "expand · Escape is live from the entrance's first frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1615,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:21.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b4a2698e689940887ef8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1637,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2912,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:23.391Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMDEsImtpbmQiOiJkaWFsb2ciLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MTkwLCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e88245f17d308b457294",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Dialog closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:26.307Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4e0edfbdc484f10858bd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2864,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:28.920Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNDEsImtpbmQiOiJzaGVldCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyMzAsImVtaXR0ZWQiOjF9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3ec455db40592d6ffe8c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Sheet closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:31.787Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fba64986edacb0d3bd0c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2878,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:34.436Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMzMsImtpbmQiOiJwb3BvdmVyIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjIyMCwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e47a23b0555b74793a69",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2621,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:37.318Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-708f70a86c7f6b76f1f4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2857,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:39.942Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyMzEsImtpbmQiOiJtZW51IiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwibGFzdFNlZW4iOjIxOSwiZW1pdHRlZCI6MX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b46e5e88ccc16f5423d7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a DropdownMenu closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2628,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:42.804Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-53f1eaa6051961d0c947",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2908,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:45.435Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNDMsImtpbmQiOiJzZWxlY3QiLCJidWJibGVzIjp0cnVlLCJjb21wb3NlZCI6dHJ1ZX1dLCJsYXN0U2VlbiI6MjMxLCJlbWl0dGVkIjoxfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-477d06bdf568503ff4a6",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Select closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2664,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:48.347Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-66987d6de2828d532275",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1698,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 192,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:51.018Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1698,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a5db3b93244073676fda",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Tooltip closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a Tooltip does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1727,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:51.213Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a Tooltip does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1727,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-aef387341b289a69036f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast says once that its leave has finished, after its last seen frame",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2914,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:51.391Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJldmVudHMiOlt7ImF0IjoyNTQsImtpbmQiOiJ0b2FzdCIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImxhc3RTZWVuIjoyNDUsImVtaXR0ZWQiOm51bGx9"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-80a69d64238a6d766bd0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1696,
+          "column": 5
+        },
+        {
+          "title": "leave · a Toast closed and reopened mid-exit says nothing",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a dismissed toast is not reopened",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1728,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 178,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:54.309Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a dismissed toast is not reopened",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1728,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1700389852d5dcedd104",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1725,
+          "column": 5
+        },
+        {
+          "title": "leave · a Popover inside a shadow root says so to its host",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3531,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:54.490Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMzgyLCJraW5kIjoicG9wb3ZlciIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImhvc3QiOlt7ImF0IjoyMzgyLCJraW5kIjoicG9wb3ZlciIsImJ1YmJsZXMiOnRydWUsImNvbXBvc2VkIjp0cnVlfV0sImVtaXRzIjp7Imwtc2hhZG93IjoxfSwic2VlbkF0IjoyMzcwLCJtb3VudGVkIjpmYWxzZX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9b9a96df2ec99501a18a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1800,
+          "column": 1
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by escape",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1825,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 179,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:58.026Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1825,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c98cb90e23dbeee907da",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1824,
+          "column": 5
+        },
+        {
+          "title": "leave · a ContextMenu says once that its leave has finished, by pick",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1825,
+                    "column": 14
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:58.208Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a ContextMenu opens on a long press, which Playwright's touchscreen cannot hold",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1825,
+                        "column": 14
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8138146739f19a6450ad",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1824,
+          "column": 5
+        },
+        {
+          "title": "leave · a hover card says once that its leave has finished",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "skip",
+                  "description": "a hover card does not open on touch",
+                  "location": {
+                    "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                    "line": 1843,
+                    "column": 10
+                  }
+                }
+              ],
+              "expectedStatus": "skipped",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "skipped",
+                  "duration": 177,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:58.385Z",
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a hover card does not open on touch",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/.glass-release-1140/tests-visual/release-11-1-1.spec.ts",
+                        "line": 1843,
+                        "column": 10
+                      }
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "skipped"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-061d752937c708e63d47",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1842,
+          "column": 1
+        },
+        {
+          "title": "leave · a Dialog unmounted mid-exit says so once, at the unmount",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-phone",
+              "projectName": "webkit-phone",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3188,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:52:58.566Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "leave",
+                      "contentType": "application/json",
+                      "body": "eyJ3aW5kb3ciOlt7ImF0IjoyMjA0LCJraW5kIjoiZGlhbG9nIiwiYnViYmxlcyI6dHJ1ZSwiY29tcG9zZWQiOnRydWV9XSwiaG9zdCI6W10sImVtaXRzIjp7ImRpYWxvZyI6MX0sImN1dCI6MjIwM30="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-263b3bc51b0955aba18b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 1860,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:51:13.731Z",
+    "duration": 108072.459,
+    "expected": 33,
+    "skipped": 11,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
