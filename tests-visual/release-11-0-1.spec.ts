@@ -78,6 +78,7 @@ const ROOT = ".witness-dock";
 
 test.describe("o1 the wide label seat", () => {
     test("o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse", async ({ page }, info) => {
+        await pill(page);
         await open(page, "scene=focus");
         const seat = page.locator("[data-witness='wide']");
         await seat.hover();
@@ -90,6 +91,7 @@ test.describe("o1 the wide label seat", () => {
     });
 
     test("o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule", async ({ page }, info) => {
+        await pill(page);
         await open(page, "scene=figure&collapse=open");
         const seat = page.locator("[data-witness='wide']");
         const rest = await corners(page, "[data-witness='wide']");
