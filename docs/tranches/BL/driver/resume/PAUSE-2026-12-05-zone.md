@@ -627,3 +627,11 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - about 98 plants' WebKit legs never ran;
   - the queue stopped when the Mac slept at 18:59.
   **The thirteenth rulings launched** (`dock-rulings-13.js`, `wf_2137679e-86d`, task `wo89w1dy4`; generator `driver/tools/gen_rulings13.py`).
+- **2026-12-20 22:06, the thirteenth rulings closed** (RU-381 to RU-431, two fold rounds). **ORCH-LINES-13 answers their asks:**
+  - `:683` and `:732` leave the 11.4.1 booking;
+  - the names bound stays fewer than 80, so the fourteenth build takes one name out;
+  - GPU and ANGLE flags go on every Chromium reader of the default headless shell;
+  - the strips go to the owner when shot;
+  - gaggle's theme button is noted;
+  - a sleep voids readings, and nothing holds power (RU-403; a first draft's caffeinate line was struck against the owner's power rule).
+  **The fourteenth pass launched** (`dock-pass-14.js`, `wf_61b92e32-da9`, task `wt5gctrhm`; generator `driver/tools/gen_pass14.py`).

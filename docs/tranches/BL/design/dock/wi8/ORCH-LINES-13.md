@@ -1,0 +1,10 @@
+# The orchestrator's answers to RULINGS-13 (2026-12-20 22:05)
+
+RULINGS-13.md, "Asked of the orchestrator", after fold 13's two rounds:
+
+1. **The 11.4.1 booking** (RU-410): `release-10-1-5.spec.ts:683` and `:732` leave it (`audit/INBOUND.md`, amended); the dock-redesign minor carries their cure. `:545` and `:591` stay booked for 11.4.1.
+2. **The names bound stays "fewer than 80"** (RU-398; ORCH-LINES-10 item 1, ORCH-LINES-11 item 7). The thirteenth pass's "80 or under" was a slip, not a restatement. By RU-63's method the tip is 80 with `data-capsule` counted, so the names line is RED by one. The fourteenth build takes one name out, the one the rulings judge least used by a site, or folds two into one. If none can go without dropping a site's use, the line goes to the owner with question 26 rather than the bound moving.
+3. **The flags on the headless shell: confirmed** (RU-381). The machine law makes full Chrome for Testing and branded Chrome the exceptions, needing a named witness; it says nothing against GPU and ANGLE flags on the default headless shell. Every Chromium reader and strip of the fourteenth runs with the flags part H used. A reading taken without them is printed as no-blur and never judges a colour, a contrast or a blur.
+4. **The owner's strips** (RU-416, amended): confirmed. When the fourteenth's strips are shot, the orchestrator sends him q29 with its first frames named, q23 beside q21, and q24 beside q23zpair. Questions 23, 24 and 29 go again, and question 21 goes as a notice. The message says that the measure's strips of 20 December drew no blur, and that the strips of 19 December (part H's) did.
+5. **gaggle's theme button** (C13-1): noted. Nothing goes out of this branch until S keys BM-1's colour to glass's own toggle (RU-393). gaggle's step-10 letter names its own sun and moon only if a cut build ever carried the rule.
+6. **The Mac sleeping: RU-403 confirmed.** A reading banked across a sleep (by `pmset -g log`) is void and is taken again. Nothing holds power: no `caffeinate` and no sleep hold, by the owner's rule of 2026-11-20 that the battery and power never gate a run.
