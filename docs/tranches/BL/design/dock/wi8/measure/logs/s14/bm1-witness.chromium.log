@@ -1,0 +1,81 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts (100 tests | 6 failed) 215725ms
+     × what reads a token on a tap turn from light reads the new theme's 1521ms
+     × what reads a token on a tap turn from dark reads the new theme's 1520ms
+     × what reads a token on a system turn from light reads the new theme's 1520ms
+     × what reads a token on a system turn from dark reads the new theme's 1534ms
+     × what reads a token on a stored turn from light reads the new theme's 1535ms
+     × what reads a token on a stored turn from dark reads the new theme's 1527ms
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a tap turn from light reads the new theme's
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a system turn from light reads the new theme's
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a stored turn from light reads the new theme's
+AssertionError: {"reads":[{"by":"watch","colour":"oklch(0.49 0.109 78.2)","isDark":true,"dark":true,"scheme":"dark"},{"by":"field","colour":"oklch(0.813 0.109 78.2)","isDark":true,"dark":true,"scheme":"dark"},{"by":"sync","colour":"oklch(0.49 0.109 78.2)","isDark":true,"dark":true,"scheme":"dark"}],"now":"oklch(0.49 0.109 78.2)"}: expected { by: 'field', …(4) } to deeply equal { by: 'field', …(4) }
+
+- Expected
++ Received
+
+  {
+    "by": "field",
+-   "colour": "oklch(0.49 0.109 78.2)",
++   "colour": "oklch(0.813 0.109 78.2)",
+    "dark": true,
+    "isDark": true,
+    "scheme": "dark",
+  }
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:1645:36
+    1643|                 ]);
+    1644|                 for (const x of r.reads)
+    1645|                     expect(x, why).toEqual({
+       |                                    ^
+    1646|                         by: x.by,
+    1647|                         colour: r.now,
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:164:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:1611:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a tap turn from dark reads the new theme's
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a system turn from dark reads the new theme's
+ FAIL  tests/components/dark-mode-toggle/theme-turn.browser.test.ts > the page stays live through the turn > what reads a token on a stored turn from dark reads the new theme's
+AssertionError: {"reads":[{"by":"watch","colour":"oklch(0.49 0.124 69.6)","isDark":false,"dark":false,"scheme":"light"},{"by":"field","colour":"oklch(0.53 0.124 69.6)","isDark":false,"dark":false,"scheme":"light"},{"by":"sync","colour":"oklch(0.49 0.124 69.6)","isDark":false,"dark":false,"scheme":"light"}],"now":"oklch(0.49 0.124 69.6)"}: expected { by: 'field', …(4) } to deeply equal { by: 'field', …(4) }
+
+- Expected
++ Received
+
+  {
+    "by": "field",
+-   "colour": "oklch(0.49 0.124 69.6)",
++   "colour": "oklch(0.53 0.124 69.6)",
+    "dark": false,
+    "isDark": false,
+    "scheme": "light",
+  }
+
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:1645:36
+    1643|                 ]);
+    1644|                 for (const x of r.reads)
+    1645|                     expect(x, why).toEqual({
+       |                                    ^
+    1646|                         by: x.by,
+    1647|                         colour: r.now,
+ ❯ onPage tests/components/dark-mode-toggle/theme-turn.browser.test.ts:164:9
+ ❯ tests/components/dark-mode-toggle/theme-turn.browser.test.ts:1611:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  6 failed | 118 passed (124)
+   Start at  04:17:42
+   Duration  272.02s (transform 82ms, setup 135ms, import 456ms, tests 269.85s, environment 644ms)
+

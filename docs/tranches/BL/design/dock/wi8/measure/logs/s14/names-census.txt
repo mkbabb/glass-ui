@@ -1,0 +1,157 @@
+== atlas u/r12-drawer-atlas (94eaffc6 2026-12-21)
+u/r12-drawer-atlas:src/charts/frame/PlateDock.vue:439:            :collapsed-label="`Tools for ${title}`"
+u/r12-drawer-atlas:src/charts/frame/PlateReadingDock.vue:67:            :collapsed-label="`Download and share ${title}`"
+u/r12-drawer-atlas:src/design/tokens/elevation.css:38:.glass-dock[data-backdrop-mode="static"] {
+u/r12-drawer-atlas:tests/browser/design/tokens/elevation.dock-paper.browser.spec.ts:78:                    ? { backdropMode: "static", shape: "pill", collapse: "closed", expandOn: "press", collapsedLa
+u/r12-drawer-atlas:tests/browser/design/tokens/elevation.dock-paper.browser.spec.ts:86:    const dock = host.querySelector<HTMLElement>(".glass-dock[data-backdrop-mode='static']")!;
+u/r12-drawer-atlas:tests/component/editorial/story-card-backdrop.spec.ts:25:    it("renders the glass plate with data-backdrop-mode=static", async () => {
+u/r12-drawer-atlas:tests/component/editorial/story-card-backdrop.spec.ts:31:        expect(html).toMatch(/<article[^>]*data-backdrop-mode="static"/);
+u/r12-drawer-atlas:tests/unit/laws/glass-contract.spec.ts:69:    // expandOn, anchor, collapsedLabel from glass lane G1, branch u/b7-glass-shape a88999b6b). Each is
+== sci-report u/eddiediff-readers (959e3690f 2026-12-21)
+u/eddiediff-readers:dashboards/svf/tool/aside/YearChart.vue:280:                :collapsed-label="CHART_DOCK.name"
+u/eddiediff-readers:dashboards/svf/tool/aside/map/ToolMap.vue:795:                :collapsed-label="MAP_DOCK.name"
+u/eddiediff-readers:tests/unit/home/headline-tile-card.spec.ts:49:            expect(t.attributes("data-backdrop-mode"), slug).toBe("static");
+== Home Assistant apx/rooms (bec431565 2026-12-21)
+apx/rooms:frontend/src/tiles/chip.ts:9: * (`data-backdrop-mode="static"`): a page of them samples no backdrop. The swap to the real part
+apx/rooms:frontend/src/tiles/chip.ts:39:        "data-backdrop-mode": "static",
+apx/rooms:frontend/src/tiles/shell_dock.ts:292:                            collapsedLabel: named(foldedName(), alert.value),
+apx/rooms:tests/frontend/e2e/witness/r13/board/u2_marks.ts:16: * Every part is static: `data-backdrop-mode="static"` withholds the capsule register's lens by the
+apx/rooms:tests/frontend/unit/r13/shell.test.ts:160:        // Folded, the summary is the disclosure, named by `collapsedLabel` with what is not working.
+apx/rooms:tests/frontend/unit/r17/dock_hold.test.ts:92:        const face = d.faces().querySelector("button") ?? d.faces();
+apx/rooms:tests/frontend/unit/r17/dock_hold.test.ts:107:        const face = (d.faces().querySelector("button") ?? d.faces()) as HTMLElement;
+apx/rooms:tests/frontend/unit/r17/dock_hold.test.ts:211:        await d.move(d.faces(), 600, 20);
+apx/rooms:tests/frontend/unit/r17/dock_hold.test.ts:212:        await d.move(d.faces(), 640, 20);
+apx/rooms:www/glass/chunks/card-BI5SELW8.ppUy4TOg.js:34:			"data-backdrop-mode": t.backdropMode === "static" ? "static" : void 0,
+apx/rooms:www/glass/chunks/card-BI5SELW8.ppUy4TOg.js:43:			"data-backdrop-mode",
+apx/rooms:www/glass/chunks/card-CvQzoHSd.CCOaVUUz.js:34:			"data-backdrop-mode": t.backdropMode === "static" ? "static" : void 0,
+apx/rooms:www/glass/chunks/card-CvQzoHSd.CCOaVUUz.js:43:			"data-backdrop-mode",
+apx/rooms:www/glass/chunks/card-CvQzoHSd.CLSUULMh.js:34:			"data-backdrop-mode": t.backdropMode === "static" ? "static" : void 0,
+apx/rooms:www/glass/chunks/card-CvQzoHSd.CLSUULMh.js:43:			"data-backdrop-mode",
+apx/rooms:www/glass/chunks/controls.BZEc8HEj.js:2230:		} }), { sheet: h, layer: g } = u(() => p?.open.value ?? !1, () => p?.modal.value ?? !1), _ = H(() => h.value && "data-glass-dock-portal" in m.por
+apx/rooms:www/glass/chunks/controls.CyatP6M0.js:2244:		} }), { sheet: f, layer: p } = w(() => u?.open.value ?? !1, () => u?.modal.value ?? !1), m = z(() => f.value && "data-glass-dock-portal" in d.por
+apx/rooms:www/glass/chunks/controls.DdKHrktG.js:2230:		} }), { sheet: m, layer: h } = t(() => f?.open.value ?? !1, () => f?.modal.value ?? !1), g = z(() => m.value && "data-glass-dock-portal" in p.por
+apx/rooms:www/glass/chunks/engine_status.CzNLWKcS.js:9776:		"data-backdrop-mode": "static",
+apx/rooms:www/glass/chunks/engine_status.D68qmo2D.js:9790:		"data-backdrop-mode": "static",
+apx/rooms:www/glass/chunks/sheet_plan.-OvuellN.js:8713:		"data-backdrop-mode": "static",
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:239:	return n ? !t || n.getAttribute("data-glass-dock-owner") === t : !1;
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:243:		for (let t of e.composedPath()) if (t instanceof Element && t.hasAttribute("data-glass-dock-portal")) return t;
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:246:	return e instanceof Element ? e.closest("[data-glass-dock-portal]") : null;
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:577:	let { collapseDelay: t, rootEl: n, alwaysExpanded: r = !1, expandOn: i = "hover", hoverIntent: a = 60, initialExpanded: o = !1, isTransitioning: 
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:699:	}, Se = () => !!c && !!globalThis.document?.querySelector(`[data-glass-dock-owner="${c}"]:not([data-reveal=tooltip])`);
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:845:		graspHeld: b,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2159:	"data-backdrop-mode",
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2200:		collapsedLabel: { default: "Expand dock" },
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2302:		let te = A(!1), ne = `glass-dock-${F()}`, { expanded: re, isPinned: ie, isHeld: q, graspHeld: J, onMouseEnter: ae, onMouseLeave: Y, onFocusIn: 
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2308:			isTransitioning: te,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2386:			if (!(n && (d.value?.contains(n) || m.value?.contains(n)) || n?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") === n
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2409:			graspHeld: J,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2410:			isTransitioning: te,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2430:			"data-backdrop-mode": n.backdropMode,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:2497:						"aria-label": be() ? n.collapsedLabel : void 0,
+apx/rooms:www/glass/chunks/shell_dock.CGrJeOlM.js:3346:				collapsedLabel: Br(F(), m.value),
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:226:	return n ? !t || n.getAttribute("data-glass-dock-owner") === t : !1;
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:230:		for (let t of e.composedPath()) if (t instanceof Element && t.hasAttribute("data-glass-dock-portal")) return t;
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:233:	return e instanceof Element ? e.closest("[data-glass-dock-portal]") : null;
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:560:	let { collapseDelay: t, rootEl: n, alwaysExpanded: i = !1, expandOn: a = "hover", hoverIntent: o = 60, initialExpanded: s = !1, isTransitioning: 
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:703:	}, ke = () => !!l && !!globalThis.document?.querySelector(`[data-glass-dock-owner="${l}"]:not([data-reveal=tooltip])`);
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:849:		graspHeld: x,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2351:	"data-backdrop-mode",
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2392:		collapsedLabel: { default: "Expand dock" },
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2494:		let ne = E(!1), J = `glass-dock-${j()}`, { expanded: Y, isPinned: re, isHeld: ie, graspHeld: X, onMouseEnter: ae, onMouseLeave: oe, onFocusIn: 
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2500:			isTransitioning: ne,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2578:			if (!(n && (v.value?.contains(n) || C.value?.contains(n)) || n?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") === J
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2601:			graspHeld: X,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2602:			isTransitioning: ne,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2622:			"data-backdrop-mode": n.backdropMode,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:2689:						"aria-label": xe() ? n.collapsedLabel : void 0,
+apx/rooms:www/glass/chunks/shell_dock.CL_HUzqT.js:3517:				collapsedLabel: Gr(N(), g.value),
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:239:	return n ? !t || n.getAttribute("data-glass-dock-owner") === t : !1;
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:243:		for (let t of e.composedPath()) if (t instanceof Element && t.hasAttribute("data-glass-dock-portal")) return t;
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:246:	return e instanceof Element ? e.closest("[data-glass-dock-portal]") : null;
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:577:	let { collapseDelay: t, rootEl: n, alwaysExpanded: r = !1, expandOn: i = "hover", hoverIntent: a = 60, initialExpanded: o = !1, isTransitioning: 
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:699:	}, Se = () => !!c && !!globalThis.document?.querySelector(`[data-glass-dock-owner="${c}"]:not([data-reveal=tooltip])`);
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:845:		graspHeld: b,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2159:	"data-backdrop-mode",
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2200:		collapsedLabel: { default: "Expand dock" },
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2302:		let te = A(!1), ne = `glass-dock-${F()}`, { expanded: re, isPinned: ie, isHeld: q, graspHeld: J, onMouseEnter: ae, onMouseLeave: Y, onFocusIn: 
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2308:			isTransitioning: te,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2386:			if (!(n && (d.value?.contains(n) || m.value?.contains(n)) || n?.closest("[data-glass-dock-face]")?.getAttribute("data-glass-dock-owner") === n
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2409:			graspHeld: J,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2410:			isTransitioning: te,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2430:			"data-backdrop-mode": n.backdropMode,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:2497:						"aria-label": be() ? n.collapsedLabel : void 0,
+apx/rooms:www/glass/chunks/shell_dock.Ciagq1i4.js:3346:				collapsedLabel: Br(F(), m.value),
+apx/rooms:www/glass/chunks/tip.DKQtu60Q.js:3406:		"data-glass-dock-portal": "",
+apx/rooms:www/glass/chunks/tip.DKQtu60Q.js:3407:		"data-glass-dock-owner": t.id,
+apx/rooms:www/glass/chunks/tip.DKQtu60Q.js:3408:		...i ? { "data-glass-dock-face": "" } : {}
+apx/rooms:www/glass/chunks/tip.Dm0pLqD6.js:3387:		"data-glass-dock-portal": "",
+apx/rooms:www/glass/chunks/tip.Dm0pLqD6.js:3388:		"data-glass-dock-owner": t.id,
+apx/rooms:www/glass/chunks/tip.Dm0pLqD6.js:3389:		...i ? { "data-glass-dock-face": "" } : {}
+apx/rooms:www/glass/chunks/tip.DxcNWBHE.js:3387:		"data-glass-dock-portal": "",
+apx/rooms:www/glass/chunks/tip.DxcNWBHE.js:3388:		"data-glass-dock-owner": t.id,
+apx/rooms:www/glass/chunks/tip.DxcNWBHE.js:3389:		...i ? { "data-glass-dock-face": "" } : {}
+apx/rooms:www/glass/glass-ha.CCvQA-OC.js:121:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slo
+apx/rooms:www/glass/glass-ha.CsAyEReo.js:124:var st = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slo
+apx/rooms:www/glass/glass-ha.CwjI4vrn.js:120:var at = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slo
+== value.js val-431 (8d68b2a4f 2026-12-04)
+val-431:bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-log
+val-431:bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-stan
+val-431:demo/picker/ColorPicker.vue:419:const isTransitioning = ref(false);
+val-431:demo/picker/ColorPicker.vue:422:    isTransitioning,
+val-431:demo/shell/dock/Dock.vue:306:            <DockLayerGroup v-model:active="activeLayer" :show-switcher="false">
+val-431:demo/workbenches/generate/GenerateControls.vue:238:                data-backdrop-mode="static"
+== keyframes.js kf662 (d1265c38 2026-12-04)
+kf662:demo/app/dock/ChromeDock.vue:372:// already hold-guarded and portal-stamp exempt (`data-glass-dock-portal`), so a
+kf662:test/demo/app/dock-context-slot-resolution.test.ts:115:        // exposed `graspHeld`, lit only by `keepOpen("grasp")` — and the
+kf662:test/demo/app/dock-context-slot-resolution.test.ts:120:        expect(dock.vm.graspHeld).toBe(true);
+kf662:test/demo/app/dock-context-slot-resolution.test.ts:125:        expect(dock.vm.graspHeld).toBe(false);
+kf662:test/e2e/cube-gestures.spec.mjs:685:            boxes.set(tf, await page.evaluate(() => window.__stage.faces()));
+kf662:test/e2e/home-dock.spec.mjs:88:            return el ? { blur: getComputedStyle(el).backdropFilter, mode: dock?.getAttribute("data-backdrop-mode") } : null;
+== fourier f62g (fdee343 2026-12-04)
+f62g:web/src/components/layout/AppDock.vue:269:    return !!dock && !dock.expanded && dock.isTransitioning;
+f62g:web/src/components/layout/AppDock.vue:335:    if (!dock?.expanded || dock.isTransitioning || held.value) return;
+f62g:web/src/components/layout/AppDock.vue:396:        return dock ? dock.expanded && !dock.isTransitioning : undefined;
+f62g:web/src/components/layout/AppDock.vue:412:    if (pendingLabel === null || !dock || (dock.expanded && !dock.isTransitioning)) return;
+f62g:web/src/components/layout/AppDock.vue:540:    return !dock || (dock.expanded && !dock.isTransitioning);
+f62g:web/src/components/shared/StageDock.vue:99:            :collapsed-label="label"
+== daraksha origin (33b37e7 2026-12-14)
+origin:src/scripture/PhraseTray.vue:235:                        <GlassDock :collapse="canPaste ? 'closed' : false" expand-on="press" backdrop-mode="static" fit-content dir="ltr" aria-label="Phrase" co
+origin:src/shell/ControlsSeat.vue:103:const settled = computed(() => !!dock.value?.expanded && !dock.value?.isTransitioning);
+origin:src/shell/ControlsSeat.vue:181:        <GlassDock ref="dock" :orientation="column ? 'vertical' : 'horizontal'" :collapse="single() ? false : 'closed'" :collapsed-label="label" :aria-label="labe
+origin:src/shell/SiteDock.vue:234:            <GlassDock ref="dock" fit-content class="dock" aria-label="Site" :collapsed-label="`${page.label}: open the dock`">
+origin:src/shell/SiteDock.vue:242:                <DockLayerGroup v-model:active="layer" :show-switcher="false" class="layers">
+origin:test/glass-repro/dock-cutcap.ts:19:                    { fitContent: true, collapsedLabel: "open the dock", class: "repro-dock" },
+origin:test/glass-repro/dock-cutcap.ts:25:                            h(DockLayerGroup, { active, showSwitcher: false }, () => [
+origin:test/glass-repro/dock-press-scroll.ts:19:                    { fitContent: true, collapsedLabel: "open the dock", class: "repro-dock" },
+origin:test/glass-repro/dock-press-scroll.ts:25:                            h(DockLayerGroup, { active: active.value, "onUpdate:active": (v: string) => (active.value = v), showSwitcher: false }, () =>
+== gaggle tranche-c (ff54c440 2026-12-19)
+tranche-c:dashboard/src/App.vue:101:            <GlassDock fit-content class="dock" :collapsed-label="`${LABEL[ui.view]}, show the views`">
+== slides npig (3cec2cb 2026-11-09)
+== wedding gallery-paper-1219 (76604cc 2026-12-21)
+gallery-paper-1219:src/parts/SiteDock.vue:196:            () => dock.value?.isTransitioning,
+gallery-paper-1219:src/parts/SiteDock.vue:212:        } else if (dock.value?.isTransitioning) {
+gallery-paper-1219:src/parts/SiteDock.vue:301:    isTransitioning: boolean;
+gallery-paper-1219:src/parts/SiteDock.vue:785:            :collapsed-label="phone && viewer ? `Show all the ${viewer.nouns.group}s. In view: ${line.name}${line.count && `, ${line.count}`}` : `Show all
+== speedtest glass-10.1 (4af04ba0 2026-11-15)
+== parkway npig/v3 (cc8e18a 2026-11-06)
+npig/v3:src/lib/keys.ts:46:    "[data-glass-dock-owner], [data-glass-dock-face], [data-glass-dock-seat], nav.park-dock, [data-reka-popper-content-wrapper], [role='dialog'][aria-modal='true'], [role='m
+== reddit main (26907ac 2026-11-03)
+== k12cyber main (495c931 2026-11-24)
+main:prototypes/design-profile/src/components/PageDock.vue:47:            :collapsed-label="label"
+main:prototypes/design-sorted/src/components/CornerDock.vue:22:        <GlassDock shape="pill" collapse="closed" expand-on="press" backdrop-mode="static" fit-content :collapsed-label="`View for ${name
+main:prototypes/design-sorted/src/components/PsuDock.vue:45:                collapsed-label="Month and view"
+main:prototypes/design-year/src/components/TimeDock.vue:36:            collapsed-label="Month"
+main:prototypes/design-year/src/components/TimeDock.vue:45:            <DockLayerGroup v-model:active="layer" :show-switcher="hasFilters && !phone">
+main:prototypes/p2-design-sorted/src/components/TopBar.vue:28:                    :collapsed-label="label"
+main:prototypes/p2-design-year/src/components/MainBar.vue:56:            collapsed-label="Page controls"
+main:prototypes/p3-design-sorted/src/components/TopBar.vue:28:                    :collapsed-label="label"
+== gregg (working tree)
+/Users/mkbabb/Programming/gregg/src/components/Figure.vue:1301:                    :collapsed-label="`Open the controls for ${title}${choiceText ? `, set to ${choiceText}` : ''}`"
+/Users/mkbabb/Programming/gregg/src/figures/hero/HeroPlate.vue:1221:                    :collapsed-label="`Open the controls for All visits, arranged ${arrangementLabel.toLowerCase()}`"
+== the tracker (working tree)
+/Users/mkbabb/Documents/wedding-venue-scout/dashboard/src/components/NavDock.vue:87:            collapsed-label="Sections"
+/Users/mkbabb/Documents/wedding-venue-scout/dashboard/src/components/NavDock.vue:116:        <GlassDock class="hq-dock__side" :collapse="false" fit-content collapsed-label="Search and day or night" ar
+/Users/mkbabb/Documents/wedding-venue-scout/dashboard/src/components/FilterDock.vue:13:        <GlassDock class="hq-filters__shell" :collapse="false" fit-content :collapsed-label="label">
+== scaena (working tree)
+== glass's own reads of an exposed member: DockLayerGroup reads DockCrossfade's faces through its ref
+HEAD:src/components/dock/DockLayerGroup.vue:56:const layers = computed<DockFaceDescriptor[]>(() => crossfade.value?.faces ?? []);
