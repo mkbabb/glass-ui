@@ -5,7 +5,8 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
  * what the reader was choosing for, so it covers the page as a sheet. A sheet covers
  * more of the page than an anchored popup, so it wears the firm plate (`data-plate=
  * "firm"`, glass/surface-axis.css): the overlay rung's glass, firmed toward the card so
- * its rows read over any ground. The width is a fact of the viewport, read here once for
+ * its rows read over any ground. A Select's short list, which opens at its field at this
+ * width, wears it too. The width is a fact of the viewport, read here once for
  * every overlay that has a sheet form; no content component carries a material prop
  * for it.
  *

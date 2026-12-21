@@ -65,9 +65,10 @@ const selectRoot = injectSelectRootContext(null);
 /* THE SHEET FORM (U/B7 D-6). Below 30rem (`useSheetWidth`) a listbox anchored to a
  * trigger has no width to grow into and covers what the reader was choosing for, so
  * it opens as a bottom sheet: anchored to a virtual edge at the foot of the viewport,
- * opening upward, at full width, on the firm plate; the anchored form keeps the
- * floating plate. On touch, at any width, its outside takes the touch and the page
- * behind it holds still (`useOverlayOutside`).
+ * opening upward, at full width. Below 30rem every list wears the firm plate, the sheet
+ * and the short list below alike; above it the anchored form keeps the floating plate.
+ * On touch, at any width, its outside takes the touch and the page behind it holds still
+ * (`useOverlayOutside`).
  * The reference reads the viewport on every call, so a resize or a URL-bar retraction
  * re-anchors it through floating-ui's own update. */
 const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
@@ -75,9 +76,13 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
 );
 
 /* A SHORT LIST OPENS AT ITS TRIGGER at any width: seven options or fewer sit beside the
- * field they set, and the sheet form above is for a longer list. The count is read as the list opens
- * and held, as the width is, so the list leaves in the form it opened in. A list whose
- * options are not counted yet (one open from its first render) takes the sheet. The count
+ * field they set, and the sheet form above is for a longer list. Below 30rem the short
+ * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
+ * field, and its rows read 4.5:1 over any of it, where the floating plate's do not. Under
+ * reduced transparency, or the site's opaque switch, that plate is solid with no backdrop.
+ * The count is read as the list opens and held, as the width is, so the list leaves in the
+ * form it opened in. A list whose options are not counted yet (one open from its first
+ * render) takes the sheet. The count
  * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
  * a release that renames it throws here as the list opens. */
 const SHORT_LIST = 7;
@@ -267,7 +272,7 @@ const onEscapeKeyDown = useLayerEscape({
             data-slot="select-content"
             :data-form="sheet ? 'sheet' : undefined"
             :data-seated="sheet && seat?.seated ? '' : undefined"
-            :data-plate="sheet ? 'firm' : undefined"
+            :data-plate="narrow ? 'firm' : undefined"
             :data-open-input="openInput?.input.value"
             :aria-labelledby="sheetName ? nameId : undefined"
             :class="

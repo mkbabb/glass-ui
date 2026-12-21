@@ -1,9 +1,10 @@
-// Below 30rem the Select listbox rises from the viewport foot at full width (the sheet
-// form) and takes the firm plate (`data-plate="firm"`: the overlay rung's glass, firmed
-// toward the card); the anchored popover form above 30rem keeps the floating plate. A
-// DropdownMenu a dock opened covers the page the same way below 30rem, so the register
-// stamps the firm plate from the dock stamp and the width. Neither is the opaque surface
-// rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
+// Below 30rem the Select listbox takes the firm plate (`data-plate="firm"`: the overlay
+// rung's glass, firmed toward the card) in either form: a long list rises from the
+// viewport foot at full width (the sheet form), and a short one opens at its trigger, over
+// whatever ground the page has there. Above 30rem the anchored form keeps the floating
+// plate. A DropdownMenu a dock opened covers the page the same way below 30rem, so the
+// register stamps the firm plate from the dock stamp and the width. Neither is the opaque
+// surface rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
@@ -65,7 +66,7 @@ async function openSelect(n = 8) {
     return openPlate("select-content");
 }
 
-describe("Select sheet form takes the firm plate", () => {
+describe("below 30rem a Select takes the firm plate in either form", () => {
     it("below 30rem the sheet-form plate is the firm plate", async () => {
         narrow(true);
         const plate = await openSelect();
@@ -75,12 +76,13 @@ describe("Select sheet form takes the firm plate", () => {
         expect(plate!.hasAttribute("data-surface")).toBe(false);
     });
 
-    it("below 30rem a short list, seven options or fewer, opens at its trigger on the glass rung", async () => {
+    it("below 30rem a short list, seven options or fewer, opens at its trigger on the firm plate", async () => {
         narrow(true);
         const plate = await openSelect(7);
         expect(plate).not.toBeNull();
         expect(plate!.hasAttribute("data-form")).toBe(false);
-        expect(plate!.hasAttribute("data-plate")).toBe(false);
+        expect(plate!.getAttribute("data-plate")).toBe("firm");
+        expect(plate!.hasAttribute("data-surface")).toBe(false);
     });
 
     it("above 30rem the anchored plate keeps the glass rung (no surface stamp)", async () => {
