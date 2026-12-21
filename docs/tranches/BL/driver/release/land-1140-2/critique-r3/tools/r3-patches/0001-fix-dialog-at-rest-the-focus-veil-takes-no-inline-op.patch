@@ -1,0 +1,76 @@
+From 21dd119aaf944e9018a504b3e239439da1645dea Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Sun, 20 Dec 2026 23:30:03 -0500
+Subject: [PATCH 1/3] fix(dialog): at rest the focus veil takes no inline
+ opacity, so the opaque switch fades it out and back
+
+The veil followed the scrim's spring through an inline opacity and transition: none, which it kept at rest. Inline, they outranked the switch's fade, so under data-glass="opaque" a modal Dialog's veil left the page in the flip's frame and came back at full opacity in the clear's. The spring writes them only while the scrim moves; at rest the sheet holds the veil's opacity and clocks.
+---
+ src/components/dialog/ModalOverlay.vue       |  8 +++++--
+ tests/components/dialog/ModalOverlay.test.ts | 24 ++++++++++++++++++++
+ 2 files changed, 30 insertions(+), 2 deletions(-)
+
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 56ba11fa5..213bbf416 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -104,7 +104,9 @@ const root = useDialogRoot();
+    own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
+    rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
+    frost is seated on the plate's resting box: the centre as a share of the viewport the
+-   veil covers, the core as the box's half size. */
++   veil covers, the core as the box's half size. The scrim's opacity is the veil's only
++   while the scrim moves: at rest the sheet holds the veil's opacity and its clocks, so the
++   site's opaque switch fades it out and back as it does every other surface. */
+ const veilSeat = (box: OriginBox) => {
+     const { clientWidth, clientHeight } = document.documentElement;
+     return {
+@@ -116,7 +118,9 @@ const veilSeat = (box: OriginBox) => {
+ };
+ const veilStyle = computed(() => ({
+     ...(props.veilBox ? veilSeat(props.veilBox) : {}),
+-    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
++    ...(props.opacity == null || props.opacity >= 1
++        ? {}
++        : { opacity: props.opacity, transition: "none" }),
+     zIndex: scrimZ(props.layer),
+ }));
+ </script>
+diff --git a/tests/components/dialog/ModalOverlay.test.ts b/tests/components/dialog/ModalOverlay.test.ts
+index 8a287c66a..5d29e3281 100644
+--- a/tests/components/dialog/ModalOverlay.test.ts
++++ b/tests/components/dialog/ModalOverlay.test.ts
+@@ -86,6 +86,30 @@ describe("ModalOverlay", () => {
+         wrapper.unmount();
+     });
+ 
++    // The veil follows the scrim's spring only while the scrim moves. At rest (1) its
++    // opacity and its clocks are the sheet's, so the site's opaque switch fades it out and
++    // back rather than an inline `transition: none` stepping it in one frame.
++    it("hands the veil the scrim's alpha only while the scrim moves", async () => {
++        const alpha = ref(0.6);
++        const wrapper = mount(
++            defineComponent({
++                setup: () => () =>
++                    h(DialogRoot, { open: true }, () =>
++                        h(ModalOverlay, { veil: true, opacity: alpha.value, forceMount: true }),
++                    ),
++            }),
++            { attachTo: document.body },
++        );
++        mounted.push(wrapper);
++        const veil = () => document.querySelector(".glass-focus-veil") as HTMLElement;
++        expect(veil().style.opacity).toBe("0.6");
++        expect(veil().style.transition).toBe("none");
++        alpha.value = 1;
++        await nextTick();
++        expect(veil().style.opacity).toBe("");
++        expect(veil().style.transition).toBe("");
++    });
++
+     // The COMPOSITION half of the geometry claim. Its negative twin — a side sheet
+     // paints no veil — is `tests/components/sheet/sheet-graded-edge.test.ts`.
+     it("is asked for the veil by the CENTRED plate", async () => {
+-- 
+2.50.1 (Apple Git-155)
+

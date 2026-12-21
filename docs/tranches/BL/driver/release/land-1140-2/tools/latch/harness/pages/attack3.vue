@@ -4,6 +4,8 @@
 //   inverse    a unit the site keeps visible and live (its own opacity 0.85 and
 //              pointer-events: auto, both in `utilities`, as the CHANGELOG says), holding a
 //              button under a click-through layer of its own (pointer-events: none)
+//   siteauto   (landing, round 2) a unit and its button each with `pointer-events: auto` in
+//              their style attribute, the strongest of a site's own: dead while out, live in
 //   pseudo     a v-latch card whose link's ::after covers the card with pointer-events: auto
 //   focusstop  the focus cell, the second card's button inside a wrapper that stops focusin
 //   focusleft  three cards: a button focused in the second, the cards scrolled wholly below
@@ -57,6 +59,11 @@ const click = (name: string) => window.__clicks.push(name);
                     <article v-latch class="latch-unit latch-dim latch-live atk-rel" data-unit="0" style="block-size: 400px">
                         <button type="button" class="atk-btn" data-btn @click="click('inverse')">Open</button>
                         <span class="atk-sheen" data-sheen />
+                    </article>
+                </template>
+                <template v-else-if="which === 'siteauto'">
+                    <article v-latch class="latch-unit atk-rel" data-unit="0" style="block-size: 400px; pointer-events: auto">
+                        <button type="button" class="atk-btn" data-btn style="pointer-events: auto" @click="click('siteauto')">Open</button>
                     </article>
                 </template>
                 <template v-else-if="which === 'pseudo'">

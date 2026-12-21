@@ -368,7 +368,8 @@ const FX = { valuejs: ["valuejs", "valuejsRide"], edd: ["edd", "eddBare"], heavy
 const server = await serve();
 const port = server.address().port;
 const engine = engineName === "webkit" ? webkit : chromium;
-const launch = engineName === "webkit" ? { headless: true } : { headless: true, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] };
+// WEBKIT_EXE (the landing, round 2): a second WebKit build, for a run build 2311 stalls in.
+const launch = engineName === "webkit" ? { headless: true, ...(process.env.WEBKIT_EXE ? { executablePath: process.env.WEBKIT_EXE } : {}) } : { headless: true, args: ["--use-angle=metal", "--enable-gpu", "--ignore-gpu-blocklist"] };
 const browser = await engine.launch(launch);
 const results = [];
 try {

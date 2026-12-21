@@ -1,7 +1,7 @@
 {
  "label": "attack-head",
  "engine": "webkit",
- "at": "Sat Dec 19 2026 20:13:40 GMT-0500 (Eastern Standard Time)",
+ "at": "Sun Dec 20 2026 20:03:45 GMT-0500 (Eastern Standard Time)",
  "cells": {
   "inverse": {
    "light": {
@@ -17,15 +17,13 @@
      },
      "target": {
       "opacity": "1",
-      "pe": "auto"
+      "pe": "none"
      },
-     "hitIsTarget": true,
-     "hitTag": "BUTTON.atk-btn",
-     "targetHovered": true,
-     "unitHovered": true,
-     "clicks": [
-      "inverse"
-     ]
+     "hitIsTarget": false,
+     "hitTag": "DIV.latch-stack",
+     "targetHovered": false,
+     "unitHovered": false,
+     "clicks": []
     },
     "inside": {
      "x": 66,
@@ -44,7 +42,7 @@
       "inverse"
      ]
     },
-    "buttonDeadWhileOut": false,
+    "buttonDeadWhileOut": true,
     "buttonLiveWhileIn": true,
     "pageErrors": []
    },
@@ -61,15 +59,13 @@
      },
      "target": {
       "opacity": "1",
-      "pe": "auto"
+      "pe": "none"
      },
-     "hitIsTarget": true,
-     "hitTag": "BUTTON.atk-btn",
-     "targetHovered": true,
-     "unitHovered": true,
-     "clicks": [
-      "inverse"
-     ]
+     "hitIsTarget": false,
+     "hitTag": "DIV.latch-stack",
+     "targetHovered": false,
+     "unitHovered": false,
+     "clicks": []
     },
     "inside": {
      "x": 66,
@@ -88,7 +84,93 @@
       "inverse"
      ]
     },
-    "buttonDeadWhileOut": false,
+    "buttonDeadWhileOut": true,
+    "buttonLiveWhileIn": true,
+    "pageErrors": []
+   }
+  },
+  "siteauto": {
+   "light": {
+    "band": {
+     "x": 66,
+     "y": 788,
+     "unit": {
+      "state": "out",
+      "opacity": "0",
+      "top": 759,
+      "height": 400,
+      "shown": 41
+     },
+     "target": {
+      "opacity": "1",
+      "pe": "none"
+     },
+     "hitIsTarget": false,
+     "hitTag": "DIV.latch-stack",
+     "targetHovered": false,
+     "unitHovered": false,
+     "clicks": []
+    },
+    "inside": {
+     "x": 66,
+     "y": 529,
+     "unit": {
+      "state": "in",
+      "opacity": "1",
+      "top": 500,
+      "height": 400,
+      "shown": 300
+     },
+     "hitIsTarget": true,
+     "hitTag": "BUTTON.atk-btn",
+     "targetHovered": true,
+     "clicks": [
+      "siteauto"
+     ]
+    },
+    "buttonDeadWhileOut": true,
+    "buttonLiveWhileIn": true,
+    "pageErrors": []
+   },
+   "dark": {
+    "band": {
+     "x": 66,
+     "y": 788,
+     "unit": {
+      "state": "out",
+      "opacity": "0",
+      "top": 759,
+      "height": 400,
+      "shown": 41
+     },
+     "target": {
+      "opacity": "1",
+      "pe": "none"
+     },
+     "hitIsTarget": false,
+     "hitTag": "DIV.latch-stack",
+     "targetHovered": false,
+     "unitHovered": false,
+     "clicks": []
+    },
+    "inside": {
+     "x": 66,
+     "y": 529,
+     "unit": {
+      "state": "in",
+      "opacity": "1",
+      "top": 500,
+      "height": 400,
+      "shown": 300
+     },
+     "hitIsTarget": true,
+     "hitTag": "BUTTON.atk-btn",
+     "targetHovered": true,
+     "clicks": [
+      "siteauto"
+     ]
+    },
+    "buttonDeadWhileOut": true,
     "buttonLiveWhileIn": true,
     "pageErrors": []
    }
@@ -371,9 +453,9 @@
      }
     ],
     "framesAnimatedOnReturn": [
-     11,
-     15,
-     19
+     7,
+     9,
+     11
     ],
     "inWhileWhollyOutAfterBlur": false,
     "lostArrival": false,
@@ -496,9 +578,9 @@
      }
     ],
     "framesAnimatedOnReturn": [
-     11,
-     15,
-     19
+     7,
+     9,
+     11
     ],
     "inWhileWhollyOutAfterBlur": false,
     "lostArrival": false,

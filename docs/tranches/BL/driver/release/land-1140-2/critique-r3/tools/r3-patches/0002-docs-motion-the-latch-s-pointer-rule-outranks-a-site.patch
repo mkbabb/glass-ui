@@ -1,0 +1,92 @@
+From f63921a66c3844854d914a464fbbd316d3fb3a16 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 00:00:29 -0500
+Subject: [PATCH 2/3] docs(motion): the latch's pointer rule outranks a site's
+ normal pointer-events declarations
+
+The out rule is !important in glass's components layer, so no normal declaration of a
+site's, in a sheet or in a style attribute, gives an out unit or a box in it the pointer.
+An !important one in a style attribute does outrank it, so the CHANGELOG, the motion
+README and scroll-choreography.css now say a normal declaration where they said any
+pointer-events of a site's.
+---
+ CHANGELOG.md                       | 24 ++++++++++++------------
+ src/composables/motion/README.md   |  4 ++--
+ src/styles/scroll-choreography.css |  4 ++--
+ 3 files changed, 16 insertions(+), 16 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 007385753..8188712ec 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -250,15 +250,15 @@ its own entry below:
+ - **A latched unit's state is on the element.** `data-latch="in"` or `"out"`, and
+   `data-latch-from="start"` or `"end"` for the edge it came in by or left by, each written
+   once a flip. The stylesheet hides `[data-latch="out"]` and takes the pointer from it and
+-  from every box in it, whatever `pointer-events` a part inside sets, its `::before` and
+-  `::after` included, in its `components` layer (under screen media, with no reduced motion
+-  and no forced colours). So the part of a unit still on screen while it is out (less than
+-  a quarter of it at the foot, or less than 64 px under the bar at the top) is not hovered
+-  or pressed, and nor is a glass Timeline's mark, a stretched link or a button of yours
+-  inside it. An element of your own that carries `data-latch="out"` for another purpose is
+-  hidden there too. Find in page can still highlight a match in that part of a hidden unit,
+-  where the reader does not see it; a match anywhere else is scrolled to, and the unit
+-  comes in.
++  from every box in it, its `::before` and `::after` included, whatever `pointer-events` a
++  normal declaration gives a part inside, in its `components` layer (under screen media,
++  with no reduced motion and no forced colours). So the part of a unit still on screen while
++  it is out (less than a quarter of it at the foot, or less than 64 px under the bar at the
++  top) is not hovered or pressed, and nor is a glass Timeline's mark, a stretched link or a
++  button of yours inside it. An element of your own that carries `data-latch="out"` for
++  another purpose is hidden there too. Find in page can still highlight a match in that part
++  of a hidden unit, where the reader does not see it; a match anywhere else is scrolled to,
++  and the unit comes in.
+ - **A focused control is never hidden.** A control in the part of a unit still on screen
+   that takes the keyboard focus brings its unit in where it is, with a fade and no travel.
+   A focus that does not scroll (an overlay's returning focus) and reaches a unit wholly out
+@@ -270,9 +270,9 @@ its own entry below:
+ - **A unit you keep visible stays where it is.** Your own `opacity` on a unit, unlayered or
+   in `utilities`, and an entrance that holds its opacity (glass's Alert) show it while it is
+   out, so the latch neither fades nor moves it: it is on screen already. It still takes no
+-  pointer while it is out, nor does any part of it, whatever `pointer-events` you give them;
+-  a unit that must stay live takes no `v-latch`. To reveal an Alert as it arrives, put
+-  `v-latch` on a box around it.
++  pointer while it is out, nor does any part of it, whatever `pointer-events` a normal
++  declaration of yours gives them; a unit that must stay live takes no `v-latch`. To reveal
++  an Alert as it arrives, put `v-latch` on a box around it.
+ - **An element can carry `v-latch` and a listener of yours.** `useScrollLatch().observe(el,
+   …)` on an element that also has `v-latch` (a figure's frame and its marks) tells both,
+   each from its own first reading, in either order. A listener that throws is reported as
+diff --git a/src/composables/motion/README.md b/src/composables/motion/README.md
+index f25ee11b9..4e8c03efe 100644
+--- a/src/composables/motion/README.md
++++ b/src/composables/motion/README.md
+@@ -90,8 +90,8 @@ useScrollLatch({ inset: 56 });
+   (an Alert's). Such a unit is on screen while it is out, so the latch neither fades
+   nor moves it. To reveal an Alert, latch a box around it.
+ - A latched unit that is out takes no pointer, nor does any box in it, whatever
+-  `pointer-events` the site gives it or its parts; a unit that must stay live is not
+-  latched.
++  `pointer-events` a normal declaration of the site's gives it or its parts; a unit that
++  must stay live is not latched.
+ - Headless: `useScrollLatch().observe(el, ({ state, from, first, step, room }) => …)`
+   gives the same flips to a motion of your own, under the root the unit belongs to, as
+   `v-latch` finds it (pass `root` to choose one). `room` is how far a unit that comes in
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index d448c4e29..bdc05307a 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -193,8 +193,8 @@
+  *
+  * In `@layer components` with the register's other reveals, so a site's own `opacity`
+  * on a unit, unlayered or in `utilities`, shows it while it is out. The pointer rule is
+- * `!important`, so no `pointer-events` of a site's, on the unit or in it, keeps a unit
+- * that is out live; a unit that must stay live is not latched.
++ * `!important`, so no normal `pointer-events` declaration of a site's, on the unit or in
++ * it, keeps a unit that is out live; a unit that must stay live is not latched.
+  * ─────────────────────────────────────────────────────────────────────────── */
+ @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+     @layer components {
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1035,7 +1035,9 @@ for (const k of ["masks", "cover", "scroll", "ringcut", "padded"])
 // ── run ─────────────────────────────────────────────────────────────────────────
 const server = await serve();
 const port = server.address().port;
-const browser = await engine.launch({ headless: true });
+// WEBKIT_EXE (the landing, round 2): a second WebKit build's Playwright.app, for a cell build
+// 2311 cannot read.
+const browser = await engine.launch({ headless: true, ...(process.env.WEBKIT_EXE && engine === webkit ? { executablePath: process.env.WEBKIT_EXE } : {}) });
 const results = [];
 try {
     for (const [name, cell] of Object.entries(cells)) {

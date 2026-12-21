@@ -1,0 +1,36 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+wrote /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/readings/hint/r3-head-chromium.json
+{
+ "lit head": {
+  "green": 6,
+  "red": 0
+ },
+ "flip head": {
+  "green": 6,
+  "red": 0
+ },
+ "fast head": {
+  "green": 4,
+  "red": 0
+ },
+ "turn head": {
+  "green": 4,
+  "red": 0
+ }
+}
+node:events:487
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/hint-dist-red/index.html'
+Emitted 'error' event on ReadStream instance at:
+    at emitErrorNT (node:internal/streams/destroy:170:8)
+    at emitErrorCloseNT (node:internal/streams/destroy:129:3)
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21) {
+  errno: -2,
+  code: 'ENOENT',
+  syscall: 'open',
+  path: '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/hint-dist-red/index.html'
+}
+
+Node.js v26.0.0

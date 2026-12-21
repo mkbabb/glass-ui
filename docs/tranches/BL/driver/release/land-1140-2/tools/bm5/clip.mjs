@@ -67,7 +67,7 @@ const read = () => {
 };
 const out = []; let browser;
 try {
-    browser = await { chromium, webkit }[E].launch({ headless: true });
+    browser = await { chromium, webkit }[E].launch({ headless: true, ...(process.env.WEBKIT_EXE && E === "webkit" ? { executablePath: process.env.WEBKIT_EXE } : {}) });
     for (const state of S.split(",")) for (const theme of THEMES) for (const w of WIDTHS) for (const [fx, extra, motions] of CASES) for (const motion of motions) for (const v of [0, 100]) {
         const context = await browser.newContext({ viewport: { width: w, height: w === 390 ? 844 : 900 }, colorScheme: theme, reducedMotion: motion, ...(w === 390 ? { hasTouch: true, ...(E === "chromium" ? { isMobile: true } : {}) } : {}) });
         try {

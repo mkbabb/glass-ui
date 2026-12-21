@@ -1,0 +1,6 @@
+chore(build): bundle-ratchet rebind 3381678 -> 3425740 (+44062 B: MIGRATION's 11.4.0 section +10864; the strips' reader and the scroll latch on motion-core, +9981 in motion-core.js, +3587 in useStripOverflow.js and +6600 in their types; the Slider's glide, +2268 in slider.js; the strip's feather, +1902 in segmented.css and -821 in tabs.js; the README +1732; the hint that gives way, +1615 in tooltip.js and +1157 in overlay-plate.css; the corners and the opaque switch across the glass sheets; every other file under 700 B; measured by npm pack after the build of the committed tree)
+
+npm pack after the library build of the release's tree reads 3,425,740 unpacked bytes over
+957 files: three new files (useStripOverflow.js and the two types of useScrollLatch and
+v-latch) and none removed. The datum binds that count, so verify:package reads the package
+as it ships.

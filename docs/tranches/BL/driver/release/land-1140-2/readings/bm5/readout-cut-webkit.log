@@ -46,18 +46,3 @@ GREEN webkit cut dark 1440 cutcard @0 readout=1304.9,1440 slider=1342,1432 thumb
 GREEN webkit cut dark 1440 cutcard @100 readout=1304.9,1440 slider=1342,1432 thumb=1412,1432 card=1330,1490 screen=1440 scrollX=0 room=276px,8px text=1000 milliseconds
 GREEN webkit cut dark 1440 cellpad @0 readout=1288.9,1424 slider=1306,1416 thumb=1306,1326 card=1298,1424 screen=1440 scrollX=0 room=240px,8px text=0 milliseconds
 GREEN webkit cut dark 1440 cellpad @100 readout=1288.9,1424 slider=1306,1416 thumb=1396,1416 card=1298,1424 screen=1440 scrollX=0 room=240px,8px text=1000 milliseconds
-node:internal/fs/promises:1281
-  return new FileHandle(await PromisePrototypeThen(
-                        ^
-
-Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/readings/r3/readout-cut-webkit.json'
-    at async open (node:internal/fs/promises:1281:25)
-    at async writeFile (node:internal/fs/promises:1899:14)
-    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/tools/bm5/readout.mjs:50:1 {
-  errno: -2,
-  code: 'ENOENT',
-  syscall: 'open',
-  path: '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/readings/r3/readout-cut-webkit.json'
-}
-
-Node.js v26.0.0

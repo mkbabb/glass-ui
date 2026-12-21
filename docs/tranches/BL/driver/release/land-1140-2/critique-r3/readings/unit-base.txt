@@ -1,0 +1,56 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/critic-r3
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts (18 tests | 1 failed) 337ms
+     × hands the veil the scrim's alpha only while the scrim moves 7ms
+ ❯ tests/components/dialog/critic-veil-rest.test.ts (2 tests | 2 failed) 6070ms
+     × holds no inline opacity or transition once the open lands, and the spring's again on the close 3051ms
+     × holds no inline opacity or transition once the open lands, and the spring's again on the close 3018ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > hands the veil the scrim's alpha only while the scrim moves
+AssertionError: expected '1' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 1
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:109:38
+    107|         alpha.value = 1;
+    108|         await nextTick();
+    109|         expect(veil().style.opacity).toBe("");
+       |                                      ^
+    110|         expect(veil().style.transition).toBe("");
+    111|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  tests/components/dialog/critic-veil-rest.test.ts > a live modal Dialog's veil (allowed motion) > holds no inline opacity or transition once the open lands, and the spring's again on the close
+ FAIL  tests/components/dialog/critic-veil-rest.test.ts > a live modal Dialog's veil (reduced motion) > holds no inline opacity or transition once the open lands, and the spring's again on the close
+AssertionError: veil inline at rest: {"opacity":"1","transition":"none"}: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/dialog/critic-veil-rest.test.ts:71:78
+     69|             const landed = await until(() => veil()!.style.opacity ===…
+     70|             const atRest = { opacity: veil()!.style.opacity, transitio…
+     71|             expect(landed, `veil inline at rest: ${JSON.stringify(atRe…
+       |                                                                              ^
+     72|             expect(atRest.transition).toBe("");
+     73|             await sleep(120);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 17 passed (20)
+   Start at  01:43:27
+   Duration  7.08s (transform 785ms, setup 89ms, import 1.33s, tests 6.41s, environment 367ms)
+

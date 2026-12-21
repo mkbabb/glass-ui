@@ -29,7 +29,10 @@
 //            Then at rest under the switch, every drawn element's backdrop filter (the
 //            dock's aside): green when none is left. The halo's return when the switch
 //            clears is recorded apart (a kept step, LANDING's questions). With motion
-//            allowed and under Reduce Motion.
+//            allowed and under Reduce Motion. Round 3: an element drawn in one frame and
+//            not drawn in the next while its opacity is still at its rest before the flip
+//            is a jump (it left in one frame), and so is one not drawn and then drawn at
+//            its rest after the flip (it came back in one); FIXES_OUT names the json.
 import { writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { serve } from "../serve.mjs";
@@ -232,6 +235,20 @@ try {
                                         }
                                         const moves = [];
                                         els.forEach((el, e) => {
+                                            // Round 3: an element drawn in one frame and gone in the
+                                            // next while its opacity is still the one it rested at
+                                            // before the flip left in one frame; one gone and then
+                                            // drawn at the opacity it rests at after came back in
+                                            // one. Each is a jump (the frames below skip a frame
+                                            // where it is not drawn, so they cannot see this).
+                                            const [from, to] = [seq[0][e][3], seq[seq.length - 1][e][3]];
+                                            for (let i = 0; i + 1 < seq.length; i++) {
+                                                const [a, b] = [seq[i][e], seq[i + 1][e]];
+                                                if (a[5] !== "none" && b[5] === "none" && a[3] === from && Number(from) > 0)
+                                                    moves.push({ el: name(el), prop: "presence", from: `drawn at ${a[3]}`, to: "gone", between: 0, frame: i + 1 });
+                                                if (a[5] === "none" && b[5] !== "none" && b[3] === to && Number(to) > 0)
+                                                    moves.push({ el: name(el), prop: "presence", from: "gone", to: `drawn at ${b[3]}`, between: 0, frame: i + 1 });
+                                            }
                                             for (let k = 0; k < 5; k++) {
                                                 // A value read while the element is not drawn is no frame of its fade.
                                                 const vals = seq.filter((s) => s[e][5] !== "none").map((s) => s[e][k]);
@@ -274,5 +291,5 @@ try {
 } finally {
     await browser?.close();
     for (const s of Object.values(servers)) s.close();
-    writeFileSync(`${L}/readings/shape/fixes-${E}.json`, JSON.stringify(out, null, 1));
+    writeFileSync(process.env.FIXES_OUT ?? `${L}/readings/shape/fixes-${E}.json`, JSON.stringify(out, null, 1));
 }

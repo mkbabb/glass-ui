@@ -1,0 +1,7 @@
+chore(build): bundle-ratchet rebind 3381604 -> 3381678 (+74 B: the readout's reach inside a clipping card, +74 in slider.js; measured by npm pack after the build of the tree at that fix)
+
+Part 1's last item, the readout that stands back from a cut side keeping its whole box
+inside a clipping card, landed as two commits on the Slider with no rebind after it. This
+binds the package as those two commits left it: npm pack after the library build of
+their tree reads 3,381,678 unpacked bytes over 954 files, every byte of the change in
+slider.js. The release's own rebind follows.

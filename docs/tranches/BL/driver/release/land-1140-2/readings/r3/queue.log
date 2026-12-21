@@ -1,0 +1,52 @@
+20:30:56 start builds
+20:31:03 end builds rc=2
+20:31:03 start w-latch
+20:33:44 end w-latch rc=0
+20:33:44 start w-bm5
+20:51:12 end w-bm5 rc=0
+20:51:12 start w-lanes2
+20:56:49 end w-lanes2 rc=0
+20:56:49 start w-glide
+21:03:15 end w-glide rc=1
+21:03:15 start w-p1
+21:05:13 end w-p1 rc=0
+21:05:13 start w-browser
+21:21:18 end w-browser rc=0
+21:21:18 start c-battery
+21:37:38 end c-battery rc=0
+21:37:38 start c-lanes2
+21:45:06 end c-lanes2 rc=0
+21:45:06 start c-glide
+21:49:57 end c-glide rc=0
+21:49:57 start c-p1
+21:51:48 end c-p1 rc=0
+21:51:48 start c-browser
+22:07:04 end c-browser rc=0
+22:07:04 start c-captures
+22:08:39 end c-captures rc=0
+22:08:39 queue done (builds w-latch w-bm5 w-lanes2 w-glide w-p1 w-browser c-battery c-lanes2 c-glide c-p1 c-browser c-captures)
+22:09:58 start builds2
+22:13:03 queue-r3b restarted (the first start waited on a nested guarded build; stopped at 22:13)
+22:13:03 start builds2
+22:14:34 queue-r3b stopped while builds2 waited for a heavy slot (8 runs queued); restarted with the browser steps first
+22:14:36 start w-diag
+22:14:45 end w-diag rc=0
+22:14:45 start w-glide2
+22:20:22 end w-glide2 rc=0
+22:20:22 start w-hint3
+22:25:28 end w-hint3 rc=1
+22:25:28 start c-hint3
+22:26:28 end c-hint3 rc=1
+22:26:28 start builds2
+22:27:15 queue-r3b stopped again (builds2 still waiting) to add the pre-hint page versus.mjs needs
+22:27:28 start builds2
+22:28:21 end builds2 rc=0
+22:28:21 start w-versus
+22:31:26 end w-versus rc=0
+22:31:26 start w-p1
+22:42:51 end w-p1 rc=0
+22:42:51 start c-versus
+22:45:47 end c-versus rc=0
+22:45:47 start c-p1
+22:58:14 end c-p1 rc=0
+22:58:14 queue done (builds2 w-versus w-p1 c-versus c-p1)

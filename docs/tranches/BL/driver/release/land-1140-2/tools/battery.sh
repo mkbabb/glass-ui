@@ -27,15 +27,24 @@ for part in $parts; do
       node probe.mjs "$E" --states cut --out "$R/bm5/r3-cut-$E.json" > "$R/bm5/r3-cut-$E.log" 2>&1; say "bm5 rounds 1-3 cut rc=$? $(count "$R/bm5/r3-cut-$E.log")" ;;
     shape)
       # round 2: r1 is commit 90's tree (docs-changelog), red for the bars and the flip
-      node "$L/tools/shape/fixes.mjs" "$E" red,r1,head > "$R/shape/fixes-$E.log" 2>&1
-      say "shape rc=$? red: $(grep -c "^GREEN $E red" "$R/shape/fixes-$E.log")/$(grep -cE "^[A-Z]+ +$E red" "$R/shape/fixes-$E.log") r1: $(grep -c "^GREEN $E r1" "$R/shape/fixes-$E.log")/$(grep -cE "^[A-Z]+ +$E r1" "$R/shape/fixes-$E.log") head: $(grep -c "^GREEN $E head" "$R/shape/fixes-$E.log")/$(grep -cE "^[A-Z]+ +$E head" "$R/shape/fixes-$E.log")" ;;
+      # round 2's second attempt: SHAPE_BUILDS=head reads the final head alone (the red
+      # and r1 builds were read on 19 December); the log goes to shape/fixes-<engine>-<tag>.log
+      sb=${SHAPE_BUILDS:-red,r1,head}; sl=$R/shape/fixes-$E${SHAPE_TAG:+-$SHAPE_TAG}.log
+      node "$L/tools/shape/fixes.mjs" "$E" "$sb" > "$sl" 2>&1
+      say "shape $sb rc=$? red: $(grep -c "^GREEN $E red" "$sl")/$(grep -cE "^[A-Z]+ +$E red" "$sl") r1: $(grep -c "^GREEN $E r1" "$sl")/$(grep -cE "^[A-Z]+ +$E r1" "$sl") head: $(grep -c "^GREEN $E head" "$sl")/$(grep -cE "^[A-Z]+ +$E head" "$sl")" ;;
     hint)
       node "$L/tools/hint/probe.mjs" --engine "$E" --builds red,head --cells reshow,turn,flip --label land > "$R/hint/probe-$E.log" 2>&1
       say "hint rc=$? $(tail -3 "$R/hint/probe-$E.log" | tr '\n' ' ' | cut -c1-300)" ;;
     latch)
-      node "$L/tools/latch/attack3.mjs" --dist "$L/trees/latch-dist-red" --engine "$E" --label attack-red --cells inverse,pseudo,focusstop,focusleft,focusbox > "$R/latch/attack-red-$E.log" 2>&1; say "latch attack red rc=$?"
-      node "$L/tools/latch/attack3.mjs" --dist "$L/trees/latch-dist-head" --engine "$E" --label attack-head --cells inverse,pseudo,focusstop,focusleft,focusbox > "$R/latch/attack-head-$E.log" 2>&1; say "latch attack head rc=$?"
-      node "$L/tools/latch/witness.mjs" --dist "$L/trees/latch-dist-head" --engine "$E" --label witness-head > "$R/latch/witness-head-$E.log" 2>&1; say "latch witness head rc=$? $(tail -1 "$R/latch/witness-head-$E.log" | cut -c1-200)" ;;
+      # round 2's second attempt: LATCH_RED=0 skips the lane's rows (read in WebKit on 19
+      # December); the pointer ruling's red is the branch before it (r2)
+      if [ "${LATCH_RED:-1}" = 1 ]; then node "$L/tools/latch/attack3.mjs" --dist "$L/trees/latch-dist-red" --engine "$E" --label attack-red --cells inverse,pseudo,focusstop,focusleft,focusbox > "$R/latch/attack-red-$E.log" 2>&1; say "latch attack red rc=$?"; fi
+      node "$L/tools/latch/attack3.mjs" --dist "$L/trees/latch-dist-r2" --engine "$E" --label attack-r2${LATCH_TAG:+-$LATCH_TAG} --views "${LATCH_VIEWS:-1440x900,390x844}" --cells inverse,siteauto,pseudo > "$R/latch/attack-r2${LATCH_TAG:+-$LATCH_TAG}-$E.log" 2>&1; say "latch attack r2 rc=$?"
+      node "$L/tools/latch/attack3.mjs" --dist "$L/trees/latch-dist-head" --engine "$E" --label attack-head${LATCH_TAG:+-$LATCH_TAG} --views "${LATCH_VIEWS:-1440x900,390x844}" --cells ${LATCH_CELLS:-inverse,siteauto,pseudo,focusstop,focusleft,focusbox} > "$R/latch/attack-head${LATCH_TAG:+-$LATCH_TAG}-$E.log" 2>&1; say "latch attack head rc=$?"
+      [ "${LATCH_WITNESS:-1}" = 1 ] && node "$L/tools/latch/witness.mjs" --dist "$L/trees/latch-dist-head" --engine "$E" --label witness-head > "$R/latch/witness-head-$E.log" 2>&1; say "latch witness head rc=$? $(tail -1 "$R/latch/witness-head-$E.log" | cut -c1-200)" ;;
+    readout)
+      cd "$L/tools/bm5" || exit 2
+      node readout.mjs "$E" cut > "$R/bm5/readout-cut-$E.log" 2>&1; say "readout cut rc=$? $(count "$R/bm5/readout-cut-$E.log")" ;;
     bm5head)
       cd "$L/tools/bm5" || exit 2
       node clip.mjs "$E" head > "$R/bm5/clip-head-$E.log" 2>&1; say "clip head rc=$? $(count "$R/bm5/clip-head-$E.log")"

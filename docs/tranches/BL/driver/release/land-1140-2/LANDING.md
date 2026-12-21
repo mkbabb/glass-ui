@@ -1,7 +1,9 @@
 # The 11.4.0 landing, part 2: the owner's order of 15 December, then the release
 
-The build seat (claude-opus-5-5), round 1 on 19 December from 17:26, and round 2 from 18:55
-(the section after this one). Part 1's record is
+The build seat (claude-opus-5-5), round 1 on 19 December from 17:26, round 2 from 18:55,
+resumed on 20 December from 19:50 after the usage limit cut it, and round 3 from 23:54 on 20
+December (the three sections after this one). **The branch is at `b8dbb0ef3`, 105 commits on
+v11.3.1; version 11.4.0; nothing pushed, tagged or published.** Part 1's record is
 `BL/driver/release/land-1140/LANDING.md`; its last section, the orchestrator's ruling at its
 close, was read first, and this part lands by it, by the four owner-95 lanes' rulings and by the
 owner-95 table's section 7.
@@ -31,6 +33,223 @@ but for `ci.yml`'s eight files and `docs/design/tunable-anim.md`, its own git ro
 hash for hash after each `git am` (`readings/am.log`; at commit 90, `4d94b8a3e04625a5`, the two
 listings read with unquoted paths), and the nine `docs/` files the scratch tree carries are the
 branch's.
+
+## Round 3, on 21 December: C1, the pointer rule's wording, and the head read again
+
+The build seat (claude-opus-5-5), round 3, from 23:54 on 20 December. It read `git log` on
+`release/11.4.0` first (`ebd08c707`, 102 commits on v11.3.1, clean), then the round-2 critic's
+section of `critique.md` and this record, and kept what held. Three commits went on, each
+built on the scratch tree and taken by `git am` (`tools/am-land.sh r3-base c1-ratchet
+ebd08c707`, `readings/am.log`, "build seat round 3"); the branch is at `b8dbb0ef3`, 105 commits
+on v11.3.1, its tree outside `docs/` the scratch tree's hash for hash (`fb035b4d7276c037`).
+None was amended or moved. Nothing is pushed, tagged or published.
+
+| # | commit | what |
+|---|---|---|
+| 103 | `21dd119aa` | C1: at rest the focus veil takes no inline opacity, so the opaque switch fades it out and back (the critic's patch) |
+| 104 | `f63921a66` | the critic's note: the latch's pointer rule outranks a site's normal `pointer-events` declarations |
+| 105 | `b8dbb0ef3` | the bundle ratchet after commit 103, 3,425,871 to 3,425,889 |
+
+**C1, a modal Dialog's focus veil under a runtime flip** (commit 103). The critic's patch
+(`critique-r2/critic-r2.patch`, sha256 `bf0865f241988d3d`), taken unchanged by `git am`.
+`ModalOverlay.vue` handed the veil the scrim's spring opacity inline with `transition: none`
+and kept both at rest, where they outranked commit 93's rule: under `data-glass="opaque"` the
+veil left the page in the flip's frame, and when the switch cleared it was back in the first
+frame at opacity 1. Now the veil takes the inline opacity and `transition: none` only while
+the scrim moves (an opacity under 1); at rest the sheet holds its opacity and its clocks, so the
+switch's rule fades it out and then removes it, and its `@starting-style` fades it back from 0.
+- Unit witness: `ModalOverlay.test.ts` "hands the veil the scrim's alpha only while the scrim
+  moves", red on commit 102's source, 1 of 18 (`expected '1' to be ''`,
+  `readings/round3/c1-unit-red.txt`); on the cure the dialog and sheet files with
+  `focus-veil` and `opaque-flip`, 263 of 263 over 35 files (`c1-unit-green.txt`).
+- The `flip` cell, amended as the critic asks (`tools/shape/fixes.mjs`): an element drawn in one
+  frame and not drawn in the next while its opacity is still the one it rested at before the
+  flip is a jump, and so is one not drawn and then drawn at the opacity it rests at after. The
+  cell had dropped every frame in which an element is not drawn, so a veil that leaves at once
+  left it one drawn frame and nothing to judge; that is how commit 93 read green.
+- Read on commit 102's page (`trees/shape-dist-c1red`) and the cure's (`shape-dist-c1cure`),
+  light and dark, at 1440 and 390, at the default motion and under Reduce Motion:
+  - Chromium (149.0.7827.55, the headless shell): commit 102's `dialog` form red 8 of 8, the
+    veil gone at frame 1 and back at frame 1 at opacity 1 in each direction; the cure green 24
+    of 24, the veil fading over 2 to 19 frames between its ends before it leaves (its last drawn
+    opacity 0.09 or less) and back from 0 over 4 to 30 frames
+    (`readings/round3/flip-chromium.log`, `.json`).
+  - WebKit 26.5 (build 2311): the same 8 of 8 red on commit 102, and the cure green 24 of 24,
+    the veil fading over 10 to 18 frames before it leaves and back from 0 over 14 to 29
+    (`flip-webkit.log`, `.json`). No cell met build 2311's colour-mix abort, so none was read
+    again in 2370.
+  - The `page` and `sheet` forms read green on both trees in both engines; the halo's return in
+    one frame (owner question 4 under "The landing") is still recorded apart.
+- A Dialog's own close, with no switch, which the critic read green on both, is unchanged: the
+  veil takes the spring's opacity again as soon as the scrim moves. On the head it is read in
+  BM-6's `dialog-leave` presentation (`test:browser`) and the exits gate's fades, below.
+- The head's page (`trees/shape-dist-head3`, commit 105) is the cure's file for file (`diff -rq`
+  finds no difference, `readings/round3/shapehead.txt`), so the cure's reading is the head's.
+
+**The pointer rule's wording** (commit 104, the critic's note). An `!important`
+`pointer-events` in a style attribute outranks glass's `!important` rule in a layer, so a
+button whose style attribute carries one takes the point inside an out unit (the critic read it
+in both engines). The rule outranks every normal declaration, a style attribute's included. The
+CHANGELOG's two lines, the motion README's and `scroll-choreography.css`'s comment now say a
+normal declaration where they said any `pointer-events` of a site's, and so do round 2's section
+above and the atlas letter. No behaviour changes.
+
+**The ratchet** (commit 105). `npm pack --dry-run` after the library build of the committed tree
+at commit 104 reads 3,425,889 B over 957 files: +18 B, all in `title.js`, the chunk that
+carries `ModalOverlay` (`readings/round3/pack-c1.json`, `pack-diff-c1.txt`). Commit 104 changes
+no file the package ships. The library build of the head reads the same generation hash
+(`034fd67e`), and its pack the same 3,425,889 B (`readings/round3/head/pack-diff.txt`).
+
+**The critic's other notes.**
+- *The hints' eight Chromium columns*: put to the owner with a default (the hints lane's
+  question 3 below), with where the column lies: 3 to 4 px inside the end that hides nothing.
+- *`v-latch` in a site's unit test*, read from the source, no change: `play()` reaches
+  `el.animate()` only for a flip after the first, while `matchMedia` matches the moving media
+  and the unit resolves glass's `--spring-present` or `--exit-curve`. jsdom has no
+  `matchMedia`, and a site's unit run loads none of glass's sheets (vitest processes no CSS by
+  default), so the reads stop first and no `animate` is called.
+- *The letters*: each letter whose sliders show their value while held now carries part 1's
+  readout note (a slider within 6 px of the screen's top shows it mostly above the edge; no
+  site at the refs in SITES.md mounts a vertical glass slider); the atlas letter says to set
+  the switch before the page first draws, and that its hover card's plate
+  (`elevation.css:172`, its own tokens) still switches in one frame. atlas's newest line is now
+  `u/o95-r12-atlas` (`e860464d`, 20 December 22:45), on glass 11.3.1; its letter and the table
+  in SITES.md say so.
+- *An engine without container style queries* and *the Card's `corner` prop*: put to the owner
+  with defaults ("The landing", 7 and 8).
+- Part 3 (`ORCH-NOTE-PART3.md`: the latch's `held` and the 14 px label floor) is outside this
+  round, as the note says; nothing here builds it.
+
+**The head read again.** Commit 103 changes the Dialog's veil at rest, so the head was read
+again where a Dialog or a Sheet is on the page, and in full where the brief names a gate; each
+run through the guard, one heavy run of this seat at a time, WebKit under `--exclusive webkit`
+and started only when the lock was free (`tools/queue-round3.sh`, `readings/round3/queue.log`).
+
+| Read | Result | Log (under `readings/round3/`) |
+|---|---|---|
+| the library build | rc 0; the same generation (`034fd67e`) as the build of commit 104 the ratchet was measured on | `head/build.txt` |
+| the type check after the build (sources, then tests, the 11.4.0 packages' types in the overlay) | rc 0, no error | `head/typecheck.txt` |
+| the demo build and its eager graph | 563,793 B over 58 modulepreloads and one entry: +14 B, all in the Dialog's chunk (`DialogDescription.js`), 431 B under the 551 KiB ceiling; the boot gate holds in the unit suite | `head/demo.txt`, `head/eager-head.jsonl`, `eager-diff.txt` |
+| the whole unit suite, two workers, with CI's eight docs files | 400 files; 3,483 passed (round 2's 3,482 and the veil case), 4 expected failures, 1 skipped, none failed | `head/vitest.txt` |
+| `npm pack --dry-run` | 3,425,889 B over 957 files, +18 B in `title.js` against round 2's head | `head/pack.json`, `head/pack-diff.txt` |
+| `verify:package` | `CLEAN`: 212 claims, 484 declarations, 157 sheets, roster 297 of 297, the pack at its datum | `head/verify.txt` |
+| `regen-exports --check` | exact, 75 of 75; fail-closed and fidelity PASS | `head/regen.txt` |
+| `test:browser`, the whole browser suite (BM-6's presentations among them) | 20 files, 545 of 545, in each engine | `head/browser.txt`, `head/browser-webkit.txt`, `bm6/` |
+| C1, the amended `flip` cell | commit 102 red 8 of 8 (the `dialog` form), the cure green 24 of 24, in each engine; the head's page is the cure's | `flip-*.log`, `.json`, `shapehead.txt` |
+| the corners fixes on the head (`option`, `stadium` with the bars, `subtree`, `opaque`, `flip`) | Chromium 64 of 64; WebKit `option`, `stadium` and `subtree` 16 of 16 and `opaque` 24 of 24, `flip` the cure's 24 of 24 | `c-fixes.txt`, `w-fixes-a.txt`, `w-fixes-b.txt`, `shape/` |
+| the corners lane's cells (`controls`, `theme`, `bar`, `seated`, `reach`, `opaque`, `focus`) | 32 of 32 in each engine, each beside round 2's reading of commit 100, which also holds | `shape/lane-cells-head3-*.md`; the runs in `../shape/lane-cells-head3-*.json` |
+| BM-3's cells that open a Dialog or a Sheet (`entrance`, `origin`, `reduced`) | entrance 16 of 16, origin 8 of 8, reduced 36 of 36, in each engine | `bm3-*.json`, `c-bm3.txt`, `w-bm3.txt` |
+| the exits gate's part 4, through the private-cache wrappers (the Dialog's and the Sheets' fades among them) | WebKit phone 16 passed, 2 skipped; desktop 18 passed. Chromium phone 17 passed, 1 skipped; desktop 18 passed: round 2's counts | `exits/exits4-summary.txt` |
+| the corners captures (in this folder's `captures/head/`) | retaken on the head: 48 pictures, the lane's 12 pages at 390 and 1440, light and dark (Chromium, motion reduced, each the settled page), beside `BL/design/shape-1140/captures/v11.3.0/`; the Dialog page shows the modal open, its veil at rest drawn at the sheet's opacity 1 where it was drawn at an inline 1 | `c-captures.txt` |
+
+The other lanes' witnesses read on commit 100 in round 2 stand for the head (the hints, the
+latch, the glide, BM-5, BM-13 and the carousel rows, in "The head's readings" below): commits 101
+to 105 change no file their pages load but the Card's notes and the Dialog's overlay, and none of
+their cells opens a modal Dialog but BM-5's round-4 cell, whose Dialog runs with its motion off,
+where the veil takes no inline opacity before the change or after it.
+
+## Round 2, resumed on 20 December: B7's ruling, the release gate, and the readings
+
+The first pass of round 2 was cut by the weekly usage limit on 19 December, after it had taken
+some readings once the disk flag cleared (19:28 to 20:35: the corners, BM-5 and the hints in
+WebKit, and a head read that ran on a half-written `dist/`). The orchestrator resumed the round
+at 19:50 on 20 December (63 GB free, no flag) with its ruling on B7. This pass read `git log` on
+`release/11.4.0` first (`aeff7b39b`, 95 commits on v11.3.1, clean), then this record, and kept
+what held. Two commits the first pass had made on the scratch tree and not taken (a roster
+rebind, and a ceiling rebind whose message was cut off) were set aside under the tags
+`old-roster` and `old-boot` and made again below. The 19 December readings of the head are kept
+apart (`readings/head-cut-1219/`, `readings/r2/`), since the head has moved.
+
+Seven commits went on, built on the scratch tree and taken by `git am` (`readings/am.log`,
+"round 2, second attempt"); the branch is at `ebd08c707`, 102 commits on v11.3.1, its tree
+outside `docs/` the scratch tree's hash for hash (`42c3e6abaf836d3b`). Nothing is pushed,
+tagged or published.
+
+| # | commit | what |
+|---|---|---|
+| 96 | `3712ec013` | B7: a latched unit that is out takes no pointer, whatever `pointer-events` a site gives it or its parts |
+| 97 | `996842654` | B2: `.published-roster` binds `--radius-mark` and `--radius-surface` |
+| 98 | `e5d9b7147` | B2: gate:boot-graph's ceiling 550 to 551 KiB, with the reason |
+| 99 | `6ede37774` | B2: the bundle ratchet after part 1's item, 3,381,604 to 3,381,678 |
+| 100 | `dc9f65765` | B2: the bundle ratchet after the release, 3,381,678 to 3,425,740 |
+| 101 | `57a86ce2f` | the Card's notes: `corner="room"` sets the room's padding, and every Card draws the surface corner |
+| 102 | `ebd08c707` | the bundle ratchet after commit 101, 3,425,740 to 3,425,871 |
+
+**Commits 101 and 102.** The carousel rows' `card` cell read red on the head in both engines,
+4 of 80 forms: it holds a room Card at 24 px, part 1's corner, which the corners rows moved to
+the surface corner (10 px) with every Card. Its concentric rules and the room's padding hold
+(`readings/rows-head/head.*.json`). Reading why turned up three notes the corners rows left
+behind: the `corner` prop's notes in `Card.vue`, which ship in the Card's types, and the
+Card's README still gave a room Card 24 px and a Card 16 px, and the CHANGELOG set the room's
+padding "one family step under its corner", which no longer holds at 10 px. Commit 101 makes
+each say what a room Card draws: the room's padding, 20 px on a wide screen and 12 px on a
+narrow one, and the surface corner. The Card's types grew 131 B, so commit 102 rebinds the
+ratchet by `npm pack` after the committed tree's build (3,425,871 B over 957 files); the type
+check after the build reads clean, the Card's and the docs' tests 39 of 39, and
+`verify:package` `CLEAN` on it.
+
+**B7, by the orchestrator's ruling** (commit 96). `data-latch-live` goes, with the keep-live path
+it served and its `getComputedStyle` read after each batch's writes. The out rule is now one
+rule: the unit, its `::before` and `::after`, and every descendant's box with its own `::before`
+and `::after` take `pointer-events: none !important` while the unit is out, in `components`
+under the same media as the hidden state. `!important` in a layer outranks a site's own normal
+declaration, unlayered or in `utilities` or in a style attribute, so no normal declaration of a
+site's keeps an out unit live; an `!important` one in a style attribute does (the round-2
+critic's note, and commit 104's wording, in round 3). `v-latch` writes `data-latch` and `data-latch-from` and nothing else. The
+README says in one sentence that a latched unit that is out takes no pointer, nor any box in it,
+and that a unit that must stay live is not latched; the CHANGELOG's line and MIGRATION's line
+drop the attribute; `scroll-choreography.css` says the same; the atlas letter says a unit it
+wants live goes without `v-latch`. Unit witness: `latch-pointer.test.ts`, rewritten to read the
+one rule's six selectors and its `none !important`, and that a unit with `pointer-events: auto`
+of a site's own goes out with only its two attributes and with one style read before the
+writes: red 2 of 2 on commit 95's code (`readings/r3/b7-red.txt`), the motion files 150 of 150
+on the fix (`b7-green.txt`). Browser witness: the critic's `inverse` cell (a unit kept visible
+and live from `utilities`), a new `siteauto` cell (a unit and its button each with
+`pointer-events: auto` in their style attribute) and `pseudo`, at 1440 and 390, light and dark,
+on commit 95's tree (`trees/latch-dist-r2`) and the head. On commit 95's tree the button of
+`inverse` and of `siteauto` takes the click while its unit is out, 8 of 8 forms red in each
+engine; on the head it takes none while out and the click once in, 8 of 8 green in each, and
+`pseudo` stays green (`readings/latch/attack-r2-wide-webkit.json`,
+`attack-head-wide-webkit.json`, `attack-r2-chromium.json`, `attack-head-chromium.json`). The
+lane's focus cells read green beside them at both widths. Reduce Motion hides no unit, so the
+rule does not apply there; the lane's `prm` cell reads that on the head.
+
+**B2, the release gate.** The library build on commit 96 stopped: it reads the emitted roster
+against `.published-roster` and found `theme --radius-mark` and `theme --radius-surface`, the
+corners lane's two role tokens, not bound (as it had on 19 December at commit 95,
+`readings/r2/head-1.txt`). So the branch had not built since the corners rows; commit 97 binds
+the two names, and no name leaves the roster. Then the demo, built fresh on the head, read
+563,779 B eager over 58 modulepreloads, 579 B past 550 KiB; the gate failed 1 of 14
+(`readings/r3/boot-graph-head.txt`). The first pass's build of the demo after each row in turn
+(`readings/r2/eager-steps.jsonl`) puts 1,206 B of the 1,235 on one row, the hint that takes no
+pointer: its reading of the triggers round it is the Tooltip's own code, and the demo's shell
+mounts hints at boot. That is the hint's behaviour, which every page that mounts a hint at boot
+pays, so commit 98 rebinds the ceiling to 551 KiB with the reason in the gate's comment and a
+line in the CHANGELOG's boot group; the gate reads 14 of 14 (`boot-graph-rebound.txt`). The
+bundle ratchet: `npm pack --dry-run` after the library build of commit 50's tree reads 3,381,678
+B over 954 files (+74 B, all in `slider.js`; `readings/r3/pack-item.json`), and after the
+library build of the head 3,425,740 B over 957 files (`readings/head/pack.json`, the per-file
+account in `readings/r3/pack-diff-item-head.txt` and commit 100's subject). Commits 99 and 100
+bind each. `verify:package` on the head reads `CLEAN`: 212 claims, 484 declarations, 157 sheets,
+a roster of 297 of 297, the pack at its datum (`readings/head/verify.txt`).
+
+**B3 to B6** stand as round 2's first pass built them (commits 91 to 94); this pass read their
+browser witnesses on the head (below).
+
+**B1, the readings.** Every reading the critic listed was taken on the head (commit 100,
+`f114a89` on the scratch tree, the branch's `dc9f65765` outside `docs/`), each through the
+guard, WebKit under `--exclusive webkit`, one heavy run of this seat at a time
+(`tools/queue-r3.sh`, `queue-r3b.sh`, `readings/r3/queue.log`). The table is in "The head's
+readings" below. The build, the type check after it, the demo and its eager graph, the whole
+unit suite (3,482 passed), the pack and `verify:package` read clean after commits 97 to 100; `test:browser` reads 545 of 545 in each engine; every fix's browser cell is red on its
+red and green on the head in both engines, light and dark, at 1440 and 390, under Reduce Motion
+where it moves; the nine lanes' own witnesses read on the head in both engines, each red
+accounted for in the table (the readout across the axis, the owner's note; the glide critic's
+`miss` bound and a Reduce Motion first frame; the carousel rows' `reverse` flash, their owner
+question; the rows' room Card at 24 px, cured in commit 101; one antialiased column of the
+hints' strip in Chromium); the exits gate's part 4 passes in both; the corners captures are
+retaken. WebKit build 2311 stalls after about 90 pages in one browser on this release's pages,
+so its longer runs were read in 2370 as well, as the brief asks.
 
 ## Round 2: the critic's seven items, and how each was cured
 
@@ -62,9 +281,8 @@ switch, it reads every drawn element's backdrop filter outside a dock. With moti
 under Reduce Motion, light and dark, 1440 and 390. Red is `shape-rows` and `df9374dc1`'s tree,
 green the head.
 
-**B2, the release gate.** Still owed with B1: the boot graph's ceiling against the demo build,
-and the bundle ratchet rebound by `npm pack` after the committed tree's build, each its own
-commit. No build could run.
+**B2, the release gate.** Owed in this pass, since no build could run; the resumed pass built it
+(commits 97 to 100).
 
 **B3, the Slider's three unguarded `getAnimations`** (commit 91, `78af6a547`). The critic's
 patch (`critique-r1/critic-r1.patch`, sha256 `88d4baf3203076ab`), applied unchanged: the fold's
@@ -77,7 +295,7 @@ Every `getAnimations` call in `src/` on the head is now guarded or sits beside a
 `el.animate()` that needs the same API (`playSpring`'s `keep`, part 1's, which runs only after
 its own `animate()`); 11.3.1's unguarded ones in the dock and the Command are as they were.
 The CHANGELOG's "a site's own unit tests keep passing" holds for such a test. keyframes.js's two
-Slider tests under jsdom are owed with the built package.
+Slider tests under jsdom were not read (the head's readings say why).
 
 **B6, the stadium line and the bars** (commit 92, `1c5a7ade9`). `--radius-bar` and
 `--radius-strip` read `min(var(--radius-control), var(--radius-xl))`: 6 px at the default, and
@@ -99,7 +317,9 @@ var(--ease-standard), display var(--duration-fast) allow-discrete`: the critic's
 up when the switch flips fades on its out clock and then leaves the page; one mounted under the
 switch, a modal Dialog's, is never drawn, so the mount law and "no backdrop filter at rest" hold.
 When the switch clears, an engaged veil comes back from 0 on its in clock (its existing
-`@starting-style`). The file's laws stand (one backdrop sample, opacity the only transition with
+`@starting-style`). For a modal Dialog at the default motion this held only from commit 103:
+until then the Dialog's inline opacity and `transition: none` outranked the rule, so its veil
+left and came back in one frame (round 3, C1). The file's laws stand (one backdrop sample, opacity the only transition with
 a clock). Unit witness: `focus-veil.test.ts` "under the site's opaque switch, fades on its out
 clock and then leaves the page", red on `df9374dc1`, green 17 of 17. Browser witness: the `flip`
 cell's `dialog` page, and its resident-filter read.
@@ -142,15 +362,17 @@ browser can read: that each engine re-resolves the root's composed tokens on eve
 level's transition, and that the style query follows the animated level; if either fails, the
 flip steps where it stepped before and the cell reads red.
 
-**B7, `data-latch-live`.** Not changed: the name is the orchestrator's to rule, and the question
-is below ("The landing", 7) with its two costs and the cheap change on each side.
+**B7, `data-latch-live`.** Not changed in this pass: the name was the orchestrator's to rule. The
+ruling came on 20 December, and commit 96 builds it (the section "Round 2, resumed" above).
 
 **The critic's notes.** The `static` note and `useBarShape`'s comment: commit 92. The glide's
 "a frame": commit 95 (`aeff7b39b`) gives the bound its figure, 1000/60 ms, a frame at 60 Hz and
-two at 120, in the source comment and the CHANGELOG. The hints' simpler direction signal is
-still owed with B1. The stale `data-latch-live` mark under Reduce Motion turned on while a unit
-is out is harmless, as the critic found, and is part of question 7. LANDING's questions now carry
-B4's kept steps and B7's name.
+two at 120, in the source comment and the CHANGELOG. The hints' direction signal: no simpler
+form was found to try (a `dir` attribute or `:dir()` misses a CSS `direction`, and `direction`
+itself runs no transition), so it is kept with its comment, and the resumed pass read it on the
+head: the `turn` cell, by `dir` and by CSS `direction`, at rest and mid-pan, 16 of 16 in each
+engine. The stale `data-latch-live` mark under Reduce Motion turned on while a unit
+is out went with the mark (commit 96). LANDING's questions now carry B4's kept steps.
 
 ## The commits
 
@@ -182,15 +404,24 @@ B4's kept steps and B7's name.
 | 93 | `9cc9609e8` fix(glass): under data-glass="opaque" the focus veil fades and then leaves the page, so a modal mounts no backdrop filter | round 2, B5 | `focus-veil.test.ts`: red on commit 92, 17 of 17; the `flip` cell's `dialog` page, owed | landed |
 | 94 | `edb327e62` fix(glass): a runtime flip of data-glass="opaque" eases the level at the root, so every surface firms over its clock and a blur leaves only at level 0 | round 2, B4 | `opaque-flip.test.ts`: red 4 of 4 on commit 93's sheets, 4 of 4; the `flip` cell, owed | landed |
 | 95 | `aeff7b39b` docs(slider): a glide's start is bounded at 1000/60 ms before its write, a frame at 60 Hz and two at 120 | round 2, the critic's note | none needed | landed |
+| 96 | `3712ec013` fix(motion): a latched unit that is out takes no pointer, whatever pointer-events a site gives it or its parts | round 2 resumed, B7 by the orchestrator's ruling | `latch-pointer.test.ts`: red 2 of 2 on commit 95's code, the motion files 150 of 150; the `inverse`, `siteauto` and `pseudo` cells, red on commit 95's tree and green on the head | landed |
+| 97 | `996842654` chore(release): .published-roster rebind, adding theme --radius-mark and theme --radius-surface | round 2 resumed, B2: the library build stopped on the two names | the library build: rc 1 on commit 95's tree (19 December, `readings/r2/head-1.txt`) and on commit 96's (20 December, ".published-roster: 2 name(s) in the emitted roster are not in the datum"), rc 0 here; `verify:package`'s roster 297 of 297 | landed |
+| 98 | `e5d9b7147` chore(build): gate:boot-graph byte ceiling 550 -> 551 KiB (the hint that takes no pointer, +1,206 B in the entry) | round 2 resumed, B2 | `boot-graph.test.ts` on the head's demo build: 13 of 14 at 550 KiB, 14 of 14 here | landed |
+| 99 | `6ede37774` chore(build): bundle-ratchet rebind 3381604 -> 3381678 | round 2 resumed, B2: the rebind after part 1's item | `npm pack` after the library build of commit 50's tree | landed |
+| 100 | `dc9f65765` chore(build): bundle-ratchet rebind 3381678 -> 3425740 | round 2 resumed, B2: the release's rebind | `npm pack` after the library build of the head; `verify:package` `CLEAN` | landed |
+| 101 | `57a86ce2f` docs(card): corner="room" sets the room's padding, and every Card draws the surface corner | round 2 resumed: three notes the corners rows left behind | `tests/components/card`, `docs`, `design`: 39 of 39 | landed |
+| 102 | `ebd08c707` chore(build): bundle-ratchet rebind 3425740 -> 3425871 | round 2 resumed: the rebind after commit 101 | `npm pack` after the library build of commit 101's tree; `verify:package` `CLEAN` | landed |
+| 103 | `21dd119aa` fix(dialog): at rest the focus veil takes no inline opacity, so the opaque switch fades it out and back | round 3, C1: the round-2 critic's patch | `ModalOverlay.test.ts`: red 1 of 18 on commit 102's source, the dialog, sheet, veil and flip files 263 of 263; the amended `flip` cell, red on commit 102's page and green on the cure, in both engines | landed |
+| 104 | `f63921a66` docs(motion): the latch's pointer rule outranks a site's normal pointer-events declarations | round 3, the round-2 critic's note | none needed (the CHANGELOG, the motion README and a CSS comment) | landed |
+| 105 | `b8dbb0ef3` chore(build): bundle-ratchet rebind 3425871 -> 3425889 | round 3: the rebind after commit 103 | `npm pack` after the library build of commit 104's tree; `verify:package` on the head | landed |
 
-`readings/commit-map.txt` maps each to its scratch commit; `readings/witness-units.txt` holds
+Every browser witness this table calls owed was read on 19 and 20 December ("The head's
+readings"). `readings/commit-map.txt` maps each to its scratch commit; `readings/witness-units.txt` holds
 each unit witness with its red and its green, and `readings/unit-*.txt` the runs.
 
-Owed, each its own commit when a build can run: the bundle ratchet rebound after part 1's item,
-the boot graph's ceiling read against the assembled demo build (slimmed or rebound with its
-reason), and the ratchet rebound after the release's commits, measured by `npm pack` after the
-committed tree's build. Until then `verify:package` on the branch reads the ratchet at part 1's
-3,381,604 against a package that has grown.
+The three commits this list once owed are 98 to 100: the boot graph's ceiling read against the
+demo build and rebound with its reason, and the bundle ratchet rebound after part 1's item and
+after the release, each by `npm pack` after the library build of its tree.
 
 ## Part 1's item: the readout's reach inside a clipping card
 
@@ -200,10 +431,14 @@ it. It applied with `git am` on `fc7dbd380` unchanged (commits 49 and 50). The c
 Chromium readings stand for it (`land-1140/critique-r3/readings/clip-head+cure-chromium.log`:
 the clip cells 0 of 56 on the head and 56 of 56 on the cure, the controls 40 of 40 on both, the
 deep cuts 24 of 24, BM-5's own cells 12, 20 and 132 of their counts). Its WebKit reading, refused
-in part 1, was refused again here: `tools/battery.sh webkit clip` runs it, `clip.mjs` on BM-5's
-page from `base` (part 1's head) and from the cure, the deep cuts, then BM-5's own cells, with
-the page carrying the critic's fixtures (`tools/bm5/harness.ts`, from
-`land-1140/critique-r3/tools/bm5/`). The ratchet commit after it is owed with the others.
+in part 1 and in round 1 here, was taken on 19 December once the disk flag cleared
+(`tools/battery.sh webkit clip`: `clip.mjs` on BM-5's page from `base`, part 1's head, and from
+the cure, the deep cuts, then BM-5's own cells, the page carrying the critic's fixtures,
+`tools/bm5/harness.ts`): part 1's head 48 of 128, the cure 112 of 128 with its 16 reds all the
+readout across the axis (`topcut`, `vright`, the owner's note), the deep cuts 24 of 24, and on
+the cure BM-5's round 4 12 of 12, the landing's cells 20 of 20, rounds 1 to 3 126 of 132 (the six
+WebKit cannot read); `readout` on the cure 48 of 48 on 20 December
+(`readings/bm5/*-cut-webkit.log`). The ratchet commit after it is commit 99.
 
 ## Each lane's rows, and what was re-cut
 
@@ -238,7 +473,8 @@ all four.
 
 Each fix is built at its root as its own commit, in the order its ruling names it. Each unit
 witness below is red on the commit before the fix and green on it (`readings/witness-units.txt`).
-Each browser witness is written and was not run: the guard refused it.
+Each browser witness was refused in rounds 1 and 2 and read on 19 and 20 December, on the
+head and on the red its row names ("The head's readings").
 
 **The corners** (the ruling of 16 December 07:54).
 
@@ -307,7 +543,8 @@ line; it is not touched here.
 3. *The direction signal.* Kept, with its comment. `direction` is not animatable, so no
    transition runs on it, and a `dir` attribute alone misses a CSS `direction`; the logical
    `inset-inline-start` read through a physical `left` is the smallest property that changes when
-   either does. No simpler form was read in a browser (refused).
+   either does. The `turn` cell reads it on the head in both engines, 16 of 16 each (round 2,
+   resumed).
 
 **The latch** (the ruling of 16 December 09:36).
 
@@ -331,7 +568,9 @@ line; it is not touched here.
    `useScrollLatch().observe` gets no mark. Unit witness: commit 88, which reads the rule's
    selectors and the mark on a live unit and not on a plain one, red on commit 81's code. Browser
    witnesses: the critic's `pseudo` and `inverse` cells. The README, the CHANGELOG, `scroll-choreography.css` and the atlas letter say what the
-   rule does.
+   rule does. **Superseded by commit 96** (the orchestrator's ruling of 20 December): the mark,
+   its style read and the keep-live path are gone, and every box of an out unit takes
+   `pointer-events: none !important`.
 3. *The other notes.* The CHANGELOG says in one clause that find in page can highlight a match in
    the part of a hidden unit still on screen. SITES gives atlas's refs as of this landing
    (`u/lv-atlas` `d581ebb8`, the newest `u/o95-r11-atlas` `1d93e85c`). The lane's `trees/k` and
@@ -382,26 +621,38 @@ line; it is not touched here.
   `useSpringMount`'s row, the Slider's `knob`, `expand`, `loupe`, a site transition on the thumb,
   a test by role, `--ui-coarse-scale`, `CarouselContext`). `MIGRATION.md` ships in the package, so
   the ratchet is measured after it. The text is `texts/migration-11.4.0.md`.
-- **The boot graph** is owed: it reads a demo build, refused. Part 1 left 656 B of room under
-  550 KiB at 562,544 B; this part adds the latch's chunk (its own, lazily loaded in the demo), the
-  strip's reader and the hint's reading to the demo's entry where the entry imports them. The
-  CHANGELOG no longer gives the demo's figure (commit 90); the cost a site pays stands.
-- **The bundle ratchet** is owed, in its own commit, by `npm pack` after the committed tree's
-  build.
+- **The boot graph** (commit 98). The demo built fresh on the head reads 563,779 B over 58
+  modulepreloads and one entry, 579 B past 550 KiB. Built again after each row in turn (19
+  December, `readings/r2/eager-steps.jsonl`): part 1's head 562,544 B; the corners rows +8; the
+  hint's 300 ms opening and the pager dots' provider +21; the hint that takes no pointer +1,206
+  (its reading of the triggers round it is the Tooltip's own code, which the demo's shell loads at
+  boot); the strips' reader, the latch and the glide none, each in a chunk the shell does not
+  load at boot. No cut keeps the hint's behaviour, so the ceiling is rebound to 551 KiB (564,224
+  B, 445 B of room) with the reason in the gate's comment, and the CHANGELOG's boot group names
+  the 1.2 KB a page that mounts a hint at boot pays. The gate reads 14 of 14 on the head.
+- **The bundle ratchet** (commits 99 and 100), each by `npm pack --dry-run` after the library
+  build of its tree. After part 1's item (commit 50's tree): 3,381,678 B over 954 files, +74 B
+  in `slider.js`. After the release (the head): 3,425,740 B over 957 files, +44,062 B, the
+  per-file account in commit 100's subject (`readings/r3/pack-diff-item-head.txt`).
+  `verify:package` on the head reads `CLEAN`.
 - **regen-exports** reads exact on the head: `exportKeys 75/75, jsSubpaths=68, drops=0 adds=0
-  targetMismatch=0`, fail-closed PASS and fidelity PASS (a light read of the source; the post-build
-  symbol set is `verify:package`'s, owed).
-- **The published roster and the surface counts** need the built package (`verify:package`'s
-  claims, declarations, sheets and roster), owed. The new public names this part adds, each by its
+  targetMismatch=0`, fail-closed PASS and fidelity PASS, and `verify:package` reads the built
+  package `CLEAN`.
+- **The published roster and the surface counts** (`verify:package` on the head, against part 1's
+  head): 212 claims (212), 484 declaration files (481: `useScrollLatch.d.ts`, `vLatch.d.ts` and
+  the tabs' `useStripOverflow.d.ts` are new), 157 sheets (157), and a roster of 297 names (295:
+  `theme --radius-mark` and `theme --radius-surface`; no name leaves it). The library build reads
+  the emitted roster against `.published-roster` and stopped on those two, so the branch did not
+  build from the corners rows until commit 97 bound them. The new public names this part adds, each by its
   lane's brief: on `@mkbabb/glass-ui/motion-core`, `useStripOverflow` and the type
   `StripOverflow` (the hints lane, R-16), `useScrollLatch` and `vLatch` with their types (the
   latch lane, R-18); the tokens `--radius-mark` and `--radius-surface` (the corners lane, R-6);
   the Chip's `shape="rounded"` (R-2); the attributes `data-glass="opaque"` on `<html>` (R-21),
   `data-seats` (R-25), `data-latch` and `data-latch-from` (R-18), and `data-hoverable` on a hint
-  (R-7); the class `.segmented-tabs__port` (R-15). One name is this landing's, not a lane's:
-  `data-latch-live`, the mark the latch ruling's item 2 needs; it is named in the CHANGELOG and
-  MIGRATION. `tests/public-surface.spec.ts` gains the three functions' rows by the lanes' own
-  rows. The glide lane adds no public name.
+  (R-7); the class `.segmented-tabs__port` (R-15). The one name this landing minted,
+  `data-latch-live`, went by the orchestrator's ruling (commit 96), so every new public name is a
+  lane's. `tests/public-surface.spec.ts` gains the three functions' rows by the lanes' own rows.
+  The glide lane adds no public name.
 
 ## The head's readings
 
@@ -418,40 +669,70 @@ What this round read (light runs, `guarded --light`):
 | round 2: the unit files the flip and the bound touch (`tests/styles`, `gates`, `glass`, `tokens`, `docs`, `design`, the sheet, dialog and surface files) | 96 files, 936 passed, 2 expected failures, 14 skipped, 6 failed: the six that read a built `dist/` or demo, as before | `readings/r2/b4-touched-2.txt` |
 | round 2: the branch against the scratch tree | the same tree outside `docs/` (`945852b70121f471`), and the `docs/` files the same | `readings/am.log` |
 
-Owed, each written and ready (`tools/builds.sh`, `tools/battery.sh`, `tools/head.sh`,
-`tools/exits/part4.sh`, `tools/shape/capture.mjs`, `tools/glide/witness/probe.mjs`; ROOT.md gives
-the order):
+**Round 2 resumed (20 December): the head.** Every reading below is of the head at commit 100
+(`f114a89` on the scratch tree; the branch's `dc9f65765` outside `docs/`), each through the
+guard, one heavy run of this seat at a time, WebKit under `--exclusive webkit`. Commits 101 and
+102 change notes only (the Card's prop notes, its README, the CHANGELOG, a test's header, the
+ratchet); on them the library build, the type check after it, the pack and `verify:package`
+were read again (`readings/head/`, the commit-100 reads kept in `readings/r3/*-f114a89.*`). Chromium is the Playwright 1.61.1 headless
+shell (149.0.7827.55); WebKit is build 2311 (26.5) unless a row says 2370. "Both engines" means
+light and dark, at 1440 and 390, with motion allowed and under Reduce Motion where the cell
+moves, unless the row says otherwise.
 
-- the library build, the type check after it, the demo build and its eager graph, the whole unit
-  suite (`--maxWorkers=2`, with CI's eight docs files in the tree), the pack and
-  `verify:package`, `test:browser` in Chromium and WebKit;
-- each fix's browser witness above, red on its lane's rows and green on the head, in Chromium and
-  Playwright WebKit, light and dark, at 1440 and 390, under Reduce Motion where it moves;
-- part 1's item in WebKit, and BM-5's cells on the head;
-- the four lanes' own witnesses on the head (the corners' cells and census, the hints and strips'
-  `witness.mjs`, `versus.mjs` and `r3.mjs`, the latch's whole witness, the glide's seeking and
-  real-time cells) and part 1's five lanes' (the rows' `witness.mjs`, BM-3's cells and sweep,
-  BM-13's fit, BM-5's cells, BM-6's battery), in both engines;
-- the exits gate's part 4 through the private-cache wrappers, phone and desktop, WebKit under
-  `--exclusive webkit`;
-- the corners captures retaken on the head (`tools/shape/capture.mjs`, the lane's 12 pages at 390
-  and 1440, light and dark), to sit beside `shape-1140/captures/v11.3.0/`.
-- round 2's cells: `stadium` with its bars and the vertical strip, and `flip` (nothing open, a
-  strong-scrim Sheet, a modal Dialog; the resident-filter read at rest), red on `shape-rows`
-  and on commit 90's tree, green on the head, in both engines;
-- keyframes.js's two tests that drive the real Slider under jsdom
-  (`playback-ribbon-contract.test.ts`, `transport-phone-dock.test.ts`), against the packed
-  11.4.0.
+| Read | Result | Log |
+|---|---|---|
+| the library build | rc 1 on commit 96 (the roster, B2), rc 0 from commit 97 | `readings/head/build.txt` |
+| the type check after the build (sources, then tests, the 11.4.0 packages' types in the overlay) | rc 0, no error | `readings/head/typecheck.txt` |
+| the demo build and its eager graph | 563,779 B over 58 modulepreloads and one entry; gate:boot-graph 13 of 14 at 550 KiB, 14 of 14 at 551 (commit 98) | `readings/head/demo.txt`, `eager-head.jsonl`, `r3/boot-graph-*.txt` |
+| the whole unit suite, two workers, with CI's eight docs files | 400 files; 3,482 passed, 4 expected failures, 1 skipped, none failed | `readings/head/vitest.txt` |
+| `npm pack --dry-run` | 3,425,740 B over 957 files (commit 50's tree: 3,381,678 over 954) | `readings/head/pack.json`, `r3/pack-item.json` |
+| `verify:package` | `CLEAN`: 212 claims, 484 declarations, 157 sheets, roster 297 of 297, the pack at its datum | `readings/head/verify.txt` |
+| `regen-exports --check` | exact, 75 of 75; fail-closed and fidelity PASS | `readings/head/regen.txt` |
+| `test:browser`, the whole browser suite (BM-6's presentations, the shadow-root, sheet and trigger files among them) | 20 files, 545 of 545, in each engine | `readings/r3/w-browser.txt`, `c-browser.txt`, `readings/bm6/head-*/` |
+| B7's cells (`inverse`, `siteauto`, `pseudo`) | red on commit 95's tree, 8 of 8 forms a engine; green on the head, 8 of 8 a engine, `pseudo` green on both | `readings/latch/attack-*` |
+| B4, B5, B6 and round 1's corners fixes (`option`, `stadium` with the bars and the vertical strip, `subtree`, `opaque`, `flip` with the resident-filter read) | head 64 of 64 in each engine. Their reds, read on 19 December: the corners rows 4 of 64 green, commit 90's tree 20 of 64 (the bars and every `flip` form red), both engines | `readings/shape/fixes-*-final.log`; `fixes-*.log` (19 December) |
+| the hints' fixes (`reshow`, `turn`, `flip`) | head 16, 16 and 6 green in each engine; on the hints rows `reshow` 8 of 16 red in WebKit and 10 of 16 in Chromium | `readings/hint/probe-land-*.json` |
+| the latch's focus fixes (`focusstop`, `focusleft`, `focusbox`) | head green at 1440 and 390 in both engines; red on the latch rows (`focusstop`, `focusleft` and `pseudo`) in both | `readings/latch/attack-*` |
+| part 1's item, the readout in a clipping card (`clip`, deep cuts, `readout`) | WebKit 2311 on 19 December: part 1's head 48 of 128, the cure 112 of 128, deep cuts 24 of 24; `readout` on the cure 48 of 48 (20 December). On the head: Chromium 112 of 128, WebKit 2370 112 of 128; each engine's 16 reds are the `topcut` and `vright` cells, the readout across the axis (owner question "The landing", 2). WebKit 2311 stalls on the head's 90th page (below) | `readings/bm5/clip-*.log`, `readout-*.log` |
+| BM-5's cells on the head | round 4: 12 of 12 in each engine; the landing's cells: 20 of 20 in each; rounds 1 to 3: Chromium 132 of 132, WebKit 2370 126 of 132 (the six are the cells WebKit cannot read: a held touch, forced colours, the performance metrics, as on 19 December) | `readings/bm5/r4-head-*`, `land-head-*`, `r3-head-*` |
+| the exits gate's part 4, through the private-cache wrappers | WebKit phone 16 passed, 2 skipped; desktop 18 passed. Chromium phone 17 passed, 1 skipped; desktop 18 passed | `readings/exits/exits4-summary.txt` |
+| the corners lane's cells (`controls`, `theme`, `bar`, `seated`, `reach`, `opaque`, `shadow`, `focus`) | 32 of 32 in each engine, each beside the lane's own round-3 cure reading, which also holds | `readings/shape/lane-cells-head-*.md` |
+| the corners lane's census (Chromium, the 64 story pages, light) | every claimed corner holds: controls 266 of 266 at 1440 and 262 of 262 at 390, rows 142, surfaces 31, marks 29, round 96; no surface over one outer layer (v11.3.0: none of the controls, rows, surfaces or marks, and 28 surfaces over one) | `readings/shape/lane-census-head-chromium.md` |
+| the hints and strips lane's witness | 96 of 96 in each engine, judged by the lane's `judge.mjs` | `readings/hint/lane-head-*.md` |
+| the hints lane's `r3.mjs` and `versus.mjs` | `r3`: lit 6 of 6, flip 6 of 6, fast 4 of 4, turn 4 of 4, in each engine. `versus` against the tree before the hints rows (`pre-hint`): WebKit 117 of 117 (paintdir 108, raildir 3, bridgedir 2, docktap 4); Chromium 109 of 117, the 8 reds one column each (44 to 52 of 255) at the end of the strip that hides nothing, in light, right to left (by `dir` and by CSS `direction`), with the first or last tab chosen. The same 8 read on the hints lane's own rows and on commit 95's tree, twice each (`versus-paint-a`, `paint-b`), so they come with the port on the corners' 6 px strip, not with a later fix; the lane's own reading, against a tree with 11.3's corners, was 108 of 108 | `readings/hint/r3-head-*.json`, `versus-head-*.json` |
+| the latch lane's whole witness | Chromium 63 verdicts, all green; WebKit 60 green and `turn` red in the full run (a 19 ms frame under load gave a 0.327 step against the 0.3 bound), then `turn` alone three times, 6 of 6 green. The other 8 entries a engine are readings with no verdict | `readings/latch/witness-head-*.log`, `tools/latch/readings/turn-head-*` |
+| the glide lane's seeking cells | 72 of 80 in each engine. The 8 reds are the glide critic's `miss` cell, whose bound (half again the stream's step) the release does not claim: the head reads 1.18, 2.12 and 2.09 times the stream's step after 2, 3 and 5 missed frames (2.93 under Reduce Motion at 60 Hz), the glide critic's figures on the cure, and what the CHANGELOG's missed-frame line says | `readings/glide/seek-*.json` |
+| the glide lane's real-time cells, and the heavy cell | Chromium 102 of 104 on the head. The two reds are `heavyIdleRender` under Reduce Motion, whose first frame shows 0.56 and 0.58 of the travel against the cell's 0.5: the 100 ms ease-out's first frame, which the glide critic's trial of the same two lines reads at 0.44 to 0.59 by frame phase and its note names. The heavy cell red against head: the glide rows 16 of 24 red, the head 22 of 24 green. WebKit: in 2370, 104 of 104 on the head, `heavyIdleRender` under Reduce Motion included; in 2311 the run stalled at its 90th page (below), the 89 read before it all green. The heavy cell in WebKit reads the rows and the head 24 of 24 each, in 2311 and in 2370: the fault the fix cures was Chromium's alone, as round 1 found | `readings/glide/probe-head-*.json`, `heavy-*.json` |
+| part 1's lanes: the carousel rows' witnesses, BM-3's cells (with the sweep in Chromium) and player fixes | The rows: 76 of 80 in each engine, the 4 reds the `card` cell's room Card at 24 px (commits 101 and 102 above); the two-finger cells 28 of 28 in WebKit and 29 of 36 in Chromium, whose 7 reds are the `reverse` cell's flash of the slide under the finger (25 to 51 ms, the carousel rows' owner question 1; part 1 read 6 of these forms red); the three fixes 8 of 8 each. BM-3: tokens 8, entrance 16, running 4, canvas 4, cast 4, player 36, cold 4, reduced 36, all green in each engine; origin 8 of 8 in WebKit and 7 of 8 in Chromium, as part 1's full run read it (8 of 8 alone). The sweep (Chromium): 84 short legs and 10 cut legs a view as in part 1; the legs off G-2 rise from 34 to 55 and the reduced legs that still run from 17 to 36, every one added a `backdrop-filter` leg on a glass plate (200 ms, 150 ms under Reduce Motion), the Dialog's and Sheet's `border-color` leg, and at 390 the strip's direction signal (`left`): the opaque switch's ease (B4 and the corners ruling's item 4), which BM-3's sweep counts with the spatial properties. BM-3's player fixes: B9 24 of 24, B10 28 of 28, control 4 of 4, in each engine | `readings/p1/`, `readings/rows-head/` |
+| BM-13's fit | not run again: no file it reads (`src/components/fourier-field/`, the fourier-field stories, `src/composables/glass/procedural/`) differs between part 1's head and this one (`git diff --stat base land` is empty), and it runs on the same fourier 0.2.0, so part 1's reading in both engines stands | part 1's `readings/head-summary-*.txt` |
+| the corners captures on the head | 48 pictures, the lane's 12 pages at 390 and 1440, light and dark (Chromium, motion reduced so each is the settled page), beside `BL/design/shape-1140/captures/v11.3.0/` and the lane's `captures/cure/` | `captures/head/` |
 
-A WebKit cell that meets build 2311's colour-mix abort is read again in 2370 or 2388; none ran.
+**WebKit build 2311 stalls on the head's longer runs.** In one browser, 2311 stops loading a page
+after about 90 pages: BM-5's clip run at `vcut` dark 390 (twice, the same page each time), its
+rounds 1 to 3 at `lens` dark 390 (twice; the second time the browser process exited), and the
+glide's real-time run at `heavyIdleBefore` (the probe then waited with no timeout of its own and
+was stopped by this seat). No crash report was written. Build 2370 reads every one of those runs
+through to the end, with the results above. In a fresh 2311 browser the two pages it stalled on
+(`vcut` @100 and `lens`, dark, 390) load and read green (`readings/bm5/diag-*-2311.log`), so the
+stall comes with the count of pages in one browser, not with a page. The same runs on part 1's
+cure on 19 December read through in 2311 (256 pages in one browser for the clip run), so this
+release's page brings it on sooner; no reading here ties that to one change, and 2370 does not
+show it at any count.
+
+Not read: keyframes.js's two tests that drive the real Slider under jsdom
+(`playback-ribbon-contract.test.ts`, `transport-phone-dock.test.ts`) against the packed 11.4.0.
+keyframes.js's checkout carries glass 10.1.3 in its `node_modules`, which this seat may not
+install into, and its tests stub glass's barrel at fixed seams, so a run against 11.4.0 needs a
+tree with its own install. B3's own witness covers the path they take: the hover, leave, key
+focus and focus-out case in `no-web-animations.test.ts`, with glass's setup stub taken away.
 
 ## For the owner
 
-- **The corners captures** are owed (above). The lane's own captures of its cure
-  (`shape-1140/captures/cure/`, 48 pictures, its round 3) and of v11.3.0 (`captures/v11.3.0/`)
-  stand until then; the head moves no corner those pages show at rest beyond the cure but the
-  fields' bound under a site's stadium line, which no capture page sets, and the Select option's
-  corner, which the Select page shows only open.
+- **The corners captures** are retaken on the head: `captures/head/`, 48 pictures (the lane's 12
+  pages at 390 and 1440, light and dark), to set beside v11.3.0's (`BL/design/shape-1140/captures/v11.3.0/`,
+  the same names). Controls draw 6 px, surfaces 10 px and marks 4 px; the fields' bound under a
+  site's stadium line and the Select option's corner, which no page shows at rest, are read by
+  the `stadium` and `option` cells instead.
 - **The questions** follow, each with its default.
 - **The letters** are in SITES.md, one per site.
 
@@ -499,6 +780,13 @@ this landing. None is answered here; each is built on its default.
 2. The indicator's frost switches in one frame when the strip's feather arrives and when it
    leaves (a masked box is a backdrop root). *Default: as built; a feather that is not a mask is
    later work.*
+3. In Chromium, in light, a right-to-left strip whose tabs run past it, at the end of its pan
+   where the far end hides nothing, differs from the same strip before the hints rows in one
+   pixel column 3 to 4 px inside that end, by 44 to 52 of 255 (eight of the `versus` cell's 117
+   forms, by `dir` and by CSS `direction`, a fine and a coarse pointer). The same eight read on
+   the hints lane's own rows and on commit 95's tree, so they come with the port on the 6 px
+   strip; the lane's reading against 11.3's round strip had none, and WebKit, dark and left to
+   right read none. *Default: as built.* (Round 3, the round-2 critic's note.)
 
 **The latch lane** (`BL/design/latch-1140/LANDING.md`): no question to the owner. Its departures
 from the relay (Web Animations, a frame's flips told on the next frame, `room`, the focus rules)
@@ -584,7 +872,10 @@ as built.*
    grammar reaches the shell through `oklchToLinear`'s module; a site that draws the aurora's
    still ground at boot pays about 40 KB too. *Default: ship it, with a value.js leaf for the
    conversions as the next row.* No site at its origin/master mounts glass's aurora, so no
-   letter names it.
+   letter names it. Part 2 moved it once more, to 551 KiB (commit 98): the hint that takes no
+   pointer reads where it stands against the triggers round it, 1,206 B of the Tooltip's own
+   code, which every page that mounts a hint at boot loads. *Default: ship it; the CHANGELOG's
+   boot group names the cost.*
 2. A readout across the slider's axis can still leave the screen: a slider 6 px from the top
    shows its readout at −18 to 6 px, and a vertical slider 12 px from the right edge shows it past
    that edge. No site at origin/master mounts a vertical glass slider. *Default: as built in
@@ -602,17 +893,29 @@ as built.*
    ease at the root. A site's own `transition` on `<html>` replaces it, and the switch then
    steps for that site; MIGRATION tells it to list `--glass-level` and `--glass-grain-opacity`.
    No site at the refs in SITES.md sets one. *Default: as built.*
-7. **For the orchestrator: `data-latch-live`.** A public DOM attribute this landing minted for
-   the latch ruling's item 2 (a unit a site keeps live keeps each part's own `pointer-events`);
-   R-18 allowed `data-latch` and `data-latch-from`, and the ruling names no mechanism. CSS
-   cannot see a site's `pointer-events` on the unit, so `v-latch` reads it at the flip. Its
-   costs: one `getComputedStyle` per batch with an out flip, read after the batch's writes, so
-   it forces a style pass (the latch lane's "no added style time" was read before it
-   existed); and a mark read only at the flip, so a site's `pointer-events` set while the unit
-   is out reads stale (as does Reduce Motion turned on while it is out, harmless until the
-   media turns back). The cheap change on each side: keep it and read it in the next frame
-   before that frame's writes, which adds no style pass and leaves a kept-live unit's
-   click-through layers live for one frame; or drop it for the critic's trial (`inherit
-   !important` on every box of an out unit, three lines), which hands a kept-live unit's `auto`
-   to a layer that lets clicks through while the unit is out. *Default: as built, pending the
-   ruling; the README, the CHANGELOG, MIGRATION and the atlas letter name it.*
+7. Under the switch, the five blurs and the deep rung's and the veil's take `none` by a
+   container style query on the root's level (`@container style(--glass-level: 0)`). An engine
+   without style queries keeps `blur(0) saturate(…)` on every plate at rest under the switch,
+   where commit 67 set `none` at the root: a backdrop layer that draws nothing. Chromium and
+   WebKit, the brief's two engines, read none left. *Default: as built.* (Round 3, the round-2
+   critic's note.)
+8. The Card's `corner` prop now sets only the padding (`corner="room"`, the room's); every Card
+   draws the surface corner. The name predates 11.4.0, so it is no new public name. *Default:
+   the name stays in 11.x; 12.0.0 decides a rename.* (Round 3, the round-2 critic's note.)
+
+`data-latch-live`, a question in round 2's list, is no longer one: the orchestrator
+ruled on 20 December that the attribute and the keep-live path go, and commit 96 builds it (the
+section "Round 2, resumed" above).
+
+## The orchestrator's ruling at the close (2026-12-21 01:54)
+
+Part 2 (`wf_4c45fc94-c4f`) ended after three rounds. Round 1 did not hold: every heavy run was refused under DISK-LOW, and the B7 ruling followed. Rounds 2 and 3 held after fixes. `release/11.4.0` is at `b8dbb0ef3`, 105 commits on v11.3.1, version 11.4.0. Round 3's critic took no build, pack or browser reading (DISK-LOW from 01:34), so the head's whole reading is part 3's.
+
+**Part 3** (`driver/release/land-1140-3/`) takes, in order:
+1. **This round's three items:**
+   - **D3:** the veil under a flip made while a modal Dialog moves, cured at its root so the switch outranks the inline motion, as the halo's rule does;
+   - **D1:** the readout's measured reach in the letters and the question;
+   - **D2:** the atlas letter's hover-card sentence dropped.
+2. **The latch's `held` option and the group label's 14 px floor**, both asked by atlas (`ORCH-NOTE-PART3.md`). The B7 ruling's "no site asked for a hold" was wrong, so the hold comes as a binding option, with no DOM attribute.
+3. **The release's whole reading on the head**, the boot graph (431 B of room) and the ratchet.
+4. **The letters**, read again against atlas's r12 branches. They tell atlas that its `DockSearchPalette.vue:214` veil rule matches nothing on 11.4.0.

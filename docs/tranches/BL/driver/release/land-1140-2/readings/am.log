@@ -52,3 +52,18 @@ branch df9374dc1: outside docs/ 4d94b8a3e04625a5, scratch 4d94b8a3e04625a5; docs
 2026-12-19 19:19:10 edb327e62 fix(glass): a runtime flip of data-glass="opaque" eases the level at the root, so every surface firms over its clock and a blur leaves only at level 0
 2026-12-19 19:19:10 aeff7b39b docs(slider): a glide's start is bounded at 1000/60 ms before its write, a frame at 60 Hz and two at 120
 branch aeff7b39b: outside docs/ 945852b70121f471, scratch 945852b70121f471; docs files: all equal
+--- round 2, second attempt (2026-12-20)
+2026-12-20 20:01:49 3712ec013 fix(motion): a latched unit that is out takes no pointer, whatever pointer-events a site gives it or its parts
+2026-12-20 20:01:49 996842654 chore(release): .published-roster rebind, adding theme --radius-mark and theme --radius-surface
+2026-12-20 20:01:49 e5d9b7147 chore(build): gate:boot-graph byte ceiling 550 -> 551 KiB (the hint that takes no pointer, +1,206 B in the entry)
+2026-12-20 20:01:49 6ede37774 chore(build): bundle-ratchet rebind 3381604 -> 3381678 (+74 B: the readout's reach inside a clipping card, +74 in slider.js; measured by npm pack after the build of the tree at that fix)
+2026-12-20 20:01:49 dc9f65765 chore(build): bundle-ratchet rebind 3381678 -> 3425740 (+44062 B: MIGRATION's 11.4.0 section +10864; the strips' reader and the scroll latch on motion-core, +9981 in motion-core.js, +3587 in useStripOverflow.js and +6600 in their types; the Slider's glide, +2268 in slider.js; the strip's feather, +1902 in segmented.css and -821 in tabs.js; the README +1732; the hint that gives way, +1615 in tooltip.js and +1157 in overlay-plate.css; the corners and the opaque switch across the glass sheets; every other file under 700 B; measured by npm pack after the build of the committed tree)
+branch dc9f65765: outside docs/ a652c1cffa068344, scratch a652c1cffa068344; docs files: all equal
+2026-12-20 23:02:08 57a86ce2f docs(card): corner="room" sets the room's padding, and every Card draws the surface corner
+2026-12-20 23:02:08 ebd08c707 chore(build): bundle-ratchet rebind 3425740 -> 3425871 (+131 B: the Card's corner notes in its types, +131 in Card.vue.d.ts; measured by npm pack after the build of the committed tree)
+branch ebd08c707: outside docs/ 42c3e6abaf836d3b, scratch 42c3e6abaf836d3b; docs files: all equal
+--- build seat round 3 (2026-12-21): C1, the pointer wording, the ratchet
+2026-12-21 00:16:10 21dd119aa fix(dialog): at rest the focus veil takes no inline opacity, so the opaque switch fades it out and back
+2026-12-21 00:16:10 f63921a66 docs(motion): the latch's pointer rule outranks a site's normal pointer-events declarations
+2026-12-21 00:16:10 b8dbb0ef3 chore(build): bundle-ratchet rebind 3425871 -> 3425889 (+18 B: the focus veil takes the scrim's opacity only while the scrim moves, +18 in title.js, the chunk that carries ModalOverlay; measured by npm pack after the build of the committed tree)
+branch b8dbb0ef3: outside docs/ fb035b4d7276c037, scratch fb035b4d7276c037; docs files: all equal

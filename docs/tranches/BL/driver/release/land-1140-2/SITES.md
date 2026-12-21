@@ -1,17 +1,18 @@
 # 11.4.0's letters, one per site
 
-Written by the 11.4.0 landing's build seat, part 2, rounds 1 and 2, on 2026-12-19. Each letter is built
-from the nine lanes' SITES records as their rulings correct them: the carousel rows
-(`BL/design/rows-1140/SITES.md`), BM-3, BM-13, BM-5 and BM-6 (`BM/build/bm-{3,13,5,6}/SITES.md`,
-with part 1's corrections in `BL/driver/release/land-1140/SITES.md`), the corners
-(`BL/design/shape-1140/SITES.md`), the hints and strips (`BL/design/hint-strip-1140/SITES.md`),
-the latch (`BL/design/latch-1140/SITES.md`) and the glide (`BL/design/glide-1140/SITES.md`).
-Each site was read again here, read-only, with `git log`, `git show` and `git grep` at the ref
-below; nothing was fetched and nothing in any site was changed.
+Written by the 11.4.0 landing's build seat, part 2, rounds 1 to 3, from 2026-12-19 to 2026-12-21.
+Each letter is built from the nine lanes' SITES records as their rulings correct them: the
+carousel rows (`BL/design/rows-1140/SITES.md`), BM-3, BM-13, BM-5 and BM-6
+(`BM/build/bm-{3,13,5,6}/SITES.md`, with part 1's corrections in
+`BL/driver/release/land-1140/SITES.md`), the corners (`BL/design/shape-1140/SITES.md`), the hints
+and strips (`BL/design/hint-strip-1140/SITES.md`), the latch (`BL/design/latch-1140/SITES.md`) and
+the glide (`BL/design/glide-1140/SITES.md`). Each site was read again here, read-only, with `git
+log`, `git show` and `git grep` at the ref below; nothing was fetched and nothing in any site was
+changed.
 
 | Site | Read at | glass | keyframes.js |
 |---|---|---|---|
-| atlas | `~/Programming/atlas` `u/lv-atlas` `d581ebb8` (12-02), the live line; its newest line `u/o95-r11-atlas` `1d93e85c` (12-19 14:14); `~/Programming/.u-build/lv-atlas` does not exist | ^10.1.0 live; ^11.3.0 newest | ^6.1.0, and 6.1.0 exactly in dev live; 6.6.1 exactly in dev on the newest line |
+| atlas | `~/Programming/atlas` `u/lv-atlas` `d581ebb8` (12-02), the live line; its newest line `u/o95-r12-atlas` `e860464d` (12-20 22:45), after `u/o95-r11-atlas` `1d93e85c` (12-19 14:14); `~/Programming/.u-build/lv-atlas` does not exist | ^10.1.0 live; ^11.3.0, and 11.3.1 exactly in dev, newest | ^6.1.0, and 6.1.0 exactly in dev live; 6.6.1 exactly in dev on the newest line |
 | sci-report | `origin/master` `bbcbd503` (09-23); its newest line `u/o95-r11-sci` `c337ebfa` (12-19 13:59) | 7.0.0; 11.3.0 newest | 6.0.0; 6.6.1 newest |
 | value.js and color | `origin/master` `b447e4304` (11-29) | 11.1.0 | ^6.0.0 (6.0.0 locked) |
 | keyframes.js | `origin/master` `fae4b7c4` (12-04) | 11.1.0 | its own |
@@ -43,15 +44,21 @@ pill chip keeps its 16 px; and keyframes.js's says its strip-or-Select measure s
 same width. The corners letters give `--radius-control: var(--radius-stadium)` for 11.3's round
 ends, the corners lane's question 2 taken on its choice 2 (the fields bounded at the pill). Round
 2 bounded a wrapped control and a vertical strip at 12 px, so under that line they keep 11.3's
-12 px and the letters' "every button" holds. The atlas letter's sentence on a unit kept live
-follows the orchestrator's ruling on `data-latch-live` (LANDING, "The landing", 7).
+12 px and the letters' "every button" holds. By the orchestrator's ruling of 20 December, a
+latched unit that is out takes no pointer, with no exception and no mark on the page; the atlas
+letter says a unit that must stay live goes without `v-latch`. Round 3 added three things: each
+letter whose sliders show their value while held says a slider within 6 px of the screen's top
+shows it mostly above the edge (part 1's note; no site at these refs mounts a vertical glass slider, so the
+right-edge case is in no letter); the atlas letter says a normal `pointer-events` declaration of
+its own does not bring the pointer back to an out unit, that the switch is best set before the
+page first draws, and that its hover card's plate is its own and still switches in one frame.
 
 ## atlas
 
 Hi atlas,
 
 11.4.0 carries most of what you sent us on 15 December, and it lands on your newest line, which
-is on 11.3.0. First, the dependency: glass now needs `@mkbabb/keyframes.js` 6.6.1 or later. Your
+is on 11.3.1. First, the dependency: glass now needs `@mkbabb/keyframes.js` 6.6.1 or later. Your
 newest line already pins 6.6.1 in its dev dependencies, and `^6.1.0` in its dependencies takes
 it. keyframes.js 6.6.1 brings value.js 4.3.0, and you're on 4.2.0, so moving value.js to 4.3.0 in
 the same change keeps one copy of it.
@@ -74,7 +81,11 @@ GlassDock draws no plate of its own, and a field there keeps one edge that holds
 plate; `data-seats` on a plate of yours does the same. `data-glass="opaque"` on `<html>` turns the
 glass off for the NC State theme, as your `elevation.css` already prepares: every surface draws
 as under Reduce Transparency, with no backdrop blur, and a switch made while a page is open
-eases over 200 ms rather than in one frame.
+eases over 200 ms rather than in one frame, a modal Dialog's frost included. Set it before the
+page first draws: set after, each load eases from glass to opaque over those 200 ms. Your hover
+card's plate (`src/design/tokens/elevation.css:172`) reads tokens of your own, so a flip still
+switches it in one frame; a transition of yours on its `background-color` and `backdrop-filter`
+would ease it with the rest.
 
 **Hints.** A hint no longer takes the pointer, so a hover or a press where it lies reaches the
 figure under it. It stays open while the pointer is over its trigger or the hint, and two kinds
@@ -88,18 +99,18 @@ tabs sit one level down, in `.segmented-tabs__port`, and the strip's outer eleme
 class and its width, so the drawer's rule and its spec still land. `useStripOverflow` is public
 on `@mkbabb/glass-ui/motion-core` for your figure rail: `overflow`, `start`, `end` and `pan(n)`.
 
-**The two-way reveal.** `v-latch` and `useScrollLatch` are on `@mkbabb/glass-ui/motion-core`,
-with your lines: a unit comes in from the foot once a quarter of it shows, from the top once it
-reaches 64 px under your stuck row, and goes out once wholly out of view. Tell glass the row's
-height once in the shell, `useScrollLatch({ inset: rowHeight })`. A card rises 6 px with a fade
-over 120 ms, siblings 40 ms apart; a frame or a ledger block takes `v-latch="'fade'"`. A unit
-that is out takes no pointer, nor does anything in it, its `::before` and `::after` included, so
-a hover never opens over a hidden part. A control that takes the keyboard focus brings its unit
-in where it is, and a unit that holds the focus stays in until the focus leaves; then it is read
-again, so one scrolled wholly away goes out and comes back with its siblings. A focus that does
-not scroll, as a closing overlay hands back, leaves a unit wholly out of view out until any of
-it shows. If you keep a unit live with `pointer-events: auto` of your own, each part of it keeps
-its own `pointer-events`, so a layer that lets clicks through still does. Find in page can
+**The two-way reveal.** `v-latch` and `useScrollLatch` are on `@mkbabb/glass-ui/motion-core`, with
+your lines: a unit comes in from the foot once a quarter of it shows, from the top once it reaches
+64 px under your stuck row, and goes out once wholly out of view. Tell glass the row's height once
+in the shell, `useScrollLatch({ inset: rowHeight })`. A card rises 6 px with a fade over 120 ms,
+siblings 40 ms apart; a frame or a ledger block takes `v-latch="'fade'"`. A unit that is out takes
+no pointer, nor does anything in it, its `::before` and `::after` included, so a hover never opens
+over a hidden part. A control that takes the keyboard focus brings its unit in where it is, and a
+unit that holds the focus stays in until the focus leaves; then it is read again, so one scrolled
+wholly away goes out and comes back with its siblings. A focus that does not scroll, as a closing
+overlay hands back, leaves a unit wholly out of view out until any of it shows. A unit you want
+live at all times should go without `v-latch`: while a unit is out, no normal `pointer-events`
+declaration of yours brings the pointer back to it or to anything in it. Find in page can
 highlight a match in the sliver of a hidden unit still on screen. The moves are Web Animations,
 not transitions, so a Card's own hover and theme legs stay whole, and a frame's flips are told on
 the next frame. For a figure's marks, `useScrollLatch().observe(el, …)` gives you the flips
@@ -108,14 +119,15 @@ without glass's motion, beside `v-latch` on the same element if you like.
 **The slider.** While a slider is in use its track floats above the page and its ground grows
 round the fill, with no layout space and no clip from the Filters body. RangeFacet keeps both
 knobs and, since it gives `value-text`, shows the value in a small capsule above the end being
-moved; the capsule stays whole on the screen, a card that clips its overflow included. The fill
-takes the accent and the empty track reads at 3:1. A reset, a restored link or another control
-that moves the window now glides both thumbs there over 200 ms on a spring that stops at the
-value. One correction to what we wrote you on 16 December: we said a clock that writes every
-frame lands each frame, as now. It doesn't. A value written every frame glides over a frame and
-a half, so the thumb trails the clock by a frame and a half (25 ms at 60 Hz) and moves on every
-frame. Atlas writes no such clock, so nothing of yours depends on it. In the atlas repository,
-/eddiediff's level slider sets its own `transition` on the thumb and fill
+moved; the capsule stays whole on the screen, a card that clips its overflow included. One case
+waits for a later release: on a slider within 6 px of the screen's top the capsule sits mostly
+above the edge. The fill takes the accent and the empty track reads at 3:1. A reset, a restored
+link or another control that moves the window now glides both thumbs there over 200 ms on a spring
+that stops at the value. One correction to what we wrote you on 16 December: we said a clock that
+writes every frame lands each frame, as now. It doesn't. A value written every frame glides over a
+frame and a half, so the thumb trails the clock by a frame and a half (25 ms at 60 Hz) and moves
+on every frame. Atlas writes no such clock, so nothing of yours depends on it. In the atlas
+repository, /eddiediff's level slider sets its own `transition` on the thumb and fill
 (`dashboards/eddiediff/tool/docks/LevelSlider.vue:185-200`), which replaces glass's list and
 leaves out `translate`, so its level lands; with the block gone, glass glides it.
 
@@ -201,15 +213,16 @@ seam a strip's start is its right end.
 
 **The slider.** While a slider is in use its track floats and its ground grows; the channel
 sliders keep their ring and the ramp stays under its values. A single-value slider draws no knob
-unless you set `knob`. The direction slider shows "90 degrees" above its end while held. A key
-step glides, and from this release a value the page writes glides too. The channel thumbs' rule
-(`ComponentSliders.vue:380-399`) sets its own `transition` and leaves out `translate`, so they
-land while their fills glide: put `translate var(--slider-step-duration)
-var(--slider-step-curve)` in place of `transform` there. With it, a pick from a palette or a
-switch of space glides each channel 200 ms on a spring that stops at the value. A colour typed a
-keystroke at a time writes 200 to 400 ms apart, and those writes glide on a straight line over
-200 ms; only a write after 400 ms of quiet rides the spring. A drag elsewhere feeds the channels a
-stream that glides on every frame, a frame and a half behind the pointer.
+unless you set `knob`. The direction slider shows "90 degrees" above its end while held; on a
+slider within 6 px of the screen's top that text sits mostly above the edge until a later release
+stands it on the side with room. A key step glides, and from this release a value the page writes
+glides too. The channel thumbs' rule (`ComponentSliders.vue:380-399`) sets its own `transition`
+and leaves out `translate`, so they land while their fills glide: put `translate
+var(--slider-step-duration) var(--slider-step-curve)` in place of `transform` there. With it, a
+pick from a palette or a switch of space glides each channel 200 ms on a spring that stops at the
+value. A colour typed a keystroke at a time writes 200 to 400 ms apart, and those writes glide on
+a straight line over 200 ms; only a write after 400 ms of quiet rides the spring. A drag elsewhere
+feeds the channels a stream that glides on every frame, a frame and a half behind the pointer.
 
 **Motion.** Springs are `cubic-bezier()` curves on their settle clocks. The overture rides
 `--spring-panel`, which still overshoots by about 4 %; `--spring-bloom` lands still if you'd
@@ -264,10 +277,11 @@ their purple knob; `test/e2e/slider-thumb.spec.mjs` reads the thumb element's pa
 you ask for is `.slider-knob`. `playback-ribbon-contract.test.ts:482-483` reads the fill's inline
 `right: 50%`, which no longer exists; the thumb's `aria-valuenow` carries the value. While a
 slider is held its track floats and grows, and your six sliders with a value text show it above
-the end, centred on the slider where it is wider and whole on the screen. While the group plays,
-the ticker's value glides over a frame and a half on every frame, a frame and a half behind the
-clock; after Play, or letting go of the bar mid-play, the thumb meets the clock within 200 ms. A
-loop's wrap sweeps back over that frame and a half.
+the end, centred on the slider where it is wider and whole on the screen, but for a slider within
+6 px of the screen's top, where it sits mostly above the edge until a later release. While the
+group plays, the ticker's value glides over a frame and a half on every frame, a frame and a half
+behind the clock; after Play, or letting go of the bar mid-play, the thumb meets the clock within
+200 ms. A loop's wrap sweeps back over that frame and a half.
 
 **Corners and the rest.** Controls have 6 px corners and surfaces 10 px. Your critical CSS sets
 `--radius-card: 1rem`, so cards, popovers, menus and toasts stay at 16 while dialogs and the phone
@@ -297,6 +311,8 @@ fill no longer goes through the liquid-fill tint, so the specs that read `--liqu
 read the fill's own `background-color`. While a slider is in use its track floats and grows. The
 timeline, the convergence timeline and the wash show their value text above the end while held,
 which doubles the timeline's caret; drop the caret there, or `:expand="false"` on the timeline.
+On a slider within 6 px of the screen's top that text sits mostly above the edge until a later
+release.
 The timeline rounds its clock to its step, so each new step now glides over one and a half of the
 gaps between steps, up to 200 ms: on a sweep under 20 seconds the thumb keeps moving between
 steps, from 20 to 40 seconds each step glides 200 ms and rests, and slower than that each is a set
@@ -331,12 +347,13 @@ Hi daraksha,
 glass 11.4.0 needs `@mkbabb/keyframes.js` 6.6.1 or later. You're on 6.6.0, so a patch bump does
 it, and npm will refuse glass 11.4.0 until then.
 
-**The scrubbers.** While one is held its track lifts above the dock and its gold groove grows round
-the fill. A single-value slider draws no knob unless you set `knob`, so the gilt-light knob has
-nothing to paint, and `e2e/name.spec.ts` reads a knob as `.slider-knob`. The name scrubber shows
-"50% written" above its end while held. `useScrubbed`'s writes now glide: a slow page move slides
-the thumb where it stepped a pixel at a time, a fast one moves it on every frame a frame and a
-half behind, and the last exact write settles the rest.
+**The scrubbers.** While one is held its track lifts above the dock and its gold groove grows
+round the fill. A single-value slider draws no knob unless you set `knob`, so the gilt-light knob
+has nothing to paint, and `e2e/name.spec.ts` reads a knob as `.slider-knob`. The name scrubber
+shows "50% written" above its end while held, or mostly above the screen's edge if it sits within
+6 px of the screen's top, until a later release. `useScrubbed`'s writes now glide: a slow page
+move slides the thumb where it stepped a pixel at a time, a fast one moves it on every frame a
+frame and a half behind, and the last exact write settles the rest.
 
 **Motion and overlays.** The folio's spine and turns keep `--spring-panel`, and the panel clock
 goes back to 450 ms. Glass's `startViewTransition` now runs under Reduce Motion as a 150 ms
@@ -411,11 +428,12 @@ in its place keeps both at 24. The scale copy's `--radius-strip: 12px` keeps ver
 12.
 
 **The rails.** A rail in use lifts above the tile and its ground grows round the fill, and a held
-rail shows its spoken text above its end. A single-value rail draws no knob unless it sets
-`knob`, so the breath on `.slider-thumb` goes quiet; point it at `.slider-range`. A lamp dimmed
-from elsewhere or a refusal that springs a rail back now glides there over 200 ms on a spring
-that stops at the value; reports under 200 ms apart keep the rail moving, 200 to 400 ms apart
-each glides 200 ms and rests, and further apart each is a set.
+rail shows its spoken text above its end (mostly above the screen's edge on a rail within 6 px of
+the screen's top, until a later release). A single-value rail draws no knob unless it sets `knob`,
+so the breath on `.slider-thumb` goes quiet; point it at `.slider-range`. A lamp dimmed from
+elsewhere or a refusal that springs a rail back now glides there over 200 ms on a spring that
+stops at the value; reports under 200 ms apart keep the rail moving, 200 to 400 ms apart each
+glides 200 ms and rests, and further apart each is a set.
 
 **Hints and the rest.** Each hint's own provider sets no delay, so the first hint opens after
 300 ms where it waited 700. Hints let the pointer through, judged against the triggers in the

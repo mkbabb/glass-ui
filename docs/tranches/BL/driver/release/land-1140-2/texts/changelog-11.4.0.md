@@ -106,9 +106,9 @@ its own entry below:
   reads `--radius-ctx` now reads that Card's corner rather than the Dialog's round it, and a
   box that takes the concentric corner (`--radius-ctx` less `--radius-inset`) draws the
   Card's corner less its padding. Card's README has the recipe for a ruled Card.
-- **A room Card has the room's padding.** `corner="room"` pads the Card one family step
-  under its corner: 20 px on a wide screen and 12 px on a narrow one (12 px and 8 px at
-  `size="sm"`). In 11.3.0 a room Card kept a plain Card's padding.
+- **A room Card has the room's padding.** `corner="room"` pads the Card at the room's step,
+  20 px on a wide screen and 12 px on a narrow one (12 px and 8 px at `size="sm"`), and draws
+  the surface corner as every Card does. In 11.3.0 a room Card kept a plain Card's padding.
 
 ### Glass
 
@@ -248,15 +248,15 @@ its own entry below:
 - **A latched unit's state is on the element.** `data-latch="in"` or `"out"`, and
   `data-latch-from="start"` or `"end"` for the edge it came in by or left by, each written
   once a flip. The stylesheet hides `[data-latch="out"]` and takes the pointer from it and
-  from every box in it, whatever `pointer-events` a part inside sets, its `::before` and
-  `::after` included, in its `components` layer (under screen media, with no reduced motion
-  and no forced colours). So the part of a unit still on screen while it is out (less than
-  a quarter of it at the foot, or less than 64 px under the bar at the top) is not hovered
-  or pressed, and nor is a glass Timeline's mark, a stretched link or a button of yours
-  inside it. An element of your own that carries `data-latch="out"` for another purpose is
-  hidden there too. Find in page can still highlight a match in that part of a hidden unit,
-  where the reader does not see it; a match anywhere else is scrolled to, and the unit
-  comes in.
+  from every box in it, its `::before` and `::after` included, whatever `pointer-events` a
+  normal declaration gives a part inside, in its `components` layer (under screen media,
+  with no reduced motion and no forced colours). So the part of a unit still on screen while
+  it is out (less than a quarter of it at the foot, or less than 64 px under the bar at the
+  top) is not hovered or pressed, and nor is a glass Timeline's mark, a stretched link or a
+  button of yours inside it. An element of your own that carries `data-latch="out"` for
+  another purpose is hidden there too. Find in page can still highlight a match in that part
+  of a hidden unit, where the reader does not see it; a match anywhere else is scrolled to,
+  and the unit comes in.
 - **A focused control is never hidden.** A control in the part of a unit still on screen
   that takes the keyboard focus brings its unit in where it is, with a fade and no travel.
   A focus that does not scroll (an overlay's returning focus) and reaches a unit wholly out
@@ -268,10 +268,9 @@ its own entry below:
 - **A unit you keep visible stays where it is.** Your own `opacity` on a unit, unlayered or
   in `utilities`, and an entrance that holds its opacity (glass's Alert) show it while it is
   out, so the latch neither fades nor moves it: it is on screen already. It still takes no
-  pointer while it is out. `pointer-events: auto` of your own on the unit keeps it live, and
-  each part of it then keeps its own `pointer-events`, so a layer that lets clicks through
-  still does (`v-latch` marks such a unit `data-latch-live`). To reveal an Alert as it
-  arrives, put `v-latch` on a box around it.
+  pointer while it is out, nor does any part of it, whatever `pointer-events` a normal
+  declaration of yours gives them; a unit that must stay live takes no `v-latch`. To reveal
+  an Alert as it arrives, put `v-latch` on a box around it.
 - **An element can carry `v-latch` and a listener of yours.** `useScrollLatch().observe(el,
   …)` on an element that also has `v-latch` (a figure's frame and its marks) tells both,
   each from its own first reading, in either order. A listener that throws is reported as
@@ -615,4 +614,7 @@ its own entry below:
 - **A page that draws the aurora's still ground at boot loads about 44 KB more script
   there.** keyframes.js 6.6.1 pins value.js 4.3.0, whose colour conversions share a module
   with its CSS colour reader, and the still ground converts a colour at boot.
+- **A page that mounts a hint at boot loads about 1.2 KB more script**, the hint's reading
+  of where it stands against the triggers round it, which decides whether it takes the
+  pointer.
 

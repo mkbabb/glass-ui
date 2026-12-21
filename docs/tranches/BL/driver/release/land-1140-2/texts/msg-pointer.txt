@@ -1,0 +1,7 @@
+docs(motion): the latch's pointer rule outranks a site's normal pointer-events declarations
+
+The out rule is !important in glass's components layer, so no normal declaration of a
+site's, in a sheet or in a style attribute, gives an out unit or a box in it the pointer.
+An !important one in a style attribute does outrank it, so the CHANGELOG, the motion
+README and scroll-choreography.css now say a normal declaration where they said any
+pointer-events of a site's.

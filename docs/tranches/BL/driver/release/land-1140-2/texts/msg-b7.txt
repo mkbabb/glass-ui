@@ -1,0 +1,10 @@
+fix(motion): a latched unit that is out takes no pointer, whatever pointer-events a site gives it or its parts
+
+The out rule took the pointer from the unit at the components layer, so a site's own
+`pointer-events: auto` on the unit, in `utilities` or unlayered, kept it live, and
+`v-latch` read that after each batch's writes (a style pass) to mark the unit
+`data-latch-live`, an attribute no part of the release named. Both go. The unit, its
+`::before` and `::after`, and every descendant's box take `pointer-events: none
+!important` while the unit is out, so the part of it still on screen is neither hovered
+nor pressed, whatever it carries. A unit a site wants live at all times takes no
+`v-latch`. The directive writes the state and the edge, and nothing else.

@@ -1,0 +1,33 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts (18 tests | 1 failed) 348ms
+     × hands the veil the scrim's alpha only while the scrim moves 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dialog/ModalOverlay.test.ts > ModalOverlay > hands the veil the scrim's alpha only while the scrim moves
+AssertionError: expected '1' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ 1
+
+ ❯ tests/components/dialog/ModalOverlay.test.ts:109:38
+    107|         alpha.value = 1;
+    108|         await nextTick();
+    109|         expect(veil().style.opacity).toBe("");
+       |                                      ^
+    110|         expect(veil().style.transition).toBe("");
+    111|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  23:57:29
+   Duration  1.49s (transform 534ms, setup 48ms, import 727ms, tests 348ms, environment 230ms)
+

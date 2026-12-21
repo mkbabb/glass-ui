@@ -1,0 +1,90 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/composables/motion/latch-pointer.test.ts (2 tests | 2 failed) 13ms
+     × is taken from every box of an out unit, with no exception 5ms
+     × writes only the state and the edge, and reads no style after its writes 8ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/latch-pointer.test.ts > the pointer while a latched unit is out > is taken from every box of an out unit, with no exception
+AssertionError: expected [ { …(2) }, …(1) ] to deeply equal [ { selectors: [ …(6) ], …(1) } ]
+
+- Expected
++ Received
+
+  [
+    {
+-     "body": "pointer-events: none !important;",
++     "body": "opacity: 0; pointer-events: none;",
+      "selectors": [
+        "[data-latch=\"out\"]",
+-       "[data-latch=\"out\"]::before",
+-       "[data-latch=\"out\"]::after",
+-       "[data-latch=\"out\"] *",
+-       "[data-latch=\"out\"] *::before",
+-       "[data-latch=\"out\"] *::after",
++     ],
++   },
++   {
++     "body": "pointer-events: inherit !important;",
++     "selectors": [
++       "[data-latch=\"out\"]:not([data-latch-live]) *",
++       "[data-latch=\"out\"]:not([data-latch-live]) *::before",
++       "[data-latch=\"out\"]:not([data-latch-live]) *::after",
++       "[data-latch=\"out\"]:not([data-latch-live])::before",
++       "[data-latch=\"out\"]:not([data-latch-live])::after",
+      ],
+    },
+  ]
+
+ ❯ tests/composables/motion/latch-pointer.test.ts:43:25
+     41|         }));
+     42|         const pointer = latch.filter((r) => r.body.includes("pointer-e…
+     43|         expect(pointer).toEqual([
+       |                         ^
+     44|             {
+     45|                 selectors: [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/motion/latch-pointer.test.ts > the pointer while a latched unit is out > writes only the state and the edge, and reads no style after its writes
+AssertionError: expected [ <article …(3)></article>, …(3) ] to deeply equal [ <article …(3)></article>, …(1) ]
+
+- Expected
++ Received
+
+@@ -6,6 +6,15 @@
+    />,
+    <article
+      data-latch="out"
+      data-latch-from="end"
+    />,
++   <article
++     data-latch="out"
++     data-latch-from="end"
++     data-latch-live=""
++   />,
++   <article
++     data-latch="out"
++     data-latch-from="end"
++   />,
+  ]
+
+ ❯ tests/composables/motion/latch-pointer.test.ts:98:66
+     96|         await Promise.resolve();
+     97|         expect([own.dataset.latch, plain.dataset.latch]).toEqual(["out…
+     98|         expect(reads.filter((el) => el === own || el === plain)).toEqu…
+       |                                                                  ^
+     99|         for (const el of [own, plain]) expect(el.getAttributeNames().s…
+    100|         for (const el of [own, plain]) vLatch.beforeUnmount!(el, {} as…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  19:54:32
+   Duration  384ms (transform 32ms, setup 40ms, import 24ms, tests 13ms, environment 196ms)
+

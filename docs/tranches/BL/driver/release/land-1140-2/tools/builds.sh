@@ -13,7 +13,7 @@ for job in "$@"; do
   case $kind in
     bm5) "$L/tools/build-bm5.sh" "$ref" "$label" > "$L/readings/build-$name.txt" 2>&1 ;;
     glide) "$L/tools/glide/witness/build.sh" "$ref" "$label" > "$L/readings/build-$name.txt" 2>&1 ;;
-    shape|hint|latch) "$L/tools/build-harness.sh" "$kind" "$ref" "$label" > "$L/readings/build-$name.txt" 2>&1 ;;
+    shape|hint|hintbase|latch) "$L/tools/build-harness.sh" "$kind" "$ref" "$label" > "$L/readings/build-$name.txt" 2>&1 ;;
     *) echo "no kind $kind" > "$L/readings/build-$name.txt"; false ;;
   esac
   rc=$?

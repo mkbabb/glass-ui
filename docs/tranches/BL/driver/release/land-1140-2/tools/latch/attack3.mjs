@@ -13,7 +13,7 @@ import { serve } from "../serve.mjs";
 const HERE = dirname(fileURLToPath(import.meta.url));
 const require = createRequire("/Users/mkbabb/Programming/glass-ui/package.json");
 const pw = require("playwright");
-const opt = { dist: "", engine: "chromium", label: "x", cells: "inverse,pseudo,focusstop,focusleft,focusbox,cost", schemes: "light,dark" };
+const opt = { dist: "", engine: "chromium", label: "x", cells: "inverse,siteauto,pseudo,focusstop,focusleft,focusbox,cost", schemes: "light,dark", views: "1280x800" };
 const av = process.argv.slice(2);
 for (let i = 0; i < av.length; i += 2) opt[av[i].replace(/^--/, "")] = av[i + 1];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -149,8 +149,13 @@ async function bandAndIn(page, selector) {
 const CELLS3 = {
     async inverse(page) {
         const r = await bandAndIn(page, "[data-btn]");
-        // The documented keep-live path: the button should take the click out and in.
-        return { ...r, buttonDeadWhileOut: r.band.unit.state === "out" && !r.band.clicks.includes("inverse"), buttonLiveWhileIn: r.inside.clicks.includes("inverse") };
+        // Round 2's ruling: no unit that is out takes the pointer, so the button is dead out
+        // and live in.
+        return { ...r, buttonDeadWhileOut: r.band.unit.state === "out" && !r.band.hitIsTarget && !r.band.clicks.includes("inverse"), buttonLiveWhileIn: r.inside.clicks.includes("inverse") };
+    },
+    async siteauto(page) {
+        const r = await bandAndIn(page, "[data-btn]");
+        return { ...r, buttonDeadWhileOut: r.band.unit.state === "out" && !r.band.hitIsTarget && !r.band.clicks.includes("siteauto"), buttonLiveWhileIn: r.inside.clicks.includes("siteauto") };
     },
     async pseudo(page) {
         const r = await bandAndIn(page, "[data-btn]");
@@ -266,23 +271,30 @@ async function main() {
     const browser = await pw[opt.engine].launch({ headless: true });
     out.browser = browser.version();
     try {
+        // --views 1440x900,390x844 (the landing, round 2): each cell at each size; a size
+        // other than 1280x800 keys its reading `<scheme>@<width>`.
         for (const cell of opt.cells.split(",")) {
-            for (const scheme of opt.schemes.split(",")) {
-                const ctx = await browser.newContext({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, colorScheme: scheme });
+            for (const view of opt.views.split(",")) {
+            const [vw, vh] = view.split("x").map(Number);
+            for (const scheme0 of opt.schemes.split(",")) {
+                const scheme = scheme0;
+                const key = view === "1280x800" ? scheme : `${scheme}@${vw}`;
+                const ctx = await browser.newContext({ viewport: { width: vw, height: vh }, deviceScaleFactor: 2, colorScheme: scheme });
                 try {
                     const { page, errors } = await open(ctx, base, `which=${cell}`, scheme);
                     const r = await CELLS3[cell](page);
                     r.pageErrors = errors;
                     out.cells[cell] ??= {};
-                    out.cells[cell][scheme] = r;
-                    console.log(cell, scheme, JSON.stringify(r).slice(0, 700));
+                    out.cells[cell][key] = r;
+                    console.log(cell, key, JSON.stringify(r).slice(0, 700));
                 } catch (e) {
                     out.cells[cell] ??= {};
-                    out.cells[cell][scheme] = { error: String(e).slice(0, 400) };
-                    console.log(cell, scheme, "error", String(e).slice(0, 300));
+                    out.cells[cell][key] = { error: String(e).slice(0, 400) };
+                    console.log(cell, key, "error", String(e).slice(0, 300));
                 } finally {
                     await ctx.close();
                 }
+            }
             }
         }
     } finally {

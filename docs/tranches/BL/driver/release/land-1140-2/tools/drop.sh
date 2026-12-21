@@ -11,6 +11,6 @@ for p in "$@"; do
   [ -e "$p" ] || { echo "absent: $p"; continue; }
   bytes=$(( $(du -sk "$p" | cut -f1) * 1024 ))
   rm -r "$p"
-  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %T')" "$p" "$bytes" "build-output" "glass 11.4.0 landing part 2, build seat round 1: $why" >> "$LOG"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %T')" "$p" "$bytes" "build-output" "glass 11.4.0 landing part 2, build seat round 3: $why" >> "$LOG"
   echo "deleted $p ($bytes B)"
 done

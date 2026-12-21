@@ -1,0 +1,13 @@
+chore(build): gate:boot-graph byte ceiling 550 -> 551 KiB (the hint that takes no pointer, +1,206 B in the entry)
+
+Measured on fresh builds of the demo after each of the landing's rows in turn: 562,544 B at
+part 1's head and 563,779 B at the release's, 58 modulepreloads and one entry each, 579 B
+past 550 KiB. Of the 1,235 B, 1,206 come from one row: a hint takes no pointer unless its
+text reaches its height cap or its box lies over another hint's trigger, and that reading
+is the Tooltip's own code, which the demo's shell loads at boot because it mounts hints
+there. The hint's 300 ms opening and the pager dots' hints on glass's provider add 21 B,
+and the corners rows 8. The strips' reader, the scroll latch and the Slider's glide add
+none: each sits in a chunk the shell does not load at boot. The bytes are the hint's
+behaviour, which every site that mounts a hint pays, so no cut keeps it; the ceiling is
+rebound to 551 KiB (564,224 B, 445 B over the graph), the count unchanged, and the
+CHANGELOG's boot group names the cost.

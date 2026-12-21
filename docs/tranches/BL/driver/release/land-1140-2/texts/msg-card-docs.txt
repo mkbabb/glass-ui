@@ -1,0 +1,8 @@
+docs(card): corner="room" sets the room's padding, and every Card draws the surface corner
+
+The corners rows moved every Card, a room Card included, to the surface corner
+(`--radius-surface`, 10 px), and kept the room's wider padding. The prop's notes, which
+ship in the Card's types, and the Card's README still gave the room 24 px and a Card
+16 px, and the CHANGELOG set the room's padding "one family step under its corner", which
+no longer holds at 10 px. Each now says what a room Card draws: the room's padding, 20 px
+on a wide screen and 12 px on a narrow one, and the surface corner.

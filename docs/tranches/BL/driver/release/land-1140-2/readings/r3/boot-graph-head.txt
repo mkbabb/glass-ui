@@ -1,0 +1,27 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-2/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 64ms
+     × the eager graph stays under the modulepreload and byte ceilings 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 58 modulepreloads + 1 entry = 59 files / 563779 B: expected 563779 to be less than or equal to 563200
+ ❯ tests/gates/boot-graph.test.ts:696:44
+    694|
+    695|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    696|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    697|     });
+    698| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 passed (14)
+   Start at  19:57:06
+   Duration  629ms (transform 55ms, setup 39ms, import 174ms, tests 64ms, environment 207ms)
+

@@ -41,6 +41,13 @@ this landing. None is answered here; each is built on its default.
 2. The indicator's frost switches in one frame when the strip's feather arrives and when it
    leaves (a masked box is a backdrop root). *Default: as built; a feather that is not a mask is
    later work.*
+3. In Chromium, in light, a right-to-left strip whose tabs run past it, at the end of its pan
+   where the far end hides nothing, differs from the same strip before the hints rows in one
+   pixel column 3 to 4 px inside that end, by 44 to 52 of 255 (eight of the `versus` cell's 117
+   forms, by `dir` and by CSS `direction`, a fine and a coarse pointer). The same eight read on
+   the hints lane's own rows and on commit 95's tree, so they come with the port on the 6 px
+   strip; the lane's reading against 11.3's round strip had none, and WebKit, dark and left to
+   right read none. *Default: as built.* (Round 3, the round-2 critic's note.)
 
 **The latch lane** (`BL/design/latch-1140/LANDING.md`): no question to the owner. Its departures
 from the relay (Web Animations, a frame's flips told on the next frame, `room`, the focus rules)
@@ -126,7 +133,10 @@ as built.*
    grammar reaches the shell through `oklchToLinear`'s module; a site that draws the aurora's
    still ground at boot pays about 40 KB too. *Default: ship it, with a value.js leaf for the
    conversions as the next row.* No site at its origin/master mounts glass's aurora, so no
-   letter names it.
+   letter names it. Part 2 moved it once more, to 551 KiB (commit 98): the hint that takes no
+   pointer reads where it stands against the triggers round it, 1,206 B of the Tooltip's own
+   code, which every page that mounts a hint at boot loads. *Default: ship it; the CHANGELOG's
+   boot group names the cost.*
 2. A readout across the slider's axis can still leave the screen: a slider 6 px from the top
    shows its readout at −18 to 6 px, and a vertical slider 12 px from the right edge shows it past
    that edge. No site at origin/master mounts a vertical glass slider. *Default: as built in
@@ -144,17 +154,16 @@ as built.*
    ease at the root. A site's own `transition` on `<html>` replaces it, and the switch then
    steps for that site; MIGRATION tells it to list `--glass-level` and `--glass-grain-opacity`.
    No site at the refs in SITES.md sets one. *Default: as built.*
-7. **For the orchestrator: `data-latch-live`.** A public DOM attribute this landing minted for
-   the latch ruling's item 2 (a unit a site keeps live keeps each part's own `pointer-events`);
-   R-18 allowed `data-latch` and `data-latch-from`, and the ruling names no mechanism. CSS
-   cannot see a site's `pointer-events` on the unit, so `v-latch` reads it at the flip. Its
-   costs: one `getComputedStyle` per batch with an out flip, read after the batch's writes, so
-   it forces a style pass (the latch lane's "no added style time" was read before it
-   existed); and a mark read only at the flip, so a site's `pointer-events` set while the unit
-   is out reads stale (as does Reduce Motion turned on while it is out, harmless until the
-   media turns back). The cheap change on each side: keep it and read it in the next frame
-   before that frame's writes, which adds no style pass and leaves a kept-live unit's
-   click-through layers live for one frame; or drop it for the critic's trial (`inherit
-   !important` on every box of an out unit, three lines), which hands a kept-live unit's `auto`
-   to a layer that lets clicks through while the unit is out. *Default: as built, pending the
-   ruling; the README, the CHANGELOG, MIGRATION and the atlas letter name it.*
+7. Under the switch, the five blurs and the deep rung's and the veil's take `none` by a
+   container style query on the root's level (`@container style(--glass-level: 0)`). An engine
+   without style queries keeps `blur(0) saturate(…)` on every plate at rest under the switch,
+   where commit 67 set `none` at the root: a backdrop layer that draws nothing. Chromium and
+   WebKit, the brief's two engines, read none left. *Default: as built.* (Round 3, the round-2
+   critic's note.)
+8. The Card's `corner` prop now sets only the padding (`corner="room"`, the room's); every Card
+   draws the surface corner. The name predates 11.4.0, so it is no new public name. *Default:
+   the name stays in 11.x; 12.0.0 decides a rename.* (Round 3, the round-2 critic's note.)
+
+`data-latch-live`, a question in round 2's list, is no longer one: the orchestrator
+ruled on 20 December that the attribute and the keep-live path go, and commit 96 builds it (the
+section "Round 2, resumed" above).

@@ -11,7 +11,7 @@ import { extname, join, dirname, resolve } from "node:path";
 import { chromium, webkit } from "playwright";
 
 const here = new URL(".", import.meta.url).pathname;
-const trees = join(here, "../../trees");
+const trees = join(here, "../../../trees"); // the landing's trees/glide-<state>
 const args = process.argv.slice(2);
 const engineName = args[0];
 const flag = (name, dflt) => {
@@ -19,7 +19,7 @@ const flag = (name, dflt) => {
     return i >= 0 ? args[i + 1] : dflt;
 };
 const states = flag("states", "stack,cure").split(",");
-const out = resolve(here, flag("out", `../readings/glide-${engineName}.json`));
+const out = resolve(here, flag("out", `../../../readings/glide/seek-${engineName}.json`));
 const onlyCells = flag("cells", "").split(",").filter(Boolean);
 const themes = flag("themes", "light,dark").split(",");
 
@@ -29,7 +29,7 @@ function serve() {
         const url = new URL(req.url, "http://x");
         const [, state, ...rest] = url.pathname.split("/");
         try {
-            const body = await readFile(join(trees, `harness-${state}`, rest.join("/") || "harness.html"));
+            const body = await readFile(join(trees, `glide-${state}`, rest.join("/") || "harness.html"));
             res.writeHead(200, { "content-type": TYPES[extname(url.pathname)] ?? "application/octet-stream" });
             res.end(body);
         } catch {
