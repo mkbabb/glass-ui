@@ -1,0 +1,19 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+edgeclock14 webkit tab made current: the edge no change; the fill no change; the colour no change
+edgeclock14 webkit tab no longer current: the edge no change; the fill no change; the colour no change
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+page.waitForSelector: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-testid=w-trigr-h]') to be visible[22m
+
+    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/harness/m14/edgeclock14.mjs:31:73 {
+  log: [
+    "  - waiting for locator('[data-testid=w-trigr-h]') to be visible"
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0

@@ -34,6 +34,8 @@ H="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"; L="$H/../logs"; R="$H/../r
 W=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8
 P="$1"; K="${P#tip-}"; S="$P"; case "$P" in tip-*) S=tip;; esac; ENGINES="${PLANT_ENGINES:-chromium webkit}"; PL="$H/m13m/plant13m.py"; export PYTHONDONTWRITEBYTECODE=1
 X="${PLANT_X:-m14m}"
+# RU-381: every node of the plant's runs preloads m14/gpu.cjs (the flags and the renderer string on Chromium)
+export NODE_OPTIONS="--require $H/m14/gpu.cjs" GPU14_LOG="$H/../logs/m14/renderer.log"
 ENDS_H="form=phone,capn=2,scheme=light,dpr=1|form=phone,capn=4,scheme=light,dpr=1|form=phone,capn=2,scheme=dark,dpr=2|form=long,scheme=light,dpr=1,width=1000|form=long,scheme=light,dpr=1,width=1024|form=site,scheme=light,dpr=1,width=390|form=site,scheme=light,dpr=1,width=430|form=site,scheme=light,dpr=1,width=440"
 if [ "$ENGINES" = webkit ]; then log="$L/$X-plant-$P.webkit.txt"; else log="$L/$X-plant-$P.txt"; fi; tmp="$log.part"
 has() { case " $ENGINES " in *" $1 "*) return 0;; esac; return 1; }
