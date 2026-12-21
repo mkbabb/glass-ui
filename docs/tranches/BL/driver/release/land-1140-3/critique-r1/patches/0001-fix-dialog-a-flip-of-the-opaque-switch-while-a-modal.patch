@@ -1,0 +1,74 @@
+From 7091d2e014eb1239f7e26c2a92c0b2ab095994af Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 02:03:09 -0500
+Subject: [PATCH 1/5] fix(dialog): a flip of the opaque switch while a modal
+ Dialog opens or closes fades its focus veil from where it stands
+
+While the scrim moves, the veil carries the scrim's opacity inline with transition: none, and both outranked the switch's rule: a flip made then took the veil off the page in one frame. The switch's opacity and its clock are now important, as the Sheet's halo's opacity is, so the veil fades from the opacity it has over the out clock and then leaves.
+---
+ src/components/dialog/ModalOverlay.vue | 3 ++-
+ src/styles/glass/focus-veil.css        | 9 ++++++---
+ tests/styles/focus-veil.test.ts        | 7 +++++--
+ 3 files changed, 13 insertions(+), 6 deletions(-)
+
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index 213bbf416..e770e0087 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -106,7 +106,8 @@ const root = useDialogRoot();
+    frost is seated on the plate's resting box: the centre as a share of the viewport the
+    veil covers, the core as the box's half size. The scrim's opacity is the veil's only
+    while the scrim moves: at rest the sheet holds the veil's opacity and its clocks, so the
+-   site's opaque switch fades it out and back as it does every other surface. */
++   site's opaque switch fades it out and back as it does every other surface. While the
++   scrim moves the switch's rule outranks both inline values (glass/focus-veil.css). */
+ const veilSeat = (box: OriginBox) => {
+     const { clientWidth, clientHeight } = document.documentElement;
+     return {
+diff --git a/src/styles/glass/focus-veil.css b/src/styles/glass/focus-veil.css
+index 399eac313..97552c6a0 100644
+--- a/src/styles/glass/focus-veil.css
++++ b/src/styles/glass/focus-veil.css
+@@ -177,13 +177,16 @@
+        included. One that is up when the switch flips fades on its out clock first and
+        then leaves the page; one mounted under the switch is never drawn. When the switch
+        clears, an engaged veil comes back from 0 on its in clock (`@starting-style`
+-       above). */
++       above). A modal Dialog's veil follows its scrim's spring by an inline opacity and
++       `transition: none` while the scrim moves; the opacity and the clock here are
++       important, as the Sheet's halo's are, so a flip made while a modal opens or closes
++       fades the veil from where it stands. */
+     :where(:root[data-glass="opaque"]) .glass-focus-veil,
+     :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
+-        opacity: 0;
++        opacity: 0 !important;
+         display: none;
+         transition:
+             opacity var(--duration-fast) var(--ease-standard),
+-            display var(--duration-fast) allow-discrete;
++            display var(--duration-fast) allow-discrete !important;
+     }
+ }
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index a27c25468..e6d510614 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -127,13 +127,16 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
+     it("under the site's opaque switch, fades on its out clock and then leaves the page", () => {
+         // A veil up when `data-glass="opaque"` flips fades, then goes; one mounted under the
+         // switch (a modal Dialog's) is never drawn, so no veil holds a backdrop filter there.
++        // The opacity and the clock are important: a modal's veil carries the scrim's spring
++        // inline with `transition: none` while the scrim moves, and a flip made then must
++        // still fade it from where it stands rather than take it away in one frame.
+         const rule = veil.match(
+             /:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil,\s*:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
+         )?.[1] ?? "";
+-        expect(rule).toMatch(/opacity:\s*0;/);
++        expect(rule).toMatch(/opacity:\s*0 !important;/);
+         expect(rule).toMatch(/display:\s*none;/);
+         expect(rule).toMatch(
+-            /transition:\s*opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete;/,
++            /transition:\s*opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete !important;/,
+         );
+     });
+ });

@@ -1,0 +1,7 @@
++  rule of your own that floors this label alone can go. A Command group's heading, a menu's
++  label and a keyboard shortcut read the same rung and are not floored, so a rule of yours
++  that floors them still does its work.
++        // The hold goes into an empty shallow ref: given a ref, `shallowRef` hands that ref
++        // back, and each update would then write the site's own ref.
++        const unit: Unit = { kind: kindOf(binding), held: shallowRef(), stop: null, motion: null, attached: true };
++        unit.held.value = heldOf(binding);

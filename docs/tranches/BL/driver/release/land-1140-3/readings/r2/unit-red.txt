@@ -1,0 +1,29 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/t
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts (48 tests | 1 failed) 116ms
+     × leaves a ref or a computed in v-latch's binding as the site's own when its host renders again 5ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > leaves a ref or a computed in v-latch's binding as the site's own when its host renders again
+RangeError: Maximum call stack size exceeded
+ ❯ Dep.track ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:572:8
+ ❯ RefImpl.get value [as value] ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1528:16
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1028:25
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 49 passed (50)
+   Start at  06:05:33
+   Duration  724ms (transform 224ms, setup 100ms, import 243ms, tests 131ms, environment 454ms)
+

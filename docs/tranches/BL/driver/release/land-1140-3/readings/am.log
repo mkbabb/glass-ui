@@ -1,0 +1,12 @@
+--- build seat, part 3 round 1
+2026-12-21 02:36:46 7091d2e01 fix(dialog): a flip of the opaque switch while a modal Dialog opens or closes fades its focus veil from where it stands
+2026-12-21 02:36:46 f0ae9754c feat(motion): v-latch's binding and useScrollLatch().observe take an optional held, which keeps a unit in
+2026-12-21 02:36:46 73ad2fa15 feat(select): a Select's group label is never under 14 px
+2026-12-21 02:36:47 75cf58105 docs(glass): the opaque switch cleared while a modal Dialog opens or closes brings its frost back in one frame
+2026-12-21 02:36:47 ccfa0f049 chore(build): bundle-ratchet rebind 3425889 -> 3427070 (+1181 B: the latch's hold, +514 in motion-core.js and +563 in its types; the group label's floor, +49 in components.css and +31 in select.js; the veil's fade under a flip while a modal moves, +22 in focus-veil.css; MIGRATION +2; measured by npm pack after the build of the committed tree)
+branch ccfa0f049: outside docs/ b15d47fc52aa6dd1, scratch b15d47fc52aa6dd1; docs files: all equal
+2026-12-21 06:44:05 round 2: ratchet..ratchet2 onto ccfa0f049
+2026-12-21 06:44:05 09729ff7d fix(motion): v-latch leaves a ref or a computed its binding holds as the site's own when its host renders again
+2026-12-21 06:44:05 595dc85f8 docs(select): a rule of a site's own that floors the Select's group label alone can go; one that floors a Command's or a menu's labels still does its work
+2026-12-21 06:44:05 cc6edbad5 chore(build): bundle-ratchet rebind 3427070 -> 3427087 (+17 B in motion-core.js: v-latch sets its hold into an empty shallow ref, so a ref or a computed in its binding stays the site's own; measured by npm pack after the build of the committed tree)
+branch cc6edbad5: outside docs/ 376389a757b72e0d, scratch 376389a757b72e0d; docs files: all equal

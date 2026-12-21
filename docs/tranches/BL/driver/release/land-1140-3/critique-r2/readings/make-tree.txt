@@ -1,0 +1,13 @@
+branch outside docs a174b797eed6df43; tree outside docs 69e7e78c1962243a; DIFFER
+b3fd215 chore(build): bundle-ratchet rebind 3427070 -> 3427087 (+17 B in motion-core.js: v-latch sets its hold into an empty shallow ref, so a ref or a computed in its binding stays the site's own; measured by npm pack after the build of the committed tree)
+5212b1e docs(select): a rule of a site's own that floors the Select's group label alone can go; one that floors a Command's or a menu's labels still does its work
+20a45c7 fix(motion): v-latch leaves a ref or a computed its binding holds as the site's own when its host renders again
+1421e7b release/11.4.0 at ccfa0f049, docs/ but for ci.yml's eight files left out
+ 32M
+ .bundle-ratchet                                 |  2 +-
+ CHANGELOG.md                                    |  4 ++-
+ src/composables/motion/scroll/vLatch.ts         |  5 ++-
+ tests/composables/motion/useScrollLatch.test.ts | 41 ++++++++++++++++++++++++-
+ 4 files changed, 48 insertions(+), 4 deletions(-)
+cc6edbad5 vs cure outside docs: 69e7e78c1962243a 69e7e78c1962243a SAME
+ccfa0f049 vs base outside docs: 0e23a10661ece537 0e23a10661ece537 SAME

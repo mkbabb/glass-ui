@@ -1,0 +1,47 @@
+From 75cf58105da0c50d4f18bceef6e48888660a5a24 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 02:30:59 -0500
+Subject: [PATCH 4/5] docs(glass): the opaque switch cleared while a modal
+ Dialog opens or closes brings its frost back in one frame
+
+A flip set while a modal Dialog moves now fades its frost from where it stands. Cleared while the Dialog moves, the frost comes back in the clear's frame at the dim's opacity and then follows the dim, as a strong-scrim Sheet's halo comes back in one frame: once the switch's rule no longer applies, nothing outranks the veil's inline motion. The CHANGELOG names it as a third small step, and MIGRATION counts three.
+---
+ CHANGELOG.md | 11 +++++++----
+ MIGRATION.md |  2 +-
+ 2 files changed, 8 insertions(+), 5 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 6105c0df4..9967b1a5e 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -149,10 +149,13 @@ its own entry below:
+   so each plate firms or clears, its edge changes and its blur thins to nothing or comes
+   back, a surface of your own that reads glass's plate or blur tokens included; a blur
+   leaves the page only once the level has reached 0. A modal Dialog's frost and a
+-  strong-scrim Sheet's edge halo fade out and then leave the page. Two small steps remain:
+-  cleared while a strong-scrim Sheet is open, the halo comes back in one frame, and a Select
+-  or menu open as a phone-width sheet, whose plate is already three quarters of the way to
+-  solid, takes the last quarter in the flip's frame. glass sets `transition` on `<html>` for
++  strong-scrim Sheet's edge halo fade out and then leave the page, a Dialog's frost from
++  where it stands when the Dialog is opening or closing. Three small steps remain: cleared
++  while a strong-scrim Sheet is open, the halo comes back in one frame; cleared while a modal
++  Dialog opens or closes, its frost comes back in one frame at the dim's opacity of that
++  moment and then follows the dim; and a Select or menu open as a phone-width sheet, whose
++  plate is already three quarters of the way to solid, takes the last quarter in the flip's
++  frame. glass sets `transition` on `<html>` for
+   the root's tween, at zero weight, so a `transition` of your own on `<html>` replaces it;
+   list `--glass-level` and `--glass-grain-opacity` in yours to keep the ease. On any element
+   but `<html>` the attribute does nothing. A GlassDock is left to the dock redesign.
+diff --git a/MIGRATION.md b/MIGRATION.md
+index b71dd314e..c05e3b32b 100644
+--- a/MIGRATION.md
++++ b/MIGRATION.md
+@@ -102,7 +102,7 @@ rule beats glass's theme layer. Pixel values are at a 16 px root.
+   Transparency, and no glass surface outside a dock keeps a backdrop filter at rest, the
+   deep rung and the veil included; a dissolving Toast's exit and a
+   `dialog.glass-top-layer`'s `::backdrop` keep theirs, as under Reduce Transparency. A flip
+-  at run time eases over 200 ms, but for the two small steps the CHANGELOG names. glass
++  at run time eases over 200 ms, but for the three small steps the CHANGELOG names. glass
+   sets `transition` on `<html>` (zero weight, in `components`) for `--glass-level` and
+   `--glass-grain-opacity`; a `transition` of your own on `<html>` replaces it, so list
+   those two in yours to keep the ease. `--glass-grain-opacity` is now a registered

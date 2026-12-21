@@ -1,0 +1,16 @@
+#!/usr/bin/env bash
+# drop.sh <reason> <path>...: delete this seat's own trees under trees/ once their readings are
+# taken, each with a line in ~/.dev-logs/disk-reclaim/DELETED.tsv (date, path, bytes, kind,
+# reason). Refuses any path outside this folder's trees/.
+set -euo pipefail
+L=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3
+LOG=/Users/mkbabb/.dev-logs/disk-reclaim/DELETED.tsv
+why="$1"; shift
+for p in "$@"; do
+  case "$p" in "$L/trees/"?*) ;; *) echo "refused: $p"; exit 2 ;; esac
+  [ -e "$p" ] || { echo "absent: $p"; continue; }
+  bytes=$(( $(du -sk "$p" | cut -f1) * 1024 ))
+  rm -r "$p"
+  printf '%s\t%s\t%s\t%s\t%s\n' "$(date '+%F %T')" "$p" "$bytes" "build-output" "glass 11.4.0 landing part 3, build seat round 2: $why" >> "$LOG"
+  echo "deleted $p ($bytes B)"
+done

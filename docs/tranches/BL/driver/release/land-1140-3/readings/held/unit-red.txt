@@ -1,0 +1,145 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/t
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts (47 tests | 6 failed) 126ms
+     × stays in across a scroll out of view and back, with no flip 10ms
+     × is read again once released while wholly out of view, goes out, and arrives with its siblings 4ms
+     × is read again once released in view, and stays in 2ms
+     × comes in where any of it shows when the hold is taken while it is out, with no room 4ms
+     × is in at its first reading wholly out of view, and a plain true holds it 4ms
+     × takes v-latch's hold from its binding, and writes the state once a flip 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > stays in across a scroll out of view and back, with no flip
+AssertionError: expected [ 'in', 'out', 'in' ] to deeply equal [ 'in' ]
+
+- Expected
++ Received
+
+  [
+    "in",
++   "out",
++   "in",
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:756:42
+    754|             await frame();
+    755|         }
+    756|         expect(seen.map((f) => f.state)).toEqual(["in"]);
+       |                                          ^
+    757|         scope.stop();
+    758|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > is read again once released while wholly out of view, goes out, and arrives with its siblings
+AssertionError: expected [ 'in', 'out' ] to deeply equal [ 'in' ]
+
+- Expected
++ Received
+
+  [
+    "in",
++   "out",
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:767:42
+    765|         deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
+    766|         await frame();
+    767|         expect(seen.map((f) => f.state)).toEqual(["in"]);
+       |                                          ^
+    768|         edgeObserver.observe.mockClear();
+    769|         pinned.value = false;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > is read again once released in view, and stays in
+AssertionError: expected "vi.fn()" to be called with arguments: [ <article></article> ]
+
+Number of calls: 0
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:790:38
+    788|         pinned.value = false;
+    789|         await nextTick();
+    790|         expect(edgeObserver.observe).toHaveBeenCalledWith(card);
+       |                                      ^
+    791|         deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+    792|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > comes in where any of it shows when the hold is taken while it is out, with no room
+AssertionError: expected "vi.fn()" to be called with arguments: [ <article></article> ]
+
+Number of calls: 0
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:808:38
+    806|         pinned.value = true;
+    807|         await nextTick();
+    808|         expect(edgeObserver.observe).toHaveBeenCalledWith(card);
+       |                                      ^
+    809|         deliver(edgeObserver, [entry(card, 760, 200, edgeObserver)]);
+    810|         await frame();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > is in at its first reading wholly out of view, and a plain true holds it
+AssertionError: expected [ [ 'out', true ] ] to deeply equal [ [ 'in', true ] ]
+
+- Expected
++ Received
+
+  [
+    [
+-     "in",
++     "out",
+      true,
+    ],
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:821:53
+    819|         deliver(edgeObserver, [entry(card, 1200, 200, edgeObserver)]);
+    820|         await frame();
+    821|         expect(seen.map((f) => [f.state, f.first])).toEqual([["in", tr…
+       |                                                     ^
+    822|         scope.stop();
+    823|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+ FAIL  tests/composables/motion/useScrollLatch.test.ts > a unit the site holds > takes v-latch's hold from its binding, and writes the state once a flip
+AssertionError: expected [ [ 'data-latch-from', 'end' ], …(2) ] to deeply equal [ [ 'data-latch-from', 'end' ], …(1) ]
+
+- Expected
++ Received
+
+@@ -5,6 +5,10 @@
+    ],
+    [
+      "data-latch",
+      "in",
+    ],
++   [
++     "data-latch",
++     "out",
++   ],
+  ]
+
+ ❯ tests/composables/motion/useScrollLatch.test.ts:854:32
+    852|         await frame();
+    853|         await Promise.resolve();
+    854|         expect(set.mock.calls).toEqual([
+       |                                ^
+    855|             ["data-latch-from", "end"],
+    856|             ["data-latch", "in"],
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/6]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  6 failed | 41 passed (47)
+   Start at  02:04:02
+   Duration  597ms (transform 129ms, setup 45ms, import 146ms, tests 126ms, environment 134ms)
+

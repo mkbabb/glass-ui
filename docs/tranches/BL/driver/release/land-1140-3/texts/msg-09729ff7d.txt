@@ -1,0 +1,3 @@
+fix(motion): v-latch leaves a ref or a computed its binding holds as the site's own when its host renders again
+
+The directive kept the binding's hold in shallowRef(held). Given a ref, shallowRef hands that ref back, so the unit's hold was the site's own ref, and each update then wrote the ref into itself: a ref passed inside an object the template does not unwrap, as a figure's registration carries it, turned from true into a ref that recursed when next read, and a computed hold warned that it is readonly at every render. The hold now goes into an empty shallow ref, set at mount and at each update, and the site's ref or computed is only read.

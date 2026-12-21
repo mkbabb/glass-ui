@@ -1,0 +1,4 @@
+fix(dialog): a flip of the opaque switch while a modal Dialog opens or closes fades its focus veil from where it stands
+
+While the scrim moves, the veil carries the scrim's opacity inline with transition: none, and both outranked the switch's rule: a flip made then took the veil off the page in one frame. The switch's opacity and its clock are now important, as the Sheet's halo's opacity is, so the veil fades from the opacity it has over the out clock and then leaves.
+

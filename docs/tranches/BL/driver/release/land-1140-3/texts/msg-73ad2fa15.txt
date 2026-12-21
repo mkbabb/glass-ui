@@ -1,0 +1,4 @@
+feat(select): a Select's group label is never under 14 px
+
+SelectLabel reads max(14px, var(--dropdown-text-secondary)). In a mouse window from 768 px to about 1,250 px wide the secondary rung reads 13 to 14 px (12.97 px at 768, 13.51 px at 1024), so a list's group name read under 14 px there; in a wider window, on a touch screen and in a narrower window the rung is 14 px or more already and nothing changes.
+

@@ -1,0 +1,38 @@
+== 2026-12-21 07:39:21 cure at cure (b3fd215), vLatch.ts e41dfca
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/c2
+
+ ❯ tests/composables/motion/held-r2-attack.test.ts (5 tests | 1 failed) 136ms
+     × a reactive object as the whole binding: is a release of its held heard? 15ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/held-r2-attack.test.ts > critic round 2: v-latch's hold through a host's renders > a reactive object as the whole binding: is a release of its held heard?
+AssertionError: expected { heard: 'in' } to deeply equal { heard: 'out' }
+
+- Expected
++ Received
+
+  {
+-   "heard": "out",
++   "heard": "in",
+  }
+
+ ❯ tests/composables/motion/held-r2-attack.test.ts:163:27
+    161|         warn.mockRestore();
+    162|         // Recorded either way; the assertion names what happened.
+    163|         expect({ heard }).toEqual({ heard: "out" });
+       |                           ^
+    164|         t.stop();
+    165|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 60 passed (61)
+   Start at  07:39:22
+   Duration  1.74s (transform 655ms, setup 247ms, import 737ms, tests 403ms, environment 799ms)
+
+rc=1

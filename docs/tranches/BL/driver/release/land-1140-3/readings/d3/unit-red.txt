@@ -1,0 +1,40 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/t
+
+ ❯ tests/styles/focus-veil.test.ts (17 tests | 1 failed) 8ms
+     × under the site's opaque switch, fades on its out clock and then leaves the page 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/focus-veil.test.ts > G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists > under the site's opaque switch, fades on its out clock and then leaves the page
+AssertionError: expected '\n        opacity: 0;\n        displa…' to match /opacity:\s*0 !important;/
+
+- Expected:
+/opacity:\s*0 !important;/
+
++ Received:
+"
+        opacity: 0;
+        display: none;
+        transition:
+            opacity var(--duration-fast) var(--ease-standard),
+            display var(--duration-fast) allow-discrete;
+    "
+
+ ❯ tests/styles/focus-veil.test.ts:136:22
+    134|             /:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil…
+    135|         )?.[1] ?? "";
+    136|         expect(rule).toMatch(/opacity:\s*0 !important;/);
+       |                      ^
+    137|         expect(rule).toMatch(/display:\s*none;/);
+    138|         expect(rule).toMatch(
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 16 passed (17)
+   Start at  02:00:16
+   Duration  369ms (transform 24ms, setup 50ms, import 13ms, tests 8ms, environment 181ms)
+

@@ -1,0 +1,83 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/c
+
+stderr | tests/composables/motion/zz-critic-held-ref.test.ts > critic: a ref inside v-latch's binding, and a re-render of its host > leaves the site's ref a boolean, and keeps holding the unit
+[Vue warn]: Unhandled error during execution of watcher getter
+[Vue warn]: Unhandled error during execution of scheduler flush
+
+ ❯ tests/composables/motion/zz-critic-held-ref.test.ts (2 tests | 2 failed) 19ms
+     × leaves the site's ref a boolean, and keeps holding the unit 15ms
+     × writes nothing into a computed hold on a re-render 4ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/zz-critic-held-ref.test.ts > critic: a ref inside v-latch's binding, and a re-render of its host > leaves the site's ref a boolean, and keeps holding the unit
+AssertionError: expected 'object' to be 'boolean' // Object.is equality
+
+Expected: "boolean"
+Received: "object"
+
+ ❯ tests/composables/motion/zz-critic-held-ref.test.ts:60:37
+     58|         tick.value++;
+     59|         await settle();
+     60|         expect(typeof pinned.value).toBe("boolean");
+       |                                     ^
+     61|         expect(pinned.value).toBe(true);
+     62|         deliver(edge, [entry(card, 900, 200, edge)]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/composables/motion/zz-critic-held-ref.test.ts > critic: a ref inside v-latch's binding, and a re-render of its host > writes nothing into a computed hold on a re-render
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   [
++     "[Vue warn] Write operation failed: computed value is readonly",
++   ],
++ ]
+
+ ❯ tests/composables/motion/zz-critic-held-ref.test.ts:84:26
+     82|         const readonly = warn.mock.calls.filter((c) => String(c[0]).in…
+     83|         warn.mockRestore();
+     84|         expect(readonly).toEqual([]);
+       |                          ^
+     85|         w.unmount();
+     86|         scope.stop();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯ Unhandled Rejection ⎯⎯⎯⎯⎯
+RangeError: Maximum call stack size exceeded
+ ❯ RefImpl.get value [as value] ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1526:12
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1028:25
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+ ❯ MutableReactiveHandler.get ../../../../../../../../node_modules/@vue/reactivity/dist/reactivity.cjs.js:1046:75
+
+This error originated in "tests/composables/motion/zz-critic-held-ref.test.ts" test file. It doesn't mean the error was thrown inside the file itself, but while it was running.
+The latest test that might've caused the error is "leaves the site's ref a boolean, and keeps holding the unit". It might mean one of the following:
+- The error was thrown, while Vitest was running this test.
+- If the error occurred after the test had been completed, this was the last documented test before it was thrown.
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+     Errors  1 error
+   Start at  06:00:45
+   Duration  345ms (transform 30ms, setup 39ms, import 26ms, tests 19ms, environment 151ms)
+

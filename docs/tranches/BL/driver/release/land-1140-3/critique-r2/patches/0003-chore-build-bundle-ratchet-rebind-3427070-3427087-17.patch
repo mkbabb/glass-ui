@@ -1,0 +1,22 @@
+From cc6edbad5c7430cb9a0a2248b0593be6dd753881 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 06:07:46 -0500
+Subject: [PATCH 3/3] chore(build): bundle-ratchet rebind 3427070 -> 3427087
+ (+17 B in motion-core.js: v-latch sets its hold into an empty shallow ref, so
+ a ref or a computed in its binding stays the site's own; measured by npm pack
+ after the build of the committed tree)
+
+---
+ .bundle-ratchet | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/.bundle-ratchet b/.bundle-ratchet
+index 3886e634a..882d645a1 100644
+--- a/.bundle-ratchet
++++ b/.bundle-ratchet
+@@ -1 +1 @@
+-3427070
++3427087
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,27 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1140-3/trees/t
+
+ ❯ tests/components/select/group-label.test.ts (1 test | 1 failed) 77ms
+     × is sized at the family's secondary rung, never under 14 px 76ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/select/group-label.test.ts > a Select's group label > is sized at the family's secondary rung, never under 14 px
+AssertionError: expected [ 'py-1', 'ps-7', 'pe-2', …(2) ] to include 'text-[length:max(14px,var(--dropdown-…'
+ ❯ tests/components/select/group-label.test.ts:31:47
+     29|         const label = [...document.querySelectorAll<HTMLElement>("[dat…
+     30|         expect(label).toBeDefined();
+     31|         expect(label!.className.split(/\s+/)).toContain("text-[length:…
+       |                                               ^
+     32|         expect(label!.className).not.toMatch(/(^|\s)text-dropdown-seco…
+     33|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  02:06:29
+   Duration  1.16s (transform 374ms, setup 42ms, import 752ms, tests 77ms, environment 166ms)
+

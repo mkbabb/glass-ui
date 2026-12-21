@@ -1,0 +1,446 @@
+From f0ae9754cd5d94ef692c7c32640fabbbdde1e928 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 02:05:18 -0500
+Subject: [PATCH 2/5] feat(motion): v-latch's binding and
+ useScrollLatch().observe take an optional held, which keeps a unit in
+
+held is a boolean, a ref or a getter. While it is true the unit stays in, as a unit that holds the focus does: a figure with a pinned card, an open menu or a drag under way is not faded or hidden and keeps the pointer however far the page scrolls. A hold taken while the unit is out brings it in once any of it shows. When it turns false the root reads the unit again, so one wholly out of view goes out then and arrives with its siblings. It writes no attribute and reads no style. v-latch takes it as { kind, held }; the kind string alone is unchanged.
+---
+ CHANGELOG.md                                  |  10 +-
+ src/composables/motion/README.md              |   8 +-
+ .../motion/scroll/useScrollLatch.ts           |  65 +++++---
+ src/composables/motion/scroll/vLatch.ts       |  29 +++-
+ .../composables/motion/useScrollLatch.test.ts | 142 ++++++++++++++++++
+ 5 files changed, 222 insertions(+), 32 deletions(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 8188712ec..50437abcb 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -267,11 +267,19 @@ its own entry below:
+   it is read again, so one wholly out of view goes out and arrives with its siblings when
+   it comes back. The root hears the focus in the capture phase, so a handler of yours that
+   stops `focusin` does not keep a control hidden.
++- **A unit you hold stays in.** `v-latch="{ held: pinned }"` (`kind: 'fade'` beside it for
++  the fade) and `useScrollLatch().observe(el, listener, { held })` take an optional `held`:
++  a boolean, a ref or a getter. While it is true the unit stays in, as a unit that holds the
++  focus does, for a figure with a pinned card, an open menu or a drag under way: it is not
++  faded or hidden, and it takes the pointer however far the page scrolls. A hold taken
++  while the unit is out brings it in once any of it shows, with no travel. When the hold
++  turns false the unit is read again, so one wholly out of view goes out then and arrives
++  with its siblings when it comes back. The hold writes no attribute and reads no style.
+ - **A unit you keep visible stays where it is.** Your own `opacity` on a unit, unlayered or
+   in `utilities`, and an entrance that holds its opacity (glass's Alert) show it while it is
+   out, so the latch neither fades nor moves it: it is on screen already. It still takes no
+   pointer while it is out, nor does any part of it, whatever `pointer-events` a normal
+-  declaration of yours gives them; a unit that must stay live takes no `v-latch`. To reveal
++  declaration of yours gives them; a unit that must stay live is held. To reveal
+   an Alert as it arrives, put `v-latch` on a box around it.
+ - **An element can carry `v-latch` and a listener of yours.** `useScrollLatch().observe(el,
+   …)` on an element that also has `v-latch` (a figure's frame and its marks) tells both,
+diff --git a/src/composables/motion/README.md b/src/composables/motion/README.md
+index 4e8c03efe..9ba6c66fb 100644
+--- a/src/composables/motion/README.md
++++ b/src/composables/motion/README.md
+@@ -78,6 +78,12 @@ useScrollLatch({ inset: 56 });
+   of view goes out and arrives with its siblings. A unit in view at first paint is in at
+   once; nothing moves. Under Reduce Motion, in print and in forced colours no unit is
+   hidden.
++- A unit you hold stays in the same way: `v-latch="{ held: pinned }"` (with
++  `kind: 'fade'` for the fade), or `observe(el, listener, { held })`, where `held` is a
++  boolean, a ref or a getter (a figure with a pinned card, an open menu or a drag under
++  way). A hold taken while the unit is out brings it in once any of it shows; when the
++  hold turns false the unit is read again, so one wholly out of view goes out and arrives
++  with its siblings. The hold writes no attribute and reads no style.
+ - The options belong to the scroll root. Each call sets the ones it passes, over those
+   another call set, until its component unmounts; then the root goes back to what the
+   calls still mounted set. A shell can set `inset` and a page `upward: false`.
+@@ -91,7 +97,7 @@ useScrollLatch({ inset: 56 });
+   nor moves it. To reveal an Alert, latch a box around it.
+ - A latched unit that is out takes no pointer, nor does any box in it, whatever
+   `pointer-events` a normal declaration of the site's gives it or its parts; a unit that
+-  must stay live is not latched.
++  must stay live is held.
+ - Headless: `useScrollLatch().observe(el, ({ state, from, first, step, room }) => …)`
+   gives the same flips to a motion of your own, under the root the unit belongs to, as
+   `v-latch` finds it (pass `root` to choose one). `room` is how far a unit that comes in
+diff --git a/src/composables/motion/scroll/useScrollLatch.ts b/src/composables/motion/scroll/useScrollLatch.ts
+index bce61ab8b..071d159fd 100644
+--- a/src/composables/motion/scroll/useScrollLatch.ts
++++ b/src/composables/motion/scroll/useScrollLatch.ts
+@@ -13,7 +13,8 @@
+ //   At the first reading a unit anywhere in the root, under the inset too, is in at
+ //   once, and any other is out, waiting for its arrival.
+ //   A unit that takes the focus while it is out comes in where it is, and a unit that
+-//   holds the focus does not go out, so a focused control is never hidden.
++//   holds the focus does not go out, so a focused control is never hidden. A unit the
++//   site holds (`held`) is kept in the same way, and read again when the hold changes.
+ //
+ // TWO OBSERVERS A ROOT. An IntersectionObserver holds one root margin, and these lines
+ // need two, so a root keeps two, each shared by every unit in it. The EDGE observer
+@@ -38,7 +39,7 @@
+ // to the defaults when none is. `v-latch`, and `observe` on a call without `root`, find
+ // the nearest root set up by `useScrollLatch({ root })` among the element's ancestors,
+ // and otherwise the viewport's.
+-import { getCurrentScope, onScopeDispose, toValue, watch, type MaybeRefOrGetter } from "vue";
++import { getCurrentScope, isRef, onScopeDispose, toValue, watch, type MaybeRefOrGetter } from "vue";
+ 
+ /** A unit's resting state. */
+ export type ScrollLatchState = "in" | "out";
+@@ -77,8 +78,13 @@ export type ScrollLatchListener = (flip: ScrollLatchFlip) => void;
+ 
+ export interface ScrollLatch {
+     /** Watch `el`. `listener` runs once for its first reading and once for each flip after.
+-     *  Returns the stop. Units watched here also stop with the scope that made the latch. */
+-    observe: (el: Element, listener: ScrollLatchListener) => () => void;
++     *  Returns the stop. Units watched here also stop with the scope that made the latch.
++     *
++     *  `held`: while it is true the unit stays in, as a unit that holds the focus does (a
++     *  figure with a pinned card, an open menu or a drag under way). Taken while the unit
++     *  is out, it brings the unit in once any of it shows. When it turns false the unit is
++     *  read again, so one wholly out of view goes out then and arrives with its siblings. */
++    observe: (el: Element, listener: ScrollLatchListener, options?: { held?: MaybeRefOrGetter<boolean> }) => () => void;
+ }
+ 
+ const QUARTER = 0.25;
+@@ -182,6 +188,8 @@ interface Unit {
+     /** The state the listener was last told, `null` before its first reading. */
+     told: ScrollLatchState | null;
+     listener: ScrollLatchListener;
++    /** Whether the site holds the unit in. */
++    held: () => boolean;
+ }
+ 
+ /** Reports an error a listener threw, as an uncaught one is, without stopping the caller. */
+@@ -226,9 +234,10 @@ class LatchRoot implements ScrollLatch {
+         }
+     }
+ 
+-    observe(el: Element, listener: ScrollLatchListener): () => void {
++    observe(el: Element, listener: ScrollLatchListener, options: { held?: MaybeRefOrGetter<boolean> } = {}): () => void {
+         if (typeof IntersectionObserver === "undefined") return () => {};
+-        const unit: Unit = { state: null, from: "end", told: null, listener };
++        const { held } = options;
++        const unit: Unit = { state: null, from: "end", told: null, listener, held: () => toValue(held) === true };
+         if (!this.edge) this.connect();
+         const units = this.units.get(el);
+         // Watched again, the element is read again: the new unit takes its first reading,
+@@ -238,7 +247,12 @@ class LatchRoot implements ScrollLatch {
+             units.add(unit);
+         } else this.units.set(el, new Set([unit]));
+         this.watch(el);
++        // A hold that changes has the unit read again, as the focus does: one taken while
++        // the unit is out brings it in where any of it shows, and one let go while it is in
++        // sends it out if it is wholly out of view.
++        const release = isRef(held) || typeof held === "function" ? watch(unit.held, (now) => this.rewatch(el, now ? "out" : "in")) : null;
+         return () => {
++            release?.();
+             const units = this.units.get(el);
+             if (!units?.delete(unit) || units.size > 0) return;
+             this.units.delete(el);
+@@ -283,15 +297,18 @@ class LatchRoot implements ScrollLatch {
+         this.band?.unobserve(el);
+     }
+ 
+-    /** The units on an event's path in `state`, read again: each observer reports them
+-     *  afresh, and each reading goes through `read`. */
++    /** `el` read again if one of its units is in `state`: each observer reports it afresh,
++     *  and each reading goes through `read`. */
++    private rewatch(el: Element, state: ScrollLatchState): void {
++        const units = this.units.get(el);
++        if (!units || ![...units].some((unit) => unit.state === state)) return;
++        this.unwatch(el);
++        this.watch(el);
++    }
++
++    /** The units on an event's path in `state`, read again. */
+     private reread(event: Event, state: ScrollLatchState): void {
+-        for (const node of event.composedPath()) {
+-            const units = this.units.get(node as Element);
+-            if (!units || ![...units].some((unit) => unit.state === state)) continue;
+-            this.unwatch(node as Element);
+-            this.watch(node as Element);
+-        }
++        for (const node of event.composedPath()) this.rewatch(node as Element, state);
+     }
+ 
+     /** A unit that takes the focus while it is out is read again, so it comes in where any
+@@ -330,11 +347,12 @@ class LatchRoot implements ScrollLatch {
+             const focused = (): boolean => entry.target.matches(":focus-within");
+             for (const unit of units) {
+                 let next = latchNext(unit, signal, this.rules);
+-                // A unit that holds the focus stays in, and is in at its first reading. One
+-                // that is out comes in as soon as any of it shows, where it is (no room), so
+-                // the control that holds the focus is never hidden.
+-                if (next?.state === "out" && focused()) next = next.first ? { ...next, state: "in" } : null;
+-                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && focused())
++                // A unit that holds the focus, or that the site holds, stays in, and is in at
++                // its first reading. One that is out comes in as soon as any of it shows, where
++                // it is (no room), so the control that holds the focus is never hidden.
++                const kept = (): boolean => unit.held() || focused();
++                if (next?.state === "out" && kept()) next = next.first ? { ...next, state: "in" } : null;
++                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && kept())
+                     next = { state: "in", from: unit.from, first: false, room: 0 };
+                 if (!next) continue;
+                 unit.state = next.state;
+@@ -423,7 +441,8 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
+     let latch: LatchRoot | null = null;
+     // The units watched through this handle, one for each `observe`, so a change of root
+     // moves them.
+-    const watched = new Set<{ el: Element; listener: ScrollLatchListener; stop: () => void }>();
++    type Held = { held?: MaybeRefOrGetter<boolean> };
++    const watched = new Set<{ el: Element; listener: ScrollLatchListener; options: Held | undefined; stop: () => void }>();
+ 
+     const root = options.root;
+     const unitLatch = (el: Element): ScrollLatch | null => (root === undefined ? latchFor(el) : latch);
+@@ -434,7 +453,7 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
+         if (sets) latch?.set(owner, null);
+         latch = next;
+         if (sets) latch?.set(owner, setting());
+-        for (const w of watched) w.stop = latch ? latch.observe(w.el, w.listener) : () => {};
++        for (const w of watched) w.stop = latch ? latch.observe(w.el, w.listener, w.options) : () => {};
+     };
+ 
+     if (root === undefined) bind(rootOf(null));
+@@ -452,9 +471,9 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
+     }
+ 
+     return {
+-        observe(el, listener) {
++        observe(el, listener, options) {
+             const at = unitLatch(el);
+-            const w = { el, listener, stop: at ? at.observe(el, listener) : () => {} };
++            const w = { el, listener, options, stop: at ? at.observe(el, listener, options) : () => {} };
+             watched.add(w);
+             return () => {
+                 w.stop();
+diff --git a/src/composables/motion/scroll/vLatch.ts b/src/composables/motion/scroll/vLatch.ts
+index a365605f2..3a65a1926 100644
+--- a/src/composables/motion/scroll/vLatch.ts
++++ b/src/composables/motion/scroll/vLatch.ts
+@@ -5,6 +5,9 @@
+ //                      together follow in reading order 40 ms apart, the sixth and
+ //                      later together
+ //   v-latch="'fade'"   opacity alone over 200 ms, for a large frame or a block
++//   v-latch="{ kind: 'fade', held: pinned }"
++//                      either, held in while `held` is true (a boolean, a ref or a
++//                      getter), as a unit that holds the focus is
+ //
+ // The element is a unit of `useScrollLatch` (the nearest root a site set up, else the
+ // viewport). The directive writes its state as `data-latch="in" | "out"`, and
+@@ -24,7 +27,7 @@
+ // Nothing moves at the first reading: a unit in view stays as it is painted, and one out
+ // of view is hidden. Under Reduce Motion, in print and in forced colours no unit is
+ // hidden and nothing moves; the state is still written.
+-import type { DirectiveBinding, ObjectDirective } from "vue";
++import { shallowRef, toValue, type DirectiveBinding, type MaybeRefOrGetter, type ObjectDirective, type ShallowRef } from "vue";
+ import { motionStagger } from "../../../styles/tokens";
+ import { latchFor, reportLatchError, type ScrollLatchFlip } from "./useScrollLatch";
+ 
+@@ -41,8 +44,12 @@ const STEP_CAP = 5;
+ /** Where a unit is hidden and moved: the media `scroll-choreography.css` hides it under. */
+ const MOVING = "screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
+ 
++type Binding = ScrollLatchKind | { kind?: ScrollLatchKind; held?: MaybeRefOrGetter<boolean> } | undefined;
++
+ interface Unit {
+     kind: ScrollLatchKind;
++    /** The binding's hold, set again at each update. */
++    held: ShallowRef<MaybeRefOrGetter<boolean> | undefined>;
+     stop: (() => void) | null;
+     motion: Animation | null;
+     attached: boolean;
+@@ -52,8 +59,14 @@ const units = new WeakMap<HTMLElement, Unit>();
+ let pending: Array<[HTMLElement, ScrollLatchFlip]> = [];
+ let moving: MediaQueryList | null = null;
+ 
+-function kindOf(binding: DirectiveBinding<ScrollLatchKind | undefined>): ScrollLatchKind {
+-    return binding.value === "fade" ? "fade" : "rise";
++function kindOf(binding: DirectiveBinding<Binding>): ScrollLatchKind {
++    const value = binding.value;
++    return (value && typeof value === "object" ? value.kind : value) === "fade" ? "fade" : "rise";
++}
++
++function heldOf(binding: DirectiveBinding<Binding>): MaybeRefOrGetter<boolean> | undefined {
++    const value = binding.value;
++    return value && typeof value === "object" ? value.held : undefined;
+ }
+ 
+ function write(el: HTMLElement, name: string, value: string): void {
+@@ -154,20 +167,22 @@ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
+     pending.push([el, f]);
+ }
+ 
+-export const vLatch: ObjectDirective<HTMLElement, ScrollLatchKind | undefined> = {
++export const vLatch: ObjectDirective<HTMLElement, Binding> = {
+     mounted(el, binding) {
+-        const unit: Unit = { kind: kindOf(binding), stop: null, motion: null, attached: true };
++        const unit: Unit = { kind: kindOf(binding), held: shallowRef(heldOf(binding)), stop: null, motion: null, attached: true };
+         units.set(el, unit);
+         // A root the page sets up in this same render is registered by the time the
+         // render's work is done.
+         queueMicrotask(() => {
+             if (units.get(el) !== unit || !unit.attached) return;
+-            unit.stop = latchFor(el).observe(el, (f) => flip(el, f));
++            unit.stop = latchFor(el).observe(el, (f) => flip(el, f), { held: () => toValue(unit.held.value) === true });
+         });
+     },
+     updated(el, binding) {
+         const unit = units.get(el);
+-        if (unit) unit.kind = kindOf(binding);
++        if (!unit) return;
++        unit.kind = kindOf(binding);
++        unit.held.value = heldOf(binding);
+     },
+     beforeUnmount(el) {
+         const unit = units.get(el);
+diff --git a/tests/composables/motion/useScrollLatch.test.ts b/tests/composables/motion/useScrollLatch.test.ts
+index c5e03dc71..ab6ea7e45 100644
+--- a/tests/composables/motion/useScrollLatch.test.ts
++++ b/tests/composables/motion/useScrollLatch.test.ts
+@@ -724,3 +724,145 @@ describe("a unit that holds the focus", () => {
+         scope.stop();
+     });
+ });
++
++describe("a unit the site holds", () => {
++    afterEach(() => {
++        document.body.innerHTML = "";
++    });
++
++    const held = (hold: Parameters<ReturnType<typeof useScrollLatch>["observe"]>[2]) => {
++        const root = document.body.appendChild(document.createElement("section"));
++        const card = root.appendChild(document.createElement("article"));
++        const scope = effectScope();
++        const before = TestIntersectionObserver.instances.length;
++        const seen: ScrollLatchFlip[] = [];
++        scope.run(() => useScrollLatch({ root, inset: 56 }).observe(card, (f) => seen.push(f), hold));
++        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
++        return { card, scope, seen, edgeObserver: edgeObserver! };
++    };
++
++    it("stays in across a scroll out of view and back, with no flip", async () => {
++        const pinned = ref(false);
++        const { card, scope, seen, edgeObserver } = held({ held: pinned });
++        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
++        await frame();
++        pinned.value = true;
++        await nextTick();
++        // Held: wholly past the foot, then wholly past the bar, then back.
++        for (const top of [900, 56 - 210, 300]) {
++            deliver(edgeObserver, [entry(card, top, 200, edgeObserver)]);
++            await frame();
++        }
++        expect(seen.map((f) => f.state)).toEqual(["in"]);
++        scope.stop();
++    });
++
++    it("is read again once released while wholly out of view, goes out, and arrives with its siblings", async () => {
++        const pinned = ref(true);
++        const { card, scope, seen, edgeObserver } = held({ held: pinned });
++        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
++        await frame();
++        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
++        await frame();
++        expect(seen.map((f) => f.state)).toEqual(["in"]);
++        edgeObserver.observe.mockClear();
++        pinned.value = false;
++        await nextTick();
++        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
++        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
++        await frame();
++        expect(seen.map((f) => f.state)).toEqual(["in", "out"]);
++        // Back in view: it arrives from the foot, with room, as any unit does.
++        deliver(edgeObserver, [entry(card, 700, 200, edgeObserver)]);
++        await frame();
++        expect(seen.slice(2)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 100 }]);
++        scope.stop();
++    });
++
++    it("is read again once released in view, and stays in", async () => {
++        const pinned = ref(true);
++        const { card, scope, seen, edgeObserver } = held({ held: () => pinned.value });
++        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
++        await frame();
++        edgeObserver.observe.mockClear();
++        pinned.value = false;
++        await nextTick();
++        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
++        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
++        await frame();
++        expect(seen.map((f) => f.state)).toEqual(["in"]);
++        scope.stop();
++    });
++
++    it("comes in where any of it shows when the hold is taken while it is out, with no room", async () => {
++        const pinned = ref(false);
++        const { card, scope, seen, edgeObserver } = held({ held: pinned });
++        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
++        await frame();
++        deliver(edgeObserver, [entry(card, 760, 200, edgeObserver)]);
++        await frame();
++        expect(seen.map((f) => f.state)).toEqual(["out"]);
++        edgeObserver.observe.mockClear();
++        pinned.value = true;
++        await nextTick();
++        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
++        deliver(edgeObserver, [entry(card, 760, 200, edgeObserver)]);
++        await frame();
++        expect(seen.slice(1)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 0 }]);
++        scope.stop();
++    });
++
++    it("is in at its first reading wholly out of view, and a plain true holds it", async () => {
++        const { card, scope, seen, edgeObserver } = held({ held: true });
++        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
++        await frame();
++        deliver(edgeObserver, [entry(card, 1200, 200, edgeObserver)]);
++        await frame();
++        expect(seen.map((f) => [f.state, f.first])).toEqual([["in", true]]);
++        scope.stop();
++    });
++
++    it("stops hearing the hold with its unit", async () => {
++        const pinned = ref(true);
++        const { card, scope, edgeObserver } = held({ held: pinned });
++        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
++        await frame();
++        scope.stop();
++        edgeObserver.observe.mockClear();
++        pinned.value = false;
++        await nextTick();
++        expect(edgeObserver.observe).not.toHaveBeenCalled();
++    });
++
++    it("takes v-latch's hold from its binding, and writes the state once a flip", async () => {
++        const root = document.body.appendChild(document.createElement("section"));
++        const card = root.appendChild(document.createElement("figure"));
++        const scope = effectScope();
++        const before = TestIntersectionObserver.instances.length;
++        scope.run(() => useScrollLatch({ root, inset: 56 }));
++        const set = vi.spyOn(card, "setAttribute");
++        vLatch.mounted!(card, { value: { kind: "fade", held: true } } as never, null as never, null as never);
++        await Promise.resolve();
++        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
++        deliver(edgeObserver!, [entry(card, 300, 200, edgeObserver!)]);
++        await frame();
++        await Promise.resolve();
++        // Held through a scroll out of view: nothing written past the first reading.
++        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
++        await frame();
++        await Promise.resolve();
++        expect(set.mock.calls).toEqual([
++            ["data-latch-from", "end"],
++            ["data-latch", "in"],
++        ]);
++        // The template lets it go: read again, out, one write.
++        vLatch.updated!(card, { value: { kind: "fade", held: false } } as never, null as never, null as never);
++        await nextTick();
++        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
++        await frame();
++        await Promise.resolve();
++        expect(set.mock.calls.slice(2)).toEqual([["data-latch", "out"]]);
++        vLatch.beforeUnmount!(card, {} as never, null as never, null as never);
++        scope.stop();
++    });
++});

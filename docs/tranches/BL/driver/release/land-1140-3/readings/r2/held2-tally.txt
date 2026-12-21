@@ -1,0 +1,20 @@
+The hold's cells, round 2 (tools/held2-run.sh; JSON in tools/latch/readings/held2-*.json).
+r1 = trees/latch-dist-r1, built from the branch's ccfa0f049; r2 = trees/latch-dist-r2, the fix's head.
+Each "held" count is the four cells (held-across, held-out, held-in, held-take) x light, dark
+x 1440x900, 390x844 x motion allowed, reduced; "writes" the writes cell over the same.
+Chromium 149.0.7827.55 headless shell with --use-angle=metal --enable-gpu --ignore-gpu-blocklist;
+WebKit 26.5 (build 2311), under guarded --exclusive webkit.
+"ref": the binding is { kind, held: reg.held }, a ref inside a registration object, and the host
+renders again at each hold change and after each move while held. "bool": the boolean form.
+bool r2 chromium held 32 of 32 green; ref ends boolean, errors 0
+bool r2 chromium writes 8 of 8 green; 72 writes, 48 flips
+bool r2 webkit held 32 of 32 green; ref ends boolean, errors 0
+bool r2 webkit writes 8 of 8 green; 72 writes, 48 flips
+ref r1 chromium held 0 of 32 green; ref ends object, errors 2; ref ends object, errors 4
+ref r1 chromium writes 8 of 8 green; 72 writes, 48 flips
+ref r1 webkit held 0 of 32 green; ref ends object, errors 2; ref ends object, errors 4
+ref r1 webkit writes 8 of 8 green; 72 writes, 48 flips
+ref r2 chromium held 32 of 32 green; ref ends boolean, errors 0
+ref r2 chromium writes 8 of 8 green; 72 writes, 48 flips
+ref r2 webkit held 32 of 32 green; ref ends boolean, errors 0
+ref r2 webkit writes 8 of 8 green; 72 writes, 48 flips

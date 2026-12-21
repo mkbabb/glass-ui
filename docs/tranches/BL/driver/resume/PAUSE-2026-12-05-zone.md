@@ -649,3 +649,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - the head's whole reading, the boot graph and the ratchet;
   - the letters, read again against atlas's r12 branches.
   The 11.4.0 release seat follows part 3.
+- **2026-12-21 08:02, 11.4.0 part 3 closed clean** in round 2. release/11.4.0 is at `cc6edbad5`, 113 commits on v11.3.1, with every reading taken: unit suite 3,491, test:browser 545/545 in each engine, verify:package CLEAN, the corners captures retaken. Critic 1's two items were cured: the `held` ref written into itself, and the atlas letter's label-floor sentence. A reactive object as the whole `v-latch` binding goes to a next-minor row. SITES's preface line 53 was corrected to `held`. **The 11.4.0 release seat launched** (`glass-11.4.0-final.js`, `wf_297280ed-f8a`, task `wyl9svkyd`; generator `driver/tools/gen_final1140.py`, brief `driver/briefs/final-1140.txt`).

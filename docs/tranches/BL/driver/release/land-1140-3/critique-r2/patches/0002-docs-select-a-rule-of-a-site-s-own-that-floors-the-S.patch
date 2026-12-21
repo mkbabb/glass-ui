@@ -1,0 +1,30 @@
+From 595dc85f8bc2ac8aadc6603554c2238232f2e9cc Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 06:06:58 -0500
+Subject: [PATCH 2/3] docs(select): a rule of a site's own that floors the
+ Select's group label alone can go; one that floors a Command's or a menu's
+ labels still does its work
+
+11.4.0 floors SelectLabel alone. A Command group's heading, a menu's label and a keyboard shortcut read the same secondary rung, 13 to 14 px in a mouse window from 768 px to about 1,250 px wide, so a site's rule that floors them keeps its work until glass floors the rung.
+---
+ CHANGELOG.md | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 9967b1a5e..40477daec 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -601,7 +601,9 @@ its own entry below:
+   `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
+   1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
+   there; in a wider window, on a touch screen and in a narrower window it reads as before. A
+-  rule of your own that floors it can go.
++  rule of your own that floors this label alone can go. A Command group's heading, a menu's
++  label and a keyboard shortcut read the same rung and are not floored, so a rule of yours
++  that floors them still does its work.
+ - **A ToggleGroup can wait for Enter.** `activation="manual"` on a `type="single"`
+   ToggleGroup moves focus on an arrow key without choosing; Enter or Space chooses. The
+   default stays `"automatic"`, where an arrow chooses the item it reaches. A `multiple`
+-- 
+2.50.1 (Apple Git-155)
+

@@ -1,0 +1,97 @@
+From 73ad2fa156692aaed6e543a6672e1ae013838b20 Mon Sep 17 00:00:00 2001
+From: Mike Babb <mike7400@gmail.com>
+Date: Mon, 21 Dec 2026 02:06:52 -0500
+Subject: [PATCH 3/5] feat(select): a Select's group label is never under 14 px
+
+SelectLabel reads max(14px, var(--dropdown-text-secondary)). In a mouse window from 768 px to about 1,250 px wide the secondary rung reads 13 to 14 px (12.97 px at 768, 13.51 px at 1024), so a list's group name read under 14 px there; in a wider window, on a touch screen and in a narrower window the rung is 14 px or more already and nothing changes.
+---
+ CHANGELOG.md                                |  5 +++
+ src/components/select/SelectLabel.vue       | 11 +++++--
+ tests/components/select/group-label.test.ts | 34 +++++++++++++++++++++
+ 3 files changed, 47 insertions(+), 3 deletions(-)
+ create mode 100644 tests/components/select/group-label.test.ts
+
+diff --git a/CHANGELOG.md b/CHANGELOG.md
+index 50437abcb..6105c0df4 100644
+--- a/CHANGELOG.md
++++ b/CHANGELOG.md
+@@ -594,6 +594,11 @@ its own entry below:
+   fewer opens beside its trigger, as it does on a wide screen; a longer list still rises as
+   a sheet. The options are counted as the list opens, and the list closes in the form it
+   opened in.
++- **A Select's group label is never under 14 px.** `SelectLabel` reads
++  `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
++  1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
++  there; in a wider window, on a touch screen and in a narrower window it reads as before. A
++  rule of your own that floors it can go.
+ - **A ToggleGroup can wait for Enter.** `activation="manual"` on a `type="single"`
+   ToggleGroup moves focus on an arrow key without choosing; Enter or Space chooses. The
+   default stays `"automatic"`, where an arrow chooses the item it reaches. A `multiple`
+diff --git a/src/components/select/SelectLabel.vue b/src/components/select/SelectLabel.vue
+index 0f5037081..3a968a252 100644
+--- a/src/components/select/SelectLabel.vue
++++ b/src/components/select/SelectLabel.vue
+@@ -24,15 +24,20 @@ const forwardedAttrs = computed(() => {
+ 
+ <template>
+     <!-- The section label reads the family SECONDARY rung
+-       (`text-dropdown-secondary`), resolving the witness-2 scale contradiction (the
+-       label role now matches the Command group-heading scale family-wide).
++       (`--dropdown-text-secondary`), resolving the witness-2 scale contradiction (the
++       label role now matches the Command group-heading scale family-wide), and is
++       never under 14 px: a reader reads it to find a row, and the rung's own floor is
++       12 px on a fine pointer.
+        Its inline inset IS the option gutter — `ps-7`, the same 28px the indicator
+        arm of `rowClass` reserves — so a heading and the rows beneath it share one
+        text edge. The former `pl-8` was a fourth number nobody could derive. -->
+     <RekaSelectLabel
+         v-bind="forwardedAttrs"
+         :class="
+-            cn('py-1 ps-7 pe-2 text-dropdown-secondary font-semibold', props.class)
++            cn(
++                'py-1 ps-7 pe-2 text-[length:max(14px,var(--dropdown-text-secondary))] font-semibold',
++                props.class,
++            )
+         "
+     >
+         <slot />
+diff --git a/tests/components/select/group-label.test.ts b/tests/components/select/group-label.test.ts
+new file mode 100644
+index 000000000..9c447eb29
+--- /dev/null
++++ b/tests/components/select/group-label.test.ts
+@@ -0,0 +1,34 @@
++// A Select's group label reads the picker family's secondary rung and is never under
++// 14 px: the rung's own floor is 12 px on a fine pointer, and a reader reads the label to
++// find a row. The class carries the floor; the browser's reading of the size at 1440,
++// 1024, 768 and 390 px is the landing's.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick } from "vue";
++
++import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectTrigger, SelectValue } from "@glass/components/select";
++
++const mounted: { unmount(): void }[] = [];
++afterEach(() => {
++    for (const w of mounted.splice(0)) w.unmount();
++});
++
++describe("a Select's group label", () => {
++    it("is sized at the family's secondary rung, never under 14 px", async () => {
++        const Host = defineComponent(() => () =>
++            h(Select, { modelValue: "a", defaultOpen: true }, () => [
++                h(SelectTrigger, { "aria-label": "Fruit" }, () => h(SelectValue)),
++                h(SelectContent, {}, () =>
++                    h(SelectGroup, {}, () => [h(SelectLabel, {}, () => "Fruit"), h(SelectItem, { value: "a" }, () => "Apple")]),
++                ),
++            ]),
++        );
++        mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
++        await vi.waitFor(() => expect(document.querySelector("[data-slot='select-content']")).not.toBeNull());
++        for (let i = 0; i < 3; i++) await nextTick();
++        const label = [...document.querySelectorAll<HTMLElement>("[data-slot='select-content'] div")].find((el) => el.textContent === "Fruit");
++        expect(label).toBeDefined();
++        expect(label!.className.split(/\s+/)).toContain("text-[length:max(14px,var(--dropdown-text-secondary))]");
++        expect(label!.className).not.toMatch(/(^|\s)text-dropdown-secondary(\s|$)/);
++    });
++});

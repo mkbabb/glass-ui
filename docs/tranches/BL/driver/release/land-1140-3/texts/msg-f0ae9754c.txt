@@ -1,0 +1,4 @@
+feat(motion): v-latch's binding and useScrollLatch().observe take an optional held, which keeps a unit in
+
+held is a boolean, a ref or a getter. While it is true the unit stays in, as a unit that holds the focus does: a figure with a pinned card, an open menu or a drag under way is not faded or hidden and keeps the pointer however far the page scrolls. A hold taken while the unit is out brings it in once any of it shows. When it turns false the root reads the unit again, so one wholly out of view goes out then and arrives with its siblings. It writes no attribute and reads no style. v-latch takes it as { kind, held }; the kind string alone is unchanged.
+

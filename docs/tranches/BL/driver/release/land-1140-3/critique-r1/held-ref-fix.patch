@@ -1,0 +1,16 @@
+diff --git a/src/composables/motion/scroll/vLatch.ts b/src/composables/motion/scroll/vLatch.ts
+index 3a65a19..cf3b10b 100644
+--- a/src/composables/motion/scroll/vLatch.ts
++++ b/src/composables/motion/scroll/vLatch.ts
+@@ -169,7 +169,10 @@ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
+ 
+ export const vLatch: ObjectDirective<HTMLElement, Binding> = {
+     mounted(el, binding) {
+-        const unit: Unit = { kind: kindOf(binding), held: shallowRef(heldOf(binding)), stop: null, motion: null, attached: true };
++        // The hold goes into an empty shallow ref: `shallowRef` hands back a ref it is
++        // given, and the site's own ref would then be written at each update.
++        const unit: Unit = { kind: kindOf(binding), held: shallowRef(), stop: null, motion: null, attached: true };
++        unit.held.value = heldOf(binding);
+         units.set(el, unit);
+         // A root the page sets up in this same render is registered by the time the
+         // render's work is done.
