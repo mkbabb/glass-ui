@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// W-I.8 R-8: renders its slot into a named dock's region, as direct children, and
+// Renders its slot into a named dock's region, as direct children, and
 // provides that dock's context (and the face mark, for the run) to it.
 import { computed, defineComponent, onBeforeUnmount, provide, watch, type PropType } from "vue";
 import { DOCK_CONTEXT_KEY, DockFace, type DockContext } from "./composables/dockContext";

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-// W-I.8 R-12: the controls dock. A small dock of action seats in a corner: a page's
+// The controls dock. A small dock of action seats in a corner: a page's
 // controls, a figure's filters, a canvas's tools, a code pane's actions, the theme seat.
 // It renders one GlassDock and adds nothing to the DOM. Its run is plain (no scroll, no
 // snap, no scroll timeline) and has no current page, so no open seat and no mark.
@@ -22,7 +22,7 @@ const props = withDefaults(
     }>(),
     { corner: "bottom-end", within: "viewport" },
 );
-// [W-I.8, RULINGS-6] `collapse`, `pinned` and `update:pinned` are deleted: no site passed
+// `collapse`, `pinned` and `update:pinned` are deleted: no site passed
 // them. The preset decides its own fold: never with one control, at every width with more.
 const attrs = useAttrs();
 /* A controls dock whose run holds one control is that control, at rest,

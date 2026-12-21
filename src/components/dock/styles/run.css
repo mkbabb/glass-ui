@@ -533,7 +533,7 @@
         scroll-snap-align: none;
     }
 
-    /* W-I.8 step 7 (the group as a frame): a direct child of the run with role="group" is a frame
+    /* The group as a frame: a direct child of the run with role="group" is a frame
        too, and its seats are the snap targets (gregg's PageDock: as one snap area wider than the
        port, its group pinned WebKit's run at 0). */
     .glass-dock :where(.dock-layers) > .dock-run > [role="group"] {
@@ -871,7 +871,7 @@
     /* The cut cap's writes to the plate are deleted. The carrier is
        the plate's only corner writer, in travel and at rest, so a pill is a stadium in
        every frame and at every scroll position. What tells the reader that a run scrolls
-       is the run's to draw on its port (W-I.1), never the plate. */
+       is the run's to draw on its port, never the plate. */
     /* Under reduced motion the run's clip holds its rest corner, still, with no
        scroll-driven animation (0bd7ed13d): the library's scroll-driven register is
        motion, and the run's peek of its next seat still reports the overflow. */
@@ -924,7 +924,7 @@
         animation: none;
     }
 
-    /* W-I.8 R-12: the plain run. It clips on both axes and has no scroll, no snap and no
+    /* The plain run. It clips on both axes and has no scroll, no snap and no
        scroll timeline in any posture. Seats that do not fit are the host's to move. */
     .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run,
     .glass-dock[data-run="plain"] :where(.dock-layers) > .dock-run.is-active {
@@ -934,7 +934,7 @@
         animation: none;
     }
 
-    /* W-I.8 R-5: while the window is open the carrier writes the run's offset as one of
+    /* While the window is open the carrier writes the run's offset as one of
        its quantities; a mandatory snap would pull each written offset to a snap position.
        The offset it rests at is the open seat's anchor, a snap position. */
     .glass-dock[data-morphing] :where(.dock-layers) > .dock-run {

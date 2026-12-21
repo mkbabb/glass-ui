@@ -34,7 +34,7 @@ export { default as DockControl } from "./DockControl.vue";
 // `DockTrigger` publishes on its own `./dock-trigger` subpath (U/B8 PF, G-M1-3b): it carries
 // reka's Select, Popover and DropdownMenu triggers, and a dock that renders no trigger at first
 // paint should not pull them into its consumer's entry. Clean break, no alias.
-// [W-I.8, RULINGS-6] `DockBackgroundToggle` is deleted: no app used it. A site wires any
+// `DockBackgroundToggle` is deleted: no app used it. A site wires any
 // button to an animated background's pause()/resume(): a DockControl, in a dock.
 // Orientation-aware dock divider primitive (component-over-class: the raw
 // `.dock-separator` was axis-blind). Reads the dock orientation via
@@ -50,8 +50,8 @@ export { default as DockSeparator } from "./DockSeparator.vue";
 // composable-return shape paralleling `UseClipboardReturn` / `UseAuroraReturn`.
 export type { UseDockStateOptions, UseDockStateReturn, DockState } from "./composables";
 
-// The dock context a seat under an overlay reads (value.js, keyframes.js, fourier). [W-I.8,
-// RULINGS-6] `useDockContext`, `provideDockContext` and `DOCK_CONTEXT_KEY` leave the
+// The dock context a seat under an overlay reads (value.js, keyframes.js, fourier).
+// `useDockContext`, `provideDockContext` and `DOCK_CONTEXT_KEY` leave the
 // barrel: no app imported them; the dock's own files import them from the composable.
 export {
     useOptionalDockContext,
@@ -65,7 +65,7 @@ export {
 // `morph-bridge.css` retire with it. A consumer needing a V↔H transition composes the
 // crossfade.
 
-// [W-I.8, RULINGS-6] `useDockCtaReceive` is no longer re-exported here (no app imported it
+// `useDockCtaReceive` is no longer re-exported here (no app imported it
 // from `/dock`); it stays in the motion entry, and `cta-seat.css` with it. `useDockSearch`,
 // the `#search` slot and `search.css` are deleted: no app used them (gaggle and atlas built
 // search in their own slots).

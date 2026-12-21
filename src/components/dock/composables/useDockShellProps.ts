@@ -11,7 +11,7 @@
 //                  `wrap` reflow register and its `.dock-overflow-wrap` recipe go.
 //   `collapseDelay` — one idle window for every dock (`DOCK_COLLAPSE_DELAY_MS`);
 //                  a per-dock delay is a knob no dock in this tree ever moved off the constant.
-//   `search`     — the dock has no search slot (RULINGS-6 removed it with `useDockSearch`).
+//   `search`     — the dock has no search slot (it went with `useDockSearch`).
 //   `position`   — zero call sites; `.dock-inline`'s centring folds onto `.glass-dock`.
 //   `size`       — one density (the shipped `md` rung) is now the base; `[data-preset]`
 //                  remains the geometry override for a consumer that needs another.

@@ -26,7 +26,7 @@ import { useOptionalDockContext } from "./composables/dockContext";
  * landmark without it being interactive (it has no four-state contract — a flex
  * gap rule, not a control).
  *
- * [W-I.8, RULINGS-6] `anchor` (the spanning hairline register) is deleted: no app passed it.
+ * `anchor` (the spanning hairline register) is deleted: no app passed it.
  */
 const dock = useOptionalDockContext();
 

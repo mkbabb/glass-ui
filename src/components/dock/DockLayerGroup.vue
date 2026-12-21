@@ -33,7 +33,7 @@ import type { DockFaceDescriptor } from "./composables/dockCrossfadeContext";
  *   </DockLayerGroup>
  */
 
-// [W-I.8, RULINGS-6] `orientation` (the group takes its dock's), `switcherPosition` (the
+// `orientation` (the group takes its dock's), `switcherPosition` (the
 // switcher leads) and `motion` with the switcher's drag arm (click and keys select) are
 // deleted: no app passed them, and both apps hide the switcher.
 const props = withDefaults(

@@ -86,7 +86,7 @@ const siteId = computed(() => (typeof attrs.id === "string" ? attrs.id : undefin
 const { startCollapsed, shape, orientation, alwaysExpanded, fitContent } =
     useDockShellProps(props);
 
-/* W-I.8 R-2: a dock with no folded face does not fold for a pointer that cannot hover.
+/* A dock with no folded face does not fold for a pointer that cannot hover.
    Nothing could open it by touch: a tap on its persistent seat fires that seat, and in
    WebKit a tap does not focus a button, so the dock would never open (keyframes's
    transport). It rests open there, with its own writers quiet; a host that wants it folded
@@ -370,7 +370,7 @@ const dockContext = {
 };
 provideDockContext(dockContext);
 
-/* W-I.8 R-8: a dock whose root has an id registers under it. */
+/* A dock whose root has an id registers under it. */
 watchEffect(() => {
     const id = siteId.value;
     if (!id || !dockEl.value) return;
@@ -391,7 +391,7 @@ onBeforeUnmount(() => {
 /* The SPINE plate owns clipping. Portaled menu and search surfaces remain outside the
    dock's layout, while `.glass-dock` uses layout containment without paint clipping. */
 
-/* W-I.8 R-1: one carrier moves every size the dock has. */
+/* One carrier moves every size the dock has. */
 const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)");
 const body = useDockBody({
     root: dockEl,

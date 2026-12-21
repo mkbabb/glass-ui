@@ -51,7 +51,7 @@
         margin: 0.375rem 0;
     }
 
-    /* [W-I.8, RULINGS-6] The spanning hairline (`<DockSeparator anchor>`) is deleted with
+    /* The spanning hairline (`<DockSeparator anchor>`) is deleted with
        its prop: no app passed it. */
     .dock-spacer {
         @apply flex-1;
@@ -246,7 +246,7 @@
            glass tier — NOT the saturated `--primary 15%` warm-red mix. This token
            rule is the sole paint (no baked plate utility to inherit). */
         background: var(--dock-layer-switcher-active, var(--glass-plate-floating));
-        /* W-I.8 G-12: no size property in a dock transition. Every tab is one size
+        /* No size property in a dock transition. Every tab is one size
            (`--dock-layer-tab-size` on both axes, below), so the indicator's width and
            height never change from tab to tab; it travels by `translate` alone. */
         transition: translate var(--spring-dock-duration) var(--spring-dock);

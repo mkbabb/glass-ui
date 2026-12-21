@@ -21,8 +21,8 @@ export interface PopoverProps {
     openDelay?: number;
     /** Delay before a fine-pointer hover preview closes, in milliseconds. */
     closeDelay?: number;
-    /** No longer read: a popover opened from a dock always holds it while open (W-I.8
-     *  R-2). Accepted through 11.2.0 and deleted in 12.0.0. */
+    /** No longer read: a popover opened from a dock always holds it while open.
+     *  Accepted through 11.2.0 and deleted in 12.0.0. */
     keepDockOpen?: boolean;
     /**
      * THE A11Y AXIS — one fact, and the consequences that actually derive from

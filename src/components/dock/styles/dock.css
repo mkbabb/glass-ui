@@ -90,7 +90,7 @@
         --dock-plate-inset-block: calc(
             (1 - var(--dock-t)) * var(--dock-plate-collapse-inset-block, 0px)
         );
-        /* W-I.8 R-1 (C-14): the plate's clip-path is deleted. One shadow, on the plate,
+        /* The plate's clip-path is deleted. One shadow, on the plate,
            the same value in both postures (the collapsed one), so nothing lerps and
            nothing swaps. */
         box-shadow:
@@ -243,7 +243,7 @@
         pointer-events: auto;
     }
 
-    /* W-I.8 R-1 (C-9): hit follows paint. The root's layout box is the new posture's
+    /* Hit follows paint. The root's layout box is the new posture's
        from the first row of a travel, so it takes no pointer events; the plate (above)
        and the control run do, and the root's hover and focus listeners hear them as
        descendants. A pointer that returns onto the painted plate is inside the dock.

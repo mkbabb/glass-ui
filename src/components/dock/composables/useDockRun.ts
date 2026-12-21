@@ -90,12 +90,12 @@ export interface UseDockRunReturn {
     /**
      * How many controls the run holds: its direct children, a declared seat or not (a
      * slider, a consumer's own element), `<DockSeparator>` and reka's form `<select>`
-     * aside. W-I.8 R-12: a controls dock with one control never folds, and it reads the
+     * aside. A controls dock with one control never folds, and it reads the
      * count here, never off the DOM.
      */
     controls: Readonly<Ref<number>>;
     /**
-     * W-I.8 R-5: where the run's scroll offset rests after a content change, read on the
+     * Where the run's scroll offset rests after a content change, read on the
      * new layout from the offset `from`: the open seat's anchor when that seat is not
      * fully in view, else `from` clamped to the run's range. Null when the run does not
      * scroll on its axis.
@@ -113,7 +113,7 @@ export interface UseDockRunReturn {
  * aligns. The run's mark is its one child that is not a seat (`isRunSeat`).
  */
 function seatsOf(run: HTMLElement): HTMLElement[] {
-    // A control the host removed that the carrier holds while it fades (W-I.8 R-3) is not
+    // A control the host removed that the carrier holds while it fades is not
     // a seat: it is inert, out of flow and gone at the landing.
     return Array.from(run.children).filter(
         (child): child is HTMLElement =>
@@ -440,7 +440,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /**
-     * Carry the run until `seat` is centred. W-I.8 S1: the carrier writes the
+     * Carry the run until `seat` is centred. The carrier writes the
      * offset on the dock spring from where it paints, a retarget keeping its velocity for
      * one whole leg, and under reduced motion on the dock's short reduced clock
      * read in the run's own tree. 11.2.2's own spring loop and clock are gone.
@@ -803,7 +803,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * on where you are, not on where the list begins) and the first seat otherwise.
      */
     /**
-     * W-I.8 R-13: the rows the keys rove. The run's own children are one row; the active
+     * The rows the keys rove. The run's own children are one row; the active
      * face of a layer group that is a direct child of the run is another, its seats the
      * face content's children. Each row has one Tab stop and its own arrows, and the
      * face's row is re-derived when the face changes.

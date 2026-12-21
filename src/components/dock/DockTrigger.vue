@@ -86,7 +86,7 @@ SeatHost.inheritAttrs = false;
 
 /* A touch press on an open Select's trigger closes it. reka's trigger cancels a touch
    pointerdown, and its outside dismissal waits for the click the press ends in, which WebKit
-   does not send after the cancelled press (MEASURE-8 H2), so a second tap left the list open
+   does not send after the cancelled press, so a second tap left the list open
    there. The close runs after reka's own pointerup, which asks to open. The select arm's
    chevron reads the same root for the list's state. */
 const select = props.for === "select" ? injectSelectRootContext(null) : null;

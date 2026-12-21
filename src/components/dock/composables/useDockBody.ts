@@ -1,5 +1,5 @@
 /**
- * W-I.8 prototype: the dock's one carrier (R-1), and its content window (R-3). One requestAnimationFrame loop per dock steps every
+ * The dock's one carrier, and its content window. One requestAnimationFrame loop per dock steps every
  * moving quantity on `springPreset("dock")` and writes; it parks on the frame its last
  * quantity lands and leaves nothing scheduled or written at rest.
  *
@@ -657,7 +657,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const room = port - 2 * reserve;
         let k = Math.floor((room - reserve + gap + 0.5) / pitch);
         // Room for no whole seat: a window of one would push it past the plate, so the run
-        // keeps today's scroll (MEASURE-11 part S, S1).
+        // keeps today's scroll.
         if (k < 1) return null;
         if (k >= 3 && k % 2 === 0) k -= 1;
         // An even window has no centred rest that cuts no seat: its rests are the seats' starts

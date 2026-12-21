@@ -1,5 +1,5 @@
 /**
- * W-I.8 R-8: docks found by id. GlassDock writes its entry at mount and removes it at
+ * Docks found by id. GlassDock writes its entry at mount and removes it at
  * unmount; DockOutlet reads the map. No DOM lookup.
  */
 import { reactive, shallowReactive } from "vue";

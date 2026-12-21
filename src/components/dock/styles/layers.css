@@ -21,7 +21,7 @@
     }
 
     /* The layers region is the containing block of a leaving face, which the carrier
-       places where it painted (W-I.8). */
+       places where it painted. */
     :where(.glass-dock) .dock-layers {
         position: relative;
     }
@@ -41,7 +41,7 @@
     }
 
     /* Under reduced motion the carrier lands the box in one frame and fades the faces
-       over its own short clock (W-I.8 R-11), so no CSS transition runs on a face: a
+       over its own short clock, so no CSS transition runs on a face: a
        transition would run a second fade over the carrier's writes.
        [11.2.0's `--dock-fade-reduced` transition here, with the plate's cross-fade in
        dockMorphMeasure.ts, is replaced by R-11's fade.] */
@@ -63,7 +63,7 @@
         pointer-events: auto;
         /* At rest the active pane is opaque. While the dock travels it is the entering
            face, the one box every entering seat is in, and the carrier writes its
-           opacity (W-I.8 R-3). Only `visibility 0s` survives here: the active layer
+           opacity. Only `visibility 0s` survives here: the active layer
            paints at once, and its opacity is never a transition's. */
         transition: visibility 0s;
     }
@@ -78,7 +78,7 @@
         pointer-events: none;
     }
 
-    /* W-I.8 R-3: the faces' opacity is written by the carrier on the travel's f. */
+    /* The faces' opacity is written by the carrier on the travel's f. */
 
     /* GU-4 — retain only the witnessed press control through a collapse-triggered
        layer swap. The pane stays a non-target; the marked origin alone remains above
@@ -148,7 +148,7 @@
         display: none;
     }
 
-    /* W-I.8 R-3: the per-control stagger and its 0.82 pop are deleted. */
+    /* The per-control stagger and its 0.82 pop are deleted. */
 
     /* The folded face out of flow sits where it sat in flow, centred on the cross axis.
        Its block size is fixed, so with `inset: 0` alone it took the block start of its

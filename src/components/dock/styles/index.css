@@ -83,7 +83,7 @@
    dock cascade — a net-new surface around the byte-untouched useDockCtaReceive morph. */
 @import "./cta-seat.css";
 
-/* The posture travel's progress, 0 to 1 (W-I.8 R-10). The carrier writes it on the
+/* The posture travel's progress, 0 to 1. The carrier writes it on the
    `.glass-dock` root each frame of a posture travel, so a reversal reads 1 − t where it
    turns. `inherits: true`: its readers are descendants of the small dock subtree, and it
    is never written to `:root`. `initial-value: 0` is the collapsed-progress floor. */
@@ -93,7 +93,7 @@
     initial-value: 0;
 }
 
-/* W-I.8 G-12: `--dock-morph-origin` and `--dock-pane-shift` and their `@property` rules
+/* `--dock-morph-origin` and `--dock-pane-shift` and their `@property` rules
    are deleted with the scaled morph that read them; the carrier writes px. */
 
 /* A persistent region's shift on the morph axis, written by `anchor` for a morph that

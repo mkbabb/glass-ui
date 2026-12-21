@@ -633,7 +633,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         removeClickAway?.();
     }
 
-    /* W-I.8 R-2: the clock's tokens are read from the root, so a site sets them in CSS. A
+    /* The clock's tokens are read from the root, so a site sets them in CSS. A
        `hoverIntent` the host passes wins over the intent token. */
     const intentMs = (): number =>
         (typeof hoverIntent === "number" ? hoverIntent : hoverIntent?.value) ??
@@ -648,7 +648,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         return raw.endsWith("ms") ? n : raw.endsWith("s") ? n * 1000 : n;
     }
     let pointerInside = false;
-    /* W-I.8 R-2 (C2-13): a dismissal (Escape, `collapse()`) made while the pointer was
+    /* A dismissal (Escape, `collapse()`) made while the pointer was
        inside is not undone by that pointer's next move. It opens the dock again only
        after it leaves and returns, or presses, or focus arrives. A fold the linger
        started is not a dismissal, and a return reverses it at once. */
@@ -1013,7 +1013,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
         // The linger runs from the lift, and starts when the lift's task ends: a tap on a
         // seat focuses it and clicks it after its `pointerup`, and that focus (not
         // `:focus-visible`, so no hold) would otherwise cancel the linger with no leave
-        // to restart it, and a touch-opened dock would never fold (G-1 (f), MEASURE-4).
+        // to restart it, and a touch-opened dock would never fold.
         if (e.type === "pointerup" && e.pointerType === "touch" && state.value === "hover") {
             setTimeout(() => {
                 if (state.value === "hover") scheduleCollapse();
@@ -1033,7 +1033,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     function release(kind: DockHoldKind = "morph") {
         if (kind === "grasp") graspCount.value = Math.max(0, graspCount.value - 1);
         keepOpenCount.value = Math.max(0, keepOpenCount.value - 1);
-        // W-I.8 R-2: with the pointer outside, one linger; the 800 ms wait is deleted.
+        // With the pointer outside, one linger; the 800 ms wait is deleted.
         if (keepOpenCount.value === 0 && state.value === "hover" && !pointerInside) {
             scheduleCollapse();
         }
