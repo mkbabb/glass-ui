@@ -1434,8 +1434,13 @@ for (const width of [1440, 390]) {
             await page.waitForTimeout(300);
             if (state === "hover") await seat.hover();
             if (state === "open") await seat.tap();
+            // What is current also carries a 1 px inset edge in the dock's ink, inside the seat's
+            // corner; its anti-aliased pixels on the curve read as fill. The corner read is the
+            // plate's, outside that ring, so a current seat is read with the edge off by its own knob.
+            if (state === "active") await page.locator(".radius-dock").evaluate((d) => (d as HTMLElement).style.setProperty("--dock-active-shadow", "none"));
             await page.waitForTimeout(400);
             cells[kind] = { state, ...(await plateCorners(page, seat, ground)) };
+            if (state === "active") await page.locator(".radius-dock").evaluate((d) => (d as HTMLElement).style.removeProperty("--dock-active-shadow"));
             if (state === "hover") await page.mouse.move(4, 4);
             if (state === "open") await page.keyboard.press("Escape");
             await page.waitForTimeout(300);
