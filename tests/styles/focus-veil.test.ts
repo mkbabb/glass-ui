@@ -127,13 +127,16 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
     it("under the site's opaque switch, fades on its out clock and then leaves the page", () => {
         // A veil up when `data-glass="opaque"` flips fades, then goes; one mounted under the
         // switch (a modal Dialog's) is never drawn, so no veil holds a backdrop filter there.
+        // The opacity and the clock are important: a modal's veil carries the scrim's spring
+        // inline with `transition: none` while the scrim moves, and a flip made then must
+        // still fade it from where it stands rather than take it away in one frame.
         const rule = veil.match(
             /:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil,\s*:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
         )?.[1] ?? "";
-        expect(rule).toMatch(/opacity:\s*0;/);
+        expect(rule).toMatch(/opacity:\s*0 !important;/);
         expect(rule).toMatch(/display:\s*none;/);
         expect(rule).toMatch(
-            /transition:\s*opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete;/,
+            /transition:\s*opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete !important;/,
         );
     });
 });

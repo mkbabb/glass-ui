@@ -106,7 +106,8 @@ const root = useDialogRoot();
    frost is seated on the plate's resting box: the centre as a share of the viewport the
    veil covers, the core as the box's half size. The scrim's opacity is the veil's only
    while the scrim moves: at rest the sheet holds the veil's opacity and its clocks, so the
-   site's opaque switch fades it out and back as it does every other surface. */
+   site's opaque switch fades it out and back as it does every other surface. While the
+   scrim moves the switch's rule outranks both inline values (glass/focus-veil.css). */
 const veilSeat = (box: OriginBox) => {
     const { clientWidth, clientHeight } = document.documentElement;
     return {
