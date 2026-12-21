@@ -1,6 +1,6 @@
 // The two-way scroll latch: its states as a pure function of each signal and the unit's
 // box, the sibling order, the two shared observers a root, and the directive's writes.
-import { effectScope, nextTick, ref } from "vue";
+import { computed, effectScope, nextTick, ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TestIntersectionObserver } from "../../setup";
 import {
@@ -863,6 +863,45 @@ describe("a unit the site holds", () => {
         await Promise.resolve();
         expect(set.mock.calls.slice(2)).toEqual([["data-latch", "out"]]);
         vLatch.beforeUnmount!(card, {} as never, null as never, null as never);
+        scope.stop();
+    });
+
+    it("leaves a ref or a computed in v-latch's binding as the site's own when its host renders again", async () => {
+        const root = document.body.appendChild(document.createElement("section"));
+        const cards = [0, 1].map(() => root.appendChild(document.createElement("figure")));
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        scope.run(() => useScrollLatch({ root, inset: 56 }));
+        const warn = vi.spyOn(console, "warn").mockImplementation(() => {});
+        // Each hold sits in an object the template does not unwrap, as a figure's
+        // registration carries it.
+        const pinned = ref(true);
+        const open = ref(true);
+        const bindings = [{ value: { kind: "fade", held: pinned } }, { value: { held: computed(() => open.value) } }];
+        cards.forEach((el, i) => vLatch.mounted!(el, bindings[i] as never, null as never, null as never));
+        await Promise.resolve();
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        deliver(edgeObserver!, cards.map((el) => entry(el, 300, 200, edgeObserver!)));
+        await frame();
+        // The host renders again with the same binding.
+        cards.forEach((el, i) => vLatch.updated!(el, bindings[i] as never, null as never, null as never));
+        await nextTick();
+        expect(pinned.value).toBe(true);
+        expect(warn).not.toHaveBeenCalled();
+        // Both still hold through a scroll out of view, and both releases are heard.
+        deliver(edgeObserver!, cards.map((el) => entry(el, 900, 200, edgeObserver!)));
+        await frame();
+        await Promise.resolve();
+        expect(cards.map((el) => el.getAttribute("data-latch"))).toEqual(["in", "in"]);
+        pinned.value = false;
+        open.value = false;
+        await nextTick();
+        deliver(edgeObserver!, cards.map((el) => entry(el, 900, 200, edgeObserver!)));
+        await frame();
+        await Promise.resolve();
+        expect(cards.map((el) => el.getAttribute("data-latch"))).toEqual(["out", "out"]);
+        warn.mockRestore();
+        cards.forEach((el) => vLatch.beforeUnmount!(el, {} as never, null as never, null as never));
         scope.stop();
     });
 });

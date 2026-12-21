@@ -169,7 +169,10 @@ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
 
 export const vLatch: ObjectDirective<HTMLElement, Binding> = {
     mounted(el, binding) {
-        const unit: Unit = { kind: kindOf(binding), held: shallowRef(heldOf(binding)), stop: null, motion: null, attached: true };
+        // The hold goes into an empty shallow ref: given a ref, `shallowRef` hands that ref
+        // back, and each update would then write the site's own ref.
+        const unit: Unit = { kind: kindOf(binding), held: shallowRef(), stop: null, motion: null, attached: true };
+        unit.held.value = heldOf(binding);
         units.set(el, unit);
         // A root the page sets up in this same render is registered by the time the
         // render's work is done.
