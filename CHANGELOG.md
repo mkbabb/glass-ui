@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.4.0 — 2026-12-19
+## 11.4.0 — 2026-12-21
 
 A minor on 11.3.1. Nothing is removed or renamed. Glass now needs `@mkbabb/keyframes.js`
 6.6.1 or later, which brings `@mkbabb/value.js` 4.3.0, and it depends on `@mkbabb/fourier`
