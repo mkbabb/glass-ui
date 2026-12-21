@@ -1,0 +1,48 @@
+@import "tailwindcss" source("./");
+@source "./pkg/package/dist";
+@import "tw-animate-css";
+@import "./pkg/package/dist/styles/index.css";
+
+@variant dark (&:where(.dark, .dark *));
+
+html {
+    background: rgb(252 241 230);
+}
+
+body {
+    margin: 0;
+    font-family: system-ui, sans-serif;
+    color: var(--foreground);
+}
+
+.page {
+    padding: 160px 24px 2000px;
+    display: grid;
+    gap: 16px;
+    justify-items: start;
+}
+
+.drawer {
+    position: fixed;
+    right: 16px;
+    top: 200px;
+    display: grid;
+    gap: 8px;
+    padding: 12px;
+    background: var(--background);
+}
+
+.dock-anchor {
+    position: fixed;
+    inset-block-start: 8px;
+    inset-inline: 24px;
+    z-index: 10;
+}
+
+.two-row-dock {
+    inline-size: 900px;
+}
+
+.held {
+    visibility: hidden;
+}

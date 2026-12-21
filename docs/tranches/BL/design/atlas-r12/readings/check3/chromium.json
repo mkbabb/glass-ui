@@ -1,0 +1,859 @@
+[
+  {
+    "name": "attr",
+    "query": "form=attr",
+    "steps": [
+      {
+        "label": "snap",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          },
+          "active": "detail-heading",
+          "sheets": [
+            {
+              "id": "filter-panel",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            },
+            {
+              "id": "entity-detail",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "filter-panel",
+              "z": "38",
+              "vis": "visible"
+            },
+            {
+              "owner": "entity-detail",
+              "z": "38",
+              "vis": "visible"
+            }
+          ],
+          "order": "drawer,detail",
+          "scrims": 0,
+          "hitAtBoxCentre": "p@entity-detail@entity-detail",
+          "filterPanelInert": false,
+          "filterPanelVis": "visible",
+          "drawerScroll": 0,
+          "detailScroll": 0,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus chip-3 by script",
+        "value": "chip-3"
+      }
+    ]
+  },
+  {
+    "name": "script",
+    "query": "form=script",
+    "steps": [
+      {
+        "label": "snap",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          },
+          "active": "detail-heading",
+          "sheets": [
+            {
+              "id": "filter-panel",
+              "state": "open",
+              "z": "39",
+              "inert": true,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            },
+            {
+              "id": "entity-detail",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "filter-panel",
+              "z": "38",
+              "vis": "visible"
+            },
+            {
+              "owner": "entity-detail",
+              "z": "38",
+              "vis": "visible"
+            }
+          ],
+          "order": "drawer,detail",
+          "scrims": 0,
+          "hitAtBoxCentre": "p@entity-detail@entity-detail",
+          "filterPanelInert": true,
+          "filterPanelVis": "visible",
+          "drawerScroll": 120,
+          "detailScroll": 0,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus chip-3 by script",
+        "value": "detail-heading"
+      },
+      {
+        "label": "after wheel over box",
+        "value": {
+          "drawerScroll": 120,
+          "detailScroll": 400,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "escape 1 log",
+        "value": [
+          {
+            "kind": "arbiter",
+            "t": 2719,
+            "active": "detail-heading",
+            "marked": false
+          },
+          {
+            "kind": "script-inert",
+            "t": 2720,
+            "active": "detail-heading",
+            "v": false,
+            "applied": true
+          },
+          {
+            "kind": "window-escape",
+            "t": 2723,
+            "active": "place-apex",
+            "marked": true
+          },
+          {
+            "kind": "reka-escape",
+            "t": 2723,
+            "active": "place-apex",
+            "who": "detail",
+            "marked": true
+          },
+          {
+            "kind": "atlas-close-auto-focus",
+            "t": 2973,
+            "active": "place-apex",
+            "stranded": true,
+            "opener": "place-apex"
+          }
+        ]
+      },
+      {
+        "label": "escape 1 snap",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": null
+          },
+          "active": "place-apex",
+          "sheets": [
+            {
+              "id": "filter-panel",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "filter-panel",
+              "z": "38",
+              "vis": "visible"
+            }
+          ],
+          "order": null,
+          "scrims": 0,
+          "hitAtBoxCentre": "chip-8@filter-panel",
+          "filterPanelInert": false,
+          "filterPanelVis": "visible",
+          "drawerScroll": 120,
+          "detailScroll": null,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "escape 2 log",
+        "value": [
+          {
+            "kind": "arbiter",
+            "t": 3629,
+            "active": "place-apex",
+            "marked": false
+          },
+          {
+            "kind": "window-escape",
+            "t": 3632,
+            "active": "place-apex",
+            "marked": true
+          },
+          {
+            "kind": "reka-escape",
+            "t": 3632,
+            "active": "place-apex",
+            "who": "drawer",
+            "marked": true
+          }
+        ]
+      },
+      {
+        "label": "escape 2 snap",
+        "value": {
+          "state": {
+            "drawerOpen": false,
+            "place": null
+          },
+          "active": "place-apex",
+          "sheets": [],
+          "halos": [],
+          "order": null,
+          "scrims": 0,
+          "hitAtBoxCentre": "p",
+          "filterPanelInert": null,
+          "filterPanelVis": null,
+          "drawerScroll": null,
+          "detailScroll": null,
+          "pageY": 0
+        }
+      }
+    ]
+  },
+  {
+    "name": "keys-lastpress-body:form=script",
+    "query": "form=script",
+    "steps": [
+      {
+        "label": "before keys",
+        "value": {
+          "active": "detail-heading",
+          "drawerScroll": 120,
+          "inert": true,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus before keys",
+        "value": "body"
+      },
+      {
+        "label": "after keys",
+        "value": {
+          "active": "body",
+          "drawerScroll": 933,
+          "detailScroll": 0,
+          "pageY": 0,
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "keys-lastpress-heading:form=script",
+    "query": "form=script",
+    "steps": [
+      {
+        "label": "before keys",
+        "value": {
+          "active": "detail-heading",
+          "drawerScroll": 120,
+          "inert": true,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus before keys",
+        "value": "detail-heading"
+      },
+      {
+        "label": "after keys",
+        "value": {
+          "active": "detail-heading",
+          "drawerScroll": 120,
+          "detailScroll": 0,
+          "pageY": 3100,
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "keys-lastpress-body:form=script&fix=1",
+    "query": "form=script&fix=1",
+    "steps": [
+      {
+        "label": "before keys",
+        "value": {
+          "active": "detail-heading",
+          "drawerScroll": 120,
+          "inert": true,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus before keys",
+        "value": "body"
+      },
+      {
+        "label": "after keys",
+        "value": {
+          "active": "body",
+          "drawerScroll": 933,
+          "detailScroll": 0,
+          "pageY": 0,
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "keys-lastpress-body:form=one",
+    "query": "form=one",
+    "steps": [
+      {
+        "label": "before keys",
+        "value": {
+          "active": "detail-heading",
+          "drawerScroll": 120,
+          "inert": true,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "focus before keys",
+        "value": "body"
+      },
+      {
+        "label": "after keys",
+        "value": {
+          "active": "body",
+          "drawerScroll": 933,
+          "detailScroll": 0,
+          "pageY": 0,
+          "state": {
+            "drawerOpen": true,
+            "place": "Apex High"
+          }
+        }
+      }
+    ]
+  },
+  {
+    "name": "late-fix0",
+    "query": "form=script&late=1&fix=0",
+    "steps": [
+      {
+        "label": "snap",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": "Ferndale Middle"
+          },
+          "active": "detail-heading",
+          "sheets": [
+            {
+              "id": "entity-detail",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            },
+            {
+              "id": "filter-panel",
+              "state": "open",
+              "z": "39",
+              "inert": true,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "entity-detail",
+              "z": "38",
+              "vis": "visible"
+            },
+            {
+              "owner": "filter-panel",
+              "z": "38",
+              "vis": "visible"
+            }
+          ],
+          "order": "detail,drawer",
+          "scrims": 0,
+          "hitAtBoxCentre": "p@entity-detail@entity-detail",
+          "filterPanelInert": true,
+          "filterPanelVis": "visible",
+          "drawerScroll": 0,
+          "detailScroll": 0,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "picture",
+        "value": "readings/chromium-late-fix0.png"
+      }
+    ]
+  },
+  {
+    "name": "late-fix1",
+    "query": "form=script&late=1&fix=1",
+    "steps": [
+      {
+        "label": "snap",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": "Ferndale Middle"
+          },
+          "active": "detail-heading",
+          "sheets": [
+            {
+              "id": "entity-detail",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            },
+            {
+              "id": "filter-panel",
+              "state": "open",
+              "z": "37",
+              "inert": true,
+              "vis": "hidden",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "entity-detail",
+              "z": "38",
+              "vis": "visible"
+            },
+            {
+              "owner": "filter-panel",
+              "z": "36",
+              "vis": "hidden"
+            }
+          ],
+          "order": "detail,drawer",
+          "scrims": 0,
+          "hitAtBoxCentre": "p@entity-detail@entity-detail",
+          "filterPanelInert": true,
+          "filterPanelVis": "hidden",
+          "drawerScroll": 0,
+          "detailScroll": 0,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "picture",
+        "value": "readings/chromium-late-fix1.png"
+      }
+    ]
+  },
+  {
+    "name": "arrive-full",
+    "query": "form=script",
+    "steps": [
+      {
+        "label": "frames (x, opacity)",
+        "value": "1440/1 1394/1 1288/1 1241/1 1159/1 1105/1 1075/1 1057/1 1043/1 1039/1 1038/1 1036/1 1036/1 1036/1 1036/1 1036/1 1036/1 1036/1 1036/1"
+      }
+    ]
+  },
+  {
+    "name": "arrive-motion-reduced",
+    "query": "form=script&motion=reduced",
+    "steps": [
+      {
+        "label": "frames (x, opacity)",
+        "value": "1440/1/reduced 1395/1/reduced 1334/1/reduced 1243/1/reduced 1186/1/reduced 1141/1/reduced 1100/1/reduced 1067/1/reduced 1046/1/reduced 1044/1/reduced 1038/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced"
+      }
+    ]
+  },
+  {
+    "name": "arrive-os-reduced",
+    "query": "form=script",
+    "steps": [
+      {
+        "label": "frames (x, opacity)",
+        "value": "1036/0/reduced 1036/0.22/reduced 1036/0.36/reduced 1036/0.71/reduced 1036/0.94/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced 1036/1/reduced"
+      }
+    ]
+  },
+  {
+    "name": "gone-opener-script-after",
+    "query": "form=script&ret=after",
+    "steps": [
+      {
+        "label": "open",
+        "value": "detail-heading"
+      },
+      {
+        "label": "log",
+        "value": "arbiter > script-inert > window-escape > reka-escape > atlas-close-auto-focus"
+      },
+      {
+        "label": "after close",
+        "value": {
+          "active": "body",
+          "state": {
+            "drawerOpen": true,
+            "place": null
+          },
+          "drawerInert": false
+        }
+      },
+      {
+        "label": "Tab from there",
+        "value": "seat-filters"
+      }
+    ]
+  },
+  {
+    "name": "gone-opener-script-before",
+    "query": "form=script&ret=before",
+    "steps": [
+      {
+        "label": "open",
+        "value": "detail-heading"
+      },
+      {
+        "label": "log",
+        "value": "arbiter > atlas-return-before:ok=false > script-inert > window-escape > reka-escape > atlas-close-auto-focus"
+      },
+      {
+        "label": "after close",
+        "value": {
+          "active": "body",
+          "state": {
+            "drawerOpen": true,
+            "place": null
+          },
+          "drawerInert": false
+        }
+      },
+      {
+        "label": "Tab from there",
+        "value": "seat-filters"
+      }
+    ]
+  },
+  {
+    "name": "gone-opener-one-before",
+    "query": "form=one&ret=before",
+    "steps": [
+      {
+        "label": "open",
+        "value": "detail-heading"
+      },
+      {
+        "label": "log",
+        "value": "arbiter > atlas-return-before:ok=false > window-escape"
+      },
+      {
+        "label": "after close",
+        "value": {
+          "active": "body",
+          "state": {
+            "drawerOpen": true,
+            "place": null
+          },
+          "drawerInert": false
+        }
+      },
+      {
+        "label": "Tab from there",
+        "value": "body"
+      }
+    ]
+  },
+  {
+    "name": "stale-opener-after",
+    "query": "form=script&ret=after",
+    "steps": [
+      {
+        "label": "after first close",
+        "value": "place-apex"
+      },
+      {
+        "label": "open from mark",
+        "value": "detail-heading"
+      },
+      {
+        "label": "log",
+        "value": "arbiter > script-inert > focusin:place-apex > window-escape > reka-escape > atlas-close-auto-focus:stranded=false"
+      },
+      {
+        "label": "after second close",
+        "value": "place-apex"
+      }
+    ]
+  },
+  {
+    "name": "stale-opener-before",
+    "query": "form=script&ret=before",
+    "steps": [
+      {
+        "label": "after first close",
+        "value": "place-apex"
+      },
+      {
+        "label": "open from mark",
+        "value": "detail-heading"
+      },
+      {
+        "label": "log",
+        "value": "arbiter > focusin:mark-cary > atlas-return-before:ok=true > script-inert > window-escape > reka-escape > atlas-close-auto-focus:stranded=false"
+      },
+      {
+        "label": "after second close",
+        "value": "mark-cary"
+      }
+    ]
+  },
+  {
+    "name": "one-alone-exit",
+    "query": "form=one&ret=before",
+    "steps": [
+      {
+        "label": "open",
+        "value": {
+          "state": {
+            "drawerOpen": false,
+            "place": "Apex High"
+          },
+          "active": "detail-heading",
+          "sheets": [
+            {
+              "id": "room",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "halos": [
+            {
+              "owner": "room",
+              "z": "38",
+              "vis": "visible"
+            }
+          ],
+          "order": null,
+          "scrims": 0,
+          "hitAtBoxCentre": "p@visitor@visitor",
+          "filterPanelInert": false,
+          "filterPanelVis": "visible",
+          "drawerScroll": 0,
+          "detailScroll": 0,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "exit frames (plate x / visitor opacity / base display)",
+        "value": "1036/1/none 1082/0.91/none 1160/0.48/none 1239/0.2/none 1313/0.07/none 1381/0.01/none 1440/gone/none null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null null/gone/null"
+      }
+    ]
+  },
+  {
+    "name": "one-a-to-b",
+    "query": "form=one",
+    "steps": [
+      {
+        "label": "first visitor",
+        "value": "detail-heading"
+      },
+      {
+        "label": "second visitor",
+        "value": "place-ferndale"
+      },
+      {
+        "label": "third visitor by keyboard",
+        "value": "place-apex"
+      }
+    ]
+  },
+  {
+    "name": "one-outside-alone",
+    "query": "form=one",
+    "steps": [
+      {
+        "label": "after a press on the page",
+        "value": {
+          "drawerOpen": false,
+          "place": "Apex High"
+        }
+      }
+    ]
+  },
+  {
+    "name": "one-covered",
+    "query": "form=one",
+    "steps": [
+      {
+        "label": "snap",
+        "value": {
+          "active": "detail-heading",
+          "inert": true,
+          "vis": "hidden",
+          "scrims": 0,
+          "sheets": [
+            {
+              "id": "room",
+              "state": "open",
+              "z": "39",
+              "inert": false,
+              "vis": "visible",
+              "ariaModal": null,
+              "dataModal": "false",
+              "rect": {
+                "x": 1036,
+                "y": 117,
+                "w": 384,
+                "h": 560
+              }
+            }
+          ],
+          "hit": "p@visitor@visitor"
+        }
+      },
+      {
+        "label": "focus chip-3 by script",
+        "value": "detail-heading"
+      },
+      {
+        "label": "after wheel",
+        "value": {
+          "drawerScroll": 120,
+          "detailScroll": 400,
+          "pageY": 0
+        }
+      },
+      {
+        "label": "escape 1",
+        "value": {
+          "state": {
+            "drawerOpen": true,
+            "place": null
+          },
+          "active": "body",
+          "inert": false,
+          "vis": "visible",
+          "drawerScroll": 120
+        }
+      },
+      {
+        "label": "escape 2",
+        "value": {
+          "drawerOpen": false,
+          "place": null
+        }
+      }
+    ]
+  }
+]

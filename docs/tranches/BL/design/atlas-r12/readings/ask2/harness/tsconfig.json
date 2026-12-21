@@ -1,0 +1,13 @@
+{
+    "extends": "../tsconfig.json",
+    "compilerOptions": {
+        "paths": {
+            "@glass/*": ["../src/*"],
+            "@mkbabb/glass-ui/dock": ["../src/components/dock/index.ts"],
+            "@mkbabb/glass-ui/dock-trigger": ["../src/components/dock/trigger.ts"],
+            "@mkbabb/glass-ui/select": ["../src/components/select/index.ts"],
+            "@mkbabb/glass-ui/motion": ["../src/composables/motion/index.ts"]
+        }
+    },
+    "include": ["./*.vue", "./*.ts", "../src/html-attributes.d.ts"]
+}

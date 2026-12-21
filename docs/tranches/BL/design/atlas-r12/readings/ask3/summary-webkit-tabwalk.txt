@@ -1,0 +1,51 @@
+# webkit 27.2
+
+## tabwalk / attr
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"attr"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=seat-menu order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  tab from page: glass-close@drawer [IN DRAWER] > chip-1 [IN DRAWER] > chip-2 [IN DRAWER] > chip-3 [IN DRAWER] > chip-4 [IN DRAWER] > chip-5 [IN DRAWER] > chip-6 [IN DRAWER] > chip-7 [IN DRAWER] > chip-8 [IN DRAWER] > chip-9 [IN DRAWER]
+  tab from upper: detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu
+
+## tabwalk / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=seat-menu order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=860 scrims=0
+  tab from page: glass-close@detail > detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu > place-ferndale > place-apex > page-last
+  tab from upper: detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu
+
+## tabwalk / inner
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"inner"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=seat-menu order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  tab from page: glass-close@drawer [IN DRAWER] > glass-close@detail > detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu > place-ferndale > place-apex
+  tab from upper: detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu
+
+## tabwalk / one
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"one"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: room:open z=39 inert=false op=1 tr=0%
+  halos: room z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, focusin{"target":"detail-heading"}
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=seat-menu order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=860 scrims=0
+  tab from page: glass-close@room > detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu > place-ferndale > place-apex > page-last
+  tab from upper: detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu
+
+## tabwalk / nested
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"nested"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=seat-menu order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=860 scrims=0
+  tab from page: glass-close@detail > detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu > place-ferndale > place-apex > page-last
+  tab from upper: detail-compare > detail-only > detail-close-own > body > seat-filters > seat-menu

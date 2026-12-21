@@ -1,0 +1,326 @@
+# webkit 27.2
+
+## main / attr
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"attr"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOnLower: click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"attr"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=860 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"attr"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=860 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=glass-close@drawer order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"chip-3","drawer-heading":"drawer-heading","glass-close@drawer":"glass-close@drawer"}
+  show-through: {"edgeBoth":12.155,"edgeAlone":10.891,"meanLumaDiff":42.178,"clip":{"x":1044,"y":177,"width":368,"height":380}}
+
+## main / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOnLower: click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=861 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"script"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=861 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=861 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=861 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=861 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"body","drawer-heading":"body","glass-close@drawer":"body"}
+  show-through: {"edgeBoth":12.155,"edgeAlone":10.891,"meanLumaDiff":42.178,"clip":{"x":1044,"y":177,"width":368,"height":380}}
+
+## main / inner
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"inner"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOnLower: click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"inner"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=860 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"inner"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=860 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=glass-close@drawer order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"body","drawer-heading":"body","glass-close@drawer":"glass-close@drawer"}
+  show-through: {"edgeBoth":12.155,"edgeAlone":10.891,"meanLumaDiff":42.178,"clip":{"x":1044,"y":177,"width":368,"height":380}}
+
+## main / reversed
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"reversed"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=detail-heading order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: detail:open z=39 inert=false op=1 tr=0% | drawer:open z=39 inert=true op=1 tr=0%
+  halos: detail z=38 | drawer z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}, outside{"who":"drawer","type":"focusin"}
+  pressOnLower: outside{"who":"drawer","type":"pointerdown"}, click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=detail-heading order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"detail","defaultPrevented":true}, detail-close-auto-focus{"defaultPrevented":false}
+    -> state={"drawerOpen":true,"detail":null,"form":"reversed"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=862 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"reversed"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=862 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=detail-heading order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=detail-heading order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=862 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=body order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=862 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"reversed"} active=body order=detail-then-drawer hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=862 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"body","drawer-heading":"body","glass-close@drawer":"body"}
+  show-through: {"edgeBoth":12.339,"edgeAlone":10.891,"meanLumaDiff":42.831,"clip":{"x":1044,"y":177,"width":368,"height":380}}
+
+## main / one
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"one"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: room:open z=39 inert=false op=1 tr=0%
+  halos: room z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, focusin{"target":"detail-heading"}
+  pressOnLower: click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=120 detailScroll=null scrollY=860 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"one"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=860 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=body order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=body order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=400 scrollY=860 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"body","drawer-heading":"body","glass-close@drawer":"body"}
+  show-through: {"edgeBoth":10.891,"edgeAlone":10.891,"meanLumaDiff":0,"clip":{"x":1044,"y":177,"width":368,"height":380}}
+
+## main / nested
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"nested"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOnLower: click{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"nested"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=868 scrims=0
+  escape2: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"drawer"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}, drawer-close-auto-focus
+    -> state={"drawerOpen":false,"detail":null,"form":"nested"} active=body order=null hit=null lowerInert={"chip":null,"heading":null,"glassClose":null} drawerScroll=null detailScroll=null scrollY=868 scrims=0
+  wheel: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=0 scrims=0
+  keys: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=868 scrims=0
+  afterTabs: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=868 scrims=0
+  afterScriptFocus: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=body order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=400 scrollY=868 scrims=0
+  tab from page: body > body > body > body > body > body > body > body > body > body
+  tab from upper: body > body > body > body > body > body
+  script focus: {"chip-3":"body","drawer-heading":"body","glass-close@drawer":"body"}
+
+## outside / attr
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"attr"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOutside: outside{"who":"drawer","type":"pointerdown"}, outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, click{"target":"blank"}
+    -> state={"drawerOpen":true,"detail":null,"form":"attr"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## outside / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOutside: outside{"who":"drawer","type":"pointerdown"}, outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, click{"target":"blank"}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## outside / one
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"one"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: room:open z=39 inert=false op=1 tr=0%
+  halos: room z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, focusin{"target":"detail-heading"}
+  pressOutside: outside{"who":"drawer","type":"pointerdown"}, click{"target":"blank"}
+    -> state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=body order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+
+## outside / nested
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"nested"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressOutside: outside{"who":"drawer","type":"pointerdown"}, outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, click{"target":"blank"}
+    -> state={"drawerOpen":true,"detail":null,"form":"nested"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## keyboard / script
+  detailByKey: click{"target":"place-apex"}, place-press{"name":"Apex High"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Apex High","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeByKey: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"place-apex"}, script-inert{"v":false,"applied":true}, outside{"who":"drawer","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailByMark: outside{"who":"drawer","type":"pointerdown"}, click{"target":"mark-cary"}, place-press{"name":"Cary Elementary"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Cary Elementary","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeAfterMark: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"place-apex"}, script-inert{"v":false,"applied":true}, outside{"who":"drawer","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  drawerByKey: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+
+## keyboard / one
+  detailByKey: click{"target":"place-apex"}, place-press{"name":"Apex High"}, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Apex High","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeByKey: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailByMark: outside{"who":"drawer","type":"pointerdown"}, click{"target":"mark-cary"}, place-press{"name":"Cary Elementary"}, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Cary Elementary","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeAfterMark: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  drawerByKey: state={"drawerOpen":true,"detail":null,"form":"one"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+
+## keyboard / nested
+  detailByKey: click{"target":"place-apex"}, place-press{"name":"Apex High"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Apex High","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeByKey: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"place-apex"}, script-inert{"v":false,"applied":true}, outside{"who":"drawer","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"nested"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailByMark: outside{"who":"drawer","type":"pointerdown"}, click{"target":"mark-cary"}, place-press{"name":"Cary Elementary"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Cary Elementary","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeAfterMark: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"place-apex"}, script-inert{"v":false,"applied":true}, outside{"who":"drawer","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"nested"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  drawerByKey: state={"drawerOpen":true,"detail":null,"form":"nested"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+
+## closebtn / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  glassClose: focusin{"target":"div@detail"}, click{"target":"path@detail"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## closebtn / one
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"one"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: room:open z=39 inert=false op=1 tr=0%
+  halos: room z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, focusin{"target":"detail-heading"}
+  glassClose: focusin{"target":"div@room"}, click{"target":"path@room"}, room-update-open{"v":false}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=div@room order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## closebtn / nested
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"nested"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"nested"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  glassClose: focusin{"target":"div@detail"}, click{"target":"path@detail"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"nested"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## short / attr
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"attr"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressExposed: outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"div@drawer"}, click{"target":"chip-19"}, chip-click{"n":19}
+    -> state={"drawerOpen":true,"detail":null,"form":"attr"} active=div@drawer order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=420 detailScroll=null scrollY=0 scrims=0
+  wheelExposed: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"attr"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=420 detailScroll=0 scrollY=0 scrims=0
+  boxes: {"drawer":{"x":1036,"y":117,"w":384,"h":560},"detail":{"x":1036,"y":117,"w":384,"h":360}} hitExposed=chip-12
+
+## short / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressExposed: outside{"who":"drawer","type":"pointerdown"}, outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, click{"target":"body"}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=300 scrims=0
+  wheelExposed: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=300 scrims=0
+  boxes: {"drawer":{"x":1036,"y":117,"w":384,"h":560},"detail":{"x":1036,"y":117,"w":384,"h":360}} hitExposed=main
+
+## short / inner
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"inner"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=false op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  pressExposed: outside{"who":"detail","type":"pointerdown"}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, focusin{"target":"div@drawer"}, click{"target":"div@drawer"}
+    -> state={"drawerOpen":true,"detail":null,"form":"inner"} active=div@drawer order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+  wheelExposed: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"inner"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":false} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  boxes: {"drawer":{"x":1036,"y":117,"w":384,"h":560},"detail":{"x":1036,"y":117,"w":384,"h":360}} hitExposed=div@drawer
+
+## reduced / script
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  drawerIn: 0.08/1036/0% 0.51/1036/0% 0.93/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+  detailIn: 0.00/1036/0% 0.38/1036/0% 0.84/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+  detailOut: null null null null null null null null null
+
+## reduced / one
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  sheets: room:open z=39 inert=false op=1 tr=0%
+  halos: room z=38
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  drawerIn: 0.07/1036/0% 0.52/1036/0% 0.95/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+  detailIn: 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+  detailOut: 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+
+## noarbiter / script
+  drawer alone: state={"drawerOpen":true,"detail":null,"form":"script"} active=drawer-heading order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=120 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  open log: outside{"who":"drawer","type":"pointerdown"}, click{"target":"place-ferndale"}, place-press{"name":"Ferndale Middle"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+  escape1: window-escape{"defaultPrevented":false}, reka-escape{"who":"detail","defaultPrevented":false}, detail-update-open{"v":false}, detail-close-auto-focus{"defaultPrevented":false}, script-inert{"v":false,"applied":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+  escape2: window-escape{"defaultPrevented":false}, reka-escape{"who":"drawer","defaultPrevented":false}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=120 detailScroll=null scrollY=0 scrims=0
+
+## keepfocus / script
+  detailByKey: click{"target":"place-apex"}, place-press{"name":"Apex High"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Apex High","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeByKey: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, script-inert{"v":false,"applied":true}, focusin{"target":"place-apex"}, outside{"who":"drawer","type":"focusin"}, detail-focus-outside{"target":"place-apex"}, outside{"who":"detail","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"detail","defaultPrevented":true}, detail-close-auto-focus{"defaultPrevented":false}, atlas-return{"stranded":true,"opener":"place-apex"}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailByMark: outside{"who":"drawer","type":"pointerdown"}, click{"target":"mark-cary"}, place-press{"name":"Cary Elementary"}, script-inert{"v":true,"applied":true}, detail-open-auto-focus, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Cary Elementary","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeAfterMark: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, script-inert{"v":false,"applied":true}, focusin{"target":"place-apex"}, outside{"who":"drawer","type":"focusin"}, detail-focus-outside{"target":"place-apex"}, outside{"who":"detail","type":"focusin"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"detail","defaultPrevented":true}, detail-close-auto-focus{"defaultPrevented":false}, atlas-return{"stranded":false,"opener":"mark-cary"}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+
+## keepfocus / one
+  detailByKey: click{"target":"place-apex"}, place-press{"name":"Apex High"}, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Apex High","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeByKey: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, atlas-return{"stranded":true,"opener":"place-apex"}, focusin{"target":"place-apex"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=place-apex order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailByMark: outside{"who":"drawer","type":"pointerdown"}, click{"target":"mark-cary"}, place-press{"name":"Cary Elementary"}, focusin{"target":"detail-heading"}
+    -> state={"drawerOpen":true,"detail":"Cary Elementary","form":"one"} active=detail-heading order=null hit=detail lowerInert={"chip":true,"heading":null,"glassClose":null} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  escapeAfterMark: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, atlas-return{"stranded":true,"opener":"mark-cary"}, focusin{"target":"mark-cary"}, window-escape{"defaultPrevented":true}, reka-escape{"who":"drawer","defaultPrevented":true}
+    -> state={"drawerOpen":true,"detail":null,"form":"one"} active=mark-cary order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":null} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+
+## keepmotion / script
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"detail","defaultPrevented":true}, detail-close-auto-focus{"defaultPrevented":false}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  duringExit: state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailIn: 1.00/1438/calc(99.485041% + 19.897008px) 1.00/1328/calc(72.20755% + 14.44151px) 1.00/1191/calc(38.388111% + 7.677622px) 1.00/1108/calc(17.894329% + 3.578866px) 1.00/1063/calc(6.678101% + 1.33562px) 1.00/1044/calc(2.051292% + 0.410258px) 1.00/1037/calc(0.241826% + 0.048365px) 1.00/1036/0% 1.00/1036/0%
+  detailOut: 1.00/1040/calc(0.922901% + 0.18458px) 1.00/1148/calc(27.73761% + 5.547522px) 1.00/1277/calc(59.742981% + 11.948596px) 1.00/1394/calc(88.694422% + 17.738884px) null null null null null
+
+## keepmotion / script
+  both: state={"drawerOpen":true,"detail":"Ferndale Middle","form":"script"} active=detail-heading order=drawer-then-detail hit=detail lowerInert={"chip":true,"heading":true,"glassClose":true} drawerScroll=0 detailScroll=0 scrollY=0 scrims=0
+  sheets: drawer:open z=39 inert=true op=1 tr=0% | detail:open z=39 inert=false op=1 tr=0%
+  halos: drawer z=38 | detail z=38
+  escape1: arbiter-escape{"defaultPrevented":false}, arbiter-closed{"who":"detail"}, script-inert{"v":false,"applied":true}, window-escape{"defaultPrevented":true}, reka-escape{"who":"detail","defaultPrevented":true}, detail-close-auto-focus{"defaultPrevented":false}
+    -> state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  duringExit: state={"drawerOpen":true,"detail":null,"form":"script"} active=body order=null hit=drawer lowerInert={"chip":false,"heading":false,"glassClose":false} drawerScroll=0 detailScroll=null scrollY=0 scrims=0
+  detailIn: 0.03/1036/0% 0.42/1036/0% 0.93/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0% 1.00/1036/0%
+  detailOut: 0.97/1036/0% 0.52/1036/0% 0.10/1036/0% null null null null null null

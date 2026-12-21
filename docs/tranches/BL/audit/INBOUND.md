@@ -672,3 +672,22 @@ The owner, 21:25, with a crop of the invitation's dock, verbatim: "the dock caro
 - **The failing tests:** `release-10-1-3.spec.ts:545` fails at its own set-up on v11.2.2 and v11.3.0. `release-10-1-2.spec.ts:591` fails on v11.3.0's build in WebKit at both widths. `release-10-1-5.spec.ts:683` and `:732` fail on v11.3.0 at a focused end seat's ring, cut 4.1 to 4.2 px at the run's end; master's snapshot at `aeb6f3ee7` passed them, and the twelfth harness names the release on v11.2.2's build.
 - **Routed:** rows for the patch after 11.4.0 (11.4.1), outside the dock redesign, each cured at its cause or its test restated with the reason. `:683` and `:732` leave this booking if the thirteenth dock build passes them once their first clauses are cured or restated (RU-373).
 - **Amended (2026-12-20 22:05, RULINGS-13 RU-410, ORCH-LINES-13 item 1):** `release-10-1-5.spec.ts:683` and `:732` pass in all four projects on the thirteenth dock build, with the ring clause v11.3.0 fails. They leave this booking, since the dock-redesign minor carries their cure. `:545` and `:591` stay booked for 11.4.1.
+
+## 2026-12-21 00:26: glass rows from the answers to atlas's R12 asks 2 and 3 (`design/atlas-r12/`)
+
+The answers went to atlas at 00:26, ahead of its Dec 21 and Dec 22 dates. These rows are for a minor after 11.4.0; no release of atlas's needs them.
+- **Dock:**
+  - a focus (script, pointer or a list's return) moves a row's Tab stop and keeps it through a change in the row, unless `aria-current` moved or the seat left or cannot take focus (`useDockRun.ts:733-735`, `:950`, `:1007-1012`; the test at `g-dock-lattice.test.ts:548` pins today's form);
+  - an inert seat leaves the roving set;
+  - rows in one plate as a part of the dock;
+  - the run's toolbar named (`GlassDock.vue:686`, `:818-822`);
+  - the ResizeObserver notice when a dock is seated in another's run;
+  - an `aria-current` seat's three-pitch width overrunning its words (`run.css:589-593`);
+  - the README's first example taking its controls out of the run (`README.md:8-15`);
+  - WebKit's press on the plate between seats moving focus to the run.
+- **Sheet and Dialog:**
+  - a consumer's `inert` kept on SheetContent and DialogContent while open (in the template: `inert: closingInert ?? $attrs.inert`);
+  - non-modal sheets stacked in the order they opened;
+  - a cancellable focus return at the logical close;
+  - a `closeLabel` prop;
+  - `motion="reduced"` fading a sheet in place as Reduce Motion does (`SheetContent.vue:180`, `:234-240`).

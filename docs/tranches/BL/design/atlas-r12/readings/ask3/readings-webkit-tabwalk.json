@@ -1,0 +1,1268 @@
+{
+ "engine": "webkit",
+ "version": "27.2",
+ "cells": [
+  {
+   "engine": "webkit",
+   "scenario": "tabwalk",
+   "form": "attr",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "attr"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1513,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "click",
+     "t": 1513,
+     "active": "body",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1513,
+     "active": "body",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1519,
+     "active": "body"
+    },
+    {
+     "kind": "focusin",
+     "t": 1520,
+     "active": "detail-heading",
+     "target": "detail-heading"
+    }
+   ],
+   "tabFromPage": [
+    "glass-close@drawer [IN DRAWER]",
+    "chip-1 [IN DRAWER]",
+    "chip-2 [IN DRAWER]",
+    "chip-3 [IN DRAWER]",
+    "chip-4 [IN DRAWER]",
+    "chip-5 [IN DRAWER]",
+    "chip-6 [IN DRAWER]",
+    "chip-7 [IN DRAWER]",
+    "chip-8 [IN DRAWER]",
+    "chip-9 [IN DRAWER]"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "seat-menu",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 0,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "scenario": "tabwalk",
+   "form": "script",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1491,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "click",
+     "t": 1491,
+     "active": "body",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1491,
+     "active": "body",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1494,
+     "active": "body",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1497,
+     "active": "body"
+    },
+    {
+     "kind": "focusin",
+     "t": 1497,
+     "active": "detail-heading",
+     "target": "detail-heading"
+    }
+   ],
+   "tabFromPage": [
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu",
+    "place-ferndale",
+    "place-apex",
+    "page-last"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "seat-menu",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 860,
+    "reducedMotion": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "scenario": "tabwalk",
+   "form": "inner",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "inner"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1474,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "click",
+     "t": 1475,
+     "active": "body",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1475,
+     "active": "body",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1481,
+     "active": "body"
+    },
+    {
+     "kind": "focusin",
+     "t": 1481,
+     "active": "detail-heading",
+     "target": "detail-heading"
+    }
+   ],
+   "tabFromPage": [
+    "glass-close@drawer [IN DRAWER]",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu",
+    "place-ferndale",
+    "place-apex"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "seat-menu",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "scenario": "tabwalk",
+   "form": "one",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "one"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": null
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1479,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "click",
+     "t": 1479,
+     "active": "body",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1479,
+     "active": "body",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "focusin",
+     "t": 1480,
+     "active": "detail-heading",
+     "target": "detail-heading"
+    }
+   ],
+   "tabFromPage": [
+    "glass-close@room",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu",
+    "place-ferndale",
+    "place-apex",
+    "page-last"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "seat-menu",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 860,
+    "reducedMotion": false
+   }
+  },
+  {
+   "engine": "webkit",
+   "scenario": "tabwalk",
+   "form": "nested",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "nested"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1481,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "click",
+     "t": 1481,
+     "active": "body",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1481,
+     "active": "body",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1484,
+     "active": "body",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1487,
+     "active": "body"
+    },
+    {
+     "kind": "focusin",
+     "t": 1488,
+     "active": "detail-heading",
+     "target": "detail-heading"
+    }
+   ],
+   "tabFromPage": [
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu",
+    "place-ferndale",
+    "place-apex",
+    "page-last"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "body",
+    "seat-filters",
+    "seat-menu"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "seat-menu",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 860,
+    "reducedMotion": false
+   }
+  }
+ ]
+}

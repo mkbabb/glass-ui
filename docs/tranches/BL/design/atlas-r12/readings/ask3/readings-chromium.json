@@ -1,0 +1,9322 @@
+{
+ "engine": "chromium",
+ "version": "149.0.7827.55",
+ "cells": [
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "attr",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "attr"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1815,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1818,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1818,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1818,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1822,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2767,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "attr"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@drawer [IN DRAWER]",
+    "chip-1 [IN DRAWER]",
+    "chip-2 [IN DRAWER]",
+    "chip-3 [IN DRAWER]",
+    "chip-4 [IN DRAWER]",
+    "chip-5 [IN DRAWER]",
+    "chip-6 [IN DRAWER]",
+    "chip-7 [IN DRAWER]",
+    "chip-8 [IN DRAWER]",
+    "chip-9 [IN DRAWER]"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 0,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "chip-3",
+    "drawer-heading": "drawer-heading",
+    "glass-close@drawer": "glass-close@drawer"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "glass-close@drawer",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 0,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4136,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4136,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 4137,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "outside",
+      "t": 4138,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4138,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4138,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "attr"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 5044,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 5044,
+      "active": "place-ferndale",
+      "who": "drawer"
+     },
+     {
+      "kind": "window-escape",
+      "t": 5046,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 5046,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 5279,
+      "active": "place-ferndale"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "attr"
+     },
+     "active": "place-ferndale",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "showThrough": {
+    "edgeBoth": 6.137,
+    "edgeAlone": 8.484,
+    "meanLumaDiff": 42.631,
+    "clip": {
+     "x": 1044,
+     "y": 177,
+     "width": 368,
+     "height": 380
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "script",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1475,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1476,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1476,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1476,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1477,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1480,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2416,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "script"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "detail-only",
+    "drawer-heading": "detail-only",
+    "glass-close@drawer": "detail-only"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3771,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3771,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 3772,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 3772,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 3772,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3772,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3772,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4676,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4676,
+      "active": "place-ferndale",
+      "who": "drawer"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4678,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4678,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 4910,
+      "active": "place-ferndale"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "showThrough": {
+    "edgeBoth": 6.137,
+    "edgeAlone": 8.484,
+    "meanLumaDiff": 42.631,
+    "clip": {
+     "x": 1044,
+     "y": 177,
+     "width": 368,
+     "height": 380
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "inner",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "inner"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1465,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1465,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1466,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1466,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1470,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2407,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "inner"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": false
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@drawer [IN DRAWER]",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "detail-only",
+    "drawer-heading": "detail-only",
+    "glass-close@drawer": "glass-close@drawer"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "glass-close@drawer",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3768,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3768,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 3769,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "outside",
+      "t": 3769,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3769,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3769,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "inner"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4675,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4675,
+      "active": "place-ferndale",
+      "who": "drawer"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4678,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4678,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 4913,
+      "active": "place-ferndale"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "inner"
+     },
+     "active": "place-ferndale",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "showThrough": {
+    "edgeBoth": 6.137,
+    "edgeAlone": 8.484,
+    "meanLumaDiff": 42.631,
+    "clip": {
+     "x": 1044,
+     "y": 177,
+     "width": 368,
+     "height": 380
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "reversed",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "reversed"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "reversed"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "detail-then-drawer",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1473,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1473,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1473,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1473,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1474,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1478,
+     "active": "place-ferndale"
+    },
+    {
+     "kind": "outside",
+     "t": 1478,
+     "active": "detail-heading",
+     "who": "drawer",
+     "type": "focusin"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2429,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "click",
+      "t": 2429,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "reversed"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "detail-then-drawer",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "reversed"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "detail-then-drawer",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "reversed"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "detail-then-drawer",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "reversed"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "detail-then-drawer",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "detail-only",
+    "drawer-heading": "detail-only",
+    "glass-close@drawer": "detail-only"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "reversed"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "detail-then-drawer",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3780,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3780,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "script-inert",
+      "t": 3781,
+      "active": "detail-heading",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 3784,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "detail-focus-outside",
+      "t": 3784,
+      "active": "place-ferndale",
+      "target": "place-ferndale"
+     },
+     {
+      "kind": "outside",
+      "t": 3784,
+      "active": "place-ferndale",
+      "who": "detail",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3784,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3784,
+      "active": "place-ferndale",
+      "who": "detail",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 4022,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "reversed"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4688,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4688,
+      "active": "place-ferndale",
+      "who": "drawer"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4691,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4691,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 4923,
+      "active": "place-ferndale"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "reversed"
+     },
+     "active": "place-ferndale",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "showThrough": {
+    "edgeBoth": 5.292,
+    "edgeAlone": 8.484,
+    "meanLumaDiff": 55.548,
+    "clip": {
+     "x": 1044,
+     "y": 177,
+     "width": 368,
+     "height": 380
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "one",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "one"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": null
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1459,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1459,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1459,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1459,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2394,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "one"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": true,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@room",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@room",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@room",
+    "detail-compare"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@room",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "detail-only",
+    "drawer-heading": "detail-only",
+    "glass-close@drawer": "detail-only"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3746,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3746,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3747,
+      "active": "body",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3747,
+      "active": "body",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": null
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4651,
+      "active": "body",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4651,
+      "active": "body",
+      "who": "drawer"
+     },
+     {
+      "kind": "outside",
+      "t": 4655,
+      "active": "seat-filters",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4655,
+      "active": "seat-filters",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4655,
+      "active": "seat-filters",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 4885,
+      "active": "seat-filters"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "seat-filters",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "showThrough": {
+    "edgeBoth": 8.484,
+    "edgeAlone": 8.484,
+    "meanLumaDiff": 0,
+    "clip": {
+     "x": 1044,
+     "y": 177,
+     "width": 368,
+     "height": 380
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "main",
+   "form": "nested",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "nested"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1470,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1470,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1470,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1470,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1472,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1475,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOnLower": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2412,
+      "active": "detail-heading",
+      "target": "detail-heading"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "nested"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "wheel": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "keys": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 400,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "tabFromPage": [
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare"
+   ],
+   "tabFromUpper": [
+    "detail-compare",
+    "detail-only",
+    "detail-close-own",
+    "glass-close@detail",
+    "detail-compare",
+    "detail-only"
+   ],
+   "afterTabs": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "scriptFocus": {
+    "chip-3": "detail-only",
+    "drawer-heading": "detail-only",
+    "glass-close@drawer": "detail-only"
+   },
+   "afterScriptFocus": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-only",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 3100,
+    "reducedMotion": false
+   },
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3759,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3759,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 3760,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 3760,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 3761,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3761,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3761,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4665,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4665,
+      "active": "place-ferndale",
+      "who": "drawer"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4668,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4668,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "drawer-close-auto-focus",
+      "t": 4900,
+      "active": "place-ferndale"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": false,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "place-ferndale",
+     "sheets": [],
+     "halos": [],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": null,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": null,
+     "drawerScrollTop": null,
+     "detailScrollTop": null,
+     "scrollY": 3100,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "outside",
+   "form": "attr",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "attr"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1466,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1466,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1466,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1466,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1470,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOutside": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2389,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "outside",
+      "t": 2389,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2389,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2390,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "outside",
+      "t": 2390,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2391,
+      "active": "body",
+      "target": "blank"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "attr"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "outside",
+   "form": "script",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1472,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1473,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1473,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1473,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1474,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1477,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOutside": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2395,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "outside",
+      "t": 2395,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2395,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2396,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2396,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2396,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2397,
+      "active": "body",
+      "target": "blank"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "outside",
+   "form": "one",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "one"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": null
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1463,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1463,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1463,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1464,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    }
+   ],
+   "pressOutside": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2383,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "click",
+      "t": 2383,
+      "active": "body",
+      "target": "blank"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Ferndale Middle",
+      "form": "one"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": true,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 120,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "outside",
+   "form": "nested",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "nested"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1457,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1457,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1458,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1458,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1459,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1462,
+     "active": "place-ferndale"
+    }
+   ],
+   "pressOutside": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2381,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "outside",
+      "t": 2381,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2381,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2382,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2382,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2382,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2383,
+      "active": "body",
+      "target": "blank"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "keyboard",
+   "form": "script",
+   "opts": {},
+   "errors": [],
+   "drawerByKey": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "detailByKey": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 1408,
+      "active": "place-apex",
+      "target": "place-apex"
+     },
+     {
+      "kind": "place-press",
+      "t": 1408,
+      "active": "place-apex",
+      "name": "Apex High"
+     },
+     {
+      "kind": "script-inert",
+      "t": 1410,
+      "active": "place-apex",
+      "v": true,
+      "applied": true
+     },
+     {
+      "kind": "detail-open-auto-focus",
+      "t": 1412,
+      "active": "place-apex"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Apex High",
+      "form": "script"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeByKey": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 2319,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 2319,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2319,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2320,
+      "active": "place-apex",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2320,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 2320,
+      "active": "place-apex",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 2320,
+      "active": "place-apex",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-apex",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "detailByMark": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 3248,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "click",
+      "t": 3248,
+      "active": "body",
+      "target": "mark-cary"
+     },
+     {
+      "kind": "place-press",
+      "t": 3248,
+      "active": "body",
+      "name": "Cary Elementary"
+     },
+     {
+      "kind": "script-inert",
+      "t": 3249,
+      "active": "body",
+      "v": true,
+      "applied": true
+     },
+     {
+      "kind": "detail-open-auto-focus",
+      "t": 3251,
+      "active": "body"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Cary Elementary",
+      "form": "script"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeAfterMark": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4156,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4156,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 4156,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 4157,
+      "active": "place-apex",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 4157,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4157,
+      "active": "place-apex",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4157,
+      "active": "place-apex",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-apex",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "keyboard",
+   "form": "one",
+   "opts": {},
+   "errors": [],
+   "drawerByKey": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "one"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": null
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "detailByKey": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 1410,
+      "active": "place-apex",
+      "target": "place-apex"
+     },
+     {
+      "kind": "place-press",
+      "t": 1410,
+      "active": "place-apex",
+      "name": "Apex High"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Apex High",
+      "form": "one"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": true,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeByKey": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 2315,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 2315,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "window-escape",
+      "t": 2316,
+      "active": "body",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 2316,
+      "active": "body",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": null
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "detailByMark": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 3245,
+      "active": "body",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "click",
+      "t": 3245,
+      "active": "body",
+      "target": "mark-cary"
+     },
+     {
+      "kind": "place-press",
+      "t": 3245,
+      "active": "body",
+      "name": "Cary Elementary"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Cary Elementary",
+      "form": "one"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": true,
+      "heading": null,
+      "glassClose": null
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeAfterMark": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4153,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4153,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4154,
+      "active": "body",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4154,
+      "active": "body",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": null
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "keyboard",
+   "form": "nested",
+   "opts": {},
+   "errors": [],
+   "drawerByKey": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "nested"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "detailByKey": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 1408,
+      "active": "place-apex",
+      "target": "place-apex"
+     },
+     {
+      "kind": "place-press",
+      "t": 1408,
+      "active": "place-apex",
+      "name": "Apex High"
+     },
+     {
+      "kind": "script-inert",
+      "t": 1410,
+      "active": "place-apex",
+      "v": true,
+      "applied": true
+     },
+     {
+      "kind": "detail-open-auto-focus",
+      "t": 1412,
+      "active": "place-apex"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Apex High",
+      "form": "nested"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeByKey": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 2318,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 2318,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2318,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2319,
+      "active": "place-apex",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2319,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 2319,
+      "active": "place-apex",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 2319,
+      "active": "place-apex",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "place-apex",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "detailByMark": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 3246,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "click",
+      "t": 3246,
+      "active": "body",
+      "target": "mark-cary"
+     },
+     {
+      "kind": "place-press",
+      "t": 3246,
+      "active": "body",
+      "name": "Cary Elementary"
+     },
+     {
+      "kind": "script-inert",
+      "t": 3247,
+      "active": "body",
+      "v": true,
+      "applied": true
+     },
+     {
+      "kind": "detail-open-auto-focus",
+      "t": 3250,
+      "active": "body"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": "Cary Elementary",
+      "form": "nested"
+     },
+     "active": "detail-heading",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": true,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "testid": "detail",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      },
+      {
+       "owner": "detail",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": "drawer-then-detail",
+     "drawerInert": {
+      "chip": true,
+      "heading": true,
+      "glassClose": true
+     },
+     "hitDrawer": "detail",
+     "drawerScrollTop": 0,
+     "detailScrollTop": 0,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escapeAfterMark": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 4156,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 4156,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 4156,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 4157,
+      "active": "place-apex",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 4157,
+      "active": "place-apex",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 4157,
+      "active": "place-apex",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 4157,
+      "active": "place-apex",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "place-apex",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "closebtn",
+   "form": "script",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1478,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1478,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1478,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1478,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1480,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1483,
+     "active": "place-ferndale"
+    }
+   ],
+   "glassClose": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2402,
+      "active": "glass-close@detail",
+      "target": "path@detail"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2402,
+      "active": "glass-close@detail",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2403,
+      "active": "glass-close@detail",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2404,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2404,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "closebtn",
+   "form": "one",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "one"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": null
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1485,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1485,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1485,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1485,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    }
+   ],
+   "glassClose": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2402,
+      "active": "glass-close@room",
+      "target": "path@room"
+     },
+     {
+      "kind": "room-update-open",
+      "t": 2402,
+      "active": "glass-close@room",
+      "v": false
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "glass-close@room",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": null
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "closebtn",
+   "form": "nested",
+   "opts": {},
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "nested"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "nested"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1482,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1483,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1483,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1483,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1484,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1487,
+     "active": "place-ferndale"
+    }
+   ],
+   "glassClose": {
+    "log": [
+     {
+      "kind": "click",
+      "t": 2414,
+      "active": "glass-close@detail",
+      "target": "path@detail"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2414,
+      "active": "glass-close@detail",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2415,
+      "active": "glass-close@detail",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2415,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2416,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "nested"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "short",
+   "form": "attr",
+   "opts": {
+    "short": true
+   },
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "attr"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1483,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1483,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1483,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1483,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1487,
+     "active": "place-ferndale"
+    }
+   ],
+   "boxes": {
+    "drawer": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 560
+    },
+    "detail": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 360
+    }
+   },
+   "hitExposed": "chip-12",
+   "wheelExposed": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "attr"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 420,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "pressExposed": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2824,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2824,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2825,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "outside",
+      "t": 2826,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2827,
+      "active": "chip-19",
+      "target": "chip-19"
+     },
+     {
+      "kind": "chip-click",
+      "t": 2827,
+      "active": "chip-19",
+      "n": 19
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "attr"
+     },
+     "active": "chip-19",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 420,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "short",
+   "form": "script",
+   "opts": {
+    "short": true
+   },
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1472,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1472,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1472,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1472,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1474,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1477,
+     "active": "place-ferndale"
+    }
+   ],
+   "boxes": {
+    "drawer": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 560
+    },
+    "detail": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 360
+    }
+   },
+   "hitExposed": "main",
+   "wheelExposed": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 300,
+    "reducedMotion": false
+   },
+   "pressExposed": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2806,
+      "active": "detail-heading",
+      "who": "drawer",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "outside",
+      "t": 2806,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2806,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2806,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2807,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2807,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2808,
+      "active": "body",
+      "target": "body"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 300,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "short",
+   "form": "inner",
+   "opts": {
+    "short": true
+   },
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "inner"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1480,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1481,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1481,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1481,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1485,
+     "active": "place-ferndale"
+    }
+   ],
+   "boxes": {
+    "drawer": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 560
+    },
+    "detail": {
+     "x": 1036,
+     "y": 117,
+     "w": 384,
+     "h": 360
+    }
+   },
+   "hitExposed": "div@drawer",
+   "wheelExposed": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "inner"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 360
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": false
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "pressExposed": {
+    "log": [
+     {
+      "kind": "outside",
+      "t": 2813,
+      "active": "detail-heading",
+      "who": "detail",
+      "type": "pointerdown"
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2813,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2814,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "outside",
+      "t": 2815,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "click",
+      "t": 2816,
+      "active": "div@drawer",
+      "target": "div@drawer"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "inner"
+     },
+     "active": "div@drawer",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "reduced",
+   "form": "script",
+   "opts": {
+    "reduced": true
+   },
+   "errors": [],
+   "drawerIn": [
+    {
+     "opacity": "0.20",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "0.60",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    }
+   ],
+   "detailIn": [
+    {
+     "opacity": "0.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "0.16",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "0.80",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    }
+   ],
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 0,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": true
+   },
+   "detailOut": [
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null,
+    null
+   ],
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3519,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3519,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 3520,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 3521,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 3521,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3522,
+      "active": "place-ferndale",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3522,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": true
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "reduced",
+   "form": "one",
+   "opts": {
+    "reduced": true
+   },
+   "errors": [],
+   "drawerIn": [
+    {
+     "opacity": "0.19",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "0.53",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    }
+   ],
+   "detailIn": [
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    }
+   ],
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "one"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "room",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "room",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": true,
+     "heading": null,
+     "glassClose": null
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 0,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": true
+   },
+   "detailOut": [
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    },
+    {
+     "opacity": "1.00",
+     "translate": "0%",
+     "x": 1036
+    }
+   ],
+   "escape1": {
+    "log": [
+     {
+      "kind": "arbiter-escape",
+      "t": 3494,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "arbiter-closed",
+      "t": 3494,
+      "active": "detail-heading",
+      "who": "detail"
+     },
+     {
+      "kind": "window-escape",
+      "t": 3496,
+      "active": "body",
+      "defaultPrevented": true
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3496,
+      "active": "body",
+      "who": "drawer",
+      "defaultPrevented": true
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "one"
+     },
+     "active": "body",
+     "sheets": [
+      {
+       "testid": "room",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "room",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": null
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 0,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": true
+    }
+   }
+  },
+  {
+   "engine": "chromium",
+   "scenario": "noarbiter",
+   "form": "script",
+   "opts": {
+    "arbiter": false
+   },
+   "errors": [],
+   "drawerAlone": {
+    "state": {
+     "drawerOpen": true,
+     "detail": null,
+     "form": "script"
+    },
+    "active": "drawer-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": null,
+    "drawerInert": {
+     "chip": false,
+     "heading": false,
+     "glassClose": false
+    },
+    "hitDrawer": "drawer",
+    "drawerScrollTop": 0,
+    "detailScrollTop": null,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "both": {
+    "state": {
+     "drawerOpen": true,
+     "detail": "Ferndale Middle",
+     "form": "script"
+    },
+    "active": "detail-heading",
+    "sheets": [
+     {
+      "testid": "drawer",
+      "state": "open",
+      "z": "39",
+      "inert": true,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "testid": "detail",
+      "state": "open",
+      "z": "39",
+      "inert": false,
+      "dataModal": "false",
+      "ariaModal": null,
+      "opacity": "1",
+      "translate": "0%",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "halos": [
+     {
+      "owner": "drawer",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     },
+     {
+      "owner": "detail",
+      "z": "38",
+      "rect": {
+       "x": 1036,
+       "y": 117,
+       "w": 384,
+       "h": 560
+      }
+     }
+    ],
+    "scrims": 0,
+    "order": "drawer-then-detail",
+    "drawerInert": {
+     "chip": true,
+     "heading": true,
+     "glassClose": true
+    },
+    "hitDrawer": "detail",
+    "drawerScrollTop": 120,
+    "detailScrollTop": 0,
+    "scrollY": 0,
+    "reducedMotion": false
+   },
+   "openLog": [
+    {
+     "kind": "outside",
+     "t": 1470,
+     "active": "drawer-heading",
+     "who": "drawer",
+     "type": "pointerdown"
+    },
+    {
+     "kind": "outside",
+     "t": 1470,
+     "active": "place-ferndale",
+     "who": "drawer",
+     "type": "focusin"
+    },
+    {
+     "kind": "click",
+     "t": 1470,
+     "active": "place-ferndale",
+     "target": "place-ferndale"
+    },
+    {
+     "kind": "place-press",
+     "t": 1470,
+     "active": "place-ferndale",
+     "name": "Ferndale Middle"
+    },
+    {
+     "kind": "script-inert",
+     "t": 1471,
+     "active": "place-ferndale",
+     "v": true,
+     "applied": true
+    },
+    {
+     "kind": "detail-open-auto-focus",
+     "t": 1475,
+     "active": "place-ferndale"
+    }
+   ],
+   "escape1": {
+    "log": [
+     {
+      "kind": "window-escape",
+      "t": 2382,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "reka-escape",
+      "t": 2382,
+      "active": "detail-heading",
+      "who": "detail",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "detail-update-open",
+      "t": 2382,
+      "active": "detail-heading",
+      "v": false
+     },
+     {
+      "kind": "detail-close-auto-focus",
+      "t": 2382,
+      "active": "detail-heading",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "script-inert",
+      "t": 2383,
+      "active": "place-ferndale",
+      "v": false,
+      "applied": true
+     },
+     {
+      "kind": "outside",
+      "t": 2383,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "type": "focusin"
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   },
+   "escape2": {
+    "log": [
+     {
+      "kind": "window-escape",
+      "t": 3289,
+      "active": "place-ferndale",
+      "defaultPrevented": false
+     },
+     {
+      "kind": "reka-escape",
+      "t": 3289,
+      "active": "place-ferndale",
+      "who": "drawer",
+      "defaultPrevented": false
+     }
+    ],
+    "after": {
+     "state": {
+      "drawerOpen": true,
+      "detail": null,
+      "form": "script"
+     },
+     "active": "place-ferndale",
+     "sheets": [
+      {
+       "testid": "drawer",
+       "state": "open",
+       "z": "39",
+       "inert": false,
+       "dataModal": "false",
+       "ariaModal": null,
+       "opacity": "1",
+       "translate": "0%",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "halos": [
+      {
+       "owner": "drawer",
+       "z": "38",
+       "rect": {
+        "x": 1036,
+        "y": 117,
+        "w": 384,
+        "h": 560
+       }
+      }
+     ],
+     "scrims": 0,
+     "order": null,
+     "drawerInert": {
+      "chip": false,
+      "heading": false,
+      "glassClose": false
+     },
+     "hitDrawer": "drawer",
+     "drawerScrollTop": 120,
+     "detailScrollTop": null,
+     "scrollY": 0,
+     "reducedMotion": false
+    }
+   }
+  }
+ ]
+}
