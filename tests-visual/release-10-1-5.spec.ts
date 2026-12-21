@@ -2622,8 +2622,12 @@ test("m3 O-159 the dock README names every DockProps member and no other", async
     const table = readme.slice(readme.indexOf("## GlassDock props"), readme.indexOf("## Slots"));
     const named = [...table.matchAll(/^\| `(\w+)` \|/gm)].map((m) => m[1]).sort();
     expect(named).toEqual(members);
-    const delay = readFileSync(new URL("constants.ts", root), "utf8").match(/DOCK_COLLAPSE_DELAY_MS = (\d+)/)![1];
-    expect(readme, "the idle window is the constant's").toContain(`(${delay} ms)`);
+    // The waits by what opened the dock: a hover or a focus folds on the hover linger, a press,
+    // a mount and `expand()` on the idle window; each is named with its constant's value.
+    const constants = readFileSync(new URL("constants.ts", root), "utf8");
+    const ms = (name: string) => constants.match(new RegExp(`${name} = (\\d+)`))![1];
+    expect(readme, "the hover linger is the constant's").toContain(`\`DOCK_HOVER_LINGER_MS\` (${ms("DOCK_HOVER_LINGER_MS")} ms)`);
+    expect(readme, "the idle window is the constant's").toContain(`\`DOCK_COLLAPSE_DELAY_MS\` (${ms("DOCK_COLLAPSE_DELAY_MS")} ms;`);
 });
 
 test("m3 O-160 no cut-cap or clip keyframe carries a percentage radius", async () => {
