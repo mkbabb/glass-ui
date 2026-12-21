@@ -601,7 +601,9 @@ its own entry below:
   `max(14px, var(--dropdown-text-secondary))`. In a mouse window from 768 px to about
   1,250 px wide the secondary rung reads 13 to 14 px, and a list's group name now reads 14 px
   there; in a wider window, on a touch screen and in a narrower window it reads as before. A
-  rule of your own that floors it can go.
+  rule of your own that floors this label alone can go. A Command group's heading, a menu's
+  label and a keyboard shortcut read the same rung and are not floored, so a rule of yours
+  that floors them still does its work.
 - **A ToggleGroup can wait for Enter.** `activation="manual"` on a `type="single"`
   ToggleGroup moves focus on an arrow key without choosing; Enter or Space chooses. The
   default stays `"automatic"`, where an arrow chooses the item it reaches. A `multiple`
