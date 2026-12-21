@@ -421,9 +421,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // A face that was leaving and is now entering (a posture travel turned: collapse()
             // mid-unfold) gives back the hold translate it was placed with, or it paints that
             // far from its place for the whole travel (10.1.3 critique-3: 183 px outside the plate).
-            if (place) for (const p of ["inset", "inset-inline-start", "left", "top", "width", "height", "translate"]) enter.style.removeProperty(p);
+            // One that paints gives it back from where it paints: carried from there to its place
+            // on the spring, as a face returned to is (R-3), never in one frame.
             const known = faces.find((f) => f.el === enter);
             const from = known ? opOf(enter) : 0;
+            const ret = place && from > 0 && posture(enter) && known?.role === "leave" && known.placed ? rectOf(enter) : undefined;
+            if (place) for (const p of ["inset", "inset-inline-start", "left", "top", "width", "height", "translate"]) enter.style.removeProperty(p);
             // A later layer (later in the tree) arrives from the trailing side, an
             // earlier one from the leading side. A posture exchange has no direction.
             let dir: number | undefined;
@@ -436,7 +439,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // strength the entering face rises from the first frame, so the plate is not
             // left with nothing readable while a fresh window runs (C2-4).
             const early = travelling && !next.some((f) => f.el.parentElement === group && f.from > 0.5);
-            next.push({ el: enter, from, role: "enter", placed: true, dir, early });
+            next.push({ el: enter, from, role: "enter", placed: true, dir, early, ret, home: region });
             enter.style.opacity = String(from);
         }
         for (const f of next) if (f.role === "leave") f.el.style.opacity = String(f.from);
@@ -1348,6 +1351,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const win = reduce ? (x: number) => clamp01(1 - x) : w;
         for (const face of faces) {
             let op: number;
+            if (face.q) face.el.style.translate = `${face.q.x.d.toFixed(3)}px ${face.q.y.d.toFixed(3)}px`;
             if (face.el === openFace && postureTravel) op = win(1 - e);
             else if (face.el === closedFace && postureTravel) op = win(e);
             else if (face.role === "leave") op = face.from * win(f);
@@ -1358,7 +1362,6 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 // their return, so no two inks cross.
                 const inW = face.early && !reduce ? clamp01(f / W_END) : dip ? clamp01((dip.ms - 100) / 100) : win(1 - f);
                 op = clamp01(face.from + (1 - face.from) * inW);
-                if (face.q) face.el.style.translate = `${face.q.x.d.toFixed(3)}px ${face.q.y.d.toFixed(3)}px`;
                 // The entering face arrives over 8 px from the side it lives on.
                 if (face.dir && !reduce) {
                     const off = face.dir * ENTER_PX * (1 - inW);

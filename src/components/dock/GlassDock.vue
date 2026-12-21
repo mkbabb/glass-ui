@@ -425,8 +425,9 @@ onMounted(() => body.postureFaces(fullEl.value, summaryEl.value));
    of the open's; which side it grows to is read in the first resize the open makes, where
    the layout is fresh and a host's own lift keyed on `data-morphing` has already taken the
    dock out of its row; the growth then comes off that side's margin in every resize, before
-   the frame paints. A dock alone in its row, centred, fixed or over the page grows as before.
-   The next fold or open puts the margins back. */
+   the frame paints, and the carrier reads the root where that write moved it, so the glass
+   keeps the place it painted and travels from there. A dock alone in its row, centred, fixed
+   or over the page grows as before. The next fold or open puts the margins back. */
 let over: { w: number; s: number; e: number; side?: "start" | "end" | null } | null = null;
 const inFlow = (e: Element) => !/absolute|fixed/.test(getComputedStyle(e).position);
 function sideOf(el: HTMLElement): "start" | "end" | null {
@@ -450,6 +451,7 @@ const overRo = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
     if (!over.side) return;
     const g = Math.max(0, el.getBoundingClientRect().width - over.w);
     Object.assign(el.style, { marginInlineStart: `${over.s - (over.side === "start" ? g : 0)}px`, marginInlineEnd: `${over.e - (over.side === "end" ? g : 0)}px` });
+    body.sync("row");
 }) : null;
 onMounted(() => dockEl.value && overRo?.observe(dockEl.value));
 onBeforeUnmount(() => overRo?.disconnect());
