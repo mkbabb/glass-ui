@@ -104,7 +104,9 @@ const root = useDialogRoot();
    own opacity the blur fades in and out with the dim. It follows the scrim on the scrim's
    rung, so its frost lies over the dim and over whatever the page raises to that rung. Its
    frost is seated on the plate's resting box: the centre as a share of the viewport the
-   veil covers, the core as the box's half size. */
+   veil covers, the core as the box's half size. The scrim's opacity is the veil's only
+   while the scrim moves: at rest the sheet holds the veil's opacity and its clocks, so the
+   site's opaque switch fades it out and back as it does every other surface. */
 const veilSeat = (box: OriginBox) => {
     const { clientWidth, clientHeight } = document.documentElement;
     return {
@@ -116,7 +118,9 @@ const veilSeat = (box: OriginBox) => {
 };
 const veilStyle = computed(() => ({
     ...(props.veilBox ? veilSeat(props.veilBox) : {}),
-    ...(props.opacity == null ? {} : { opacity: props.opacity, transition: "none" }),
+    ...(props.opacity == null || props.opacity >= 1
+        ? {}
+        : { opacity: props.opacity, transition: "none" }),
     zIndex: scrimZ(props.layer),
 }));
 </script>

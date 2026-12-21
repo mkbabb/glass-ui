@@ -86,6 +86,30 @@ describe("ModalOverlay", () => {
         wrapper.unmount();
     });
 
+    // The veil follows the scrim's spring only while the scrim moves. At rest (1) its
+    // opacity and its clocks are the sheet's, so the site's opaque switch fades it out and
+    // back rather than an inline `transition: none` stepping it in one frame.
+    it("hands the veil the scrim's alpha only while the scrim moves", async () => {
+        const alpha = ref(0.6);
+        const wrapper = mount(
+            defineComponent({
+                setup: () => () =>
+                    h(DialogRoot, { open: true }, () =>
+                        h(ModalOverlay, { veil: true, opacity: alpha.value, forceMount: true }),
+                    ),
+            }),
+            { attachTo: document.body },
+        );
+        mounted.push(wrapper);
+        const veil = () => document.querySelector(".glass-focus-veil") as HTMLElement;
+        expect(veil().style.opacity).toBe("0.6");
+        expect(veil().style.transition).toBe("none");
+        alpha.value = 1;
+        await nextTick();
+        expect(veil().style.opacity).toBe("");
+        expect(veil().style.transition).toBe("");
+    });
+
     // The COMPOSITION half of the geometry claim. Its negative twin — a side sheet
     // paints no veil — is `tests/components/sheet/sheet-graded-edge.test.ts`.
     it("is asked for the veil by the CENTRED plate", async () => {
