@@ -11,13 +11,14 @@
 //          every frame of the exit, and moves only downward, no further in one frame than
 //          its own height; a DropdownMenu seated in the dock, closed by the same paths but
 //          the chosen item, keeps its material on every frame of its exit
-//   glass  on the phone a Select's sheet and a dock's DropdownMenu are glass (a backdrop
+//   glass  on the phone a Select's list and a dock's DropdownMenu are glass (a backdrop
 //          blur, a fill that lets the ground through, no blur nested inside), and the
 //          highlighted row and a plain row read at 4.5:1 against every painted pixel
 //          behind their text over a busy ground, light and dark; under reduced
-//          transparency the plate is solid with no backdrop (Chromium, through CDP).
-//          Playwright WebKit paints no backdrop blur, so there the material is read from
-//          computed style and the contrast is recorded, not judged
+//          transparency (Chromium, through CDP) and under the opaque switch
+//          (`data-glass="opaque"`) the plate is solid with no backdrop. Playwright WebKit
+//          paints no backdrop blur, so there the material is read from computed style and
+//          the contrast is recorded, not judged
 import { expect, test, type Page } from "@playwright/test";
 import { exitOf, firstFrame, gotoReady, isPhone, lastBefore, markFilm, markTurn, press, pressOn, startFilm, stopFilm, worstFrameShare, type Film, type Frame } from "./release-11-1-1/film";
 
@@ -132,11 +133,15 @@ for (const route of routes) {
 }
 
 // ── glass ──────────────────────────────────────────────────────────────────────────
-async function cdpReducedTransparency(page: Page): Promise<void> {
+/** Emulates reduced transparency until the returned call lifts it. */
+async function cdpReducedTransparency(page: Page): Promise<() => Promise<void>> {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-transparency", value: "reduce" }],
     });
+    return async () => {
+        await cdp.send("Emulation.setEmulatedMedia", { features: [] });
+    };
 }
 
 type Plate = { bf: string; alpha: number; nested: string[] };
@@ -247,17 +252,33 @@ for (const c of glassCases) {
         });
     }
 
-    test(`glass · a phone ${c.name} is solid under reduced transparency`, async ({ page }, info) => {
+    test(`glass · a phone ${c.name} is solid under reduced transparency and the opaque switch`, async ({ page }, info) => {
         const project = info.project.name;
-        test.skip(project !== "chromium-phone", "reduced transparency is emulated through Chromium's CDP");
-        await cdpReducedTransparency(page);
+        test.skip(!isPhone(project), "the firm plate is the phone form's");
+        const solid = async () => {
+            await pressOn(page, project, c.trigger);
+            await page.locator(`${c.content}[data-state="open"]`).waitFor();
+            await page.waitForTimeout(700);
+            return readPlate(page, c.content);
+        };
+        // Reduced transparency is emulated through Chromium's CDP; WebKit reads the switch alone.
+        let reduced: Plate | null = null;
+        if (project.startsWith("chromium")) {
+            const lift = await cdpReducedTransparency(page);
+            await openHarness(page);
+            reduced = await solid();
+            await lift();
+        }
+        await page.addInitScript(() => document.documentElement.setAttribute("data-glass", "opaque"));
         await openHarness(page);
-        await pressOn(page, project, c.trigger);
-        await page.locator(`${c.content}[data-state="open"]`).waitFor();
-        await page.waitForTimeout(700);
-        const plate = await readPlate(page, c.content);
-        expect(plate.bf).toBe("none");
-        expect(plate.alpha).toBe(1);
+        const opaque = await solid();
+        await info.attach("solid", { body: JSON.stringify({ reduced, opaque }), contentType: "application/json" });
+        if (reduced) {
+            expect(reduced.bf, "reduced transparency: no backdrop").toBe("none");
+            expect(reduced.alpha, "reduced transparency: a solid fill").toBe(1);
+        }
+        expect(opaque.bf, "the opaque switch: no backdrop").toBe("none");
+        expect(opaque.alpha, "the opaque switch: a solid fill").toBe(1);
     });
 }
 
