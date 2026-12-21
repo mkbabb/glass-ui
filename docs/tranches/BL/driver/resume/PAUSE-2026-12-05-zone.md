@@ -650,3 +650,9 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - the letters, read again against atlas's r12 branches.
   The 11.4.0 release seat follows part 3.
 - **2026-12-21 08:02, 11.4.0 part 3 closed clean** in round 2. release/11.4.0 is at `cc6edbad5`, 113 commits on v11.3.1, with every reading taken: unit suite 3,491, test:browser 545/545 in each engine, verify:package CLEAN, the corners captures retaken. Critic 1's two items were cured: the `held` ref written into itself, and the atlas letter's label-floor sentence. A reactive object as the whole `v-latch` binding goes to a next-minor row. SITES's preface line 53 was corrected to `held`. **The 11.4.0 release seat launched** (`glass-11.4.0-final.js`, `wf_297280ed-f8a`, task `wyl9svkyd`; generator `driver/tools/gen_final1140.py`, brief `driver/briefs/final-1140.txt`).
+- **2026-12-21 ~09:10, the 11.4.0 release seat stopped at step 4** (`wf_297280ed-f8a`; nothing pushed, tagged or published; the publish check was clean). gate:exits part 1 failed on both phones. Parts 1 to 3 had never been read by any 11.4.0 landing, only part 4. The A-B-A against v11.3.1 holds ten cells:
+  - the round-ended SegmentedTabs on touch (by ruling, the 6 px corner);
+  - the dock Select's sheet form (a short Select now opens at its field below 30rem);
+  - the phone Select's rows at 3.75:1 light and 3.0:1 dark, against 11.3.1's 11 to 13 and 6.5 to 7.6 (plate alpha 0.22 against 0.80);
+  - the phone Select's backdrop under Reduce Transparency, `blur(0px) saturate(1.5)` where none is expected.
+  The release worktree now has its own lock-exact node_modules from npm ci. **09:15, part 4 launched** (`bl-1140-landing-4.js`, `wf_e7a1aa18-ff8`, task `wzne7qtt4`; brief `driver/briefs/land-1140-4.txt`): the contrast and the backdrop cured at their roots, the 11.3-design cells restated by ruling, and the whole exit gate A-B-A'd. The release seat runs again after it.
