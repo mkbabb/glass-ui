@@ -724,3 +724,145 @@ describe("a unit that holds the focus", () => {
         scope.stop();
     });
 });
+
+describe("a unit the site holds", () => {
+    afterEach(() => {
+        document.body.innerHTML = "";
+    });
+
+    const held = (hold: Parameters<ReturnType<typeof useScrollLatch>["observe"]>[2]) => {
+        const root = document.body.appendChild(document.createElement("section"));
+        const card = root.appendChild(document.createElement("article"));
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        const seen: ScrollLatchFlip[] = [];
+        scope.run(() => useScrollLatch({ root, inset: 56 }).observe(card, (f) => seen.push(f), hold));
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        return { card, scope, seen, edgeObserver: edgeObserver! };
+    };
+
+    it("stays in across a scroll out of view and back, with no flip", async () => {
+        const pinned = ref(false);
+        const { card, scope, seen, edgeObserver } = held({ held: pinned });
+        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+        await frame();
+        pinned.value = true;
+        await nextTick();
+        // Held: wholly past the foot, then wholly past the bar, then back.
+        for (const top of [900, 56 - 210, 300]) {
+            deliver(edgeObserver, [entry(card, top, 200, edgeObserver)]);
+            await frame();
+        }
+        expect(seen.map((f) => f.state)).toEqual(["in"]);
+        scope.stop();
+    });
+
+    it("is read again once released while wholly out of view, goes out, and arrives with its siblings", async () => {
+        const pinned = ref(true);
+        const { card, scope, seen, edgeObserver } = held({ held: pinned });
+        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+        await frame();
+        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
+        await frame();
+        expect(seen.map((f) => f.state)).toEqual(["in"]);
+        edgeObserver.observe.mockClear();
+        pinned.value = false;
+        await nextTick();
+        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
+        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
+        await frame();
+        expect(seen.map((f) => f.state)).toEqual(["in", "out"]);
+        // Back in view: it arrives from the foot, with room, as any unit does.
+        deliver(edgeObserver, [entry(card, 700, 200, edgeObserver)]);
+        await frame();
+        expect(seen.slice(2)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 100 }]);
+        scope.stop();
+    });
+
+    it("is read again once released in view, and stays in", async () => {
+        const pinned = ref(true);
+        const { card, scope, seen, edgeObserver } = held({ held: () => pinned.value });
+        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+        await frame();
+        edgeObserver.observe.mockClear();
+        pinned.value = false;
+        await nextTick();
+        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
+        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+        await frame();
+        expect(seen.map((f) => f.state)).toEqual(["in"]);
+        scope.stop();
+    });
+
+    it("comes in where any of it shows when the hold is taken while it is out, with no room", async () => {
+        const pinned = ref(false);
+        const { card, scope, seen, edgeObserver } = held({ held: pinned });
+        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
+        await frame();
+        deliver(edgeObserver, [entry(card, 760, 200, edgeObserver)]);
+        await frame();
+        expect(seen.map((f) => f.state)).toEqual(["out"]);
+        edgeObserver.observe.mockClear();
+        pinned.value = true;
+        await nextTick();
+        expect(edgeObserver.observe).toHaveBeenCalledWith(card);
+        deliver(edgeObserver, [entry(card, 760, 200, edgeObserver)]);
+        await frame();
+        expect(seen.slice(1)).toEqual([{ state: "in", from: "end", first: false, step: 0, room: 0 }]);
+        scope.stop();
+    });
+
+    it("is in at its first reading wholly out of view, and a plain true holds it", async () => {
+        const { card, scope, seen, edgeObserver } = held({ held: true });
+        deliver(edgeObserver, [entry(card, 900, 200, edgeObserver)]);
+        await frame();
+        deliver(edgeObserver, [entry(card, 1200, 200, edgeObserver)]);
+        await frame();
+        expect(seen.map((f) => [f.state, f.first])).toEqual([["in", true]]);
+        scope.stop();
+    });
+
+    it("stops hearing the hold with its unit", async () => {
+        const pinned = ref(true);
+        const { card, scope, edgeObserver } = held({ held: pinned });
+        deliver(edgeObserver, [entry(card, 300, 200, edgeObserver)]);
+        await frame();
+        scope.stop();
+        edgeObserver.observe.mockClear();
+        pinned.value = false;
+        await nextTick();
+        expect(edgeObserver.observe).not.toHaveBeenCalled();
+    });
+
+    it("takes v-latch's hold from its binding, and writes the state once a flip", async () => {
+        const root = document.body.appendChild(document.createElement("section"));
+        const card = root.appendChild(document.createElement("figure"));
+        const scope = effectScope();
+        const before = TestIntersectionObserver.instances.length;
+        scope.run(() => useScrollLatch({ root, inset: 56 }));
+        const set = vi.spyOn(card, "setAttribute");
+        vLatch.mounted!(card, { value: { kind: "fade", held: true } } as never, null as never, null as never);
+        await Promise.resolve();
+        const [edgeObserver] = TestIntersectionObserver.instances.slice(before);
+        deliver(edgeObserver!, [entry(card, 300, 200, edgeObserver!)]);
+        await frame();
+        await Promise.resolve();
+        // Held through a scroll out of view: nothing written past the first reading.
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        await Promise.resolve();
+        expect(set.mock.calls).toEqual([
+            ["data-latch-from", "end"],
+            ["data-latch", "in"],
+        ]);
+        // The template lets it go: read again, out, one write.
+        vLatch.updated!(card, { value: { kind: "fade", held: false } } as never, null as never, null as never);
+        await nextTick();
+        deliver(edgeObserver!, [entry(card, 900, 200, edgeObserver!)]);
+        await frame();
+        await Promise.resolve();
+        expect(set.mock.calls.slice(2)).toEqual([["data-latch", "out"]]);
+        vLatch.beforeUnmount!(card, {} as never, null as never, null as never);
+        scope.stop();
+    });
+});

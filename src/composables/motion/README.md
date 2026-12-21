@@ -78,6 +78,12 @@ useScrollLatch({ inset: 56 });
   of view goes out and arrives with its siblings. A unit in view at first paint is in at
   once; nothing moves. Under Reduce Motion, in print and in forced colours no unit is
   hidden.
+- A unit you hold stays in the same way: `v-latch="{ held: pinned }"` (with
+  `kind: 'fade'` for the fade), or `observe(el, listener, { held })`, where `held` is a
+  boolean, a ref or a getter (a figure with a pinned card, an open menu or a drag under
+  way). A hold taken while the unit is out brings it in once any of it shows; when the
+  hold turns false the unit is read again, so one wholly out of view goes out and arrives
+  with its siblings. The hold writes no attribute and reads no style.
 - The options belong to the scroll root. Each call sets the ones it passes, over those
   another call set, until its component unmounts; then the root goes back to what the
   calls still mounted set. A shell can set `inset` and a page `upward: false`.
@@ -91,7 +97,7 @@ useScrollLatch({ inset: 56 });
   nor moves it. To reveal an Alert, latch a box around it.
 - A latched unit that is out takes no pointer, nor does any box in it, whatever
   `pointer-events` a normal declaration of the site's gives it or its parts; a unit that
-  must stay live is not latched.
+  must stay live is held.
 - Headless: `useScrollLatch().observe(el, ({ state, from, first, step, room }) => …)`
   gives the same flips to a motion of your own, under the root the unit belongs to, as
   `v-latch` finds it (pass `root` to choose one). `room` is how far a unit that comes in

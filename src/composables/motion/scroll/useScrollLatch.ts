@@ -13,7 +13,8 @@
 //   At the first reading a unit anywhere in the root, under the inset too, is in at
 //   once, and any other is out, waiting for its arrival.
 //   A unit that takes the focus while it is out comes in where it is, and a unit that
-//   holds the focus does not go out, so a focused control is never hidden.
+//   holds the focus does not go out, so a focused control is never hidden. A unit the
+//   site holds (`held`) is kept in the same way, and read again when the hold changes.
 //
 // TWO OBSERVERS A ROOT. An IntersectionObserver holds one root margin, and these lines
 // need two, so a root keeps two, each shared by every unit in it. The EDGE observer
@@ -38,7 +39,7 @@
 // to the defaults when none is. `v-latch`, and `observe` on a call without `root`, find
 // the nearest root set up by `useScrollLatch({ root })` among the element's ancestors,
 // and otherwise the viewport's.
-import { getCurrentScope, onScopeDispose, toValue, watch, type MaybeRefOrGetter } from "vue";
+import { getCurrentScope, isRef, onScopeDispose, toValue, watch, type MaybeRefOrGetter } from "vue";
 
 /** A unit's resting state. */
 export type ScrollLatchState = "in" | "out";
@@ -77,8 +78,13 @@ export type ScrollLatchListener = (flip: ScrollLatchFlip) => void;
 
 export interface ScrollLatch {
     /** Watch `el`. `listener` runs once for its first reading and once for each flip after.
-     *  Returns the stop. Units watched here also stop with the scope that made the latch. */
-    observe: (el: Element, listener: ScrollLatchListener) => () => void;
+     *  Returns the stop. Units watched here also stop with the scope that made the latch.
+     *
+     *  `held`: while it is true the unit stays in, as a unit that holds the focus does (a
+     *  figure with a pinned card, an open menu or a drag under way). Taken while the unit
+     *  is out, it brings the unit in once any of it shows. When it turns false the unit is
+     *  read again, so one wholly out of view goes out then and arrives with its siblings. */
+    observe: (el: Element, listener: ScrollLatchListener, options?: { held?: MaybeRefOrGetter<boolean> }) => () => void;
 }
 
 const QUARTER = 0.25;
@@ -182,6 +188,8 @@ interface Unit {
     /** The state the listener was last told, `null` before its first reading. */
     told: ScrollLatchState | null;
     listener: ScrollLatchListener;
+    /** Whether the site holds the unit in. */
+    held: () => boolean;
 }
 
 /** Reports an error a listener threw, as an uncaught one is, without stopping the caller. */
@@ -226,9 +234,10 @@ class LatchRoot implements ScrollLatch {
         }
     }
 
-    observe(el: Element, listener: ScrollLatchListener): () => void {
+    observe(el: Element, listener: ScrollLatchListener, options: { held?: MaybeRefOrGetter<boolean> } = {}): () => void {
         if (typeof IntersectionObserver === "undefined") return () => {};
-        const unit: Unit = { state: null, from: "end", told: null, listener };
+        const { held } = options;
+        const unit: Unit = { state: null, from: "end", told: null, listener, held: () => toValue(held) === true };
         if (!this.edge) this.connect();
         const units = this.units.get(el);
         // Watched again, the element is read again: the new unit takes its first reading,
@@ -238,7 +247,12 @@ class LatchRoot implements ScrollLatch {
             units.add(unit);
         } else this.units.set(el, new Set([unit]));
         this.watch(el);
+        // A hold that changes has the unit read again, as the focus does: one taken while
+        // the unit is out brings it in where any of it shows, and one let go while it is in
+        // sends it out if it is wholly out of view.
+        const release = isRef(held) || typeof held === "function" ? watch(unit.held, (now) => this.rewatch(el, now ? "out" : "in")) : null;
         return () => {
+            release?.();
             const units = this.units.get(el);
             if (!units?.delete(unit) || units.size > 0) return;
             this.units.delete(el);
@@ -283,15 +297,18 @@ class LatchRoot implements ScrollLatch {
         this.band?.unobserve(el);
     }
 
-    /** The units on an event's path in `state`, read again: each observer reports them
-     *  afresh, and each reading goes through `read`. */
+    /** `el` read again if one of its units is in `state`: each observer reports it afresh,
+     *  and each reading goes through `read`. */
+    private rewatch(el: Element, state: ScrollLatchState): void {
+        const units = this.units.get(el);
+        if (!units || ![...units].some((unit) => unit.state === state)) return;
+        this.unwatch(el);
+        this.watch(el);
+    }
+
+    /** The units on an event's path in `state`, read again. */
     private reread(event: Event, state: ScrollLatchState): void {
-        for (const node of event.composedPath()) {
-            const units = this.units.get(node as Element);
-            if (!units || ![...units].some((unit) => unit.state === state)) continue;
-            this.unwatch(node as Element);
-            this.watch(node as Element);
-        }
+        for (const node of event.composedPath()) this.rewatch(node as Element, state);
     }
 
     /** A unit that takes the focus while it is out is read again, so it comes in where any
@@ -330,11 +347,12 @@ class LatchRoot implements ScrollLatch {
             const focused = (): boolean => entry.target.matches(":focus-within");
             for (const unit of units) {
                 let next = latchNext(unit, signal, this.rules);
-                // A unit that holds the focus stays in, and is in at its first reading. One
-                // that is out comes in as soon as any of it shows, where it is (no room), so
-                // the control that holds the focus is never hidden.
-                if (next?.state === "out" && focused()) next = next.first ? { ...next, state: "in" } : null;
-                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && focused())
+                // A unit that holds the focus, or that the site holds, stays in, and is in at
+                // its first reading. One that is out comes in as soon as any of it shows, where
+                // it is (no room), so the control that holds the focus is never hidden.
+                const kept = (): boolean => unit.held() || focused();
+                if (next?.state === "out" && kept()) next = next.first ? { ...next, state: "in" } : null;
+                else if (!next && observer === "edge" && unit.state === "out" && signal.intersecting && kept())
                     next = { state: "in", from: unit.from, first: false, room: 0 };
                 if (!next) continue;
                 unit.state = next.state;
@@ -423,7 +441,8 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
     let latch: LatchRoot | null = null;
     // The units watched through this handle, one for each `observe`, so a change of root
     // moves them.
-    const watched = new Set<{ el: Element; listener: ScrollLatchListener; stop: () => void }>();
+    type Held = { held?: MaybeRefOrGetter<boolean> };
+    const watched = new Set<{ el: Element; listener: ScrollLatchListener; options: Held | undefined; stop: () => void }>();
 
     const root = options.root;
     const unitLatch = (el: Element): ScrollLatch | null => (root === undefined ? latchFor(el) : latch);
@@ -434,7 +453,7 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
         if (sets) latch?.set(owner, null);
         latch = next;
         if (sets) latch?.set(owner, setting());
-        for (const w of watched) w.stop = latch ? latch.observe(w.el, w.listener) : () => {};
+        for (const w of watched) w.stop = latch ? latch.observe(w.el, w.listener, w.options) : () => {};
     };
 
     if (root === undefined) bind(rootOf(null));
@@ -452,9 +471,9 @@ export function useScrollLatch(options: ScrollLatchOptions = {}): ScrollLatch {
     }
 
     return {
-        observe(el, listener) {
+        observe(el, listener, options) {
             const at = unitLatch(el);
-            const w = { el, listener, stop: at ? at.observe(el, listener) : () => {} };
+            const w = { el, listener, options, stop: at ? at.observe(el, listener, options) : () => {} };
             watched.add(w);
             return () => {
                 w.stop();

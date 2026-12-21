@@ -5,6 +5,9 @@
 //                      together follow in reading order 40 ms apart, the sixth and
 //                      later together
 //   v-latch="'fade'"   opacity alone over 200 ms, for a large frame or a block
+//   v-latch="{ kind: 'fade', held: pinned }"
+//                      either, held in while `held` is true (a boolean, a ref or a
+//                      getter), as a unit that holds the focus is
 //
 // The element is a unit of `useScrollLatch` (the nearest root a site set up, else the
 // viewport). The directive writes its state as `data-latch="in" | "out"`, and
@@ -24,7 +27,7 @@
 // Nothing moves at the first reading: a unit in view stays as it is painted, and one out
 // of view is hidden. Under Reduce Motion, in print and in forced colours no unit is
 // hidden and nothing moves; the state is still written.
-import type { DirectiveBinding, ObjectDirective } from "vue";
+import { shallowRef, toValue, type DirectiveBinding, type MaybeRefOrGetter, type ObjectDirective, type ShallowRef } from "vue";
 import { motionStagger } from "../../../styles/tokens";
 import { latchFor, reportLatchError, type ScrollLatchFlip } from "./useScrollLatch";
 
@@ -41,8 +44,12 @@ const STEP_CAP = 5;
 /** Where a unit is hidden and moved: the media `scroll-choreography.css` hides it under. */
 const MOVING = "screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)";
 
+type Binding = ScrollLatchKind | { kind?: ScrollLatchKind; held?: MaybeRefOrGetter<boolean> } | undefined;
+
 interface Unit {
     kind: ScrollLatchKind;
+    /** The binding's hold, set again at each update. */
+    held: ShallowRef<MaybeRefOrGetter<boolean> | undefined>;
     stop: (() => void) | null;
     motion: Animation | null;
     attached: boolean;
@@ -52,8 +59,14 @@ const units = new WeakMap<HTMLElement, Unit>();
 let pending: Array<[HTMLElement, ScrollLatchFlip]> = [];
 let moving: MediaQueryList | null = null;
 
-function kindOf(binding: DirectiveBinding<ScrollLatchKind | undefined>): ScrollLatchKind {
-    return binding.value === "fade" ? "fade" : "rise";
+function kindOf(binding: DirectiveBinding<Binding>): ScrollLatchKind {
+    const value = binding.value;
+    return (value && typeof value === "object" ? value.kind : value) === "fade" ? "fade" : "rise";
+}
+
+function heldOf(binding: DirectiveBinding<Binding>): MaybeRefOrGetter<boolean> | undefined {
+    const value = binding.value;
+    return value && typeof value === "object" ? value.held : undefined;
 }
 
 function write(el: HTMLElement, name: string, value: string): void {
@@ -154,20 +167,22 @@ function flip(el: HTMLElement, f: ScrollLatchFlip): void {
     pending.push([el, f]);
 }
 
-export const vLatch: ObjectDirective<HTMLElement, ScrollLatchKind | undefined> = {
+export const vLatch: ObjectDirective<HTMLElement, Binding> = {
     mounted(el, binding) {
-        const unit: Unit = { kind: kindOf(binding), stop: null, motion: null, attached: true };
+        const unit: Unit = { kind: kindOf(binding), held: shallowRef(heldOf(binding)), stop: null, motion: null, attached: true };
         units.set(el, unit);
         // A root the page sets up in this same render is registered by the time the
         // render's work is done.
         queueMicrotask(() => {
             if (units.get(el) !== unit || !unit.attached) return;
-            unit.stop = latchFor(el).observe(el, (f) => flip(el, f));
+            unit.stop = latchFor(el).observe(el, (f) => flip(el, f), { held: () => toValue(unit.held.value) === true });
         });
     },
     updated(el, binding) {
         const unit = units.get(el);
-        if (unit) unit.kind = kindOf(binding);
+        if (!unit) return;
+        unit.kind = kindOf(binding);
+        unit.held.value = heldOf(binding);
     },
     beforeUnmount(el) {
         const unit = units.get(el);

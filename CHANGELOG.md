@@ -267,11 +267,19 @@ its own entry below:
   it is read again, so one wholly out of view goes out and arrives with its siblings when
   it comes back. The root hears the focus in the capture phase, so a handler of yours that
   stops `focusin` does not keep a control hidden.
+- **A unit you hold stays in.** `v-latch="{ held: pinned }"` (`kind: 'fade'` beside it for
+  the fade) and `useScrollLatch().observe(el, listener, { held })` take an optional `held`:
+  a boolean, a ref or a getter. While it is true the unit stays in, as a unit that holds the
+  focus does, for a figure with a pinned card, an open menu or a drag under way: it is not
+  faded or hidden, and it takes the pointer however far the page scrolls. A hold taken
+  while the unit is out brings it in once any of it shows, with no travel. When the hold
+  turns false the unit is read again, so one wholly out of view goes out then and arrives
+  with its siblings when it comes back. The hold writes no attribute and reads no style.
 - **A unit you keep visible stays where it is.** Your own `opacity` on a unit, unlayered or
   in `utilities`, and an entrance that holds its opacity (glass's Alert) show it while it is
   out, so the latch neither fades nor moves it: it is on screen already. It still takes no
   pointer while it is out, nor does any part of it, whatever `pointer-events` a normal
-  declaration of yours gives them; a unit that must stay live takes no `v-latch`. To reveal
+  declaration of yours gives them; a unit that must stay live is held. To reveal
   an Alert as it arrives, put `v-latch` on a box around it.
 - **An element can carry `v-latch` and a listener of yours.** `useScrollLatch().observe(el,
   …)` on an element that also has `v-latch` (a figure's frame and its marks) tells both,
