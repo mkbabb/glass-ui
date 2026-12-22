@@ -1,0 +1,679 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/b4.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-b4-1141.spec.ts",
+      "-g",
+      "after Escape a hover expands|after a clickless, cancel-less|b4a",
+      "--project=webkit",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/b4.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-b4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-b4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/build4/logs/p2c-drop-reads-as-leave.webkit-2287.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.b4.config.ts --host localhost --port 5765 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/",
+      "url": "http://localhost:5765",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a CDP touch swipe",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                        "line": 540,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 326,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:37:59.298Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "a CDP touch swipe",
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                            "line": 540,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-42b8aa4dcffcdfe0e0d3",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [
+                    {
+                      "type": "skip",
+                      "description": "a CDP touch swipe",
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                        "line": 540,
+                        "column": 18
+                      }
+                    }
+                  ],
+                  "expectedStatus": "skipped",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "skipped",
+                      "duration": 196,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:37:59.815Z",
+                      "annotations": [
+                        {
+                          "type": "skip",
+                          "description": "a CDP touch swipe",
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                            "line": 540,
+                            "column": 18
+                          }
+                        }
+                      ],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "skipped"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-df0235894bcf44e123f6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 612,
+          "column": 6,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9321,
+                      "error": {
+                        "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.glass-dock')\nExpected pattern: \u001b[32m/expanded/\u001b[39m\nReceived string:  \u001b[31m\"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - the hover expanded the dock with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.glass-dock')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-run-fits=\"\" data-persistent=\"\" data-summary=\"filled\" data-backdrop-mode=\"live\" data-backdrop-sample-source=\"canvas\" data-backdrop-sample-state=\"unavailable\" data-backdrop-sample-reason=\"source-unavailable\" class=\"glass-dock horizontal shape-pill collapsed fit-content\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[22m\n",
+                        "stack": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.glass-dock')\nExpected pattern: \u001b[32m/expanded/\u001b[39m\nReceived string:  \u001b[31m\"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - the hover expanded the dock with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.glass-dock')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-run-fits=\"\" data-persistent=\"\" data-summary=\"filled\" data-backdrop-mode=\"live\" data-backdrop-sample-source=\"canvas\" data-backdrop-sample-state=\"unavailable\" data-backdrop-sample-reason=\"source-unavailable\" class=\"glass-dock horizontal shape-pill collapsed fit-content\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[22m\n\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:651:59",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                          "column": 59,
+                          "line": 651
+                        },
+                        "snippet": "  649 |         await page.mouse.move(h.x, h.y, { steps: 3 });\n  650 |         expect(await shown, \"no seat showed a ring or a hint\").toEqual([]);\n> 651 |         await expect(dock, \"the hover expanded the dock\").toHaveClass(/expanded/);\n      |                                                           ^\n  652 |         expect(\n  653 |             await dock.locator(\".dock-run\").evaluate((el) => el.contains(document.activeElement)),\n  654 |             \"the open moved no focus into the run\","
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                            "column": 59,
+                            "line": 651
+                          },
+                          "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoHaveClass\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m failed\n\nLocator: locator('.glass-dock')\nExpected pattern: \u001b[32m/expanded/\u001b[39m\nReceived string:  \u001b[31m\"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[39m\nTimeout: 5000ms\n\nCall log:\n\u001b[2m  - the hover expanded the dock with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for locator('.glass-dock')\u001b[22m\n\u001b[2m    14 × locator resolved to <div data-run-fits=\"\" data-persistent=\"\" data-summary=\"filled\" data-backdrop-mode=\"live\" data-backdrop-sample-source=\"canvas\" data-backdrop-sample-state=\"unavailable\" data-backdrop-sample-reason=\"source-unavailable\" class=\"glass-dock horizontal shape-pill collapsed fit-content\">…</div>\u001b[22m\n\u001b[2m       - unexpected value \"glass-dock horizontal shape-pill collapsed fit-content\"\u001b[22m\n\n\n  649 |         await page.mouse.move(h.x, h.y, { steps: 3 });\n  650 |         expect(await shown, \"no seat showed a ring or a hint\").toEqual([]);\n> 651 |         await expect(dock, \"the hover expanded the dock\").toHaveClass(/expanded/);\n      |                                                           ^\n  652 |         expect(\n  653 |             await dock.locator(\".dock-run\").evaluate((el) => el.contains(document.activeElement)),\n  654 |             \"the open moved no focus into the run\",\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:651:59"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:00.016Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts",
+                        "column": 59,
+                        "line": 651
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-2ab7fbae44db057f9f8e",
+              "file": "release-10-1-3.spec.ts",
+              "line": 614,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-b4-1141.spec.ts",
+      "file": "zz-b4-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then none",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4754,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit touch none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:09.583Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-8dd5f16a81e2daaf50ed",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6105,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit touch Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"later\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key2\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:14.471Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-08102a195e1ab7aa98d4",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then Shift+Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6126,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit touch Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"later\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key2\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:20.583Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-e36bbd5edaca4e34c2bf",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then none",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4649,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit hover none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:26.715Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-74049f4ec89e2f45e7f5",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6174,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit hover Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:31.369Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-d35c752a40c649ad9678",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then Shift+Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit",
+                  "projectName": "webkit",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 6139,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab webkit hover Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:38:37.548Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-15ff1ec93c3bb3b2b0b3",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T02:37:57.701Z",
+    "duration": 46048.192,
+    "expected": 6,
+    "skipped": 2,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

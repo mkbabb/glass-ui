@@ -1,0 +1,703 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/b4.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-b4-1141.spec.ts",
+      "-g",
+      "b4a",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/b4.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-b4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-b4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/build4/logs/v1131.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.b4.config.ts --host localhost --port 5765 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/",
+      "url": "http://localhost:5765",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-b4-1141.spec.ts",
+      "file": "zz-b4-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then none",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4480,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new touch none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:12.277Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-8bc23b500b168f727fc2",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a touch none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4442,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch touch none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:45.390Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-2c1043efe019c9f23c9d",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5964,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new touch Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:16.851Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-796a27d991fb18e086f1",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a touch Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5942,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch touch Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:49.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-a2ba21c27708dceae35f",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · touch · Escape, a hover, then Shift+Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a touch Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5954,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new touch Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"later\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key2\":{\"open\":false,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:22.821Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-8655655cdc7fdbdf4e6b",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a touch Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5937,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch touch Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"later\":{\"open\":false,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key2\":{\"open\":false,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:55.865Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-aa387825dae07768b1ca",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then none",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4425,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new hover none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:28.780Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-438c184e7f3ad6f04188",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a hover none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4437,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch hover none {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:59:01.805Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-cf15caa9eefd121e05c3",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5966,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new hover Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:33.211Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-1312ec05a00aac9dcaf0",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a hover Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5934,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch hover Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"Edit contour\",\"inDock\":true,\"ring\":true,\"tips\":[\"Edit contour\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"outside\",\"inDock\":false,\"ring\":true,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:59:06.246Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-96ca083defb7642fedbc",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "b4a · 390 · hover · Escape, a hover, then Shift+Tab",
+          "file": "zz-b4-1141.spec.ts",
+          "line": 34,
+          "column": 14,
+          "specs": [
+            {
+              "title": "b4a hover Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5966,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab chromium-headless-new hover Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:58:39.184Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-19411fb2b1ae52ba41e6",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            },
+            {
+              "title": "b4a hover Shift+Tab",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5958,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "B4 tab coarse-touch hover Shift+Tab {\"folded\":{\"open\":false,\"at\":\"Expand dock\",\"inDock\":true,\"ring\":true,\"tips\":[],\"run\":0},\"hovered\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0},\"key\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"later\":{\"open\":true,\"at\":\"View layers\",\"inDock\":true,\"ring\":true,\"tips\":[\"View layers\"],\"run\":0},\"key2\":{\"open\":true,\"at\":\"BODY\",\"inDock\":false,\"ring\":false,\"tips\":[],\"run\":0}}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:59:12.184Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "1f359cbda0489bdfdfdb-e6933b1eeca53c3a121f",
+              "file": "zz-b4-1141.spec.ts",
+              "line": 36,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T02:58:10.742Z",
+    "duration": 67437.321,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

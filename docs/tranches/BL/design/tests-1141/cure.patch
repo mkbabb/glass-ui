@@ -21,58 +21,28 @@ index ce19ac8..d36eadc 100644
  const SHEET_QUERY = "(width < 30rem)";
  
 diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
-index 66d36e0..ca06849 100644
+index 66d36e0..6a7e3b0 100644
 --- a/src/components/dock/GlassDock.vue
 +++ b/src/components/dock/GlassDock.vue
-@@ -44,7 +44,7 @@ import { readReducedMotion } from "../../composables/motion/core/useReducedMotio
- import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
- import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
- import { DockFace, provideDockContext } from "./composables/dockContext";
--import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
-+import { handFocus, handingFocus, keyedLast, useDockState } from "./composables/useDockState";
- import { useDockMorphOrchestrator } from "./composables/useDockMorph";
- import { useDockExpandedSize } from "./composables/dockMorphMeasure";
- import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
-@@ -619,6 +619,38 @@ watch(visualExpanded, async (isExpanded, was) => {
+@@ -619,6 +619,17 @@ watch(visualExpanded, async (isExpanded, was) => {
      handFocus(target);
  });
  
-+/* THE OPEN HANDS FOCUS TO THE RUN. The mirror of the collapse's hand-off. On the expand
-+   edge the folded face goes inert, and an engine can drop the focus it holds to <body> in
-+   the patch that writes `inert`, before anything can take it. That drop is the dock's own
-+   move, not focus leaving the dock, so it starts no wait (`onRootFocusOut`). Where that
-+   focus is the keyboard's place (the reader's last press was a key, as after Escape, whose
-+   collapse handed it to the summary), the run takes it once the face is live, on the seat
-+   the open shows: the tab stop is read again first, so it is the current seat or the
-+   first, where the open rests the run, and not a seat the keys reached before the fold,
-+   which the run would travel to. Enter and Tab on the summary place focus themselves, and
-+   a focus placed by then is left where it is. A press is the pointer's: the focus it
-+   leaves on the summary drops as before, so a press that opens the dock moves no focus
-+   into it. */
++/* THE OPEN OWNS THE FOLDED FACE'S DROP. On the expand edge the folded face goes inert, and
++   the engine drops the focus it holds (Escape's collapse handed it to the summary) to
++   <body>, in the patch that writes `inert` or soon after, while the dock opens. That drop
++   is the dock's own move, not focus leaving the dock, so it starts no wait. The open moves
++   no focus, so a hover that opens the dock draws no ring and opens no seat's hint. */
 +function onRootFocusOut(event: FocusEvent): void {
 +    const target = event.target instanceof Node ? event.target : null;
 +    if (!event.relatedTarget && visualExpanded.value && summaryEl.value?.contains(target)) return;
 +    onFocusOut(event);
 +}
-+watch(visualExpanded, async (isExpanded, was) => {
-+    if (was || !isExpanded) return;
-+    const held = deepActive();
-+    if (!held || !summaryEl.value?.contains(held) || !keyedLast()) return;
-+    await nextTick();
-+    const now = deepActive();
-+    if (now && now !== held && now !== document.body) return;
-+    syncRoving();
-+    const target =
-+        fullEl.value?.querySelector<HTMLElement>(`:is(${FOCUSABLE_SELECTOR}):not([tabindex="-1"])`) ??
-+        fullEl.value;
-+    if (!target || target.closest("[inert]")) return;
-+    handFocus(target);
-+});
 +
  /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
     approach pass-through to the TAPPED ELEMENT'S IDENTITY (captured at pointerdown)
     so a mid-morph layer swap can never activate a DIFFERENT control under the
-@@ -698,7 +730,7 @@ defineExpose({
+@@ -698,7 +709,7 @@ defineExpose({
          @mouseenter="onMouseEnter"
          @mouseleave="onMouseLeave($event)"
          @focusin="onFocusIn"
@@ -82,7 +52,7 @@ index 66d36e0..ca06849 100644
          @pointerdown.capture="onPointerDownCapture"
          @pointercancel.capture="onPointerCancelCapture"
 diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
-index c5e984b..3676969 100644
+index c5e984b..539489b 100644
 --- a/src/components/dock/composables/useDockRun.ts
 +++ b/src/components/dock/composables/useDockRun.ts
 @@ -34,11 +34,17 @@
@@ -108,7 +78,22 @@ index c5e984b..3676969 100644
  
  import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
  
-@@ -453,12 +459,17 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -393,11 +399,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             glideTo = centreFor(el, glideSeat);
+             writeScroll(el, from + (glideTo - from) * k);
+         };
++        // The landing reads the rest: an engine that keeps the offset in whole pixels fires
++        // no scroll in the spring's last frames, so no scroll after the glide would.
+         const land = () => {
+             stopClock = null;
+             glideTo = null;
+             glideSeat = null;
+             holdSnap(runEl.value, false);
++            restSoon();
+         };
+         stopClock?.();
+         stopClock = null;
+@@ -453,12 +462,17 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      const SNAP_TARGETS =
          ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
  
@@ -127,7 +112,7 @@ index c5e984b..3676969 100644
              const d = Math.abs(centreFor(run, el) - pos);
              if (d < gap) {
                  gap = d;
-@@ -483,7 +494,49 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -483,7 +497,49 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          settleTimer = window.setTimeout(settle, 120);
      }
  
@@ -177,7 +162,7 @@ index c5e984b..3676969 100644
          if (settling && !holding()) settleSoon();
      }
  
-@@ -535,13 +588,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -535,13 +591,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
  
      /** The run's first seat it rests on, in document order. */
      function firstSeatOf(run: HTMLElement): HTMLElement | null {
@@ -198,7 +183,7 @@ index c5e984b..3676969 100644
      /**
       * Centre the current seat. A run the dock shows glides; a run that was not painted
       * (an open from folded, the first frame) takes the offset at once, before it paints.
-@@ -580,19 +636,22 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -580,19 +639,22 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      }
  
      /**
@@ -230,7 +215,7 @@ index c5e984b..3676969 100644
      }
  
      /**
-@@ -630,11 +689,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -630,11 +692,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
              const held = glideSeat !== null || settling;
              settling = false;
              window.clearTimeout(settleTimer);
@@ -245,7 +230,7 @@ index c5e984b..3676969 100644
      }
  
      /** A hand on the run takes it over: a running glide stops where it is, with the snap
-@@ -886,21 +948,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -886,21 +951,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      let firstFrame = 0;
      let sizes: ResizeObserver | null = null;
      let sized = false;
@@ -279,7 +264,7 @@ index c5e984b..3676969 100644
      function onGeometry(): void {
          const root = runEl.value?.closest<HTMLElement>(".glass-dock");
          if (!root) return;
-@@ -961,8 +1026,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -961,8 +1029,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          // An open dock's first centring waits for the first frame's layout, so the mount
          // task forces none: an observer made in the first frame is told after the
          // measure's (made at mount), which writes the run's reading, and before the
@@ -290,7 +275,7 @@ index c5e984b..3676969 100644
          firstFrame = requestAnimationFrame(() => {
              firstFrame = 0;
              if (typeof ResizeObserver === "undefined") {
-@@ -978,7 +1043,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -978,7 +1046,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
                  readPosture();
              });
              sizes.observe(run);
@@ -299,7 +284,7 @@ index c5e984b..3676969 100644
          });
          // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
          // `publishYield`) inside its own observer's delivery, after this frame's layout; a
-@@ -1001,7 +1066,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -1001,7 +1069,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
              if (records.some((record) => feedsRun(run, record))) syncRoving();
              if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
                  followCurrent();
@@ -308,7 +293,7 @@ index c5e984b..3676969 100644
              }
          });
          mo.observe(run, {
-@@ -1023,6 +1088,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -1023,6 +1091,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
          run?.removeEventListener("scroll", onScroll);
          window.clearTimeout(settleTimer);
@@ -316,19 +301,6 @@ index c5e984b..3676969 100644
          run?.removeEventListener("touchend", onTouchEnd);
          run?.removeEventListener("touchcancel", onTouchEnd);
          cancelAnimationFrame(firstFrame);
-diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
-index 44c7e4d..baf41ad 100644
---- a/src/components/dock/composables/useDockState.ts
-+++ b/src/components/dock/composables/useDockState.ts
-@@ -144,6 +144,8 @@ export function handFocus(el: HTMLElement): void {
-     handing = false;
- }
- export const handingFocus = (): boolean => handing;
-+/** The reader's last press was a key, not a pointer's (`keyed`). */
-+export const keyedLast = (): boolean => keyed;
- 
- const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
-     [
 diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
 index 7aa8367..3944ba2 100644
 --- a/src/components/select/SelectContent.vue
@@ -348,7 +320,7 @@ index 7aa8367..3944ba2 100644
   * a release that renames it throws here as the list opens. */
  const SHORT_LIST = 7;
 diff --git a/tests-visual/release-10-1-2.spec.ts b/tests-visual/release-10-1-2.spec.ts
-index 3781985..f808cf0 100644
+index 3781985..aad358f 100644
 --- a/tests-visual/release-10-1-2.spec.ts
 +++ b/tests-visual/release-10-1-2.spec.ts
 @@ -529,10 +529,14 @@ for (const [from, to] of [
@@ -368,7 +340,7 @@ index 3781985..f808cf0 100644
      [1440, 60],
  ] as const) {
      test(`O-101 · a capture keeps a scrolled run's scroll position (${width})`, async ({ page }) => {
-@@ -560,3 +564,121 @@ for (const [width, n] of [
+@@ -560,3 +564,163 @@ for (const [width, n] of [
          expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
      });
  }
@@ -490,6 +462,48 @@ index 3781985..f808cf0 100644
 +    expect(after.offset, "after the seat was hidden").toBe(before.offset);
 +    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
 +});
++
++// The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
++// seat it rests on, two, or a press on the seat the port cuts. An engine that keeps the
++// offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
++// where the glide lands. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
++// only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
++// key, 413 -> 405 after two, 173 -> 165 after the press).
++for (const how of ["one key", "two keys", "a press"] as const) {
++    test(`O-101 · a resize keeps a run resting where ${how} glided it (390)`, async ({ page }) => {
++        await scrollScene(page, 390, 20);
++        let to: number;
++        if (how === "a press") {
++            const cut = await run(page).evaluate((el) => {
++                const port = el.getBoundingClientRect();
++                const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
++                const i = seats.findIndex((s) => s.getBoundingClientRect().right > port.right + 1);
++                return { i, x: port.right - 6, y: (port.top + port.bottom) / 2 };
++            });
++            to = cut.i;
++            await page.mouse.click(cut.x, cut.y);
++        } else {
++            await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
++            await page.waitForTimeout(500);
++            const from = (await restOf(page)).centred;
++            await page.locator(`[data-witness="seat-${from}"]`).focus();
++            await page.waitForTimeout(600);
++            await page.keyboard.press("ArrowRight");
++            if (how === "two keys") {
++                await page.waitForTimeout(80);
++                await page.keyboard.press("ArrowRight");
++            }
++            to = from + (how === "two keys" ? 2 : 1);
++        }
++        await page.waitForTimeout(1500);
++        expect((await restOf(page)).centred, `${how} glided the run to seat ${to}`).toBe(to);
++        const frames = await framesAfter(page, { grow: 2 });
++        await page.waitForTimeout(200);
++        const after = await restOf(page);
++        expect(after.centred, "after a seat resized").toBe(to);
++        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
++    });
++}
 diff --git a/tests-visual/release-10-1-2/harness.ts b/tests-visual/release-10-1-2/harness.ts
 index e71b04e..f7771ce 100644
 --- a/tests-visual/release-10-1-2/harness.ts
@@ -528,7 +542,7 @@ index e71b04e..f7771ce 100644
                              () => (i === 1 ? label.value : String.fromCharCode(65 + (i % 26))),
                          ),
 diff --git a/tests-visual/release-10-1-3.spec.ts b/tests-visual/release-10-1-3.spec.ts
-index 8bef944..79dbcaf 100644
+index 8bef944..5c9e8ed 100644
 --- a/tests-visual/release-10-1-3.spec.ts
 +++ b/tests-visual/release-10-1-3.spec.ts
 @@ -523,9 +523,13 @@ test.describe("10.1.3 · 390 · reduced motion", () => {
@@ -566,22 +580,24 @@ index 8bef944..79dbcaf 100644
              await listen(page);
              const cdp = await page.context().newCDPSession(page);
              const q = mid(await rect(page, '[data-witness="Equation"]'));
-@@ -593,6 +601,128 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
+@@ -593,6 +601,61 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
      });
  });
  
 +// The hover after Escape, in any engine, with no swipe before it. Escape folds the dock
 +// and hands focus to its folded face, where the reader sees it. The hover then opens the
-+// dock and the folded face goes inert: the run takes that focus, and the face's drop of it
-+// is not focus leaving the dock, so on this touch screen, which has no hover to hold it,
-+// the dock is still open a second later. RED on 11.4.0 in Chromium and WebKit (focus fell
-+// to <body>, and the dock folded 0.4 s after the hover); GREEN once the open hands focus on.
++// dock and the folded face goes inert, so the engine drops that focus to <body>. The drop
++// is the dock's own move, not focus leaving the dock: on this touch screen, which has no
++// hover to hold it, the dock is still open a second later. The open moves no focus, so in
++// no frame does a seat show a ring or open its hint. RED on 11.4.0 in Chromium and WebKit
++// (the dock folded 0.4 s after the hover); RED once the open handed focus to a seat,
++// which drew its ring and opened its hint beside a pointer resting on another seat.
 +test.describe("10.1.3 · 390 · touch · Escape, then hover", () => {
 +    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
-+    test("D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open", async ({
++    test("D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus", async ({
 +        page,
 +    }) => {
-+        await open(page, "right");
++        await open(page, "right", "anchored", "&tips=1");
 +        const dock = page.locator(".glass-dock");
 +        const s = mid(await rect(page, SUMMARY));
 +        await page.touchscreen.tap(s.x, s.y);
@@ -594,101 +610,32 @@ index 8bef944..79dbcaf 100644
 +        await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
 +        await page.mouse.move(4, 700);
 +        const h = mid(await rect(page, SUMMARY));
-+        await page.mouse.move(h.x, h.y, { steps: 3 });
-+        await page.waitForTimeout(1000);
-+        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
-+        expect(
-+            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
-+            "the run took focus",
-+        ).toBe(true);
-+    });
-+
-+    // A press on the folded face after Escape is the pointer's: it opens the dock and
-+    // moves no focus into it, though the focus Escape left there still shows. RED once the
-+    // open handed on any focus the reader could see on the folded face.
-+    for (const press of ["click", "tap"] as const) {
-+        test(`D-1 (critique-2) · after Escape a ${press} on the folded face opens the dock and moves no focus into it`, async ({
-+            page,
-+        }) => {
-+            await open(page, "right");
-+            const dock = page.locator(".glass-dock");
-+            const s = mid(await rect(page, SUMMARY));
-+            await page.touchscreen.tap(s.x, s.y);
-+            await page.waitForTimeout(1300);
-+            await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
-+            await page.locator('[data-witness="Equation"]').focus();
-+            await page.keyboard.press("Escape");
-+            await page.waitForTimeout(1300);
-+            await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
-+            await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
-+            const h = mid(await rect(page, SUMMARY));
-+            if (press === "tap") await page.touchscreen.tap(h.x, h.y);
-+            else await page.mouse.click(h.x, h.y);
-+            await page.waitForTimeout(1300);
-+            await expect(dock, `the ${press} expanded the dock`).toHaveClass(/expanded/);
-+            expect(
-+                await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
-+                "focus stayed out of the run",
-+            ).toBe(false);
-+        });
-+    }
-+
-+    // The arrow keys move the run's tab stop to its last seat, Escape folds the dock, and a
-+    // hover opens it. The open rests the run at its start, and the run takes focus on a
-+    // seat it shows there, so nothing travels. RED on 11.4.0 (focus fell to <body>), and
-+    // RED once the open handed focus to the stop the keys had left, which glided the run
-+    // under the pointer (0 -> 366 at 390).
-+    test("D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens", async ({
-+        page,
-+    }) => {
-+        await open(page, "right", "anchored", "&seats=8");
-+        const dock = page.locator(".glass-dock");
-+        const run = dock.locator(".dock-run");
-+        const s = mid(await rect(page, SUMMARY));
-+        await page.touchscreen.tap(s.x, s.y);
-+        await page.waitForTimeout(1300);
-+        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
-+        await page.locator('[data-witness="View layers"]').focus();
-+        for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
-+        await page.waitForTimeout(900);
-+        expect(await run.evaluate((el) => el.scrollLeft), "the keys carried the run").toBeGreaterThan(0);
-+        await page.keyboard.press("Escape");
-+        await page.waitForTimeout(1300);
-+        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
-+        await page.mouse.move(4, 700);
-+        const h = mid(await rect(page, SUMMARY));
-+        await page.mouse.move(h.x, h.y, { steps: 3 });
-+        // The run's offset each frame from the first that shows it open.
-+        const offsets = await run.evaluate(
-+            (el) =>
-+                new Promise<number[]>((resolve) => {
-+                    const out: number[] = [];
++        // Every seat that showed a ring or a hint, in any frame for a second after the hover.
++        // The folded face's own ring, Escape's, is no seat's.
++        const shown = page.evaluate(
++            () =>
++                new Promise<string[]>((resolve) => {
++                    const seen = new Set<string>();
 +                    const t0 = performance.now();
 +                    const tick = () =>
 +                        requestAnimationFrame(() => {
-+                            if (el.classList.contains("is-active")) out.push(el.scrollLeft);
-+                            if (performance.now() - t0 < 1200) tick();
-+                            else resolve(out);
++                            const ring = document.querySelector(".glass-dock :focus-visible:not(.dock-layer--summary)");
++                            if (ring) seen.add(`ring ${ring.getAttribute("data-witness") ?? ring.tagName}`);
++                            for (const tip of document.querySelectorAll("[data-tip]"))
++                                if (tip.getClientRects().length > 0) seen.add(`hint ${tip.getAttribute("data-tip")}`);
++                            if (performance.now() - t0 < 1000) tick();
++                            else resolve([...seen]);
 +                        });
 +                    tick();
 +                }),
 +        );
++        await page.mouse.move(h.x, h.y, { steps: 3 });
++        expect(await shown, "no seat showed a ring or a hint").toEqual([]);
 +        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
-+        expect(offsets.length, "frames read with the run open").toBeGreaterThan(10);
 +        expect(
-+            Math.max(...offsets) - Math.min(...offsets),
-+            `the run kept its offset after the open (${[...new Set(offsets.map(Math.round))].join(", ")})`,
-+        ).toBeLessThanOrEqual(1);
-+        expect(
-+            await run.evaluate((el) => {
-+                const at = document.activeElement;
-+                if (!at || !el.contains(at)) return false;
-+                const port = el.getBoundingClientRect();
-+                const box = at.getBoundingClientRect();
-+                return box.left >= port.left - 0.5 && box.right <= port.right + 0.5;
-+            }),
-+            "the run took focus on a seat it shows",
-+        ).toBe(true);
++            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
++            "the open moved no focus into the run",
++        ).toBe(false);
 +    });
 +});
 +
@@ -696,10 +643,38 @@ index 8bef944..79dbcaf 100644
  
  // D-1: nothing the dock paints shows outside its plate during a morph. The layers lay
 diff --git a/tests-visual/release-10-1-3/harness.ts b/tests-visual/release-10-1-3/harness.ts
-index abe9f6d..18c58ab 100644
+index abe9f6d..fb7f375 100644
 --- a/tests-visual/release-10-1-3/harness.ts
 +++ b/tests-visual/release-10-1-3/harness.ts
-@@ -43,10 +43,11 @@ const scenes: Record<string, Component> = {
+@@ -9,6 +9,7 @@ import { createApp, defineComponent, h, ref, type Component } from "vue";
+ import GlassDock from "../../src/components/dock/GlassDock.vue";
+ import DockControl from "../../src/components/dock/DockControl.vue";
+ import DockSeparator from "../../src/components/dock/DockSeparator.vue";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../src/components/tooltip";
+ 
+ const params = new URLSearchParams(location.search);
+ const scene = params.get("scene") ?? "";
+@@ -27,8 +28,17 @@ const glyph = () =>
+         }),
+     ]);
+ 
+-const seat = (label: string, onClick?: () => void) =>
+-    h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
++/** `?tips=1` seats each control in a glass Tooltip, as the sites seat theirs; a hint that
++ *  shows is `[data-tip]`. */
++const tips = params.get("tips") === "1";
++const seat = (label: string, onClick?: () => void) => {
++    const control = () => h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
++    if (!tips) return control();
++    return h(Tooltip, null, () => [
++        h(TooltipTrigger, { asChild: true }, control),
++        h(TooltipContent, { "data-tip": label }, () => label),
++    ]);
++};
+ 
+ const scenes: Record<string, Component> = {
+     // fourier's canvas dock (`CanvasControlsDock.vue` in `VisualizationView.vue`): a
+@@ -43,10 +53,12 @@ const scenes: Record<string, Component> = {
      // (and `left`), its anchored side the start. `?seat=open` seats "Edit
      // contour" on the open side instead, the side the expand grows toward. `?link=1`
      // seats a link (`<a href>`, natively draggable) beside "Edit contour" in the same
@@ -709,13 +684,14 @@ index abe9f6d..18c58ab 100644
 -    // button below the stage takes focus outside the dock.
 +    // slot. `?zoom=1.25` sets a CSS `zoom` on the stage, an ancestor of the dock.
 +    // `?seats=N` adds N seats after "Fullscreen"; with four the full pane outgrows a 390
-+    // stage and its run scrolls. A click on "Edit contour" counts in `window.__edits`.
-+    // The dock's component instance is `window.__dock`, so a witness can call its public
-+    // `collapse()`. A button below the stage takes focus outside the dock.
++    // stage and its run scrolls. `?tips=1` gives each seat a glass Tooltip. A click on
++    // "Edit contour" counts in `window.__edits`. The dock's component instance is
++    // `window.__dock`, so a witness can call its public `collapse()`. A button below the
++    // stage takes focus outside the dock.
      "edge-anchor": defineComponent(() => {
          const edits = ref(0);
          w.__edits = 0;
-@@ -63,6 +64,7 @@ const scenes: Record<string, Component> = {
+@@ -63,6 +75,7 @@ const scenes: Record<string, Component> = {
                  : `top:0.5rem;${edge}:0.5rem`;
          const link = params.get("link") === "1";
          const zoom = params.get("zoom");
@@ -723,7 +699,7 @@ index abe9f6d..18c58ab 100644
          const onEdit = () => {
              edits.value += 1;
              w.__edits = edits.value;
-@@ -100,6 +102,7 @@ const scenes: Record<string, Component> = {
+@@ -100,6 +113,7 @@ const scenes: Record<string, Component> = {
                                          seat("Export frame"),
                                          h(DockSeparator),
                                          seat("Fullscreen"),
@@ -731,6 +707,13 @@ index abe9f6d..18c58ab 100644
                                      ],
                                      collapsed: () =>
                                          h(
+@@ -134,5 +148,5 @@ const scenes: Record<string, Component> = {
+ 
+ const Scene = scenes[scene];
+ if (!Scene) throw new Error(`unknown scene "${scene}"`);
+-createApp(Scene).mount("#app");
++createApp(tips ? () => h(TooltipProvider, null, () => h(Scene)) : Scene).mount("#app");
+ w.__ready = true;
 diff --git a/tests-visual/release-11-1-1.spec.ts b/tests-visual/release-11-1-1.spec.ts
 index aded5e9..7798846 100644
 --- a/tests-visual/release-11-1-1.spec.ts

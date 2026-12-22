@@ -1,0 +1,150 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 66d36e0..6a7e3b0 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -619,6 +619,17 @@ watch(visualExpanded, async (isExpanded, was) => {
+     handFocus(target);
+ });
+ 
++/* THE OPEN OWNS THE FOLDED FACE'S DROP. On the expand edge the folded face goes inert, and
++   the engine drops the focus it holds (Escape's collapse handed it to the summary) to
++   <body>, in the patch that writes `inert` or soon after, while the dock opens. That drop
++   is the dock's own move, not focus leaving the dock, so it starts no wait. The open moves
++   no focus, so a hover that opens the dock draws no ring and opens no seat's hint. */
++function onRootFocusOut(event: FocusEvent): void {
++    const target = event.target instanceof Node ? event.target : null;
++    if (!event.relatedTarget && visualExpanded.value && summaryEl.value?.contains(target)) return;
++    onFocusOut(event);
++}
++
+ /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
+    approach pass-through to the TAPPED ELEMENT'S IDENTITY (captured at pointerdown)
+    so a mid-morph layer swap can never activate a DIFFERENT control under the
+@@ -698,7 +709,7 @@ defineExpose({
+         @mouseenter="onMouseEnter"
+         @mouseleave="onMouseLeave($event)"
+         @focusin="onFocusIn"
+-        @focusout="onFocusOut"
++        @focusout="onRootFocusOut"
+         @mousedown="onRootMousedown"
+         @pointerdown.capture="onPointerDownCapture"
+         @pointercancel.capture="onPointerCancelCapture"
+diff --git a/tests-visual/release-10-1-3.spec.ts b/tests-visual/release-10-1-3.spec.ts
+index 9acea61..5c9e8ed 100644
+--- a/tests-visual/release-10-1-3.spec.ts
++++ b/tests-visual/release-10-1-3.spec.ts
+@@ -601,6 +601,61 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
+     });
+ });
+ 
++// The hover after Escape, in any engine, with no swipe before it. Escape folds the dock
++// and hands focus to its folded face, where the reader sees it. The hover then opens the
++// dock and the folded face goes inert, so the engine drops that focus to <body>. The drop
++// is the dock's own move, not focus leaving the dock: on this touch screen, which has no
++// hover to hold it, the dock is still open a second later. The open moves no focus, so in
++// no frame does a seat show a ring or open its hint. RED on 11.4.0 in Chromium and WebKit
++// (the dock folded 0.4 s after the hover); RED once the open handed focus to a seat,
++// which drew its ring and opened its hint beside a pointer resting on another seat.
++test.describe("10.1.3 · 390 · touch · Escape, then hover", () => {
++    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
++    test("D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus", async ({
++        page,
++    }) => {
++        await open(page, "right", "anchored", "&tips=1");
++        const dock = page.locator(".glass-dock");
++        const s = mid(await rect(page, SUMMARY));
++        await page.touchscreen.tap(s.x, s.y);
++        await page.waitForTimeout(1300);
++        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
++        await page.locator('[data-witness="Equation"]').focus();
++        await page.keyboard.press("Escape");
++        await page.waitForTimeout(1300);
++        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
++        await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
++        await page.mouse.move(4, 700);
++        const h = mid(await rect(page, SUMMARY));
++        // Every seat that showed a ring or a hint, in any frame for a second after the hover.
++        // The folded face's own ring, Escape's, is no seat's.
++        const shown = page.evaluate(
++            () =>
++                new Promise<string[]>((resolve) => {
++                    const seen = new Set<string>();
++                    const t0 = performance.now();
++                    const tick = () =>
++                        requestAnimationFrame(() => {
++                            const ring = document.querySelector(".glass-dock :focus-visible:not(.dock-layer--summary)");
++                            if (ring) seen.add(`ring ${ring.getAttribute("data-witness") ?? ring.tagName}`);
++                            for (const tip of document.querySelectorAll("[data-tip]"))
++                                if (tip.getClientRects().length > 0) seen.add(`hint ${tip.getAttribute("data-tip")}`);
++                            if (performance.now() - t0 < 1000) tick();
++                            else resolve([...seen]);
++                        });
++                    tick();
++                }),
++        );
++        await page.mouse.move(h.x, h.y, { steps: 3 });
++        expect(await shown, "no seat showed a ring or a hint").toEqual([]);
++        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
++        expect(
++            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
++            "the open moved no focus into the run",
++        ).toBe(false);
++    });
++});
++
+ // ── critique-4 (round 4) ─────────────────────────────────────────────────────────────
+ 
+ // D-1: nothing the dock paints shows outside its plate during a morph. The layers lay
+diff --git a/tests-visual/release-10-1-3/harness.ts b/tests-visual/release-10-1-3/harness.ts
+index 18c58ab..fb7f375 100644
+--- a/tests-visual/release-10-1-3/harness.ts
++++ b/tests-visual/release-10-1-3/harness.ts
+@@ -9,6 +9,7 @@ import { createApp, defineComponent, h, ref, type Component } from "vue";
+ import GlassDock from "../../src/components/dock/GlassDock.vue";
+ import DockControl from "../../src/components/dock/DockControl.vue";
+ import DockSeparator from "../../src/components/dock/DockSeparator.vue";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../src/components/tooltip";
+ 
+ const params = new URLSearchParams(location.search);
+ const scene = params.get("scene") ?? "";
+@@ -27,8 +28,17 @@ const glyph = () =>
+         }),
+     ]);
+ 
+-const seat = (label: string, onClick?: () => void) =>
+-    h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
++/** `?tips=1` seats each control in a glass Tooltip, as the sites seat theirs; a hint that
++ *  shows is `[data-tip]`. */
++const tips = params.get("tips") === "1";
++const seat = (label: string, onClick?: () => void) => {
++    const control = () => h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
++    if (!tips) return control();
++    return h(Tooltip, null, () => [
++        h(TooltipTrigger, { asChild: true }, control),
++        h(TooltipContent, { "data-tip": label }, () => label),
++    ]);
++};
+ 
+ const scenes: Record<string, Component> = {
+     // fourier's canvas dock (`CanvasControlsDock.vue` in `VisualizationView.vue`): a
+@@ -45,9 +55,10 @@ const scenes: Record<string, Component> = {
+     // seats a link (`<a href>`, natively draggable) beside "Edit contour" in the same
+     // slot. `?zoom=1.25` sets a CSS `zoom` on the stage, an ancestor of the dock.
+     // `?seats=N` adds N seats after "Fullscreen"; with four the full pane outgrows a 390
+-    // stage and its run scrolls. A click on "Edit contour" counts in `window.__edits`.
+-    // The dock's component instance is `window.__dock`, so a witness can call its public
+-    // `collapse()`. A button below the stage takes focus outside the dock.
++    // stage and its run scrolls. `?tips=1` gives each seat a glass Tooltip. A click on
++    // "Edit contour" counts in `window.__edits`. The dock's component instance is
++    // `window.__dock`, so a witness can call its public `collapse()`. A button below the
++    // stage takes focus outside the dock.
+     "edge-anchor": defineComponent(() => {
+         const edits = ref(0);
+         w.__edits = 0;
+@@ -137,5 +148,5 @@ const scenes: Record<string, Component> = {
+ 
+ const Scene = scenes[scene];
+ if (!Scene) throw new Error(`unknown scene "${scene}"`);
+-createApp(Scene).mount("#app");
++createApp(tips ? () => h(TooltipProvider, null, () => h(Scene)) : Scene).mount("#app");
+ w.__ready = true;

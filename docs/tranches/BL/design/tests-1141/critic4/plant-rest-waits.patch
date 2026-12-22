@@ -1,0 +1,16 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -514,7 +514,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+ 
+     function readRest(): void {
+         const run = runEl.value;
+-        if (!run || !open || holding() || settling || glideSeat || !isPort(run)) return;
++        if (!run || !open || !isPort(run)) return;
++        if (holding() || settling || glideSeat) {
++            restTimer = window.setTimeout(readRest, 120);
++            return;
++        }
+         const pos = scrollPos(run);
+         const max = scrollMax(run);
+         const seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);

@@ -1,0 +1,300 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== webkit 2287 cure 21:28:01 on 2012b08 round 4: the glide's landing reads the rest; the open owns its drop and moves no focus; witnesses 
+
+Running 64 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.9s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.2s)
+  -  15 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  16 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  17 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✓  18 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  19 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.7s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  20 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.2s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  21 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  22 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  23 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  24 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+B4 glide key1 390 webkit kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  25 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.3s)
+B4 glide key2 390 webkit kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓  26 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.4s)
+B4 glide press 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  27 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.2s)
+B4 glide wheel 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  28 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.1s)
+B4 glide key1 393 webkit kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  29 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓  30 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.4s)
+B4 glide press 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  31 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.2s)
+B4 glide wheel 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  32 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓  34 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓  35 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  36 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓  37 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓  38 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓  39 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓  40 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓  41 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  42 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  43 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  44 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓  45 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  46 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.2s)
+  -  47 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  48 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  49 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✓  50 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+B4 tab webkit-dark-reduce touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  51 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.6s)
+B4 tab webkit-dark-reduce touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  52 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.2s)
+B4 tab webkit-dark-reduce touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  53 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.2s)
+B4 tab webkit-dark-reduce hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  54 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit-dark-reduce hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  55 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.2s)
+B4 tab webkit-dark-reduce hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  56 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.2s)
+B4 glide key1 390 webkit-dark-reduce kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  57 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.3s)
+B4 glide key2 390 webkit-dark-reduce kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓  58 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.4s)
+B4 glide press 390 webkit-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  59 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.2s)
+B4 glide wheel 390 webkit-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  60 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.1s)
+B4 glide key1 393 webkit-dark-reduce kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  61 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit-dark-reduce kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓  62 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.4s)
+B4 glide press 393 webkit-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  63 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.2s)
+B4 glide wheel 393 webkit-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  64 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+
+  4 skipped
+  60 passed (3.6m)
+== done cure 21:31:39
+== plant p3g-no-land-rest:  1 file changed, 3 deletions(-)
+== webkit 2287 p3g-no-land-rest 21:31:39 on 72bd59d cure, round 4 (b4-cure 2012b08)  1 file changed, 3 deletions(-)
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 22 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.6s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.5s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.3s)
+B4 glide key1 390 webkit MOVED {"before":{"offset":365,"centred":11},"after":{"offset":357,"centred":10},"frames":[357]}
+  ✓   4 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.4s)
+B4 glide key2 390 webkit MOVED {"before":{"offset":413,"centred":12},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓   5 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.4s)
+B4 glide press 390 webkit MOVED {"before":{"offset":173,"centred":7},"after":{"offset":165,"centred":6},"frames":[165]}
+  ✓   6 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.2s)
+B4 glide wheel 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   7 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.0s)
+B4 glide key1 393 webkit kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓   8 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓   9 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.4s)
+B4 glide press 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  10 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.2s)
+B4 glide wheel 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  11 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+  ✓  12 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.4s)
+  ✓  13 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  14 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+B4 glide key1 390 webkit-dark-reduce kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  15 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.3s)
+B4 glide key2 390 webkit-dark-reduce kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓  16 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.4s)
+B4 glide press 390 webkit-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  17 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.2s)
+B4 glide wheel 390 webkit-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  18 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.0s)
+B4 glide key1 393 webkit-dark-reduce kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  19 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit-dark-reduce kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓  20 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.4s)
+B4 glide press 393 webkit-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  21 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.2s)
+B4 glide wheel 393 webkit-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  22 [webkit-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-07e37-here-one-key-glided-it-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-dc8eb-ere-two-keys-glided-it-390--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-8953b-here-a-press-glided-it-390--webkit/error-context.md
+
+  3 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+  19 passed (1.6m)
+exit 1
+== done p3g-no-land-rest 21:33:15
+== src clean after p3g-no-land-rest
+== webkit 2370 cure 21:33:15 on 2012b08 round 4: the glide's landing reads the rest; the open owns its drop and moves no focus; witnesses 
+
+Running 32 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+  -  15 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  16 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  17 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  18 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  19 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.6s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  20 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.1s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  21 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  22 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  23 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  24 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+B4 glide key1 390 webkit kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  25 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.2s)
+B4 glide key2 390 webkit kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓  26 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.3s)
+B4 glide press 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  27 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.1s)
+B4 glide wheel 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  28 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.0s)
+B4 glide key1 393 webkit kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  29 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.2s)
+B4 glide key2 393 webkit kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓  30 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.3s)
+B4 glide press 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  31 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.1s)
+B4 glide wheel 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  32 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.9s)
+
+  2 skipped
+  30 passed (1.8m)
+== done cure 21:35:03

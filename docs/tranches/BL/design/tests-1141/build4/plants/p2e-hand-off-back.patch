@@ -1,0 +1,69 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 41cbb04..ca06849 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -44,7 +44,7 @@ import { readReducedMotion } from "../../composables/motion/core/useReducedMotio
+ import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
+ import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
+ import { DockFace, provideDockContext } from "./composables/dockContext";
+-import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
++import { handFocus, handingFocus, keyedLast, useDockState } from "./composables/useDockState";
+ import { useDockMorphOrchestrator } from "./composables/useDockMorph";
+ import { useDockExpandedSize } from "./composables/dockMorphMeasure";
+ import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
+@@ -619,16 +619,37 @@ watch(visualExpanded, async (isExpanded, was) => {
+     handFocus(target);
+ });
+ 
+-/* THE OPEN OWNS THE FOLDED FACE'S DROP. On the expand edge the folded face goes inert, and
+-   an engine drops the focus it holds (Escape's collapse handed it to the summary) to
+-   <body> in the patch that writes `inert`. That drop is the dock's own move, not focus
+-   leaving the dock, so it starts no wait. The open moves no focus, so a hover that opens
+-   the dock draws no ring and opens no seat's hint. */
++/* THE OPEN HANDS FOCUS TO THE RUN. The mirror of the collapse's hand-off. On the expand
++   edge the folded face goes inert, and an engine can drop the focus it holds to <body> in
++   the patch that writes `inert`, before anything can take it. That drop is the dock's own
++   move, not focus leaving the dock, so it starts no wait (`onRootFocusOut`). Where that
++   focus is the keyboard's place (the reader's last press was a key, as after Escape, whose
++   collapse handed it to the summary), the run takes it once the face is live, on the seat
++   the open shows: the tab stop is read again first, so it is the current seat or the
++   first, where the open rests the run, and not a seat the keys reached before the fold,
++   which the run would travel to. Enter and Tab on the summary place focus themselves, and
++   a focus placed by then is left where it is. A press is the pointer's: the focus it
++   leaves on the summary drops as before, so a press that opens the dock moves no focus
++   into it. */
+ function onRootFocusOut(event: FocusEvent): void {
+     const target = event.target instanceof Node ? event.target : null;
+     if (!event.relatedTarget && visualExpanded.value && summaryEl.value?.contains(target)) return;
+     onFocusOut(event);
+ }
++watch(visualExpanded, async (isExpanded, was) => {
++    if (was || !isExpanded) return;
++    const held = deepActive();
++    if (!held || !summaryEl.value?.contains(held) || !keyedLast()) return;
++    await nextTick();
++    const now = deepActive();
++    if (now && now !== held && now !== document.body) return;
++    syncRoving();
++    const target =
++        fullEl.value?.querySelector<HTMLElement>(`:is(${FOCUSABLE_SELECTOR}):not([tabindex="-1"])`) ??
++        fullEl.value;
++    if (!target || target.closest("[inert]")) return;
++    handFocus(target);
++});
+ 
+ /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
+    approach pass-through to the TAPPED ELEMENT'S IDENTITY (captured at pointerdown)
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 44c7e4d..baf41ad 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -144,6 +144,8 @@ export function handFocus(el: HTMLElement): void {
+     handing = false;
+ }
+ export const handingFocus = (): boolean => handing;
++/** The reader's last press was a key, not a pointer's (`keyed`). */
++export const keyedLast = (): boolean => keyed;
+ 
+ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+     [

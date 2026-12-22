@@ -1,0 +1,695 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c4.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-c4-1141.spec.ts",
+      "-g",
+      "where (one key|two keys|a press) glided it|after Escape a hover|c4 r2 Escape, hover, then (Tab|Shift)",
+      "--project=webkit-dark-reduce",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/c4.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c4-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic4/logs/r4dark.webkit-2287.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.c4.config.ts --host localhost --port 5771 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-cure/",
+      "url": "http://localhost:5771",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a resize keeps a run resting where one key glided it (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4454,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T03:53:06.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-99510d3604e3e3c7af46",
+          "file": "release-10-1-2.spec.ts",
+          "line": 693,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting where two keys glided it (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4304,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T03:53:10.997Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-02712632af72cb108e30",
+          "file": "release-10-1-2.spec.ts",
+          "line": 693,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting where a press glided it (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3072,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T03:53:15.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-dd967a2f9e9f012deb8a",
+          "file": "release-10-1-2.spec.ts",
+          "line": 693,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 612,
+          "column": 6,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4296,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:18.392Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-bd7071ad1c13c5a055a9",
+              "file": "release-10-1-3.spec.ts",
+              "line": 614,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-c4-1141.spec.ts",
+      "file": "zz-c4-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "c4 r2 touch seat=anchored",
+          "file": "zz-c4-1141.spec.ts",
+          "line": 158,
+          "column": 14,
+          "specs": [
+            {
+              "title": "c4 r2 Escape, hover, then Tab (touch, anchored)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7398,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:22.698Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-550ee591750234bcdda1",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            },
+            {
+              "title": "c4 r2 Escape, hover, then Shift+Tab (touch, anchored)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7368,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:30.100Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-2efba5a3e93d43183c8f",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            }
+          ]
+        },
+        {
+          "title": "c4 r2 touch seat=open",
+          "file": "zz-c4-1141.spec.ts",
+          "line": 158,
+          "column": 14,
+          "specs": [
+            {
+              "title": "c4 r2 Escape, hover, then Tab (touch, open)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7345,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:37.477Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-67d3e989a91aaa678e18",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            },
+            {
+              "title": "c4 r2 Escape, hover, then Shift+Tab (touch, open)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7343,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:44.829Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-dda91349839d4a63e948",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            }
+          ]
+        },
+        {
+          "title": "c4 r2 hover seat=anchored",
+          "file": "zz-c4-1141.spec.ts",
+          "line": 158,
+          "column": 14,
+          "specs": [
+            {
+              "title": "c4 r2 Escape, hover, then Tab (hover, anchored)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7372,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:52.178Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-d3376edad048a4bcd980",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            },
+            {
+              "title": "c4 r2 Escape, hover, then Shift+Tab (hover, anchored)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7364,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:53:59.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-581cabf402fa44c691a8",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            }
+          ]
+        },
+        {
+          "title": "c4 r2 hover seat=open",
+          "file": "zz-c4-1141.spec.ts",
+          "line": 158,
+          "column": 14,
+          "specs": [
+            {
+              "title": "c4 r2 Escape, hover, then Tab (hover, open)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7354,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:54:06.923Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-b939f81866ba5eda349f",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            },
+            {
+              "title": "c4 r2 Escape, hover, then Shift+Tab (hover, open)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 7360,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T03:54:14.281Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "b5304e8ecba2b05b6a48-983a7250a84d29093aca",
+              "file": "zz-c4-1141.spec.ts",
+              "line": 161,
+              "column": 17
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T03:53:04.795Z",
+    "duration": 76904.141,
+    "expected": 12,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,460 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== head 23:01:51: 380ec2b57
+== chromium r4 23:01:51 on d57954b round 4 cure 0 src changes
+
+Running 32 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓   8 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  11 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  12 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓  13 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  15 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 618 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  16 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+  ✓  17 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  18 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  19 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  20 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓  21 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  22 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  23 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  24 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+  ✓  25 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  26 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  27 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  28 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓  29 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  30 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  31 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 618 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  32 [coarse-touch-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+
+  32 passed (2.0m)
+== done r4 23:03:50
+== chromium r4keys 23:03:50 on d57954b round 4 cure 0 src changes
+
+Running 16 tests using 1 worker
+
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓   1 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.3s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   2 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.2s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   3 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.2s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓   4 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.2s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓   5 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.2s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   6 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.2s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   7 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.1s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓   8 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.2s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓   9 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.2s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  10 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.2s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  11 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.2s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓  12 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.2s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓  13 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.2s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  14 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.2s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  15 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.2s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓  16 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.2s)
+
+  16 passed (1.9m)
+== done r4keys 23:05:48
+== chromium bt 23:05:48 on 3e47b99 base src, round 4 tests 0 src changes
+
+Running 32 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.1s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✘   4 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✘   5 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓   8 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  11 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✘  12 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✘  13 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.2s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  15 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 618 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  16 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.1s)
+  ✓  17 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  18 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  19 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✘  20 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.7s)
+  ✘  21 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+  ✓  22 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  23 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  24 [chromium-headless-new-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.1s)
+  ✓  25 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  26 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  27 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✘  28 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.7s)
+  ✘  29 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+  ✓  30 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  31 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:950:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+C4 | persistent | hover opened true | play at 618 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  32 [coarse-touch-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch/error-context.md
+
+  5) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new-dark-reduce/error-context.md
+
+  6) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new-dark-reduce/error-context.md
+
+  7) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch-dark-reduce/error-context.md
+
+  8) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch-dark-reduce/error-context.md
+
+  8 failed
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  24 passed (2.7m)
+exit 1
+== done bt 23:08:29
+== chromium v1131 23:08:29 on abc4907 base v11.3.1 2065e7717 0 src changes
+
+Running 18 tests using 1 worker
+
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] folded | left+1.5s: outside ring tips[] folded
+  ✓   1 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.3s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: outside ring tips[] folded | left+1.5s: outside ring tips[] folded
+  ✓   2 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.2s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: outside ring tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓   3 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.1s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: Edit contour ring in-dock tips[Edit contour] open | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓   4 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.2s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓   5 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.2s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   6 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.1s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   7 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.1s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓   8 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.2s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓   9 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] folded | left+1.5s: outside ring tips[] folded
+  ✓  10 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.2s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: outside ring tips[] folded | left+1.5s: outside ring tips[] folded
+  ✓  11 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.1s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: outside ring tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  12 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.1s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: Edit contour ring in-dock tips[Edit contour] open | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  13 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.2s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: Edit contour ring in-dock tips[Edit contour] open | second: outside ring tips[] open | left+1.5s: outside ring tips[] folded
+  ✓  14 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.1s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  15 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.2s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: outside ring tips[] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  16 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.1s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: Edit contour ring in-dock tips[Edit contour] open | left+1.5s: Edit contour ring in-dock tips[Edit contour] open
+  ✓  17 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.2s)
+C4 | persistent | hover opened true | play at 618 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  18 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.2s)
+
+  18 passed (2.1m)
+== done v1131 23:10:34
+== chromium fix 23:10:34 on 7ada17c plant: readRest waits 0 src changes
+
+Running 36 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   8 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓   9 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  10 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  11 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.7s)
+  ✓  12 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  13 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  14 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  15 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.0s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 453 seat 12 | KEPT | frames 453 | away 0
+  ✓  16 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.0s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  17 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (2.9s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  18 [chromium-headless-new] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.0s)
+  ✓  19 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  20 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  21 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  22 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  23 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  24 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  25 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  26 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓  27 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  28 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  29 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  30 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  31 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  32 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+C4 | press-held | 390 | before 359 seat 10 | after 395 seat 10 | KEPT | frames 395 | away 0
+  ✓  33 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (2.9s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 359 t2 411
+C4 | wheel-tail | 390 | before 411 seat 11 | after 447 seat 11 | KEPT | frames 447 | away 0
+  ✓  34 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.0s)
+C4 | press-held | 393 | before 358 seat 10 | after 394 seat 10 | KEPT | frames 394 | away 0
+  ✓  35 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (2.9s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 357.5 t2 409.5
+C4 | wheel-tail | 393 | before 410 seat 11 | after 446 seat 11 | KEPT | frames 446 | away 0
+  ✓  36 [coarse-touch] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.0s)
+
+  36 passed (1.5m)
+== done fix 23:12:03

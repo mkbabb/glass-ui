@@ -1,0 +1,617 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== webkit 2287 base 21:35:12 on 7c2a3e1 base src 380ec2b57 with the round 4 cure's tests 
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/demo/stories/forms/textarea.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 32 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.3s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (2.0s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✘   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.8s)
+  ✘   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.2s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.2s)
+  ✘   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.8s)
+  ✘   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.2s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✘  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✘  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.6s)
+  ✘  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.3s)
+  -  15 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  16 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  17 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✘  18 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  19 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.8s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  20 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.1s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  21 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  22 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  23 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.2s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  24 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.2s)
+B4 glide key1 390 webkit MOVED {"before":{"offset":365,"centred":11},"after":{"offset":357,"centred":10},"frames":[357]}
+  ✓  25 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.3s)
+B4 glide key2 390 webkit MOVED {"before":{"offset":413,"centred":12},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  26 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.4s)
+B4 glide press 390 webkit MOVED {"before":{"offset":173,"centred":7},"after":{"offset":165,"centred":6},"frames":[165]}
+  ✓  27 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.3s)
+B4 glide wheel 390 webkit MOVED {"before":{"offset":173,"centred":7},"after":{"offset":165,"centred":6},"frames":[165]}
+  ✓  28 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.1s)
+B4 glide key1 393 webkit MOVED {"before":{"offset":364,"centred":11},"after":{"offset":356,"centred":10},"frames":[356]}
+  ✓  29 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit MOVED {"before":{"offset":412,"centred":12},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  30 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.3s)
+B4 glide press 393 webkit MOVED {"before":{"offset":172,"centred":7},"after":{"offset":164,"centred":6},"frames":[164]}
+  ✓  31 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.2s)
+B4 glide wheel 393 webkit MOVED {"before":{"offset":172,"centred":7},"after":{"offset":164,"centred":6},"frames":[164]}
+  ✓  32 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit/error-context.md
+
+  8) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  9) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  10) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-07e37-here-one-key-glided-it-390--webkit/error-context.md
+
+  11) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-dc8eb-ere-two-keys-glided-it-390--webkit/error-context.md
+
+  12) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-8953b-here-a-press-glided-it-390--webkit/error-context.md
+
+  13) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  13 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  2 skipped
+  17 passed (2.0m)
+exit 1
+== done base 21:37:15
+== plant p2e-hand-off-back:  2 files changed, 29 insertions(+), 6 deletions(-)
+== webkit 2287 p2e-hand-off-back 21:37:15 on 72bd59d cure, round 4 (b4-cure 2012b08)  2 files changed, 29 insertions(+), 6 deletions(-)
+
+Running 9 tests using 1 worker
+
+  -  1 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  2 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✘  3 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0}}
+  ✓  4 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.7s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  5 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.1s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  6 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.2s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0}}
+  ✓  7 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  8 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  9 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the open moved no focus into the run
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+    > 655 |         ).toBe(false);
+          |           ^
+      656 |     });
+      657 | });
+      658 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:655:11
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  2 skipped
+  6 passed (40.9s)
+exit 1
+== done p2e-hand-off-back 21:37:57
+== src clean after p2e-hand-off-back
+== plant p2c-drop-reads-as-leave:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p2c-drop-reads-as-leave 21:37:57 on 72bd59d cure, round 4 (b4-cure 2012b08)  1 file changed, 1 insertion(+), 1 deletion(-)
+
+Running 9 tests using 1 worker
+
+  -  1 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  2 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✘  3 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  4 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.8s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  5 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.1s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  6 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  7 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  8 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.2s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  9 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  2 skipped
+  6 passed (46.0s)
+exit 1
+== done p2c-drop-reads-as-leave 21:38:43
+== src clean after p2c-drop-reads-as-leave
+== webkit 2287 v1131 21:38:43 on 0cd9e03 v11.3.1 (6d061ebb1) with the round 4 10.1.3 harness 
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/feedback/alert.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-1131/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 6 tests using 1 worker
+
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  1 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (5.0s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  2 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.2s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  3 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  4 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  5 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  6 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.2s)
+
+  6 passed (36.3s)
+== webkit 2370 v1131 21:39:20 on 0cd9e03 v11.3.1 (6d061ebb1) with the round 4 10.1.3 harness 
+
+Running 6 tests using 1 worker
+
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  1 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.7s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  2 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.2s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  3 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.2s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  4 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  5 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  6 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+
+  6 passed (35.8s)
+== done v1131 21:39:57
+== webkit 2370 base 21:39:57 on 7c2a3e1 base src 380ec2b57 with the round 4 cure's tests 
+
+Running 18 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.3s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.4s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+  ✘   4 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.3s)
+B4 tab webkit touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   5 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.7s)
+B4 tab webkit touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   6 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.1s)
+B4 tab webkit touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   7 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.1s)
+B4 tab webkit hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   8 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.6s)
+B4 tab webkit hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   9 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.1s)
+B4 tab webkit hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  10 [webkit] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.1s)
+B4 glide key1 390 webkit kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓  11 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.2s)
+B4 glide key2 390 webkit kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓  12 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.3s)
+B4 glide press 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  13 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.1s)
+B4 glide wheel 390 webkit kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓  14 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (5.0s)
+B4 glide key1 393 webkit kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓  15 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.3s)
+B4 glide key2 393 webkit kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓  16 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.3s)
+B4 glide press 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  17 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.1s)
+B4 glide wheel 393 webkit kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  18 [webkit] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (5.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  17 passed (1.5m)
+exit 1
+== done base 21:41:28

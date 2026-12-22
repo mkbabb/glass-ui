@@ -5,28 +5,31 @@ Hi,
 Glass 11.4.1 is a patch on 11.4.0 with two fixes to GlassDock. Neither asks anything of you,
 and nothing is renamed or removed. Here is what each site should see when it moves to it.
 
-I measured both fixes on glass's own test pages, which rebuild fourier's canvas dock and a
-scrolling run of 20 and 60 seats. I ran them in Chromium and in two builds of Playwright's
-WebKit, light and dark, with and without reduced motion. I haven't run your sites on 11.4.1
-yet, and I can't run Safari itself here, so read these as what each site should see. I'll
-check each one once the release is cut.
+I measured both fixes on glass's own test pages, which rebuild fourier's canvas dock, with
+each seat in a glass tooltip as your docks have them, and a scrolling run of 20 and 60
+seats. I ran them in Chromium and in two builds of Playwright's WebKit, light and dark, with
+and without reduced motion. I haven't run your sites on 11.4.1 yet, and I can't run Safari
+itself here, so read these as what each site should see. I'll check each one once the
+release is cut.
 
 ## Every site
 
-- **A hover that opens the dock after Escape keeps the keyboard's place.** When Escape folds
-  a dock, focus lands on its folded face, where you can see it. Until now, if a hover then
-  opened the dock, that focus fell to the page, so the next Tab started from the top of the
-  page. On a device whose main pointer can't hover, such as an iPad with a trackpad, the
-  dock also folded again 0.4 s after it opened. Now the run takes that focus on the seat
-  the open shows, the current seat or the first, so the run doesn't slide when it gets
-  focus, and the dock stays open until the pointer leaves it.
-- **A click or a tap is still the pointer's own.** One that opens the dock moves no focus
-  into it, even right after Escape, as before. Enter and Tab on the folded face still put
-  focus on the first seat.
+- **A dock that a hover opens after Escape stays open.**
+  - When Escape folds a dock, focus lands on its folded face. A hover that then opens the
+    dock hides that face, and the page takes its focus, as in 11.4.0.
+  - On a device whose main pointer can't hover, such as an iPad with a trackpad, the dock
+    read that as focus leaving it and folded again 0.4 s later. The next Shift+Tab then
+    reached nothing, and in WebKit the next Tab didn't either.
+  - Now the dock stays open until the pointer leaves it.
+  - The open moves no focus. No seat shows a focus ring or opens its tooltip beside a
+    pointer that rests on another seat.
+  - The next Tab or Shift+Tab lands on one of the dock's seats, and that seat shows its
+    ring and its tooltip, since the reader asked for it.
 - **A scrolling run keeps its seat when a seat changes width.**
   - In Playwright's older WebKit, and most likely in Safari 26, a seat near the start of a
-    run that changed width moved the whole run by one seat in a single frame, with or
-    without a current seat. It did at every phone width I tried, from 375 to 414.
+    run that changed width moved the whole run by one seat in a single frame. It did at
+    every phone width I tried, from 375 to 414, however the run had come to rest: a swipe,
+    a wheel, an arrow key, or a press on a seat the run cut off at its edge.
   - In every engine, Chrome included, a run resting at its end stopped short of the end
     when one of its last seats widened, and up to 27 px of the last seat was cut off.
   - Now the run keeps the seat it rests on, or stays at its end, from the first frame the
@@ -36,26 +39,28 @@ check each one once the release is cut.
 
 ## colour
 
-- The shell dock folds to a face of its own. After Escape, a hover that opens it puts focus
-  on the current seat (Home, when you're on the home page) or on the first seat, which the
-  open has already brought into view.
+- The shell dock folds to a face of its own, so the change after Escape and a hover applies:
+  the dock stays open, and no seat takes focus.
 - Its run should keep its seat when a seat changes width, most likely in Safari too.
 
 ## keyframes
 
-- The chrome dock's folded face holds the Scene control. A keyboard focus there already
-  opens the dock and moves focus to the scene trigger on its own, and glass sees that and
-  leaves it where you put it. I read this one from the code rather than on your page.
-- After Escape, a hover that opens the chrome dock or the transport dock hands focus to the
-  run, as above.
+- The chrome dock and the transport dock fold to faces of their own and wrap their seats in
+  glass tooltips. After Escape, a hover that opens either one shows no tooltip and no ring,
+  as in 11.4.0, and the dock stays open while the pointer is on it.
+- A keyboard focus on the chrome dock's Scene control still opens the dock and moves focus to
+  the scene trigger on its own. Glass leaves that focus where you put it. I read this one
+  from your code rather than on your page.
 
 ## fourier
 
-- After Escape, a hover that opens the app dock puts focus on the current section's seat.
-  The stage dock opens on a press, so nothing changes there.
+- After Escape, a hover that opens the app dock shows no tooltip and no ring, and the dock
+  stays open while the pointer is on it. The stage dock opens on a press, so nothing changes
+  there.
 - The app dock's run glides its seats' widths as a section's name comes and goes. In WebKit,
   and most likely in Safari, a run resting on a seat could move by a seat while that
-  happened. Now it keeps its seat.
+  happened, also right after an arrow key or a press had brought a seat to the centre. Now
+  it should keep its seat.
 - Your own tests should read as they do now:
   - `f-1105-dock-collapse` presses Escape, then Enter, and expects Home focused. Enter still
     puts focus on the first seat itself.
@@ -63,9 +68,9 @@ check each one once the release is cut.
 
 ## daraksha
 
-- The site dock folds to its own face, so the change to focus above applies. Your `busy()`
-  counts focus inside the dock only after a key other than Escape. The focus handed over
-  after Escape doesn't hold the dock open any longer than before.
+- The site dock folds to its own face and opens each seat's tooltip on a keyboard's focus.
+  After Escape, a hover that opens it shows no tooltip and no ring, and your `busy()` sees no
+  focus inside the dock, as in 11.4.0.
 - The surah dock is always open. Its run should keep its seat, and its end, when a seat
   changes width, most likely in Safari too.
 

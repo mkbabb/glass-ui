@@ -1,0 +1,19 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 539489b..3676969 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -399,14 +399,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             glideTo = centreFor(el, glideSeat);
+             writeScroll(el, from + (glideTo - from) * k);
+         };
+-        // The landing reads the rest: an engine that keeps the offset in whole pixels fires
+-        // no scroll in the spring's last frames, so no scroll after the glide would.
+         const land = () => {
+             stopClock = null;
+             glideTo = null;
+             glideSeat = null;
+             holdSnap(runEl.value, false);
+-            restSoon();
+         };
+         stopClock?.();
+         stopClock = null;

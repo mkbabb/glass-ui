@@ -1,0 +1,106 @@
+diff --git a/src/components/_shared/overlay/sheet-width.ts b/src/components/_shared/overlay/sheet-width.ts
+index ce19ac8..d36eadc 100644
+--- a/src/components/_shared/overlay/sheet-width.ts
++++ b/src/components/_shared/overlay/sheet-width.ts
+@@ -10,11 +10,12 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
+  * every overlay that has a sheet form; no content component carries a material prop
+  * for it.
+  *
+- * The query is held only while the overlay is open, so a closed overlay keeps no
+- * listener; it is read synchronously on open, before the content renders. On close the
+- * listener goes and the form stays: a surface leaves in the form it opened in, so its
+- * exit plays on the same box, side and material it entered on. The next open reads the
+- * query again.
++ * The query is listened to only while the overlay is open, so a closed overlay keeps no
++ * listener. It is read synchronously on open, before the content renders, and followed
++ * while the overlay is open: a viewport that crosses 30rem then changes its form. On close
++ * the listener goes and the form stays: a surface leaves in the form it closed in, so its
++ * exit plays on the box, side and material it showed last. The next open reads the query
++ * again.
+  */
+ const SHEET_QUERY = "(width < 30rem)";
+ 
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7aa8367..3944ba2 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -80,9 +80,10 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
+  * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
+  * field, and its rows read 4.5:1 over any of it, where the floating plate's do not. Under
+  * reduced transparency, or the site's opaque switch, that plate is solid with no backdrop.
+- * The count is read as the list opens and held, as the width is, so the list leaves in the
+- * form it opened in. A list whose options are not counted yet (one open from its first
+- * render) takes the sheet. The count
++ * The count is read as the list opens and held until it opens again. The width is followed
++ * while the list is open and held through its exit (`useSheetWidth`), so a list leaves in
++ * the form and on the plate it wore as it closed. A list whose options are not counted yet
++ * (one open from its first render) takes the sheet. The count
+  * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
+  * a release that renames it throws here as the list opens. */
+ const SHORT_LIST = 7;
+diff --git a/tests-visual/release-11-1-1.spec.ts b/tests-visual/release-11-1-1.spec.ts
+index aded5e9..7798846 100644
+--- a/tests-visual/release-11-1-1.spec.ts
++++ b/tests-visual/release-11-1-1.spec.ts
+@@ -154,7 +154,7 @@ async function cdpReducedTransparency(page: Page): Promise<() => Promise<void>>
+     };
+ }
+ 
+-type Plate = { bf: string; alpha: number; nested: string[] };
++type Plate = { bf: string; alpha: number; nested: string[]; plate: string | null };
+ 
+ async function readPlate(page: Page, content: string): Promise<Plate> {
+     return page.evaluate((content) => {
+@@ -178,10 +178,17 @@ async function readPlate(page: Page, content: string): Promise<Plate> {
+                 if (b && b !== "none") nested.push(`${n.tagName.toLowerCase()}${pseudo ?? ""} ${b}`);
+             }
+         }
+-        return { bf, alpha: rgba(cs.backgroundColor)[3] / 255, nested };
++        return { bf, alpha: rgba(cs.backgroundColor)[3] / 255, nested, plate: el.getAttribute("data-plate") };
+     }, content);
+ }
+ 
++/** Below 30rem every Select list wears the firm plate, a short list at its field too
++ *  (SelectContent.vue): the overlay's glass, firmed so its rows read over any ground. */
++function expectFirm(plate: Plate, at = ""): void {
++    expect(plate.plate, `the list wears the firm plate${at}`).toBe("firm");
++    expect(plate.alpha, `the firm plate's fill${at}`).toBeGreaterThanOrEqual(0.75);
++}
++
+ /** The least contrast between a row's text colour and any painted pixel behind its
+  *  text, read with the text hidden. */
+ async function rowContrast(page: Page, row: string): Promise<{ ratio: number; ink: number[] }> {
+@@ -253,6 +260,7 @@ for (const c of glassCases) {
+             expect(plate.bf, "the plate blurs its backdrop").toMatch(/blur\((?!0px)/);
+             expect(plate.alpha, "the plate lets its backdrop through").toBeLessThan(1);
+             expect(plate.nested, "no blur inside the plate's blur").toEqual([]);
++            if (c.name === "Select") expectFirm(plate);
+             expect(highlighted, "a highlighted row to read").toBeTruthy();
+             // Playwright's WebKit build computes the backdrop blur but paints the ground
+             // behind it unblurred, so its pixels are not the plate a reader sees; the
+@@ -302,6 +310,25 @@ for (const c of glassCases) {
+     });
+ }
+ 
++// The plain Select, five options, opens at its field on the same firm plate below 30rem,
++// in each scheme. With the dock's Select above, the firm plate is read for both Selects in
++// each engine. RED on e107a8169, where a short list at its field took the floating plate.
++test("glass · a phone plain Select opens at its field on the firm plate", async ({ page }, info) => {
++    const project = info.project.name;
++    test.skip(!isPhone(project), "the firm plate is the phone form's");
++    const content = '[data-testid="x-plain-select-content"]';
++    const reads: Record<string, Plate> = {};
++    for (const scheme of ["light", "dark"]) {
++        await openHarness(page, `?scheme=${scheme}`);
++        await pressOn(page, project, '[data-testid="x-plain-select"]');
++        await page.locator(`${content}[data-state="open"]`).waitFor();
++        await page.waitForTimeout(700);
++        reads[scheme] = await readPlate(page, content);
++    }
++    await info.attach("plain", { body: JSON.stringify(reads), contentType: "application/json" });
++    for (const [scheme, plate] of Object.entries(reads)) expectFirm(plate, ` · ${scheme}`);
++});
++
+ // ── exit ───────────────────────────────────────────────────────────────────────────
+ const exitCases = [
+     { name: "Select", trigger: '[data-testid="x-select"]', content: '[data-testid="x-select-content"]' },

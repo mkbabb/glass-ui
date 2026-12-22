@@ -1,0 +1,114 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== head 22:59:23: 380ec2b57
+== webkit 2287 fix 22:59:23 on 7ada17c plant: readRest waits 0 src changes
+
+Running 18 tests using 1 worker
+
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-fix/demo/stories/navigation/tabs.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  15 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.2s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 453 seat 12 | KEPT | frames 453 | away 0
+  ✓  16 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  17 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.2s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  18 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.2s)
+
+  18 passed (48.4s)
+== webkit 2370 fix 23:00:12 on 7ada17c plant: readRest waits 0 src changes
+
+Running 18 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.7s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.7s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.9s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.9s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.9s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.1s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.2s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  15 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.1s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 453 seat 12 | KEPT | frames 453 | away 0
+  ✓  16 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  17 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.1s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  18 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.2s)
+
+  18 passed (47.8s)
+== done fix 23:01:00
+== webkit 2287 fixdark 23:01:00 on 7ada17c plant: readRest waits 0 src changes
+
+Running 7 tests using 1 worker
+
+  ✓  1 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.4s)
+  ✓  2 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  3 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  4 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.1s)
+C4 | wheel-tail | 390 | tail false | snap after wheel (none set) | t1 365 t2 413
+C4 | wheel-tail | 390 | before 461 seat 13 | after 501 seat 13 | KEPT | frames 501 | away 0
+  ✓  5 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (5.5s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  6 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.1s)
+C4 | wheel-tail | 393 | tail true | snap after wheel (none set) | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  7 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.1s)
+
+  7 passed (28.8s)
+== done fixdark 23:01:29

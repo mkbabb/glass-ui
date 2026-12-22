@@ -367,3 +367,147 @@ Critic seat, claude-opus-5-5 (asserted from its own system identity), 2026-12-21
 - **The release worktree's `node_modules`** was only linked. It holds its 124 entries, and its `.vite-temp` is empty.
 - **Kept in `critic3/`**: the wrappers, the spec and its harness, the scripts, `fails.py` and `logs/`.
 - **Git**: nothing in the main checkout was checked out, built, staged or committed. Its refs were read with `git -C ... log`, `rev-parse`, `cat-file`, `show` and `archive`.
+
+## Round 4
+
+Critic seat, claude-opus-5-5 (asserted from its own system identity), 2026-12-21 from 22:34 to 23:15 by `date`. I read `LANDING.md`, `SITES.md`, the four rows and `cure.patch` in full, the diff from round 3's cure to this one, and the cured `useDockRun.ts`, `GlassDock.vue` and `useDockState.ts` where the rows touch them. Then I tried to break the rows on my own archives.
+
+**Verdict: does not hold.** The two scoped items are cured as the orchestrator's 21:11 line asked:
+- The glide's landing reads the rest, and its three cells are red on round 3 and green on the cure.
+- A hover after Escape keeps the dock open and moves no focus. The readings support keeping no hand-off.
+
+Two blockings remain:
+1. Row 3: `readRest` still gives up while a hand or a settle owns the run, and two of the ways that ownership ends read no rest. In WebKit 2287 a press held across that beat, or a wheel in a glide's tail, still moves the run a seat back in one frame, as on the base.
+2. The CHANGELOG and `SITES.md` say two things the readings contradict:
+   - that the next Tab lands on a dock seat (in Chromium it leaves every site dock row 2 reaches);
+   - that keyframes' transport dock folds to a face of its own and shows no ring (it has a persistent face, and Play keeps its focus and its ring).
+
+### What I ran
+
+- **Base**: release/11.4.0 at `380ec2b57`, still its head at 22:35, 22:47, 22:59, 23:01 and 23:12.
+- **Trees**, each from `git archive` without `docs/` (pathspec `:(exclude)docs`, `tests/docs` present), its own git root, with `node_modules` linked to `/Users/mkbabb/Programming/.glass-release-1140/node_modules`:
+  - `c4-cure`: branches `base`, `r3` (round 3's `cure.patch`), `r4` (this round's `cure.patch`, `--check` then `--3way`, every file clean) and `rows` (rows 1 to 4 in order, the same nine files as `r4`, byte for byte).
+  - Worktrees of it: `c4-bt` (base `src`, round 4's tests), `c4-r3t` (round 3's `src`, round 4's tests), `c4-fix` (the cure with my feasibility plant, below).
+  - `c4-1131`: `v11.3.1` with round 4's 10.1.3 harness.
+  - `c4-wi8`: the nine files from `bl/dock/wi8` at `3645942f2`.
+- **Wrappers** (`critic4/`):
+  - `c4.config.ts`: port 5771, the repo's ANGLE flags plus `--enable-gpu`, WebKit by `executablePath`, and a `-dark-reduce` copy of each project.
+  - `vite.c4.config.ts`: a private cache.
+  - Scripts: `leg.sh`, `wk-1.sh`, `wk-2.sh`, `chromium-1.sh`, and the tree scripts.
+- **The readings spec**: `critic4/zz-c4-1141.spec.ts`, which prints `C4` lines and asserts only its own set-up. Its scene `critic4/zz-c4/` is the transport dock's shape: a folding dock with one `#persistent` seat, no `#collapsed`, and each seat in a glass tooltip.
+- **Runs**, each through `guarded`, one heavy run at a time:
+  - WebKit call 1 (`--exclusive webkit`): queued 22:44, waited for the lock, ran 22:47 to 22:59.
+  - WebKit call 2: 22:59 to 23:01.
+  - Chromium: 22:42 to 22:44 (my cells) and 23:01 to 23:12.
+  - Nothing was refused. The zone read 18.40 million at 22:34 and 18.59 million at 23:12, against the guard's 20 million line. Disk: 98 to 99 GB free.
+
+### What holds
+
+| Claim | Reading |
+| --- | --- |
+| Scope | From round 3's cure to this one, `src` changes only in three places: `land()` gains `restSoon()` (`useDockRun.ts:409`), the open's hand-off watcher is removed, and `keyedLast` is removed. `useDockState.ts` is as on the base |
+| Item 1's witness `:693` | Round 3's `src`: 3 of 3 fail in 2287 at "after a seat resized". Base: 3 of 3 fail in 2287, pass in 2370 and Chromium. Cure: pass in 2287 and 2370, light and dark with Reduce Motion, and in Chromium in 4 projects |
+| Item 2's witness `:614` | Base: fails at "the hover expanded the dock" in 2287, 2370 and Chromium (4 of 4 projects). Cure: passes in 2287 and 2370, light and dark with Reduce Motion, and in Chromium (4 of 4) |
+| The D-1 hover cell (`:536`, its last clause `:578`) | Base: 4 of 4 Chromium projects fail at the dock's open. Cure: 4 of 4 pass |
+| The other row-3 witnesses (capture, `:633`, `:657`, `:673`) | Cure: pass in 2287 and 2370 (32 of 32 in each call, with `:614`, `:693` and my cells) |
+| The owned drop folds when the pointer leaves | After Escape and a hover, the dock folds 600 ms after the pointer leaves, on both screens and in both scenes, in 2287, 2370 and Chromium. No dock is left open |
+| Typecheck and unit tests | `vue-tsc --noEmit -p tsconfig.src.json` passes. `vitest run` over the dock's unit files with `--maxWorkers=2`: 46 files, 460 pass, 1 expected fail, 1 skip, as recorded |
+| `bl/dock/wi8` | Rows 1 and 2 pass `git apply --check` in order. Row 3 fails at `useDockRun.ts:393`, row 4 at `SelectContent.vue:80`. `LANDING.md` says that only row 1 is taken as it is |
+| Lint and semver | `LANDING.md`, `SITES.md`, `cure.patch` and the rows pass the register lint. The rows' `src` comments carry no ids. No public name is added; `keyedLast` was a module export only |
+
+**The hand-off question, read again.** I read the next Tab and Shift+Tab after Escape and a hover:
+- on the cure and on v11.3.1;
+- on a touch screen and a hover screen;
+- in the build seat's scene (`seat=anchored`, with "Edit contour" after the folded face) and in `seat=open` ("Edit contour" before it, so nothing of the dock follows the folded face).
+
+| Build | Engine | After the hover | Next Tab | Next Shift+Tab |
+| --- | --- | --- | --- | --- |
+| v11.3.1 | 2287, 2370 | touch: folded. Hover: open. Focus on `BODY` | touch: `BODY`. Hover: "View layers" | the same as Tab |
+| v11.3.1 | Chromium, 2 projects | the same | anchored: "Edit contour". Open: "outside", the page's button after the dock | touch: `BODY` (anchored), "Edit contour" (open). Hover: "View layers" |
+| cure | 2287, 2370, light and dark with Reduce Motion | open on both screens, focus on `BODY`, no ring, no hint | "View layers", in both scenes | "View layers" |
+| cure | Chromium, 3 projects (`chromium-headless-new`, its dark Reduce Motion copy, `coarse-touch`) | the same | anchored: "Edit contour". Open: "outside" | "View layers" |
+
+- On a hover screen the cure reads as v11.3.1 in every engine and both scenes. On a touch screen v11.3.1 folds the dock, and the cure reaches as much or more.
+- The owned drop loses no place that v11.3.1 kept, so the round-1 form with no hand-off is right.
+
+### Blocking 1: row 3 records no rest where a hand or a settle releases the run with no glide, in WebKit 2287
+
+**Readings** (`critic4/logs/wk-1.txt`, `wk-2.txt`): the scroll scene. The run comes to rest, then seat 2 widens by 40 px.
+
+| How the run came to rest | Base, 2287 | Round 3, 2287 | Cure, 2287 | Cure, 2370 | Plant, 2287 and 2370 |
+| --- | --- | --- | --- | --- | --- |
+| A press held 400 ms on a shown seat, begun just after the run's last scroll (390) | 365 to 357, seat 11 to 10 | the same | 365 to 357, seat 11 to 10 | kept | kept |
+| The same at 393 | 364 to 356 | the same | 364 to 356, seat 11 to 10 | kept | kept |
+| A wheel of one seat's pitch in a key glide's tail, ending on seat 12's snap position (390) | 413 to 405, seat 12 to 11 | the same | 413 to 405, seat 12 to 11 | kept | kept |
+| The same at 393, where the target lies on a half pixel | 412 to 404 | kept | kept | kept | kept |
+
+- In each failing cell every frame after the resize reads the moved offset, so the whole run moves a seat in one frame. That is the move row 3 cures.
+- Chromium keeps the seat in all four cells on the cure (`critic4/logs/smoke.chromium.txt`).
+
+**The cause, by the code** (`useDockRun.ts` on the cure):
+- `readRest` (`:517`) returns while a hand, a settle or a glide owns the run, and nothing calls it again when that ownership ends. Round 4 adds the read at one of the three ends, the glide's `land()` (`:409`). Two ends still read nothing:
+  - **`lift()` with no glide** (`:729`). The press begins inside the 120 ms beat after the last scroll and outlasts it, so `readRest` fires while `holding()` and returns. The lift moves nothing and starts no glide, and 2287 fires no scroll after it.
+  - **`settle()` that finds the run on a seat** (`:491`). A wheel stops a glide (`settling`). Its travel ends within half a pixel of a snap position, so `settle` hands the snap back and starts no glide.
+- With no rest record, `hold()` falls back to the current seat. There is none here, or `strayed` is set, so nothing holds, and 2287 re-snaps by place.
+
+**Feasibility, never a row**: `critic4/plant-rest-waits.patch`, five lines. `readRest` waits instead of returning: while `holding() || settling || glideSeat`, it sets `restTimer` again for 120 ms. On the cure with the plant:
+- all four cells keep their seat in 2287 and 2370, and in 2287 dark with Reduce Motion;
+- the 14 row-3 witnesses pass in 2287 and 2370, and in Chromium (`chromium-headless-new` and `coarse-touch`, 36 of 36).
+
+By the code, the plant also covers the glide's landing, so `land()`'s `restSoon()` would no longer be needed. I did not read the plant without it.
+
+**Who sees it**: the paths are narrower than round 3's:
+- a press held over a seat in the beat after the run stops, released without moving the run;
+- a wheel during a glide's last frames whose travel ends on a snap position.
+
+The seat must also change width before any other scroll. The CHANGELOG still says the run keeps its seat "however the run had come to rest: a swipe, a wheel, an arrow key, or a press".
+
+**What 11.4.1 needs**:
+- The rest read wherever ownership of the run ends with no scroll, at its root in `readRest`, as the plant does, or at each end.
+- Witnesses: the two 390 cells, and the press at 393. Each red on this cure in 2287, green after, and green in 2370 and Chromium, light and dark with Reduce Motion.
+
+### Blocking 2: the CHANGELOG and `SITES.md` say what the readings do not
+
+- **"The next Tab or Shift+Tab lands on one of the dock's seats"** (`LANDING.md:270`, `SITES.md:26`). The build seat read it only on the scene with a seat after the folded face.
+  - In Chromium the next Tab moves on from where the folded face stood. In `seat=open` that is the page's "outside" button, on both screens, on the cure (3 projects) as on v11.3.1 (2 projects).
+  - Each site dock that row 2 reaches has no seat after its folded face: keyframes' `ChromeDock`, fourier's `AppDock`, daraksha's `SiteDock` and value.js's shell dock author `#collapsed` and no `#persistent-end` (origin/master `fae4b7c4`, `8fa4188`, `33b37e7`, `b447e4304`). On each of them, in Chrome, the next Tab leaves the dock.
+  - Shift+Tab reaches the open face's last tab stop, here the run's, in every engine. In both WebKit builds both keys reach the run's tab stop.
+  - The lines should say that. They should also say this is as after any hover in 11.3.1, since the cure changes no key's reach on a hover screen.
+- **keyframes' transport dock** (`SITES.md:48`, `LANDING.md:210`):
+  - `TransportDock.vue` (origin/master `fae4b7c4`) authors `#persistent` (Play) and no `#collapsed`, so its face is persistent (`persistentFace()`, `GlassDock.vue:440`).
+  - Escape hands focus to Play, which stays live as the dock opens. No focus drops, and `onRootFocusOut` never takes this path. Row 2 changes nothing on it.
+  - On my scene of its shape, after Escape and after the hover, Play holds focus and shows its ring. No tooltip shows. That reads alike on the cure in 2287 and 2370, and on the base, the cure and v11.3.1 in Chromium (4, 4 and 2 projects).
+  - `SITES.md`'s "fold to faces of their own" and "shows no tooltip and no ring, as in 11.4.0" are wrong for this dock. So is `LANDING.md`'s listing of it among the docks whose folded face is a disclosure.
+
+**What 11.4.1 needs**: the two lines restated to the readings above, and the transport dock named as a dock this change does not reach. The chrome dock's line stands. Its `#collapsed` holds the Scene control, so its summary is a disclosure and takes Escape's focus. Read from the code, as the record says.
+
+### Points that do not block
+
+- **`SITES.md:20`, "such as an iPad with a trackpad"**: unread. I don't know whether iPadOS matches `(hover: hover)` while a trackpad is connected. If it does, an iPad is on the other branch. Name the condition rather than a device, or read one.
+- **Reduce Motion and the wheel cell**: under Reduce Motion the key's glide lasts 150 ms. At 390 my wheel missed its tail and landed a seat further on, so the dark, Reduce Motion readings of that cell do not test the tail.
+
+### Consumers, semver, the laws
+
+- **Semver**: no public name changes. Rows 2 and 3 are patch-level fixes.
+- **Consumers**, each read from origin/master with `git show` and `git grep`. The hashes are as in the record:
+  - keyframes' chrome dock: a disclosure face with the Scene control and glass tooltips. Its `onCollapsedFocus` (`ChromeDock.vue:400-406`) expands the dock and focuses the scene trigger after a tick. That focus is the keyboard's (`keyFocus` follows from the Scene control), so on the base the trigger's focus cancelled the wait at once, and on the cure no wait starts.
+  - keyframes' transport dock: a persistent face (blocking 2).
+  - fourier `AppDock` and daraksha `SiteDock`: disclosure faces with tooltips, as the record says.
+  - fourier's stage dock: `expand-on="press"`.
+- **The laws**:
+  - The rows add no fallback.
+  - Blocking 1 leaves the one-frame move of a whole seat on two paths in 2287.
+  - The plant cures it where the read is dropped, and would let `land()`'s added call go.
+
+### What the next round needs
+
+1. Row 3: the rest read once the run is free, witnessed as in blocking 1.
+2. The CHANGELOG and `SITES.md` lines restated to the readings, and `LANDING.md`'s consumer line for the transport dock (blocking 2).
+
+### Trees and files
+
+- **Deleted after their readings**, each with a line in `~/.dev-logs/disk-reclaim/DELETED.tsv`: `trees/c4-wi8` at 23:02 and `trees/c4-r3t` at 23:02.
+- **Left in place**: `trees/c4-cure`, `c4-bt`, `c4-fix` (worktrees of `c4-cure`) and `c4-1131`, about 144 MB in all. The permission system refused their removal at 23:13, first in a loop over a variable and then by literal path, and I did not route around it. Each is a `git archive` tree, its `node_modules` a link only, and none holds a record. The build seat's `b4-cure`, `b4-gate2` and `b4-rows2` are also still there. The owner can remove `trees/` whole.
+- **The release worktree's `node_modules`** was only linked. It holds its 124 entries, and its `.vite-temp` is empty.
+- **Kept in `critic4/`**: the wrappers, the spec and its scene, the scripts, `plant-rest-waits.patch` and `logs/`.
+- **Git**: nothing in the main checkout was checked out, built, staged or committed. Its refs were read with `git -C ... log`, `rev-parse`, `show` and `archive`.

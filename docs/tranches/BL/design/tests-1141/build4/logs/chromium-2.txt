@@ -1,0 +1,1026 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium base 21:44:22 on 7c2a3e1 base src 380ec2b57 with the round 4 cure's tests 
+
+Running 128 tests using 1 worker
+
+  ✓    1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓    2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓    3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.7s)
+  ✓    4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓    5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘    6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓    7 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓    8 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘    9 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   10 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.9s)
+  ✓   11 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   12 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓   13 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   14 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓   15 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘   16 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✓   17 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘   18 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab chromium-headless-new touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   19 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab chromium-headless-new touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   20 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab chromium-headless-new touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   21 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.0s)
+B4 tab chromium-headless-new hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   22 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab chromium-headless-new hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   23 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab chromium-headless-new hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   24 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+B4 glide key1 390 chromium-headless-new kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓   25 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 chromium-headless-new kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓   26 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 chromium-headless-new kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   27 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 chromium-headless-new kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   28 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 chromium-headless-new kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓   29 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 chromium-headless-new kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓   30 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.2s)
+B4 glide press 393 chromium-headless-new kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓   31 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 chromium-headless-new kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓   32 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+  ✓   33 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓   34 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   35 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   36 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   37 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘   38 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   39 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   40 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘   41 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   42 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   43 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   44 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓   45 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   46 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓   47 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘   48 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✓   49 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘   50 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab coarse-touch touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   51 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab coarse-touch touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   52 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab coarse-touch touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   53 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (5.9s)
+B4 tab coarse-touch hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   54 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab coarse-touch hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   55 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (5.9s)
+B4 tab coarse-touch hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   56 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (5.9s)
+B4 glide key1 390 coarse-touch kept {"before":{"offset":359,"centred":10},"after":{"offset":395,"centred":10},"frames":[395]}
+  ✓   57 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 coarse-touch kept {"before":{"offset":411,"centred":11},"after":{"offset":447,"centred":11},"frames":[447]}
+  ✓   58 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 coarse-touch kept {"before":{"offset":203,"centred":7},"after":{"offset":239,"centred":7},"frames":[239]}
+  ✓   59 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 coarse-touch kept {"before":{"offset":151,"centred":6},"after":{"offset":187,"centred":6},"frames":[187]}
+  ✓   60 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 coarse-touch kept {"before":{"offset":358,"centred":10},"after":{"offset":394,"centred":10},"frames":[394]}
+  ✓   61 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 coarse-touch kept {"before":{"offset":410,"centred":11},"after":{"offset":446,"centred":11},"frames":[446]}
+  ✓   62 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.2s)
+B4 glide press 393 coarse-touch kept {"before":{"offset":202,"centred":7},"after":{"offset":238,"centred":7},"frames":[238]}
+  ✓   63 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 coarse-touch kept {"before":{"offset":150,"centred":6},"after":{"offset":186,"centred":6},"frames":[186]}
+  ✓   64 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+  ✓   65 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓   66 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   67 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   68 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   69 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘   70 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   71 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   72 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘   73 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   74 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   75 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   76 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓   77 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   78 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓   79 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✘   80 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.7s)
+  ✓   81 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘   82 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab chromium-headless-new-dark-reduce touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   83 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab chromium-headless-new-dark-reduce touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   84 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab chromium-headless-new-dark-reduce touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   85 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.0s)
+B4 tab chromium-headless-new-dark-reduce hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   86 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab chromium-headless-new-dark-reduce hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   87 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab chromium-headless-new-dark-reduce hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   88 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+B4 glide key1 390 chromium-headless-new-dark-reduce kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓   89 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 chromium-headless-new-dark-reduce kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓   90 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 chromium-headless-new-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   91 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 chromium-headless-new-dark-reduce kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   92 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 chromium-headless-new-dark-reduce kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓   93 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 chromium-headless-new-dark-reduce kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓   94 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.2s)
+B4 glide press 393 chromium-headless-new-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓   95 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 chromium-headless-new-dark-reduce kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓   96 [chromium-headless-new-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+  ✓   97 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓   98 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   99 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  100 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  101 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘  102 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  103 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  104 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘  105 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  106 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.9s)
+  ✓  107 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  108 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  109 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  110 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  111 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✘  112 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✓  113 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘  114 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab coarse-touch-dark-reduce touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  115 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab coarse-touch-dark-reduce touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  116 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab coarse-touch-dark-reduce touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  117 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.0s)
+B4 tab coarse-touch-dark-reduce hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  118 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.5s)
+B4 tab coarse-touch-dark-reduce hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  119 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab coarse-touch-dark-reduce hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  120 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+B4 glide key1 390 coarse-touch-dark-reduce kept {"before":{"offset":359,"centred":10},"after":{"offset":395,"centred":10},"frames":[395]}
+  ✓  121 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 coarse-touch-dark-reduce kept {"before":{"offset":411,"centred":11},"after":{"offset":447,"centred":11},"frames":[447]}
+  ✓  122 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 coarse-touch-dark-reduce kept {"before":{"offset":203,"centred":7},"after":{"offset":239,"centred":7},"frames":[239]}
+  ✓  123 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 coarse-touch-dark-reduce kept {"before":{"offset":151,"centred":6},"after":{"offset":187,"centred":6},"frames":[187]}
+  ✓  124 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 coarse-touch-dark-reduce kept {"before":{"offset":358,"centred":10},"after":{"offset":394,"centred":10},"frames":[394]}
+  ✓  125 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 coarse-touch-dark-reduce kept {"before":{"offset":410,"centred":11},"after":{"offset":446,"centred":11},"frames":[446]}
+  ✓  126 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.2s)
+B4 glide press 393 coarse-touch-dark-reduce kept {"before":{"offset":202,"centred":7},"after":{"offset":238,"centred":7},"frames":[238]}
+  ✓  127 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 coarse-touch-dark-reduce kept {"before":{"offset":150,"centred":6},"after":{"offset":186,"centred":6},"frames":[186]}
+  ✓  128 [coarse-touch-dark-reduce] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new/error-context.md
+
+  5) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 702
+    Received: 671
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--coarse-touch/error-context.md
+
+  6) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1732
+    Received: 1706
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--coarse-touch/error-context.md
+
+  7) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  8) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch/error-context.md
+
+  9) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--chromium-headless-new-dark-reduce/error-context.md
+
+  10) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--chromium-headless-new-dark-reduce/error-context.md
+
+  11) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new-dark-reduce/error-context.md
+
+  12) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new-dark-reduce/error-context.md
+
+  13) [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 702
+    Received: 671
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--coarse-touch-dark-reduce/error-context.md
+
+  14) [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1732
+    Received: 1706
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--coarse-touch-dark-reduce/error-context.md
+
+  15) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch-dark-reduce/error-context.md
+
+  16) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch-dark-reduce/error-context.md
+
+  16 failed
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  112 passed (8.1m)
+exit 1
+== done base 21:52:31
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== plant p2e-hand-off-back:  2 files changed, 29 insertions(+), 6 deletions(-)
+== chromium p2e-hand-off-back 21:53:05 on 72bd59d cure, round 4 (b4-cure 2012b08)  2 files changed, 29 insertions(+), 6 deletions(-)
+
+Running 18 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.9s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+B4 tab chromium-headless-new touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓   4 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab chromium-headless-new touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   5 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab chromium-headless-new touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   6 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (5.9s)
+B4 tab chromium-headless-new hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓   7 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab chromium-headless-new hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   8 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab chromium-headless-new hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   9 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (5.9s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  11 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✘  12 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+B4 tab coarse-touch touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  13 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.4s)
+B4 tab coarse-touch touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  14 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (5.9s)
+B4 tab coarse-touch touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  15 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.0s)
+B4 tab coarse-touch hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0}}
+  ✓  16 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab coarse-touch hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  17 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (5.9s)
+B4 tab coarse-touch hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  18 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (5.9s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: no seat showed a ring or a hint
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "ring View layers",
+    +   "hint View layers",
+    + ]
+
+      648 |         );
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+    > 650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+          |                                                                ^
+      651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:650:64
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new/error-context.md
+
+  2) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: no seat showed a ring or a hint
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 1
+    + Received  + 4
+
+    - Array []
+    + Array [
+    +   "ring View layers",
+    +   "hint View layers",
+    + ]
+
+      648 |         );
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+    > 650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+          |                                                                ^
+      651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:650:64
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  16 passed (1.6m)
+exit 1
+== done p2e-hand-off-back 21:54:41
+== src clean after p2e-hand-off-back
+== plant p2c-drop-reads-as-leave:  1 file changed, 1 insertion(+), 1 deletion(-)
+== chromium p2c-drop-reads-as-leave 21:54:42 on 72bd59d cure, round 4 (b4-cure 2012b08)  1 file changed, 1 insertion(+), 1 deletion(-)
+
+Running 18 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘   2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab chromium-headless-new touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   4 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.4s)
+B4 tab chromium-headless-new touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   5 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab chromium-headless-new touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   6 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (5.9s)
+B4 tab chromium-headless-new hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   7 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab chromium-headless-new hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   8 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab chromium-headless-new hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   9 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘  11 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✘  12 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.1s)
+B4 tab coarse-touch touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  13 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab coarse-touch touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  14 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab coarse-touch touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  15 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (5.9s)
+B4 tab coarse-touch hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  16 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.5s)
+B4 tab coarse-touch hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  17 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (5.9s)
+B4 tab coarse-touch hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  18 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b4-plant/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-coarse-touch/error-context.md
+
+  4 failed
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  14 passed (1.9m)
+exit 1
+== done p2c-drop-reads-as-leave 21:56:38
+== src clean after p2c-drop-reads-as-leave
+== plant p3g-no-land-rest:  1 file changed, 3 deletions(-)
+== chromium p3g-no-land-rest 21:56:38 on 72bd59d cure, round 4 (b4-cure 2012b08)  1 file changed, 3 deletions(-)
+
+Running 22 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+B4 glide key1 390 chromium-headless-new kept {"before":{"offset":365,"centred":11},"after":{"offset":405,"centred":11},"frames":[405]}
+  ✓   4 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 chromium-headless-new kept {"before":{"offset":413,"centred":12},"after":{"offset":453,"centred":12},"frames":[453]}
+  ✓   5 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 chromium-headless-new kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   6 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 chromium-headless-new kept {"before":{"offset":173,"centred":7},"after":{"offset":213,"centred":7},"frames":[213]}
+  ✓   7 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 chromium-headless-new kept {"before":{"offset":364,"centred":11},"after":{"offset":404,"centred":11},"frames":[404]}
+  ✓   8 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 chromium-headless-new kept {"before":{"offset":412,"centred":12},"after":{"offset":452,"centred":12},"frames":[452]}
+  ✓   9 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.1s)
+B4 glide press 393 chromium-headless-new kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  10 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 chromium-headless-new kept {"before":{"offset":172,"centred":7},"after":{"offset":212,"centred":7},"frames":[212]}
+  ✓  11 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+  ✓  12 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  13 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+B4 glide key1 390 coarse-touch kept {"before":{"offset":359,"centred":10},"after":{"offset":395,"centred":10},"frames":[395]}
+  ✓  15 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (390) (4.1s)
+B4 glide key2 390 coarse-touch kept {"before":{"offset":411,"centred":11},"after":{"offset":447,"centred":11},"frames":[447]}
+  ✓  16 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (390) (4.2s)
+B4 glide press 390 coarse-touch kept {"before":{"offset":203,"centred":7},"after":{"offset":239,"centred":7},"frames":[239]}
+  ✓  17 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (390) (3.0s)
+B4 glide wheel 390 coarse-touch kept {"before":{"offset":151,"centred":6},"after":{"offset":187,"centred":6},"frames":[187]}
+  ✓  18 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (390) (4.8s)
+B4 glide key1 393 coarse-touch kept {"before":{"offset":358,"centred":10},"after":{"offset":394,"centred":10},"frames":[394]}
+  ✓  19 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key1 (393) (4.1s)
+B4 glide key2 393 coarse-touch kept {"before":{"offset":410,"centred":11},"after":{"offset":446,"centred":11},"frames":[446]}
+  ✓  20 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b key2 (393) (4.2s)
+B4 glide press 393 coarse-touch kept {"before":{"offset":202,"centred":7},"after":{"offset":238,"centred":7},"frames":[238]}
+  ✓  21 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b press (393) (3.0s)
+B4 glide wheel 393 coarse-touch kept {"before":{"offset":150,"centred":6},"after":{"offset":186,"centred":6},"frames":[186]}
+  ✓  22 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:122:9 › b4b wheel (393) (4.8s)
+
+  22 passed (1.5m)
+== done p3g-no-land-rest 21:58:06
+== src clean after p3g-no-land-rest
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium v1131 21:58:10 on 0cd9e03 v11.3.1 (6d061ebb1) with the round 4 10.1.3 harness 
+
+Running 12 tests using 1 worker
+
+B4 tab chromium-headless-new touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   1 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.5s)
+B4 tab chromium-headless-new touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   2 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (6.0s)
+B4 tab chromium-headless-new touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   3 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (6.0s)
+B4 tab chromium-headless-new hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   4 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab chromium-headless-new hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   5 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (6.0s)
+B4 tab chromium-headless-new hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   6 [chromium-headless-new] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+B4 tab coarse-touch touch none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓   7 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then none › b4a touch none (4.4s)
+B4 tab coarse-touch touch Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   8 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Tab › b4a touch Tab (5.9s)
+B4 tab coarse-touch touch Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"later":{"open":false,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key2":{"open":false,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓   9 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · touch · Escape, a hover, then Shift+Tab › b4a touch Shift+Tab (5.9s)
+B4 tab coarse-touch hover none {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  10 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then none › b4a hover none (4.4s)
+B4 tab coarse-touch hover Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"later":{"open":true,"at":"Edit contour","inDock":true,"ring":true,"tips":["Edit contour"],"run":0},"key2":{"open":true,"at":"outside","inDock":false,"ring":true,"tips":[],"run":0}}
+  ✓  11 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Tab › b4a hover Tab (5.9s)
+B4 tab coarse-touch hover Shift+Tab {"folded":{"open":false,"at":"Expand dock","inDock":true,"ring":true,"tips":[],"run":0},"hovered":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0},"key":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"later":{"open":true,"at":"View layers","inDock":true,"ring":true,"tips":["View layers"],"run":0},"key2":{"open":true,"at":"BODY","inDock":false,"ring":false,"tips":[],"run":0}}
+  ✓  12 [coarse-touch] › tests-visual/zz-b4-1141.spec.ts:36:13 › b4a · 390 · hover · Escape, a hover, then Shift+Tab › b4a hover Shift+Tab (6.0s)
+
+  12 passed (1.1m)
+== done v1131 21:59:18
+== head 21:59:22: 380ec2b57
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium gate 21:59:22 on ce61c68 cure.patch, round 4 
+
+Running 72 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   8 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓   9 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  10 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  11 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  12 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  13 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  14 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  15 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  16 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓  17 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  18 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  19 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  20 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  21 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  22 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  23 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  24 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  25 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  26 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓  27 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  28 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  29 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  30 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  31 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  32 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  33 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  34 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓  35 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  36 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  37 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  38 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  39 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  40 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  41 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  42 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  43 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  44 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓  45 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  46 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  47 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  48 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  49 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  50 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  51 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  52 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓  53 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  54 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  55 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓  56 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.7s)
+  ✓  57 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.7s)
+  ✓  58 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  59 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  60 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  61 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  62 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓  63 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  64 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.9s)
+  ✓  65 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓  66 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+  ✓  67 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.1s)
+  ✓  68 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+  ✓  69 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  70 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓  71 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  72 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+
+  72 passed (3.0m)
+== done gate 22:02:24
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium-phone r4gate 22:02:29 on ce61c68 cure.patch, round 4
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (2.0s)
+  ✓  2 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓  3 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch (2.4s)
+  ✓  4 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (1.8s)
+  ✓  5 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓  6 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch (2.4s)
+  ✓  7 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate (2.4s)
+
+  7 passed (16.3s)
+== done r4gate 22:02:46
+== chromium-2 done 22:04:39

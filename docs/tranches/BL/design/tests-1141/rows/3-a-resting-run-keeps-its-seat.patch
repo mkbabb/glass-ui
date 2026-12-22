@@ -1,5 +1,5 @@
 diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
-index c5e984b..3676969 100644
+index c5e984b..539489b 100644
 --- a/src/components/dock/composables/useDockRun.ts
 +++ b/src/components/dock/composables/useDockRun.ts
 @@ -34,11 +34,17 @@
@@ -25,7 +25,22 @@ index c5e984b..3676969 100644
  
  import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
  
-@@ -453,12 +459,17 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -393,11 +399,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             glideTo = centreFor(el, glideSeat);
+             writeScroll(el, from + (glideTo - from) * k);
+         };
++        // The landing reads the rest: an engine that keeps the offset in whole pixels fires
++        // no scroll in the spring's last frames, so no scroll after the glide would.
+         const land = () => {
+             stopClock = null;
+             glideTo = null;
+             glideSeat = null;
+             holdSnap(runEl.value, false);
++            restSoon();
+         };
+         stopClock?.();
+         stopClock = null;
+@@ -453,12 +462,17 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      const SNAP_TARGETS =
          ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
  
@@ -44,7 +59,7 @@ index c5e984b..3676969 100644
              const d = Math.abs(centreFor(run, el) - pos);
              if (d < gap) {
                  gap = d;
-@@ -483,7 +494,49 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -483,7 +497,49 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          settleTimer = window.setTimeout(settle, 120);
      }
  
@@ -94,7 +109,7 @@ index c5e984b..3676969 100644
          if (settling && !holding()) settleSoon();
      }
  
-@@ -535,13 +588,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -535,13 +591,16 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
  
      /** The run's first seat it rests on, in document order. */
      function firstSeatOf(run: HTMLElement): HTMLElement | null {
@@ -115,7 +130,7 @@ index c5e984b..3676969 100644
      /**
       * Centre the current seat. A run the dock shows glides; a run that was not painted
       * (an open from folded, the first frame) takes the offset at once, before it paints.
-@@ -580,19 +636,22 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -580,19 +639,22 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      }
  
      /**
@@ -147,7 +162,7 @@ index c5e984b..3676969 100644
      }
  
      /**
-@@ -630,11 +689,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -630,11 +692,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
              const held = glideSeat !== null || settling;
              settling = false;
              window.clearTimeout(settleTimer);
@@ -162,7 +177,7 @@ index c5e984b..3676969 100644
      }
  
      /** A hand on the run takes it over: a running glide stops where it is, with the snap
-@@ -886,21 +948,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -886,21 +951,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      let firstFrame = 0;
      let sizes: ResizeObserver | null = null;
      let sized = false;
@@ -196,7 +211,7 @@ index c5e984b..3676969 100644
      function onGeometry(): void {
          const root = runEl.value?.closest<HTMLElement>(".glass-dock");
          if (!root) return;
-@@ -961,8 +1026,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -961,8 +1029,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          // An open dock's first centring waits for the first frame's layout, so the mount
          // task forces none: an observer made in the first frame is told after the
          // measure's (made at mount), which writes the run's reading, and before the
@@ -207,7 +222,7 @@ index c5e984b..3676969 100644
          firstFrame = requestAnimationFrame(() => {
              firstFrame = 0;
              if (typeof ResizeObserver === "undefined") {
-@@ -978,7 +1043,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -978,7 +1046,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
                  readPosture();
              });
              sizes.observe(run);
@@ -216,7 +231,7 @@ index c5e984b..3676969 100644
          });
          // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
          // `publishYield`) inside its own observer's delivery, after this frame's layout; a
-@@ -1001,7 +1066,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -1001,7 +1069,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
              if (records.some((record) => feedsRun(run, record))) syncRoving();
              if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
                  followCurrent();
@@ -225,7 +240,7 @@ index c5e984b..3676969 100644
              }
          });
          mo.observe(run, {
-@@ -1023,6 +1088,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+@@ -1023,6 +1091,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
          for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
          run?.removeEventListener("scroll", onScroll);
          window.clearTimeout(settleTimer);
@@ -234,7 +249,7 @@ index c5e984b..3676969 100644
          run?.removeEventListener("touchcancel", onTouchEnd);
          cancelAnimationFrame(firstFrame);
 diff --git a/tests-visual/release-10-1-2.spec.ts b/tests-visual/release-10-1-2.spec.ts
-index 3781985..f808cf0 100644
+index 3781985..aad358f 100644
 --- a/tests-visual/release-10-1-2.spec.ts
 +++ b/tests-visual/release-10-1-2.spec.ts
 @@ -529,10 +529,14 @@ for (const [from, to] of [
@@ -254,7 +269,7 @@ index 3781985..f808cf0 100644
      [1440, 60],
  ] as const) {
      test(`O-101 · a capture keeps a scrolled run's scroll position (${width})`, async ({ page }) => {
-@@ -560,3 +564,121 @@ for (const [width, n] of [
+@@ -560,3 +564,163 @@ for (const [width, n] of [
          expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
      });
  }
@@ -376,6 +391,48 @@ index 3781985..f808cf0 100644
 +    expect(after.offset, "after the seat was hidden").toBe(before.offset);
 +    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
 +});
++
++// The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
++// seat it rests on, two, or a press on the seat the port cuts. An engine that keeps the
++// offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
++// where the glide lands. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
++// only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
++// key, 413 -> 405 after two, 173 -> 165 after the press).
++for (const how of ["one key", "two keys", "a press"] as const) {
++    test(`O-101 · a resize keeps a run resting where ${how} glided it (390)`, async ({ page }) => {
++        await scrollScene(page, 390, 20);
++        let to: number;
++        if (how === "a press") {
++            const cut = await run(page).evaluate((el) => {
++                const port = el.getBoundingClientRect();
++                const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
++                const i = seats.findIndex((s) => s.getBoundingClientRect().right > port.right + 1);
++                return { i, x: port.right - 6, y: (port.top + port.bottom) / 2 };
++            });
++            to = cut.i;
++            await page.mouse.click(cut.x, cut.y);
++        } else {
++            await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
++            await page.waitForTimeout(500);
++            const from = (await restOf(page)).centred;
++            await page.locator(`[data-witness="seat-${from}"]`).focus();
++            await page.waitForTimeout(600);
++            await page.keyboard.press("ArrowRight");
++            if (how === "two keys") {
++                await page.waitForTimeout(80);
++                await page.keyboard.press("ArrowRight");
++            }
++            to = from + (how === "two keys" ? 2 : 1);
++        }
++        await page.waitForTimeout(1500);
++        expect((await restOf(page)).centred, `${how} glided the run to seat ${to}`).toBe(to);
++        const frames = await framesAfter(page, { grow: 2 });
++        await page.waitForTimeout(200);
++        const after = await restOf(page);
++        expect(after.centred, "after a seat resized").toBe(to);
++        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
++    });
++}
 diff --git a/tests-visual/release-10-1-2/harness.ts b/tests-visual/release-10-1-2/harness.ts
 index e71b04e..f7771ce 100644
 --- a/tests-visual/release-10-1-2/harness.ts

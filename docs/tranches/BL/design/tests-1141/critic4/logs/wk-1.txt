@@ -1,0 +1,564 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== head 22:47:44: 380ec2b57
+== webkit 2287 r3t 22:47:44 on 7afd484 round 3 src, round 4 tests 0 src changes
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 7 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.6s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.4s)
+  ✘  3 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.2s)
+C4 | press-held | 390 | before 365 seat 11 | after 357 seat 10 | MOVED | frames 357 | away 0
+  ✓  4 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.3s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 405 seat 11 | MOVED | frames 405 | away 0
+  ✓  5 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 356 seat 10 | MOVED | frames 356 | away 0
+  ✓  6 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.2s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  7 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.2s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-07e37-here-one-key-glided-it-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-dc8eb-ere-two-keys-glided-it-390--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-r3t/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-8953b-here-a-press-glided-it-390--webkit/error-context.md
+
+  3 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+  4 passed (30.3s)
+exit 1
+== done r3t 22:48:15
+== webkit 2287 r4 22:48:15 on d57954b round 4 cure 0 src changes
+
+Running 32 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.9s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.1s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.1s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.3s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.4s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.3s)
+  ✓  15 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.4s)
+C4 | press-held | 390 | before 365 seat 11 | after 357 seat 10 | MOVED | frames 357 | away 0
+  ✓  16 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.2s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 405 seat 11 | MOVED | frames 405 | away 0
+  ✓  17 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.3s)
+C4 | press-held | 393 | before 364 seat 11 | after 356 seat 10 | MOVED | frames 356 | away 0
+  ✓  18 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.2s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  19 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.3s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  20 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.5s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  21 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.5s)
+C4 | leave | touch | anchored | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  22 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then leave (touch, anchored) (6.7s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  23 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.6s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  24 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.6s)
+C4 | leave | touch | open | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  25 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 touch seat=open › c4 r2 Escape, hover, then leave (touch, open) (6.8s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  26 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.5s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  27 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.4s)
+C4 | leave | hover | anchored | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  28 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then leave (hover, anchored) (6.6s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  29 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.4s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  30 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.3s)
+C4 | leave | hover | open | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  31 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 hover seat=open › c4 r2 Escape, hover, then leave (hover, open) (6.5s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  32 [webkit] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.3s)
+
+  32 passed (2.4m)
+== webkit 2370 r4 22:50:42 on d57954b round 4 cure 0 src changes
+
+Running 32 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.7s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.9s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.1s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.2s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.0s)
+  ✓  15 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  16 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.1s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 453 seat 12 | KEPT | frames 453 | away 0
+  ✓  17 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  18 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.1s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  19 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.2s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  20 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.3s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  21 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.3s)
+C4 | leave | touch | anchored | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  22 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then leave (touch, anchored) (6.6s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  23 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.4s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  24 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.4s)
+C4 | leave | touch | open | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  25 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 touch seat=open › c4 r2 Escape, hover, then leave (touch, open) (6.6s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  26 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.3s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  27 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.3s)
+C4 | leave | hover | anchored | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  28 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then leave (hover, anchored) (6.5s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  29 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.3s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  30 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.3s)
+C4 | leave | hover | open | hover+0.7s: BODY tips[] open | after leave 300:open 600:folded 1200:folded 2500:folded
+  ✓  31 [webkit] › tests-visual/zz-c4-1141.spec.ts:203:13 › c4 r2 hover seat=open › c4 r2 Escape, hover, then leave (hover, open) (6.5s)
+C4 | persistent | hover opened true | play at 620 | escape: Play ring in-dock tips[] folded | hover+1s: Play ring in-dock tips[] open
+  ✓  32 [webkit] › tests-visual/zz-c4-1141.spec.ts:235:5 › c4 r2p persistent face › c4 r2p Escape, then hover (persistent face) (4.3s)
+
+  32 passed (2.4m)
+== done r4 22:53:04
+== webkit 2287 r4dark 22:53:04 on d57954b round 4 cure 0 src changes
+
+Running 12 tests using 1 worker
+
+  ✓   1 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.5s)
+  ✓   2 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓   3 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+  ✓   4 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   5 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.4s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   6 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.4s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   7 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.3s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   8 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.3s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   9 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.4s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  10 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.4s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  11 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.4s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  12 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.4s)
+
+  12 passed (1.3m)
+== webkit 2370 r4dark 22:54:21 on d57954b round 4 cure 0 src changes
+
+Running 12 tests using 1 worker
+
+  ✓   1 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓   2 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.2s)
+  ✓   3 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.0s)
+  ✓   4 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.3s)
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   5 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.3s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   6 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.3s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   7 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.3s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   8 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.3s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓   9 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.3s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  10 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.3s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  11 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.3s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  12 [webkit-dark-reduce] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.3s)
+
+  12 passed (1.3m)
+== done r4dark 22:55:38
+== webkit 2287 bt 22:55:38 on 3e47b99 base src, round 4 tests 0 src changes
+
+Running 8 tests using 1 worker
+
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.5s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.4s)
+  ✘  3 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.3s)
+  ✘  4 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.4s)
+C4 | press-held | 390 | before 365 seat 11 | after 357 seat 10 | MOVED | frames 357 | away 0
+  ✓  5 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.3s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 405 seat 11 | MOVED | frames 405 | away 0
+  ✓  6 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 356 seat 10 | MOVED | frames 356 | away 0
+  ✓  7 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.1s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 404 seat 11 | MOVED | frames 404 | away 0
+  ✓  8 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.2s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-07e37-here-one-key-glided-it-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-dc8eb-ere-two-keys-glided-it-390--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-8953b-here-a-press-glided-it-390--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  4 passed (39.5s)
+exit 1
+== webkit 2370 bt 22:56:18 on 3e47b99 base src, round 4 tests 0 src changes
+
+Running 8 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.3s)
+  ✓  2 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.2s)
+  ✓  3 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.0s)
+  ✘  4 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.2s)
+C4 | press-held | 390 | before 365 seat 11 | after 405 seat 11 | KEPT | frames 405 | away 0
+  ✓  5 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (390) (3.2s)
+C4 | wheel-tail | 390 | tail true | snap after wheel none | t1 365 t2 413
+C4 | wheel-tail | 390 | before 413 seat 12 | after 453 seat 12 | KEPT | frames 453 | away 0
+  ✓  6 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (390) (4.2s)
+C4 | press-held | 393 | before 364 seat 11 | after 404 seat 11 | KEPT | frames 404 | away 0
+  ✓  7 [webkit] › tests-visual/zz-c4-1141.spec.ts:69:5 › c4 r3 press held across the read (393) (3.1s)
+C4 | wheel-tail | 393 | tail true | snap after wheel none | t1 363.5 t2 411.5
+C4 | wheel-tail | 393 | before 412 seat 12 | after 452 seat 12 | KEPT | frames 452 | away 0
+  ✓  8 [webkit] › tests-visual/zz-c4-1141.spec.ts:89:5 › c4 r3 wheel in a glide's tail (393) (4.1s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-bt/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  7 passed (37.7s)
+exit 1
+== done bt 22:56:56
+== webkit 2287 v1131 22:56:56 on abc4907 base v11.3.1 2065e7717 0 src changes
+
+Running 8 tests using 1 worker
+
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/buttons.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c4-1131/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  1 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.5s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  2 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.4s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  3 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.4s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  4 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.3s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  5 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.4s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  6 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.4s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  7 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.4s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  8 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.4s)
+
+  8 passed (1.0m)
+== webkit 2370 v1131 22:57:57 on abc4907 base v11.3.1 2065e7717 0 src changes
+
+Running 8 tests using 1 worker
+
+C4 | keys | touch | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  1 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Tab (touch, anchored) (7.4s)
+C4 | keys | touch | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  2 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=anchored › c4 r2 Escape, hover, then Shift+Tab (touch, anchored) (7.3s)
+C4 | keys | touch | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  3 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Tab (touch, open) (7.3s)
+C4 | keys | touch | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] folded | next: BODY tips[] folded | second: BODY tips[] folded | left+1.5s: BODY tips[] folded
+  ✓  4 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 touch seat=open › c4 r2 Escape, hover, then Shift+Tab (touch, open) (7.3s)
+C4 | keys | hover | anchored | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  5 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Tab (hover, anchored) (7.4s)
+C4 | keys | hover | anchored | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  6 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=anchored › c4 r2 Escape, hover, then Shift+Tab (hover, anchored) (7.3s)
+C4 | keys | hover | open | Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  7 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Tab (hover, open) (7.3s)
+C4 | keys | hover | open | Shift+Tab | escape: Expand dock ring in-dock tips[] folded | hover+1s: BODY tips[] open | next: View layers ring in-dock tips[View layers] open | second: BODY tips[] open | left+1.5s: BODY tips[] folded
+  ✓  8 [webkit] › tests-visual/zz-c4-1141.spec.ts:161:17 › c4 r2 hover seat=open › c4 r2 Escape, hover, then Shift+Tab (hover, open) (7.4s)
+
+  8 passed (1.0m)
+== done v1131 22:58:58
