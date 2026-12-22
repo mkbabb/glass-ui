@@ -1,0 +1,115 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== clean 13:44:44
+
+Running 6 tests using 1 worker
+
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✓  2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+DIAG545H seq-seats4 summary={"x":294,"y":46} hit=svg.[object SVGAnimatedString] persistent=false class=glass-dock horizontal shape-pill collapsed fit-content hover:false anyhover:false coarse:true
+DIAG545H seq-seats4 log -- hover | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3356 focusout | 3361 class expanded | 3362 pointerleave:mouse | 3362 pointerleave:mouse | 3362 pointerleave:mouse | 3362 pointerenter:mouse | 3362 pointerenter:mouse | 3362 pointerenter:mouse | 3362 mouseleave | 3362 mouseleave | 3362 mouseleave | 3362 mouseenter | 3362 mouseenter | 3362 mouseenter | 3767 class collapsed | 3767 pointerleave:mouse | 3767 pointerleave:mouse | 3767 pointerleave:mouse | 3767 pointerenter:mouse | 3767 pointerenter:mouse | 3767 pointerenter:mouse | 3767 mouseleave | 3767 mouseleave | 3767 mouseleave | 3767 mouseenter | 3767 mouseenter | 3767 mouseenter
+DIAG545H seq-seats4 before 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerdown:touch | 3 pointerup:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 focusin | 4 click:touch | 6 focusout | 11 class expanded,pinned | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1319 pointerenter:touch | 1319 pointerdown:touch | 1543 pointerup:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1950 focusin | 1960 class collapsed | 1960 focusout | 1960 focusin
+  ✓  3 [chromium-headless-new] › tests-visual/zz-diag-1141.spec.ts:190:9 › diag545h · seq-seats4 › diag545h · seq-seats4 (4.8s)
+  ✓  4 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✓  5 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+DIAG545H seq-seats4 summary={"x":294,"y":46} hit=svg.[object SVGAnimatedString] persistent=false class=glass-dock horizontal shape-pill collapsed fit-content hover:false anyhover:false coarse:true
+DIAG545H seq-seats4 log -- hover | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3350 focusout | 3354 class expanded | 3354 pointerleave:mouse | 3354 pointerleave:mouse | 3354 pointerleave:mouse | 3354 pointerenter:mouse | 3354 pointerenter:mouse | 3354 pointerenter:mouse | 3354 mouseleave | 3354 mouseleave | 3354 mouseleave | 3354 mouseenter | 3354 mouseenter | 3354 mouseenter | 3762 class collapsed | 3762 pointerleave:mouse | 3762 pointerleave:mouse | 3762 pointerleave:mouse | 3762 pointerenter:mouse | 3762 pointerenter:mouse | 3762 pointerenter:mouse | 3762 mouseleave | 3762 mouseleave | 3762 mouseleave | 3762 mouseenter | 3762 mouseenter | 3762 mouseenter
+DIAG545H seq-seats4 before 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerdown:touch | 4 pointerup:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 focusin | 5 click:touch | 7 focusout | 14 class expanded,pinned | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1322 pointerdown:touch | 1545 pointerup:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1948 focusin | 1957 class collapsed | 1957 focusout | 1957 focusin
+  ✓  6 [coarse-touch] › tests-visual/zz-diag-1141.spec.ts:190:9 › diag545h · seq-seats4 › diag545h · seq-seats4 (4.7s)
+
+  6 passed (31.0s)
+== plant p545 13:45:16
+
+Running 4 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.9s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock 
+
+    Error: the focus expanded the dock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),
+      587 |                 `the ${after} expanded the dock`,
+    > 588 |             ).toBe(true);
+          |               ^
+      589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:
+      590 |             // Escape left focus on the folded face, which the open hides, and this touch
+      591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:588:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: the hover expanded the dock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),
+      587 |                 `the ${after} expanded the dock`,
+    > 588 |             ).toBe(true);
+          |               ^
+      589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:
+      590 |             // Escape left focus on the folded face, which the open hides, and this touch
+      591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:588:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock 
+
+    Error: the focus expanded the dock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),
+      587 |                 `the ${after} expanded the dock`,
+    > 588 |             ).toBe(true);
+          |               ^
+      589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:
+      590 |             // Escape left focus on the folded face, which the open hides, and this touch
+      591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:588:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: the hover expanded the dock
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),
+      587 |                 `the ${after} expanded the dock`,
+    > 588 |             ).toBe(true);
+          |               ^
+      589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:
+      590 |             // Escape left focus on the folded face, which the open hides, and this touch
+      591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:588:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  4 failed
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+exit 1

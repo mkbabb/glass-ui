@@ -1,0 +1,3971 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c2.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-c2-1141.spec.ts",
+      "-g",
+      "a capture keeps a scrolled run|a resize keeps a run resting|after Escape a hover expands|a focus after a clickless touch press|after a clickless, cancel-less|c2a|c2b|c2c|c2d|c3a|c3b|c3c|c3d",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--project=chromium-headless-new-dark-reduce",
+      "--project=coarse-touch-dark-reduce",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/c2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c2-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c2-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic2/logs/cure.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.c2.config.ts --host localhost --port 5749 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c2-cure/",
+      "url": "http://localhost:5749",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:28.031Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-aac879a4cdac2377e1c0",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1644,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:30.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7e79c5ebd62f7bd967a1",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1289,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:31.856Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-3758dc6e509cdee32b06",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1718,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:33.149Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-739378c34f7ea02dd0c6",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1300,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:34.876Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-ccd11745431c56bb6915",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1701,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:08:36.180Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-b0d80187ca7bf058b0ae",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1637,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:42.845Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7a5db2a0d712ed2822c6",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1609,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:44.558Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-167a4510b8bf4fce824c",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1291,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:46.172Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-72712531a6eded83f31e",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1703,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:47.467Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-272aed2fb803026aeb26",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:49.175Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-daf1225b25cc1c1edb0a",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1698,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:50.489Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-475c5f431d82c74e5f39",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1657,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:57.178Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-3ac8c9b021477b8f0f48",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1625,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:58.919Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-b64a4abdeec10a52d20b",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1296,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:11:00.548Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-1d04d8039bc150106cc8",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1706,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:11:01.849Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-08901adc029254a90740",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:11:03.559Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-47c3ec8b5d354e0c13b9",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1721,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:11:04.873Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7a7d03b1dfb18c7c7b28",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1687,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:11.852Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-b295bf03baa02c25fecf",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1665,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:13.665Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-059c878c3bb5dd2b9a94",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1333,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:15.336Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7fe97bb05d18384c17c2",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1712,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:16.675Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-c0e0913e1cf07144180d",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1327,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:18.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-20d1caeffe602ed2185f",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1704,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:19.723Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-c7840c3807e6c1e2fa7f",
+          "file": "release-10-1-2.spec.ts",
+          "line": 574,
+          "column": 9
+        }
+      ]
+    },
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4736,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:37.897Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4749,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:52.203Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4749,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:06.611Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-e1980f47d706250f6e35",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:21.445Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-6a8db273223452b2afce",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4741,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:42.637Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4752,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:56.957Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4752,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:11.366Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-cc58085eb81dcf01a270",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4743,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:26.192Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-016e8867e3637b439823",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · a touch press with no tap, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 585,
+          "column": 6,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1664,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:47.382Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-09aa5a4c13253a1b5272",
+              "file": "release-10-1-3.spec.ts",
+              "line": 587,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1663,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:01.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-8d021b44ac4a91ddcdfb",
+              "file": "release-10-1-3.spec.ts",
+              "line": 587,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1682,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:16.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-debad7d349535100c6ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 587,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1681,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:30.940Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-bb4721e7960f3ac9256b",
+              "file": "release-10-1-3.spec.ts",
+              "line": 587,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 610,
+          "column": 6,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4104,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:49.050Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-a0b901f5445b7ee82843",
+              "file": "release-10-1-3.spec.ts",
+              "line": 612,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4119,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:03.384Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-727d4e29d52fa47dedb5",
+              "file": "release-10-1-3.spec.ts",
+              "line": 612,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4114,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:17.810Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-d5179e2b39c5f925f7b0",
+              "file": "release-10-1-3.spec.ts",
+              "line": 612,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4149,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:32.630Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-87e13d9d430e97200dea",
+              "file": "release-10-1-3.spec.ts",
+              "line": 612,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-c2-1141.spec.ts",
+      "file": "zz-c2-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "c3b · at its end, seat 19 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2121,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B chromium-headless-new seat19 | before {\"offset\":586,\"max\":586,\"centred\":16,\"off\":19,\"w2\":40,\"lastCut\":-4} | after {\"offset\":605,\"max\":626,\"centred\":16,\"off\":0,\"w2\":40,\"lastCut\":17} | frames 605 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:31.839Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-7ce8054a3e208db14b20",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3b · at its end, seat 17 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2141,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B chromium-headless-new seat17 | before {\"offset\":586,\"max\":586,\"centred\":16,\"off\":19,\"w2\":40,\"lastCut\":-4} | after {\"offset\":605,\"max\":626,\"centred\":16,\"off\":0,\"w2\":40,\"lastCut\":17} | frames 605 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:33.964Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-392b74c07e88b715232f",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the port changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2189,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C chromium-headless-new port | before {\"offset\":173,\"max\":682,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":505} | after {\"offset\":158,\"max\":652,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":490}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:36.108Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-9f1214d44461db722677",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the seat changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2180,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C chromium-headless-new seat | before {\"offset\":173,\"max\":682,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":505} | after {\"offset\":213,\"max\":722,\"centred\":7,\"off\":0,\"w2\":80,\"lastCut\":505}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:38.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-3f123177079cf9652338",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3d · seat 2 eases wider under an interior rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2110,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3D chromium-headless-new | before {\"offset\":317,\"max\":586,\"centred\":10,\"off\":0,\"w2\":40,\"lastCut\":265} | after {\"offset\":357,\"max\":626,\"centred\":10,\"off\":0,\"w2\":80,\"lastCut\":265} | frames 357 | kept true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:09:40.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-2ab5ef4b67682006ad43",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "c3b · at its end, seat 19 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2121,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B coarse-touch seat19 | before {\"offset\":666,\"max\":666,\"centred\":16,\"off\":5,\"w2\":44,\"lastCut\":-4} | after {\"offset\":671,\"max\":702,\"centred\":16,\"off\":0,\"w2\":44,\"lastCut\":27} | frames 671 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:46.175Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-e2dd03c4c7fc4b54cb83",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3b · at its end, seat 17 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2119,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B coarse-touch seat17 | before {\"offset\":666,\"max\":666,\"centred\":16,\"off\":5,\"w2\":44,\"lastCut\":-4} | after {\"offset\":671,\"max\":702,\"centred\":16,\"off\":0,\"w2\":44,\"lastCut\":27} | frames 671 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:48.300Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-847ed20837e341cd3b21",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the port changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2177,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C coarse-touch port | before {\"offset\":151,\"max\":770,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":615} | after {\"offset\":136,\"max\":740,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":600}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:50.423Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-ad784ef45ed3fb2dc605",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the seat changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2181,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C coarse-touch seat | before {\"offset\":151,\"max\":770,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":615} | after {\"offset\":187,\"max\":806,\"centred\":6,\"off\":0,\"w2\":80,\"lastCut\":615}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:52.603Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-3cf692e11860125c14e7",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3d · seat 2 eases wider under an interior rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2123,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3D coarse-touch | before {\"offset\":307,\"max\":666,\"centred\":9,\"off\":0,\"w2\":44,\"lastCut\":355} | after {\"offset\":343,\"max\":702,\"centred\":9,\"off\":0,\"w2\":80,\"lastCut\":355} | frames 343 | kept true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:10:54.788Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-4707888522e2a51f590f",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "c3b · at its end, seat 19 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2146,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B chromium-headless-new-dark-reduce seat19 | before {\"offset\":586,\"max\":586,\"centred\":16,\"off\":19,\"w2\":40,\"lastCut\":-4} | after {\"offset\":605,\"max\":626,\"centred\":16,\"off\":0,\"w2\":40,\"lastCut\":17} | frames 605 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:00.732Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-912f08bf265325e560ea",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3b · at its end, seat 17 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2118,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B chromium-headless-new-dark-reduce seat17 | before {\"offset\":586,\"max\":586,\"centred\":16,\"off\":19,\"w2\":40,\"lastCut\":-4} | after {\"offset\":605,\"max\":626,\"centred\":16,\"off\":0,\"w2\":40,\"lastCut\":17} | frames 605 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:02.882Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-3a972053aa991dff01f7",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the port changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2179,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C chromium-headless-new-dark-reduce port | before {\"offset\":173,\"max\":682,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":505} | after {\"offset\":158,\"max\":652,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":490}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:05.005Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-bd7633ef9d52a9d32d5b",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the seat changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2190,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C chromium-headless-new-dark-reduce seat | before {\"offset\":173,\"max\":682,\"centred\":7,\"off\":0,\"w2\":40,\"lastCut\":505} | after {\"offset\":213,\"max\":722,\"centred\":7,\"off\":0,\"w2\":80,\"lastCut\":505}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:07.187Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-ca176c41b403dd3f93d1",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3d · seat 2 eases wider under an interior rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2126,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3D chromium-headless-new-dark-reduce | before {\"offset\":317,\"max\":586,\"centred\":10,\"off\":0,\"w2\":40,\"lastCut\":265} | after {\"offset\":357,\"max\":626,\"centred\":10,\"off\":0,\"w2\":80,\"lastCut\":265} | frames 357 | kept true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:12:09.380Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-0cf136ed2ddb68d8580c",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 271,
+          "column": 1
+        },
+        {
+          "title": "c3b · at its end, seat 19 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2131,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B coarse-touch-dark-reduce seat19 | before {\"offset\":666,\"max\":666,\"centred\":16,\"off\":5,\"w2\":44,\"lastCut\":-4} | after {\"offset\":671,\"max\":702,\"centred\":16,\"off\":0,\"w2\":44,\"lastCut\":27} | frames 671 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:13:15.656Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-9bbab3f2d4231996de13",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3b · at its end, seat 17 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2119,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3B coarse-touch-dark-reduce seat17 | before {\"offset\":666,\"max\":666,\"centred\":16,\"off\":5,\"w2\":44,\"lastCut\":-4} | after {\"offset\":671,\"max\":702,\"centred\":16,\"off\":0,\"w2\":44,\"lastCut\":27} | frames 671 | atEnd false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:13:17.790Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-f4827957e9b0924b8943",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 238,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the port changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2194,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C coarse-touch-dark-reduce port | before {\"offset\":151,\"max\":770,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":615} | after {\"offset\":136,\"max\":740,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":600}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:13:19.912Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-a4e2111a172f78a516f8",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3c · page scrolled off its current seat, then the seat changes",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2188,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3C coarse-touch-dark-reduce seat | before {\"offset\":151,\"max\":770,\"centred\":6,\"off\":0,\"w2\":44,\"lastCut\":615} | after {\"offset\":187,\"max\":806,\"centred\":6,\"off\":0,\"w2\":80,\"lastCut\":615}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:13:22.110Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-faa674501aed63301ca4",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 256,
+          "column": 5
+        },
+        {
+          "title": "c3d · seat 2 eases wider under an interior rest",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch-dark-reduce",
+              "projectName": "coarse-touch-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2126,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3D coarse-touch-dark-reduce | before {\"offset\":307,\"max\":666,\"centred\":9,\"off\":0,\"w2\":44,\"lastCut\":355} | after {\"offset\":343,\"max\":702,\"centred\":9,\"off\":0,\"w2\":80,\"lastCut\":355} | frames 343 | kept true\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T23:13:24.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "84d32bd022d69a6049b7-ef1198b4f5c8ae1d9382",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 271,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "c2a · escape, hover, leave · mouse",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 58,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c2a · escape, hover, leave (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5639,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A chromium-headless-new mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:53.163Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-456898b0190e6beb74a8",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5638,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A coarse-touch mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:07.514Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-25935e200f750bf36b05",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5648,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A chromium-headless-new-dark-reduce mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:21.936Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-048a71d5d7ca71441b47",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5669,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A coarse-touch-dark-reduce mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:36.791Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-577afa379f572f55ccc1",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c2a · escape, hover, leave · touch",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 58,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c2a · escape, hover, leave (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5653,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A chromium-headless-new touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:08:58.806Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-28b1a9c33a133267706d",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5645,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A coarse-touch touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:13.157Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-88e059e60bfcb98515bf",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5646,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A chromium-headless-new-dark-reduce touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:27.588Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-08aadd8c917dffe1a791",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            },
+            {
+              "title": "c2a · escape, hover, leave (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5654,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2A coarse-touch-dark-reduce touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | leave+1500 {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:42.464Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-9cc823530a75a11190c9",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 60,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c2b · escape, then press the face · mouse",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 79,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c2b · escape, then press the face (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4407,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B chromium-headless-new mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:04.464Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-1f85df6a0ec219706822",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4417,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B coarse-touch mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:18.807Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-b38f7219a5d0e30bf076",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4431,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B chromium-headless-new-dark-reduce mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:33.237Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-3bf4f3b11e1547e66dab",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (mouse)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4428,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B coarse-touch-dark-reduce mouse | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:48.122Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-5a8fb0106a0f601e92b3",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c2b · escape, then press the face · touch",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 79,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c2b · escape, then press the face (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4390,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B chromium-headless-new touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:08.875Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-33a01abc6d789f7ddb80",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4404,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B coarse-touch touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:23.227Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-8cda493ddf47bbebf375",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4421,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B chromium-headless-new-dark-reduce touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:37.672Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-a0eec4648c82114f22d5",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            },
+            {
+              "title": "c2b · escape, then press the face (touch)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4406,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2B coarse-touch-dark-reduce touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | press+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:52.554Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-c21967d60715b14b533f",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 81,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c2c · far stop, escape, hover",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 97,
+          "column": 6,
+          "specs": [
+            {
+              "title": "c2c · far stop, escape, hover",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5053,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2C chromium-headless-new | arrowed {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":366,\"media\":\"hover:true dark:false reduce:false\"} | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":366,\"media\":\"hover:true dark:false reduce:false\"} | offsets 0,1,12,28,50,73,99,124,149,173,196,217,234,254,271,285,295,308,318,326,334,340,345,349,353,356,358,360,362,363,364,365,366\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:13.270Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-ee2e356fdc4fc3611898",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 99,
+              "column": 5
+            },
+            {
+              "title": "c2c · far stop, escape, hover",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5053,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2C coarse-touch | arrowed {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":422,\"media\":\"hover:false dark:false reduce:false\"} | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":422,\"media\":\"hover:false dark:false reduce:false\"} | offsets 0,2,13,31,55,82,111,141,170,195,225,249,269,293,309,327,340,355,366,376,384,391,397,402,407,410,413,415,417,419,420,421,422\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:27.636Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-60a4fa846f563dc8908c",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 99,
+              "column": 5
+            },
+            {
+              "title": "c2c · far stop, escape, hover",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5069,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2C chromium-headless-new-dark-reduce | arrowed {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":366,\"media\":\"hover:true dark:true reduce:true\"} | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":366,\"media\":\"hover:true dark:true reduce:true\"} | offsets 0,5,25,48,73,100,128,156,185,214,243,271,297,322,344,364,366\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:42.097Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-19eac62994457e69ba3a",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 99,
+              "column": 5
+            },
+            {
+              "title": "c2c · far stop, escape, hover",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5077,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2C coarse-touch-dark-reduce | arrowed {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":422,\"media\":\"hover:false dark:true reduce:true\"} | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | hover+1000 {\"posture\":\"expanded\",\"active\":\"Seat 8\",\"visible\":true,\"inRun\":true,\"offset\":422,\"media\":\"hover:false dark:true reduce:true\"} | offsets 0,9,32,58,89,120,147,187,219,252,285,317,342,376,401,422\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:12:56.964Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-ca07ba38d981b164be50",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 99,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "c2d · current seat, escape, Enter",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 140,
+          "column": 6,
+          "specs": [
+            {
+              "title": "c2d · current seat, escape, Enter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5008,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2D chromium-headless-new | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"} | enter+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:18.327Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-70a376956952bfe76c45",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 142,
+              "column": 5
+            },
+            {
+              "title": "c2d · current seat, escape, Enter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5006,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2D coarse-touch | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"} | enter+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:32.693Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-1ee518dcd497f1888350",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 142,
+              "column": 5
+            },
+            {
+              "title": "c2d · current seat, escape, Enter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5015,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2D chromium-headless-new-dark-reduce | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"} | enter+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:true dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:47.170Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-46b35c60a9e4016062a8",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 142,
+              "column": 5
+            },
+            {
+              "title": "c2d · current seat, escape, Enter",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5039,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C2D coarse-touch-dark-reduce | escape {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"visible\":true,\"inRun\":false,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"} | enter+1300 {\"posture\":\"expanded\",\"active\":\"View layers\",\"visible\":true,\"inRun\":true,\"offset\":0,\"media\":\"hover:false dark:true reduce:true\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:13:02.045Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-cf271984169c638dd087",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 142,
+              "column": 5
+            }
+          ]
+        },
+        {
+          "title": "c3a · seats 45px · dpr 1",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 221,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3a · fractional seats 45px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2113,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new w45 dpr1 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:23.340Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-2091d5ecb25af744a574",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2125,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch w45 dpr1 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:37.702Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-6c837717447bb6fb4b1a",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2138,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new-dark-reduce w45 dpr1 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:52.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-9cf957c233ec1528f8a8",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2139,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch-dark-reduce w45 dpr1 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:13:07.088Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-02608078470cbc2f6d97",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c3a · seats 44.3px · dpr 1",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 221,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2122,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new w44.3 dpr1 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:25.457Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-bf6359f2f206baf8a058",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2106,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch w44.3 dpr1 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:39.831Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-8c44419e2a881b25d684",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2131,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new-dark-reduce w44.3 dpr1 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:54.331Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-1f984d782bb8f010d7ca",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 1",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2147,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch-dark-reduce w44.3 dpr1 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:13:09.230Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-3986ab0479abff2abf1e",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c3a · seats 45px · dpr 2",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 221,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3a · fractional seats 45px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2119,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new w45 dpr2 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:27.582Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-15cfc5afde9a7cbb94e2",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2107,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch w45 dpr2 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:41.940Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-2f49b6efc91c2ca0e566",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2129,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new-dark-reduce w45 dpr2 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:56.465Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-073b0044430d924ec3b1",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 45px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2138,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch-dark-reduce w45 dpr2 | before {\"offset\":317,\"max\":686,\"centred\":9,\"off\":0.5,\"w2\":45,\"lastCut\":365} | after {\"offset\":352,\"max\":721,\"centred\":9,\"off\":0.5,\"w2\":80,\"lastCut\":365} | frames 352 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:13:11.380Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-41a4c76d3d8c477e7e38",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c3a · seats 44.3px · dpr 2",
+          "file": "zz-c2-1141.spec.ts",
+          "line": 221,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2131,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new w44.3 dpr2 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:09:29.704Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-96d4605daf710a484aa8",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2119,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch w44.3 dpr2 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:10:44.051Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-6e0c782c98eb95b3285b",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2129,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A chromium-headless-new-dark-reduce w44.3 dpr2 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:11:58.599Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-7ae24838af294ba543e8",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            },
+            {
+              "title": "c3a · fractional seats 44.3px at dpr 2",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2131,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3A coarse-touch-dark-reduce w44.3 dpr2 | before {\"offset\":310,\"max\":672,\"centred\":9,\"off\":0.18,\"w2\":44.3,\"lastCut\":357.94} | after {\"offset\":346,\"max\":708,\"centred\":9,\"off\":0.48,\"w2\":80,\"lastCut\":357.64} | frames 346 | kept true\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T23:13:13.521Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "84d32bd022d69a6049b7-c1837964d889004b911f",
+              "file": "zz-c2-1141.spec.ts",
+              "line": 223,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T23:08:26.474Z",
+    "duration": 299995.85400000005,
+    "expected": 100,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

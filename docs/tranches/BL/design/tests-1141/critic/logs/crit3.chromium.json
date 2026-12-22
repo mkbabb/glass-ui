@@ -1,0 +1,365 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/critic.config.ts",
+      "tests-visual/zz-critic-1141.spec.ts",
+      "-g",
+      "crit3",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/critic.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic/logs/crit3.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5743 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/",
+      "url": "http://localhost:5743",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-critic-1141.spec.ts",
+      "file": "zz-critic-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "crit3 · D-1 hover sequence · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 143,
+          "column": 10,
+          "specs": [
+            {
+              "title": "crit3 · swipe, Escape, hover (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4871,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 chromium-headless-new as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"collapsed\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:59:44.583Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-1d15a27af3b15313ff94",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            },
+            {
+              "title": "crit3 · swipe, Escape, hover (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4781,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 coarse-touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"collapsed\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:59:54.581Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-eaead14c4e2105881b60",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "crit3 · D-1 hover sequence · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 143,
+          "column": 10,
+          "specs": [
+            {
+              "title": "crit3 · swipe, Escape, hover (blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4768,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 chromium-headless-new blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:59:49.541Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-114fc41e70f500db2892",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            },
+            {
+              "title": "crit3 · swipe, Escape, hover (blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4777,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 coarse-touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:59:59.440Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-1e6efe30bd8d2315905f",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:59:42.907Z",
+    "duration": 21353.302,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

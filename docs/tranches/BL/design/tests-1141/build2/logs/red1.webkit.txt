@@ -1,0 +1,235 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== webkit 2287 red1 15:20:35 on 31266cd row 1
+
+Running 38 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓   6 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓   7 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓   8 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (2.0s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓   9 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  10 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":597,"max":626,"centred":15,"off":0} | frames 597,597,597,597,597,597,597,597,597,597,597,597 | kept false original true
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":309,"max":722,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":165,"max":722,"centred":6,"off":0} | frames 165,165,165,165,165,165,165,165,165,165,165,165 | kept false original false
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1464,"max":1496,"centred":44,"off":0} | frames 1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464 | kept false original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":312,"max":1592,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":120,"max":1592,"centred":16,"off":0} | frames 120,120,120,120,120,120,120,120,120,120,120,120 | kept false original false
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✘  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✘  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  -  22 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  23 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  25 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  26 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  27 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  28 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  29 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  30 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  31 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":309,"max":722,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  32 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":165,"max":722,"centred":6,"off":0} | frames 165,165,165,165,165,165,165,165,165,165,165,165 | kept false original false
+  ✓  33 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.8s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  34 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.9s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1464,"max":1496,"centred":44,"off":0} | frames 1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464 | kept false original true
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":312,"max":1592,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":120,"max":1592,"centred":16,"off":0} | frames 120,120,120,120,120,120,120,120,120,120,120,120 | kept false original false
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.8s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  3) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit-dark-reduce/error-context.md
+
+  4) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit-dark-reduce/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+  4 skipped
+  30 passed (1.4m)
+exit 1
+== webkit 2370 red1 15:22:01 on 31266cd row 1
+
+Running 38 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.9s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓   6 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓   7 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓   8 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓   9 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  10 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.7s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.7s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.6s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✓  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -  22 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  23 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  25 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  26 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  27 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (2.0s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  28 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (2.0s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  29 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  30 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  31 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  32 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  33 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  34 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+
+  4 skipped
+  34 passed (1.4m)
+== done 15:23:23

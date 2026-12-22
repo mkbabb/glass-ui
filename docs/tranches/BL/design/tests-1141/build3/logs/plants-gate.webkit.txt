@@ -1,0 +1,1207 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== plant p2a-visible-not-keyed:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p2a-visible-not-keyed 20:11:01 on de66441 the cure at 4332dc8
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.8s)
+  ✘  2 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.8s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it 
+
+    Error: focus stayed out of the run
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      661 |                 await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      662 |                 "focus stayed out of the run",
+    > 663 |             ).toBe(false);
+          |               ^
+      664 |         });
+      665 |     }
+      666 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-3.spec.ts:663:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-7509f--and-moves-no-focus-into-it-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it 
+
+    Error: focus stayed out of the run
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: false
+    Received: true
+
+      661 |                 await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      662 |                 "focus stayed out of the run",
+    > 663 |             ).toBe(false);
+          |               ^
+      664 |         });
+      665 |     }
+      666 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-3.spec.ts:663:15
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5d6a--and-moves-no-focus-into-it-webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it 
+exit 1
+== done p2a-visible-not-keyed 20:11:14
+== src clean after p2a-visible-not-keyed
+== plant p2b-no-stop-reread:  1 file changed, 1 deletion(-)
+== webkit 2287 p2b-no-stop-reread 20:11:14 on de66441 the cure at 4332dc8
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.6s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens 
+
+    Error: the run kept its offset after the open (0, 11, 36, 64, 97, 140, 174, 207, 238, 266, 289, 315, 332, 349, 365, 375, 387, 394, 400, 406, 411, 413, 416, 418, 420, 421, 422)
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    422
+
+      710 |             Math.max(...offsets) - Math.min(...offsets),
+      711 |             `the run kept its offset after the open (${[...new Set(offsets.map(Math.round))].join(", ")})`,
+    > 712 |         ).toBeLessThanOrEqual(1);
+          |           ^
+      713 |         expect(
+      714 |             await run.evaluate((el) => {
+      715 |                 const at = document.activeElement;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-3.spec.ts:712:11
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-768b6--takes-focus-where-it-opens-webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens 
+exit 1
+== done p2b-no-stop-reread 20:11:22
+== src clean after p2b-no-stop-reread
+== plant p2c-drop-reads-as-leave:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p2c-drop-reads-as-leave 20:11:22 on de66441 the cure at 4332dc8
+
+Running 3 tests using 1 worker
+
+  -  1 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  2 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  3 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+
+  2 skipped
+  1 passed (6.7s)
+== done p2c-drop-reads-as-leave 20:11:29
+== src clean after p2c-drop-reads-as-leave
+== plant p2d-no-hand-off:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p2d-no-hand-off 20:11:29 on de66441 the cure at 4332dc8
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.5s)
+  ✘  2 [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.6s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the run took focus
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+    > 634 |         ).toBe(true);
+          |           ^
+      635 |     });
+      636 |
+      637 |     // A press on the folded face after Escape is the pointer's: it opens the dock and
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-3.spec.ts:634:11
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens 
+
+    Error: the run took focus on a seat it shows
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      720 |             }),
+      721 |             "the run took focus on a seat it shows",
+    > 722 |         ).toBe(true);
+          |           ^
+      723 |     });
+      724 | });
+      725 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-3.spec.ts:722:11
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-768b6--takes-focus-where-it-opens-webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens 
+exit 1
+== done p2d-no-hand-off 20:11:42
+== src clean after p2d-no-hand-off
+== plant p3a-half-pixel:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p3a-half-pixel 20:11:42 on de66441 the cure at 4332dc8
+
+Running 3 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓  3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+  2 passed (8.2s)
+exit 1
+== done p3a-half-pixel 20:11:51
+== src clean after p3a-half-pixel
+== plant p3b-end-first-seat:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p3b-end-first-seat 20:11:51 on 028fcc7 the two-resize witness narrows seat 2 again
+
+Running 2 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.2s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+exit 1
+== done p3b-end-first-seat 20:11:58
+== src clean after p3b-end-first-seat
+== plant p3c-current-seat-watch:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p3c-current-seat-watch 20:11:59 on 028fcc7 the two-resize witness narrows seat 2 again
+
+Running 11 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.9s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+
+  11 passed (23.0s)
+== done p3c-current-seat-watch 20:12:22
+== src clean after p3c-current-seat-watch
+== plant p3d-own-scroll-is-travel:  1 file changed, 1 insertion(+), 2 deletions(-)
+== webkit 2287 p3d-own-scroll-is-travel 20:12:22 on 028fcc7 the two-resize witness narrows seat 2 again
+
+Running 3 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+B3L webkit 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  2 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.8s)
+B3L webkit 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  3 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.7s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) 
+
+    Error: after the second resize
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 11
+
+      664 |     await page.waitForTimeout(200);
+      665 |     const after = await restOf(page);
+    > 666 |     expect(after.centred, "after the second resize").toBe(before.centred);
+          |                                                      ^
+      667 |     expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      668 | });
+      669 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:666:54
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-9e482-o-resizes-a-beat-apart-390--webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) 
+  2 passed (9.9s)
+exit 1
+== done p3d-own-scroll-is-travel 20:12:32
+== src clean after p3d-own-scroll-is-travel
+== plant p3e-hidden-seat-kept:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p3e-hidden-seat-kept 20:12:32 on 028fcc7 the two-resize witness narrows seat 2 again
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.2s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) 
+
+    Error: after the seat was hidden
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 317
+    Received: 0
+
+      680 |     await page.waitForTimeout(200);
+      681 |     const after = await restOf(page);
+    > 682 |     expect(after.offset, "after the seat was hidden").toBe(before.offset);
+          |                                                       ^
+      683 |     expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      684 | });
+      685 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:682:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-337a5--it-rests-on-is-hidden-390--webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) 
+exit 1
+== done p3e-hidden-seat-kept 20:12:37
+== src clean after p3e-hidden-seat-kept
+== plant p3f-no-resnap:  1 file changed, 1 insertion(+), 1 deletion(-)
+== webkit 2287 p3f-no-resnap 20:12:37 on 028fcc7 the two-resize witness narrows seat 2 again
+
+Running 11 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.9s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✘   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.2s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✘   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-plant/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  7 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+  4 passed (26.2s)
+exit 1
+== done p3f-no-resnap 20:13:04
+== src clean after p3f-no-resnap
+== webkit 2287 gate 20:13:04 on deb9a60 cure.patch, round 3, final
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/feedback/alert.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-gate/demo/stories/motion/scroll.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 36 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.9s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  -  12 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  13 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  14 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  15 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+  ✓  16 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.6s)
+  ✓  17 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.6s)
+  ✓  18 [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.4s)
+  ✓  19 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  22 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓  23 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  -  30 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+  ✓  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.6s)
+  ✓  35 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.6s)
+  ✓  36 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.4s)
+
+  4 skipped
+  32 passed (1.4m)
+== webkit 2370 gate 20:14:31 on deb9a60 cure.patch, round 3, final
+
+Running 36 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  ✓   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.9s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.9s)
+  -  12 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  13 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  14 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  15 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.2s)
+  ✓  16 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.5s)
+  ✓  17 [webkit] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.5s)
+  ✓  18 [webkit] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.4s)
+  ✓  19 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  22 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓  23 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✓  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.9s)
+  ✓  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.9s)
+  -  30 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+  ✓  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.5s)
+  ✓  35 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.5s)
+  ✓  36 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.4s)
+
+  4 skipped
+  32 passed (1.4m)
+== done gate 20:15:55
+== webkit-phone 2287 r4gate 20:15:55 on deb9a60 cure.patch, round 3, final
+
+Running 7 tests using 1 worker
+
+  ✓  1 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (2.2s)
+  ✓  2 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (2.0s)
+  ✓  3 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch (1.5s)
+  ✓  4 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (2.0s)
+  ✓  5 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (2.0s)
+  ✓  6 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch (1.4s)
+  ✓  7 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate (2.6s)
+
+  7 passed (15.6s)
+== webkit-phone 2370 r4gate 20:16:11 on deb9a60 cure.patch, round 3, final
+
+Running 7 tests using 1 worker
+
+  ✓  1 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (2.1s)
+  ✓  2 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (1.9s)
+  ✓  3 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch (1.4s)
+  ✓  4 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (1.9s)
+  ✓  5 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (1.9s)
+  ✓  6 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch (1.4s)
+  ✓  7 [webkit-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate (2.6s)
+
+  7 passed (15.3s)
+== done r4gate 20:16:27
+== webkit 2287 base2 20:16:27 on 231a1ad the two-resize witness narrows seat 2 again
+
+Running 26 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.9s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✘   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✘   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.1s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.1s)
+  ✘   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✘   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.2s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+B3L webkit 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":349,"max":666,"centred":9,"off":0,"w2":80,"lastCut":313} | frames 309 | 349 | kept false
+  ✓  12 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.7s)
+B3L webkit 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 309 | 317 | kept true
+  ✓  13 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.7s)
+  ✘  14 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✘  15 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (2.0s)
+  ✘  16 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✘  17 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✘  18 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.2s)
+  ✘  19 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.1s)
+  ✘  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.8s)
+  ✘  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.2s)
+  ✘  22 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+  ✓  23 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+B3L webkit-dark-reduce 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":349,"max":666,"centred":9,"off":0,"w2":80,"lastCut":313} | frames 309 | 349 | kept false
+  ✓  25 [webkit-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.7s)
+B3L webkit-dark-reduce 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 309 | 317 | kept true
+  ✓  26 [webkit-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.7s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit/error-context.md
+
+  8) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  9) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  10) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit-dark-reduce/error-context.md
+
+  11) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit-dark-reduce/error-context.md
+
+  12) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit-dark-reduce/error-context.md
+
+  13) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit-dark-reduce/error-context.md
+
+  14) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit-dark-reduce/error-context.md
+
+  15) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit-dark-reduce/error-context.md
+
+  16) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit-dark-reduce/error-context.md
+
+  17) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit-dark-reduce/error-context.md
+
+  18) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit-dark-reduce/error-context.md
+
+  18 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+  8 passed (1.1m)
+exit 1
+== webkit 2370 base2 20:17:32 on 231a1ad the two-resize witness narrows seat 2 again
+
+Running 26 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.0s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.0s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+B3L webkit 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  12 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.6s)
+B3L webkit 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  13 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.7s)
+  ✓  14 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓  15 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓  16 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  17 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓  18 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✘  19 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓  20 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✓  21 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✘  22 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  23 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.1s)
+  ✓  24 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+B3L webkit-dark-reduce 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  25 [webkit-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.6s)
+B3L webkit-dark-reduce 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  26 [webkit-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.6s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  3) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit-dark-reduce/error-context.md
+
+  4) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit-dark-reduce/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+  22 passed (55.8s)
+exit 1
+== done base2 20:18:28
+== webkit 2287 cure-b3l 20:18:28 on 47f3b7e round 3: the two-resize witness narrows seat 2 again
+
+Running 2 tests using 1 worker
+
+B3L webkit 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  1 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (3.0s)
+B3L webkit 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  2 [webkit] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.7s)
+
+  2 passed (7.5s)
+== done cure-b3l 20:18:36

@@ -1,0 +1,274 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index c5e984b..e76ab06 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -34,11 +34,15 @@
+ // centre.
+ //
+ // THE CURRENT SEAT HOLDS THE CENTRE while the run's geometry changes under it: a resize or
+-// a rotation, the run starting to scroll, seats added or taken away, the open seat's
+-// length easing. Each is read where the measure writes the run's reading
+-// (dockMorphMeasure.ts) or where the current seat's box changes, and the offset is written
+-// at once, before the frame paints: the seat stays where the eye is, and nothing travels.
+-// A run the reader has swiped or wheeled away from its current seat keeps its offset.
++// a rotation, the run starting to scroll, seats added or taken away, a seat's length
++// changing or easing. Each is read where the measure writes the run's reading
++// (dockMorphMeasure.ts) or where the run's or a seat's box changes, and the offset is
++// written at once, before the frame paints: the seat stays where the eye is, and nothing
++// travels. A run that rests on a seat other than its current one, or has no current seat,
++// holds the seat it rests on the same way. An engine re-snaps a `mandatory` port after a
++// layout change, and not every engine keeps the seat: one keeps the rest's place among the
++// run's distinct snap positions, and the first seats, which cannot be centred, share one,
++// so a seat near the start that changed length moved the whole run by a seat in one frame.
+ 
+ import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
+ 
+@@ -483,7 +487,45 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         settleTimer = window.setTimeout(settle, 120);
+     }
+ 
++    /**
++     * THE SEAT THE RUN RESTS ON, read for the hold once its travel has been still for a
++     * beat: the seat whose snap position the run rests at (at an end, where several seats
++     * share one, the first of them), and that position. A scroll is travel, and the seat is
++     * read again once the run is still, except two: the hold's own write, and the engine's
++     * re-snap after a layout change, which can reach the run before the hold does and is
++     * known by the seat's position having moved under the run.
++     */
++    let resting: HTMLElement | null = null;
++    let restAt = 0;
++    let restTimer = 0;
++    let heldAt: number | null = null;
++
++    function readRest(): void {
++        const run = runEl.value;
++        if (!run || !open || holding() || settling || glideSeat || !isPort(run)) return;
++        const seat = nearestSeat(run);
++        const at = seat ? centreFor(run, seat) : NaN;
++        if (seat && Math.abs(at - scrollPos(run)) < 0.5) {
++            resting = seat;
++            restAt = at;
++        }
++    }
++
++    function restSoon(): void {
++        resting = null;
++        window.clearTimeout(restTimer);
++        restTimer = window.setTimeout(readRest, 120);
++    }
++
+     function onScroll(): void {
++        const run = runEl.value;
++        const own = !!run && heldAt !== null && Math.abs(scrollPos(run) - heldAt) < 0.5;
++        heldAt = null;
++        if (!own) {
++            const resnap =
++                !!run && !!resting?.isConnected && Math.abs(centreFor(run, resting) - restAt) >= 0.5;
++            if (!(resnap && hold())) restSoon();
++        }
+         if (settling && !holding()) settleSoon();
+     }
+ 
+@@ -580,19 +622,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     }
+ 
+     /**
+-     * THE HOLD. The run's geometry changed under a resting run: the current seat comes back
+-     * to the centre at once. Not while a glide, a finger or a settle owns the run, not for a
+-     * run the reader moved away from its current seat, and not for a run with no current
+-     * seat, whose offset the platform keeps.
++     * THE HOLD. The run's geometry changed under a resting run: the seat it rests on comes
++     * back to the centre at once. Until the run has rested since it last travelled, that is
++     * its current seat, unless the reader moved the run away from it. Not while a glide, a
++     * finger or a settle owns the run. True when it held.
+      */
+-    function hold(): void {
++    function hold(): boolean {
+         const run = runEl.value;
+-        if (!run || !open || holding() || settling || glideSeat || strayed) return;
+-        if (!isPort(run)) return;
+-        const seat = currentSeatOf(run);
+-        if (!seat) return;
++        if (!run || !open || holding() || settling || glideSeat) return false;
++        if (!isPort(run)) return false;
++        const seat = resting?.isConnected ? resting : strayed ? null : currentSeatOf(run);
++        if (!seat) return false;
+         const to = centreFor(run, seat);
+-        if (Math.abs(to - scrollPos(run)) >= 0.5) writeScroll(run, to);
++        if (seat === resting) restAt = to;
++        if (Math.abs(to - scrollPos(run)) >= 0.5) {
++            heldAt = to;
++            writeScroll(run, to);
++        }
++        return true;
+     }
+ 
+     /**
+@@ -630,11 +677,14 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             const held = glideSeat !== null || settling;
+             settling = false;
+             window.clearTimeout(settleTimer);
++            window.clearTimeout(restTimer);
++            resting = null;
+             stopGlide(!held);
+             return;
+         }
+         holdSnap(run, false);
+         centreCurrent(shown, true);
++        restSoon();
+     }
+ 
+     /** A hand on the run takes it over: a running glide stops where it is, with the snap
+@@ -886,21 +936,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     let firstFrame = 0;
+     let sizes: ResizeObserver | null = null;
+     let sized = false;
+-    /** The seat `sizes` observes besides the run: the current seat, whose length eases. */
+-    let watched: HTMLElement | null = null;
++    /** What `sizes` observes besides the run: its seats, and the current seat wherever it
++     *  stands. A seat that changes length moves every seat after it. */
++    let watched: HTMLElement[] = [];
+     let geometry: MutationObserver | null = null;
+     /** The run's reading the measure last wrote on the root, and its fit flag. */
+     let reading = "";
+ 
+-    function watchCurrent(run: HTMLElement): void {
+-        const seat = currentSeatOf(run);
+-        if (!sizes || seat === watched) return;
+-        if (watched) sizes.unobserve(watched);
+-        watched = seat;
+-        if (seat) sizes.observe(seat);
++    function watchSeats(run: HTMLElement): void {
++        if (!sizes) return;
++        const current = currentSeatOf(run);
++        const seats = seatsOf(run);
++        if (current && !seats.includes(current)) seats.push(current);
++        for (const el of watched) if (!seats.includes(el)) sizes.unobserve(el);
++        for (const el of seats) if (!watched.includes(el)) sizes.observe(el);
++        watched = seats;
+     }
+ 
+-    /** The measure wrote the run's reading or flipped its fit flag: hold the current seat. */
++    /** The measure wrote the run's reading or flipped its fit flag: the hold. */
+     function onGeometry(): void {
+         const root = runEl.value?.closest<HTMLElement>(".glass-dock");
+         if (!root) return;
+@@ -961,8 +1014,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         // An open dock's first centring waits for the first frame's layout, so the mount
+         // task forces none: an observer made in the first frame is told after the
+         // measure's (made at mount), which writes the run's reading, and before the
+-        // first paint. Its later deliveries are the run's port and the current seat
+-        // changing length: the hold.
++        // first paint. Its later deliveries are the run's port and a seat changing
++        // length: the hold.
+         firstFrame = requestAnimationFrame(() => {
+             firstFrame = 0;
+             if (typeof ResizeObserver === "undefined") {
+@@ -978,7 +1031,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+                 readPosture();
+             });
+             sizes.observe(run);
+-            watchCurrent(run);
++            watchSeats(run);
+         });
+         // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
+         // `publishYield`) inside its own observer's delivery, after this frame's layout; a
+@@ -1001,7 +1054,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+             if (records.some((record) => feedsRun(run, record))) syncRoving();
+             if (records.some((record) => record.type === "childList" || record.attributeName === "aria-current")) {
+                 followCurrent();
+-                watchCurrent(run);
++                watchSeats(run);
+             }
+         });
+         mo.observe(run, {
+@@ -1023,6 +1076,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
+         run?.removeEventListener("scroll", onScroll);
+         window.clearTimeout(settleTimer);
++        window.clearTimeout(restTimer);
+         run?.removeEventListener("touchend", onTouchEnd);
+         run?.removeEventListener("touchcancel", onTouchEnd);
+         cancelAnimationFrame(firstFrame);
+diff --git a/tests-visual/release-10-1-2.spec.ts b/tests-visual/release-10-1-2.spec.ts
+index 3781985..1c5a613 100644
+--- a/tests-visual/release-10-1-2.spec.ts
++++ b/tests-visual/release-10-1-2.spec.ts
+@@ -560,3 +560,52 @@ for (const [width, n] of [
+         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+     });
+ }
++
++// The same resize under a run that rests on its current seat, and under one that rests at
++// its end. The current seat stays centred, and the end stays the end. RED on 11.4.0 in
++// WebKit 2287, which re-snaps by place and not by seat: the current seat's run came to
++// rest a seat back (seat 10 -> 9 at 390), and the end's run off its end (1456 -> 1464 at
++// 1440). GREEN in Chromium and WebKit 2370.
++for (const [width, n, current] of [
++    [390, 20, 10],
++    [1440, 60, 21],
++] as const) {
++    for (const rest of ["its current seat", "its end"] as const) {
++        test(`O-101 · a resize keeps a run resting on ${rest} (${width})`, async ({ page }) => {
++            await page.setViewportSize(viewport(width));
++            const mark = rest === "its current seat" ? `&current=${current}` : "";
++            await page.goto(`/tests-visual/release-10-1-2/harness.html?scene=scroll&n=${n}${mark}`);
++            await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
++            await page.locator('[data-witness="seat-0"]').waitFor();
++            await page.waitForTimeout(900);
++            if (rest === "its end") {
++                await run(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
++                await page.waitForTimeout(400);
++            }
++            const read = () =>
++                run(page).evaluate((el) => {
++                    const port = el.getBoundingClientRect();
++                    const centre = port.left + port.width / 2;
++                    const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
++                    const gaps = seats.map((s) => {
++                        const r = s.getBoundingClientRect();
++                        return Math.abs((r.left + r.right) / 2 - centre);
++                    });
++                    return {
++                        offset: el.scrollLeft,
++                        max: el.scrollWidth - el.clientWidth,
++                        centred: gaps.indexOf(Math.min(...gaps)),
++                    };
++                });
++            const before = await read();
++            if (rest === "its current seat") expect(before.centred, "the run rests on its current seat").toBe(current);
++            else expect(before.offset, "the run rests at its end").toBe(before.max);
++            await page.evaluate(() => (window as unknown as { __grow: () => void }).__grow());
++            await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))));
++            await page.waitForTimeout(200);
++            const after = await read();
++            if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
++            else expect(after.offset, "after a seat resized").toBe(after.max);
++        });
++    }
++}
+diff --git a/tests-visual/release-10-1-2/harness.ts b/tests-visual/release-10-1-2/harness.ts
+index e71b04e..0d51f25 100644
+--- a/tests-visual/release-10-1-2/harness.ts
++++ b/tests-visual/release-10-1-2/harness.ts
+@@ -209,9 +209,11 @@ const scenes: Record<string, Component> = {
+     }),
+ 
+     // An always-open dock whose run scrolls: `?n=` seats in a viewport-wide fixed host.
+-    // `window.__tick()` changes seat 1's text; `window.__grow()` widens seat 2.
++    // `?current=N` marks seat N `aria-current`. `window.__tick()` changes seat 1's text;
++    // `window.__grow()` widens seat 2.
+     scroll: defineComponent(() => {
+         const n = Number(params.get("n") ?? 20);
++        const current = params.get("current");
+         const label = ref("T");
+         const wide = ref(false);
+         w.__tick = () => (label.value += "x");
+@@ -227,6 +229,7 @@ const scenes: Record<string, Component> = {
+                             {
+                                 "aria-label": `Seat ${i}`,
+                                 "data-witness": `seat-${i}`,
++                                "aria-current": current === String(i) ? "page" : undefined,
+                                 style: i === 2 && wide.value ? "min-inline-size:80px" : undefined,
+                             },
+                             () => (i === 1 ? label.value : String.fromCharCode(65 + (i % 26))),

@@ -1,0 +1,588 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/diag.config.ts",
+      "tests-visual/zz-diag-1141.spec.ts",
+      "-g",
+      "diag591w",
+      "--project=webkit",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual/diag.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-diag-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/logs/diag591w.webkit-2287.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5741 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/gate-319aba37e/",
+      "url": "http://localhost:5741",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-diag-1141.spec.ts",
+      "file": "zz-diag-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "diag591w · 390 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2052,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 as-is snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 as-is 2.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 3.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:31:49.426Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-c7b25aeaeb380765ec30",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 1440 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1842,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 1440 as-is snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 320 sync 312 frames 312,312,312,312,312,312 after 312\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 1440 as-is 2.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 312 (seat 2 80) | 2.0 scroll 312 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:31:52.868Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-7b3e42870be729e30b9a",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · snap-pinned",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1832,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 snap-pinned snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 snap-pinned 2.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:31:54.713Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-0123f4a7b259c03b46ee",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-timeline",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1831,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-timeline snap=x mandatory sp=4px/4px pad=4px/4px tl=none contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-timeline 2.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:31:56.550Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-3628d4ee5f3a5eaa59ef",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-animation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1833,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-animation snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-animation 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 2.0 mut root data-backdrop-sample-state=unavailable | 2.0 mut root data-backdrop-sample-source=canvas | 2.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:31:58.387Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-fe77ce9df502890e34d3",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-scroll-padding",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1831,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-scroll-padding snap=x mandatory sp=0px/0px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-scroll-padding 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:00.225Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-ed67f7246d7ac7c26d0c",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-spacers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1825,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-spacers snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-spacers 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 2.0 mut root data-backdrop-sample-state=unavailable | 2.0 mut root data-backdrop-sample-source=canvas | 2.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:02.060Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-7faedd1602b7a0ca827e",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-mark",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1854,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-mark snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-mark 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 2.0 mut root data-backdrop-sample-state=unavailable | 2.0 mut root data-backdrop-sample-source=canvas | 2.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:03.888Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-8da7ca86234e42c43b14",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · no-seat-transform",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1813,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 no-seat-transform snap=x mandatory sp=4px/4px pad=4px/4px tl=--dock-run contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 no-seat-transform 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:05.746Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-107c602b550d5c72bbd3",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · 390 · all-off",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1831,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 all-off snap=x mandatory sp=0px/0px pad=4px/4px tl=none contain=none ct=normal wc=auto after=4px | before 317 sync 309 frames 309,309,309,309,309,309 after 309\n"
+                    },
+                    {
+                      "text": "DIAG591WLOG webkit 390 all-off 1.0 mut seat-2 style=--dock-press-t: 0.0000; --flex-vel: 0.0000; min-inline-size: 80px; | 2.0 sync read 309 (seat 2 80) | 2.0 scroll 309 | 3.0 mut root data-backdrop-sample-state=unavailable | 3.0 mut root data-backdrop-sample-source=canvas | 3.0 mut root data-backdrop-sample-reason=source-unavailable\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:07.564Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-20cc0913a51fd48c8be8",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 267,
+          "column": 9
+        },
+        {
+          "title": "diag591w · bare-in-glass-page",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1746,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591W webkit 390 bare-in-glass-page | {\"before\":306,\"sync\":346,\"after\":346}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:32:09.400Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-64fdaa76cb7bb4904551",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 330,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:31:47.814Z",
+    "duration": 23381.171,
+    "expected": 11,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

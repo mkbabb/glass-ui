@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 3676969..2fbeb20 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -514,7 +514,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         if (!run || !open || holding() || settling || glideSeat || !isPort(run)) return;
+         const pos = scrollPos(run);
+         const max = scrollMax(run);
+-        const seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
++        const seat = max >= 1 && Math.abs(pos) > max - 1 && false ? lastSeatOf(run) : nearestSeat(run);
+         const at = seat ? centreFor(run, seat) : NaN;
+         if (seat && Math.abs(at - pos) < 1) {
+             resting = seat;

@@ -1,0 +1,50 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== cure: crit3 14:59:42
+
+Running 4 tests using 1 worker
+
+CRIT3 chromium-headless-new as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓  1 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · as-is › crit3 · swipe, Escape, hover (as-is) (4.9s)
+CRIT3 chromium-headless-new blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓  2 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · blur › crit3 · swipe, Escape, hover (blur) (4.8s)
+CRIT3 coarse-touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓  3 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · as-is › crit3 · swipe, Escape, hover (as-is) (4.8s)
+CRIT3 coarse-touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓  4 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · blur › crit3 · swipe, Escape, hover (blur) (4.8s)
+
+  4 passed (21.4s)
+== cure + prototype: crit1, crit3 and the restated D-1 15:00:04
+
+Running 16 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+CRIT1 chromium-headless-new mouse as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:true dark:false reduce:false"}
+  ✓   3 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · as-is › crit1 · escape then hover (mouse, as-is) (4.2s)
+CRIT1 chromium-headless-new mouse blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"}
+  ✓   4 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · blur › crit1 · escape then hover (mouse, blur) (4.2s)
+CRIT1 chromium-headless-new touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"Expand dock","opened":true,"outs":["Expand dock->null","View layers->Expand dock"],"media":"hover:false dark:false reduce:false"}
+  ✓   5 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · as-is › crit1 · escape then hover (touch, as-is) (4.2s)
+CRIT1 chromium-headless-new touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"}
+  ✓   6 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · blur › crit1 · escape then hover (touch, blur) (4.2s)
+CRIT3 chromium-headless-new as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"}
+  ✓   7 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · as-is › crit3 · swipe, Escape, hover (as-is) (4.8s)
+CRIT3 chromium-headless-new blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓   8 [chromium-headless-new] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · blur › crit3 · swipe, Escape, hover (blur) (4.8s)
+  ✓   9 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✓  10 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+CRIT1 coarse-touch mouse as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:true dark:false reduce:false"}
+  ✓  11 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · as-is › crit1 · escape then hover (mouse, as-is) (4.1s)
+CRIT1 coarse-touch mouse blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"}
+  ✓  12 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · blur › crit1 · escape then hover (mouse, blur) (4.2s)
+CRIT1 coarse-touch touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"View layers","opened":true,"outs":["Expand dock->null"],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"Expand dock","opened":true,"outs":["Expand dock->null","View layers->Expand dock"],"media":"hover:false dark:false reduce:false"}
+  ✓  13 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · as-is › crit1 · escape then hover (touch, as-is) (4.2s)
+CRIT1 coarse-touch touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"}
+  ✓  14 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · blur › crit1 · escape then hover (touch, blur) (4.2s)
+CRIT3 coarse-touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"}
+  ✓  15 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · as-is › crit3 · swipe, Escape, hover (as-is) (4.8s)
+CRIT3 coarse-touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","media":"hover:false dark:false reduce:false"}
+  ✓  16 [coarse-touch] › tests-visual/zz-critic-1141.spec.ts:145:9 › crit3 · D-1 hover sequence · blur › crit3 · swipe, Escape, hover (blur) (4.8s)
+
+  16 passed (1.2m)
+== done 15:01:18

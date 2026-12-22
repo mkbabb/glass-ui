@@ -1,0 +1,400 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/diag.config.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-diag-1141.spec.ts",
+      "-g",
+      "after a clickless, cancel-less|diag545h · seq-seats4",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/diag.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-diag-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/logs/restated545.clean.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5741 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/",
+      "url": "http://localhost:5741",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4814,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:44:47.091Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4795,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:45:01.870Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4775,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:44:51.999Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4765,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:45:06.761Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-diag-1141.spec.ts",
+      "file": "zz-diag-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "diag545h · seq-seats4",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 188,
+          "column": 10,
+          "specs": [
+            {
+              "title": "diag545h · seq-seats4",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4768,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545H seq-seats4 summary={\"x\":294,\"y\":46} hit=svg.[object SVGAnimatedString] persistent=false class=glass-dock horizontal shape-pill collapsed fit-content hover:false anyhover:false coarse:true\n"
+                        },
+                        {
+                          "text": "DIAG545H seq-seats4 log -- hover | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 pointerenter:mouse | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3292 mouseenter | 3356 focusout | 3361 class expanded | 3362 pointerleave:mouse | 3362 pointerleave:mouse | 3362 pointerleave:mouse | 3362 pointerenter:mouse | 3362 pointerenter:mouse | 3362 pointerenter:mouse | 3362 mouseleave | 3362 mouseleave | 3362 mouseleave | 3362 mouseenter | 3362 mouseenter | 3362 mouseenter | 3767 class collapsed | 3767 pointerleave:mouse | 3767 pointerleave:mouse | 3767 pointerleave:mouse | 3767 pointerenter:mouse | 3767 pointerenter:mouse | 3767 pointerenter:mouse | 3767 mouseleave | 3767 mouseleave | 3767 mouseleave | 3767 mouseenter | 3767 mouseenter | 3767 mouseenter\n"
+                        },
+                        {
+                          "text": "DIAG545H seq-seats4 before 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerenter:touch | 3 pointerdown:touch | 3 pointerup:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 3 pointerleave:touch | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 mouseenter | 4 focusin | 4 click:touch | 6 focusout | 11 class expanded,pinned | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 30 mouseleave | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1318 pointerenter:touch | 1319 pointerenter:touch | 1319 pointerdown:touch | 1543 pointerup:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1543 pointerleave:touch | 1950 focusin | 1960 class collapsed | 1960 focusout | 1960 focusin\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:44:56.786Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-ff5577e7d2604f4ec8c7",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 190,
+              "column": 9
+            },
+            {
+              "title": "diag545h · seq-seats4",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4740,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545H seq-seats4 summary={\"x\":294,\"y\":46} hit=svg.[object SVGAnimatedString] persistent=false class=glass-dock horizontal shape-pill collapsed fit-content hover:false anyhover:false coarse:true\n"
+                        },
+                        {
+                          "text": "DIAG545H seq-seats4 log -- hover | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 pointerenter:mouse | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3287 mouseenter | 3350 focusout | 3354 class expanded | 3354 pointerleave:mouse | 3354 pointerleave:mouse | 3354 pointerleave:mouse | 3354 pointerenter:mouse | 3354 pointerenter:mouse | 3354 pointerenter:mouse | 3354 mouseleave | 3354 mouseleave | 3354 mouseleave | 3354 mouseenter | 3354 mouseenter | 3354 mouseenter | 3762 class collapsed | 3762 pointerleave:mouse | 3762 pointerleave:mouse | 3762 pointerleave:mouse | 3762 pointerenter:mouse | 3762 pointerenter:mouse | 3762 pointerenter:mouse | 3762 mouseleave | 3762 mouseleave | 3762 mouseleave | 3762 mouseenter | 3762 mouseenter | 3762 mouseenter\n"
+                        },
+                        {
+                          "text": "DIAG545H seq-seats4 before 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerenter:touch | 4 pointerdown:touch | 4 pointerup:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 4 pointerleave:touch | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 mouseenter | 5 focusin | 5 click:touch | 7 focusout | 14 class expanded,pinned | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 29 mouseleave | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1321 pointerenter:touch | 1322 pointerdown:touch | 1545 pointerup:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1545 pointerleave:touch | 1948 focusin | 1957 class collapsed | 1957 focusout | 1957 focusin\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:45:11.538Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-a7e24f52066a1e913164",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 190,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T18:44:45.309Z",
+    "duration": 31008.285,
+    "expected": 6,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

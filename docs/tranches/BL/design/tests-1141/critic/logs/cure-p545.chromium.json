@@ -1,0 +1,727 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/critic.config.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "-g",
+      "after a clickless, cancel-less",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--project=chromium-headless-new-dark-reduce",
+      "--project=coarse-touch-dark-reduce",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/critic.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic/logs/cure-p545.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5743 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/",
+      "url": "http://localhost:5743",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4832,
+                      "error": {
+                        "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:50:37.114Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4796,
+                      "error": {
+                        "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:50:47.430Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4759,
+                      "error": {
+                        "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:50:57.683Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-chromium-headless-new-dark-reduce/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-e1980f47d706250f6e35",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4731,
+                      "error": {
+                        "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the focus expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:51:07.984Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-coarse-touch-dark-reduce/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-6a8db273223452b2afce",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4805,
+                      "error": {
+                        "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:50:42.295Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4813,
+                      "error": {
+                        "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:50:52.557Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new-dark-reduce",
+                  "projectName": "chromium-headless-new-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4789,
+                      "error": {
+                        "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:51:02.794Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new-dark-reduce/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-cc58085eb81dcf01a270",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch-dark-reduce",
+                  "projectName": "coarse-touch-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 4762,
+                      "error": {
+                        "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                        "stack": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 588
+                        },
+                        "snippet": "  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later."
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 588
+                          },
+                          "message": "Error: the hover expanded the dock\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  586 |                 await page.evaluate(() => (window as unknown as { __opened?: boolean }).__opened),\n  587 |                 `the ${after} expanded the dock`,\n> 588 |             ).toBe(true);\n      |               ^\n  589 |             // Focus resting on a seat holds the dock open. After a hover nothing holds it:\n  590 |             // Escape left focus on the folded face, which the open hides, and this touch\n  591 |             // screen has no hover to hold it, so from 11.2.1 the dock folds 0.4 s later.\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts:588:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:51:13.039Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch-dark-reduce/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 588
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-016e8867e3637b439823",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:50:35.501Z",
+    "duration": 42417.436,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

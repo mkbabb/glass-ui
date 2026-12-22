@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 3676969..e7fab0c 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -529,7 +529,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     }
+ 
+     /** The seat the run rests on, while the run can still rest on it. */
+-    const restingSeat = (): HTMLElement | null => (resting && restsOn(resting) ? resting : null);
++    const restingSeat = (): HTMLElement | null => (resting?.isConnected ? resting : null);
+ 
+     function onScroll(): void {
+         const run = runEl.value;

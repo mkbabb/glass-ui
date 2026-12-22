@@ -1,0 +1,10 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -1043,3 +1043,6 @@
+     function onFocusOut(e: FocusEvent) {
+         if (isQuiet()) return;
++        // Feasibility read only: focus the dock's own posture change drops (its target
++        // went inert) is not focus leaving the dock.
++        if (!e.relatedTarget && (e.target as Element | null)?.closest?.("[inert]")) return;
+         const root = e.currentTarget as HTMLElement;

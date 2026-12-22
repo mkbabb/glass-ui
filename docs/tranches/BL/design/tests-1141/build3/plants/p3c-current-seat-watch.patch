@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 3676969..110b2fd 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -958,7 +958,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+     function watchSeats(run: HTMLElement): void {
+         if (!sizes) return;
+         const current = currentSeatOf(run);
+-        const seats = seatsOf(run);
++        const seats: HTMLElement[] = [];
+         if (current && !seats.includes(current)) seats.push(current);
+         for (const el of watched) if (!seats.includes(el)) sizes.unobserve(el);
+         for (const el of seats) if (!watched.includes(el)) sizes.observe(el);

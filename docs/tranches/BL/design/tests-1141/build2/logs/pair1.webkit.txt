@@ -1,0 +1,863 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== webkit 2287 red2 15:34:29 on 04553ad the cure's tests on the base src
+
+Running 48 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.1s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✘   4 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (2.1s)
+  ✘   5 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (2.2s)
+  -   7 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   8 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   9 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (2.0s)
+  ✘  10 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.6s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.6s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.4s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (2.0s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (2.0s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.9s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.9s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":597,"max":626,"centred":15,"off":0} | frames 597,597,597,597,597,597,597,597,597,597,597,597 | kept false original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.9s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":309,"max":722,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.4s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":165,"max":722,"centred":6,"off":0} | frames 165,165,165,165,165,165,165,165,165,165,165,165 | kept false original false
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.8s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  20 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  21 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.9s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  22 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":312,"max":1592,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  23 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":120,"max":1592,"centred":16,"off":0} | frames 120,120,120,120,120,120,120,120,120,120,120,120 | kept false original false
+  ✓  24 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✘  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✘  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✘  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.7s)
+  ✓  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (2.1s)
+  ✘  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.6s)
+  ✘  30 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (2.1s)
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✘  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.4s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.5s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (2.0s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  39 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  40 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":597,"max":626,"centred":15,"off":0} | frames 597,597,597,597,597,597,597,597,597,597,597,597 | kept false original true
+  ✓  41 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":309,"max":722,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  42 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":165,"max":722,"centred":6,"off":0} | frames 165,165,165,165,165,165,165,165,165,165,165,165 | kept false original false
+  ✓  43 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  44 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  45 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1464,"max":1496,"centred":44,"off":0} | frames 1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464 | kept false original true
+  ✓  46 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":312,"max":1592,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  47 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":120,"max":1592,"centred":16,"off":0} | frames 120,120,120,120,120,120,120,120,120,120,120,120 | kept false original false
+  ✓  48 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      605 |             await page.waitForTimeout(200);
+      606 |             const after = await read();
+    > 607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      609 |         });
+      610 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:607:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      605 |             await page.waitForTimeout(200);
+      606 |             const after = await read();
+    > 607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      609 |         });
+      610 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:607:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-webkit/error-context.md
+
+  8) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit-dark-reduce/error-context.md
+
+  9) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit-dark-reduce/error-context.md
+
+  10) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      605 |             await page.waitForTimeout(200);
+      606 |             const after = await read();
+    > 607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      609 |         });
+      610 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:607:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit-dark-reduce/error-context.md
+
+  11) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      605 |             await page.waitForTimeout(200);
+      606 |             const after = await read();
+    > 607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      609 |         });
+      610 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:607:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit-dark-reduce/error-context.md
+
+  12) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit-dark-reduce/error-context.md
+
+  13) [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-webkit-dark-reduce/error-context.md
+
+  13 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+  4 skipped
+  31 passed (2.1m)
+exit 1
+== webkit 2370 red2 15:36:34 on 04553ad the cure's tests on the base src
+
+Running 48 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.5s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  -   7 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   8 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   9 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✘  10 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.3s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.7s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.7s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.7s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.2s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.6s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  20 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  21 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  22 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  23 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.2s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  24 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✓  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.5s)
+  ✓  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.5s)
+  ✓  30 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✘  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.2s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  39 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.7s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  40 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.7s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  41 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.7s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  42 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.2s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  43 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  44 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.7s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  45 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.7s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  46 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.7s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  47 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  48 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+
+
+  1) [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-webkit/error-context.md
+
+  2) [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-webkit-dark-reduce/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+  4 skipped
+  42 passed (1.9m)
+exit 1
+== done 15:38:26
+== webkit 2287 green1 15:38:26 on ecda5df row 3
+
+Running 48 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✘   4 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  -   7 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   8 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   9 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✓  10 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true}
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"View layers","visible":false,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false} | +1000: {"posture":"expanded","active":"View layers","visible":false,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false}
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":597,"max":626,"centred":15,"off":0} | frames 597,597,597,597,597,597,597,597,597,597,597,597 | kept false original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept false original true
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  20 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  21 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1464,"max":1496,"centred":44,"off":0} | frames 1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464 | kept false original true
+  ✓  22 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  23 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept false original true
+  ✓  24 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✘  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✘  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✓  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✘  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.9s)
+  ✓  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✘  30 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.9s)
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✓  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true}
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"View layers","visible":false,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false} | +1000: {"posture":"expanded","active":"View layers","visible":false,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false}
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (2.0s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (2.0s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":309,"max":626,"centred":9,"off":0} | frames 309,309,309,309,309,309,309,309,309,309,309,309 | kept false original false
+  ✓  39 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  40 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":597,"max":626,"centred":15,"off":0} | frames 597,597,597,597,597,597,597,597,597,597,597,597 | kept false original true
+  ✓  41 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  42 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept false original true
+  ✓  43 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.7s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":312,"max":1496,"centred":20,"off":0} | frames 312,312,312,312,312,312,312,312,312,312,312,312 | kept false original false
+  ✓  44 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  45 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1464,"max":1496,"centred":44,"off":0} | frames 1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464,1464 | kept false original true
+  ✓  46 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  47 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept false original true
+  ✓  48 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  5) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit-dark-reduce/error-context.md
+
+  6) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit-dark-reduce/error-context.md
+
+  7) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit-dark-reduce/error-context.md
+
+  8) [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      606 |             const after = await read();
+      607 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 608 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      609 |         });
+      610 |     }
+      611 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/cure-380ec2b57/tests-visual/release-10-1-2.spec.ts:608:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit-dark-reduce/error-context.md
+
+  8 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) 
+  4 skipped
+  36 passed (1.8m)
+exit 1
+== webkit 2370 green1 15:40:14 on ecda5df row 3
+
+Running 48 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.5s)
+  ✓   6 [webkit] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  -   7 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   8 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   9 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  10 [webkit] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.2s)
+B1 webkit mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true}
+  ✓  11 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false}
+  ✓  12 [webkit] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.2s)
+B3 webkit mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  13 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  14 [webkit] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  15 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.7s)
+B2 webkit 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  16 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.7s)
+B2 webkit 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  17 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.7s)
+B2 webkit 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  18 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.3s)
+B2 webkit 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept false original true
+  ✓  19 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.6s)
+B2 webkit 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  20 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  21 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  22 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.7s)
+B2 webkit 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  23 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.2s)
+B2 webkit 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept false original true
+  ✓  24 [webkit] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+  ✓  25 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓  26 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓  27 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  28 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓  29 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  30 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  -  31 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  32 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  33 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓  34 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.3s)
+B1 webkit-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":true}
+  ✓  35 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.3s)
+B1 webkit-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false} | +1000: {"posture":"expanded","active":"View layers","visible":true,"inDock":true,"outs":["glass-dock-v-0-summary->View layers"],"hover":false}
+  ✓  36 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.3s)
+B3 webkit-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  37 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.9s)
+B3 webkit-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  38 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.9s)
+B2 webkit-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  39 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.7s)
+B2 webkit-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  40 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.8s)
+B2 webkit-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  41 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.7s)
+B2 webkit-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  42 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.2s)
+B2 webkit-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept false original true
+  ✓  43 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.6s)
+B2 webkit-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  44 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.7s)
+B2 webkit-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  45 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.7s)
+B2 webkit-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  46 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.8s)
+B2 webkit-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  47 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.3s)
+B2 webkit-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept false original true
+  ✓  48 [webkit-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.7s)
+
+  4 skipped
+  44 passed (1.7m)
+== done 15:41:55

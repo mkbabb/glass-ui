@@ -1,0 +1,16 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -602,2 +602,12 @@
+ watch(visualExpanded, async (isExpanded, was) => {
++    if (was || !isExpanded) return;
++    const active = deepActive();
++    if (!active || !summaryEl.value?.contains(active)) return;
++    await nextTick();
++    const target = fullEl.value?.querySelector<HTMLElement>(FOCUSABLE_SELECTOR);
++    if (!target || target.closest("[inert]")) return;
++    handFocus(target);
++});
++
++watch(visualExpanded, async (isExpanded, was) => {
+     if (!was || isExpanded) return;

@@ -669,3 +669,9 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - **Failed:** release.yml 50916493122, at its publish step. The repository's NPM_TOKEN secret was set 2026-09-17 and expired after 90 days, about 2026-12-16 20:26Z, an hour after 11.3.1 published. No trusted publisher is connected, and the local npm token answers E401. Nothing was deployed or merged, and the registry is unchanged.
   - **Owed by the owner:** a new NPM_TOKEN (`gh secret set NPM_TOKEN --repo mkbabb/glass-ui`) or npm's trusted publisher for @mkbabb/glass-ui (repository glass-ui, workflow release.yml).
   - **Then:** `gh run rerun 50916493122 --failed --repo mkbabb/glass-ui`, inside GitHub's 30-day window to about 2027-01-20; the registry reads, deploy-demo, the master merge, the PUBLISH record, the SITES lines and the letters follow. The same thing happened at 9.0.0 (a new secret, then a rerun from the same tag).
+- **2026-12-21 21:11, the 11.4.1 tests lane's three rounds** did not hold (2, 5, 2). Its four rows are rows 1 to 4:
+  - **row 1:** the swipe test's set-up restated under 11.1.2's rule;
+  - **row 2:** a dock fault the second test hid, focus dropping to the page when a hover opens a dock whose folded face held focus;
+  - **row 3:** a rest record for a run with no current seat, so it holds a geometry change in WebKit 2287;
+  - **row 4:** the Select gate clause and two comments.
+  Round 3 left two items. **Ruled:** a restSoon() at the glide's landing for 2287. A hover that opens the dock draws no ring and opens no tooltip: the dock owns the focus drop its own open causes first, and a hand-off stays only if keyboard place would otherwise be lost, then with no tooltip. Only row 1 applies on bl/dock/wi8; the redesign hand-ports rows 2 to 4. Scoped round 4 resumed (`w17c500xs`).

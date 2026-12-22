@@ -1,0 +1,31 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== webkit 2287 14:35:23
+
+Running 4 tests using 1 worker
+
+DIAG591BARE2 webkit start 300 {"before":{"offset":288,"client":308,"aligned":6,"off":4},"after":{"offset":328,"client":308,"aligned":6,"off":4}}
+  ✓  1 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · start · 300 (1.2s)
+DIAG591BARE2 webkit start 374 {"before":{"offset":288,"client":382,"aligned":6,"off":4},"after":{"offset":328,"client":382,"aligned":6,"off":4}}
+  ✓  2 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · start · 374 (1.0s)
+DIAG591BARE2 webkit center 300 {"before":{"offset":302,"client":308,"aligned":9,"off":0},"after":{"offset":342,"client":308,"aligned":9,"off":0}}
+  ✓  3 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · center · 300 (1.0s)
+DIAG591BARE2 webkit center 374 {"before":{"offset":313,"client":382,"aligned":10,"off":0},"after":{"offset":305,"client":382,"aligned":9,"off":0}}
+  ✓  4 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · center · 374 (1.0s)
+
+  4 passed (6.0s)
+== webkit 2370 14:35:30
+
+Running 4 tests using 1 worker
+
+DIAG591BARE2 webkit start 300 {"before":{"offset":288,"client":308,"aligned":6,"off":4},"after":{"offset":328,"client":308,"aligned":6,"off":4}}
+  ✓  1 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · start · 300 (1.0s)
+DIAG591BARE2 webkit start 374 {"before":{"offset":288,"client":382,"aligned":6,"off":4},"after":{"offset":328,"client":382,"aligned":6,"off":4}}
+  ✓  2 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · start · 374 (961ms)
+DIAG591BARE2 webkit center 300 {"before":{"offset":302,"client":308,"aligned":9,"off":0},"after":{"offset":342,"client":308,"aligned":9,"off":0}}
+  ✓  3 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · center · 300 (962ms)
+DIAG591BARE2 webkit center 374 {"before":{"offset":313,"client":382,"aligned":10,"off":0},"after":{"offset":353,"client":382,"aligned":10,"off":0}}
+  ✓  4 [webkit] › tests-visual/zz-diag-1141.spec.ts:361:9 › diag591bare2 · center · 374 (962ms)
+
+  4 passed (5.7s)
+guard exit 0

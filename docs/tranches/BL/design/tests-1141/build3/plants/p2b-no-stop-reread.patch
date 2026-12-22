@@ -1,0 +1,12 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index ca06849..25260ac 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -643,7 +643,6 @@ watch(visualExpanded, async (isExpanded, was) => {
+     await nextTick();
+     const now = deepActive();
+     if (now && now !== held && now !== document.body) return;
+-    syncRoving();
+     const target =
+         fullEl.value?.querySelector<HTMLElement>(`:is(${FOCUSABLE_SELECTOR}):not([tabindex="-1"])`) ??
+         fullEl.value;

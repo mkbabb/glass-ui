@@ -1,0 +1,168 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium cure 20:41:55 on a7d28e4 cure.patch
+
+Running 116 tests using 1 worker
+
+  ✓    1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓    2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓    3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓    4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓    5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓    6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓    7 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓    8 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓    9 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   10 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   11 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   12 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✓   13 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓   14 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓   15 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.1s)
+  ✓   16 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   17 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   18 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.2s)
+C3 r2tip chromium-headless-new none {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":250,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":900,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":1500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]}]}
+  ✓   19 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover no current › c3 r2 tip none (4.9s)
+C3 r2tip chromium-headless-new Equation {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":["Equation"]},{"at":250,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":900,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":1500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]}]}
+  ✓   20 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover Equation › c3 r2 tip Equation (4.9s)
+C3 r3 key1 390 chromium-headless-new {"steps":[{"scrolled":{"offset":317,"max":586,"centred":10,"gap":0}}],"before":{"offset":365,"max":586,"centred":11,"gap":0},"after":{"offset":405,"max":626,"centred":11,"gap":0},"frames":[405]}
+  ✓   21 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (390) (4.1s)
+C3 r3 key2 390 chromium-headless-new {"steps":[{"scrolled":{"offset":317,"max":586,"centred":10,"gap":0}}],"before":{"offset":413,"max":586,"centred":12,"gap":0},"after":{"offset":453,"max":626,"centred":12,"gap":0},"frames":[453]}
+  ✓   22 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (390) (4.1s)
+C3 r3 press 390 chromium-headless-new {"steps":[{"pressed":"seat-7"}],"before":{"offset":173,"max":586,"centred":7,"gap":0},"after":{"offset":213,"max":626,"centred":7,"gap":0},"frames":[213]}
+  ✓   23 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (390) (2.9s)
+C3 r3 wheel 390 chromium-headless-new {"steps":[{"wheeled":{"offset":173,"max":586,"centred":7,"gap":0}}],"before":{"offset":173,"max":586,"centred":7,"gap":0},"after":{"offset":213,"max":626,"centred":7,"gap":0},"frames":[213]}
+  ✓   24 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (390) (3.3s)
+C3 r3 key1 393 chromium-headless-new {"steps":[{"scrolled":{"offset":316,"max":583,"centred":10,"gap":0.5}}],"before":{"offset":364,"max":583,"centred":11,"gap":0.5},"after":{"offset":404,"max":623,"centred":11,"gap":0.5},"frames":[404]}
+  ✓   25 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (393) (4.1s)
+C3 r3 key2 393 chromium-headless-new {"steps":[{"scrolled":{"offset":316,"max":583,"centred":10,"gap":0.5}}],"before":{"offset":412,"max":583,"centred":12,"gap":0.5},"after":{"offset":452,"max":623,"centred":12,"gap":0.5},"frames":[452]}
+  ✓   26 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (393) (4.2s)
+C3 r3 press 393 chromium-headless-new {"steps":[{"pressed":"seat-7"}],"before":{"offset":172,"max":583,"centred":7,"gap":0.5},"after":{"offset":212,"max":623,"centred":7,"gap":0.5},"frames":[212]}
+  ✓   27 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (393) (3.0s)
+C3 r3 wheel 393 chromium-headless-new {"steps":[{"wheeled":{"offset":172,"max":583,"centred":7,"gap":0.5}}],"before":{"offset":172,"max":583,"centred":7,"gap":0.5},"after":{"offset":212,"max":623,"centred":7,"gap":0.5},"frames":[212]}
+  ✓   28 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (393) (3.3s)
+C3 r3 current-shared 390 chromium-headless-new {"before":{"offset":0,"max":682,"centred":2,"gap":19},"mid1":{"offset":0,"max":682,"centred":2,"gap":19},"after":{"offset":0,"max":722,"centred":2,"gap":21}}
+  ✓   29 [chromium-headless-new] › tests-visual/zz-c3-1141.spec.ts:162:1 › c3 r3 current-shared (390) (1.8s)
+  ✓   30 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓   31 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   32 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   33 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   34 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.7s)
+  ✓   35 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   36 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   37 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓   38 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   39 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   40 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   41 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓   42 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓   43 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓   44 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.1s)
+  ✓   45 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   46 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   47 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.2s)
+C3 r2tip coarse-touch none {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":250,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":900,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":1500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]}]}
+  ✓   48 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover no current › c3 r2 tip none (4.9s)
+C3 r2tip coarse-touch Equation {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":["Equation"]},{"at":250,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":900,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]},{"at":1500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":[],"tips":[]}]}
+  ✓   49 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover Equation › c3 r2 tip Equation (4.9s)
+C3 r3 key1 390 coarse-touch {"steps":[{"scrolled":{"offset":307,"max":666,"centred":9,"gap":0}}],"before":{"offset":359,"max":666,"centred":10,"gap":0},"after":{"offset":395,"max":702,"centred":10,"gap":0},"frames":[395]}
+  ✓   50 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (390) (4.1s)
+C3 r3 key2 390 coarse-touch {"steps":[{"scrolled":{"offset":307,"max":666,"centred":9,"gap":0}}],"before":{"offset":411,"max":666,"centred":11,"gap":0},"after":{"offset":447,"max":702,"centred":11,"gap":0},"frames":[447]}
+  ✓   51 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (390) (4.2s)
+C3 r3 press 390 coarse-touch {"steps":[{"pressed":"seat-7"}],"before":{"offset":203,"max":666,"centred":7,"gap":0},"after":{"offset":239,"max":702,"centred":7,"gap":0},"frames":[239]}
+  ✓   52 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (390) (2.9s)
+C3 r3 wheel 390 coarse-touch {"steps":[{"wheeled":{"offset":151,"max":666,"centred":6,"gap":0}}],"before":{"offset":151,"max":666,"centred":6,"gap":0},"after":{"offset":187,"max":702,"centred":6,"gap":0},"frames":[187]}
+  ✓   53 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (390) (3.3s)
+C3 r3 key1 393 coarse-touch {"steps":[{"scrolled":{"offset":306,"max":663,"centred":9,"gap":0.5}}],"before":{"offset":358,"max":663,"centred":10,"gap":0.5},"after":{"offset":394,"max":699,"centred":10,"gap":0.5},"frames":[394]}
+  ✓   54 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (393) (4.0s)
+C3 r3 key2 393 coarse-touch {"steps":[{"scrolled":{"offset":306,"max":663,"centred":9,"gap":0.5}}],"before":{"offset":410,"max":663,"centred":11,"gap":0.5},"after":{"offset":446,"max":699,"centred":11,"gap":0.5},"frames":[446]}
+  ✓   55 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (393) (4.1s)
+C3 r3 press 393 coarse-touch {"steps":[{"pressed":"seat-7"}],"before":{"offset":202,"max":663,"centred":7,"gap":0.5},"after":{"offset":238,"max":699,"centred":7,"gap":0.5},"frames":[238]}
+  ✓   56 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (393) (2.9s)
+C3 r3 wheel 393 coarse-touch {"steps":[{"wheeled":{"offset":150,"max":663,"centred":6,"gap":0.5}}],"before":{"offset":150,"max":663,"centred":6,"gap":0.5},"after":{"offset":186,"max":699,"centred":6,"gap":0.5},"frames":[186]}
+  ✓   57 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (393) (3.3s)
+C3 r3 current-shared 390 coarse-touch {"before":{"offset":0,"max":770,"centred":2,"gap":5},"mid1":{"offset":0,"max":770,"centred":2,"gap":5},"after":{"offset":0,"max":806,"centred":2,"gap":31}}
+  ✓   58 [coarse-touch] › tests-visual/zz-c3-1141.spec.ts:162:1 › c3 r3 current-shared (390) (1.8s)
+  ✓   59 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓   60 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   61 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   62 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   63 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓   64 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   65 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   66 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓   67 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   68 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   69 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   70 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓   71 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.7s)
+  ✓   72 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓   73 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.1s)
+  ✓   74 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   75 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓   76 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.3s)
+C3 r2tip chromium-headless-new-dark-reduce none {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":250,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":900,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":1500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]}]}
+  ✓   77 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover no current › c3 r2 tip none (5.0s)
+C3 r2tip chromium-headless-new-dark-reduce Equation {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":250,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":900,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":1500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]}]}
+  ✓   78 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover Equation › c3 r2 tip Equation (5.0s)
+C3 r3 key1 390 chromium-headless-new-dark-reduce {"steps":[{"scrolled":{"offset":317,"max":586,"centred":10,"gap":0}}],"before":{"offset":365,"max":586,"centred":11,"gap":0},"after":{"offset":405,"max":626,"centred":11,"gap":0},"frames":[405]}
+  ✓   79 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (390) (4.1s)
+C3 r3 key2 390 chromium-headless-new-dark-reduce {"steps":[{"scrolled":{"offset":317,"max":586,"centred":10,"gap":0}}],"before":{"offset":413,"max":586,"centred":12,"gap":0},"after":{"offset":453,"max":626,"centred":12,"gap":0},"frames":[453]}
+  ✓   80 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (390) (4.2s)
+C3 r3 press 390 chromium-headless-new-dark-reduce {"steps":[{"pressed":"seat-7"}],"before":{"offset":173,"max":586,"centred":7,"gap":0},"after":{"offset":213,"max":626,"centred":7,"gap":0},"frames":[213]}
+  ✓   81 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (390) (2.9s)
+C3 r3 wheel 390 chromium-headless-new-dark-reduce {"steps":[{"wheeled":{"offset":173,"max":586,"centred":7,"gap":0}}],"before":{"offset":173,"max":586,"centred":7,"gap":0},"after":{"offset":213,"max":626,"centred":7,"gap":0},"frames":[213]}
+  ✓   82 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (390) (3.3s)
+C3 r3 key1 393 chromium-headless-new-dark-reduce {"steps":[{"scrolled":{"offset":316,"max":583,"centred":10,"gap":0.5}}],"before":{"offset":364,"max":583,"centred":11,"gap":0.5},"after":{"offset":404,"max":623,"centred":11,"gap":0.5},"frames":[404]}
+  ✓   83 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (393) (4.1s)
+C3 r3 key2 393 chromium-headless-new-dark-reduce {"steps":[{"scrolled":{"offset":316,"max":583,"centred":10,"gap":0.5}}],"before":{"offset":412,"max":583,"centred":12,"gap":0.5},"after":{"offset":452,"max":623,"centred":12,"gap":0.5},"frames":[452]}
+  ✓   84 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (393) (4.2s)
+C3 r3 press 393 chromium-headless-new-dark-reduce {"steps":[{"pressed":"seat-7"}],"before":{"offset":172,"max":583,"centred":7,"gap":0.5},"after":{"offset":212,"max":623,"centred":7,"gap":0.5},"frames":[212]}
+  ✓   85 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (393) (3.0s)
+C3 r3 wheel 393 chromium-headless-new-dark-reduce {"steps":[{"wheeled":{"offset":172,"max":583,"centred":7,"gap":0.5}}],"before":{"offset":172,"max":583,"centred":7,"gap":0.5},"after":{"offset":212,"max":623,"centred":7,"gap":0.5},"frames":[212]}
+  ✓   86 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (393) (3.3s)
+C3 r3 current-shared 390 chromium-headless-new-dark-reduce {"before":{"offset":0,"max":682,"centred":2,"gap":19},"mid1":{"offset":0,"max":682,"centred":2,"gap":19},"after":{"offset":0,"max":722,"centred":2,"gap":21}}
+  ✓   87 [chromium-headless-new-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:162:1 › c3 r3 current-shared (390) (1.8s)
+  ✓   88 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓   89 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   90 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   91 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   92 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✓   93 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   94 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   95 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓   96 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓   97 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   98 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+  ✓   99 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  100 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓  101 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  102 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (4.1s)
+  ✓  103 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓  104 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:641:9 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it (4.4s)
+  ✓  105 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:672:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens (5.3s)
+C3 r2tip coarse-touch-dark-reduce none {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":250,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":900,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]},{"at":1500,"pointer":"Fullscreen","expanded":true,"active":"View layers","visible":true,"open":["View layers"],"tips":["View layers"]}]}
+  ✓  106 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover no current › c3 r2 tip none (4.9s)
+C3 r2tip coarse-touch-dark-reduce Equation {"pre":{"expanded":false,"active":"DIV","visible":true,"open":[],"tips":[]},"reads":[{"at":100,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":250,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":900,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]},{"at":1500,"pointer":"stage","expanded":true,"active":"Equation","visible":true,"open":["Equation"],"tips":["Equation"]}]}
+  ✓  107 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:35:9 › c3 · 390 · touch · tooltip after Escape and a hover Equation › c3 r2 tip Equation (5.0s)
+C3 r3 key1 390 coarse-touch-dark-reduce {"steps":[{"scrolled":{"offset":307,"max":666,"centred":9,"gap":0}}],"before":{"offset":359,"max":666,"centred":10,"gap":0},"after":{"offset":395,"max":702,"centred":10,"gap":0},"frames":[395]}
+  ✓  108 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (390) (4.1s)
+C3 r3 key2 390 coarse-touch-dark-reduce {"steps":[{"scrolled":{"offset":307,"max":666,"centred":9,"gap":0}}],"before":{"offset":411,"max":666,"centred":11,"gap":0},"after":{"offset":447,"max":702,"centred":11,"gap":0},"frames":[447]}
+  ✓  109 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (390) (4.2s)
+C3 r3 press 390 coarse-touch-dark-reduce {"steps":[{"pressed":"seat-7"}],"before":{"offset":203,"max":666,"centred":7,"gap":0},"after":{"offset":239,"max":702,"centred":7,"gap":0},"frames":[239]}
+  ✓  110 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (390) (3.0s)
+C3 r3 wheel 390 coarse-touch-dark-reduce {"steps":[{"wheeled":{"offset":151,"max":666,"centred":6,"gap":0}}],"before":{"offset":151,"max":666,"centred":6,"gap":0},"after":{"offset":187,"max":702,"centred":6,"gap":0},"frames":[187]}
+  ✓  111 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (390) (3.3s)
+C3 r3 key1 393 coarse-touch-dark-reduce {"steps":[{"scrolled":{"offset":306,"max":663,"centred":9,"gap":0.5}}],"before":{"offset":358,"max":663,"centred":10,"gap":0.5},"after":{"offset":394,"max":699,"centred":10,"gap":0.5},"frames":[394]}
+  ✓  112 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key1 (393) (4.1s)
+C3 r3 key2 393 coarse-touch-dark-reduce {"steps":[{"scrolled":{"offset":306,"max":663,"centred":9,"gap":0.5}}],"before":{"offset":410,"max":663,"centred":11,"gap":0.5},"after":{"offset":446,"max":699,"centred":11,"gap":0.5},"frames":[446]}
+  ✓  113 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 key2 (393) (4.2s)
+C3 r3 press 393 coarse-touch-dark-reduce {"steps":[{"pressed":"seat-7"}],"before":{"offset":202,"max":663,"centred":7,"gap":0.5},"after":{"offset":238,"max":699,"centred":7,"gap":0.5},"frames":[238]}
+  ✓  114 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 press (393) (3.0s)
+C3 r3 wheel 393 coarse-touch-dark-reduce {"steps":[{"wheeled":{"offset":150,"max":663,"centred":6,"gap":0.5}}],"before":{"offset":150,"max":663,"centred":6,"gap":0.5},"after":{"offset":186,"max":699,"centred":6,"gap":0.5},"frames":[186]}
+  ✓  115 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:115:9 › c3 r3 wheel (393) (3.3s)
+C3 r3 current-shared 390 coarse-touch-dark-reduce {"before":{"offset":0,"max":770,"centred":2,"gap":5},"mid1":{"offset":0,"max":770,"centred":2,"gap":5},"after":{"offset":0,"max":806,"centred":2,"gap":31}}
+  ✓  116 [coarse-touch-dark-reduce] › tests-visual/zz-c3-1141.spec.ts:162:1 › c3 r3 current-shared (390) (1.8s)
+
+  116 passed (5.9m)
+== done cure 20:47:52

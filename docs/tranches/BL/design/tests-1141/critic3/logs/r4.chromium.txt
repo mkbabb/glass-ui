@@ -1,0 +1,119 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium-phone r4cure 20:56:10 on a7d28e4 cure.patch
+
+Running 7 tests using 1 worker
+
+  ✓  1 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (1.9s)
+  ✓  2 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓  3 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch (2.4s)
+  ✓  4 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (1.8s)
+  ✓  5 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓  6 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch (2.4s)
+  ✓  7 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate (2.4s)
+
+  7 passed (16.2s)
+== done r4cure 20:56:27
+== chromium-phone r4red 20:56:27 on a0ae737 tests/docs from the base
+
+Running 7 tests using 1 worker
+
+  ✘  1 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light (1.9s)
+  ✘  2 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✘  3 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch (2.4s)
+  ✓  4 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light (1.8s)
+  ✓  5 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark (1.8s)
+  ✓  6 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch (2.4s)
+  ✘  7 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate (2.4s)
+
+
+  1) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light 
+
+    Error: the list wears the firm plate
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "firm"
+    Received: null
+
+      186 |  *  (SelectContent.vue): the overlay's glass, firmed so its rows read over any ground. */
+      187 | function expectFirm(plate: Plate, at = ""): void {
+    > 188 |     expect(plate.plate, `the list wears the firm plate${at}`).toBe("firm");
+          |                                                               ^
+      189 |     expect(plate.alpha, `the firm plate's fill${at}`).toBeGreaterThanOrEqual(0.75);
+      190 | }
+      191 |
+        at expectFirm (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:188:63)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:263:38
+
+    Error Context: tests-visual/test-results/release-11-1-1-glass-·-a-p-c253c--over-a-busy-ground-·-light-chromium-phone/error-context.md
+
+  2) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark 
+
+    Error: the list wears the firm plate
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "firm"
+    Received: null
+
+      186 |  *  (SelectContent.vue): the overlay's glass, firmed so its rows read over any ground. */
+      187 | function expectFirm(plate: Plate, at = ""): void {
+    > 188 |     expect(plate.plate, `the list wears the firm plate${at}`).toBe("firm");
+          |                                                               ^
+      189 |     expect(plate.alpha, `the firm plate's fill${at}`).toBeGreaterThanOrEqual(0.75);
+      190 | }
+      191 |
+        at expectFirm (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:188:63)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:263:38
+
+    Error Context: tests-visual/test-results/release-11-1-1-glass-·-a-p-b9253-1-over-a-busy-ground-·-dark-chromium-phone/error-context.md
+
+  3) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch 
+
+    Error: reduced transparency: no backdrop
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "none"
+    Received: "blur(0px) saturate(1.5)"
+
+      303 |         await info.attach("solid", { body: JSON.stringify({ reduced, opaque }), contentType: "application/json" });
+      304 |         if (reduced) {
+    > 305 |             expect(reduced.bf, "reduced transparency: no backdrop").toBe("none");
+          |                                                                     ^
+      306 |             expect(reduced.alpha, "reduced transparency: a solid fill").toBe(1);
+      307 |         }
+      308 |         expect(opaque.bf, "the opaque switch: no backdrop").toBe("none");
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:305:69
+
+    Error Context: tests-visual/test-results/release-11-1-1-glass-·-a-p-9a0b1-rency-and-the-opaque-switch-chromium-phone/error-context.md
+
+  4) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate 
+
+    Error: the list wears the firm plate · light
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: "firm"
+    Received: null
+
+      186 |  *  (SelectContent.vue): the overlay's glass, firmed so its rows read over any ground. */
+      187 | function expectFirm(plate: Plate, at = ""): void {
+    > 188 |     expect(plate.plate, `the list wears the firm plate${at}`).toBe("firm");
+          |                                                               ^
+      189 |     expect(plate.alpha, `the firm plate's fill${at}`).toBeGreaterThanOrEqual(0.75);
+      190 | }
+      191 |
+        at expectFirm (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:188:63)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-base/tests-visual/release-11-1-1.spec.ts:329:58
+
+    Error Context: tests-visual/test-results/release-11-1-1-glass-·-a-p-d07a6-its-field-on-the-firm-plate-chromium-phone/error-context.md
+
+  4 failed
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch 
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate 
+  3 passed (17.6s)
+exit 1
+== done r4red 20:56:45

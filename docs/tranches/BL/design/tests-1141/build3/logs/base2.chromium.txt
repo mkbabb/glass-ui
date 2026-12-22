@@ -1,0 +1,254 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium base2 20:09:10 on 85d60c5 the cure's final tests on the base src
+
+Running 52 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘   6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓   8 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘   9 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  10 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  11 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+B3L chromium-headless-new 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  12 [chromium-headless-new] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.4s)
+B3L chromium-headless-new 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  13 [chromium-headless-new] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+  ✓  14 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  15 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  16 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  17 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  18 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘  19 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  20 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  21 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘  22 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  23 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  24 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+B3L coarse-touch 2,1 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":379,"max":738,"centred":9,"off":0,"w2":80,"lastCut":355} | frames 343 | 379 | kept true
+  ✓  25 [coarse-touch] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.4s)
+B3L coarse-touch 2,2 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | frames 343 | 307 | kept true
+  ✓  26 [coarse-touch] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+  ✓  27 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓  28 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  29 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  30 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  31 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘  32 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  33 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  34 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘  35 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  36 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  37 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+B3L chromium-headless-new-dark-reduce 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  38 [chromium-headless-new-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.4s)
+B3L chromium-headless-new-dark-reduce 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  39 [chromium-headless-new-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+  ✓  40 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓  41 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.6s)
+  ✓  42 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  43 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+  ✓  44 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+  ✘  45 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+  ✓  46 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+  ✓  47 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✘  48 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+  ✓  49 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓  50 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+B3L coarse-touch-dark-reduce 2,1 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":379,"max":738,"centred":9,"off":0,"w2":80,"lastCut":355} | frames 343 | 379 | kept true
+  ✓  51 [coarse-touch-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.4s)
+B3L coarse-touch-dark-reduce 2,2 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | frames 343 | 307 | kept true
+  ✓  52 [coarse-touch-dark-reduce] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 702
+    Received: 671
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1732
+    Received: 1706
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--coarse-touch/error-context.md
+
+  5) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--chromium-headless-new-dark-reduce/error-context.md
+
+  6) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--chromium-headless-new-dark-reduce/error-context.md
+
+  7) [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 702
+    Received: 671
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--coarse-touch-dark-reduce/error-context.md
+
+  8) [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1732
+    Received: 1706
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/b3-base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--coarse-touch-dark-reduce/error-context.md
+
+  8 failed
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+  44 passed (1.6m)
+exit 1
+== done base2 20:10:49
+== chromium cure-b3l 20:10:49 on c6f0d47 row 4: the firm plate for both phone Selects in the exits gate; two comments
+
+Running 4 tests using 1 worker
+
+B3L chromium-headless-new 2,1 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":397,"max":666,"centred":10,"off":0,"w2":80,"lastCut":265} | frames 357 | 397 | kept true
+  ✓  1 [chromium-headless-new] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.5s)
+B3L chromium-headless-new 2,2 | before {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | after {"offset":317,"max":586,"centred":10,"off":0,"w2":40,"lastCut":265} | frames 357 | 317 | kept true
+  ✓  2 [chromium-headless-new] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+B3L coarse-touch 2,1 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":379,"max":738,"centred":9,"off":0,"w2":80,"lastCut":355} | frames 343 | 379 | kept true
+  ✓  3 [coarse-touch] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 1, a beat apart (2.4s)
+B3L coarse-touch 2,2 | before {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | after {"offset":307,"max":666,"centred":9,"off":0,"w2":44,"lastCut":355} | frames 343 | 307 | kept true
+  ✓  4 [coarse-touch] › tests-visual/zz-b3-1141.spec.ts:335:5 › b3l · seat 2 then seat 2, a beat apart (2.4s)
+
+  4 passed (11.9s)
+== done cure-b3l 20:11:01

@@ -1,0 +1,307 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== webkit 2287 base: originals + critic readings 14:56:06
+
+Running 11 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:579:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+CRIT1 webkit mouse as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:true dark:false reduce:false"}
+  ✓   6 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · as-is › crit1 · escape then hover (mouse, as-is) (4.3s)
+CRIT1 webkit mouse blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"}
+  ✓   7 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · blur › crit1 · escape then hover (mouse, blur) (4.3s)
+CRIT1 webkit touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:false dark:false reduce:false"}
+  ✓   8 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · as-is › crit1 · escape then hover (touch, as-is) (4.3s)
+CRIT1 webkit touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"}
+  ✓   9 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · blur › crit1 · escape then hover (touch, blur) (4.3s)
+CRIT2 webkit 390
+  before {"offset":317,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":10,"sharedZero":4,"pos":"0,0,0,0,29,77,125,173,221,269,317,365"}
+  after {"offset":309,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":9,"sharedZero":3,"pos":"0,0,0,21,69,117,165,213,261,309,357,405"}
+  grow: offset 309 centred-seat 9 off 0.00 | restated: centred true above true | original false
+  forced 0: offset 0 centred-seat 3 off 21.00 | restated: centred false above false | original false
+  forced 24: offset 21 centred-seat 3 off 0.00 | restated: centred true above false | original false
+  forced 261: offset 261 centred-seat 8 off 0.00 | restated: centred true above false | original false
+  ✓  10 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (390) (3.0s)
+CRIT2 webkit 1440
+  before {"offset":320,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":21,"sharedZero":15,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  after {"offset":312,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":20,"sharedZero":14,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  grow: offset 312 centred-seat 20 off 0.00 | restated: centred true above true | original false
+  forced 0: offset 0 centred-seat 13 off 24.00 | restated: centred false above false | original false
+  forced 24: offset 24 centred-seat 14 off 0.00 | restated: centred true above false | original false
+  forced 264: offset 264 centred-seat 19 off 0.00 | restated: centred true above false | original false
+  ✓  11 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (1440) (3.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+  2 skipped
+  7 passed (32.1s)
+exit 1
+== webkit 2287 cure: restated, light and dark-reduce 14:56:38
+
+Running 10 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:601:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓   6 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   7 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -   8 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   9 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  10 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:601:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+
+  4 skipped
+  6 passed (14.1s)
+== webkit 2370 base: originals + critic readings 14:56:53
+
+Running 11 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:532:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:579:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+CRIT1 webkit mouse as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:true dark:false reduce:false"}
+  ✓   6 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · as-is › crit1 · escape then hover (mouse, as-is) (4.3s)
+CRIT1 webkit mouse blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:true dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:true dark:false reduce:false"}
+  ✓   7 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · mouse · blur › crit1 · escape then hover (mouse, blur) (4.3s)
+CRIT1 webkit touch as-is | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"collapsed","active":"BODY","opened":true,"outs":["DIV->null"],"media":"hover:false dark:false reduce:false"}
+  ✓   8 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · as-is › crit1 · escape then hover (touch, as-is) (4.3s)
+CRIT1 webkit touch blur | escape: {"posture":"collapsed","active":"Expand dock","media":"hover:false dark:false reduce:false"} | +250: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"} | +1000: {"posture":"expanded","active":"BODY","opened":true,"outs":[],"media":"hover:false dark:false reduce:false"}
+  ✓   9 [webkit] › tests-visual/zz-critic-1141.spec.ts:44:13 › crit1 · escape then hover · touch · blur › crit1 · escape then hover (touch, blur) (4.2s)
+CRIT2 webkit 390
+  before {"offset":317,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":10,"sharedZero":4,"pos":"0,0,0,0,29,77,125,173,221,269,317,365"}
+  after {"offset":357,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":10,"sharedZero":3,"pos":"0,0,0,21,69,117,165,213,261,309,357,405"}
+  grow: offset 357 centred-seat 10 off 0.00 | restated: centred true above true | original true
+  forced 0: offset 0 centred-seat 3 off 21.00 | restated: centred false above false | original false
+  forced 24: offset 21 centred-seat 3 off 0.00 | restated: centred true above false | original false
+  forced 309: offset 309 centred-seat 9 off 0.00 | restated: centred true above true | original false
+  ✓  10 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (390) (2.9s)
+CRIT2 webkit 1440
+  before {"offset":320,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":21,"sharedZero":15,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  after {"offset":360,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":21,"sharedZero":14,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  grow: offset 360 centred-seat 21 off 0.00 | restated: centred true above true | original true
+  forced 0: offset 0 centred-seat 13 off 24.00 | restated: centred false above false | original false
+  forced 24: offset 24 centred-seat 14 off 0.00 | restated: centred true above false | original false
+  forced 312: offset 312 centred-seat 20 off 0.00 | restated: centred true above true | original false
+  ✓  11 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (1440) (3.0s)
+
+  2 skipped
+  9 passed (29.8s)
+== webkit 2370 cure: restated, light and dark-reduce 14:57:23
+
+Running 10 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -   3 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   4 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓   5 [webkit] › tests-visual/release-10-1-3.spec.ts:601:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✓   6 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.8s)
+  ✓   7 [webkit-dark-reduce] › tests-visual/release-10-1-2.spec.ts:545:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  -   8 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -   9 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  10 [webkit-dark-reduce] › tests-visual/release-10-1-3.spec.ts:601:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+
+  4 skipped
+  6 passed (13.5s)
+== webkit 2287 v11.2.1: the original capture test 14:57:37
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/feedback/alert.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.1/demo/stories/motion/deck.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 4 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✓  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+CRIT2 webkit 390
+  before {"offset":312,"client":374,"pad":"28px/28px","align":"start","pitch":48,"off":5,"centred":10,"sharedZero":4,"pos":"0,0,0,0,29,77,125,173,221,269,317,365"}
+  after {"offset":352,"client":374,"pad":"28px/28px","align":"start","pitch":48,"off":5,"centred":10,"sharedZero":3,"pos":"0,0,0,21,69,117,165,213,261,309,357,405"}
+  grow: offset 352 centred-seat 10 off 5.00 | restated: centred false above true | original true
+  forced 0: offset 0 centred-seat 3 off 21.00 | restated: centred false above false | original false
+  forced 24: offset 24 centred-seat 3 off 3.00 | restated: centred false above false | original false
+  forced 304: offset 304 centred-seat 9 off 5.00 | restated: centred false above true | original false
+  ✓  3 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (390) (3.0s)
+CRIT2 webkit 1440
+  before {"offset":312,"client":1424,"pad":"28px/28px","align":"start","pitch":48,"off":8,"centred":21,"sharedZero":15,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  after {"offset":352,"client":1424,"pad":"28px/28px","align":"start","pitch":48,"off":8,"centred":21,"sharedZero":14,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  grow: offset 352 centred-seat 21 off 8.00 | restated: centred false above true | original true
+  forced 0: offset 0 centred-seat 13 off 24.00 | restated: centred false above false | original false
+  forced 24: offset 24 centred-seat 14 off 0.00 | restated: centred true above false | original false
+  forced 304: offset 304 centred-seat 20 off 8.00 | restated: centred false above true | original false
+  ✓  4 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (1440) (3.0s)
+
+  4 passed (11.9s)
+== webkit 2287 v11.2.2: the original capture test 14:57:50
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/feedback/skeleton.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/foundations/shadows.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/navigation/pager-dots.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 4 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+CRIT2 webkit 390
+  before {"offset":317,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":10,"sharedZero":4,"pos":"0,0,0,0,29,77,125,173,221,269,317,365"}
+  after {"offset":309,"client":374,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":9,"sharedZero":3,"pos":"0,0,0,21,69,117,165,213,261,309,357,405"}
+  grow: offset 309 centred-seat 9 off 0.00 | restated: centred true above true | original false
+  forced 0: offset 0 centred-seat 3 off 21.00 | restated: centred false above false | original false
+  forced 24: offset 21 centred-seat 3 off 0.00 | restated: centred true above false | original false
+  forced 261: offset 261 centred-seat 8 off 0.00 | restated: centred true above false | original false
+  ✓  3 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (390) (3.1s)
+CRIT2 webkit 1440
+  before {"offset":320,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":21,"sharedZero":15,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  after {"offset":312,"client":1424,"pad":"4px/4px","align":"center","pitch":48,"off":0,"centred":20,"sharedZero":14,"pos":"0,0,0,0,0,0,0,0,0,0,0,0"}
+  grow: offset 312 centred-seat 20 off 0.00 | restated: centred true above true | original false
+  forced 0: offset 0 centred-seat 13 off 24.00 | restated: centred false above false | original false
+  forced 24: offset 24 centred-seat 14 off 0.00 | restated: centred true above false | original false
+  forced 264: offset 264 centred-seat 19 off 0.00 | restated: centred true above false | original false
+  ✓  4 [webkit] › tests-visual/zz-critic-1141.spec.ts:91:5 › crit2 · the scroll scene's re-snap and the restated clauses (1440) (3.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-v11.2.2/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+  2 passed (12.8s)
+exit 1
+== done 14:58:03

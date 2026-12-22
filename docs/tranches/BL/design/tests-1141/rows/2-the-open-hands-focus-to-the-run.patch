@@ -1,0 +1,207 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index 66d36e0..ca06849 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -44,7 +44,7 @@ import { readReducedMotion } from "../../composables/motion/core/useReducedMotio
+ import { useGlassBackdropLuminance } from "../../composables/glass/useGlassBackdropLuminance";
+ import { HOVER_INTENT_MS, OPEN_DISMISSABLE_LAYER_SELECTOR } from "./constants";
+ import { DockFace, provideDockContext } from "./composables/dockContext";
+-import { handFocus, handingFocus, useDockState } from "./composables/useDockState";
++import { handFocus, handingFocus, keyedLast, useDockState } from "./composables/useDockState";
+ import { useDockMorphOrchestrator } from "./composables/useDockMorph";
+ import { useDockExpandedSize } from "./composables/dockMorphMeasure";
+ import { useDockShellProps, type DockProps } from "./composables/useDockShellProps";
+@@ -619,6 +619,38 @@ watch(visualExpanded, async (isExpanded, was) => {
+     handFocus(target);
+ });
+ 
++/* THE OPEN HANDS FOCUS TO THE RUN. The mirror of the collapse's hand-off. On the expand
++   edge the folded face goes inert, and an engine can drop the focus it holds to <body> in
++   the patch that writes `inert`, before anything can take it. That drop is the dock's own
++   move, not focus leaving the dock, so it starts no wait (`onRootFocusOut`). Where that
++   focus is the keyboard's place (the reader's last press was a key, as after Escape, whose
++   collapse handed it to the summary), the run takes it once the face is live, on the seat
++   the open shows: the tab stop is read again first, so it is the current seat or the
++   first, where the open rests the run, and not a seat the keys reached before the fold,
++   which the run would travel to. Enter and Tab on the summary place focus themselves, and
++   a focus placed by then is left where it is. A press is the pointer's: the focus it
++   leaves on the summary drops as before, so a press that opens the dock moves no focus
++   into it. */
++function onRootFocusOut(event: FocusEvent): void {
++    const target = event.target instanceof Node ? event.target : null;
++    if (!event.relatedTarget && visualExpanded.value && summaryEl.value?.contains(target)) return;
++    onFocusOut(event);
++}
++watch(visualExpanded, async (isExpanded, was) => {
++    if (was || !isExpanded) return;
++    const held = deepActive();
++    if (!held || !summaryEl.value?.contains(held) || !keyedLast()) return;
++    await nextTick();
++    const now = deepActive();
++    if (now && now !== held && now !== document.body) return;
++    syncRoving();
++    const target =
++        fullEl.value?.querySelector<HTMLElement>(`:is(${FOCUSABLE_SELECTOR}):not([tabindex="-1"])`) ??
++        fullEl.value;
++    if (!target || target.closest("[inert]")) return;
++    handFocus(target);
++});
++
+ /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
+    approach pass-through to the TAPPED ELEMENT'S IDENTITY (captured at pointerdown)
+    so a mid-morph layer swap can never activate a DIFFERENT control under the
+@@ -698,7 +730,7 @@ defineExpose({
+         @mouseenter="onMouseEnter"
+         @mouseleave="onMouseLeave($event)"
+         @focusin="onFocusIn"
+-        @focusout="onFocusOut"
++        @focusout="onRootFocusOut"
+         @mousedown="onRootMousedown"
+         @pointerdown.capture="onPointerDownCapture"
+         @pointercancel.capture="onPointerCancelCapture"
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 44c7e4d..baf41ad 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -144,6 +144,8 @@ export function handFocus(el: HTMLElement): void {
+     handing = false;
+ }
+ export const handingFocus = (): boolean => handing;
++/** The reader's last press was a key, not a pointer's (`keyed`). */
++export const keyedLast = (): boolean => keyed;
+ 
+ const POINTER_RECORD: ReadonlyArray<readonly [string, (e: Event) => void]> = [
+     [
+diff --git a/tests-visual/release-10-1-3.spec.ts b/tests-visual/release-10-1-3.spec.ts
+index 9acea61..79dbcaf 100644
+--- a/tests-visual/release-10-1-3.spec.ts
++++ b/tests-visual/release-10-1-3.spec.ts
+@@ -601,6 +601,128 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
+     });
+ });
+ 
++// The hover after Escape, in any engine, with no swipe before it. Escape folds the dock
++// and hands focus to its folded face, where the reader sees it. The hover then opens the
++// dock and the folded face goes inert: the run takes that focus, and the face's drop of it
++// is not focus leaving the dock, so on this touch screen, which has no hover to hold it,
++// the dock is still open a second later. RED on 11.4.0 in Chromium and WebKit (focus fell
++// to <body>, and the dock folded 0.4 s after the hover); GREEN once the open hands focus on.
++test.describe("10.1.3 · 390 · touch · Escape, then hover", () => {
++    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
++    test("D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open", async ({
++        page,
++    }) => {
++        await open(page, "right");
++        const dock = page.locator(".glass-dock");
++        const s = mid(await rect(page, SUMMARY));
++        await page.touchscreen.tap(s.x, s.y);
++        await page.waitForTimeout(1300);
++        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
++        await page.locator('[data-witness="Equation"]').focus();
++        await page.keyboard.press("Escape");
++        await page.waitForTimeout(1300);
++        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
++        await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
++        await page.mouse.move(4, 700);
++        const h = mid(await rect(page, SUMMARY));
++        await page.mouse.move(h.x, h.y, { steps: 3 });
++        await page.waitForTimeout(1000);
++        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
++        expect(
++            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
++            "the run took focus",
++        ).toBe(true);
++    });
++
++    // A press on the folded face after Escape is the pointer's: it opens the dock and
++    // moves no focus into it, though the focus Escape left there still shows. RED once the
++    // open handed on any focus the reader could see on the folded face.
++    for (const press of ["click", "tap"] as const) {
++        test(`D-1 (critique-2) · after Escape a ${press} on the folded face opens the dock and moves no focus into it`, async ({
++            page,
++        }) => {
++            await open(page, "right");
++            const dock = page.locator(".glass-dock");
++            const s = mid(await rect(page, SUMMARY));
++            await page.touchscreen.tap(s.x, s.y);
++            await page.waitForTimeout(1300);
++            await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
++            await page.locator('[data-witness="Equation"]').focus();
++            await page.keyboard.press("Escape");
++            await page.waitForTimeout(1300);
++            await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
++            await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
++            const h = mid(await rect(page, SUMMARY));
++            if (press === "tap") await page.touchscreen.tap(h.x, h.y);
++            else await page.mouse.click(h.x, h.y);
++            await page.waitForTimeout(1300);
++            await expect(dock, `the ${press} expanded the dock`).toHaveClass(/expanded/);
++            expect(
++                await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
++                "focus stayed out of the run",
++            ).toBe(false);
++        });
++    }
++
++    // The arrow keys move the run's tab stop to its last seat, Escape folds the dock, and a
++    // hover opens it. The open rests the run at its start, and the run takes focus on a
++    // seat it shows there, so nothing travels. RED on 11.4.0 (focus fell to <body>), and
++    // RED once the open handed focus to the stop the keys had left, which glided the run
++    // under the pointer (0 -> 366 at 390).
++    test("D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens", async ({
++        page,
++    }) => {
++        await open(page, "right", "anchored", "&seats=8");
++        const dock = page.locator(".glass-dock");
++        const run = dock.locator(".dock-run");
++        const s = mid(await rect(page, SUMMARY));
++        await page.touchscreen.tap(s.x, s.y);
++        await page.waitForTimeout(1300);
++        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
++        await page.locator('[data-witness="View layers"]').focus();
++        for (let i = 0; i < 12; i++) await page.keyboard.press("ArrowRight");
++        await page.waitForTimeout(900);
++        expect(await run.evaluate((el) => el.scrollLeft), "the keys carried the run").toBeGreaterThan(0);
++        await page.keyboard.press("Escape");
++        await page.waitForTimeout(1300);
++        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
++        await page.mouse.move(4, 700);
++        const h = mid(await rect(page, SUMMARY));
++        await page.mouse.move(h.x, h.y, { steps: 3 });
++        // The run's offset each frame from the first that shows it open.
++        const offsets = await run.evaluate(
++            (el) =>
++                new Promise<number[]>((resolve) => {
++                    const out: number[] = [];
++                    const t0 = performance.now();
++                    const tick = () =>
++                        requestAnimationFrame(() => {
++                            if (el.classList.contains("is-active")) out.push(el.scrollLeft);
++                            if (performance.now() - t0 < 1200) tick();
++                            else resolve(out);
++                        });
++                    tick();
++                }),
++        );
++        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
++        expect(offsets.length, "frames read with the run open").toBeGreaterThan(10);
++        expect(
++            Math.max(...offsets) - Math.min(...offsets),
++            `the run kept its offset after the open (${[...new Set(offsets.map(Math.round))].join(", ")})`,
++        ).toBeLessThanOrEqual(1);
++        expect(
++            await run.evaluate((el) => {
++                const at = document.activeElement;
++                if (!at || !el.contains(at)) return false;
++                const port = el.getBoundingClientRect();
++                const box = at.getBoundingClientRect();
++                return box.left >= port.left - 0.5 && box.right <= port.right + 0.5;
++            }),
++            "the run took focus on a seat it shows",
++        ).toBe(true);
++    });
++});
++
+ // ── critique-4 (round 4) ─────────────────────────────────────────────────────────────
+ 
+ // D-1: nothing the dock paints shows outside its plate during a morph. The layers lay

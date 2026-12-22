@@ -1,0 +1,863 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/critic.config.ts",
+      "tests-visual/zz-critic-1141.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "-g",
+      "crit1|crit3|after a clickless, cancel-less",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/critic.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic/logs/proto2.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5743 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-cure-380ec2b57/",
+      "url": "http://localhost:5743",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4779,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:01:50.257Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4770,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:26.097Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 534,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4754,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:01:55.117Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4755,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:30.945Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 536,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-critic-1141.spec.ts",
+      "file": "zz-critic-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "crit1 · escape then hover · mouse · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (mouse, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4114,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new mouse as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:01:59.880Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-c6656940f3d2034fbcf5",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (mouse, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4119,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch mouse as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:35.712Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-628283280cc59852c18e",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · mouse · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (mouse, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4124,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new mouse blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:03.998Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-52b1aa31d5ed4b01b566",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (mouse, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4128,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch mouse blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:39.836Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-6de18e76e7a3b0866087",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · touch · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (touch, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4116,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:08.130Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-c94307b85f01a9a9a94d",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (touch, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4106,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:43.968Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-96119df224c626a9d98b",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · touch · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (touch, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4112,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:12.251Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-d59e75c529a9ec1efc81",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (touch, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4129,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:48.080Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-3b3120c394d988d42a40",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit3 · D-1 hover sequence · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 143,
+          "column": 10,
+          "specs": [
+            {
+              "title": "crit3 · swipe, Escape, hover (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4743,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 chromium-headless-new as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:16.367Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-1d15a27af3b15313ff94",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            },
+            {
+              "title": "crit3 · swipe, Escape, hover (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4744,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 coarse-touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"View layers\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:52.215Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-eaead14c4e2105881b60",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "crit3 · D-1 hover sequence · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 143,
+          "column": 10,
+          "specs": [
+            {
+              "title": "crit3 · swipe, Escape, hover (blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4756,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 chromium-headless-new blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:21.114Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-114fc41e70f500db2892",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            },
+            {
+              "title": "crit3 · swipe, Escape, hover (blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4747,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT3 coarse-touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T20:02:56.963Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-1e6efe30bd8d2315905f",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 145,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T20:01:48.722Z",
+    "duration": 73027.02399999999,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

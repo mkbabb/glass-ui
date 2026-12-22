@@ -1,0 +1,21 @@
+#!/bin/bash
+# Critic round 3: one leg on one tree, under this seat's lock (one heavy run at a time).
+# Usage: leg.sh <tree> <label> <engine> <builds|-> <projects> <grep>
+set -e
+D=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141
+T="$D/trees/$1"; LABEL="$2"; ENGINE="$3"; BUILDS="$4"; PROJECTS="$5"; G="$6"
+test -d "$T"
+cd "$T"
+P=""
+for p in ${PROJECTS//,/ }; do P="$P --project=$p"; done
+SPECS="tests-visual/release-10-1-2.spec.ts tests-visual/release-10-1-3.spec.ts tests-visual/zz-c3-1141.spec.ts"
+if [ "$ENGINE" = webkit ]; then
+  for b in ${BUILDS//,/ }; do
+    echo "== webkit $b $LABEL $(date +%T) on $(git -C "$T" log --oneline -1)"
+    WK_BUILD=$b PI_REPORT=$D/critic3/logs/$LABEL.webkit-$b.json npx playwright test -c tests-visual/c3.config.ts $SPECS -g "$G" $P --workers=1 || echo "exit $?"
+  done
+else
+  echo "== chromium $LABEL $(date +%T) on $(git -C "$T" log --oneline -1)"
+  PI_REPORT=$D/critic3/logs/$LABEL.chromium.json npx playwright test -c tests-visual/c3.config.ts $SPECS -g "$G" $P --workers=1 || echo "exit $?"
+fi
+echo "== done $LABEL $(date +%T)"

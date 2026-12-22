@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index ca06849..5ff05ac 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -730,7 +730,7 @@ defineExpose({
+         @mouseenter="onMouseEnter"
+         @mouseleave="onMouseLeave($event)"
+         @focusin="onFocusIn"
+-        @focusout="onRootFocusOut"
++        @focusout="onFocusOut"
+         @mousedown="onRootMousedown"
+         @pointerdown.capture="onPointerDownCapture"
+         @pointercancel.capture="onPointerCancelCapture"

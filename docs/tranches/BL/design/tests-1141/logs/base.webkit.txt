@@ -1,0 +1,181 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== webkit 2287 13:25:18
+
+Running 8 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.1s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.1s)
+  -  3 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · as-is › diag545 · the swipe's events (as-is)
+  -  4 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · pan-x › diag545 · the swipe's events (pan-x)
+DIAG591 webkit 390 as-is {"g0":{"offset":317,"max":586,"centred":10,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g1":{"offset":317,"max":586,"centred":10,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g2":{"offset":309,"max":626,"centred":9,"off":0,"widths":[40,40,80,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null}}
+DIAG591T webkit 390 as-is f 0 317 | scroll 309
+  ✓  5 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · as-is (2.5s)
+DIAG591 webkit 390 no-snap {"g0":{"offset":300,"max":586,"centred":10,"off":17,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g1":{"offset":300,"max":586,"centred":10,"off":17,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g2":{"offset":300,"max":626,"centred":9,"off":9,"widths":[40,40,80,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null}}
+DIAG591T webkit 390 no-snap f 0 300
+  ✓  6 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · no-snap (2.6s)
+DIAG591 webkit 1440 as-is {"g0":{"offset":320,"max":1456,"centred":21,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g1":{"offset":320,"max":1456,"centred":21,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g2":{"offset":312,"max":1496,"centred":20,"off":0,"widths":[40,40,80,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null}}
+DIAG591T webkit 1440 as-is f 0 320 | scroll 312
+  ✓  7 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · as-is (2.6s)
+DIAG591 webkit 1440 no-snap {"g0":{"offset":300,"max":1456,"centred":21,"off":20,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g1":{"offset":300,"max":1456,"centred":21,"off":20,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g2":{"offset":300,"max":1496,"centred":20,"off":12,"widths":[40,40,80,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null}}
+DIAG591T webkit 1440 no-snap f 0 300
+  ✓  8 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · no-snap (2.6s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      558 |         await frames2();
+      559 |         await page.waitForTimeout(200);
+    > 560 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      561 |     });
+      562 | }
+      563 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-2.spec.ts:560:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+  2 skipped
+  4 passed (17.9s)
+exit 1
+== webkit 2370 13:25:37
+
+Running 8 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✓  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.9s)
+  -  3 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · as-is › diag545 · the swipe's events (as-is)
+  -  4 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · pan-x › diag545 · the swipe's events (pan-x)
+DIAG591 webkit 390 as-is {"g0":{"offset":317,"max":586,"centred":10,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g1":{"offset":317,"max":586,"centred":10,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g2":{"offset":357,"max":626,"centred":10,"off":0,"widths":[40,40,80,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null}}
+DIAG591T webkit 390 as-is f 0 317 | scroll 357
+  ✓  5 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · as-is (2.5s)
+DIAG591 webkit 390 no-snap {"g0":{"offset":300,"max":586,"centred":10,"off":17,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g1":{"offset":300,"max":586,"centred":10,"off":17,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g2":{"offset":300,"max":626,"centred":9,"off":9,"widths":[40,40,80,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null}}
+DIAG591T webkit 390 no-snap f 0 300
+  ✓  6 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · no-snap (2.5s)
+DIAG591 webkit 1440 as-is {"g0":{"offset":320,"max":1456,"centred":21,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g1":{"offset":320,"max":1456,"centred":21,"off":0,"widths":[40,40,40,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null},"g2":{"offset":360,"max":1496,"centred":21,"off":0,"widths":[40,40,80,40,40],"pitch":48,"snap":"x mandatory","inlineSnap":"","current":null}}
+DIAG591T webkit 1440 as-is f 0 320 | scroll 360
+  ✓  7 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · as-is (3.3s)
+DIAG591 webkit 1440 no-snap {"g0":{"offset":300,"max":1456,"centred":21,"off":20,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g1":{"offset":300,"max":1456,"centred":21,"off":20,"widths":[40,40,40,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null},"g2":{"offset":300,"max":1496,"centred":20,"off":12,"widths":[40,40,80,40,40],"pitch":48,"snap":"none","inlineSnap":"none","current":null}}
+DIAG591T webkit 1440 no-snap f 1 300
+  ✓  8 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · no-snap (2.5s)
+
+  2 skipped
+  6 passed (17.0s)
+== webkit 2388 13:25:54
+
+Running 8 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.0m)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.0m)
+  ✘  3 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · as-is › diag545 · the swipe's events (as-is) (1.0m)
+  ✘  4 [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · pan-x › diag545 · the swipe's events (pan-x) (1.0m)
+  ✘  5 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · as-is (1.0m)
+  ✘  6 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · no-snap (1.0m)
+  ✘  7 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · as-is (1.0m)
+  ✘  8 [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · no-snap (1.0m)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  3) [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · as-is › diag545 · the swipe's events (as-is) 
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag545-·-390-24026-·-the-swipe-s-events-as-is--webkit/error-context.md
+
+  4) [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · pan-x › diag545 · the swipe's events (pan-x) 
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag545-·-390-826db-·-the-swipe-s-events-pan-x--webkit/error-context.md
+
+  5) [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · as-is ─────────────────────
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag591-·-390-·-as-is-webkit/error-context.md
+
+  6) [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · no-snap ───────────────────
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag591-·-390-·-no-snap-webkit/error-context.md
+
+  7) [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · as-is ────────────────────
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag591-·-1440-·-as-is-webkit/error-context.md
+
+  8) [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · no-snap ──────────────────
+
+    Test timeout of 60000ms exceeded while setting up "page".
+
+    Error: browserContext.newPage: Protocol error (Emulation.setAuthCredentials): Some arguments of method 'Emulation.setAuthCredentials' can't be processed
+
+    Error Context: tests-visual/test-results/zz-diag-1141-diag591-·-1440-·-no-snap-webkit/error-context.md
+
+  8 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · as-is › diag545 · the swipe's events (as-is) 
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:27:9 › diag545 · 390 touch · pan-x › diag545 · the swipe's events (pan-x) 
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · as-is ──────────────────────
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 390 · no-snap ────────────────────
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · as-is ─────────────────────
+    [webkit] › tests-visual/zz-diag-1141.spec.ts:80:9 › diag591 · 1440 · no-snap ───────────────────
+exit 1

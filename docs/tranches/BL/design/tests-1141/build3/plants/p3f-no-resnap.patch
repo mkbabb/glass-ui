@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 3676969..7b40ec1 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -536,7 +536,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         const seat = restingSeat();
+         const at = run && seat ? centreFor(run, seat) : NaN;
+         if (run && Math.abs(at - scrollPos(run)) < 1) restAt = at;
+-        else if (!(Math.abs(at - restAt) >= 0.5 && hold())) restSoon();
++        else restSoon();
+         if (settling && !holding()) settleSoon();
+     }
+ 

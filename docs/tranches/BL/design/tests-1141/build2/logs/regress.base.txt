@@ -1,0 +1,441 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== regress-base 16:43:47 on 04553ad the cure's tests on the base src
+
+Running 17 tests using 1 worker
+
+  ✘   1 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) (770ms)
+  ✘   2 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) (630ms)
+  ✘   3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill (1.0s)
+  ✘   4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre (1.4s)
+  ✘   5 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:535:5 › coarse phone, round 1 › c4 coarse 390: a keyboard-focused seat under the pointer keeps its whole ring (1.6s)
+  ✘   6 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:618:1 › c4 desktop: a keyboard-focused seat under the pointer keeps its whole ring (1.6s)
+  ✘   7 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › critique 2, coarse phone › e2 at 390: focused, hovered tab seats keep their whole ring on every edge (1.8s)
+  ✘   8 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (4.3s)
+  ✘   9 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › critique 2, coarse phone › e4 at 390: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring (2.6s)
+  ✘  10 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 390: focused, hovered tab seats keep their whole ring on every edge (1.8s)
+  ✘  11 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 1440: focused, hovered tab seats keep their whole ring on every edge (1.8s)
+  ✘  12 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled (4.3s)
+  ✘  13 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › e4 at 1440: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring (2.6s)
+  ✓  14 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › critique 5, coarse phone › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (1.5s)
+  ✘  15 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round (2.0s)
+  ✘  16 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag (950ms)
+  ✘  17 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag (912ms)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: tests-visual/test-results/release-10-1-1-10-1-1-O-10-e8441-un-and-not-clipped-desktop--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: tests-visual/test-results/release-10-1-1-10-1-1-O-10-a5595--run-and-not-clipped-phone--chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill 
+
+    Error: min ({"id":"min","thumb":{"l":24,"r":44,"t":12,"b":32,"w":20,"h":20},"range":{"l":-228.25,"r":43.75,"t":12,"b":32,"w":272,"h":20},"track":{"l":24,"r":296,"t":12,"b":32,"w":272,"h":20},"opacity":1,"visibility":"visible","paint":"rgba(0, 0, 0, 0)"}): thumb painted
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /rgba\(0, 0, 0, 0\)|transparent/
+    Received string:      "rgba(0, 0, 0, 0)"
+
+      389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);
+      390 |         expect(row.visibility, `${cell}: thumb visible`).toBe("visible");
+    > 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+          |                                                         ^
+      392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);
+      393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);
+      394 |         // Inscribed: inside the track on both axes, and inside the fill.
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:391:57
+
+    Error Context: tests-visual/test-results/release-10-1-5-g3-the-Slid-64159-mid-and-max-inside-the-fill-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre 
+
+    Error: the loupe mounts on the grasp ({"mounted":false,"p":0.25,"x":null,"fillW":null,"centre":73,"fillEnd":83})
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      497 |     });
+      498 |     await page.mouse.up();
+    > 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);
+          |                                                                                       ^
+      500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+      501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+      502 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:499:87
+
+    Error Context: tests-visual/test-results/release-10-1-5-c1-a-value--cea51-point-is-the-thumb-s-centre-chromium-headless-new/error-context.md
+
+  5) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:535:5 › coarse phone, round 1 › c4 coarse 390: a keyboard-focused seat under the pointer keeps its whole ring 
+
+    Error: Seat 1 ({"focusVisible":true,"hover":true,"scale":1,"width":44,"outline":"solid","ink":4,"ring":{"l":174.5,"r":226.5,"t":20,"b":72},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at c4 (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:613:47)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:536:9
+
+    Error Context: tests-visual/test-results/release-10-1-5-coarse-phon-82017-ointer-keeps-its-whole-ring-chromium-headless-new/error-context.md
+
+  6) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:618:1 › c4 desktop: a keyboard-focused seat under the pointer keeps its whole ring 
+
+    Error: Seat 1 ({"focusVisible":true,"hover":true,"scale":1,"width":40,"outline":"solid","ink":4,"ring":{"l":628.375,"r":676.375,"t":20,"b":68},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at c4 (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:613:47)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:620:5
+
+    Error Context: tests-visual/test-results/release-10-1-5-c4-desktop--ab56a-ointer-keeps-its-whole-ring-chromium-headless-new/error-context.md
+
+  7) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › critique 2, coarse phone › e2 at 390: focused, hovered tab seats keep their whole ring on every edge 
+
+    Error: S1 ({"focusVisible":true,"hover":true,"scale":1,"width":91.1875,"outline":"solid","ink":4,"ring":{"l":36.859375,"r":136.046875,"t":20,"b":72},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:664:42
+
+    Error Context: tests-visual/test-results/release-10-1-5-critique-2--c9524-ir-whole-ring-on-every-edge-chromium-headless-new/error-context.md
+
+  8) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: S1 ({"focusVisible":true,"hover":true,"scale":1,"width":91.1875,"outline":"solid","ink":4,"ring":{"l":62.859375,"r":162.046875,"t":20,"b":72},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:708:42
+
+    Error Context: tests-visual/test-results/release-10-1-5-critique-2--d0cb9--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md
+
+  9) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › critique 2, coarse phone › e4 at 390: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring 
+
+    Error: 390 capped S3 ({"focusVisible":true,"outline":"solid","ink":4,"past":{"l":-104,"r":4.09,"t":0,"b":0},"seat":[196.5,301.59,24,68]}): ring inside the run (r)
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4.09
+
+      1042 |     expect(read.outline, `${at}: the ring paints`).not.toBe("none");
+      1043 |     for (const [side, past] of Object.entries(read.past)) {
+    > 1044 |         expect(past, `${at}: ring inside the run (${side})`).toBeLessThanOrEqual(0.5);
+           |                                                              ^
+      1045 |     }
+      1046 | }
+      1047 |
+        at expectRingInsideRun (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1044:62)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:738:9
+
+    Error Context: tests-visual/test-results/release-10-1-5-critique-2--b956f-d-keeps-the-end-seat-s-ring-chromium-headless-new/error-context.md
+
+  10) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 390: focused, hovered tab seats keep their whole ring on every edge 
+
+    Error: S1 ({"focusVisible":true,"hover":true,"scale":1,"width":91.1875,"outline":"solid","ink":4,"ring":{"l":40.859375,"r":140.046875,"t":21,"b":67},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:664:42
+
+    Error Context: tests-visual/test-results/release-10-1-5-e2-at-390-f-e62d2-ir-whole-ring-on-every-edge-chromium-headless-new/error-context.md
+
+  11) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 1440: focused, hovered tab seats keep their whole ring on every edge 
+
+    Error: S1 ({"focusVisible":true,"hover":true,"scale":1,"width":97.921875,"outline":"solid","ink":4,"ring":{"l":557.953125,"r":663.875,"t":21,"b":67},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:664:42
+
+    Error Context: tests-visual/test-results/release-10-1-5-e2-at-1440--0ba7a-ir-whole-ring-on-every-edge-chromium-headless-new/error-context.md
+
+  12) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+
+    Error: S1 ({"focusVisible":true,"hover":true,"scale":1,"width":91.1875,"outline":"solid","ink":4,"ring":{"l":64.859375,"r":164.046875,"t":21,"b":67},"clips":[]}): the run clips
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      599 |     await expectHoverScale(page, String(read.scale), cell);
+      600 |     expect(read.outline, `${cell}: the ring paints`).not.toBe("none");
+    > 601 |     expect(read.clips.length, `${cell}: the run clips`).toBeGreaterThan(0);
+          |                                                         ^
+      602 |     for (const c of read.clips) {
+      603 |         expect(read.ring.l, `${cell}: ring inside ${c.cls} (left)`).toBeGreaterThanOrEqual(c.l - 0.5);
+      604 |         expect(read.ring.r, `${cell}: ring inside ${c.cls} (right)`).toBeLessThanOrEqual(c.r + 0.5);
+        at expectFocusedRingWhole (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:601:57)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:708:42
+
+    Error Context: tests-visual/test-results/release-10-1-5-e3-at-390-t-1ec7a--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md
+
+  13) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › e4 at 1440: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring 
+
+    Error: 1440 capped S3 ({"focusVisible":true,"outline":"solid","ink":4,"past":{"l":-96,"r":4.19,"t":-1,"b":-1},"seat":[713,827.19,25,63]}): ring inside the run (r)
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4.19
+
+      1042 |     expect(read.outline, `${at}: the ring paints`).not.toBe("none");
+      1043 |     for (const [side, past] of Object.entries(read.past)) {
+    > 1044 |         expect(past, `${at}: ring inside the run (${side})`).toBeLessThanOrEqual(0.5);
+           |                                                              ^
+      1045 |     }
+      1046 | }
+      1047 |
+        at expectRingInsideRun (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1044:62)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:738:9
+
+    Error Context: tests-visual/test-results/release-10-1-5-e4-at-1440--76718-d-keeps-the-end-seat-s-ring-chromium-headless-new/error-context.md
+
+  14) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round 
+
+    Error: 320 focus S4 ({"focusVisible":true,"outline":"solid","ink":4,"past":{"l":-195.19,"r":4.28,"t":-1,"b":-1},"seat":[207.19,312.28,25,63]}): ring inside the run (r)
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 0.5
+    Received:    4.28
+
+      1042 |     expect(read.outline, `${at}: the ring paints`).not.toBe("none");
+      1043 |     for (const [side, past] of Object.entries(read.past)) {
+    > 1044 |         expect(past, `${at}: ring inside the run (${side})`).toBeLessThanOrEqual(0.5);
+           |                                                              ^
+      1045 |     }
+      1046 | }
+      1047 |
+        at expectRingInsideRun (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1044:62)
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1210:13
+
+    Error Context: tests-visual/test-results/release-10-1-5-k3-at-320-a-13047-the-fit-law-and-rests-round-chromium-headless-new/error-context.md
+
+  15) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+
+    Error: dark fill 186,183,171,255 is quiet
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 80
+    Received:    255
+
+      1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.
+      1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);
+    > 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);
+           |                                                          ^
+      1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);
+      1619 |         await page.mouse.move(2, 790);
+      1620 |         if (test.info().project.use.isMobile) return;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1617:58
+
+    Error Context: tests-visual/test-results/release-10-1-5-critique-7--78b10-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md
+
+  16) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+
+    Error: dark fill 186,183,171,255 is quiet
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 80
+    Received:    255
+
+      1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.
+      1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);
+    > 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);
+           |                                                          ^
+      1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);
+      1619 |         await page.mouse.move(2, 790);
+      1620 |         if (test.info().project.use.isMobile) return;
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-5.spec.ts:1617:58
+
+    Error Context: tests-visual/test-results/release-10-1-5-m3-O-167-th-dacfe-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md
+
+  16 failed
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:535:5 › coarse phone, round 1 › c4 coarse 390: a keyboard-focused seat under the pointer keeps its whole ring 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:618:1 › c4 desktop: a keyboard-focused seat under the pointer keeps its whole ring 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › critique 2, coarse phone › e2 at 390: focused, hovered tab seats keep their whole ring on every edge 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › critique 2, coarse phone › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › critique 2, coarse phone › e4 at 390: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 390: focused, hovered tab seats keep their whole ring on every edge 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:661:5 › e2 at 1440: focused, hovered tab seats keep their whole ring on every edge 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:673:5 › e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:722:5 › e4 at 1440: a run whose seats all show, capped under its reserve, holds the fit law and keeps the end seat's ring 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1187:5 › k3 at 320: a capped dock whose seats all show holds the fit law and rests round 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+  1 passed (39.4s)
+exit 1
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:758:1 › hold · a keep-dock-open Popover in the dock's slot holds it past the idle window and closes with it (1.0m)
+
+
+  1) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:758:1 › hold · a keep-dock-open Popover in the dock's slot holds it past the idle window and closes with it 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('.pop-dock [aria-label="Share"]')
+        - locator resolved to <button type="button" tabindex="-1" aria-label="Share" data-press-armed="" data-state="closed" aria-expanded="false" aria-haspopup="dialog" data-glass-dock-seat="" id="reka-popover-trigger-v-1" class="dock-icon-button glass-capsule-hover">⇪</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not visible
+        - retrying click action
+          - waiting 100ms
+        114 × waiting for element to be visible, enabled and stable
+            - element is not visible
+          - retrying click action
+            - waiting 500ms
+
+
+      774 |     const share = page.locator('.pop-dock [aria-label="Share"]');
+      775 |     if (touch) await share.tap();
+    > 776 |     else await share.click();
+          |                      ^
+      777 |     await page.waitForTimeout(400);
+      778 |     const opened = await state();
+      779 |     if (!touch) await page.mouse.move(4, 4);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-11-0-2.spec.ts:776:22
+
+    Error Context: tests-visual/test-results/release-11-0-2-hold-·-a-ke-bc884-e-window-and-closes-with-it-chromium-headless-new/error-context.md
+
+  1 failed
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:758:1 › hold · a keep-dock-open Popover in the dock's slot holds it past the idle window and closes with it 
+exit 1
+== done 16:45:30

@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 44c7e4d..b2f36bf 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -576,7 +576,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+                 // A release before the hold lapses is a tap: the long press is off.
+                 cancelLongPress();
+                 if (press !== "down") return;
+-                if ((e as PointerEvent).pointerType === "touch") press = "tap";
++                if ((e as PointerEvent).pointerType === "touch") return;
+                 else endPressAtTaskEnd();
+             },
+         ],

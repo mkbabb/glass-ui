@@ -1,0 +1,426 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+== chromium red2 15:25:48 on 04553ad the cure's tests on the base src
+[WebServer] (!) Failed to run dependency scan. Skipping dependency pre-bundling. Error: The following dependencies are imported but could not be resolved:
+[WebServer] 
+[WebServer]   @mkbabb/glass-ui/badge (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/display/badge.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/button (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/checkbox (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/forms/checks.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/status-dot (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/display/atoms.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/label (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/feedback/alert.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/surface (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/display/surface.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/handmark (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/handmark.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/slider (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/forms/slider.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/card (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/display/card.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/metric (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/data/metric.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/pager-dots (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/navigation/carousel.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/typewriter (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/text-motion.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/progress (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/feedback/progress.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/deck (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/deck.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/sidebar (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/navigation/toc-tracking.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/music-staff (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/display/music-staff.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/tabs (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/navigation/tabs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/textarea (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/forms/textarea.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/motion-core (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/scroll-progress-rim (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/motion/scroll.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/toast (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/feedback/toast.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/input (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/forms/inputs.vue?id=0)
+[WebServer]   @mkbabb/glass-ui/carousel (imported by /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/demo/stories/navigation/carousel.vue?id=0)
+[WebServer] 
+[WebServer] Are they installed?
+[WebServer]     at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:31452:33
+[WebServer]     at async file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33703:15
+
+Running 96 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.2s)
+  ✓   2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.7s)
+  ✓   3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.3s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.7s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.3s)
+  ✓   6 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.7s)
+  ✓   7 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘   8 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✓   9 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘  10 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.1s)
+B1 chromium-headless-new mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  11 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.2s)
+B1 chromium-headless-new touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  12 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.1s)
+B3 chromium-headless-new mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  13 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.8s)
+B3 chromium-headless-new touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  14 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.8s)
+B2 chromium-headless-new 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  15 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  16 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  17 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  18 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.1s)
+B2 chromium-headless-new 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  19 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.5s)
+B2 chromium-headless-new 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  20 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  21 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  22 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  23 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.1s)
+B2 chromium-headless-new 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  24 [chromium-headless-new] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.5s)
+  ✓  25 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+  ✓  26 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  27 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.3s)
+  ✓  28 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.7s)
+  ✓  29 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.3s)
+  ✓  30 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+  ✓  31 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.8s)
+  ✘  32 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.8s)
+  ✓  33 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘  34 [coarse-touch] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.1s)
+B1 coarse-touch mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  35 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.2s)
+B1 coarse-touch touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  36 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.2s)
+B3 coarse-touch mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  37 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.8s)
+B3 coarse-touch touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  38 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.8s)
+B2 coarse-touch 390 interior | before {"offset":307,"max":666,"centred":9,"off":0} | after {"offset":343,"max":702,"centred":9,"off":0} | frames 343,343,343,343,343,343,343,343,343,343,343,343 | kept true original true
+  ✓  39 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.6s)
+B2 coarse-touch 390 start | before {"offset":0,"max":666,"centred":3,"off":5} | after {"offset":0,"max":702,"centred":3,"off":31} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  40 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.6s)
+B2 coarse-touch 390 end | before {"offset":666,"max":666,"centred":16,"off":5} | after {"offset":702,"max":702,"centred":16,"off":5} | frames 702,702,702,702,702,702,702,702,702,702,702,702 | kept true original true
+  ✓  41 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.6s)
+B2 coarse-touch 390 current | before {"offset":411,"max":770,"centred":10,"off":0} | after {"offset":447,"max":806,"centred":10,"off":0} | frames 447,447,447,447,447,447,447,447,447,447,447,447 | kept true original true
+  ✓  42 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.1s)
+B2 coarse-touch 390 strayed | before {"offset":151,"max":770,"centred":6,"off":0} | after {"offset":187,"max":806,"centred":6,"off":0} | frames 187,187,187,187,187,187,187,187,187,187,187,187 | kept true original true
+  ✓  43 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.5s)
+B2 coarse-touch 1440 interior | before {"offset":302,"max":1696,"centred":19,"off":0} | after {"offset":338,"max":1732,"centred":19,"off":0} | frames 338,338,338,338,338,338,338,338,338,338,338,338 | kept true original true
+  ✓  44 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.6s)
+B2 coarse-touch 1440 start | before {"offset":0,"max":1696,"centred":13,"off":10} | after {"offset":0,"max":1732,"centred":12,"off":26} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  45 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.6s)
+B2 coarse-touch 1440 end | before {"offset":1696,"max":1696,"centred":46,"off":10} | after {"offset":1732,"max":1732,"centred":46,"off":10} | frames 1732,1732,1732,1732,1732,1732,1732,1732,1732,1732,1732,1732 | kept true original true
+  ✓  46 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.6s)
+B2 coarse-touch 1440 current | before {"offset":458,"max":1800,"centred":21,"off":0} | after {"offset":494,"max":1836,"centred":21,"off":0} | frames 494,494,494,494,494,494,494,494,494,494,494,494 | kept true original true
+  ✓  47 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.1s)
+B2 coarse-touch 1440 strayed | before {"offset":146,"max":1800,"centred":16,"off":0} | after {"offset":182,"max":1836,"centred":16,"off":0} | frames 182,182,182,182,182,182,182,182,182,182,182,182 | kept true original true
+  ✓  48 [coarse-touch] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.5s)
+  ✓  49 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  50 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  51 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.3s)
+  ✓  52 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.7s)
+  ✓  53 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.3s)
+  ✓  54 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.7s)
+  ✓  55 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✘  56 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.7s)
+  ✓  57 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘  58 [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.1s)
+B1 chromium-headless-new-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  59 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.1s)
+B1 chromium-headless-new-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  60 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.1s)
+B3 chromium-headless-new-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  61 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.8s)
+B3 chromium-headless-new-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  62 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.8s)
+B2 chromium-headless-new-dark-reduce 390 interior | before {"offset":317,"max":586,"centred":10,"off":0} | after {"offset":357,"max":626,"centred":10,"off":0} | frames 357,357,357,357,357,357,357,357,357,357,357,357 | kept true original true
+  ✓  63 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new-dark-reduce 390 start | before {"offset":0,"max":586,"centred":3,"off":19} | after {"offset":0,"max":626,"centred":3,"off":21} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  64 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new-dark-reduce 390 end | before {"offset":586,"max":586,"centred":16,"off":19} | after {"offset":626,"max":626,"centred":16,"off":19} | frames 626,626,626,626,626,626,626,626,626,626,626,626 | kept true original true
+  ✓  65 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.6s)
+B2 chromium-headless-new-dark-reduce 390 current | before {"offset":365,"max":682,"centred":10,"off":0} | after {"offset":405,"max":722,"centred":10,"off":0} | frames 405,405,405,405,405,405,405,405,405,405,405,405 | kept true original true
+  ✓  66 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.1s)
+B2 chromium-headless-new-dark-reduce 390 strayed | before {"offset":173,"max":682,"centred":7,"off":0} | after {"offset":213,"max":722,"centred":7,"off":0} | frames 213,213,213,213,213,213,213,213,213,213,213,213 | kept true original true
+  ✓  67 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.5s)
+B2 chromium-headless-new-dark-reduce 1440 interior | before {"offset":320,"max":1456,"centred":21,"off":0} | after {"offset":360,"max":1496,"centred":21,"off":0} | frames 360,360,360,360,360,360,360,360,360,360,360,360 | kept true original true
+  ✓  68 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new-dark-reduce 1440 start | before {"offset":0,"max":1456,"centred":14,"off":16} | after {"offset":0,"max":1496,"centred":13,"off":24} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  69 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new-dark-reduce 1440 end | before {"offset":1456,"max":1456,"centred":45,"off":16} | after {"offset":1496,"max":1496,"centred":45,"off":16} | frames 1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496,1496 | kept true original true
+  ✓  70 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.6s)
+B2 chromium-headless-new-dark-reduce 1440 current | before {"offset":368,"max":1552,"centred":21,"off":0} | after {"offset":408,"max":1592,"centred":21,"off":0} | frames 408,408,408,408,408,408,408,408,408,408,408,408 | kept true original true
+  ✓  71 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.1s)
+B2 chromium-headless-new-dark-reduce 1440 strayed | before {"offset":128,"max":1552,"centred":17,"off":0} | after {"offset":168,"max":1592,"centred":17,"off":0} | frames 168,168,168,168,168,168,168,168,168,168,168,168 | kept true original true
+  ✓  72 [chromium-headless-new-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.5s)
+  ✓  73 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.6s)
+  ✓  74 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:538:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.6s)
+  ✓  75 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.3s)
+  ✓  76 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (390) (1.7s)
+  ✓  77 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.3s)
+  ✓  78 [coarse-touch-dark-reduce] › tests-visual/release-10-1-2.spec.ts:574:9 › O-101 · a resize keeps a run resting on its end (1440) (1.7s)
+  ✓  79 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✘  80 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (9.7s)
+  ✓  81 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✘  82 [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open (9.1s)
+B1 coarse-touch-dark-reduce mouse | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":true} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":true} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true} | +1000: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  83 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · mouse › b1 · escape then hover (mouse) (4.2s)
+B1 coarse-touch-dark-reduce touch | open: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"hover":false} | escape: {"posture":"collapsed","active":"Expand dock","visible":true,"inDock":true,"hover":false} | +250: {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false} | +1000: {"posture":"collapsed","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  84 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:56:9 › b1 · escape then hover · touch › b1 · escape then hover (touch) (4.2s)
+B3 coarse-touch-dark-reduce mouse | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":true}
+  ✓  85 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · mouse › b3 · press on the summary (mouse) (1.8s)
+B3 coarse-touch-dark-reduce touch | {"posture":"expanded","active":"BODY","visible":false,"inDock":false,"outs":["glass-dock-v-0-summary->null"],"hover":false}
+  ✓  86 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:89:9 › b3 · press on the summary · touch › b3 · press on the summary (touch) (1.8s)
+B2 coarse-touch-dark-reduce 390 interior | before {"offset":307,"max":666,"centred":9,"off":0} | after {"offset":343,"max":702,"centred":9,"off":0} | frames 343,343,343,343,343,343,343,343,343,343,343,343 | kept true original true
+  ✓  87 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (390) (1.6s)
+B2 coarse-touch-dark-reduce 390 start | before {"offset":0,"max":666,"centred":3,"off":5} | after {"offset":0,"max":702,"centred":3,"off":31} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept true original true
+  ✓  88 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (390) (1.6s)
+B2 coarse-touch-dark-reduce 390 end | before {"offset":666,"max":666,"centred":16,"off":5} | after {"offset":702,"max":702,"centred":16,"off":5} | frames 702,702,702,702,702,702,702,702,702,702,702,702 | kept true original true
+  ✓  89 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (390) (1.6s)
+B2 coarse-touch-dark-reduce 390 current | before {"offset":411,"max":770,"centred":10,"off":0} | after {"offset":447,"max":806,"centred":10,"off":0} | frames 447,447,447,447,447,447,447,447,447,447,447,447 | kept true original true
+  ✓  90 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (390) (2.1s)
+B2 coarse-touch-dark-reduce 390 strayed | before {"offset":151,"max":770,"centred":6,"off":0} | after {"offset":187,"max":806,"centred":6,"off":0} | frames 187,187,187,187,187,187,187,187,187,187,187,187 | kept true original true
+  ✓  91 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (390) (2.5s)
+B2 coarse-touch-dark-reduce 1440 interior | before {"offset":302,"max":1696,"centred":19,"off":0} | after {"offset":338,"max":1732,"centred":19,"off":0} | frames 338,338,338,338,338,338,338,338,338,338,338,338 | kept true original true
+  ✓  92 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · interior · seat 2 widens (1440) (1.6s)
+B2 coarse-touch-dark-reduce 1440 start | before {"offset":0,"max":1696,"centred":13,"off":10} | after {"offset":0,"max":1732,"centred":12,"off":26} | frames 0,0,0,0,0,0,0,0,0,0,0,0 | kept false original true
+  ✓  93 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · start · seat 2 widens (1440) (1.6s)
+B2 coarse-touch-dark-reduce 1440 end | before {"offset":1696,"max":1696,"centred":46,"off":10} | after {"offset":1732,"max":1732,"centred":46,"off":10} | frames 1732,1732,1732,1732,1732,1732,1732,1732,1732,1732,1732,1732 | kept true original true
+  ✓  94 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · end · seat 2 widens (1440) (1.6s)
+B2 coarse-touch-dark-reduce 1440 current | before {"offset":458,"max":1800,"centred":21,"off":0} | after {"offset":494,"max":1836,"centred":21,"off":0} | frames 494,494,494,494,494,494,494,494,494,494,494,494 | kept true original true
+  ✓  95 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · current · seat 2 widens (1440) (2.1s)
+B2 coarse-touch-dark-reduce 1440 strayed | before {"offset":146,"max":1800,"centred":16,"off":0} | after {"offset":182,"max":1836,"centred":16,"off":0} | frames 182,182,182,182,182,182,182,182,182,182,182,182 | kept true original true
+  ✓  96 [coarse-touch-dark-reduce] › tests-visual/zz-b2-1141.spec.ts:123:9 › b2 · strayed · seat 2 widens (1440) (2.5s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-coarse-touch/error-context.md
+
+  5) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new-dark-reduce/error-context.md
+
+  6) [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-chromium-headless-new-dark-reduce/error-context.md
+
+  7) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+
+    Error: expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toHaveClass" with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      576 |             }
+      577 |             await page.waitForTimeout(1000);
+    > 578 |             await expect(dock).toHaveClass(/expanded/);
+          |                                ^
+      579 |         });
+      580 |     });
+      581 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:578:32
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch-dark-reduce/error-context.md
+
+  8) [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      628 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      629 |         await page.waitForTimeout(1000);
+    > 630 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      631 |         expect(
+      632 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      633 |             "the run took focus",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-380ec2b57/tests-visual/release-10-1-3.spec.ts:630:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-c171b--keeps-focus-and-stays-open-coarse-touch-dark-reduce/error-context.md
+
+  8 failed
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [chromium-headless-new-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock 
+    [coarse-touch-dark-reduce] › tests-visual/release-10-1-3.spec.ts:612:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open 
+  88 passed (4.5m)
+exit 1
+== done 15:30:17

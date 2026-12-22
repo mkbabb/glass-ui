@@ -1,0 +1,1168 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c3.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-c3-1141.spec.ts",
+      "-g",
+      "c3 r|a capture keeps a scrolled run|a resize keeps a run|a run keeps its|after Escape a|after the keys move",
+      "--project=webkit-dark-reduce",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/c3.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic3/logs/cure2.webkit-2287.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.c3.config.ts --host localhost --port 5761 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/c3-cure/",
+      "url": "http://localhost:5761",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2011,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:22.306Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-be1a9593abff49d5fe51",
+          "file": "release-10-1-2.spec.ts",
+          "line": 542,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (393)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1808,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:24.481Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-c96d40e94dba40a03637",
+          "file": "release-10-1-2.spec.ts",
+          "line": 542,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1833,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:26.294Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-8687b5851c12301e3811",
+          "file": "release-10-1-2.spec.ts",
+          "line": 542,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1589,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:28.131Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-b212bb1ff92253cdc6ef",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2011,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:29.724Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-669d1e6400034b3194fe",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end as its last seat widens (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2068,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:31.749Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-097213120015190ee24b",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its current seat (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1634,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:33.825Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-345c9e88ebbf1a48108b",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1988,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:35.466Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-5a6adfc88bc985123c21",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a resize keeps a run resting on its end as its last seat widens (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2022,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:37.461Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-832e786b1f52bf687c3f",
+          "file": "release-10-1-2.spec.ts",
+          "line": 633,
+          "column": 9
+        },
+        {
+          "title": "O-101 · a run keeps its seat through two resizes a beat apart (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2045,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:39.494Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-b9249ec66c41babd6208",
+          "file": "release-10-1-2.spec.ts",
+          "line": 657,
+          "column": 1
+        },
+        {
+          "title": "O-101 · a run keeps its offset when the seat it rests on is hidden (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2005,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:00:41.545Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-f2bfd338751ffc014712",
+          "file": "release-10-1-2.spec.ts",
+          "line": 673,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 610,
+          "column": 6,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after Escape a hover expands the dock, which keeps focus and stays open",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4328,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:00:43.578Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-33f04538b1b15de67c66",
+              "file": "release-10-1-3.spec.ts",
+              "line": 612,
+              "column": 5
+            },
+            {
+              "title": "D-1 (critique-2) · after Escape a click on the folded face opens the dock and moves no focus into it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4602,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:00:47.913Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-47f1dba258602fddaaae",
+              "file": "release-10-1-3.spec.ts",
+              "line": 641,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after Escape a tap on the folded face opens the dock and moves no focus into it",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4605,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:00:52.522Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-059429c551aae5b02899",
+              "file": "release-10-1-3.spec.ts",
+              "line": 641,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after the keys move the run's stop, Escape, then a hover, the run takes focus where it opens",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5461,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:00:57.136Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-c11d7e177dd7abec9b30",
+              "file": "release-10-1-3.spec.ts",
+              "line": 672,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-c3-1141.spec.ts",
+      "file": "zz-c3-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "c3 r3 key1 (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4338,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 key1 \u001b[33m390\u001b[39m webkit-dark-reduce {\"steps\":[{\"scrolled\":{\"offset\":317,\"max\":586,\"centred\":10,\"gap\":0}}],\"before\":{\"offset\":365,\"max\":586,\"centred\":11,\"gap\":0},\"after\":{\"offset\":405,\"max\":626,\"centred\":11,\"gap\":0},\"frames\":[405]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:12.841Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-6964a25490d63b594efc",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 key2 (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4375,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 key2 \u001b[33m390\u001b[39m webkit-dark-reduce {\"steps\":[{\"scrolled\":{\"offset\":317,\"max\":586,\"centred\":10,\"gap\":0}}],\"before\":{\"offset\":413,\"max\":586,\"centred\":12,\"gap\":0},\"after\":{\"offset\":453,\"max\":626,\"centred\":12,\"gap\":0},\"frames\":[453]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:17.185Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-ef632939dd5d206434f0",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 press (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3187,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 press \u001b[33m390\u001b[39m webkit-dark-reduce {\"steps\":[{\"pressed\":\"seat-7\"}],\"before\":{\"offset\":173,\"max\":586,\"centred\":7,\"gap\":0},\"after\":{\"offset\":213,\"max\":626,\"centred\":7,\"gap\":0},\"frames\":[213]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:21.565Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-55c6801b501e5f4540f6",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 wheel (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3474,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 wheel \u001b[33m390\u001b[39m webkit-dark-reduce {\"steps\":[{\"wheeled\":{\"offset\":173,\"max\":586,\"centred\":7,\"gap\":0}}],\"before\":{\"offset\":173,\"max\":586,\"centred\":7,\"gap\":0},\"after\":{\"offset\":213,\"max\":626,\"centred\":7,\"gap\":0},\"frames\":[213]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:24.757Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-ac5da5a50e88ffec002d",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 key1 (393)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4284,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 key1 \u001b[33m393\u001b[39m webkit-dark-reduce {\"steps\":[{\"scrolled\":{\"offset\":316,\"max\":583,\"centred\":10,\"gap\":0.5}}],\"before\":{\"offset\":364,\"max\":583,\"centred\":11,\"gap\":0.5},\"after\":{\"offset\":404,\"max\":623,\"centred\":11,\"gap\":0.5},\"frames\":[404]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:28.235Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-5bf3d69ee46c233ab76b",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 key2 (393)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4365,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 key2 \u001b[33m393\u001b[39m webkit-dark-reduce {\"steps\":[{\"scrolled\":{\"offset\":316,\"max\":583,\"centred\":10,\"gap\":0.5}}],\"before\":{\"offset\":412,\"max\":583,\"centred\":12,\"gap\":0.5},\"after\":{\"offset\":452,\"max\":623,\"centred\":12,\"gap\":0.5},\"frames\":[452]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:32.523Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-6334a96b10cb7dcf6d13",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 press (393)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3202,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 press \u001b[33m393\u001b[39m webkit-dark-reduce {\"steps\":[{\"pressed\":\"seat-7\"}],\"before\":{\"offset\":172,\"max\":583,\"centred\":7,\"gap\":0.5},\"after\":{\"offset\":212,\"max\":623,\"centred\":7,\"gap\":0.5},\"frames\":[212]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:36.893Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-115955a1b61d260989ae",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 wheel (393)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3455,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 wheel \u001b[33m393\u001b[39m webkit-dark-reduce {\"steps\":[{\"wheeled\":{\"offset\":172,\"max\":583,\"centred\":7,\"gap\":0.5}}],\"before\":{\"offset\":172,\"max\":583,\"centred\":7,\"gap\":0.5},\"after\":{\"offset\":212,\"max\":623,\"centred\":7,\"gap\":0.5},\"frames\":[212]}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:40.098Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-63745688870968a1dfc0",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 115,
+          "column": 9
+        },
+        {
+          "title": "c3 r3 current-shared (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-dark-reduce",
+              "projectName": "webkit-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2097,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 r3 current-shared \u001b[33m390\u001b[39m webkit-dark-reduce {\"before\":{\"offset\":0,\"max\":682,\"centred\":2,\"gap\":19},\"mid1\":{\"offset\":0,\"max\":682,\"centred\":2,\"gap\":19},\"after\":{\"offset\":0,\"max\":722,\"centred\":2,\"gap\":21}}\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T02:01:43.557Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "f6ad17d334bdac290eef-84d5c8cc4016bc5fe2a4",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 162,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "c3 · 390 · touch · tooltip after Escape and a hover no current",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 33,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3 r2 tip none",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5104,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3 r2tip webkit-dark-reduce none {\"pre\":{\"expanded\":false,\"active\":\"DIV\",\"visible\":true,\"open\":[],\"tips\":[]},\"reads\":[{\"at\":100,\"pointer\":\"Fullscreen\",\"expanded\":true,\"active\":\"View layers\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":250,\"pointer\":\"Fullscreen\",\"expanded\":true,\"active\":\"View layers\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":500,\"pointer\":\"Fullscreen\",\"expanded\":true,\"active\":\"View layers\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":900,\"pointer\":\"Fullscreen\",\"expanded\":true,\"active\":\"View layers\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":1500,\"pointer\":\"Fullscreen\",\"expanded\":true,\"active\":\"View layers\",\"visible\":false,\"open\":[],\"tips\":[]}]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:01:02.606Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6ad17d334bdac290eef-8137adde27c9c9d75004",
+              "file": "zz-c3-1141.spec.ts",
+              "line": 35,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "c3 · 390 · touch · tooltip after Escape and a hover Equation",
+          "file": "zz-c3-1141.spec.ts",
+          "line": 33,
+          "column": 10,
+          "specs": [
+            {
+              "title": "c3 r2 tip Equation",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "webkit-dark-reduce",
+                  "projectName": "webkit-dark-reduce",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5120,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "C3 r2tip webkit-dark-reduce Equation {\"pre\":{\"expanded\":false,\"active\":\"DIV\",\"visible\":true,\"open\":[],\"tips\":[]},\"reads\":[{\"at\":100,\"pointer\":\"stage\",\"expanded\":true,\"active\":\"Equation\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":250,\"pointer\":\"stage\",\"expanded\":true,\"active\":\"Equation\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":500,\"pointer\":\"stage\",\"expanded\":true,\"active\":\"Equation\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":900,\"pointer\":\"stage\",\"expanded\":true,\"active\":\"Equation\",\"visible\":false,\"open\":[],\"tips\":[]},{\"at\":1500,\"pointer\":\"stage\",\"expanded\":true,\"active\":\"Equation\",\"visible\":false,\"open\":[],\"tips\":[]}]}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T02:01:07.715Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "f6ad17d334bdac290eef-f76c2ae7039d3043de00",
+              "file": "zz-c3-1141.spec.ts",
+              "line": 35,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T02:00:20.734Z",
+    "duration": 84952.579,
+    "expected": 26,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

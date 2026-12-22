@@ -1,0 +1,1064 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/diag.config.ts",
+      "tests-visual/release-10-1-3.spec.ts:532",
+      "tests-visual/release-10-1-2.spec.ts:538",
+      "tests-visual/zz-diag-1141.spec.ts",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/diag.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-diag-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/logs/base.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5741 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/",
+      "url": "http://localhost:5741",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3356,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:08.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-aac879a4cdac2377e1c0",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:13.032Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7e79c5ebd62f7bd967a1",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1727,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:35.707Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7a5db2a0d712ed2822c6",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1708,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:37.560Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-167a4510b8bf4fce824c",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 530,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2529,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:14.820Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2615,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:39.298Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 530,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2529,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:17.756Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2569,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:42.320Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/base-789334306/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-diag-1141.spec.ts",
+      "file": "zz-diag-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "diag591 · 390 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2351,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 390 as-is {\"g0\":{\"offset\":317,\"max\":586,\"centred\":10,\"off\":0,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g1\":{\"offset\":317,\"max\":586,\"centred\":10,\"off\":0,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g2\":{\"offset\":357,\"max\":626,\"centred\":10,\"off\":0,\"widths\":[40,40,80,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 390 as-is f 0 317 | f 8 357 | scroll 357\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:25.892Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-c1bfc7db9bd34c76acbe",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 390 · no-snap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2361,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 390 no-snap {\"g0\":{\"offset\":300,\"max\":586,\"centred\":10,\"off\":17,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g1\":{\"offset\":300,\"max\":586,\"centred\":10,\"off\":17,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g2\":{\"offset\":300,\"max\":626,\"centred\":9,\"off\":9,\"widths\":[40,40,80,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 390 no-snap f 0 300\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:28.258Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-085fa33a80696c589f20",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 1440 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2343,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 1440 as-is {\"g0\":{\"offset\":320,\"max\":1456,\"centred\":21,\"off\":0,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g1\":{\"offset\":320,\"max\":1456,\"centred\":21,\"off\":0,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g2\":{\"offset\":360,\"max\":1496,\"centred\":21,\"off\":0,\"widths\":[40,40,80,40,40],\"pitch\":48,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 1440 as-is f 0 320 | f 10 360 | scroll 360\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:30.627Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-4b1b42c1e93b6c83a870",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 1440 · no-snap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2358,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 1440 no-snap {\"g0\":{\"offset\":300,\"max\":1456,\"centred\":21,\"off\":20,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g1\":{\"offset\":300,\"max\":1456,\"centred\":21,\"off\":20,\"widths\":[40,40,40,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g2\":{\"offset\":300,\"max\":1496,\"centred\":20,\"off\":12,\"widths\":[40,40,80,40,40],\"pitch\":48,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 1440 no-snap f 0 300\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:32.977Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-379cf44b0957e1734bd3",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 390 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2404,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 390 as-is {\"g0\":{\"offset\":307,\"max\":666,\"centred\":9,\"off\":0,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g1\":{\"offset\":307,\"max\":666,\"centred\":9,\"off\":0,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g2\":{\"offset\":343,\"max\":702,\"centred\":9,\"off\":0,\"widths\":[44,44,80,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 390 as-is f 0 307 | f 10 343 | scroll 343\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:50.641Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-b1fae78c679da1ac28d8",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 390 · no-snap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2380,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 390 no-snap {\"g0\":{\"offset\":300,\"max\":666,\"centred\":9,\"off\":7,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g1\":{\"offset\":300,\"max\":666,\"centred\":9,\"off\":7,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g2\":{\"offset\":300,\"max\":702,\"centred\":8,\"off\":9,\"widths\":[44,44,80,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 390 no-snap f 0 300\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:53.055Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-0832644faaa159d6ad45",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 1440 · as-is",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2333,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 1440 as-is {\"g0\":{\"offset\":302,\"max\":1696,\"centred\":19,\"off\":0,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g1\":{\"offset\":302,\"max\":1696,\"centred\":19,\"off\":0,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null},\"g2\":{\"offset\":338,\"max\":1732,\"centred\":19,\"off\":0,\"widths\":[44,44,80,44,44],\"pitch\":52,\"snap\":\"x mandatory\",\"inlineSnap\":\"\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 1440 as-is f 0 302 | f 10 338 | scroll 338\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:55.441Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-07b438aa775124cd6070",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        },
+        {
+          "title": "diag591 · 1440 · no-snap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2345,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "DIAG591 chromium 1440 no-snap {\"g0\":{\"offset\":300,\"max\":1696,\"centred\":19,\"off\":2,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g1\":{\"offset\":300,\"max\":1696,\"centred\":19,\"off\":2,\"widths\":[44,44,44,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null},\"g2\":{\"offset\":300,\"max\":1732,\"centred\":18,\"off\":14,\"widths\":[44,44,80,44,44],\"pitch\":52,\"snap\":\"none\",\"inlineSnap\":\"none\",\"current\":null}}\n"
+                    },
+                    {
+                      "text": "DIAG591T chromium 1440 no-snap f 0 300\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T18:18:57.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "98d5a14b6d2f0706f605-1c88da7e5a25890c1ce6",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 80,
+          "column": 9
+        }
+      ],
+      "suites": [
+        {
+          "title": "diag545 · 390 touch · as-is",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 25,
+          "column": 10,
+          "specs": [
+            {
+              "title": "diag545 · the swipe's events (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2526,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545 as-is {\"runFits\":true,\"runAttr\":null,\"runTouch\":\"pan-x pan-y\",\"runClient\":296,\"runScroll\":298,\"eqInRun\":true,\"eqTouch\":\"auto\",\"docScroll\":[844,844,0],\"dockClass\":\"glass-dock horizontal shape-pill expanded pinned fit-content\",\"events\":[\"pointerdown\",\"pointercancel\"],\"docTopAfter\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:20.798Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-15b1fe3d2738fbeb0d0b",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 27,
+              "column": 9
+            },
+            {
+              "title": "diag545 · the swipe's events (as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2571,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545 as-is {\"runFits\":true,\"runAttr\":null,\"runTouch\":\"pan-x pan-y\",\"runClient\":296,\"runScroll\":298,\"eqInRun\":true,\"eqTouch\":\"auto\",\"docScroll\":[844,844,0],\"dockClass\":\"glass-dock horizontal shape-pill expanded pinned fit-content\",\"events\":[\"pointerdown\",\"pointercancel\"],\"docTopAfter\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:45.438Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-3e17c646dbc94f531427",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 27,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "diag545 · 390 touch · pan-x",
+          "file": "zz-diag-1141.spec.ts",
+          "line": 25,
+          "column": 10,
+          "specs": [
+            {
+              "title": "diag545 · the swipe's events (pan-x)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2428,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545 pan-x {\"runFits\":true,\"runAttr\":null,\"runTouch\":\"pan-x\",\"runClient\":296,\"runScroll\":298,\"eqInRun\":true,\"eqTouch\":\"auto\",\"docScroll\":[844,844,0],\"dockClass\":\"glass-dock horizontal shape-pill expanded pinned fit-content\",\"events\":[\"pointerdown\",\"pointerup\"],\"docTopAfter\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:23.457Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-d1cc9f8da92eb325453d",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 27,
+              "column": 9
+            },
+            {
+              "title": "diag545 · the swipe's events (pan-x)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2485,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "DIAG545 pan-x {\"runFits\":true,\"runAttr\":null,\"runTouch\":\"pan-x\",\"runClient\":296,\"runScroll\":298,\"eqInRun\":true,\"eqTouch\":\"auto\",\"docScroll\":[844,844,0],\"dockClass\":\"glass-dock horizontal shape-pill expanded pinned fit-content\",\"events\":[\"pointerdown\",\"pointerup\"],\"docTopAfter\":0}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T18:18:48.149Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "98d5a14b6d2f0706f605-cec5f727c5848df1ada8",
+              "file": "zz-diag-1141.spec.ts",
+              "line": 27,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T18:18:05.974Z",
+    "duration": 54229.235,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

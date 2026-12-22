@@ -1,0 +1,13 @@
+diff --git a/src/components/dock/GlassDock.vue b/src/components/dock/GlassDock.vue
+index ca06849..560e390 100644
+--- a/src/components/dock/GlassDock.vue
++++ b/src/components/dock/GlassDock.vue
+@@ -637,7 +637,7 @@ function onRootFocusOut(event: FocusEvent): void {
+     onFocusOut(event);
+ }
+ watch(visualExpanded, async (isExpanded, was) => {
+-    if (was || !isExpanded) return;
++    if (was || !isExpanded || true) return;
+     const held = deepActive();
+     if (!held || !summaryEl.value?.contains(held) || !keyedLast()) return;
+     await nextTick();

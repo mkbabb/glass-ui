@@ -1,0 +1,1113 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/critic.config.ts",
+      "tests-visual/release-10-1-2.spec.ts",
+      "tests-visual/release-10-1-3.spec.ts",
+      "tests-visual/zz-critic-1141.spec.ts",
+      "-g",
+      "after a clickless, cancel-less|a capture keeps a scrolled run|crit1|crit2",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/critic.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-critic-1141.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/critic/logs/base.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config vite.diag.config.ts --host localhost --port 5743 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/",
+      "url": "http://localhost:5743",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3408,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:48:28.574Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-aac879a4cdac2377e1c0",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2085,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:48:32.529Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7e79c5ebd62f7bd967a1",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1654,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:08.411Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-7a5db2a0d712ed2822c6",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        },
+        {
+          "title": "O-101 · a capture keeps a scrolled run's scroll position (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1620,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:10.170Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "937780014813259fe606-167a4510b8bf4fce824c",
+          "file": "release-10-1-2.spec.ts",
+          "line": 538,
+          "column": 5
+        }
+      ]
+    },
+    {
+      "title": "release-10-1-3.spec.ts",
+      "file": "release-10-1-3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then focus",
+          "file": "release-10-1-3.spec.ts",
+          "line": 530,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2649,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:34.680Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-7cf09f867b7f2b45b7c6",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2449,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:11.807Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-f5583--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-fabd770268a902ed56a1",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            }
+          ]
+        },
+        {
+          "title": "10.1.3 · 390 · touch · run swipe, Escape, then hover",
+          "file": "release-10-1-3.spec.ts",
+          "line": 530,
+          "column": 10,
+          "specs": [
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3391,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:37.806Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-39a1c0924929914a1766",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            },
+            {
+              "title": "D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2497,
+                      "error": {
+                        "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m",
+                        "stack": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                          "column": 15,
+                          "line": 557
+                        },
+                        "snippet": "  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                            "column": 15,
+                            "line": 557
+                          },
+                          "message": "Error: the swipe dispatched a press with no click\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  - 1\u001b[39m\n\u001b[31m+ Received  + 0\u001b[39m\n\n\u001b[2m  Array [\u001b[22m\n\u001b[2m    \"pointerdown\",\u001b[22m\n\u001b[32m-   \"pointerup\",\u001b[39m\n\u001b[2m  ]\u001b[22m\n\n  555 |                 (await events(page)).map(([type]) => type),\n  556 |                 \"the swipe dispatched a press with no click\",\n> 557 |             ).toEqual([\"pointerdown\", \"pointerup\"]);\n      |               ^\n  558 |             await page.locator('[data-witness=\"Equation\"]').focus();\n  559 |             await page.keyboard.press(\"Escape\");\n  560 |             await page.waitForTimeout(1300);\n    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts:557:15"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:14.540Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/test-results/release-10-1-3-10-1-3-·-39-04b23--expands-the-collapsed-dock-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tests-1141/trees/critic-380ec2b57/tests-visual/release-10-1-3.spec.ts",
+                        "column": 15,
+                        "line": 557
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "008dffc60bd9662bae01-04b9539aca4fae80f7ad",
+              "file": "release-10-1-3.spec.ts",
+              "line": 532,
+              "column": 9
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "title": "zz-critic-1141.spec.ts",
+      "file": "zz-critic-1141.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "crit2 · the scroll scene's re-snap and the restated clauses (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2807,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRIT2 chromium-headless-new 390\n  before {\"offset\":317,\"client\":374,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":48,\"off\":0,\"centred\":10,\"sharedZero\":4,\"pos\":\"0,0,0,0,29,77,125,173,221,269,317,365\"}\n  after {\"offset\":357,\"client\":374,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":48,\"off\":0,\"centred\":10,\"sharedZero\":3,\"pos\":\"0,0,0,21,69,117,165,213,261,309,357,405\"}\n  grow: offset 357 centred-seat 10 off 0.00 | restated: centred true above true | original true\n  forced 0: offset 0 centred-seat 3 off 21.00 | restated: centred false above false | original false\n  forced 24: offset 21 centred-seat 3 off 0.00 | restated: centred true above false | original false\n  forced 309: offset 309 centred-seat 9 off 0.00 | restated: centred true above true | original false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:00.871Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37621d4cfccdcbc96604-b04e97ef2c0224143365",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 91,
+          "column": 5
+        },
+        {
+          "title": "crit2 · the scroll scene's re-snap and the restated clauses (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2882,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRIT2 chromium-headless-new 1440\n  before {\"offset\":320,\"client\":1424,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":48,\"off\":0,\"centred\":21,\"sharedZero\":15,\"pos\":\"0,0,0,0,0,0,0,0,0,0,0,0\"}\n  after {\"offset\":360,\"client\":1424,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":48,\"off\":0,\"centred\":21,\"sharedZero\":14,\"pos\":\"0,0,0,0,0,0,0,0,0,0,0,0\"}\n  grow: offset 360 centred-seat 21 off 0.00 | restated: centred true above true | original true\n  forced 0: offset 0 centred-seat 13 off 24.00 | restated: centred false above false | original false\n  forced 24: offset 24 centred-seat 14 off 0.00 | restated: centred true above false | original false\n  forced 312: offset 312 centred-seat 20 off 0.00 | restated: centred true above true | original false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:03.682Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37621d4cfccdcbc96604-0706a0ad817fb5de51ec",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 91,
+          "column": 5
+        },
+        {
+          "title": "crit2 · the scroll scene's re-snap and the restated clauses (390)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2800,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRIT2 coarse-touch 390\n  before {\"offset\":307,\"client\":374,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":52,\"off\":0,\"centred\":9,\"sharedZero\":4,\"pos\":\"0,0,0,0,47,99,151,203,255,307,359,411\"}\n  after {\"offset\":343,\"client\":374,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":52,\"off\":0,\"centred\":9,\"sharedZero\":3,\"pos\":\"0,0,0,31,83,135,187,239,291,343,395,447\"}\n  grow: offset 343 centred-seat 9 off 0.00 | restated: centred true above true | original true\n  forced 0: offset 0 centred-seat 3 off 31.00 | restated: centred false above false | original false\n  forced 24: offset 31 centred-seat 3 off 0.00 | restated: centred true above false | original false\n  forced 291: offset 291 centred-seat 8 off 0.00 | restated: centred true above true | original false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:33.992Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37621d4cfccdcbc96604-371887dcd12383af84c4",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 91,
+          "column": 5
+        },
+        {
+          "title": "crit2 · the scroll scene's re-snap and the restated clauses (1440)",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2810,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "CRIT2 coarse-touch 1440\n  before {\"offset\":302,\"client\":1424,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":52,\"off\":0,\"centred\":19,\"sharedZero\":14,\"pos\":\"0,0,0,0,0,0,0,0,0,0,0,0\"}\n  after {\"offset\":338,\"client\":1424,\"pad\":\"4px/4px\",\"align\":\"center\",\"pitch\":52,\"off\":0,\"centred\":19,\"sharedZero\":13,\"pos\":\"0,0,0,0,0,0,0,0,0,0,0,0\"}\n  grow: offset 338 centred-seat 19 off 0.00 | restated: centred true above true | original true\n  forced 0: offset 0 centred-seat 12 off 26.00 | restated: centred false above false | original false\n  forced 24: offset 26 centred-seat 13 off 0.00 | restated: centred true above false | original false\n  forced 286: offset 286 centred-seat 18 off 0.00 | restated: centred true above true | original false\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T19:49:36.797Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "37621d4cfccdcbc96604-3f14f7ce1bf720687598",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 91,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "crit1 · escape then hover · mouse · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (mouse, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4745,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new mouse as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:42.339Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-c6656940f3d2034fbcf5",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (mouse, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4151,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch mouse as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:17.396Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-628283280cc59852c18e",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · mouse · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (mouse, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4600,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new mouse blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:47.535Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-52b1aa31d5ed4b01b566",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (mouse, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4132,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch mouse blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:true dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:true dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:21.620Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-6de18e76e7a3b0866087",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · touch · as-is",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (touch, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4556,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"collapsed\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:52.167Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-c94307b85f01a9a9a94d",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (touch, as-is)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4111,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch touch as-is | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"collapsed\",\"active\":\"BODY\",\"opened\":true,\"outs\":[\"Expand dock->null\"],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:25.757Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-96119df224c626a9d98b",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        },
+        {
+          "title": "crit1 · escape then hover · touch · blur",
+          "file": "zz-critic-1141.spec.ts",
+          "line": 42,
+          "column": 14,
+          "specs": [
+            {
+              "title": "crit1 · escape then hover (touch, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4128,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 chromium-headless-new touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:48:56.740Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-d59e75c529a9ec1efc81",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            },
+            {
+              "title": "crit1 · escape then hover (touch, blur)",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4114,
+                      "errors": [],
+                      "stdout": [
+                        {
+                          "text": "CRIT1 coarse-touch touch blur | escape: {\"posture\":\"collapsed\",\"active\":\"Expand dock\",\"media\":\"hover:false dark:false reduce:false\"} | +250: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"} | +1000: {\"posture\":\"expanded\",\"active\":\"BODY\",\"opened\":true,\"outs\":[],\"media\":\"hover:false dark:false reduce:false\"}\n"
+                        }
+                      ],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-21T19:49:29.872Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "37621d4cfccdcbc96604-3b3120c394d988d42a40",
+              "file": "zz-critic-1141.spec.ts",
+              "line": 44,
+              "column": 13
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T19:48:24.406Z",
+    "duration": 75254.435,
+    "expected": 16,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
