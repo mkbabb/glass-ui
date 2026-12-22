@@ -117,6 +117,8 @@ def cells12(E):
     ns = {"L": L, "T": T, "E": E, "W2": W2, "V1122": V1122, "ENDS_H": ENDS_H}
     src = open(os.path.join(H, "m13m", "_cells12list.txt")).read().split("=", 1)[1].strip().replace("m13m", "m14m").replace("node m9/h1.mjs 5591", "node m14/h1_14.mjs 5591")
     c = [x for x in eval(src, {}, ns) if x[0] not in ("ends12-v1122", "h1")]   # v11.2.2's own build is banked; h1 is the fourteenth's cell above
+    # inv11 in WebKit hangs on v11.2.2's page (as MEASURE-13's 0617 did): the tip's page alone there, v11.2.2's twin banked
+    if E == "webkit": c = [(n, st, d, cmd.replace(W2, f"tip={WD}")) if n == "inv11" else (n, st, d, cmd) for n, st, d, cmd in c]
     ink = [(f"ink-p{i+1}", "prev", f"{L}/m9-ink-m14m-p{i+1}.{E}.json", f"node m9/ink9.mjs 5591 m14m-p{i+1} --engine {E} --pages {g} --grounds " + ("field,flat,grid,daraksha" if E == "chromium" else "field,flat") + f" --base {L}/m8-ink-base.{E}.json") for i, g in enumerate(INKPAGES)]
     ink += [(f"marks{k}", "prev", f"{L}/m9-ink-m14m-marks{k}.{E}.json", f"node m9/ink9.mjs 5591 m14m-marks{k} --engine {E} --pages nav,action-row,canvas-tools,dials --grounds field,flat --base {L}/m8-ink-base.{E}.json") for k in (1, 2, 3)]
     out = []
@@ -211,6 +213,12 @@ def g14():
     item(n, "g14plant-chromium-pages-10-1-1", "chromium", 30, f"{L}/m10-pw/m14p-pages-10-1-1.tip.chromium.json", f"env PI_ANGLE=swiftshader bash m14m/pw14m.sh m14p-pages-10-1-1 tip chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-1.spec.ts > {O}/g14-pages-10-1-1.out 2>&1"); n += 1
     item(n, "g14plant-chromium-pages-11-1-1", "chromium", 60, f"{L}/m10-pw/m14p-pages-11-1-1.tip.chromium.json", f"env PI_ANGLE=swiftshader bash m14m/pw14m.sh m14p-pages-11-1-1 tip chromium release-11-1-1.config.ts chromium-phone,chromium-desktop > {O}/g14-pages-11-1-1.out 2>&1"); n += 1
     # the units, types and browser files on the clean tree at the tip
+    # release-10-1-1's :51 failed on the clean tree in its first reading (a sheet read mid-slide: its right edge 375 px past
+    # the viewport at 1440); read again on the clean tree, and on the measure tree below, to tell the tree from the timing
+    item(2176, "g14-r51-chromium", "chromium", 20, f"{L}/m10-pw/m14p-r51.tip.chromium.json", f"env PW_GREP=\"G-1 · an open sheet\" {PWC} m14p-r51 tip chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-1.spec.ts > {O}/g14-r51.chromium.out 2>&1")
+    # the 11.1.1 config failed 32 timing tests on the clean tree at a start load of 11 (other seats' runs); read once more on it
+    # before the tree is laid back, printed beside the first reading (the snapshot's comparison reads the first)
+    item(2177, "g14-again-11-1-1", "chromium", 60, f"{L}/m10-pw/m14p-again-11-1-1.tip.chromium.json", f"{PWC} m14p-again-11-1-1 tip chromium release-11-1-1.config.ts chromium-phone,chromium-desktop > {O}/g14-again-11-1-1.chromium.out 2>&1")
     item(2170, "units-tip", "chromium", 45, f"{O}/units-tip.log", f"sh -c 'bash m14/units14.sh > {H}/{O}/units-tip.log 2>&1; echo rc=$? >> {H}/{O}/units-tip.log'")
     item(2171, "types-tip", "light", 20, f"{O}/types-tip.log", f"sh -c 'cd {V} && {{ node_modules/.bin/vue-tsc --noEmit -p tsconfig.src.json; echo src rc=$?; node_modules/.bin/vue-tsc --noEmit -p tsconfig.test.json; echo test rc=$?; }} > {H}/{O}/types-tip.log 2>&1'")
     item(2172, "browser-tip", "webkit", 60, f"{O}/browser-tip.log", f"sh -c 'cd {V} && PLAYWRIGHT_BROWSERS_PATH={W}/.cache/pw2287 node_modules/.bin/vitest run --config vitest.browser.config.ts --maxWorkers=2 > {H}/{O}/browser-tip.log 2>&1; echo rc=$? >> {H}/{O}/browser-tip.log'")
@@ -223,12 +231,25 @@ def g14_snap():
     item(2190, "g14-snapshot-run", "raw", 0, f"{O}/g14m.done", f"grep -qx v11.3.1 {V}/.ref && env PI_ANGLE=swiftshader python3 m14m/g14snap14m.py run > {O}/g14snap-run.txt 2>&1 && date > {O}/g14m.done; : the WebKit order, --exclusive webkit")
     item(2191, "g14-compare", "webkit", 5, f"{O}/g14clause.txt", f"sh -c 'python3 m14m/g14snap14m.py compare > {O}/g14title.txt 2>&1; python3 m14m/g14clause14mm.py > {O}/g14clause.txt 2>&1'")
 
+@phase
+def b51():
+    # :51 failed twice on the clean tree at the tip (and again alone at load 6), where MEASURE-13's bisect read the thirteenth
+    # tip 50 of 50: the clean tree laid at the thirteenth tip and at each item of part S in turn, :51 read on each (Chromium),
+    # then laid back at v11.3.1. Ordered after the snapshot (the WebKit order's marker), each run guarded in the item.
+    G = os.path.expanduser("~/.claude/guard/guarded")
+    for k, ref in enumerate(("da809e2d1", "8b19683b3", "1139f2e40", "6ef9c7410", "a89538635", "af64079e0")):
+        item(2193 + k, f"b51-{ref}", "raw", 0, f"{L}/m10-pw/m14p-b51-{ref}.tip.chromium.json", f"bash m14/cleantree14.sh {ref} > {O}/b51-{ref}.txt 2>&1 && {G} --cpu-cores 0 --timeout 20 -- bash m10/at10.sh m14mm-b51-{ref} env PW_GREP='G-1 · an open sheet' PI_ANGLE=swiftshader PW_TREE={V} bash m14m/pw14m.sh m14p-b51-{ref} tip chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-1.spec.ts >> {O}/b51-{ref}.txt 2>&1; : the WebKit order, --exclusive webkit")
+    item(2199, "b51-back", "raw", 0, f"{O}/b51-back.done", f"bash m14/cleantree14.sh v11.3.1 > {O}/b51-back.txt 2>&1 && date > {O}/b51-back.done; : the WebKit order, --exclusive webkit")
+
 # ---- the rest of item M's list ---------------------------------------------------------------------------------------
 @phase
 def misc():
     item(2300, "orch5-tip", "webkit", 60, f"{O}/orch5-tip.done", SRV(f"sh -c 'bash m10/ro/hold10.sh http://127.0.0.1:5591 m14m-tip 12 > {O}/orch5-tip.txt 2>&1 && date > {O}/orch5-tip.done'"))
     item(2301, "orch5-noguard-build", "light", 10, f"{O}/orch5-noguard.built", SH(f"PLANTPY=m14m/plant14m.py bash m14/build14m.sh demo noguard plant13 && grep -q 'BUILT noguard' {T}/dist-plant13/plant14.txt && date > {O}/orch5-noguard.built"))
     item(2302, "orch5-noguard", "webkit", 60, f"{O}/orch5-noguard.done", f"PLANTPY=m14m/plant14m.py bash m14/build14m.sh demo noguard plant13 && " + PSRV(f"sh -c 'bash m10/ro/hold10.sh http://127.0.0.1:5592 m14m-noguard 6 > {O}/orch5-noguard.txt 2>&1 && date > {O}/orch5-noguard.done'"))
+    # ORCH line 5's unfold cell on the ro-loop page (m13m/orch5c13m.sh's form): the tip twelve reps, RU-38's guard out six
+    item(2303, "orch5c-tip", "raw", 0, f"{L}/m14m/roattr-tip.json", "bash m14m/orch5c14m.sh tip 12; : the WebKit order, --exclusive webkit")
+    item(2304, "orch5c-noguard", "raw", 0, f"{L}/m14m/roattr-noguard.json", "bash m14m/orch5c14m.sh noguard 6; : the WebKit order, --exclusive webkit")
     for k, E in enumerate(EN):
         item(2311 + k, f"w1121-{E}", E, 60, f"{O}/w1121.{E}.done", SH(f"bash m14m/w1121m14m.sh run {E} hold,long,menupress,expandpress,pressprobe,restcorner,rings,pick,cedit4,drag4,capgap,dblpress tip > {O}/w1121-run.{E}.txt 2>&1; date > {O}/w1121.{E}.done"))
         item(2313 + k, f"w1121x-{E}", E, 60, f"{O}/w1121x.{E}.done", SH(f"bash m14m/w1121x14m.sh run {E} > {O}/w1121x-run.{E}.txt 2>&1; date > {O}/w1121x.{E}.done"))
@@ -242,6 +263,9 @@ def misc():
     item(2344, "ids", "light", 5, f"{O}/ids.txt", SH(f"echo '== the tip'; git -C {W} grep -nE 'RU-[0-9]|RULINGS-|MEASURE-[0-9]|ORCH-LINES|VEHICLES|W-I\\.[0-9]' {REF} -- src; echo \"rc=$?\"; echo '== the plant (s14-ids applied to the tree)'; python3 -I m14m/plant14m.py {T} s14-ids apply; grep -rnE 'RU-[0-9]|RULINGS-|MEASURE-[0-9]|ORCH-LINES|VEHICLES|W-I\\.[0-9]' {T}/src; echo \"rc=$?\"; python3 -I m14m/plant14m.py {T} s14-ids revert; CLEAN_REF={REF} python3 -I pm/clean.py {T}") + f" > {O}/ids.txt 2>&1")
     item(2345, "census", "light", 15, f"{O}/census.txt", SH(f"bash m14/census14.sh > {O}/census.out 2>&1; cp {L}/m14/census.txt {O}/census.txt"))
     item(2346, "walker", "light", 5, f"{O}/walker.txt", SH(f"git -C {W} diff d344b45af {REF} -U0 -- src/components/dock | grep -nE 'arrivals|fadeIn' ; echo \"(empty above: arrivals, fadeIn and their call unchanged since d344b45af)\"") + f" > {O}/walker.txt 2>&1")
+    # two units read the clean tree's leftovers there (its dist/ is v11.3.1's build, and v11.3.1's search.css is left in
+    # src/): read again on the one tree, whose src/ equals the tip and whose dist/ g16-tip has just built from it
+    item(2347, "units-one-tree", "chromium", 15, f"{O}/units-one-tree.log", SH(f"(cd {T} && node node_modules/vitest/vitest.mjs run --maxWorkers=2 tests/gates/dev-warnings.test.ts tests/gates/orphan-css-partial.test.ts > {H}/{O}/units-one-tree.log 2>&1); echo rc=$? >> {O}/units-one-tree.log"))
     item(2350, "pack", "light", 25, f"{O}/pack.log", f"bash m14m/pack14m.sh > {O}/pack.out 2>&1")
 
 # ---- the plants read by their own tools ------------------------------------------------------------------------------
@@ -286,7 +310,8 @@ VOID12 = ("ru190-segpress", "ru190-platedock", "ru198-tab0", "dwell-half", "ind-
 def pcmd(st, E):
     k = st[4:] if st.startswith("tip-") else st
     pre = "PROBE=m14/probe14.mjs " if k.startswith("ru339-") else ""
-    return f"env {pre}PLANT_ENGINES={E} bash m14m/plantrun14mm.sh {st}"
+    # a WebKit leg joins the WebKit order (the marker), so while another seat holds the lock the Chromium legs run first
+    return f"env {pre}PLANT_ENGINES={E} bash m14m/plantrun14mm.sh {st}" + ("; : the WebKit order, --exclusive webkit" if E == "webkit" else "")
 @phase
 def plants_new():
     n = 3000
@@ -321,6 +346,19 @@ def owner():
     item(397, "own-chromium-q23-again", "chromium", 30, f"{O}/q23-again.done", SRV(SH(f"node m14m/owner14mm.mjs 5591 {OW} --engine chromium --label m13 --only q23 > {O}/owner14mm-q23.chromium.txt 2>&1 && date > {O}/q23-again.done")))
     item(388, "own-chromium-q10", "chromium", 30, f"{L}/m8-plate-m14m-q10grid.chromium.json", SRV(f"{SB} node m8/plate8.mjs 5591 m14m-q10grid --pages nav,pill --grounds grid --schemes dark --rungs today --label build --shots {O}/q10-shots --shotpages nav,pill > {O}/q10.chromium.txt 2>&1"))
     item(389, "own-chromium-q10-today", "chromium", 30, f"{L}/m8-plate-m14m-q10today.chromium.json", BASE(f"{SB} node m8/plate8.mjs 5593 m14m-q10today --label today --rungs today --pages nav,pill --grounds grid --schemes dark --shots {O}/q10-shots --shotpages nav,pill > {O}/q10-today.chromium.txt 2>&1"))
+
+@phase
+def reduce6():
+    # G-15's 6 % layer (the pressed current seat under Reduce Motion), printed (RU-382 as amended R13-1): Chromium, one take
+    item(129, "fivey-reduce-chromium", "chromium", 30, f"{O}/fivey-reduce.chromium.json", SRV(f"node m14m/fivey14m.mjs 5591 {O}/fivey-reduce.chromium.json --takes 1 --reduce --steps build > {O}/fivey-reduce.chromium.txt 2>&1"))
+
+@phase
+def plants_again():
+    # five Chromium legs the queue skipped as read: part H's plant runner wrote its own logs under the same names
+    # (logs/m14m-plant-{tip-,}ru190-segpress, ru190-platedock, {tip-,}g1-linger, on the thirteenth's build). Read here on this
+    # build under their own prefix (PLANT_X=m14mr), so part H's logs stay as they are.
+    for k, st in enumerate(("tip-ru190-segpress", "ru190-segpress", "ru190-platedock", "tip-g1-linger", "g1-linger")):
+        item(3190 + k, f"plant-chromium-again-{st}", "raw", 0, f"{L}/m14mr-plant-{st}.txt", f"env PLANT_X=m14mr PLANT_ENGINES=chromium bash m14m/plantrun14mm.sh {st}")
 
 @phase
 def end(): open(os.path.join(SP, "END"), "w").write("end\n")

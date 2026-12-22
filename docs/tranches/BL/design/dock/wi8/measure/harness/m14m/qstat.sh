@@ -8,3 +8,4 @@ echo "$(date '+%T') left $(ls "$Q"/*.item 2>/dev/null | wc -l | tr -d ' ') done 
 grep -E " run [0-9] " "$LOG" | tail -1 | cut -c1-150
 sed -n "$((n0+1)),${n1}p" "$LOG" | grep -E "NOT READ|VOID|REFUSED|over 36|STOP|DISK|full wake" | cut -c1-200; sed -n "$((n0+1)),${n1}p" "$LOG" | grep -c "WebKit lock is held" | sed "s/^/WebKit-lock deferrals: /"
 echo "$n1" > "$MARK"
+r=$(grep -E " run [0-9] " "$LOG" | tail -1); t=$(echo "$r" | cut -c1-19); [ -n "$t" ] && echo "running for $(( ($(date +%s) - $(date -j -f '%Y-%m-%d %H:%M:%S' "$t" +%s)) / 60 )) min: $(echo "$r" | grep -oE '[0-9]{4}-[a-z0-9-]+\.item')"

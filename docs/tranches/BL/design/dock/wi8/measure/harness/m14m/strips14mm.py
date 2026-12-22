@@ -48,10 +48,13 @@ def wrap(text, width, font):
 def grid(items, cols, title, dest, scale=0.5, minw=300):
     ims = []
     for lab, p in items:
+        if p == "": ims.append((lab, None)); continue
         if not p or not os.path.exists(p): refused.append(f"missing {p}"); continue
         im = Image.open(p).convert("RGB"); im = im.resize((max(1, round(im.width * scale)), max(1, round(im.height * scale))), Image.LANCZOS)
         ims.append((lab, im))
-    if not ims: print("nothing for", dest); return None
+    real = [i for _, i in ims if i is not None]
+    if not real: print("nothing for", dest); return None
+    ims = [(lab, i if i is not None else Image.new("RGB", (real[0].width, real[0].height), (238, 238, 238))) for lab, i in ims]
     cw = max(max(i.width for _, i in ims) + 16, minw)
     labs = [wrap(lab, cw - 12, f13) for lab, _ in ims]
     lh = 16 * max(len(l) for l in labs) + 6
@@ -89,10 +92,12 @@ A, B, LIFT = q29(a14, "w-atlas"), q29(m14, "w-atlas"), [m for m in q29(m14, "w-f
 MOM = ["folded", "open", "1 s after the pointer leaves", "folded again by a press outside"]
 items = []
 for scheme in ("light", "dark"):
-    for who, col in (("A, the dock as it was", A), ("B, this build", B), ("atlas's header with its own lift", LIFT)):
-        rec = [m for m in col if m["scheme"] == scheme]
-        for i, m in enumerate(rec[:4]):
-            if ok(m, scheme): items.append((f"{who}: {MOM[i]}; {scheme}", fix(own, m)))
+    cols = [(who, [m for m in col if m["scheme"] == scheme]) for who, col in (("A, the dock as it was", A), ("B, this build", B), ("atlas's header with its own lift", LIFT))]
+    for i in range(4):
+        for who, rec in cols:
+            m = rec[i] if i < len(rec) else None
+            if m and ok(m, scheme): items.append((f"{who}: {MOM[i]}; {scheme}", fix(own, m)))
+            else: items.append((f"{who}: {MOM[i]}; {scheme}: not drawn", ""))
 grid(items, 3, "A dock that sits in a row with other things (question 29). Left, A: the dock as it was, left in the row; it pushes the legend as it opens and folds. Middle, B, this build: the dock opens over its row and nothing beside it moves. Right: atlas's figure header as production builds it, its dock lifting out of the row; this build leaves it as it was. Each folded, open, 1 s after the pointer leaves, and folded again by a press outside; light, then dark. Chromium, ANGLE Metal, with blur.",
      f"{out}/strip-q29-14.chromium.png", 0.5)
 qf = load(f"{own}/q29first.chromium.json")
@@ -116,6 +121,7 @@ for pg in pages:
     for sc, pc in order:
         m = next((m for m in q if m["page"] == pg[0] and m["ground"] == pg[1] and m["scheme"] == sc and m["pct"] == pc), None)
         if m and ok(m): items.append((plain(m["label"]), fix(own, m)))
+        elif m: items.append((f"{pg[0]}, {sc}, hover at {pc} %: not drawn, its blur figure ({side(m).get('blur')}) is over the bound on the card this dock sits in", ""))
 s23 = grid(items, 3, "A hovered button beside the current page (question 23), on this build: the current page carries a 1 px edge a hover does not. Left, light with the hover at 6.5 % (the default); middle, light at 5 %; right, dark at 5 % (the default). Rows: the page dock, the action row (its Format switched on), canvas tools and the dials on the warm figure page, and the page dock on the white grid page. Chromium, ANGLE Metal, with blur.",
      f"{out}/strip-q23-14.chromium.png", 0.5)
 td = [m for m in load(f"{today}/owner12.today.chromium.json") if m.get("set") == "q21"]
@@ -152,7 +158,8 @@ def q10(tag, who):
             kind = "the page dock" if c["page"] == "nav" else "the round dock"
             if ok(m): its.append((f"{who}: {kind}, {fr.get('postureAtShot')}; dark", p))
     return its
-items = q10("m14m-q10today", "today's dock (11.0.2)") + q10("m14m-q10grid", "this build")
+_t, _b = q10("m14m-q10today", "today's dock (11.0.2)"), q10("m14m-q10grid", "this build")
+items = [x for pair in zip(_t, _b) for x in pair]
 grid(items, 2, "The dock on the grid page in dark (question 10): today's dock (11.0.2) on the left and this build on the right, the page dock and the round dock. On this build about a tenth of the grid and its words show through the glass, so it reads as smoked glass. Chromium, ANGLE Metal, with blur.",
      f"{out}/strip-q10-grid-14.chromium.png", 0.5)
 
@@ -160,7 +167,7 @@ grid(items, 2, "The dock on the grid page in dark (question 10): today's dock (1
 fade = {}
 try:
     for l in open(f"{logs}/m14m/seatset14.txt"):
-        mm = re.search(r"p10-seatset184-fine.*?\b(chromium|webkit)\b.*?last leaving icon under 0\.1 at ([\d.]+)", l)
+        mm = re.search(r"p10-seatset184-fine (chromium|webkit) .*?last under 0\.1 ([\d.]+) ms", l)
         if mm: fade.setdefault(mm.group(1), float(mm.group(2)))
 except FileNotFoundError: pass
 for E in ("chromium", "webkit"):

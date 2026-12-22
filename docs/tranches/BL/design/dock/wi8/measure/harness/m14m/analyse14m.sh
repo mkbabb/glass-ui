@@ -42,7 +42,7 @@ python3 m13/route13.py ../rows/m14m-route/take*/*.rows.json* > "$L/m14m/route.tx
 python3 m13/g4dest13.py $(ls "$R"/p3-seat-long-coarse.wi8.*.rows.json* "$R"/p3-seat-coarse.wi8.*.rows.json* 2>/dev/null) > "$L/m14m/g4dest.txt" 2>&1
 python3 m13/rmedge13.py $(ls "$R"/*-rm.wi8.*.rows.json* 2>/dev/null) > "$L/m14m/rmedge.txt" 2>&1
 python3 m13/capplate13.py $(ls "$R"/p5-many-lift-fine.wi8.*.rows.json* 2>/dev/null) > "$L/m14m/capplate.txt" 2>&1
-python3 m14m/lead13m.py $(ls ../rows/m14m-leg/take*/*.rows.json* "$R"/p3-seat-long-coarse.wi8.*.rows.json* 2>/dev/null) > "$L/m14m/lead.txt" 2>&1
+python3 m13m/lead13m.py $(ls ../rows/m14m-leg/take*/*.rows.json* "$R"/p3-seat-long-coarse.wi8.*.rows.json* 2>/dev/null) > "$L/m14m/lead.txt" 2>&1
 python3 s12/leg12.py $(ls ../rows/m14m-leg/take*/*.rows.json* 2>/dev/null) > "$L/m14m/leg.txt" 2>&1
 
 O="$L/m14m"; R14=../rows/m14m
