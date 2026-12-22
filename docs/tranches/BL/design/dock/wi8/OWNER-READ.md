@@ -566,6 +566,8 @@ The census (`census-q26-12.md`, with its refutation) found three parts no app us
 
 The thirteenth build carries this round's rulings: the published 11.3.1 and the theme toggle's new face (BM-1) are merged in; the buttons follow the dock's corner as rounded squares; the current page carries a thin edge at 3:1 beside its fill; hovers fade in over 120 ms; each piece of glass draws its own shadow; a dock folds 2.4 s after a hover and 6 s after a press; and a dock that sits beside other things in its row opens over the row. 11.4.0 has not shipped, so its corners and its solid switch are not in it. It was measured in Chrome's engine and in WebKit's test build, which draws no blur.
 
+*Corrected 2026-12-21, after the fourteenth build was measured.* This build's Chrome frames and its colour readings were taken without the graphics flags the earlier rounds used, so they drew no blur either: the glass in the strips of 20 December looks clear, with the page's words showing under the dock's. The strips of 19 December (shot before this build) drew the blur, and the fourteenth's strips, shot with it, replace these. The corrections below are marked.
+
 It isn't ready yet. These stand in the way, in both browsers unless named:
 
 - **The dock's code is 1,917 lines over its budget**: 6,658 against 11.1.0's 4,741, and 235 under 11.3.1's (question 26).
@@ -573,9 +575,11 @@ It isn't ready yet. These stand in the way, in both browsers unless named:
 - **A dock in a row moves nothing beside it, but its own glass jumps.** The legend beside it holds still in every frame, as your order asked, and the shadow doesn't change. At desktop width the glass itself steps about 33 px sideways in the first frame of an open and of a fold before it eases. On a copy of gregg's figure dock with gregg's own Reduce Motion code taken out, half of the dock's growth lands in one frame under Reduce Motion (120 px of 240).
 - **A fold reversed early.** When a fold is reversed in its first quarter, the face that comes back jumps about 20 px against the glass in one frame while it is still faint (30 to 50 % strength). The twelfth build did the same; it is now read where it happens.
 - **When buttons leave the row**, the ones that stay now wait for the leaving icons to fade before they slide (no icon crosses another any more; `fold/strip-row184-13.chromium.png`), but the glass waits too: it starts to move about 85 ms after the change, where the rule is two frames.
-- **A tap on the capsule after a long press.** On a phone, after a long press opens a dock with a capsule, a tap on the capsule's day-and-night button lands on the dock instead, even once the button is fully shown. 11.2.1 had fixed this; this round's fix for the second quick press undid it.
-- **In dark, the selected tab's words** still read 4.2 to 1 on the warm page at 10 %, under AA's 4.5. At 8 %, question 21's default, they read 4.43, and at 7 % 4.50, so the default doesn't reach the floor (question 21).
-- **The theme toggle's new face** stands only 2.45 to 1 off the dock in dark on the warm page (2.75 and 2.85 elsewhere), under the 3 to 1 an icon needs.
+- **A tap on the capsule after a long press.** On a phone, after a long press opens a dock with a capsule, a tap on the capsule's day-and-night button lands on the dock instead, even once the button is fully shown. 11.2.1 had fixed this; this round's fix for the second quick press undid it. *(2026-12-21: it is being restored, as 11.2.1 published it.)*
+- **In dark, the selected tab's words** still read 4.2 to 1 on the warm page at 10 %, under AA's 4.5 (4.26 with the blur). *Struck (2026-12-21): "at 8 % they read 4.43 and at 7 % 4.50, so the default doesn't reach the floor". With the blur, 8 % reads 4.50 and 7 % 4.63.*
+- **The theme toggle's new face** stands only 2.45 to 1 off the dock in dark on the warm page (2.75 and 2.85 elsewhere), under the 3 to 1 an icon needs. *Corrected 2026-12-21: in light as well as dark, 2.62 to 2.89.*
+- *Added 2026-12-21:* **gregg's figure title under Reduce Motion.** With gregg's own Reduce Motion code in, as gregg ships it, the figure's title beside the dock moved 48 px at desktop width on this build, where the twelfth held it still.
+- *Added 2026-12-21:* **The current page's edge on a tab or a select trigger** appeared and went in one frame while its fill faded over 120 ms (read from the code; moved here from what reads well).
 - **With a host's `border-radius` on the dock** (the invitation's 999px), a rounded or card dock with a capsule takes the host's corner on its own glass when open (28 to 30 px against 16 or 24).
 - **Home Assistant's selected tab** sits 1.1 px off centre on Rooms and 0.6 on Media, measured by the icon's and the word's boxes.
 - **A few older tests and records.** Four published tests now fail where 11.3.1 passes: the dock README's line on the wait, two that ask a label button to be a full pill, and one corner reading in WebKit. One unit test from an earlier round fails. Twelve source comments still name the rounds' records. In WebKit's test build 2311 (not Safari), one edge colour combination crashes the page that 11.3.1 draws.
@@ -584,14 +588,14 @@ It isn't ready yet. These stand in the way, in both browsers unless named:
 These read well, in both browsers unless named:
 - The current page shows after a dock that started folded opens, by a hover, a press or the keyboard.
 - No pale band beside the glass on a phone, light or dark; each piece of glass draws its own shadow, inside a shadow root as well.
-- The current page's edge stands 3:1 or more off the dock and off a hovered neighbour on every page read in Chrome; a button whose menu is open and a plain switch stay bare.
+- *Corrected 2026-12-21:* a button whose menu is open and a plain switch stay bare. (The edge's 3:1 readings were on frames without blur and leave this list until read with it.)
 - Every button sits on the dock's corner less its padding; the corners hold in every frame of a fold and an open.
-- Hovers settle in about 120 ms; a dock a hover opened folds 2.4 s after you leave, a press-opened one after 6 s, a controls dock after 2.4 s or 3 s.
+- A dock a hover opened folds 2.4 s after you leave, a press-opened one after 6 s, a controls dock after 2.4 s or 3 s. *(Corrected 2026-12-21: the hovers' 120 ms clock moves to the list above until the edge's fade on tabs and triggers is read.)*
 - A second quick press after the press that opened a dock no longer reaches a hidden capsule button.
 - On the invitation's shape: three whole pages at 390 to 440 px, two at 360, one at 320, the current page in the middle where it can be.
-- The forced-colours fix, the swap's turn, the press-glide rests, the long row's quick reach, atlas's rail and production header, gregg's and keyframes's docks as they stand, and 79 names under the budget of 80.
+- The forced-colours fix, the long row's quick reach, atlas's rail and production header, and keyframes's docks as they stand. *(Corrected 2026-12-21: gregg's dock leaves this list (its title moves under Reduce Motion with gregg's own code in); the swap's turn and the press-glide rests move to the sentence below; the names read 80 by the count that includes the README's documented attributes, one over the budget, and go with question 26.)*
 
-For some of these the test that shows a check can catch its fault did not run before the Mac went to sleep with its lid closed, and three checks no longer catch theirs (the swap's turn among them); the record lists each.
+For some of these the test that shows a check can catch its fault did not run before the Mac went to sleep with its lid closed, and three checks no longer catch theirs (the swap's turn among them), and a fourth was not read; the press-glide rests have no such test yet. Six checks that ran while the Mac slept are read again. The record lists each. *(Corrected 2026-12-21.)*
 
 Your questions with strips from this build. Each has a default, and the work goes on with it unless you say otherwise. Questions 5 and 25 are closed by your order of 15 December, 18 into 23.
 
@@ -642,3 +646,65 @@ Your questions with strips from this build. Each has a default, and the work goe
     ![the folded dock with and without Home](fold/strip-q33-13.chromium.png)
 
     Default: A.
+
+## Added 2026-12-22, after the fourteenth build was measured
+
+The fourteenth build carries this round's fixes: the dock's glass no longer jumps when a dock in a row opens or folds; the face a reversed fold brings back eases from where it was; a tap on the capsule just after a long press lands on it again, as 11.2.1 fixed; a host's corner on the dock no longer reaches a capsule dock's glass; Home Assistant's selected tab sits on its word within half a pixel; in dark the selected tab's words read at least 4.5 to 1; the theme toggle's sun and crescent read 3 to 1 on every dock, and only glass's own toggle takes their colours; the current page's edge fades with its fill on tabs and menus. 11.4.0 has not shipped, so its corners and its solid switch are not in it. This time Chrome's engine drew the glass's blur in every frame, and every Chrome strip says so; WebKit's test build still draws none.
+
+It isn't ready yet. These stand in the way, in both browsers unless named:
+
+- **The dock's code is 1,926 lines over its budget**: 6,667 against 11.1.0's 4,741, and 226 under 11.3.1's (question 26).
+- **A page that uses the dock loads 8,726 bytes more than on 11.1.0** (113,023 compressed against 104,297), and 3,640 fewer than on 11.3.1.
+- **The dock's public names count 80**, one over the budget of fewer than 80; Home Assistant's tests read the capsule hook, and no other name can go without breaking a site (question 26).
+- **A dock in a row, at phone width.** The glass's jump is gone: its first frame steps 1 to 5 px where the last build jumped 33 (the first-frames strip). But each open at phone width raises one browser warning (a ResizeObserver loop) in both browsers, and on a copy of gregg's figure dock under Reduce Motion, with gregg's own code out, the first eased frame at phone width jumps 44 px in Chrome. Question 29 comes back to you below.
+- **In dark, the dials' selected segment** stands only 2.9 to 1 off a hovered neighbour on the warm page, under the 3 to 1 its edge should give, because in dark the selected fill is now a hovered button's fill.
+- **When buttons leave the row**, in WebKit's test build the glass starts closing 98 to 101 ms after the press, a few milliseconds past its limit (Chrome is within).
+- **Three things new on this build, each seen once or twice:** under Reduce Motion a pressed page in the row shifts 1 to 3 px as the finger lifts (Chrome, half the readings); in one swap test an edge of the glass leaves its path for a frame (Chrome, two runs in six); and under Reduce Motion one short swap lands a little early.
+- **Older tests.** Chrome fails one published sheet test and up to 32 timing tests of 11.1.1's films and fades that 11.3.1 passes, and WebKit one popover test; the sheet test fails on the last build too, on the same machine today. One unit check reads the test pages this branch keeps in the demo.
+- **Still owed:** a centre-aimed press test, the round dock's tall-face test, two harness checks, and the solid switch (with 11.4.0).
+
+These read well, in both browsers unless named:
+- Nothing beside a dock in its row moves, at desktop and phone widths; atlas's header is as it was.
+- A fold reversed early: every face follows the glass.
+- A dock a hover opened folds 2.4 s after you leave, a press-opened one after 6 s, a controls dock after 2.4 s or 3 s; hovers and the current page's edge settle in about 120 ms.
+- The capsule after a long press, a second quick press, the menus and the held presses, as published.
+- The capsule dock's corners under a host's rounding; every button on the dock's corner less its padding.
+- Home Assistant's selected tab, also with the dock scaled, a tab held and a dialog blooming in.
+- In dark every selected word at 4.8 to 1 or more resting and 4.6 pressed (4.2 while pressed under Reduce Motion, which the README says).
+- The theme toggle's face at 3.1 to 1 or more on every dock, light and dark; a site's own theme button keeps its colour.
+- Each piece of glass draws its own shadow; no pale band beside the glass on a phone.
+- WebKit's test build 2311 crashes on exactly the colour combinations 11.3.1 does, no more.
+
+Your questions with strips from this build. Each has a default, and the work goes on with it unless you say otherwise.
+
+21. **The selected tab in dark (a notice, nothing to answer).** In dark the selected tab now takes a hovered button's fill, so its words read at least 4.5 to 1 (4.8 resting and 4.6 pressed on the warm page, where the last build's step left 4.3), the floor your order of 15 December asks for. A selected word held pressed under Reduce Motion reads 4.2. The two fills look the same; the current page shows by its thin edge (question 23, beside it).
+
+    ![the selected tab in dark, beside a hover](fold/strip-q23-beside-q21-14.chromium.png)
+
+23. **A hover beside the current page.** In light a hovered button stands about 1.1 from the current page's fill; the current page also carries a 1 px edge a hover lacks, 3.2 to 11 to 1 against the dock and its hovered neighbour, but 2.9 on the dials' selected segment in dark. In dark the edge alone tells them apart. The action row's Format, switched on, carries the edge (in dark on the strip; its light frames drew no measurable blur on their card, so they are left out). Hovers fade over 120 ms. Default: 6.5 % in light and 5 % in dark.
+
+    ![a hover beside the current page](fold/strip-q23-14.chromium.png)
+
+24. **Icons at nine tenths in a rounded-square button.** 40 px buttons with an 8 px corner today, 6 px with 11.4.0's corners. The grid icon draws its own frame, so where it is current that frame sits inside the edge, a box in a box; hovered, with no edge, it shows one frame (the two strips side by side). The ways out are an icon without its own frame for that button, or the edge itself (question 23). Default: nine tenths and the edge stay.
+
+    ![the grid and the pencil, beside the current tool and a hover](fold/strip-q24-beside-q23zpair-14.chromium.png)
+
+29. **A dock that sits in a row with other things.** Built as B: the dock opens over its row and nothing beside it moves, covering part of the legend's last word while open; the shadow doesn't change. The last build's 33 px jump in the first frame is fixed: the first frame now steps 1 to 5 px at desktop width, light and dark, and the frames after it ease on from there. Two things don't hold yet, so this comes back to you: each open at phone width raises one ResizeObserver loop warning in both browsers, and on gregg's figure dock under Reduce Motion, with gregg's own code out, the first eased frame at phone width jumps 44 px in Chrome (with gregg's code in, its figure title still moves 14 px at desktop width, so gregg deletes that code with the update). B costs about 33 lines in the dock; A, as it was, pushes the legend aside as the dock opens; atlas's own header lifts its dock out of the row and moves nothing either way. Default: B, with the two faults fixed before the release.
+
+    ![a dock in a row](fold/strip-q29-14.chromium.png)
+
+    ![its first frames](fold/strip-q29-first-14.chromium.png)
+
+31. **The dock on a phone.**
+
+    ![the dock on a phone at 390](fold/strip-q31-390-14.chromium.png)
+
+    Also `-360-`, `-430-`, `-440-` and `-cap4-14`, and the same in WebKit's test build without blur (`.webkit.png`). Default: 44 px buttons, the largest odd number of whole pages that fits, the glass as long as what it shows.
+
+33. **The folded dock with Home kept in it.**
+
+    ![the folded dock with and without Home](fold/strip-q33-14.chromium.png)
+
+    Default: A.
+
+Also from this build: buttons leaving a row (`fold/strip-row184-14.chromium.png`, each frame labelled before and after the leaving buttons' fade ends), the dock on the grid page in dark beside 11.0.2's (`fold/strip-q10-grid-14.chromium.png`), and questions 19 and 20 (`fold/strip-q19-14`, `strip-q20-14`).

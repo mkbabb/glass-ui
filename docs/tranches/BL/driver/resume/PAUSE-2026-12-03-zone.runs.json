@@ -876,8 +876,12 @@
     "launched": "2026-12-20 22:06",
     "runId": "wf_61b92e32-da9",
     "taskId": "wt5gctrhm",
-    "args": {},
-    "state": "running"
+    "args": {
+      "resume": {
+        "measure-14": "RESUMED (the orchestrator, after the Mac's reboot). Your first attempt measured the tip ae083394b through 883 queue items until the guard refused every run at the kernel zone's 20M line (2026-12-22 05:23). It returned measured=false only because the WebKit legs of the earlier passes' plants (queue items 3408 to 3599) were refused inside the plant runner and stayed unread. Read part M of MEASURE-14.md and your logs first. Keep every reading that is complete on ae083394b, check the tip has not moved, and read only those WebKit plant legs, now with the refusal code passed through to the queue. Readings banked across the reboot are void only where pmset shows a sleep inside them. Then complete part M's top line and return."
+      }
+    },
+    "state": "harness and source done (S1-S7, tip ae083394b); measure-14 returned measured=false 2026-12-22 06:03: guard refused all runs at zone 20M from 05:23; WebKit plant legs 3408-3599 unread; resume after reboot with args here (verify follows)"
   },
   "atlas-r12-answers.js": {
     "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/atlas-r12-answers.js",
