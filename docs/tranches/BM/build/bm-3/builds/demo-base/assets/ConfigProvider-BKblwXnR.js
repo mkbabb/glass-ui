@@ -1,1 +1,0 @@
-import{t as e}from"./createContext-D0A4ZeyQ.js";var[t,n]=e(`ConfigProvider`);export{t};

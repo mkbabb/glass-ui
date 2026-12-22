@@ -1,1 +1,0 @@
-function e(e,t=!1){return t?`glass-${e} glass-deep`:`glass-${e}`}export{e as t};

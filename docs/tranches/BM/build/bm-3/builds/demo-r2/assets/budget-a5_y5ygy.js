@@ -1,1 +1,0 @@
-function e(){let e=typeof window<`u`&&window.devicePixelRatio||1;return Math.min(e,2)}function t(){let e=typeof window<`u`&&window.devicePixelRatio||1;return Math.min(e,1.5)}export{e as n,t};

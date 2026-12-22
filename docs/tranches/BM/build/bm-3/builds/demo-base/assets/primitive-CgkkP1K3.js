@@ -1,1 +1,0 @@
-var e=new Set([`as`,`asChild`,`as-child`]);function t(t){return Object.fromEntries(Object.entries(t).filter(([t])=>!e.has(t)))}export{t};

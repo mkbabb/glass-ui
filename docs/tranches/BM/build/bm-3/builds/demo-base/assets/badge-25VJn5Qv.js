@@ -1,8 +1,0 @@
-import{D as e,E as t,On as n,b as r,bt as i,er as a,k as o,mt as s,o as c,qt as l,tr as u,v as d}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as f,t as p}from"./StoryCode-Cbp4tAb0.js";import{t as m}from"./badge.stage-Bghlo4VT.js";import{t as h}from"./StoryPage-FuGW52ha.js";import{n as g,t as _}from"./StoryVariantRow-B8E3btPM.js";import{t as v}from"./badge-CSek5-X4.js";var y=`<script setup lang="ts">
-import { Badge } from "@mkbabb/glass-ui/badge";
-<\/script>
-
-<template>
-    <Badge variant="outline">Draft</Badge>
-    <Badge tone="success">Paid</Badge>
-</template>`,b=o({__name:`badge`,setup(o){let b=[{value:`destructive`,label:`Failed`},{value:`success`,label:`Paid`},{value:`warning`,label:`Pending`},{value:`info`,label:`New`}],x=[{token:`--viz-fourier`,label:`Revenue`},{token:`--viz-chebyshev`,label:`Costs`},{token:`--viz-legendre`,label:`Margin`}];return(o,S)=>(s(),d(h,null,{stage:l(()=>[e(f,{size:`fit`},{default:l(()=>[e(m)]),_:1})]),variants:l(()=>[e(g,null,{default:l(()=>[e(_,{label:`Tones`},{default:l(()=>[(s(),r(c,null,i(b,r=>e(n(v),{key:r.value,tone:r.value},{default:l(()=>[t(u(r.label),1)]),_:2},1032,[`tone`])),64))]),_:1}),e(_,{label:`Data tones`},{default:l(()=>[(s(),r(c,null,i(x,r=>e(n(v),{key:r.token,class:`border-transparent`,style:a({backgroundColor:`var(${r.token})`,color:`contrast-color(var(${r.token}))`})},{default:l(()=>[t(u(r.label),1)]),_:2},1032,[`style`])),64))]),_:1})]),_:1})]),code:l(()=>[e(p,{code:y})]),_:1}))}});export{b as default};

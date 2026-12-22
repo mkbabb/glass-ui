@@ -1,1 +1,0 @@
-function e(e){if(!e)return null;if(e instanceof HTMLElement)return e;let t=e.$el;return t instanceof HTMLElement?t:null}export{e as t};

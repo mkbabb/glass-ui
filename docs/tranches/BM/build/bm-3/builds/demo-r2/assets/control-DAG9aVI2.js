@@ -1,1 +1,0 @@
-var e=e=>({"data-invalid":e||void 0,"aria-invalid":e||void 0});export{e as t};
