@@ -1,0 +1,36 @@
+== tip-ru209-nohold [chromium] page demo 2026-12-21 23:17:29 (load { 6.68 6.48 7.07 })
+-- chromium 23:17:29 (load { 6.68 6.48 7.07 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-swap-color-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":173,"firstChange":77.2,"lastChange":1024.4,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-swap-return-15.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":109,"firstChange":79,"lastChange":405.7,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":403,"firstChange":231,"lastChange":2956.3,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":563,"firstChange":227.3,"lastChange":4269,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+vpane w-vpane fold: the pane's cross start moves 0 px in the fold's first frame (bound 0.5); across the frames it shows it spans 0 px -> pass
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+vpane w-vpane fold: over the 10 frames the pane paints at 0.1 or more, its cross start is at most 0 px off its rest (at +39.2 ms, opacity 1; bound 0.5; largest row gap 14.4 ms) -> pass
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f27-f59 267ms | L 74px first 1.4% max 7.4% last 0.11px; R 74px first 1.4% max 7.4% last 0.11px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f125-f157 266ms | L 25px first 1.3% max 7.1% last 0.03px; R 25px first 1.3% max 7.2% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f208-f240 267ms | L 25px first 1.3% max 8.2% last 0.03px; R 25px first 1.3% max 8.2% last 0.03px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f289-f321 266ms | L 74px first 1.4% max 7.5% last 0.12px; R 74px first 1.4% max 7.5% last 0.13px | op60 0.26 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f397-f429 265ms | L 23px first 1.2% max 7% last 0.03px; R 23px first 1.2% max 7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 7.61/7.32 | f480-f512 267ms | L 23px first 1.4% max 7.1% last 0.03px; R 23px first 1.4% max 7.1% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 6.88/6.88 | f27-f59 268ms | L 72px first 1.7% max 7.2% last 0.08px; R 72px first 1.7% max 7.2% last 0.08px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 6.88/6.88 | f124-f156 267ms | L 24px first 1.1% max 7% last 0.03px; R 24px first 1.1% max 7% last 0.03px | op60 0.2 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 6.88/6.88 | f232-f264 267ms | L 24px first 1.4% max 7.1% last 0.03px; R 24px first 1.4% max 7.1% last 0.03px | op60 0.09 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: first row 83 ms after remove (bound 34 ms)
+p3-seatset-fine | wi8 | chromium | 1440-fine-light | load 6.88/6.88 | f322-f354 269ms | L 24px first 2.1% max 8.2% last 0.03px; R 24px first 2.1% max 8.2% last 0.03px | op60 0.19 | out 0px | first row: full stays, 0.010 px off the plate's step | FAIL: first row 85 ms after route (bound 34 ms)
+p3-swap-color-fine | wi8 | chromium | 1440-fine-light | load 6.87/6.87 | f6-f37 267ms | L 14px first 5.1% max 7.3% last 0.02px; R 14px first 5.1% max 7.2% last 0.01px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-color-fine | wi8 | chromium | 1440-fine-light | load 6.87/6.87 | f89-f121 267ms | L 14px first 1.4% max 8.5% last 0.02px; R 14px first 1.5% max 8.5% last 0.01px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-return-15 | wi8 | chromium | 1440-fine-light | load 6.87/6.87 | f7-f46 333ms | T 5.8px first 5% max 6.1% last 0.02px; B 5.8px first 5% max 6.1% last 0.01px | op60 0.22 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1041 glyph readings] | carriage held 0.00 GREEN over 6 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1112 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-swap-color-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 2 windows
+p3-swap-return-15.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 1 windows
+== done 2026-12-21 23:17:58

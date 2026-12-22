@@ -1,0 +1,15 @@
+== tip-g4-snap2 [chromium] page demo 2026-12-21 23:07:55 (load { 6.06 6.92 7.97 })
+-- chromium 23:07:56 (load { 6.06 6.92 7.97 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-seat-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":377,"firstChange":107.5,"lastChange":2632.9,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":378,"firstChange":77.9,"lastChange":2626.7,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-seat-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]}]
+p3-seat-long-coarse chromium 390-coarse-light [{"mark":"neighbour","seatsMoved":0,"largestPx":0,"plateMovePx":0,"viol":[]},{"mark":"far","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":[]},{"mark":"twice","seatsMoved":10,"largestPx":256,"plateMovePx":0,"viol":[]}]
+p3-seat-coarse | chromium | 390-coarse-light | curve 0 | held 0 | whole {"row":376,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | openSeat 0 | pass
+p3-seat-long-coarse | chromium | 390-coarse-light | curve 0.01 | held 0 | whole {"row":377,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":256,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+== done 2026-12-21 23:08:12

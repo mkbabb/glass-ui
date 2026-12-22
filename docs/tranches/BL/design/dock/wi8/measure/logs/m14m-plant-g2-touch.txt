@@ -1,0 +1,15 @@
+== g2-touch [chromium] page demo 2026-12-21 23:09:18 (load { 7.09 7.01 7.90 })
+OK   g2-touch
+build rc=0
+the build's stamp: BUILT g2-touch 1797912559
+tree clean: 715 src files equal ae083394b
+-- chromium 23:09:26 (load { 7.01 6.99 7.89 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-fold-transport-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":422,"firstChange":80.3,"lastChange":3112.7,"screencast":null,"consoleErrors":0
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-fold-transport-coarse | chromium | 390-coarse-light | curve 0 | held 0 | touch true | restsOpen false | FAIL: keyframes's transport is folded under touch (glass-dock horizontal shape-rounded collapsed)
+== done 2026-12-21 23:09:36

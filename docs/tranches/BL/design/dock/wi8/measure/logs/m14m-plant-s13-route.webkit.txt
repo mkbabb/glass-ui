@@ -1,0 +1,28 @@
+== s13-route [webkit] page demo 2026-12-22 04:29:52 (load { 4.18 4.13 4.67 })
+OK   s13-route
+build rc=0
+the build's stamp: BUILT s13-route 1797931793
+tree clean: 715 src files equal ae083394b
+-- webkit 04:29:59 (load { 3.93 4.08 4.65 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":236,"firstChange":221,"lastChange":1985,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":152,"firstChange":67,"lastChange":1134,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+m14m-plant-s13-route p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 89.2, 'seat#6': 89.2, 'seat#7': 89.2, 'seat#8': 89.2} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 55.5, 'seat#1': 55.5, 'seat#2': 55.5, 'seat#3': 55.5, 'seat#4': 55.5} ms; overlap at 0.1 or more 0.00 px 
+m14m-plant-s13-route p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 88, 'seat#6': 88, 'seat#7': 88, 'seat#8': 88} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 57, 'seat#1': 57, 'seat#2': 57, 'seat#3': 57, 'seat#4': 57} ms; overlap at 0.1 or more 0.00 px 
+m14m-plant-s13-route p10-seatset184-fine: pointer on seat#4; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 80.0, 'seat#6': 80.0, 'seat#7': 80.0, 'seat#8': 80.0} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 14.1, 'seat#1': 14.1, 'seat#2': 14.1, 'seat#3': 14.1, 'seat#4': 14.1} ms; overlap at 0.1 or more 29.76 px (71.8, 'seat#4', 'seat#5', 0.21)
+m14m-plant-s13-route p10-seatset184-fine: pointer on seat#4; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 91, 'seat#6': 91, 'seat#7': 91, 'seat#8': 91} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 19, 'seat#1': 19, 'seat#2': 19, 'seat#3': 19, 'seat#4': 19} ms; overlap at 0.1 or more 33.81 px (80, 'seat#4', 'seat#5', 0.13)
+the dock's spring: response 0.3, damping 0.88; the exchange window's 0.1 crossing at 74.4 ms on its clock
+m14m-plant-s13-route/p10-seatset184-coarse chromium (route-back): no leaving seat paints inside the kept seats' new box, so the 34 ms first row stands: first move 13.2 ms -> GREEN
+m14m-plant-s13-route/p10-seatset184-coarse webkit (route-back): no leaving seat paints inside the kept seats' new box, so the 34 ms first row stands: first move 16.0 ms -> GREEN
+m14m-plant-s13-route/p10-seatset184-fine chromium (route, row 8.3 ms): leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'] fade shows 14.099999999999909 ms, last under 0.1 80.0 ms; glass first move 14.099999999999909 ms, kept seats 14.099999999999909 ms; ceiling 91.0 ms -> RED: glass first move 14.1 ms, -65.9 from the last leaving icon under 0.1 (bound two rows, 16.6); kept seats first move 14.1 ms, -65.9 from the last leaving icon under 0.1 (bound two rows, 16.6)
+m14m-plant-s13-route/p10-seatset184-fine webkit (route, row 10.0 ms): leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'] fade shows 19 ms, last under 0.1 91 ms; glass first move 19 ms, kept seats 19 ms; ceiling 94.4 ms -> RED: glass first move 19.0 ms, -72.0 from the last leaving icon under 0.1 (bound two rows, 20.0); kept seats first move 19.0 ms, -72.0 from the last leaving icon under 0.1 (bound two rows, 20.0)
+a take over RU-387's clause
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json      webkit   rows  152  interval median 10 p90 12 max 18 ms  load 4.89,4.89  counts
+p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  236  interval median 10 p90 12 max 14 ms  load 5.05,5.05  counts
+clock10: 2 cells, 0 void
+== done 2026-12-22 04:30:12

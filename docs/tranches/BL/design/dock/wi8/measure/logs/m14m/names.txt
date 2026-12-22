@@ -1,0 +1,52 @@
+v11.1.0: 80 names  {"component":8,"function":6,"prop":33,"slot":11,"exposed":10,"emit":1,"attribute":11}
+  documented in its README: data-anchor
+  data-* written by the dock: data-backdrop-mode [the eleven], data-anchor [the eleven], data-held [the eleven], data-crossfading [the eleven], data-run-fits [not counted], data-dock-press-origin [not counted], data-morphing [the eleven]
+v11.3.1: 85 names  {"component":8,"function":6,"prop":35,"slot":12,"exposed":10,"emit":1,"attribute":13}
+  documented in its README: data-anchor, data-capsule, data-glass-dock-seat, data-fading
+  data-* written by the dock: data-backdrop-mode [the eleven], data-anchor [the eleven], data-run [not counted], data-held [the eleven], data-persistent [not counted], data-crossfading [the eleven], data-summary [not counted], data-run-fits [not counted], data-fading [documented], data-copy [not counted], data-press-race [not counted], data-dock-press-origin [not counted], data-morphing [the eleven]
+ae083394b: 80 names  {"component":9,"function":1,"prop":31,"slot":17,"exposed":10,"attribute":12}
+  documented in its README: data-morphing, data-anchor, data-capsule, data-glass-dock-seat
+  data-* written by the dock: data-backdrop-mode [the eleven], data-run [not counted], data-anchor [the eleven], data-held [the eleven], data-persistent [not counted], data-crossfading [the eleven], data-summary [not counted], data-morphing [the eleven], data-run-whole [not counted], data-run-fits [not counted], data-dock-lines [not counted], data-dock-leaving [not counted], data-press-race [not counted], data-dock-press-origin [not counted]
+
+v11.3.1 against v11.1.0: +5 -0 net +5
+  + prop GlassDock.run
+  + prop GlassDock.hoverIntent
+  + slot GlassDock#capsule
+  + attribute data-capsule
+  + attribute data-fading
+
+ae083394b against v11.1.0: +17 -17 net +0
+  + component DockOutlet
+  + component ControlsDock
+  + prop GlassDock.run
+  + prop GlassDock.hoverIntent
+  + slot GlassDock#rim
+  + slot GlassDock#capsule
+  + prop DockOutlet.to
+  + prop DockOutlet.region
+  + slot DockOutlet#default
+  + prop ControlsDock.label
+  + prop ControlsDock.corner
+  + prop ControlsDock.within
+  + slot ControlsDock#default
+  + slot ControlsDock#collapsed
+  + slot ControlsDock#persistent
+  + slot ControlsDock#persistent-end
+  + attribute data-capsule
+  - component DockBackgroundToggle
+  - function DOCK_CONTEXT_KEY
+  - function useDockContext
+  - function provideDockContext
+  - function useDockCtaReceive
+  - function useDockSearch
+  - slot GlassDock#search
+  - prop DockLayerGroup.orientation
+  - prop DockLayerGroup.switcherPosition
+  - prop DockLayerGroup.motion
+  - prop DockControl.as
+  - prop DockControl.asChild
+  - prop DockBackgroundToggle.paused
+  - prop DockBackgroundToggle.pauseLabel
+  - prop DockBackgroundToggle.playLabel
+  - emit DockBackgroundToggle@update:paused
+  - prop DockSeparator.anchor

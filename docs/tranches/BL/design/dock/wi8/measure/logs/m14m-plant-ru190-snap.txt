@@ -1,0 +1,24 @@
+== ru190-snap [chromium] page demo 2026-12-21 23:14:14 (load { 5.73 5.75 6.99 })
+OK   ru190-snap
+build rc=0
+the build's stamp: BUILT ru190-snap 1797912855
+tree clean: 715 src files equal ae083394b
+-- chromium 23:14:21 (load { 7.03 6.03 7.07 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-fold-wide-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":204,"firstChange":84.9,"lastChange":1272.1,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":223,"firstChange":252.8,"lastChange":1461.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p10-edge-fine chromium 1440-fine-light (rows 8.3 ms) enter plate.l: travel -167.0 px | law 7: largest 16.7 ms move 23.23 px (13.9 % of travel, bound 40 %) at 292 ms, leg 208 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.270 against the median of the three before 0.030, 8 step(s) against the travel after reaching the rest (0.040, 0.010, 0.030, 0.030, 0.050, 0.030, 0.030, 0.270) -> FAIL
+p10-edge-fine chromium 1440-fine-light (rows 8.3 ms) enter plate.r: no travel (0.00 px)
+p10-edge-fine chromium 1440-fine-light (rows 8.3 ms) outside plate.l: travel 167.0 px | law 7: largest 16.7 ms move 23.24 px (13.9 % of travel, bound 40 %) at 1101 ms, leg 209 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.250 against the median of the three before 0.030, 9 step(s) against the travel after reaching the rest (-0.010, -0.030, -0.040, -0.030, -0.030, -0.030, -0.050, -0.010, -0.250) -> FAIL
+p10-edge-fine chromium 1440-fine-light (rows 8.3 ms) outside plate.r: no travel (0.00 px)
+p3-fold-wide-coarse chromium 390-coarse-light (rows 8.3 ms) tap plate.l: travel -142.0 px | law 7: largest 16.7 ms move 19.76 px (13.9 % of travel, bound 40 %) at 119 ms, leg 209 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.270 against the median of the three before 0.030, 7 step(s) against the travel after reaching the rest (0.020, 0.020, 0.030, 0.030, 0.030, 0.010, 0.270) -> FAIL
+p3-fold-wide-coarse chromium 390-coarse-light (rows 8.3 ms) tap plate.r: travel 142.0 px | law 7: largest 16.7 ms move 19.76 px (13.9 % of travel, bound 40 %) at 119 ms, leg 209 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.260 against the median of the three before 0.030, 7 step(s) against the travel after reaching the rest (-0.010, -0.010, -0.030, -0.030, -0.040, -0.020, -0.260) -> FAIL
+p3-fold-wide-coarse chromium 390-coarse-light (rows 8.3 ms) outside plate.l: travel 142.0 px | law 7: largest 16.7 ms move 19.75 px (13.9 % of travel, bound 40 %) at 928 ms, leg 208 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.250 against the median of the three before 0.030, 7 step(s) against the travel after reaching the rest (-0.020, -0.010, -0.040, -0.030, -0.030, -0.030, -0.250) -> FAIL
+p3-fold-wide-coarse chromium 390-coarse-light (rows 8.3 ms) outside plate.r: travel -142.0 px | law 7: largest 16.7 ms move 19.75 px (13.9 % of travel, bound 40 %) at 928 ms, leg 208 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.250 against the median of the three before 0.030, 7 step(s) against the travel after reaching the rest (0.010, 0.020, 0.020, 0.040, 0.030, 0.030, 0.250) -> FAIL
+== done 2026-12-21 23:14:33

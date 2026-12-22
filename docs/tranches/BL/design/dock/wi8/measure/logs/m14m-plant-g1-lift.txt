@@ -1,0 +1,22 @@
+== g1-lift [chromium] page demo 2026-12-21 20:43:43 (load { 4.72 5.62 6.56 })
+OK   g1-lift
+applied g1-lift - G-1 (f): the linger scheduled in the touch pointerup, before the tap's focus
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 11ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+reverted g1-lift
+build rc=0
+the build's stamp: BUILT g1-lift 1797903831
+tree clean: 715 src files equal ae083394b
+-- chromium 20:43:59 (load { 5.75 5.80 6.60 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"events":[[830,"pointerdown","touch"],[830,"pointerup","touch"],[830,"touchend",""],[830,"focusin",""],[830,"click","touch"],[1741,"pointerdown","touch"],[10746,"pointerup","touch"],[10746,"touchend",""],[10747,"focusin",""],[10747,"click","touch"]],"tDown":1740,"tUp":10745}}
+{"tapseat":{"foldAfterSeatTapMs":null,"end":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6008},"hOutside":{"opened":true,"foldAfterTapOutsideMs":2.6}}}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 20:45:00

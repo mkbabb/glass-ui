@@ -1,0 +1,73 @@
+== chromium release-11-1-1-reduce.spec.ts
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a DropdownMenu appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a dock Select appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a plain Select appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a Dialog appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a Sheet right appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a detented Sheet appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a Toast appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a Collapsible appears and leaves on a fade
+   chromium-phone         :200 tip failed | master passed: a failure the snapshot lacks | fade · a Accordion appears and leaves on a fade
+   chromium-phone         :305 tip failed | master passed: a failure the snapshot lacks | mark · a run's selected plate moves to a new seat by a cross-fade
+   chromium-desktop       :200 tip failed | master passed: a failure the snapshot lacks | fade · a Dialog appears and leaves on a fade
+   chromium-desktop       :200 tip failed | master passed: a failure the snapshot lacks | fade · a Sheet right appears and leaves on a fade
+   chromium-desktop       :200 tip failed | master passed: a failure the snapshot lacks | fade · a Sheet bottom appears and leaves on a fade
+   chromium-desktop       :200 tip failed | master passed: a failure the snapshot lacks | fade · a detented Sheet appears and leaves on a fade
+   chromium-desktop       :200 tip failed | master passed: a failure the snapshot lacks | fade · a Toast appears and leaves on a fade
+== chromium release-11-1-1.spec.ts
+   chromium-phone         :319 tip failed | master passed: a failure the snapshot lacks | exit · Dialog leaves on the exit curve, shorter than it entered
+   chromium-phone         :319 tip failed | master passed: a failure the snapshot lacks | exit · Sheet right leaves on the exit curve, shorter than it entered
+   chromium-phone         :596 tip failed | master passed: a failure the snapshot lacks | routes · a CommandDialog keeps its list through its exit by escape
+   chromium-phone         :752 tip failed | master passed: a failure the snapshot lacks | sheet · a detented Sheet rises into place at its rung's size
+   chromium-phone         :935 tip failed | master passed: a failure the snapshot lacks | sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it
+   chromium-phone         :1202 tip failed | master passed: a failure the snapshot lacks | reverse · a Select closed while it opens turns from where it is
+   chromium-phone         :1234 tip failed | master passed: a failure the snapshot lacks | reverse · a disclosure reopened while it closes finishes its reopen
+   chromium-phone         :1270 tip failed | master passed: a failure the snapshot lacks | reverse · a press on a leaving Sheet's trigger reopens it from where it is
+   chromium-phone         :1976 tip failed | master passed: a failure the snapshot lacks | standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth
+   chromium-desktop       :319 tip failed | master passed: a failure the snapshot lacks | exit · Dialog leaves on the exit curve, shorter than it entered
+   chromium-desktop       :319 tip failed | master passed: a failure the snapshot lacks | exit · Sheet right leaves on the exit curve, shorter than it entered
+   chromium-desktop       :319 tip failed | master passed: a failure the snapshot lacks | exit · Sheet bottom leaves on the exit curve, shorter than it entered
+   chromium-desktop       :448 tip failed | master passed: a failure the snapshot lacks | exit · a Popover enters and leaves on opacity and its slide alone
+   chromium-desktop       :1202 tip failed | master passed: a failure the snapshot lacks | reverse · a Toast closed while it opens turns from where it is
+   chromium-desktop       :1234 tip failed | master passed: a failure the snapshot lacks | reverse · a disclosure reopened while it closes finishes its reopen
+   chromium-desktop       :1270 tip failed | master passed: a failure the snapshot lacks | reverse · a press on a leaving Dialog's trigger reopens it from where it is
+   chromium-desktop       :1976 tip failed | master passed: a failure the snapshot lacks | standing · Dialog by close: no exit in under two frames, no frame over a fifth
+== webkit release-11-1-1.spec.ts
+   webkit-phone           :1684 tip failed | master passed: a failure the snapshot lacks | leave · a Popover closed and reopened mid-exit says nothing
+   webkit-desktop         :1684 tip failed | master passed: a failure the snapshot lacks | leave · a Popover closed and reopened mid-exit says nothing
+== chromium release-10-1-1.spec.ts
+   chromium-headless-new  :51 tip failed | master passed: a failure the snapshot lacks | G-1 · an open sheet is fixed and inside the viewport
+   coarse-touch           :51 tip failed | master passed: a failure the snapshot lacks | G-1 · an open sheet is fixed and inside the viewport
+== webkit release-10-1-2.spec.ts
+   webkit                 :600 tip failed | master fails too | O-101 · a capture keeps a scrolled run's scroll position (390)
+   webkit                 :600 tip failed | master fails too | O-101 · a capture keeps a scrolled run's scroll position (1440)
+   webkit-touch           :600 tip failed | not on master | O-101 · a capture keeps a scrolled run's scroll position (390)
+   webkit-touch           :600 tip failed | not on master | O-101 · a capture keeps a scrolled run's scroll position (1440)
+== chromium release-10-1-3.spec.ts
+   chromium-headless-new  :561 tip failed | master fails too | D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+   coarse-touch           :561 tip failed | master fails too | D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+   chromium-headless-new  :561 tip failed | master fails too | D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+   coarse-touch           :561 tip failed | master fails too | D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+tip failures 44; failures master's snapshot lacks: 36
+== master's earlier webkit-touch snapshot (aeb6f3ee7), printed (RU-184)
+   m9m-g14-master-webkit-release-10-1-1.log   25 passed (26.4s)
+   m9m-g14-master-webkit-release-10-1-2.log   ✘  49 [webkit-touch] › tests-visual/release-10-1-2.spec.ts:502:9 › O-101a · a host change during the morph · reversal (390->1440) (2.3s)
+   m9m-g14-master-webkit-release-10-1-2.log   1 failed
+   m9m-g14-master-webkit-release-10-1-2.log   51 passed (1.2m)
+   m9m-g14-master-webkit-release-10-1-3.log   ✘  38 [webkit-touch] › tests-visual/release-10-1-3.spec.ts:382:9 › 10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps 
+   m9m-g14-master-webkit-release-10-1-3.log   ✘  60 [webkit-touch] › tests-visual/release-10-1-3.spec.ts:944:9 › 10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph 
+   m9m-g14-master-webkit-release-10-1-3.log   2 failed
+   m9m-g14-master-webkit-release-10-1-3.log   56 passed (2.2m)
+   m9m-g14-master-webkit-release-10-1-4.log   15 passed (20.2s)
+   m9m-g14-master-webkit-release-10-1-5.log   107 passed (14.2m)
+   m9m-g14-master-webkit-release-11-0-1.log   9 passed (15.1s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  17 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:631:5 › fill · in dark a hovered, pressed or selected seat lifts the plate (static) (2.4s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  18 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:631:5 › fill · in dark a hovered, pressed or selected seat lifts the plate (live) (2.6s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  19 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:667:1 › fill · the light scheme's seat fills are the plate rungs (2.0s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  29 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1027:1 › wheel · a vertical wheel over a horizontal dock's run scrolls the page (830ms)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  46 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1298:5 › radius · every dock seat's corner is half its block size, at 1440 (9.1s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  47 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1298:5 › radius · every dock seat's corner is half its block size, at 390 (9.3s)
+   m9m-g14-master-webkit-release-11-0-2.log   ✘  50 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1407:1 › transition · a control slotted into a dock's run keeps its own transition (3.6s)
+   m9m-g14-master-webkit-release-11-0-2.log   7 failed
+   m9m-g14-master-webkit-release-11-0-2.log   44 passed (6.2m)
+   m9m-g14-master-webkit-ro-loop.log   4 passed (31.1s)

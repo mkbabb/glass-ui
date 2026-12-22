@@ -1,0 +1,20 @@
+== g4-ghost [chromium] page demo 2026-12-21 20:50:48 (load { 10.59 8.60 7.57 })
+OK   g4-ghost
+build rc=0
+the build's stamp: BUILT g4-ghost 1797904250
+tree clean: 715 src files equal ae083394b
+-- chromium 20:50:58 (load { 11.10 8.77 7.64 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":404,"firstChange":237.8,"lastChange":2961.2,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":292,"firstChange":80.1,"lastChange":2022.2,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-seatset-coarse.wi8.chromium.390-coarse-light | ink overlap 13.56 RED (seat#3 glyph over seat#4 glyph, row 241) [945 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 14.97 RED (seat#5 glyph over seat#1 glyph, row 340) [1239 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | chromium | 390-coarse-light | curve 0.02 | held 0 | overlap 17.96 | ghost {"rows":41,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 183ms out 8ms"} | whole {"row":291,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 17.96 px (seat#3 over seat#4 row 241); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 8ms (bound 75 ms)
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.02 | held 0 | overlap 39.67 | ghost {"rows":167,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 184ms out 9ms"} | whole {"row":403,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 39.67 px (seat#5 over seat#1 row 323); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 9ms (bound 75 ms)
+== done 2026-12-21 20:51:16

@@ -1,0 +1,37 @@
+applied s14-long - RU-388 (S2): a finger's long press opens a capsule dock with the race mark again (1139f2e40's click-integrity hunks): a53c70d69's form
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts (15 tests | 1 failed) 1159ms
+     × leaves the capsule live in a dock a finger's long press opened 560ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/custom/dock/GlassDock.click-integrity.test.ts > GlassDock click integrity — the capsule's race under a fade and a finger > leaves the capsule live in a dock a finger's long press opened
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ tests/components/custom/dock/GlassDock.click-integrity.test.ts:436:45
+    434|         root.setAttribute("data-morphing", "");
+    435|         const capsule = wrapper.get("[data-testid='cap']").element.clo…
+    436|         expect(capsule.matches(NO_POINTER)).toBe(false);
+       |                                             ^
+    437|         wrapper.unmount();
+    438|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  16:27:15
+   Duration  2.15s (transform 405ms, setup 35ms, import 653ms, tests 1.16s, environment 73ms)
+
+rc=1
+reverted s14-long
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css

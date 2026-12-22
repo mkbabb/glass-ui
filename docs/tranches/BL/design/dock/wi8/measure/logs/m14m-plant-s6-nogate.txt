@@ -1,0 +1,15 @@
+== s6-nogate [chromium] page demo 2026-12-21 21:00:27 (load { 10.61 12.15 10.30 })
+OK   s6-nogate
+build rc=0
+the build's stamp: BUILT s6-nogate 1797904829
+tree clean: 715 src files equal ae083394b
+-- chromium 21:00:37 (load { 10.58 12.09 10.30 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":727,"firstChange":235.1,"lastChange":6052.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+FAIL p9-press-fine.wi8.chromium.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 543 to the lift; largest box change 217.00 px (dock row 694 (press-home)); folded rows 8 (first 290 ms after its press); per press read 0.01, search 0.01, library 0.01, marks 0.01, settings 0.01, home 217.00
+== done 2026-12-21 21:00:52

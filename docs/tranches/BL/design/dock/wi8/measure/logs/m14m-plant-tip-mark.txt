@@ -1,0 +1,28 @@
+== tip-mark [chromium] page demo 2026-12-21 22:55:48 (load { 5.64 7.72 9.42 })
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is drawn while a seat is the run's destination, and only then 27ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > takes its first measure in the next frame, not in the mount task 5ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > leaves a destination inside its own scroller to paint itself 4ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own 1ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > a current item inside a seat that is not the run's destination draws no mark 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks a declared seat that a site holds in a group of its own 5ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks the current link inside a declared seat 4ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is no seat: not a roving stop, and the run stays a toolbar of its seats 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > mounts and marks without a ResizeObserver 4ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > re-measures when any seat resizes, not only the run and the destination 10ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > measures layout boxes, so a zoom or a transform above the run scales the plate once 6ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > glides on the dock spring preset, never a literal 0ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+unit rc=0
+-- chromium 22:55:53 (load { 5.35 7.62 9.38 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"engine":"chromium","before":{"x":618.5,"w":40,"bg":"oklab(0 0 0 / 0.1)"},"firstPress":{"to":"w-std-library","markBefore":true,"after":[714.5,40],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":112,"first":618.5,"last":714.5,"travel":96,"between":29,"largestStep":6.73,"stepShare":0.07,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[762.5,40],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":220,"first":714.5,"last":762.5,"travel":48,"between":54,"largestStep":3.38,"stepShare":0.07,"onSeat":true,"glides":true}}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+mark demo rail -> Substrates: travel 48 px over 104 frames, 27 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 7 px (14.6 %), leg 208 ms -> pass | hard cell 4: last step 0.062 against the median 0.11, 0 back step(s) -> pass
+mark demo rail -> Forms: travel 96 px over 106 frames, 28 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 14.67 px (15.3 %), leg 217 ms -> pass | hard cell 4: last step 0.078 against the median 0.219, 0 back step(s) -> pass
+mark w-std -> w-std-library: travel 96 px over 112 frames, 29 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 14.56 px (15.2 %), leg 208 ms -> pass | hard cell 4: last step 0.125 against the median 0.234, 0 back step(s) -> pass
+mark w-std -> w-std-marks: travel 48 px over 111 frames, 27 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 6.86 px (14.3 %), leg 217 ms -> pass | hard cell 4: last step 0.031 against the median 0.109, 0 back step(s) -> pass
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 22:56:15

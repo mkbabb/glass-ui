@@ -1,0 +1,467 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-0-2.config.ts",
+      "release-11-0-2.spec.ts",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+      "-g",
+      "every dock seat's corner"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-touch",
+        "name": "webkit-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-2311",
+        "name": "webkit-2311",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":504.921875,\"y\":728,\"w\":69.921875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":42,\"areas\":[85.71428571428592,88.54761904761928,84.04761904761928,89.04761904761925],\"measured\":86.83928571428594,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":660.78125,\"y\":728,\"w\":67.6875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":40,\"areas\":[83.675,83.85,83.92500000000003,84.17500000000004],\"measured\":83.90625,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":799.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":41,\"areas\":[83.80487804878052,83.95121951219514,84.09756097560978,84.07317073170736],\"measured\":83.9817073170732,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":582.84375,\"y\":728,\"w\":69.9375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.65625,13.640625,13.609375,13.75],\"measured\":13.6640625,\"expected\":85.84073464102069,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":736.46875,\"y\":728,\"w\":54.609375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":64,\"areas\":[104.609375,84.9375,104.71875,84.984375],\"measured\":94.8125,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":847.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.640625,84.828125,84.9375,84.890625],\"measured\":84.82421875,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":895.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.75,83.203125,84.953125,81.9375],\"measured\":83.7109375,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 9228,
+                  "error": {
+                    "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m",
+                    "stack": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                      "column": 73,
+                      "line": 1451
+                    },
+                    "snippet": "  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                        "column": 73,
+                        "line": 1451
+                      },
+                      "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m\n\n  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:04:39.431Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":504.921875,\"y\":728,\"w\":69.921875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":42,\"areas\":[85.71428571428592,88.54761904761928,84.04761904761928,89.04761904761925],\"measured\":86.83928571428594,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":660.78125,\"y\":728,\"w\":67.6875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":40,\"areas\":[83.675,83.85,83.92500000000003,84.17500000000004],\"measured\":83.90625,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":799.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":41,\"areas\":[83.80487804878052,83.95121951219514,84.09756097560978,84.07317073170736],\"measured\":83.9817073170732,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":582.84375,\"y\":728,\"w\":69.9375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.65625,13.640625,13.609375,13.75],\"measured\":13.6640625,\"expected\":85.84073464102069,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":736.46875,\"y\":728,\"w\":54.609375,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":64,\"areas\":[104.609375,84.9375,104.71875,84.984375],\"measured\":94.8125,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":847.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.640625,84.828125,84.9375,84.890625],\"measured\":84.82421875,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":895.078125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.75,83.203125,84.953125,81.9375],\"measured\":83.7109375,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out/release-11-0-2-radius-·-ev-2f393-half-its-block-size-at-1440-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                    "column": 73,
+                    "line": 1451
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-0549002e4a7e3db39a80",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1405,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":8,\"y\":728,\"w\":63.1875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":42,\"areas\":[83.6190476190473,86.28571428571391,81.7857142857139,86.57142857142817],\"measured\":84.5654761904758,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":150.390625,\"y\":728,\"w\":61.296875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":41,\"areas\":[83.70731707317078,68.56097560975613,84.17073170731712,68.65853658536588],\"measured\":76.27439024390247,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":277.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":41,\"areas\":[83.87804878048784,83.95121951219517,84.2926829268293,84.19512195121956],\"measured\":84.07926829268297,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.1875,\"y\":728,\"w\":63.203125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.6875,13.671875,13.703125,13.734375],\"measured\":13.69921875,\"expected\":85.84073464102069,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.6875,\"y\":728,\"w\":50.125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":66,\"areas\":[87.63636363636367,87.78787878787882,88.03030303030307,88.04545454545459],\"measured\":87.87500000000003,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":325.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.734375,84.9375,84.984375,84.9375],\"measured\":84.8984375,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":341.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.765625,83.21875,84.953125,82.015625],\"measured\":83.73828125,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 8943,
+                  "error": {
+                    "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.69921875\u001b[39m",
+                    "stack": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.69921875\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                      "column": 73,
+                      "line": 1451
+                    },
+                    "snippet": "  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                        "column": 73,
+                        "line": 1451
+                      },
+                      "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m68.67258771281655\u001b[39m\nReceived:    \u001b[31m13.69921875\u001b[39m\n\n  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:04:48.966Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger\":{\"state\":\"hover\",\"geo\":{\"x\":8,\"y\":728,\"w\":63.1875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":42,\"areas\":[83.6190476190473,86.28571428571391,81.7857142857139,86.57142857142817],\"measured\":84.5654761904758,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"tab\":{\"state\":\"hover\",\"geo\":{\"x\":150.390625,\"y\":728,\"w\":61.296875,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":41,\"areas\":[83.70731707317078,68.56097560975613,84.17073170731712,68.65853658536588],\"measured\":76.27439024390247,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label\":{\"state\":\"hover\",\"geo\":{\"x\":277.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":41,\"areas\":[83.87804878048784,83.95121951219517,84.2926829268293,84.19512195121956],\"measured\":84.07926829268297,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.1875,\"y\":728,\"w\":63.203125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.6875,13.671875,13.703125,13.734375],\"measured\":13.69921875,\"expected\":85.84073464102069,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.6875,\"y\":728,\"w\":50.125,\"h\":40,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":20},\"span\":66,\"areas\":[87.63636363636367,87.78787878787882,88.03030303030307,88.04545454545459],\"measured\":87.87500000000003,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":325.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.734375,84.9375,84.984375,84.9375],\"measured\":84.8984375,\"expected\":85.84073464102069,\"flat\":85.84073464102069},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":341.8125,\"y\":728,\"w\":40,\"h\":40,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":20},\"span\":64,\"areas\":[84.765625,83.21875,84.953125,82.015625],\"measured\":83.73828125,\"expected\":85.84073464102069,\"flat\":85.84073464102069}}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out/release-11-0-2-radius-·-ev-ae7a4--half-its-block-size-at-390-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                    "column": 73,
+                    "line": 1451
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-a102a3ef4247f1057d63",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1405,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 1440",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":576.84375,\"y\":724,\"w\":69.9375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.65625,13.640625,13.671875,13.6875],\"measured\":13.6640625,\"expected\":103.86728891563503,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":730.46875,\"y\":724,\"w\":54.609375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":64,\"areas\":[124.328125,102.5,124.390625,102.90625],\"measured\":113.53125,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":845.078125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.8125,102.65625,102.875,103],\"measured\":102.8359375,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":897.078125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.6875,98.453125,102.84375,97],\"measured\":100.24609375,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":498.921875,\"y\":724,\"w\":69.921875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":64,\"areas\":[97.890625,102.421875,95.40625,102.859375],\"measured\":99.64453125,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6752,
+                  "error": {
+                    "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m",
+                    "stack": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                      "column": 73,
+                      "line": 1451
+                    },
+                    "snippet": "  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                        "column": 73,
+                        "line": 1451
+                      },
+                      "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.6640625\u001b[39m\n\n  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:04:58.252Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":576.84375,\"y\":724,\"w\":69.9375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.65625,13.640625,13.671875,13.6875],\"measured\":13.6640625,\"expected\":103.86728891563503,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":730.46875,\"y\":724,\"w\":54.609375,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":64,\"areas\":[124.328125,102.5,124.390625,102.90625],\"measured\":113.53125,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":845.078125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.8125,102.65625,102.875,103],\"measured\":102.8359375,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":897.078125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.6875,98.453125,102.84375,97],\"measured\":100.24609375,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":498.921875,\"y\":724,\"w\":69.921875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":64,\"areas\":[97.890625,102.421875,95.40625,102.859375],\"measured\":99.64453125,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out/release-11-0-2-radius-·-ev-2f393-half-its-block-size-at-1440-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                    "column": 73,
+                    "line": 1451
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-418cf86e440901cda243",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1405,
+          "column": 5
+        },
+        {
+          "title": "radius · every dock seat's corner is half its block size, at 390",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "radius",
+                  "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.1875,\"y\":724,\"w\":63.203125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.6875,13.671875,13.71875,13.734375],\"measured\":13.703125,\"expected\":103.86728891563503,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.6875,\"y\":724,\"w\":50.125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":66,\"areas\":[106.03030303030309,106.1212121212122,106.48484848484857,106.74242424242433],\"measured\":106.34469696969705,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":329.8125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.6875,102.640625,102.859375,102.96875],\"measured\":102.7890625,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":337.8125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":67,\"areas\":[111.40298507462738,107.25373134328406,111.67164179104518,106.04477611940335],\"measured\":109.09328358209,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":8,\"y\":724,\"w\":63.1875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":66,\"areas\":[101.40909090909098,106.00000000000007,99.30303030303038,106.50000000000009],\"measured\":103.30303030303037,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 6840,
+                  "error": {
+                    "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.703125\u001b[39m",
+                    "stack": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.703125\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                      "column": 73,
+                      "line": 1451
+                    },
+                    "snippet": "  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                        "column": 73,
+                        "line": 1451
+                      },
+                      "message": "Error: trigger-active: the unpainted corner area\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeGreaterThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: >= \u001b[32m83.09383113250803\u001b[39m\nReceived:    \u001b[31m13.703125\u001b[39m\n\n  1449 |         for (const [kind, cell] of Object.entries(cells)) {\n  1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);\n> 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);\n       |                                                                         ^\n  1452 |         }\n  1453 |     });\n  1454 | }\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-21T21:05:05.322Z",
+                  "annotations": [
+                    {
+                      "type": "radius",
+                      "description": "{\"ground\":[224,215,206],\"cells\":{\"trigger-active\":{\"state\":\"active\",\"geo\":{\"x\":79.1875,\"y\":724,\"w\":63.203125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":8},\"span\":64,\"areas\":[13.6875,13.671875,13.71875,13.734375],\"measured\":13.703125,\"expected\":103.86728891563503,\"flat\":13.73451754256331},\"tab-active\":{\"state\":\"active\",\"geo\":{\"x\":219.6875,\"y\":724,\"w\":50.125,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":22},\"span\":66,\"areas\":[106.03030303030309,106.1212121212122,106.48484848484857,106.74242424242433],\"measured\":106.34469696969705,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"label-active\":{\"state\":\"active\",\"geo\":{\"x\":329.8125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":64,\"areas\":[102.6875,102.640625,102.859375,102.96875],\"measured\":102.7890625,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"icon-active\":{\"state\":\"active\",\"geo\":{\"x\":337.8125,\"y\":724,\"w\":44,\"h\":44,\"pi\":0,\"pb\":0,\"clip\":\"content-box\",\"radius\":22},\"span\":67,\"areas\":[111.40298507462738,107.25373134328406,111.67164179104518,106.04477611940335],\"measured\":109.09328358209,\"expected\":103.86728891563503,\"flat\":103.86728891563503},\"trigger\":{\"state\":\"open\",\"geo\":{\"x\":8,\"y\":724,\"w\":63.1875,\"h\":44,\"pi\":12,\"pb\":7,\"clip\":\"border-box\",\"radius\":33554400},\"span\":66,\"areas\":[101.40909090909098,106.00000000000007,99.30303030303038,106.50000000000009],\"measured\":103.30303030303037,\"expected\":103.86728891563503,\"flat\":103.86728891563503}}}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/.pw-out/release-11-0-2-radius-·-ev-ae7a4--half-its-block-size-at-390-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts",
+                    "column": 73,
+                    "line": 1451
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-8f3e4f3017414b54d226",
+          "file": "release-11-0-2.spec.ts",
+          "line": 1405,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-21T21:04:39.164Z",
+    "duration": 33103.07,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

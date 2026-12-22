@@ -1,0 +1,50 @@
+== m14p-b51-6ef9c7410 [tip] chromium playwright.config.ts chromium-headless-new,coarse-touch release-10-1-1.spec.ts 2026-12-22 02:53:00 load { 5.78 7.61 6.37 }
+
+Running 2 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport (2.5s)
+  ✘  2 [coarse-touch] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport (2.1s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1280
+    Received: 1655
+
+      68 |         expect(m.top).toBeGreaterThanOrEqual(0);
+      69 |         expect(m.bottom).toBeLessThanOrEqual(m.vh + 1);
+    > 70 |         expect(Math.round(m.right)).toBe(m.vw);
+         |                                     ^
+      71 |     });
+      72 |
+      73 |     // ── (2) atlas G-2 ────────────────────────────────────────────────────────
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-10-1-1.spec.ts:70:37
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-G-1--e3064-xed-and-inside-the-viewport-chromium-headless-new/error-context.md
+
+  2) [coarse-touch] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 390
+    Received: 676
+
+      68 |         expect(m.top).toBeGreaterThanOrEqual(0);
+      69 |         expect(m.bottom).toBeLessThanOrEqual(m.vh + 1);
+    > 70 |         expect(Math.round(m.right)).toBe(m.vw);
+         |                                     ^
+      71 |     });
+      72 |
+      73 |     // ── (2) atlas G-2 ────────────────────────────────────────────────────────
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-10-1-1.spec.ts:70:37
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-G-1--e3064-xed-and-inside-the-viewport-coarse-touch/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport 
+    [coarse-touch] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport 
+rc=1 2026-12-22 02:53:06
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css
+TREE NOT CLEAN

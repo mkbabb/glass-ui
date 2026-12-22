@@ -1,0 +1,104 @@
+== m14m-plant [s14-o1] webkit release-11-0-1.config.ts webkit,webkit-touch release-11-0-1.spec.ts 2026-12-22 01:55:09 load { 16.03 13.51 11.90 }
+applied s14-o1 - RU-392 (S6): release-11-0-1's o1 pair on a page that names no shape again (74fcf5802's hunks)
+
+Running 4 tests using 1 worker
+
+o1 focus hover {"radii":["8px","8px","8px","8px"],"w":79,"h":40}
+  ✘  1 [webkit] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse (1.5s)
+o1 name rest {"radii":["8px","8px","8px","8px"],"w":90,"h":40} hover {"radii":["8px","8px","8px","8px"],"w":90,"h":40}
+  ✘  2 [webkit] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule (1.3s)
+o1 focus hover {"radii":["8px","8px","8px","8px"],"w":70,"h":44}
+  ✘  3 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse (1.3s)
+o1 name rest {"radii":["8px","8px","8px","8px"],"w":79,"h":44} hover {"radii":["8px","8px","8px","8px"],"w":79,"h":44}
+  ✘  4 [webkit-touch] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule (1.3s)
+
+
+  1) [webkit] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse 
+
+    Error: {"radii":["8px","8px","8px","8px"],"w":79,"h":40}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      87 |         console.log(`o1 focus hover ${JSON.stringify(read)}`);
+      88 |         expect(read.w).toBeGreaterThan(read.h + 4);
+    > 89 |         expect(stadium(read), JSON.stringify(read)).toBe(true);
+         |                                                     ^
+      90 |     });
+      91 |
+      92 |     test("o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule", async ({ page }, info) => {
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-1.spec.ts:89:53
+
+    Error Context: .pw-out/release-11-0-1-o1-the-wide-45049--a-capsule-never-an-ellipse-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule 
+
+    Error: {"radii":["8px","8px","8px","8px"],"w":90,"h":40}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      101 |         console.log(`o1 name rest ${JSON.stringify(rest)} hover ${JSON.stringify(hover)}`);
+      102 |         expect(rest.w).toBeGreaterThan(rest.h + 4);
+    > 103 |         expect(stadium(rest), JSON.stringify(rest)).toBe(true);
+          |                                                     ^
+      104 |         expect(stadium(hover), JSON.stringify(hover)).toBe(true);
+      105 |     });
+      106 | });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-1.spec.ts:103:53
+
+    Error Context: .pw-out/release-11-0-1-o1-the-wide-93085-nd-under-hover-is-a-capsule-webkit/error-context.md
+
+  3) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse 
+
+    Error: {"radii":["8px","8px","8px","8px"],"w":70,"h":44}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      87 |         console.log(`o1 focus hover ${JSON.stringify(read)}`);
+      88 |         expect(read.w).toBeGreaterThan(read.h + 4);
+    > 89 |         expect(stadium(read), JSON.stringify(read)).toBe(true);
+         |                                                     ^
+      90 |     });
+      91 |
+      92 |     test("o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule", async ({ page }, info) => {
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-1.spec.ts:89:53
+
+    Error Context: .pw-out/release-11-0-1-o1-the-wide-45049--a-capsule-never-an-ellipse-webkit-touch/error-context.md
+
+  4) [webkit-touch] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule 
+
+    Error: {"radii":["8px","8px","8px","8px"],"w":79,"h":44}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      101 |         console.log(`o1 name rest ${JSON.stringify(rest)} hover ${JSON.stringify(hover)}`);
+      102 |         expect(rest.w).toBeGreaterThan(rest.h + 4);
+    > 103 |         expect(stadium(rest), JSON.stringify(rest)).toBe(true);
+          |                                                     ^
+      104 |         expect(stadium(hover), JSON.stringify(hover)).toBe(true);
+      105 |     });
+      106 | });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-1.spec.ts:103:53
+
+    Error Context: .pw-out/release-11-0-1-o1-the-wide-93085-nd-under-hover-is-a-capsule-webkit-touch/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse 
+    [webkit] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:80:5 › o1 the wide label seat › o1 the hover plate of a compact 'Focus' label seat is a capsule, never an ellipse 
+    [webkit-touch] › tests-visual/release-11-0-1.spec.ts:92:5 › o1 the wide label seat › o1 the active 'Name ›' seat's plate, at rest and under hover, is a capsule 
+rc=1 2026-12-22 01:55:18
+reverted s14-o1
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css
+TREE NOT CLEAN

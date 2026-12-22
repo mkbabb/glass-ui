@@ -1,0 +1,26 @@
+== g1-presshold [chromium] page demo 2026-12-21 20:35:14 (load { 7.82 8.53 7.92 })
+OK   g1-presshold
+applied g1-presshold - G-1 (f) (RU-73): the press hold removed
+ × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 19ms
+   → a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+ × tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 3ms
+   → a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat)
+ FAIL  tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event)
+AssertionError: a held finger holds: expected 'collapsed' to be 'hover' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 skipped (22)
+unit rc=0
+reverted g1-presshold
+build rc=0
+the build's stamp: BUILT g1-presshold 1797903324
+tree clean: 715 src files equal ae083394b
+-- chromium 20:35:31 (load { 7.42 8.40 7.88 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"finger":{"how":"CDP touchStart/touchEnd","restsFolded":true,"opened":true,"foldedWhileHeld":true,"heldFoldAtMs":3008,"foldAfterLiftMs":null,"pass":false}}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 20:36:02

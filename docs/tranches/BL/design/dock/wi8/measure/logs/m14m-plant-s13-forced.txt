@@ -1,0 +1,34 @@
+== s13-forced [chromium] page demo 2026-12-21 19:47:00 (load { 8.15 9.12 9.07 })
+OK   s13-forced
+applied s13-forced - RU-349 (S3): the dock's half of the forced-colours rule back outside any layer (4a59a7057's hunks)
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > the closure is anchored — roots resolve, the walk and the JS reach set are non-trivial 2ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > declaredCssRoots recurses conditional-object CSS export leaves (and skips non-styles leaves) 1ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > no src/ CSS partial is orphaned 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a planted orphan partial reds 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a partial referenced ONLY by an unreachable SFC is NOT rescued (RED) 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a reachable exported SFC keeps its partial GREEN 0ms
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — channel 2 rescues what channel 1 cannot reach, and carries real weight 7ms
+ × tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > every top-level style rule the reach union ships sits inside an @layer 3ms
+   → expected 'src/styles/glass/a11y-fallback.css\t:…' to be '' // Object.is equality
+ ✓ tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > self-test bite — a non-token `:root` rule and a block `@variant` each print a row 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > every top-level style rule the reach union ships sits inside an @layer
+AssertionError: expected 'src/styles/glass/a11y-fallback.css\t:…' to be '' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+unit rc=0
+reverted s13-forced
+build rc=0
+the build's stamp: BUILT s13-forced 1797900427
+tree clean: 715 src files equal ae083394b
+-- chromium 19:47:16 (load { 8.41 9.12 9.06 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+chromium forced-colors none w-std (live): matches false, --glass-level 1, grain .025
+chromium forced-colors none w-figure (static): matches false, --glass-level 0, grain .025
+chromium forced-colors active w-std (live): matches true, --glass-level 0, grain 0
+chromium forced-colors active w-figure (static): matches true, --glass-level 0, grain 0
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 19:47:23

@@ -1,0 +1,101 @@
+applied s13-heldpress - RU-361 (M0c): BM-1's held-press fix out, BM-1's rows as landed (5b244aefb's useGlobalDark.ts hunks)
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another
+READ chromium drag off a button onto another: [{"rest":"da:down","turn":"da:down db:click*","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link
+READ chromium drag off a button onto a link: [{"rest":"none","turn":"#landed","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root
+READ chromium a button in a shadow root: [{"rest":"sh:down sh:click","turn":"","met":true,"crossed":true,"dark":true}]
+
+stdout | tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu
+READ chromium a right press on a target with its own menu: [{"rest":"cx:menu","turn":"","met":true,"crossed":true,"dark":true}]
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts (4 tests | 4 failed) 9246ms
+   × drag off a button onto another 2194ms
+   × drag off a button onto a link 2172ms
+   × a button in a shadow root 2080ms
+   × a right press on a target with its own menu 2074ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto another
+AssertionError: expected 'da:down db:click*' to deeply equal 'da:down'
+
+Expected: "da:down"
+Received: "da:down db:click*"
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > drag off a button onto a link
+AssertionError: expected '#landed' to deeply equal 'none'
+
+Expected: "none"
+Received: "#landed"
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > a button in a shadow root
+AssertionError: expected '' to deeply equal 'sh:down sh:click'
+
+- Expected
++ Received
+
+- sh:down sh:click
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/components/dark-mode-toggle/held-press.browser.test.ts > a right press on a target with its own menu
+AssertionError: expected '' to deeply equal 'cx:menu'
+
+- Expected
++ Received
+
+- cx:menu
+
+ ❯ tests/components/dark-mode-toggle/held-press.browser.test.ts:209:27
+    207|         console.log(`READ ${ENGINE} ${name}: ${JSON.stringify(tries)}`…
+    208|         if (ENGINE === "chromium") expect(last.met, "the press met <ht…
+    209|         expect(last.turn).toEqual(last.rest);
+       |                           ^
+    210|     });
+    211|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  04:14:18
+   Duration  9.85s (transform 29ms, setup 42ms, import 110ms, tests 9.25s, environment 189ms)
+
+reverted s13-heldpress
+tree clean: 715 src files equal ae083394b

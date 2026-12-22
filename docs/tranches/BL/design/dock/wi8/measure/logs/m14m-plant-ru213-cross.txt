@@ -1,0 +1,41 @@
+== ru213-cross [chromium] page demo 2026-12-21 23:42:53 (load { 5.21 4.79 5.17 })
+OK   ru213-cross
+build rc=0
+the build's stamp: BUILT ru213-cross 1797914574
+tree clean: 715 src files equal ae083394b
+-- chromium 23:43:00 (load { 5.27 4.81 5.17 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":219,"firstChange":251.5,"lastChange":1410.4,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p9-tallrow-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":224,"firstChange":251.4,"lastChange":1434.9,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+w-tallrow [open] plate 344.94x64 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 32 | outline at the tip's 0, at the sentence's 0 | want 32 (a capsule of 64)
+w-tall [open] plate 255.06x108 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 54 | outline at the tip's 0, at the sentence's 0 | want the one-row corner
+w-xf:assets [open] plate 100.72x82.47 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 41.23 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:layers [open] plate 99.28x117.97 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 58.98 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:type [open] plate 86x64.72 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 32.36 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-xf:media [open] plate 96.38x100.22 | row 40 from token row (host's layer height) + 2 x 8 = cross 56 -> corner 28 px (used 28) | taller than one row | tip 16px used 16, half its cross 50.11 | outline at the tip's 0, at the sentence's 0 | want 28, the token row
+w-cockpit [open] plate 156x52 | row 44 from token row (host's layer height) + 2 x 4 = cross 52 -> corner 26 px (used 26) | one row | tip 16px used 16, half its cross 26 | outline at the tip's 0, at the sentence's 0 | want the cockpit plate's one-row corner
+w-speedtest [open] plate 324.3x64.39 | row 24 from capsule box span.wi8-st-pill[w-speedtest-pill] + 2 x 8 = cross 40 -> corner 20 px (used 20) | taller than one row | tip 16px used 16, half its cross 32.2 | outline at the tip's 0, at the sentence's 0 | want the default row, a px corner (not 0)
+:336 input layer: ERROR TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.glass-dock') to be visible[22m
+[2m    14 × locator resolved to 2 elements. Proceeding with the f
+:849 cockpit S8: ERROR TimeoutError: page.waitForSelector: Timeout 15000ms exceeded.
+Call log:
+[2m  - waiting for locator('.glass-dock') to be visible[22m
+[2m    14 × locator resolved to 2 elements. Proceeding with the f
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 5.01/5.01 | f29-f61 267ms | L 72px first 1.6% max 7.3% last 0.08px; R 72px first 1.6% max 7.3% last 0.08px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 5.01/5.01 | f123-f155 268ms | L 72px first 2.1% max 7% last 0.06px; R 72px first 2.1% max 7% last 0.07px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | chromium | 1440-fine-light | load 5.01/5.01 | f30-f62 267ms | L 144.5px first 1.5% max 6.9% last 0.24px; R 144.5px first 1.5% max 6.9% last 0.23px; T 4px first 1.5% max 7% last 0.02px; B 4px first 1.7% max 7.2% last 0.01px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p9-tallrow-fine | wi8 | chromium | 1440-fine-light | load 5.01/5.01 | f127-f159 268ms | L 144.5px first 1.6% max 7.4% last 0.16px; R 144.5px first 1.6% max 7.4% last 0.15px; T 4px first 2% max 7.5% last 0.02px; B 4px first 2% max 7.5% last 0.01px | op60 0.26 | out 0px | first row: full leaving 0.00 px | pass
+-- judge12 webkit
+p3-fold-pill-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | whole {"row":122,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p9-tallrow-fine | chromium | 1440-fine-light | curve 0.03 | held 0 | whole {"row":126,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":344.9,"over":0,"room":1424,"offset":0,"focused":false} | pass
+== done 2026-12-21 23:44:00

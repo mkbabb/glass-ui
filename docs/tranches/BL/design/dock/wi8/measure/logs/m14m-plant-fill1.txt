@@ -1,0 +1,20 @@
+== fill1 [chromium] page demo 2026-12-21 20:53:05 (load { 13.76 10.43 8.44 })
+OK   fill1
+build rc=0
+the build's stamp: BUILT fill1 1797904386
+tree clean: 715 src files equal ae083394b
+-- chromium 20:53:15 (load { 12.71 10.32 8.43 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":232,"firstChange":378,"lastChange":1409.9,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":230,"firstChange":385.7,"lastChange":1422.2,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 17.58 RED (seat#1 mark over seat#2 glyph, row 50) [1004 glyph readings] | carriage held 0.10 GREEN over 2 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1363 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 115.91 | overlap 230.53 | whole {"row":231,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":352.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 115.91 px in the window's first row (seat#1 row 135); two seats overlap by 230.53 px (seat#1 over seat#3 row 74)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 93.32 | whole {"row":229,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 137)
+== done 2026-12-21 20:53:29

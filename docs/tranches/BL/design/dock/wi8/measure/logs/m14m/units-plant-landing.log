@@ -1,0 +1,87 @@
+applied s14-landing - RU-396 (S4): the selection indicator's two-frame landing back (a89538635's useSelectionIndicator hunk, b9383313f's form)
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131
+
+ ❯ tests/composables/motion/useSelectionIndicator.layout-measure.test.ts (3 tests | 1 failed) 13ms
+     × places without a glide while out of view, and on arrival 3ms
+ ❯ tests/composables/motion/useSelectionIndicator.first-placement.test.ts (4 tests | 3 failed) 15ms
+     × writes the first measured placement under `transition: none`, then drops it 10ms
+     × puts the landing on the page when two measures share its tick 2ms
+     × glides every later selection: no `transition: none` after the first placement 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > writes the first measured placement under `transition: none`, then drops it
+AssertionError: expected 'none' to be undefined
+
+- Expected:
+undefined
+
++ Received:
+"none"
+
+ ❯ tests/composables/motion/useSelectionIndicator.first-placement.test.ts:102:37
+    100|         await settle();
+    101|         expect(writes).toContain("none");
+    102|         expect(vm.style.transition).toBeUndefined();
+       |                                     ^
+    103|         expect(vm.style.width).toBe("80px");
+    104|         expect(vm.style.opacity).toBe("1");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > puts the landing on the page when two measures share its tick
+AssertionError: expected [ '80px', 'none' ] to deeply equal [ '80px', '' ]
+
+- Expected
++ Received
+
+  [
+    "80px",
+-   "",
++   "none",
+  ]
+
+ ❯ tests/composables/motion/useSelectionIndicator.first-placement.test.ts:117:47
+    115|         const first = rendered.find(([w]) => w === "80px");
+    116|         expect(first).toEqual(["80px", "none"]);
+    117|         expect(rendered[rendered.length - 1]).toEqual(["80px", ""]);
+       |                                               ^
+    118|         wrapper.unmount();
+    119|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/composables/motion/useSelectionIndicator.first-placement.test.ts > useSelectionIndicator — the first placement lands > glides every later selection: no `transition: none` after the first placement
+AssertionError: expected [ 'none' ] to not include 'none'
+ ❯ tests/composables/motion/useSelectionIndicator.first-placement.test.ts:129:28
+    127|         model.value = "two";
+    128|         await settle();
+    129|         expect(writes).not.toContain("none");
+       |                            ^
+    130|         expect(vm.style.width).toBe("120px");
+    131|         expect(vm.style.translate).toBe("200px 0px");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — an off-screen strip lands > places without a glide while out of view, and on arrival
+AssertionError: expected [ 'none' ] to not include 'none'
+ ❯ tests/composables/motion/useSelectionIndicator.layout-measure.test.ts:133:28
+    131|         model.value = "two";
+    132|         await settle();
+    133|         expect(writes).not.toContain("none");
+       |                            ^
+    134|
+    135|         // Out of view: the same change lands.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 3 passed (7)
+   Start at  16:26:58
+   Duration  432ms (transform 41ms, setup 71ms, import 28ms, tests 28ms, environment 264ms)
+
+rc=1
+reverted s14-landing
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css

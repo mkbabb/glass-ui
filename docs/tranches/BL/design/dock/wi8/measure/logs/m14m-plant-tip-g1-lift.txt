@@ -1,0 +1,15 @@
+== tip-g1-lift [chromium] page demo 2026-12-21 20:42:25 (load { 5.28 5.96 6.76 })
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (the tap's FocusEvent on the seat) 13ms
+ ✓ tests/components/custom/dock/GlassDock.posture.test.ts > useDockState — G-1 (f): a held finger holds, the linger runs from the lift > holds while the finger is down and folds one linger after the lift, past the tap's focus (no event) 2ms
+ Test Files  1 passed (1)
+      Tests  2 passed | 20 skipped (22)
+unit rc=0
+-- chromium 20:42:31 (load { 5.25 5.95 6.75 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"finger":{"how":"CDP touchStart/touchEnd","opened":true,"foldedWhileHeld":false,"lifted":{"open":true,"pinned":false,"focus":"w-pill-read","focusSummary":false,"fv":false,"held":false,"exp":true},"foldAfterLiftMs":6016,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false},"events":[[842,"pointerdown","touch"],[843,"pointerup","touch"],[843,"touchend",""],[843,"focusin",""],[843,"click","touch"],[1757,"pointerdown","touch"],[10761,"pointerup","touch"],[10761,"touchend",""],[10761,"focusin",""],[10762,"click","touch"],[16777,"focusin",""]],"tDown":1755,"tUp":10760}}
+{"tapseat":{"foldAfterSeatTapMs":6017,"end":{"open":false,"pinned":false,"focus":"Expand dock","focusSummary":true,"fv":false,"held":false,"exp":false}}}
+{"c390":{"g":{"opened":true,"pinned":false,"foldAfterTapMs":6016},"hOutside":{"opened":true,"foldAfterTapOutsideMs":5.6}}}
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 20:43:32

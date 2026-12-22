@@ -1,0 +1,24 @@
+== tip-g3-hold [chromium] page demo 2026-12-21 20:53:43 (load { 13.42 10.72 8.63 })
+-- chromium 20:53:44 (load { 13.42 10.72 8.63 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":230,"firstChange":234.4,"lastChange":1408.8,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":233,"firstChange":231.6,"lastChange":1424.9,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":136,"firstChange":232.2,"lastChange":622.6,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+p3-rev-fold-25-ptr | wi8 | chromium | 1440-fine-light | load 13.42/12.91 | f27-f59 267ms | L 72px first 1.8% max 8.2% last 0.09px; R 72px first 1.8% max 8.2% last 0.1px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-25-ptr | wi8 | chromium | 1440-fine-light | load 13.42/12.91 | f125-f167 349ms | L 28.7px first 1.4% max 7% last 0.02px; R 28.7px first 1.4% max 7% last 0.01px | op60 0.25 | out 0px | first row: full stays, 1.020 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 1.020 px off the plate's start edge (bound 0.05)
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 12.91/12.91 | f28-f60 268ms | L 72px first 1.3% max 8.6% last 0.08px; R 72px first 1.3% max 8.6% last 0.08px | op60 0.23 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 12.91/12.91 | f125-f169 368ms | L 41.5px first 1.7% max 7% last 0.02px; R 41.5px first 1.7% max 7% last 0.01px | op60 0.25 | out 0px | first row: full stays, 1.220 px off the plate's step | FAIL: staying face full moves 0.00,0.00 px in the first row, 1.220 px off the plate's start edge (bound 0.05)
+p3-rev-unfold-50-out | wi8 | chromium | 1440-fine-light | load 13.64/13.64 | f26-f70 365ms | L 44px first 1.2% max 8.1% last 0.08px; R 44px first 1.2% max 8% last 0.08px | op60 0.25 | out 0px | first row: summary stays, 0.860 px off the plate's step | FAIL: staying face summary moves 0.00,0.00 px in the first row, 0.860 px off the plate's start edge (bound 0.05)
+-- judge12 webkit
+m14m-plant-tip-g3-hold chromium p3-rev-fold-25-ptr: full returning: within -> GREEN
+m14m-plant-tip-g3-hold chromium p3-rev-fold-50-ptr: summary leaving (held as built): within; full returning: within -> GREEN
+m14m-plant-tip-g3-hold chromium p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): within -> GREEN
+every cell within the restated G-3
+== done 2026-12-21 20:54:01

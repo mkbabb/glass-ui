@@ -1,0 +1,33 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131
+
+ ❯ tests/gates/orphan-css-partial.test.ts (9 tests | 1 failed) 10ms
+     × no src/ CSS partial is orphaned 3ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > no src/ CSS partial is orphaned
+AssertionError: expected 'src/components/dock/styles/search.css' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ src/components/dock/styles/search.css
+
+ ❯ tests/gates/orphan-css-partial.test.ts:409:36
+    407|     // reachable by a channel; a newly orphaned partial reds here — th…
+    408|     it("no src/ CSS partial is orphaned", () => {
+    409|         expect(orphans.join("\n")).toBe("");
+       |                                    ^
+    410|     });
+    411|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 8 passed (9)
+   Start at  16:27:33
+   Duration  421ms (transform 23ms, setup 33ms, import 80ms, tests 10ms, environment 72ms)
+
+rc=1

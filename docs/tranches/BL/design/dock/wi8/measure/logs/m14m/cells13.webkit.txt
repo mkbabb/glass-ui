@@ -1,0 +1,52 @@
+vpane w-vpane fold: over the 9 frames the pane paints at 0.1 or more, its cross start is at most 0 px off its rest (at +41 ms, opacity 1; bound 0.5; largest row gap 12 ms) -> pass
+clock hover in w-std-search background: 123 ms from its first changing frame to its rest (bound 120 + one frame 10) rgba(0, 0, 0, 0) -> oklab(0 0 0 / 0.065) -> pass
+clock hover in w-std-search colour: 123 ms from its first changing frame to its rest (bound 120 + one frame 10) color(srgb 0 0 0 / 0.8) -> rgb(28, 25, 23) -> pass
+clock hover out w-std-search background: 112 ms from its first changing frame to its rest (bound 120 + one frame 10) oklab(0 0 0 / 0.065) -> rgba(0, 0, 0, 0) -> pass
+clock hover out w-std-search colour: 122 ms from its first changing frame to its rest (bound 120 + one frame 10) rgb(28, 25, 23) -> color(srgb 0 0 0 / 0.8) -> pass
+clock made current, the run's mark the mark's background: no change
+clock made current, the run's mark the mark's edge: no change
+clock made current w-std-search background: no change
+clock made current w-std-search edge: no change
+edge aria-pressed alone, dark (fourier's theme seat): draws no 1 px inset edge (wanted bare) (w-std-settings given aria-pressed=true, no data-active) [none] -> pass
+edge an icon trigger with its menu open: draws no 1 px inset edge (wanted bare) (aria-expanded=true) [none] -> pass
+edge a shape=tab seat with data-active: draws 1 px inset edge (wanted the edge) [oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset] -> pass
+edge the current seat under Reduce Motion: draws 1 px inset edge (wanted the edge) [oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset] -> pass
+relay w-seat (shape-rounded): dock 16 px, block padding 8, the law 8; seats 6, worst 0 px (); concentric ends 0 px -> pass
+relay w-std (shape-rounded): dock 16 px, block padding 8, the law 8; seats 6, worst 0 px (); concentric ends 0 px -> pass
+relay w-vert (shape-rounded): dock 16 px, block padding 12, the law 6; seats 3, worst 0 px (); concentric ends do not apply (4 under 6) -> pass
+relay w-cockpit (shape-rounded): dock 16 px, block padding 4, the law 12; seats 3, worst 0 px (); concentric ends 0 px -> pass
+relay w-ctl (shape-rounded): dock 16 px, block padding 4, the law 12; seats 4, worst 0 px (); concentric ends 0 px -> pass
+relay w-rounded (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 0 px (); concentric ends 0 px -> pass
+relay w-roundf (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 0 px (); concentric ends 0 px -> pass
+relay w-pill (shape-rounded): dock 16 px, block padding 8, the law 8; seats 4, worst 0 px (); concentric ends 0 px -> pass
+relay w-rounded --radius-card 16px (shape-rounded): dock 16 px, block padding 8, the law 8; seats 3, worst 0 px (); concentric ends 0 px -> pass
+relay w-rounded --radius-card 28px (shape-rounded): dock 28 px, block padding 8, the law 20; seats 3, worst 0 px (); concentric ends 0 px -> pass
+relay controls w-trigr-h: w-trigr-h-start 8px (66x40); w-trigr-h-run 8px (40x40); w-trigr-h-end 8px (63x40)
+relay controls w-segpair: w-segpair-seg indicator 12px (92x44)
+shadows w-std: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-pill: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-gregg: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-greggfig: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-kf: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-kfcode: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-valuejs: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-films: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-fourier: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-daraksha-site: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+shadows w-ha: outer layers folded 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}}, open 1 {"root":{"outer":0,"inset":0},"plate":{"outer":1,"inset":3}} (wanted 1, the plate's rims kept) -> pass
+corners w-rounded (shape-rounded): over 217 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-card (shape-card): over 217 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 24 (token 24), folded 24 (token 24) -> pass
+corners w-pill (shape-rounded): over 218 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-vert (shape-rounded): over 218 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+corners w-rounded --radius-card: 12px (shape-rounded): over 218 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 12 (token 12), folded 12 (token 12) -> pass
+corners w-pill --radius-dock: 1rem (shape-rounded): over 218 frames of an open and a fold the used corner is at most 0 px off its token; at rest open 16 (token 16), folded 16 (token 16) -> pass
+bscope w-kf 1440: 0 sibling(s) in its row moved at most 0 px; the root grew 194 px, its start moved 97 and its end 97; 1 box-shadow value(s) over the frames
+bscope w-kf 390: 0 sibling(s) in its row moved at most 0 px; the root grew 194 px, its start moved 97 and its end 97; 1 box-shadow value(s) over the frames
+bscope w-greggfig 1440: 1 sibling(s) in its row moved at most 0 px; the root grew 0 px, its start moved 0 and its end 0; 1 box-shadow value(s) over the frames
+bscope w-greggfig 390: 1 sibling(s) in its row moved at most 0 px; the root grew 0 px, its start moved 0 and its end 0; 1 box-shadow value(s) over the frames
+bscope w-valuejs 1440: 1 sibling(s) in its row moved at most 0 px; the root grew 0 px, its start moved 78.03 and its end 78.02; 1 box-shadow value(s) over the frames
+bscope w-valuejs 390: 1 sibling(s) in its row moved at most 0 px; the root grew 0 px, its start moved 0 and its end 0; 1 box-shadow value(s) over the frames
+bscope w-kfcode 1440: 0 sibling(s) in its row moved at most 0 px; the root grew 104 px, its start moved 104 and its end 0; 1 box-shadow value(s) over the frames
+bscope w-kfcode 390: 0 sibling(s) in its row moved at most 0 px; the root grew 104 px, its start moved 104 and its end 0; 1 box-shadow value(s) over the frames
+bscope pager 1440: 3 sibling(s) in its row moved at most 0 px; the root grew 0 px, its start moved 0 and its end 0; 1 box-shadow value(s) over the frames
+bscope pager 390: 3 sibling(s) in its row moved at most 0 px; the root grew 51.27 px, its start moved 25.63 and its end 25.64; 1 box-shadow value(s) over the frames

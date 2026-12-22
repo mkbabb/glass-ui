@@ -1,0 +1,17 @@
+## G-10: 59/60 segments pass over 27 scenarios (1 with a failing segment); blank rows max 14
+   turns: p3-swap-layers-rm:leave 19/rev -<=-ms, p3-swap-xf-rm:leave 27/rev -<=-ms
+   1 × face#n still fading n ms after third   e.g. p3-swap-xf-rm 1440-fine-light-rm: face#0 still fading 180 ms after third
+   failing: p3-swap-xf-rm
+## G-2: 136/136 segments pass over 71 scenarios (0 with a failing segment); blank rows max 1
+## G-3: 6/18 segments pass over 12 scenarios (12 with a failing segment); blank rows max 1
+   turns: p3-rev-fold-25-press:leave 11/rev 31<=35.3ms, p3-rev-fold-25-ptr:leave 9/rev 27<=36.3ms, p3-rev-fold-50-press:leave 10/rev 10<=12.4ms, p3-rev-fold-50-ptr:leave 7/rev 17<=26.8ms, p3-rev-fold-75-press:leave 11/rev 11<=16.3ms, p3-rev-fold-75-ptr:leave 8/rev 8<=18.2ms, p3-rev-unfold-25-esc:leave 11/rev 32<=36.5ms, p3-rev-unfold-25-out:leave 12/rev 20<=28ms, p3-rev-unfold-50-esc:leave 8/rev 20<=24.8ms, p3-rev-unfold-50-out:leave 11/rev 11<=14.3ms, p3-rev-unfold-75-esc:leave 7/rev 7<=15.9ms, p3-rev-unfold-75-out:leave 8/rev 8<=16ms
+   6 × staying face full moves n,n px in the first row, n px off the plate's start edge   e.g. p3-rev-fold-25-press 1440-fine-light: staying face full moves 0.00,0.00 px in the first row, 1.970 px off the plate's start edge (bound 0.05)
+   6 × staying face summary moves n,n px in the first row, n px off the plate's start edge   e.g. p3-rev-unfold-25-esc 1440-fine-light: staying face summary moves 0.00,0.00 px in the first row, 1.160 px off the plate's start edge (bound 0.05)
+   failing: p3-rev-fold-25-press, p3-rev-fold-25-ptr, p3-rev-fold-50-press, p3-rev-fold-50-ptr, p3-rev-fold-75-press, p3-rev-fold-75-ptr, p3-rev-unfold-25-esc, p3-rev-unfold-25-out, p3-rev-unfold-50-esc, p3-rev-unfold-50-out, p3-rev-unfold-75-esc, p3-rev-unfold-75-out
+## G-4: 40/43 segments pass over 16 scenarios (2 with a failing segment); blank rows max 1
+   turns: p3-swap-fold-during:leave -/rev -<=-ms, p3-swap-layers-coarse:leave 20/rev 20<=25ms, p3-swap-layers-dark:leave 21/rev 21<=24.1ms, p3-swap-layers-fine:leave 16/rev 6<=25.2ms, p3-swap-return-15:leave 10/rev 31<=37.9ms, p3-swap-return-30:leave 12/rev 20<=26.1ms, p3-swap-return-60:leave 9/rev -<=-ms, p3-swap-xf-coarse:leave 31/rev -<=-ms, p3-swap-xf-dark:leave 27/rev -<=-ms, p3-swap-xf-fine:leave 30/rev -<=-ms, p4-swap-layers-rtl-fine:leave 20/rev 20<=24.1ms
+   2 × first row n ms after remove   e.g. p3-seatset-coarse 390-coarse-light: first row 91 ms after remove (bound 34 ms)
+   1 × first row n ms after route   e.g. p3-seatset-fine 1440-fine-light: first row 91 ms after route (bound 34 ms)
+   failing: p3-seatset-coarse, p3-seatset-fine
+## G-6: 3/3 segments pass over 3 scenarios (0 with a failing segment); blank rows max 0
+## other: 3/3 segments pass over 1 scenarios (0 with a failing segment); blank rows max 0

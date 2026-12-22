@@ -1,0 +1,33 @@
+== tip-s12-oneframe [chromium] page demo 2026-12-22 02:26:14 (load { 4.27 4.66 5.83 })
+-- chromium 02:26:15 (load { 4.27 4.66 5.83 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":163,"firstChange":246.8,"lastChange":940.6,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":254,"firstChange":73.1,"lastChange":1602.1,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":258,"firstChange":236.2,"lastChange":1632.8,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":322,"firstChange":236.7,"lastChange":2253,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 4.33/4.33 | f28-f43 126ms | L 72px first 5.7% max 7.6% last 3.97px; R 72px first 5.7% max 7.5% last 3.97px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 15 frames
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 4.33/4.33 | f95-f111 133ms | L 72px first 4.9% max 9% last 0.37px; R 72px first 4.9% max 9% last 0.38px | op60 0.17 | out 0px | first row: full leaving 0.00 px | FAIL: geometry moves on 16 frames
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 4.85/4.85 | f28-f44 133ms | L 72px first 4.4% max 7.6% last 0.38px; R 72px first 4.4% max 7.6% last 0.37px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 16 frames
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 4.85/4.85 | f97-f113 133ms | L 24px first 5% max 8.4% last 0.06px; R 24px first 5% max 8.4% last 0.06px | op60 0.17 | out 0px | first row: full stays, 1.200 px off the plate's step | FAIL: geometry moves on 16 frames
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 4.85/4.85 | f171-f187 133ms | L 24px first 5% max 8.3% last 0.12px; R 24px first 4.9% max 8.3% last 0.13px | op60 0.17 | out 0px | first row: full stays, 1.190 px off the plate's step | FAIL: geometry moves on 16 frames
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 4.85/4.85 | f245-f261 133ms | L 24px first 4.1% max 9.3% last 0.12px; R 24px first 4.1% max 9.3% last 0.13px | op60 0.17 | out 0px | first row: full stays, 0.980 px off the plate's step | FAIL: geometry moves on 16 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 4.23/4.23 | f28-f44 135ms | L 99.5px first 6.2% max 9.2% last 0.31px; R 99.5px first 6.2% max 9.2% last 0.31px; T 26px first 6.2% max 9.2% last 0.08px; B 26px first 6.2% max 9.1% last 0.08px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 16 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 4.23/4.23 | f96-f112 133ms | L 6.1px first 5.1% max 7.9% last 0.03px; R 6.1px first 4.9% max 7.7% last 0.03px | op60 0.28 | out 0px | first row: full stays, 0.310 px off the plate's step | FAIL: geometry moves on 15 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 4.23/4.23 | f169-f196 225ms | L 4.4px first 0.2% max 0.4% last 0.21px; R 4.4px first 0.2% max 0.4% last 0.2px | op60 0.31 | out 0px | first row: full stays, 0.210 px off the plate's step | FAIL: key2: geometry on 12 rows; third: geometry on 15 rows
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 4.33/4.23 | f7-f23 134ms | T 17.8px first 4.4% max 8.3% last 0.22px; B 17.8px first 4.4% max 8.4% last 0.22px | op60 0.31 | out 0px | first row: full stays, 0.780 px off the plate's step | FAIL: geometry moves on 16 frames
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 4.33/4.23 | f82-f98 133ms | L 6.6px first 5.1% max 8.7% last 0.03px; R 6.6px first 5.3% max 8.7% last 0.03px; T 26.6px first 5% max 8.6% last 0.14px; B 26.6px first 5% max 8.6% last 0.14px | op60 0.31 | out 0px | first row: full stays, 1.330 px off the plate's step | FAIL: geometry moves on 16 frames
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 4.33/4.23 | f156-f183 225ms | L 7.4px first 3.4% max 6.3% last 0.05px; R 7.4px first 3.4% max 6% last 0.04px; T 13.4px first 3.2% max 5.9% last 0.05px; B 13.4px first 3.2% max 5.9% last 0.04px | op60 0.3 | out 0px | first row: full stays, 0.840 px off the plate's step | FAIL: to3: geometry on 11 rows; third: geometry on 16 rows; face#0 still fading 193 ms after third
+-- judge12 webkit
+p3-fold-pill-rm | chromium | 1440-fine-light-rm | curve 0.02 | held 0 | whole {"row":94,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0.02 | held 0 | ghost {"rows":44,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 100ms out 100ms"} | whole {"row":321,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-swap-layers-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | pass
+p3-swap-xf-rm | chromium | 1440-fine-light-rm | curve 0.02 | held 0 | pass
+== done 2026-12-22 02:26:36

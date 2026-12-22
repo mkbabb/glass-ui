@@ -1,0 +1,19 @@
+== s13-clock [webkit] page demo 2026-12-22 04:46:08 (load { 9.99 7.01 5.60 })
+OK   s13-clock
+build rc=0
+the build's stamp: BUILT s13-clock 1797932769
+tree clean: 715 src files equal ae083394b
+-- webkit 04:46:16 (load { 9.06 6.91 5.58 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+clock hover in w-std-search background: 204 ms from its first changing frame to its rest (bound 120 + one frame 10) rgba(0, 0, 0, 0) -> oklab(0 0 0 / 0.065) -> FAIL
+clock hover in w-std-search colour: 204 ms from its first changing frame to its rest (bound 120 + one frame 10) color(srgb 0 0 0 / 0.8) -> rgb(28, 25, 23) -> FAIL
+clock hover out w-std-search background: 194 ms from its first changing frame to its rest (bound 120 + one frame 10) oklab(0 0 0 / 0.065) -> rgba(0, 0, 0, 0) -> FAIL
+clock hover out w-std-search colour: 204 ms from its first changing frame to its rest (bound 120 + one frame 10) rgb(28, 25, 23) -> color(srgb 0 0 0 / 0.8) -> FAIL
+clock made current, the run's mark the mark's background: no change
+clock made current, the run's mark the mark's edge: no change
+clock made current w-std-search background: no change
+clock made current w-std-search edge: no change
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-22 04:46:26

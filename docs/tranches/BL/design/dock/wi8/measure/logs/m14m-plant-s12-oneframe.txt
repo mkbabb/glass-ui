@@ -1,0 +1,38 @@
+== s12-oneframe [chromium] page demo 2026-12-22 02:26:47 (load { 5.32 4.87 5.86 })
+OK   s12-oneframe
+build rc=0
+the build's stamp: BUILT s12-oneframe 1797924407
+tree clean: 715 src files equal ae083394b
+-- chromium 02:26:54 (load { 5.13 4.84 5.84 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":157,"firstChange":250.7,"lastChange":884.2,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":252,"firstChange":77.2,"lastChange":1590,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":252,"firstChange":230.7,"lastChange":1593.5,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":321,"firstChange":234.6,"lastChange":2267,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 5.76/5.76 | f29-f30 8ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.07 | out 0px | first row: summary stays, 72.000 px off the plate's step | pass
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 5.76/5.76 | f92-f93 8ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.08 | out 0px | first row: full stays, 72.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.33 | f26-f27 8ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.08 | out 0px | first row: summary stays, 72.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.33 | f94-f95 8ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.08 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.33 | f170-f171 8ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.08 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.33 | f246-f247 8ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.07 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.62 | f26-f27 8ms | L 99.5px first 100% max 100% last 99.53px; R 99.5px first 100% max 100% last 99.53px; T 26px first 100% max 100% last 26px; B 26px first 100% max 100% last 26px | op60 0.08 | out 0px | first row: summary stays, 99.530 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.62 | f91-f92 8ms | L 6.1px first 100% max 100% last 6.09px; R 6.1px first 100% max 100% last 6.08px | op60 0.16 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 5.62/5.62 | f165-f178 109ms | L 5.4px first 5.4% max 5.4% last 5.4px; R 5.4px first 5.4% max 5.4% last 5.39px | op60 0.3 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.76/5.76 | f6-f7 9ms | T 17.8px first 100% max 100% last 17.75px; B 17.8px first 100% max 100% last 17.75px | op60 0.18 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.76/5.76 | f79-f80 8ms | L 6.6px first 100% max 100% last 6.64px; R 6.6px first 100% max 100% last 6.64px; T 26.6px first 100% max 100% last 26.62px; B 26.6px first 100% max 100% last 26.63px | op60 0.18 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 5.76/5.76 | f153-f166 108ms | L 7.4px first 70.5% max 70.5% last 2.17px; R 7.4px first 70.5% max 70.5% last 2.17px; T 17.8px first 66.7% max 66.7% last 8.88px; B 17.8px first 66.7% max 66.7% last 8.87px | op60 0.3 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: face#0 still fading 200 ms after third
+-- judge12 webkit
+p3-fold-pill-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | whole {"row":92,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | ghost {"rows":44,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 101ms out 100ms"} | whole {"row":320,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-swap-layers-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | pass
+p3-swap-xf-rm | chromium | 1440-fine-light-rm | curve 0 | held 0 | pass
+== done 2026-12-22 02:27:15

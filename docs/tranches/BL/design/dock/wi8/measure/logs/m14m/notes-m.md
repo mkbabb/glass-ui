@@ -1,0 +1,57 @@
+# measure-14 notes (the seat's working notes, not the record)
+- queue up 05:39; one build 05:39:27-05:39:46 (build.log 8425-8985), tree clean 715 src = ae083394b
+- WebKit lock held by other seats 06:33 to 07:33 (60 min; queue ran non-WebKit items meanwhile), again from 07:41
+- disk 56 -> 42 GB by 09:00 (others)
+- q29first chromium: open 1st..4th frames steps 1.59,1.39,3.93,5.78 (light); blur 0.0002
+- fivey build (5%) chromium 3 takes: rest lowest 4.811, pressed 4.614, HOLDS (nav@field), dials@field 4.952/4.763
+- edge dark dials segment vs hovered neighbour 2.889 (chromium, blur) RED (RU-419)
+- trigger legs 5, each changing (edgeclock)
+- themebtn: site glyph keeps rgb(30,90,30); glass oklch(0.49 ..) light, (0.76 ..) dark
+- cells13: relay/shadows/bscope/corners/vpane/clock/edge pass; waits reader: focus/expand/mount FAIL (reader origin; s13/waits.mjs passes 2408.9 and 6005.4)
+- h1 (k) 2407.7 ms chromium pass
+- reaim: +160/+240 act; +90 not read (seat not there yet), both engines
+- press13 glide: #2 down on 7 up on null (not chosen) ; #3 moved 0.59 chosen (not centre-aimed: printed)
+- hasym none/scale/press/bloom: pass both engines
+- pillhost tip 0.00 px pass both
+- q29 cont: 95/96 within; RED: atlas header WITH lift (B does not act), 1440 press light open, 1.19 (7.08 px over an 8.2 ms frame between 2.5-3 ms frames)
+- rails (gregg RM): branch out title 0 all; 390 branch-out open Chromium 1.54 RED (43.83 px first eased frame); webkit within; branch in title 14.45/14.58 (1440), 3.89/3.98 (390)
+- loop errors: 1 on 390 open (branch out) & 1440 fold (branch in) all three engines; bheld chromium: 0 at 1440, 1 at 390
+- toggle face build step: chromium light 3.13 (rail field folded), dark 3.11 (nav field open), 0/96 under; webkit 3.12/3.64
+- g10cmp: no layer differs at equal t (26/35/25/33 rows)
+- segpress tip within 0.01 both engines (chromium light 1.039/1.044, dark 1.041/1.042; webkit 1.039/1.044, 1.048/1.048)
+- fivey webkit build: rest 5.556, pressed 5.289 HOLDS
+- edge chromium: light all >=3 (dials 3.618/3.16, paper 4.258/3.698); dark dials 3.274/2.889 RED; webkit dark dials 5.698/5.077; grid printed (webkit grid 1.173 light, 1.88 dark: no blur)
+- DISK-LOW 09:07 (38 GB, others' writes)
+- names (run by hand, light, 10:1x during DISK-LOW): v11.1.0 80, v11.3.1 85, tip 80; plant README data-dock-lines 81
+- codelines: v11.1.0 4741, v11.3.1 6893, tip 6667 (44 files)
+- readme13: 11 of 11 defaults agree
+- DISK-LOW from 09:07, still at 10:10 (54 GB)
+- inv13: capcorner 24/24 pass both engines; g10f tip 16/16 within both engines (WebKit's 1.0221 frame does not recur); --plate2 plant over on 4/16 both; start: first move 2.4-9.1 ms after flip, lands 109-133 ms pass
+- band: casts root 0 plate 1 capsule 1; runmark: mark drawn all, 0-0.02 px off; ha13 8 pass each engine
+- clock (cells13, chromium): hover in 126.5 ms (bound 127.8), out 117/125; the edge leg on the run's mark "no change" (the mark glides); s14/edgeclock: tab and trigger edge fade (see edgeclock.*.txt)
+- waits: chromium hover 2410.6, ctl-hover 2411.5, press 6006.9, ctl-press 3006.3, focus 2408.9, expand 6005.4, h1 k 2407.7; webkit 2407, 2409, 6005, 3003, focus 2406.0, expand 6009.0, h1 k 2406
+- commit 3645942f2 (harness) pushed 11:3x
+- DISK-LOW 09:06:53 to about 13:1x (cleared at 76 GB by others); queue waited in the foreground
+- q23 re-shot (0397, blur14m): Format's edge (RU-414) dark 7.08 vs dock / 6.20 vs hovered Copy (blur 0.02, judged); light 5.04/4.41 (6.5%) and 5.04/4.54 (5%) but blur figure 0.0878 over 0.05 on the action row's card in light: not drawn, printed, not judged
+- edgeclock (s14 reader): tab 120.2/117 ms, trigger 117.1/120.1 chromium (16 frames); webkit trigger 123/122 (12 frames)
+- strips composed 27 (13:4x); refused only the two light action-row frames
+- G-14 chromium on the clean tree (.m13-1131 at the tip): 10-1-1 48/50 (:51 twice, the sheet 375 px past the viewport), 10-1-2 108/108, 10-1-3 124/128 (:561, RU-364's booked row), 10-1-4 46/46, 10-1-5 218/218, 11-0-1 18/18, 11-0-2 90 +20 skipped, ro-loop 8/8, dark-semantic 4/4, 11.1.1 config 32 failed 31 skipped 231 passed (timing films, start load 11)
+- the branch TRACKS demo/__anim (the measure's pages, since eeda4cc64; 24 files; v11.3.1 none): a "clean tree laid at the tip" carries them, so RU-392's pages-beside-the-tree cannot hold; layout-canon's two demo kills read dock-wi8.vue there
+- RU-428 plants chromium: s14-1405 4 failed, s14-2615 2 failed, s14-o1 4 failed (bite); pages on the measure tree: 10-1-1 :51 twice (same as clean)
+- units on clean tree: 13 files 37 tests vs v11.3.1 banked 9 files 32; extra: dev-warnings (clean tree's stale dist), orphan-css-partial (leftover search.css), layout-canon (branch's demo/__anim); layout-measure passes; types src 0 test 0 errors
+- added items: 2176 r51 again, 2177 11.1.1 again, 2347 dev-warnings + orphan on .s13-tree after g16
+- G-16 tip 113,023 B gzip6 (v11.1.0 104,297: +8,726; v11.3.1 116,663: -3,640); entry 32,391; union 71,360 (v11.3.1 80,255)
+- pack 18:24: .cache/glass-ui-dock14.tgz 1,202,418 B, 948 files, sha256 4df1eaa7db5617fa4ed8b1d673beb3cd4f9425b6e23a6f5ae6c2713397ddef38, @mkbabb/glass-ui 11.3.1
+- units on the one tree (dist the tip's): dev-warnings and orphan-css-partial pass (11 of 11)
+- ids: tip none; s14-ids plant prints GlassDock.vue:394 (bites); walker: no diff since d344b45af
+- r51 alone at load 6: fails again (2); 11.1.1 again: 22 failed (first 32) -> timing films vary
+- mix tip: chromium 0 crash 66 alive (2311/2370 pending at 17:35)
+- queue stopped 19:2x by the seat (0617 inv11 webkit hung 15 min on v11.2.2's page); inv11 webkit restated to the tip's page alone; restarted
+- plants chromium: s14-reread bites (33.32 px step, 13-16x bound); s14-face bites (unfold-25 esc/out 16.96/17.12 px); s14-capcorner bites (rounded 12/14 px, card 4/6 px under 999px); s14-mark bites (Rooms 1.13, Media 0.56); s14-lists bites (the edge at 0.72 in the first frame, no fade); ru324-nomin2 bites (12/14 px); ru422-nostale bites (130 px step, 260x)
+- s14-darkstep bites (Reports 4.239 rest, 4.076 pressed at 10%); s14-toggle bites (face 2.64 light / 2.68 dark; site glyph takes glass's colour)
+- G-14 webkit (clean tree): 10-1-1 50/50; 10-1-2 104/108 (:600 RU-364 booked, same clause); 10-1-3 124 +4 skipped; 10-1-4 30 +16 skipped; 10-1-5 216/218 (:1999 own timeout twice, re-read passes); 11-0-1 18/18; 11-0-2 86 +24 skipped (:1405 passes); ro-loop 8/8; 11.1.1 config 233, 2 failed (:1684 Popover reopened mid-exit, 40 s) 59 skipped
+- RU-428 plants bite in both engines: s14-1405 4/4 webkit and chromium, s14-2615 2, s14-o1 4
+- snapshot (v11.3.1 by title, 02:4x): tip failures 44: snapshot passes 36 (counted), same clause 6 (10-1-2:600 webkit, 10-1-3:561 chromium), not on the snapshot 2 (webkit-touch :600). Counted: 10-1-1:51 x2 (chromium); 11.1.1 config chromium: reduce :200 x14, :305, 11-1-1 :319 x5, :448, :596, :752, :935, :1202 x2, :1234 x2, :1270 x2, :1976 x2; webkit :1684 x2
+- :51 bisect on the clean tree (Chromium, 02:4x): fails 2 at da809e2d1 (the thirteenth tip, which M13's bisect read 50/50), at S1, S2, S3, S4 and af64079e0 alike -> not this pass's source
+- m14mr re-reads (chromium): ru190-segpress bites (dials 1.004 vs nav 1.039, OUT 0.025; tip within); g1-linger bites (3608.8 vs tip 2414.1); ru190-platedock bites (open root 28 px vs 104)
+- ORCH5 unfold cell: tip 0/12 errors, noguard 6/6

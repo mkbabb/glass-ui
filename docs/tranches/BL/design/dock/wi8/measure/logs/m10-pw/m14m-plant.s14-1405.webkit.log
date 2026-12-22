@@ -1,0 +1,100 @@
+== m14m-plant [s14-1405] webkit release-11-0-2.config.ts webkit,webkit-touch release-11-0-2.spec.ts 2026-12-22 01:55:35 load { 15.74 13.66 12.00 }
+applied s14-1405 - RU-428: the radius page's active trigger given the control corner (8 px) in place of half its block
+
+Running 4 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 (9.2s)
+  ✘  2 [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 (8.9s)
+  ✘  3 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 (6.7s)
+  ✘  4 [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 (6.8s)
+
+
+  1) [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 
+
+    Error: trigger-active: the unpainted corner area
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 68.67258771281655
+    Received:    14.051369863013656
+
+      1449 |         for (const [kind, cell] of Object.entries(cells)) {
+      1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);
+    > 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);
+           |                                                                         ^
+      1452 |         }
+      1453 |     });
+      1454 | }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73
+
+    Error Context: .pw-out/release-11-0-2-radius-·-ev-2f393-half-its-block-size-at-1440-webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 
+
+    Error: trigger-active: the unpainted corner area
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 68.67258771281655
+    Received:    12.726027397260232
+
+      1449 |         for (const [kind, cell] of Object.entries(cells)) {
+      1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);
+    > 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);
+           |                                                                         ^
+      1452 |         }
+      1453 |     });
+      1454 | }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73
+
+    Error Context: .pw-out/release-11-0-2-radius-·-ev-ae7a4--half-its-block-size-at-390-webkit/error-context.md
+
+  3) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 
+
+    Error: trigger-active: the unpainted corner area
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 83.09383113250803
+    Received:    14.335616438356114
+
+      1449 |         for (const [kind, cell] of Object.entries(cells)) {
+      1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);
+    > 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);
+           |                                                                         ^
+      1452 |         }
+      1453 |     });
+      1454 | }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73
+
+    Error Context: .pw-out/release-11-0-2-radius-·-ev-2f393-half-its-block-size-at-1440-webkit-touch/error-context.md
+
+  4) [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 
+
+    Error: trigger-active: the unpainted corner area
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 83.09383113250803
+    Received:    13.013698630136936
+
+      1449 |         for (const [kind, cell] of Object.entries(cells)) {
+      1450 |             expect(cell.span, `${kind} paints a plate`).toBeGreaterThan(12);
+    > 1451 |             expect(cell.measured, `${kind}: the unpainted corner area`).toBeGreaterThanOrEqual(cell.expected * 0.8);
+           |                                                                         ^
+      1452 |         }
+      1453 |     });
+      1454 | }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m13-1131/tests-visual/release-11-0-2.spec.ts:1451:73
+
+    Error Context: .pw-out/release-11-0-2-radius-·-ev-ae7a4--half-its-block-size-at-390-webkit-touch/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 1440 
+    [webkit-touch] › tests-visual/release-11-0-2.spec.ts:1405:5 › radius · every dock seat's corner is half its block size, at 390 
+rc=1 2026-12-22 01:56:10
+reverted s14-1405
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css
+TREE NOT CLEAN

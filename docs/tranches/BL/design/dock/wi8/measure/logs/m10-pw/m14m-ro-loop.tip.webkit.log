@@ -1,0 +1,17 @@
+== m14m-ro-loop [tip] webkit ro-loop.config.ts webkit,webkit-touch ro-loop.spec.ts 2026-12-22 01:38:07 load { 9.27 10.51 9.33 }
+
+Running 8 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.9s)
+  ✓  2 [webkit] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.4s)
+  ✓  3 [webkit] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.6s)
+  ✓  4 [webkit] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (9.2s)
+  ✓  5 [webkit-touch] › tests-visual/ro-loop.spec.ts:59:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › out-and-back: 1440 -> 390, ~230 ms -> 1440 (4.5s)
+  ✓  6 [webkit-touch] › tests-visual/ro-loop.spec.ts:67:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › back-and-out: 390 -> 1440, ~230 ms -> 390 (4.3s)
+  ✓  7 [webkit-touch] › tests-visual/ro-loop.spec.ts:75:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › unfold: the crossing pair while a hover unfold runs (9.6s)
+  ✓  8 [webkit-touch] › tests-visual/ro-loop.spec.ts:91:5 › ro-loop · a breakpoint resize mid-morph raises no ResizeObserver loop › fold: the crossing pair while the idle fold runs (9.2s)
+
+  8 passed (56.6s)
+rc=0 2026-12-22 01:39:04
+TREE NOT CLEAN: src/composables/motion/core/ownAnimation.ts src/components/dock/DockBackgroundToggle.vue src/components/dock/composables/dockMorphMeasure.ts src/components/dock/composables/useDockMorph.ts src/components/dock/composables/useDockSearch.ts src/components/dock/styles/search.css
+TREE NOT CLEAN

@@ -1,0 +1,39 @@
+== s14-face [webkit] page demo 2026-12-22 05:02:09 (load { 8.52 8.36 7.61 })
+OK   s14-face
+build rc=0
+the build's stamp: BUILT s14-face 1797933729
+tree clean: 715 src files equal ae083394b
+-- webkit 05:02:16 (load { 10.36 8.78 7.77 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":187,"firstChange":213,"lastChange":1398,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-press.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":186,"firstChange":217,"lastChange":1371,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-25-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":105,"firstChange":211,"lastChange":568,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-25-esc.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":108,"firstChange":209,"lastChange":567,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":203,"firstChange":213,"lastChange":1559,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":110,"firstChange":215,"lastChange":603,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+m14m-plant-s14-face chromium p3-rev-fold-25-press: full returning: within -> GREEN
+m14m-plant-s14-face webkit p3-rev-fold-25-press: full returning: over its bound by 17.04 px at row 105 (+2 ms, the plate +4.56, opacity 0.33) -> RED
+m14m-plant-s14-face chromium p3-rev-fold-25-ptr: full returning: within -> GREEN
+m14m-plant-s14-face webkit p3-rev-fold-25-ptr: full returning: over its bound by 17.04 px at row 107 (+7 ms, the plate +4.56, opacity 0.33) -> RED
+m14m-plant-s14-face chromium p3-rev-fold-50-ptr: summary leaving (held as built): within; full returning: within -> GREEN
+m14m-plant-s14-face webkit p3-rev-fold-50-ptr: summary leaving (held as built): within; full returning: within -> GREEN
+m14m-plant-s14-face chromium p3-rev-unfold-25-esc: summary returning: over its bound by 16.96 px at row 35 (+5.8 ms, the plate -3.98, opacity 0.36) -> RED
+m14m-plant-s14-face webkit p3-rev-unfold-25-esc: summary returning: over its bound by 17.04 px at row 26 (+5 ms, the plate -4.56, opacity 0.33) -> RED
+m14m-plant-s14-face chromium p3-rev-unfold-25-out: summary returning: over its bound by 17.12 px at row 35 (+1.6 ms, the plate -3.94, opacity 0.36) -> RED
+m14m-plant-s14-face webkit p3-rev-unfold-25-out: summary returning: over its bound by 16.73 px at row 26 (+3 ms, the plate -4.87, opacity 0.32) -> RED
+m14m-plant-s14-face chromium p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): within -> GREEN
+m14m-plant-s14-face webkit p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): within -> GREEN
+a cell over the restated G-3
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-rev-fold-25-press.wi8.webkit.1440-fine-light.rows.json        webkit   rows  186  interval median 10 p90 12 max 13 ms  load 9.77,9.77  counts
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  187  interval median 10 p90 12 max 17 ms  load 10.36,9.77  counts
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  203  interval median 10 p90 12 max 16 ms  load 8.74,8.74  counts
+p3-rev-unfold-25-esc.wi8.webkit.1440-fine-light.rows.json        webkit   rows  108  interval median 10 p90 12 max 13 ms  load 9.07,9.07  counts
+p3-rev-unfold-25-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows  105  interval median 10 p90 12 max 16 ms  load 9.07,9.07  counts
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows  110  interval median 10 p90 12 max 16 ms  load 8.74,8.44  counts
+clock10: 6 cells, 0 void
+== done 2026-12-22 05:02:41

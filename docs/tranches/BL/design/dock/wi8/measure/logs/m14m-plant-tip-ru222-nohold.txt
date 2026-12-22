@@ -1,0 +1,17 @@
+== tip-ru222-nohold [chromium] page wpage 2026-12-21 23:39:08 (load { 4.89 4.81 5.32 })
+-- chromium 23:39:09 (load { 4.89 4.81 5.32 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+pressglide st: the page's glide to page 12; page 5 read nearest the port's middle 60 ms in, page 6 under the pointer at the down, page 6 at the up; the pressed seat moved 0.24 px under the button (the first seat 0.15 px over 37 frames); current after the lift 6 -> held, chosen (gaps 8.3/19.9)
+   cause: the seat's box read at 2146.3 ms; under the pointer at the down {"t":2153.1,"seat":6,"seatLeft":158.65,"el":"a.dock-icon-button","pageLeft":110.65}, at the up {"t":2461.9,"seat":6,"seatLeft":158.41,"el":"a.dock-icon-button","pageLeft":158.41}
+   events: pointerdown/capture@2154.2 seat 6 a.dock-icon-button cur 12 | pointerdown/bubble@2154.7 seat 6 cur 12 | pointerup/capture@2463 seat 6 a.dock-icon-button cur 12 | pointerup/bubble@2465.2 seat 6 cur 12 | click/capture@2465.2 seat 6 a.dock-icon-button cur 12 | click/bubble@2471.9 seat 6 prevented cur 6
+pressglide st shadow: the page's glide to page 12; page 5 read nearest the port's middle 60 ms in, page null under the pointer at the down, page null at the up; the pressed seat moved null px under the button (the first seat 0.43 px over 36 frames); current after the lift 12 -> not held, not chosen (gaps 8.3/24.4)
+   cause: the seat's box read at 2153.4 ms; under the pointer at the down {"t":2157,"seat":null,"seatLeft":null,"el":"div.dock-layer","pageLeft":114.07}, at the up {"t":2461.6,"seat":null,"seatLeft":null,"el":"div.dock-layer","pageLeft":null}
+   events: pointerdown/capture@2158 seat null div.dock-layer cur 12 | pointerdown/bubble@2158.4 seat null cur 12 | pointerup/capture@2462.9 seat null div.dock-layer cur 12 | pointerup/bubble@2465.4 seat null cur 12 | click/capture@2465.4 seat null div.dock-layer cur 12 | click/bubble@2465.7 seat null cur 12
+press st: page 2 at 106.50 down, 106.40 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 108.42 up (moves 1.92 px), current now 2 -> FAIL
+press st shadow: page 2 at 106.50 down, 106.40 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+chromium rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-21 23:39:39

@@ -1,0 +1,16 @@
+
+### M5. The strips and the owner's page
+
+Shot on the one build by the queue (Chromium from 05:44 to 07:02 on 21 December, WebKit from 09:02 to 13:24): `m14m/owner14mm.mjs` (q29, q23, q23zpair, q24, q21 at the build's own dark step beside the thirteenth's 10 %; part H's `m14/owner14m.mjs` with q21's steps changed and a blur figure that holds inside a card, `m14m/blur14m.mjs`, for q23's second shot), A on the `s13-b` build (B out), `m14m/q29first14m.mjs` (the open's and the fold's first four painted frames, each frozen in its own context), `m12/owner12.mjs` (q19, q20), `m11/q31strip11.mjs`, `m13/owner13w.mjs` (q31's capsule frames, q33), `m13m/row184m.mjs` and `m8/plate8.mjs` (q10 on the grid in dark, beside 11.0.2's). Every Chromium frame carries its renderer and its in-frame blur figure, read in the same page right after it (the older tools through `m14m/shotblur.cjs`, which writes `<frame>.blur.json`). `m14m/strips14mm.py` composes them (no browser): a Chromium frame without ANGLE Metal or with its figure over 0.05 is refused; each label names its frame and nothing else, in a visitor's words; the WebKit frames are labelled "headless WebKit without blur". It refused two frames: the action row in light at 6.5 % and 5 % (q23), whose figure, 0.088, is over the bound on the card that row sits in; their places in the strip say so. In the main checkout's `fold/` (not staged):
+
+- `strip-q29-14.chromium.png` (question 29): A, B on this build and atlas's header with its own lift, folded, open, 1 s after the pointer leaves and folded again by a press outside, light then dark.
+- `strip-q29-first-14.chromium.png`: B's first four painted frames as it opens by a hover and folds by a press outside, light then dark, each named ("open, first frame; light"). In the record, not on the strip: the plate's start edge steps 1.18 to 4.56 px in the first frame and at most 10.66 px in the fourth (dark fold), against the thirteenth's 33.3 px first frame; the legend 0.02 px in every frame; blur figures 0 to 0.0002.
+- `strip-q23-14.chromium.png` (question 23) and `strip-q21-14.chromium.png` (question 21, a notice), and the two side by side, `strip-q23-beside-q21-14.chromium.png`.
+- `strip-q24-14.chromium.png` (question 24) and `strip-q23zpair-14.chromium.png`, and the two side by side, `strip-q24-beside-q23zpair-14.chromium.png`.
+- `strip-row184-14.chromium.png` and `.webkit.png`: nine buttons losing their last four, frozen at six moments after the press, each labelled at the leaving fade's end (81 ms in Chromium, 93 in WebKit, by `m14/seatset14.py`).
+- `strip-q31-360-14`, `-390-14`, `-430-14`, `-440-14` and `-cap4-14`, `.chromium.png` and `.webkit.png` (question 31).
+- `strip-q33-14.chromium.png` and `.webkit.png` (question 33).
+- `strip-q10-grid-14.chromium.png` (question 10): 11.0.2's dock and this build's on the grid page in dark, the page dock open and the round dock folded and open.
+- `strip-q19-14` and `strip-q20-14`, `.chromium.png` and `.webkit.png` (questions 19 and 20).
+
+The owner's page (`OWNER-READ.md`, main checkout, not staged): the thirteenth's section corrected in place as RU-416 and RU-427 list, each correction dated, and a section "Added 2026-12-22, after the fourteenth build was measured".

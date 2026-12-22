@@ -1,0 +1,27 @@
+== ru339-xlate1 [webkit] page demo 2026-12-22 04:57:23 (load { 5.79 7.50 6.98 })
+OK   ru339-xlate1
+build rc=0
+the build's stamp: BUILT ru339-xlate1 1797933444
+tree clean: 715 src files equal ae083394b
+-- webkit 04:57:30 (load { 7.41 7.81 7.09 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":235,"firstChange":63,"lastChange":1868,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":233,"firstChange":66,"lastChange":1860,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":236,"firstChange":66,"lastChange":1892,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+m14m-plant-ru339-xlate1 chromium p3-swap-xf-coarse: up@889: exchange read +8.2, write +8.4, first frame callback +7.8 -> LATE (after the frame); up@1597: exchange read +8.0, write +8.2, first frame callback +7.6 -> LATE (after the frame); up@2297: exchange read +7.9, write +8.1, first frame callback +7.7 -> LATE (after the frame); up@2406: exchange read +7.6, write +7.7, first frame callback +6.9 -> LATE (after the frame)
+m14m-plant-ru339-xlate1 webkit p3-swap-xf-coarse: up@887: exchange read +9.0, write +9.0, first frame callback +9.0 -> LATE (after the frame); up@1585: exchange read +4.0, write +4.0, first frame callback +4.0 -> LATE (after the frame); up@2283: exchange read +1.0, write +1.0, first frame callback +1.0 -> LATE (after the frame); up@2377: exchange read +8.0, write +8.0, first frame callback +8.0 -> LATE (after the frame)
+m14m-plant-ru339-xlate1 chromium p3-swap-xf-dark: up@886: exchange read +15.6, write +15.8, first frame callback +15.1 -> LATE (after the frame); up@1592: exchange read +5.3, write +5.5, first frame callback +5.0 -> LATE (after the frame); up@2282: exchange read +7.2, write +7.4, first frame callback +6.8 -> LATE (after the frame); up@2377: exchange read +4.0, write +4.2, first frame callback +3.3 -> LATE (after the frame)
+m14m-plant-ru339-xlate1 webkit p3-swap-xf-dark: up@879: exchange read +7.0, write +7.0, first frame callback +7.0 -> LATE (after the frame); up@1599: exchange read +1.0, write +2.0, first frame callback +1.0 -> LATE (after the frame); up@2304: exchange read +1.0, write +1.0, first frame callback +1.0 -> LATE (after the frame); up@2399: exchange read +9.0, write +9.0, first frame callback +9.0 -> LATE (after the frame)
+m14m-plant-ru339-xlate1 chromium p3-swap-xf-fine: up@881: exchange read +18.8, write +19.1, first frame callback +18.4 -> LATE (after the frame); up@1591: exchange read +4.2, write +4.3, first frame callback +3.7 -> LATE (after the frame); up@2282: exchange read +4.0, write +4.3, first frame callback +3.7 -> LATE (after the frame); up@2377: exchange read +2.1, write +2.3, first frame callback +1.4 -> LATE (after the frame)
+m14m-plant-ru339-xlate1 webkit p3-swap-xf-fine: up@884: exchange read +5.0, write +5.0, first frame callback +5.0 -> LATE (after the frame); up@1577: exchange read +6.0, write +6.0, first frame callback +6.0 -> LATE (after the frame); up@2279: exchange read +7.0, write +7.0, first frame callback +7.0 -> LATE (after the frame); up@2375: exchange read +4.0, write +5.0, first frame callback +4.0 -> LATE (after the frame)
+24 writes read; a take late
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  233  interval median 10 p90 12 max 16 ms  load 8.47,8.47  counts
+p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json              webkit   rows  236  interval median 10 p90 12 max 13 ms  load 10.51,10.51  counts
+p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  235  interval median 10 p90 12 max 13 ms  load 7.38,8.47  counts
+clock10: 3 cells, 0 void
+== done 2026-12-22 04:57:49

@@ -1,0 +1,405 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/playwright.config.ts",
+      "release-10-1-5.spec.ts",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out",
+      "-g",
+      "e3"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/playwright.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-5.spec.ts",
+      "file": "release-10-1-5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1849,
+                  "error": {
+                    "message": "Error: 390 start ({\"range\":332,\"scroll\":0,\"run\":[123,367],\"lead\":[23,63],\"tail\":[427,467],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: 390 start ({\"range\":332,\"scroll\":0,\"run\":[123,367],\"lead\":[23,63],\"tail\":[427,467],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                      "column": 78,
+                      "line": 726
+                    },
+                    "snippet": "  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                        "column": 78,
+                        "line": 726
+                      },
+                      "message": "Error: 390 start ({\"range\":332,\"scroll\":0,\"run\":[123,367],\"lead\":[23,63],\"tail\":[427,467],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T00:30:12.229Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out/release-10-1-5-e3-at-390-t-1ec7a--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                    "column": 78,
+                    "line": 726
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-62dbd2c1af1c36d4275c",
+          "file": "release-10-1-5.spec.ts",
+          "line": 695,
+          "column": 5
+        },
+        {
+          "title": "e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1774,
+                  "error": {
+                    "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                    "stack": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                      "column": 78,
+                      "line": 726
+                    },
+                    "snippet": "  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                        "column": 78,
+                        "line": 726
+                      },
+                      "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-22T00:30:16.559Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out/release-10-1-5-e3-at-390-t-1ec7a--seats-at-rest-and-scrolled-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                    "column": 78,
+                    "line": 726
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-fc97b98112209227b22f",
+          "file": "release-10-1-5.spec.ts",
+          "line": 695,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "critique 2, coarse phone",
+          "file": "release-10-1-5.spec.ts",
+          "line": 766,
+          "column": 6,
+          "specs": [
+            {
+              "title": "e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 2326,
+                      "error": {
+                        "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                        "stack": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                          "column": 78,
+                          "line": 726
+                        },
+                        "snippet": "  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                            "column": 78,
+                            "line": 726
+                          },
+                          "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T00:30:09.526Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out/release-10-1-5-critique-2--d0cb9--seats-at-rest-and-scrolled-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                        "column": 78,
+                        "line": 726
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ba3de8f038291be5029b-dffe9d250dce7c7ba06c",
+              "file": "release-10-1-5.spec.ts",
+              "line": 695,
+              "column": 5
+            },
+            {
+              "title": "e3 at 390: the run's clip and hit stop at the persistent seats, at rest and scrolled",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 1780,
+                      "error": {
+                        "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m",
+                        "stack": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                          "column": 78,
+                          "line": 726
+                        },
+                        "snippet": "  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                            "column": 78,
+                            "line": 726
+                          },
+                          "message": "Error: 390 start ({\"range\":464,\"scroll\":0,\"run\":[169,329],\"lead\":[23,67],\"tail\":[431,475],\"leadHit\":\"lead\",\"tailHit\":null}): the tail seat owns its own edge\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"tail\"\u001b[39m\nReceived: \u001b[31mnull\u001b[39m\n\n  724 |             expect(read.run[1], `${cell}: the clip ends at or before the tail seat`).toBeLessThanOrEqual(read.tail[0]);\n  725 |             expect(read.leadHit, `${cell}: the lead seat owns its own edge`).toBe(\"lead\");\n> 726 |             expect(read.tailHit, `${cell}: the tail seat owns its own edge`).toBe(\"tail\");\n      |                                                                              ^\n  727 |         }\n  728 |         // The run's edge seats beside the persistent regions still keep their whole ring.\n  729 |         await openSeats(page, \"persistent=1&kinds=tab:Home,icon,tab:Settings\");\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts:726:78"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-22T00:30:14.432Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/.pw-out/release-10-1-5-critique-2--d0cb9--seats-at-rest-and-scrolled-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.s13-tree/tests-visual/release-10-1-5.spec.ts",
+                        "column": 78,
+                        "line": 726
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ba3de8f038291be5029b-dd3cb196a0686ec4e7a3",
+              "file": "release-10-1-5.spec.ts",
+              "line": 695,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-22T00:30:09.075Z",
+    "duration": 9371.86,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

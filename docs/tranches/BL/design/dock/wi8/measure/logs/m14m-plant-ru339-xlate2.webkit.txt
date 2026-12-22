@@ -1,0 +1,27 @@
+== ru339-xlate2 [webkit] page demo 2026-12-22 04:58:02 (load { 11.58 8.82 7.49 })
+OK   ru339-xlate2
+build rc=0
+the build's stamp: BUILT ru339-xlate2 1797933483
+tree clean: 715 src files equal ae083394b
+-- webkit 04:58:10 (load { 11.69 8.89 7.52 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1797702179 slope=178.2/s inuse=277723 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":229,"firstChange":62,"lastChange":1826,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":234,"firstChange":69,"lastChange":1873,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":234,"firstChange":73,"lastChange":1866,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+m14m-plant-ru339-xlate2 chromium p3-swap-xf-coarse: up@919: ro read +7.9, write +8.1, first frame callback +7.5 -> LATE (after the frame); up@1644: ro read +8.0, write +8.1, first frame callback +7.5 -> LATE (after the frame); up@2360: ro read +8.1, write +8.3, first frame callback +7.9 -> LATE (after the frame); up@2486: ro read +8.2, write +8.4, first frame callback +7.4 -> LATE (after the frame)
+m14m-plant-ru339-xlate2 webkit p3-swap-xf-coarse: up@900: ro read +10.0, write +11.0, first frame callback +10.0 -> LATE (after the frame); up@1607: ro read +8.0, write +8.0, first frame callback +7.0 -> LATE (after the frame); up@2306: ro read +2.0, write +3.0, first frame callback +2.0 -> LATE (after the frame); up@2402: ro read +9.0, write +9.0, first frame callback +9.0 -> LATE (after the frame)
+m14m-plant-ru339-xlate2 chromium p3-swap-xf-dark: up@879: ro read +15.1, write +15.2, first frame callback +14.6 -> LATE (after the frame); up@1560: ro read +5.5, write +5.6, first frame callback +5.2 -> LATE (after the frame); up@2257: ro read +8.1, write +8.3, first frame callback +7.8 -> LATE (after the frame); up@2352: ro read +3.7, write +3.8, first frame callback +2.8 -> LATE (after the frame)
+m14m-plant-ru339-xlate2 webkit p3-swap-xf-dark: up@850: ro read +8.0, write +9.0, first frame callback +8.0 -> LATE (after the frame); up@1547: ro read +4.0, write +5.0, first frame callback +4.0 -> LATE (after the frame); up@2248: ro read +8.0, write +9.0, first frame callback +8.0 -> LATE (after the frame); up@2343: ro read +6.0, write +6.0, first frame callback +5.0 -> LATE (after the frame)
+m14m-plant-ru339-xlate2 chromium p3-swap-xf-fine: up@892: ro read +16.2, write +16.4, first frame callback +15.7 -> LATE (after the frame); up@1576: ro read +1.8, write +2.0, first frame callback +1.5 -> LATE (after the frame); up@2265: ro read +5.1, write +5.3, first frame callback +4.6 -> LATE (after the frame); up@2360: ro read +2.7, write +2.8, first frame callback +2.0 -> LATE (after the frame)
+m14m-plant-ru339-xlate2 webkit p3-swap-xf-fine: up@912: ro read +4.0, write +4.0, first frame callback +3.0 -> LATE (after the frame); up@1585: ro read +4.0, write +4.0, first frame callback +4.0 -> LATE (after the frame); up@2276: ro read +5.0, write +5.0, first frame callback +5.0 -> LATE (after the frame); up@2371: ro read +2.0, write +2.0, first frame callback +2.0 -> LATE (after the frame)
+24 writes read; a take late
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  234  interval median 10 p90 12 max 15 ms  load 13.34,13.34  counts
+p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json              webkit   rows  234  interval median 10 p90 12 max 14 ms  load 13.55,13.55  counts
+p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  229  interval median 10 p90 12 max 18 ms  load 12.76,13.34  counts
+clock10: 3 cells, 0 void
+== done 2026-12-22 04:58:29
