@@ -1,936 +1,969 @@
 {
-  "bl-1112-surfaces.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-surfaces.js",
-    "runId": "wf_e4d71bd5-6e8",
-    "taskId": "w5a49ksgp",
-    "args": {
-      "resume": {
-        "surfaces-build-1": "WHERE THINGS STAND (orchestrator, 2026-12-03 13:08); this brief was written on Nov 29 and these lines override it where they differ. 11.1.2, 11.1.3 and 11.1.4 shipped without this lane (11.1.4, release/11.1.2 at 7d760cd54, is latest on npm). release/11.2.0 is at 8a6228b55: 11.2.0-rc.3 (d515ec44b) with 11.1.4 merged in, so phone, repin-leave (the overlay leave fix), dock-frames, specular and repin-ink have all landed there; it is not pushed yet, so read it in the worktree ~/Programming/.glass-release-1120 with git -C only. BASE: a git archive of release/11.2.0 as it stands when your round starts (read its git log first); rows here land in 11.2.0's rc.4 or a later candidate, or in 11.2.1; a fix that applies to release/11.1.2's head may also ride an 11.1.x patch, so say for each fix whether it does. ORDER: row 85 first (LF-38, design/../audit/INBOUND.md line 498): a modal inside nested shadow roots hides only what lies outside its content at each shadow level. Home Assistant's witness is tests/frontend/unit/r15/sheet_shadow.test.ts in ~/Programming/hassio-config at a2c896719 (branches apx/ui-title and apx/ui-sched; its F2 is a known failure that should turn green on the cure); read it there with git -C and git show only, never check out or edit Home Assistant's trees. With rows 68 and 203, take the reading Home Assistant is owed: its bottom detented opaque sheet at 390 in Playwright WebKit. Row 167 now also carries the ports lane's row 56 root (the detent recognizer takes pointer capture at pointerdown; design/ports-1112/ROOT.md row 56, with that critic's sheet-label cell as its RED). LANES BESIDE YOU on the same files: sheet-rows (design/sheet-rows/: G-HS-3, G-HF-SCROLL-1, the detented sheet's whole slide on close) and phone-register (design/phone-register/cure.patch, the sheet's header row and the page hold), both on SheetContent.vue, sheet/styles.css and detents/use.ts; read their patches as they stand and name every shared hunk (git apply --check both orders). Ports' 'three sheet commits' in the brief are stale: take its patches as they stand in design/ports-1112/. Give each of your trees' dev servers its own Vite cacheDir (driver/private-vite-cache/). The kernel zone is near 14.3M and rising about 1.2M an hour; the guard refuses runs at 16M, and a reboot may stop this round: write your records as you go so a resumed seat can continue from them. Machine law added 2026-12-03 (at 01:55 a lane script's skipped cd let its git checkout -- . reset every lane's uncommitted tracked records in the main checkout): run every multi-line script in bash under set -euo pipefail (a script file or bash -c), never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root (git -C <path> rev-parse --show-toplevel prints <path>); never a bare git after a cd.",
-        "surfaces-critic-1": "The build seat's brief was brought up to date at 13:08 (orchestrator): base release/11.2.0 as it stands (8a6228b55 at launch: rc.3 with 11.1.4 merged in), row 85 first with Home Assistant's sheet_shadow witness (hassio-config a2c896719, read only), row 167 carrying the ports lane's row 56 root, and every shared hunk with the sheet-rows and phone-register lanes named. Hold it to each. Machine law added 2026-12-03: run every multi-line script in bash under set -euo pipefail, never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root; never a bare git after a cd.",
-        "surfaces-build-2": "ORCHESTRATOR, 2026-12-04 04:00. Four things change this round beside critic 1's five items:\n(1) Ruling on row 203 against MB-08: row 203's spring back wins. A release toward the edge the host refuses springs back to its rung at once; a host that answers yes later closes the sheet from its rung. No close request that can answer \"later\" is added. The sheet-rows lane's round 3 (running beside you) drops MB-08's hold where the finger left it and its two holding tests; cut row 203 so it lands with MB-08 in either order, or name the order, coordinating through both LANDING files.\n(2) The release head moved: release/11.2.0 now holds, beside rc.3, the 11.1.4 merge and ports' 14 rows, dock-rail's GM-4b and GM-8, the slider's 152, 148 and 150, phone-register's three rows (G-HS-2, G-HF-SCROLL-2 with useRootScrollLock, the touch captions) and sheet-rows' G-HS-3 and G-HF-SCROLL-1. MB-08 is not landed. Read the head's git log first and re-cut every row over it; keep an over cut only where MB-08 still needs one.\n(3) Home Assistant's live check of its round 15 (built on 11.1.3), for row 85, sent 2026-12-04: while a sheet is open, <home-assistant> and action-handler carry aria-hidden=\"true\", and the sheet sits inside <home-assistant> (glass-home, hui-grid-section, hui-sections-view, hui-root, ha-panel-lovelace, home-assistant-main, home-assistant), so the open sheet drops out of the accessibility tree: getByRole('dialog') finds 0 (2 with includeHidden), its \"Home\" heading is not found, its ariaSnapshot is empty, and the aria-hidden helper logs \"aria-hidden div in not contained inside body. Doing nothing\" on every open. After the house sheet's third open and close in one page, <home-assistant> keeps aria-hidden=\"true\" with no data-aria-hidden marker until a reload (Chromium and WebKit, 390 and 1440, light and dark). WebKit only: Escape-closing a room sheet leaves focus on <body> at about 36 ms, not on its opener (.opens-go, still in the page); the house sheet returns focus. Evidence: ~/Programming/hassio-config/docs/restart/apotheosis/safety/witness/UI-TITLE-CHECK/l15-2/probe/ (ax-chromium-390-light.json, where-chromium-390-light.json), uncommitted: read with cat only, never edit, check out or commit in Home Assistant's trees. Make row 85's witness Home Assistant's real nesting (the sheet inside the hidden host chain, with critic 1's live-region cell beside it), turn its third-close case into a cell, and read the WebKit focus return: cure it here if the fault is glass's, or name it for Home Assistant in SITES if it is theirs.\n(4) Row 64c waits on LF-9 as critic 1 says: route it with LF-9, and read LF-9 if the round has time."
-      }
-    },
-    "state": "done 2026-12-04 10:19 (round 4 holds after fixes; nine rows landed with the critic additions; 64c with LF-9, LF-2 the owner)"
-  },
-  "bl-1112-blob.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-blob.js",
-    "runId": "wf_14573378-b01",
-    "taskId": "wnh5c5bcq",
-    "args": {
-      "resume": {
-        "blob-build-1": "WHERE THINGS STAND (orchestrator, 2026-12-03 13:34); this brief was written on Nov 29 and these lines override it where they differ. 11.1.2 to 11.1.4 shipped without this lane (11.1.4, release/11.1.2 at 7d760cd54, is latest on npm). release/11.2.0 is at 88bb811f3 and pushed (CI green): 11.2.0-rc.3 with 11.1.4 merged in, the ports lane's 14 rows and a demo fix; rc.4 is being assembled there. BASE: a git archive of release/11.2.0 as it stands when your round starts (read its git log first; read it in the worktree ~/Programming/.glass-release-1120 with git -C, git log, git show and git archive only). Rows that are fixes and ready in time land in 11.2.0's rc.4 or a later candidate, the rest in 11.2.1; a fix that also applies to release/11.1.2's head may ride an 11.1.x patch, so say for each fix whether it does. ORDER: row 121's reading first (the Blob at rest at 1440, Chromium on the GPU lane and Playwright WebKit, glass's defaults and colour's hero values, fission amplitude 0.8 and morphT 0.3; name the jitter's source), written to ROOT.md and to BM-15's file as the brief says, since BM-15 waits on it; then rows 122 to 127 and 209 at their roots, and row 212 as a reading. Frame timings need the GPU lane (default headless Chromium paints on SwiftShader): run those with full Chrome for Testing and cite that need in the file, one browser per run, closed in a finally. No other running lane touches the Blob or its canvas lifecycle; the dock-rail, sheet-rows, slider and surfaces lanes are live on dock, sheet and slider files, so name any file you share with them. Give each of your trees' dev servers its own Vite cacheDir (driver/private-vite-cache/). The kernel zone is near 14.6M and rising about 1.3M an hour; the guard refuses runs at 16M and a reboot may stop this round: write your records as you go so a resumed seat can continue from them. Machine law added 2026-12-03 (at 01:55 a lane script's skipped cd let its git checkout -- . reset every lane's uncommitted tracked records in the main checkout): run every multi-line script in bash under set -euo pipefail (a script file or bash -c), never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root (git -C <path> rev-parse --show-toplevel prints <path>); never a bare git after a cd.",
-        "blob-critic-1": "The build seat's brief was brought up to date at 13:34 (orchestrator): base release/11.2.0 as it stands (88bb811f3 at launch), row 121's reading first for BM-15, frame timings on the GPU lane, each fix marked for rc.4, 11.2.1 or an 11.1.x patch. Hold it to each. Machine law added 2026-12-03: run every multi-line script in bash under set -euo pipefail, never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root; never a bare git after a cd."
-      }
-    },
-    "state": "done 2026-12-04 05:40 (round 3 holds after fixes; round 4 follows)"
-  },
-  "bl-1120-dock-rail-r7.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r7.js",
-    "runId": "wf_2d654806-0e5",
-    "taskId": "wzdn4e9cc",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 06:05 (round 8 holds after fixes, GM-12 blocked; GM-5 landed; round 9 follows)"
-  },
-  "bl-1112-slider-r4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-slider-r4.js",
-    "runId": "wf_3f7223e8-1ff",
-    "taskId": "w6cjxw6ck",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 06:00 (round 5 holds after fixes, one blocking item; round 6 follows)"
-  },
-  "bl-1120-sheet-rows-r3.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r3.js",
-    "runId": "wf_8f0512a9-cae",
-    "taskId": "wzymm45te",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 08:45 (round 4 does not hold: a landed close leaves its scrim fade; round 5 follows)"
-  },
-  "bl-1112-blob-r4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-blob-r4.js",
-    "runId": "wf_771a3c7b-ac8",
-    "taskId": "wrih17jtm",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 08:15 (round 5 clean; 209, 124, 127c, 127a and 127d test landed)"
-  },
-  "bl-1112-slider-r6.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-slider-r6.js",
-    "runId": "wf_bc68c82b-38b",
-    "taskId": "wvt0a02up",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 07:58 (round 6 holds, nothing blocking; 149, 219 and M-15 landed)"
-  },
-  "bl-1120-dock-rail-r9.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r9.js",
-    "runId": "wf_6a2ff87a-991",
-    "taskId": "wd77jlr02",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 09:05 (round 10 does not hold: the hand-off writes over a site seek; scope ruling, round 11 follows)"
-  },
-  "bl-1120-sheet-rows-r5.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r5.js",
-    "runId": "wf_1b106ab0-2e3",
-    "taskId": "w3jub8x3t",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 10:15 (round 5 holds, nothing blocking; one should-fix)"
-  },
-  "bl-1120-dock-rail-r11.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r11.js",
-    "runId": "wf_ffb64325-831",
-    "taskId": "wckl8e799",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 10:24: round 11 holds after fixes, nothing blocking; S1 taken into round 13"
-  },
-  "bl-1120-capsule-slot.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-capsule-slot.js",
-    "runId": "wf_975d0deb-ffc",
-    "taskId": "wvayhf04u",
-    "args": {
-      "resume": {}
-    },
-    "resumed": "2026-12-04 12:21 as task wpq1i2978 (critic-2 failed on the login expiry)",
-    "state": "done 2026-12-04 15:21: three rounds; round 3 holds after fixes with two blocking items (the static veil, which is GM-12's, and the tracker's step 3); round 4 re-cuts over GM-12's final fade"
-  },
-  "bl-1120-sheet-rows-r7.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r7.js",
-    "runId": "wf_1fdf93a4-e78",
-    "taskId": "wsbegnkwg",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 12:45: round 7 holds after fixes, nothing blocking; S1 (respect a cancelled contextmenu or dragstart) taken in round 9"
-  },
-  "bl-1120-dock-rail-r13.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r13.js",
-    "runId": "wf_6c03b5bb-14e",
-    "taskId": "wq9q176g0",
-    "args": {
-      "resume": {}
-    },
-    "resumed": "2026-12-04 15:22 as task wvquehs11 (stopped by the orchestrator to add B3, the static veil, to build 14)",
-    "state": "done 2026-12-04 17:07: round 14 does not hold (B1 display: contents seats get no fade; B2 WebKit drops a site's filter transition to 0 at the fade's end); round 15 takes the critic's alt-faces"
-  },
-  "bl-1120-slider-press.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-slider-press.js",
-    "runId": "wf_9a8fcf33-968",
-    "taskId": "w4bulspj7",
-    "args": {
-      "resume": {}
-    },
-    "resumed": "2026-12-04 14:46 as task wll6qbknd (build 1 stopped at 13:51 on a usage limit)",
-    "state": "done 2026-12-04 17:52: round 2 holds after fixes with two blocking items in the thumb layer (a clear image on every thumb at rest; a translucent thumb steps 2.6 times the fill); round 3 follows"
-  },
-  "totality-audit-2026-12-04.js": {
-    "scriptPath": "/Users/mkbabb/.claude/projects/-Users-mkbabb-Programming-glass-ui/f7246310-06bc-4dbe-ba5d-5b9bbe793e21/workflows/scripts/totality-audit-2026-12-04-wf_1a745893-1d8.js",
-    "repoCopy": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/totality-audit-2026-12-04.js",
-    "runId": "wf_1a745893-1d8",
-    "taskId": "wi93wp2er",
-    "args": {
-      "now": "2026-12-04 12:24"
-    },
-    "state": "done 2026-12-04 16:04: TOTALITY.md written; two critic rounds, neither converged (round 2: 9 missed, 11 wrong, taken in the second revision, not re-read)"
-  },
-  "bl-1120-sheet-rows-r9.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r9.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_52bc6987-897",
-    "taskId": "w8kny8yh8",
-    "state": "done 2026-12-04 14:42: round 9 holds after fixes, nothing blocking; MB-08 is 5d200f87 on b172fbfed; lands in rc.5"
-  },
-  "bl-1120-capsule-slot-r4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-capsule-slot-r4.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_32978566-f5c",
-    "taskId": "wm8ny79x0",
-    "state": "done 2026-12-05 01:45: round 4 clean; M-26 744e3df2 landed on release/11.2.0 as a3201a55f"
-  },
-  "bl-1120-atlas-minor-r9.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-atlas-minor-r9.js",
-    "runId": "wf_5fce86c8-4f5",
-    "taskId": "w3o88vdy7",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 18:20: clean in its second round; M-5, M-4 and M-11-dialog ready for rc.5 after MB-08"
-  },
-  "bl-1204-placement.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-placement.js",
-    "runId": "wf_9787dde2-02a",
-    "taskId": "wgai8sbdm",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 17:23: 282 keys placed (246 booked, 29 retired, 3 closed, 2 written, 1 drafted, 1 ruled); critic 2 holds after fixes with one item (owner note item 1), taken by the records seat"
-  },
-  "bl-1120-dock-rail-r15.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r15.js",
-    "runId": "wf_d0613766-a84",
-    "taskId": "woxvq821j",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 19:47: round 15 held after fixes (one WebKit block, cured in 16); round 16 does not hold (a site's inline filter and the root's own shadow are lost through the fade); round 17 queued with the critic's read cure"
-  },
-  "bl-1204-records.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-records.js",
-    "runId": "wf_a4514b18-e09",
-    "taskId": "wahmco6b4",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 18:55: two rounds; critic 2 holds after fixes, its one item (the atlas letter's DataTable line) corrected by the orchestrator in RECORD.md section 10"
-  },
-  "bl-1120-slider-press-r3.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-slider-press-r3.js",
-    "runId": "wf_bce5e991-870",
-    "taskId": "wcyukg2ki",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 21:10: round 3 clean; cure.patch 48276b44 on b172fbfed; rc4-release seat launched"
-  },
-  "bm-b22-design.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/driver/bm-b22-design.js",
-    "runId": "wf_f0651b37-4eb",
-    "taskId": "wyfcpuhb6",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-04 20:43: four designs ready for the owner after the Fable review's in-place fixes; OWNER.md holds his four questions"
-  },
-  "bl-1120-dock-linger.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_193a8e0c-75e",
-    "taskId": "wwvd20vr5",
-    "state": "done 2026-12-05 01:55: two rounds, holds after fixes (B3 a dock that never folds after a mouse closes its overlay, B4 the atlas rail note); round 3 launched"
-  },
-  "bl-1204-atlas-relay.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-atlas-relay.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_5506397d-2dd",
-    "taskId": "wcb0z7ag1",
-    "state": "done 2026-12-05 00:50: two rounds; G-2 is MB-08's; G-1 does not hold and moves to 11.2.1 (ruled); every row booked; atlas answered"
-  },
-  "bl-1120-dock-rail-r17.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r17.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_8f0fb4a6-1c7",
-    "taskId": "wp5s1kylv",
-    "state": "done 2026-12-04 21:40: holds after fixes; F1 (a Vue-given box-shadow shows twice during the fade) is a record item, ruled a residual for 11.2.1; GM-12 d9774934 lands in rc.5"
-  },
-  "bl-1204-dock-press.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-dock-press.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_904b85f5-59d",
-    "taskId": "wta2d61nn",
-    "state": "done 2026-12-05 01:58: holds after fixes (two prose and record items); press-1120 bb4a4d2b landed as 90cb12268, pushed"
-  },
-  "rc4-release-resume": {
-    "kind": "agent",
-    "launched": "2026-12-04 21:30",
-    "note": "lands slider-press 48276b44, rebinds the ratchet, reruns what the change reaches, A-B-A, tags v11.2.0-rc.4 and publishes under next",
-    "state": "done 2026-12-04 23:09: 11.2.0-rc.4 published under next (run 47476568340, tag v11.2.0-rc.4 on 7985347cf)"
-  },
-  "bl-1204-menu-shadow.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-menu-shadow.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_5f1f0d5c-5c1",
-    "taskId": "wh8invp5d",
-    "state": "done 2026-12-05 03:43: round 2 holds with nothing blocking; b8400c52 landed as 544f552aa, pushed"
-  },
-  "bl-1205-run-mark.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1205-run-mark.js",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_30013262-c34",
-    "taskId": "w330xrc1c",
-    "state": "done 2026-12-05 04:33: round 2 holds after fixes (the wrapper advice, corrected by the orchestrator); R68-1 e99a0faa and GR-1 9f4c92d5 landed as bd36094db and 3c9481d29, pushed"
-  },
-  "bl-1120-dock-linger-r3.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r3.js",
-    "runId": "wf_63ff4f46-662",
-    "taskId": "wtzball7i",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-05 03:55: holds after fixes on B5 (a Select's ringed focus after a pick holds the dock) and B6 (the dock folds under its own open menu at the default offset); round 4, the last, takes the critic's witnessed cures"
-  },
-  "rc5-land-1": {
-    "kind": "script",
-    "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-1.sh",
-    "state": "done 2026-12-05 01:53: six rows landed 6c1f96f17..76414be25, pushed"
-  },
-  "rc5-land-2": {
-    "kind": "script",
-    "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-2.sh",
-    "state": "done 2026-12-05 02:05: the touch-press row landed as 90cb12268, pushed"
-  },
-  "bm-13-field.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/driver/bm-13-field.js",
-    "launched": "2026-12-05 02:06",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_a687947a-972",
-    "taskId": "w39fvit9k",
-    "resumed": "2026-12-05 23:27 as task wttqy3zxz (after the reboot)",
-    "state": "done 2026-12-06 00:17: round 3 clean; cure.patch f6ac98ca ready for 11.4.0 once master takes 11.2.0 (the landing rebinds the ratchet)"
-  },
-  "rc5-land-3": {
-    "kind": "script",
-    "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-3.sh",
-    "state": "done 2026-12-05 03:46: the shadow-root menu row landed as 544f552aa, pushed"
-  },
-  "bl-1200-census.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-census.js",
-    "launched": "2026-12-05 03:47",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_5f86549b-74a",
-    "taskId": "w6lt5bxow",
-    "state": "done 2026-12-05 04:42: round 1 does not hold (seven items: Z-12, Z-20/21 and RULINGS-6 uncensused; HandMark and the FourierField maths rows wrong; asChild against Z-22; four keeps on consumer dependence alone); a round 2 after the reboot"
-  },
-  "bl-1120-dock-linger-r4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r4.js",
-    "runId": "wf_890d3ea7-727",
-    "taskId": "wt28aq2m9",
-    "args": {
-      "resume": {}
-    },
-    "resumed": "2026-12-05 23:27 as task wumlk8ddv (after the reboot)",
-    "state": "done 2026-12-06 00:15: holds after fixes; B7 (a bare modifier key holds the dock, code) and B8 (records; a leave across a hint never folds); round 5 narrow and final"
-  },
-  "rc5-land-4": {
-    "kind": "script",
-    "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-4.sh",
-    "state": "done 2026-12-05 04:38: R68-1 and GR-1 landed, pushed"
-  },
-  "rc5-release": {
-    "kind": "agent",
-    "launched": "2026-12-05 23:27",
-    "note": "cuts and publishes 11.2.0-rc.5 from 3c9481d29 (ten rows past rc.4), without the dwell fold",
-    "state": "done 2026-12-06 00:29: 11.2.0-rc.5 published under next (run 47612668733, tag v11.2.0-rc.5 on 24cb192d1)"
-  },
-  "bl-1200-census-r2.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-census-r2.js",
-    "launched": "2026-12-05 23:27",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 01:22: rounds 2 and 3; round 3's critic leaves two record corrections (--dock-plate-border-width stays public; R-339's count), appended to CENSUS.md for the 12.0.0 lanes"
-  },
-  "bl-1120-dock-linger-r5.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r5.js",
-    "launched": "2026-12-06 00:16",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 01:22: holds after fixes, one item (B9: a hint opened by a returned focus holds the dock; one-token read cure)"
-  },
-  "bl-1121-reduced.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-reduced.js",
-    "launched": "2026-12-06 00:20",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 04:55: three rounds; rows 01-06 and 08-13 hold as code; row 07 (the reduced view-transition name strip) has one item"
-  },
-  "bl-1121-menus.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-menus.js",
-    "args": {
-      "resume": {}
-    },
-    "launched": "2026-12-06 01:16",
-    "runId": "wf_3efb905d-18a",
-    "taskId": "wbkrf5h14",
-    "state": "done 2026-12-06 05:58: three rounds; every ready row holds but 190 (the firm plate), which goes to 11.3.0 for the owner's look"
-  },
-  "bl-1121-sheets.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-sheets.js",
-    "launched": "2026-12-06 01:25",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_579a2a9b-457",
-    "state": "done 2026-12-06 05:07: three rounds; the wheel, armed-press and motion-off scrim rows ready for 11.2.1 (cure-without-d15.patch f310ee71); the hand-over held by D15 and three items, parked"
-  },
-  "bl-1120-dock-linger-r6.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r6.js",
-    "launched": "2026-12-06 01:40",
-    "runId": "wf_f15da270-52f",
-    "taskId": "w9egsk9ws",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 03:25: does not hold (B10 a key after a mouse focus holds; B11 the hand-off focus reopens a persistent-face dock)"
-  },
-  "bl-1120-dock-linger-r7.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r7.js",
-    "launched": "2026-12-06 03:28",
-    "runId": "wf_a2a0ac78-b1e",
-    "taskId": "w1ozwgs6c",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 05:01: does not hold (B12: an Escape-closed overlay's returned focus holds the dock); the fold moves to 11.2.1"
-  },
-  "bl-1121-controls.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-controls.js",
-    "launched": "2026-12-06 04:50",
-    "runId": "wf_2ef21e81-40e",
-    "taskId": "wh6qq8hnf",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 09:08: three rounds; holds after fixes; 22 rows land in 11.2.1, row 0010 with the critic's three-line rebase fix"
-  },
-  "bl-1121-surfaces.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-surfaces.js",
-    "launched": "2026-12-06 04:50",
-    "runId": "wf_67a9a2db-352",
-    "taskId": "wp0i8izhc",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 08:08: three rounds; rows 1-10 land in 11.2.1; row 225 to the next surfaces round; five owner questions"
-  },
-  "bl-1121-reduced-r4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-reduced-r4.js",
-    "launched": "2026-12-06 04:57",
-    "runId": "wf_c43c5bf0-795",
-    "taskId": "wuv0w7cr9",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 07:13: rows 01-06 and 08-13 land in 11.2.1; row 07 (the reduced page fade) goes to the owner as a trade"
-  },
-  "bl-1120-close.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-close.js",
-    "launched": "2026-12-06 05:03",
-    "runId": "wf_347e62ee-78b",
-    "taskId": "wpxrp9g8g",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 22:50: round 2 holds after one fix (B1, an 11.2.1 note for menus-1121's re-cut)"
-  },
-  "bl-1121-dock-linger-r8.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-dock-linger-r8.js",
-    "args": {
-      "resume": {}
-    },
-    "launched": "2026-12-06 05:10",
-    "runId": "wf_c092cdb3-028",
-    "taskId": "wpjgyqx3v",
-    "state": "done 2026-12-06 06:34: holds after fixes (N27-N29 at landing); ready for 11.2.1"
-  },
-  "bl-1121-demo.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-demo.js",
-    "launched": "2026-12-06 06:00",
-    "runId": "wf_8b388fa3-b8f",
-    "taskId": "wwc1t9a7f",
-    "args": {
-      "resume": {}
-    },
-    "state": "done 2026-12-06 08:29: two rounds; four rows land in 11.2.1 (R2-1's two sentences at landing); N12 the 11.2.1 stack's eager bytes over the boot-graph ceiling"
-  },
-  "bl-1121-dock.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-dock.js",
-    "launched": "2026-12-06 06:35",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_e78621ec-328",
-    "taskId": "wp1prsrmq",
-    "state": "done 2026-12-07 03:41: four rounds; round 4 holds after fixes (B1 row 04, landed narrowed or held to 11.3.0); lands with the fission and rings"
-  },
-  "bl-1121-rings.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-rings.js",
-    "launched": "2026-12-06 07:14",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_f3fee5bf-779",
-    "taskId": "wytsd7zqv",
-    "state": "closed ~10:00 after five rounds (round 5 holds after fixes); lands in the landing part 3"
-  },
-  "dock-pass-10.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-10.js",
-    "launched": "2026-12-06 08:11",
-    "runId": "wf_9e2fef20-1af",
-    "taskId": "witiin1y6",
-    "args": {
-      "resume": {
-        "harness-10": "RESUME (orchestrator, 2026-12-07 06:14): your previous attempt stopped at 06:04:27 on the guard's disk refusal (39 GB free). The flag cleared at 06:14:27 (61 GB free) after the orchestrator deleted banked lane trees. H1 to H10 are built and pushed (H8 1cc0c95c6, H9 1ccc6306b, H10 c201c17f2), and part H of MEASURE-10.md is written. The one item left unread is H9's WebKit read of touchname (RU-158). Read it under guarded --exclusive webkit, add its reading to part H, push, and return measured=true. If the guard refuses again, stop as before.",
-        "measure-10": "RESUME (orchestrator, 2026-12-07 19:55): your previous attempt stopped at 19:34:47 on the guard's disk refusal (31 GB free against its 40 GB line). It had read 13 of 53 plants in Chromium and left 91 queue items unread in harness/m10m/q/run1. The flag cleared at 19:54:37, at 73 GB free. Read part M of MEASURE-10.md, your tenth OWNER-READ section and your logs first, and keep every reading that stands. Remove STOP. Rebuild dist-m10 from the same tip, fd6dc77cc, and check that the tree's src equals it with nothing planted. Then read the 91 items and the remaining plants under the guard as before. Do not merge v11.2.1, dock-linger or dock-1112; that merge belongs to the 11.3.0 build seat, and this measure reads fd6dc77cc. Update part M and the tenth OWNER-READ section in place, keeping the stop as history, and push the logs. Return measured=true when every cell is read. If the guard refuses again, stop as before. The superseded spool and batch files may stay; list them in part M."
-      }
-    },
-    "state": "closed 2026-12-08 ~04:11: measure complete, NOT READY (code lines 5,771 vs 4,741; G-16 +2,478 B; names 80; gates without biting plants; WebKit probe rows void); verify-10: the NOT READY claim holds, ten claims refuted"
-  },
-  "bl-m1-api.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-m1-api.js",
-    "launched": "2026-12-06 08:30",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_c8ad8a56-df0",
-    "taskId": "wk6maqamt",
-    "state": "closed ~21:00 after four rounds (round 4 does not hold on two items its own cures added: the muted-ink carriers at transparent in dark; the DEV warning dropped from dist); rows go to the 11.3.0 landing by its close ruling (21:01)"
-  },
-  "bl-1130-t17.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-t17.js",
-    "launched": "2026-12-06 09:09",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_30384686-180",
-    "taskId": "wf079jli1",
-    "state": "closed 2026-12-08 ~04:25 after three rounds (round 3 does not hold on one item: Constellation's behaviour watch acts on identity); rows go to the 11.3.0 landing by its close ruling (04:26)"
-  },
-  "bl-1206-capsule-fission.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1206-capsule-fission.js",
-    "launched": "2026-12-06 21:39",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_bcb9cedc-c44",
-    "taskId": "wfwfcgicl",
-    "state": "closed 04:33 (round 2 holds after fixes)"
-  },
-  "glass-11.2.0-final.js": {
-    "scriptPath": "/Users/mkbabb/.claude/projects/-Users-mkbabb-Programming-glass-ui/f7246310-06bc-4dbe-ba5d-5b9bbe793e21/workflows/scripts/glass-11-2-0-final-wf_7c492908-deb.js",
-    "repoCopy": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.0-final.js",
-    "launched": "2026-12-06 22:52",
-    "runId": "wf_7c492908-deb",
-    "taskId": "wxbwyp6nu",
-    "state": "done 2026-12-07 00:02: 11.2.0 published as latest (release run 47751750698, tag v11.2.0 at 8c931641b); master merge a3e3a91ea (not pushed); publish check clean"
-  },
-  "bl-1121-landing.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing.js",
-    "launched": "2026-12-07 00:05",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_2ca1f578-23d",
-    "taskId": "wutekyxu9",
-    "state": "done 2026-12-07 03:10: round 1 holds after two record fixes; release/11.2.1 at ac9de04cd (72 commits on v11.2.0), not pushed"
-  },
-  "bl-1121-sci70.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-sci70.js",
-    "launched": "2026-12-07 03:42",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_9849efe0-b9d",
-    "taskId": "wk8dnocyh",
-    "state": "closed ~05:58 (round 1 holds after fixes; lands in the landing part 3)"
-  },
-  "bl-1121-landing-2.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing-2.js",
-    "launched": "2026-12-07 04:37",
-    "runId": "wf_1aa3c435-299",
-    "taskId": "wlp0n6md5",
-    "state": "closed ~10:10 after three rounds (round 3 holds after fixes; its race-mark cure lands first in part 3)"
-  },
-  "bl-1121-chip-flood.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-chip-flood.js",
-    "launched": "2026-12-07 05:59",
-    "runId": "wf_8e22db2c-14f",
-    "taskId": "wk6pz4rhm",
-    "state": "closed ~10:16 after three rounds (round 3 holds after fixes); lands in the landing part 3 after rings",
-    "args": {
-      "resume": {},
-      "more": {
-        "2": "(see PAUSE-2026-12-05-zone.md, 08:31)"
-      }
-    }
-  },
-  "bl-1121-landing-3.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing-3.js",
-    "launched": "2026-12-07 10:17",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_3f411a2a-1d3",
-    "taskId": "w8s3tpxiy",
-    "state": "closed ~13:29 after three rounds (round 3 holds after fixes; its B1 fixed in the letters at the close); release/11.2.1 at 72e05af35"
-  },
-  "bl-1121-run-centre.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-run-centre.js",
-    "launched": "2026-12-07 11:45",
-    "args": {
-      "resume": {}
-    },
-    "runId": "wf_48b136e2-f54",
-    "taskId": "wx111fqc9",
-    "state": "closed ~20:55 after four rounds (round 4 holds after fixes: a press held while the run glides; two record lines); lands in 11.2.2 by its close ruling (20:58)"
-  },
-  "glass-11.2.1-final.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.1-final.js",
-    "launched": "2026-12-07 13:32",
-    "runId": "wf_8772e377-651",
-    "taskId": "wgbm87hut",
-    "state": "closed ~17:38: 11.2.1 PUBLISHED as latest (tag v11.2.1 483db65a9 on fd26daf23, release run 47932987382, provenance); merged into local master d53270d89; publish check clean"
-  },
-  "bl-1122-landing.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1122-landing.js",
-    "launched": "2026-12-07 20:58",
-    "runId": "wf_9afbe828-dce",
-    "taskId": "whhxya04l",
-    "args": {
-      "resume": {
-        "land1122-build-1": "(the end-rule resume line; see PAUSE-2026-12-05-zone.md, 23:03)"
-      }
-    },
-    "state": "closed 2026-12-08 ~06:15 after two rounds (round 2 clean); release/11.2.2 at 6f79d9e95"
-  },
-  "dock-rulings-10.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-10.js",
-    "launched": "2026-12-08 04:16",
-    "runId": "wf_f86653a4-2f3",
-    "taskId": "wlmob7eun",
-    "args": {},
-    "state": "closed 2026-12-08 ~06:40: RU-189 to RU-253 (43 objections folded, 16 gaps ruled); ORCH-LINES-10 written 06:44; the eleventh pass waits for v11.2.2's tag"
-  },
-  "glass-11.2.2-final.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.2-final.js",
-    "launched": "2026-12-08 06:19",
-    "runId": "wf_f5c98d51-6d9",
-    "taskId": "wbjbt4s87",
-    "args": {},
-    "state": "closed ~07:20: 11.2.2 PUBLISHED as latest (tag v11.2.2 ce8a5004a on 3dcbcec54, release run 48055912184, provenance); merged into local master dba0f7719; publish check clean"
-  },
-  "bl-1130-landing.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-landing.js",
-    "launched": "2026-12-08 07:23",
-    "runId": "wf_b3ed6ec5-133",
-    "taskId": "wnxlw0rww",
-    "args": {
-      "resume": {
-        "land1130-build-1": "(resumed after the 07:40 usage limit; see PAUSE-2026-12-05-zone.md, 09:31)"
-      }
-    },
-    "state": "closed 2026-12-09 ~01:07 after five rounds (round 5 holds after fixes, no blocking item); release/11.3.0 at 14698ffe7"
-  },
-  "dock-pass-11.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-11.js",
-    "launched": "2026-12-08 07:26",
-    "runId": "wf_38265e7d-d68",
-    "taskId": "w9q3mvd79",
-    "args": {
-      "resume": {
-        "harness-11": "(unchanged)",
-        "measure-11": "(resumed 01:10: a disk refusal is a wait; see PAUSE-2026-12-05-zone.md)"
-      }
-    },
-    "state": "closed 2026-12-15 ~14:59: measure complete (tip 51be9b238, branch 56e443d95; pack .cache/glass-ui-dock11.tgz), NOT READY (6,548 code lines, G-16 111,736 B, names 79); verify-11 holds NOT READY, 13 claims refuted"
-  },
-  "bl-1130-edge493.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-edge493.js",
-    "launched": "2026-12-08 11:58",
-    "runId": "wf_9c6f9345-40f",
-    "taskId": "wzkgpnc56",
-    "args": {},
-    "state": "closed ~13:25 after two rounds (round 2 clean): spec stale (d853acd8d, atlas G1/1); the restated spec and a CHANGELOG line land in the 11.3.0 release; the single-knob fallback goes to the redesign (ORCH-LINES-10 item 15)"
-  },
-  "glass-11.3.0-final.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.3.0-final.js",
-    "launched": "2026-12-09 01:10",
-    "runId": "wf_fdd810c0-9f8",
-    "taskId": "wi2175wt6",
-    "args": {},
-    "state": "closed ~02:25: 11.3.0 PUBLISHED as latest (tag v11.3.0 831c5228c on f4f316d1d, release run 48250223116, provenance; precepts af883ee pushed first); merged into local master 3afd38c5b; publish check clean"
-  },
-  "bm-3-steps.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-3-steps.js",
-    "launched": "2026-12-09 11:28",
-    "runId": "wf_00e3b232-435",
-    "taskId": "w8clqc6hv",
-    "args": {},
-    "state": "closed 2026-12-15 (round 3 holds after fixes, two settle-player items); lands in 11.4.0 by its close ruling (22:53)"
-  },
-  "bm-5-slider.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-5-slider.js",
-    "launched": "2026-12-09 11:28",
-    "runId": "wf_046fc070-422",
-    "taskId": "wm1ab0p0h",
-    "args": {},
-    "state": "closed 2026-12-16 ~01:28 after four rounds (round 4 holds after fixes: three stale texts, the readout wider than its slider); lands in 11.4.0 by its close ruling (01:29)"
-  },
-  "bm-6-presentations.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-6-presentations.js",
-    "launched": "2026-12-15 14:16",
-    "runId": "wf_eeb73c20-b2e",
-    "taskId": "wv6gagd6i",
-    "args": {},
-    "state": "closed 2026-12-16 ~02:45 after three rounds (round 3 holds after fixes: the veil seat on window resize); lands in 11.4.0 by its close ruling (02:46)"
-  },
-  "bl-1140-rows.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-rows.js",
-    "launched": "2026-12-15 14:16",
-    "runId": "wf_8f9906ea-f14",
-    "taskId": "wr9srg6xv",
-    "args": {},
-    "state": "closed 2026-12-15 ~23:40 after three rounds (each holds after fixes; one shadow-root lift item); lands in 11.4.0 by its close ruling (23:42)"
-  },
-  "dock-rulings-11.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-11.js",
-    "launched": "2026-12-15 15:01",
-    "runId": "wf_aa4af766-71e",
-    "taskId": "wkbsb6z89",
-    "args": {},
-    "state": "closed 2026-12-15 ~17:05: RU-254 to RU-322 (fold-11 two rounds; 14 gaps ruled as RU-309 to RU-322); ORCH-LINES-11 written 17:07"
-  },
-  "dock-pass-12.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-12.js",
-    "launched": "2026-12-15 17:07",
-    "runId": "wf_56217a21-cb2",
-    "taskId": "w89nnqmnn",
-    "args": {
-      "resume": {
-        "harness-12": "RESUMED (the orchestrator, 2026-12-15 22:5x). Your first attempt built most of H1 to H5, pushed bl/dock/wi8 to 804f6829c and wrote part H of MEASURE-12.md, then returned measured=false with these not built. Read part H and git log first, keep every reading that stands, and build the rest now, each with its plant in every engine its gate claims: RU-261 (the films every way: press open, pick close, Escape with focus in the dock); RU-262 and RU-313 (the twelve cells wired to a build with a plant); RU-297 (capsule11); RU-290 (atlas's rail cells); RU-278 C3 (gregg's figure dock with its reduce branch in and out); RU-260 (the vertical reopen, and 11.2.2's arms re-expressed); G-10's overlap reader; RU-291 (hasym's ink reader, its 10 px of asymmetry read for cause); RU-283 (:443's phone crop and the three steps); RU-285 (5Y by the strip labeller on the same frame, and WebKit's three mark runs); RU-294 (the unchanged writes' cost on the GPU lane); RU-268 (a) and (c); RU-288 (the cause of WebKit's one-page-short rests); RU-284 (the cause of :1386's painted red); RU-305's grid-light frame in the strip tool and in WebKit; RU-277 (row 128's strip tool). H5's strips wait for the measure seat, as ordered, and do not block. An item that cannot be built after a real attempt is printed with its reason and does not block. Return measured=true when every other item is built and read. THE GUARD'S DISK RULE: when DISK-LOW is set, a new heavy run is refused, and adding work to a run already admitted is a way around that refusal; do not do it again. Wait in the foreground until ~/.claude/guard/DISK-LOW is gone, then run it as its own run. CORNERS ARE HELD: ORCH-LINES-11 item 8 (the owner's order of 2026-12-15 15:35) supersedes the full-capsule corner; build no new corner cell on a capsule, and print corner gates as held.",
-        "measure-12": "RESUMED (the orchestrator, 2026-12-19 12:34). Your earlier attempts of this measure were cut by usage limits (14:40 and 19:24 on 2026-12-16, and 13:18 on 2026-12-17), not by a finding, and the Mac has rebooted since. Read what they left first: MEASURE-12.md's part for this measure, your logs and the runs under measure/harness/m12m/ in the wi8 worktree, and the guard's log. Keep every reading that is complete and was taken on the tip you measure; take again only what is missing or was cut mid-run, and say in MEASURE-12.md which readings came from which attempt. Check the tip has not moved since your first reading before you trust one. A disk refusal (DISK-LOW, set below 40 GB free, cleared above 60) is a wait, not a stop. The kernel-zone refusal line is 20M; if guarded refuses for the zone, stop, record where you are, and report it."
-      }
-    },
-    "state": "done 2026-12-19 ~13:05: harness, source, measure (NOT READY) and verify (claim holds, four corrections); bl/dock/wi8 at d79caf8cc"
-  },
-  "bm-1-toggle.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-1-toggle.js",
-    "launched": "2026-12-15 17:07",
-    "runId": "wf_683280a0-9e9",
-    "taskId": "wkajhmeir",
-    "args": {},
-    "state": "closed 2026-12-16 ~03:59 after three rounds (each holds after fixes; the held press to its down target); lands with the dock-redesign minor by its close ruling (04:00)"
-  },
-  "bl-1215-owner95.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1215-owner95.js",
-    "launched": "2026-12-15 18:56",
-    "runId": "wf_d176b03e-fa2",
-    "taskId": "wl0ev2cw6",
-    "args": {},
-    "state": "closed 2026-12-16 ~00:46 after three rounds (8, 6, 4 blocking); the close ruling in VEHICLES.md section 7 binds the four items on their lanes (00:50)"
-  },
-  "bl-1131-mix-crash.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-mix-crash.js",
-    "launched": "2026-12-15 23:03",
-    "runId": "wf_1781df92-0ef",
-    "taskId": "wdnd6gplm",
-    "args": {},
-    "state": "closed 2026-12-16 ~03:44 after three rounds (none clean; the abort is WebKit build 2311 only, Playwright 1.61.x); docs-only row for 11.3.1; glass Playwright 1.61.1 -> 1.66 at the 11.4.0 landing (03:45)"
-  },
-  "bl-1131-o95-wcag.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-o95-wcag.js",
-    "launched": "2026-12-16 00:50",
-    "runId": "wf_368757ff-162",
-    "taskId": "wtjimp43a",
-    "args": {},
-    "state": "closed 2026-12-16 ~07:39 after three rounds (rounds 2-3 hold after fixes; the Reduce Motion press ink on destructive glass Buttons); lands in 11.3.1 by its close ruling (07:40)"
-  },
-  "bl-1140-o95-shape.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-shape.js",
-    "launched": "2026-12-16 01:30",
-    "runId": "wf_339bcd7e-8ba",
-    "taskId": "wfkxnwbak",
-    "args": {},
-    "state": "closed 2026-12-16 ~07:53 after three rounds (round 3 holds after fixes: the Select option row rule); Q2 default to choice 2 (fields bounded, stadium line); opaque switch tweens; lands in 11.4.0 by its close ruling (07:54)"
-  },
-  "bl-1140-o95-hint-strip.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-hint-strip.js",
-    "state": "closed 2026-12-16 ~09:58 after three rounds (round 3 holds after fixes: a strip with no layout gives no reading); lands in 11.4.0 by its close ruling (09:58)",
-    "launched": "2026-12-16 02:46",
-    "runId": "wf_3bbcd19e-ed6",
-    "taskId": "wcpls5pn5",
-    "args": {}
-  },
-  "bl-1140-o95-latch.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-latch.js",
-    "state": "closed 2026-12-16 ~09:35 after three rounds (3, 4, 2 blocking; trial.patch carries the last two: focus hold on focusout, pointer rule to pseudo-elements); lands in 11.4.0 by its close ruling (09:36)",
-    "launched": "2026-12-16 03:46",
-    "runId": "wf_c4dff4d1-413",
-    "taskId": "w63hcpjba",
-    "args": {}
-  },
-  "bl-1140-o95-glide.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-glide.js",
-    "state": "closed 2026-12-16 ~12:52 after three rounds (5, 2, 2): the glide start clamped to its write, getAnimations guarded; departures from VEHICLES accepted; lands in 11.4.0 by its close ruling (12:53)",
-    "launched": "2026-12-16 04:00",
-    "runId": "wf_14241f1c-39a",
-    "taskId": "w5z922jmt",
-    "args": {}
-  },
-  "bl-1131-landing.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-landing.js",
-    "launched": "2026-12-16 07:41",
-    "runId": "wf_80114b56-2ec",
-    "taskId": "wm7p8lxez",
-    "args": {},
-    "state": "closed clean 2026-12-16 ~13:23 in round 2; release/11.3.1 at 6d061ebb1 (15 commits on v11.3.0)",
-    "base": "release/11.3.1 @ ~/Programming/.glass-release-1131 (cut from v11.3.0 f4f316d1d, sparse)"
-  },
-  "glass-11.3.1-final.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.3.1-final.js",
-    "launched": "2026-12-16 13:24",
-    "runId": "wf_f8d259e6-8ea",
-    "taskId": "wy8m29qjc",
-    "args": {},
-    "state": "done 2026-12-16: 11.3.1 LIVE as latest (tag 2065e7717 on 6d061ebb1 at 14:07, release run 49880472050, deploy-demo attempt 2); master merge 0c96d3b98 not pushed; publish check clean"
-  },
-  "bl-1140-landing.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing.js",
-    "launched": "2026-12-16 13:24",
-    "runId": "wf_d5b80443-ae2",
-    "taskId": "wydek8cyr",
-    "args": {
-      "resume": {
-        "land1140-build-1": "RESUMED (the orchestrator, 2026-12-17 12:4x). Your earlier attempts of this round were cut by the 5-hour usage limit, at 14:39 and at 19:21 on 2026-12-16, not by a finding. Read your git log on release/11.4.0, this folder's LANDING.md and ROOT.md first; keep every commit and every complete reading, and continue from where they stop. The guard refuses heavy and browser runs while ~/.claude/guard/DISK-LOW is set (free disk was 54 GB at 12:41; it clears above 60 GB): wait in the foreground for the flag to clear, then run; a disk refusal is a wait, not a stop. The kernel-zone refusal line is 20M since 2026-12-17; if guarded refuses for the zone, stop, record where you are, and report it.",
-        "land1140-critic-1": "RESUMED (the orchestrator, 2026-12-19 12:34). An earlier attempt of this critic seat was cut by the 5-hour usage limit at 19:36 on 2026-12-17, not by a finding, and the Mac has rebooted since. If this folder's critique.md or a critic tree holds its partial work, read it first and keep what holds. A disk refusal (DISK-LOW) is a wait, not a stop; if guarded refuses for the kernel zone (20M), stop and report it."
-      }
-    },
-    "state": "closed 2026-12-19 ~17:25 after three rounds (each holds after fixes); release/11.4.0 at fc7dbd380 (48 commits on v11.3.1); one item to part 2",
-    "base": "release/11.4.0 @ ~/Programming/.glass-release-1140 cut from 6d061ebb1 (sparse)",
-    "note": "release/11.4.0 was cut at 6d061ebb1, the v11.3.1 commit itself, so no tag merge is needed"
-  },
-  "dock-rulings-12.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-12.js",
-    "launched": "2026-12-19 13:10",
-    "runId": "wf_c89a1c82-0a8",
-    "taskId": "w4muklvux",
-    "args": {},
-    "state": "done 2026-12-19 ~15:10: RULINGS-12 RU-323..RU-380 after two fold rounds; ORCH-LINES-12 answers its asks (15:14)"
-  },
-  "dock-q26-census.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-q26-census.js",
-    "launched": "2026-12-19 15:14",
-    "runId": "wf_794ac058-d86",
-    "taskId": "w8qg8j40v",
-    "args": {},
-    "state": "done 2026-12-19 ~16:07: three branches unused (about 90 lines), refutation upheld all three; question 26 sent to the owner (16:08)"
-  },
-  "dock-pass-13.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-13.js",
-    "launched": "2026-12-19 16:08",
-    "runId": "wf_af073211-19e",
-    "taskId": "w6k3fdj42",
-    "args": {
-      "resume": {
-        "harness-13": "RESUMED (the orchestrator, 2026-12-19 17:3x). Your first attempt built H4 (the five strips, now with the owner) and H5 (the three tools), read seven of H3's thirteen causes and some of H1's and H2's items, pushed bl/dock/wi8 to 65d394682 and wrote part H of MEASURE-13.md, then returned measured=false. Read part H, its two 'Not built in this session' lists and git log first; keep every reading and strip that stands, and build the rest now: the remaining H1 judges, the H2 cells and H3's six unread causes (RU-338's offset path among them), each with its plant in every engine its gate claims. Do not shoot H4's strips again. An item that cannot be built after a real attempt is printed with its reason and does not block. Return measured=true when every other item is built and read. A disk refusal (DISK-LOW, set at 37 GB on 2026-12-19 17:19; it clears above 60 GB) is a wait, not a stop: wait in the foreground, then run it as its own run."
-      }
-    },
-    "state": "done 2026-12-20 ~20:10: NOT READY (6,658 lines; G-16 112,804 B); verify-13 holds with ten refutations (no-GPU renderer in M, RU-240 long regression, B steps 33 px, WebKit plant legs unrun); bl/dock/wi8 at 1ac730457"
-  },
-  "bl-1140-landing-2.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-2.js",
-    "launched": "2026-12-19 17:26",
-    "runId": "wf_4c45fc94-c4f",
-    "taskId": "wyfyu9h5r",
-    "args": {
-      "resume": {
-        "land1140b-build-2": "RESUMED (the orchestrator, 2026-12-20 19:50). Your earlier attempt of this round was cut by the weekly usage limit, not by a finding; read your git log on release/11.4.0, this folder's LANDING.md and ROOT.md first and keep what holds. The disk flag is CLEAR now (63 GB free at 19:50; it was the cause of round 1's unread browser and build readings), so take every reading round 1 could not (critic-1's B1), with the bundle ratchet and the boot-graph ceiling each rebound in its own commit (B2). THE ORCHESTRATOR'S RULING ON B7: data-latch-live goes, and so does the keep-live path it served. A unit that is out takes no pointer (its own box and every descendant's, pseudo-elements included), with no exception and no new public name; a site that wants a unit always visible does not put v-latch on it. Drop the attribute, its getComputedStyle read and its README, CHANGELOG and MIGRATION lines, and say in the README in one sentence that a latched unit out of view takes no pointer. Cure B3 to B6 at their roots as critic-1 names them (B3 by critique-r1/critic-r1.patch or its equal), each with its witness in both engines."
-      }
-    },
-    "state": "closed 2026-12-21 ~01:53 after three rounds (r2 and r3 hold after fixes); release/11.4.0 at b8dbb0ef3 (105 commits on v11.3.1); three items and the whole reading to part 3",
-    "base": "release/11.4.0 @ fc7dbd380"
-  },
-  "dock-rulings-13.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-13.js",
-    "launched": "2026-12-20 20:12",
-    "runId": "wf_2137679e-86d",
-    "taskId": "wo89w1dy4",
-    "args": {},
-    "state": "done 2026-12-20 ~22:00: RULINGS-13 RU-381..RU-431 after two fold rounds; ORCH-LINES-13 answers its asks (22:06)"
-  },
-  "dock-pass-14.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-14.js",
-    "launched": "2026-12-20 22:06",
-    "runId": "wf_61b92e32-da9",
-    "taskId": "wt5gctrhm",
-    "args": {
-      "resume": {
-        "measure-14": "RESUMED (the orchestrator, after the Mac's reboot). Your first attempt measured the tip ae083394b through 883 queue items until the guard refused every run at the kernel zone's 20M line (2026-12-22 05:23). It returned measured=false only because the WebKit legs of the earlier passes' plants (queue items 3408 to 3599) were refused inside the plant runner and stayed unread. Read part M of MEASURE-14.md and your logs first. Keep every reading that is complete on ae083394b, check the tip has not moved, and read only those WebKit plant legs, now with the refusal code passed through to the queue. Readings banked across the reboot are void only where pmset shows a sleep inside them. Then complete part M's top line and return."
-      }
-    },
-    "state": "harness and source done (S1-S7, tip ae083394b); measure-14 returned measured=false 2026-12-22 06:03: guard refused all runs at zone 20M from 05:23; WebKit plant legs 3408-3599 unread; resume after reboot with args here (verify follows)"
-  },
-  "atlas-r12-answers.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/atlas-r12-answers.js",
-    "launched": "2026-12-20 22:49",
-    "runId": "wf_0189b167-830",
-    "taskId": "w5klatet9",
-    "args": {},
-    "state": "done 2026-12-21 ~00:20: both answers hold after corrections; sent to atlas 00:26"
-  },
-  "bl-1140-landing-3.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-3.js",
-    "launched": "2026-12-21 01:54",
-    "runId": "wf_1d5477f8-61c",
-    "taskId": "wg974gh4o",
-    "args": {},
-    "state": "closed clean 2026-12-21 ~08:00 in round 2; release/11.4.0 at cc6edbad5 (113 commits on v11.3.1)",
-    "base": "release/11.4.0 @ b8dbb0ef3"
-  },
-  "glass-11.4.0-final.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.4.0-final.js",
-    "launched": "2026-12-21 16:47 (second attempt)",
-    "runId": "wf_93cb29cc-f70",
-    "taskId": "wwjodt5ci",
-    "args": {},
-    "state": "attempt 2 stopped at publish 2026-12-21 ~17:45: npm E404, NPM_TOKEN secret (set 2026-09-17) expired 2026-12-16; tag v11.4.0 (4d2763569 on 380ec2b57) pushed; release.yml run 50916493122 failed at publish; owner sets a new NPM_TOKEN or a trusted publisher, then gh run rerun 50916493122 --failed (window to ~2027-01-20)"
-  },
-  "bl-1140-landing-4.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-4.js",
-    "launched": "2026-12-21 09:15",
-    "runId": "wf_e7a1aa18-ff8",
-    "taskId": "wzne7qtt4",
-    "args": {},
-    "state": "closed clean 2026-12-21 ~16:45 in round 2; release/11.4.0 at 380ec2b57 (121 commits on v11.3.1); the whole exit gate passes",
-    "base": "release/11.4.0 @ e107a8169"
-  },
-  "bl-1141-tests.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1141-tests.js",
-    "launched": "2026-12-21 13:12",
-    "runId": "wf_3d80fee7-53a",
-    "taskId": "w17c500xs",
-    "args": {},
-    "state": "closed 2026-12-21 ~23:15 after four rounds (none held: 2,5,2,2); four rows; round 4 items (rest read at every ownership end; CHANGELOG/SITES Tab wording) built at the 11.4.1 landing (23:16)"
-  },
-  "v1200-plan.js": {
-    "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/v1200-plan.js",
-    "launched": "2026-12-21 13:12",
-    "runId": "wf_07923678-373",
-    "taskId": "w2x6n0ou4",
-    "args": {},
-    "state": "done 2026-12-21 ~15:19: 153 rows, 28 lanes, three rounds (r3 holds after fixes; R3-B1/B2 carried into briefs); launch at 11.4.0 publish"
+ "bl-1112-surfaces.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-surfaces.js",
+  "runId": "wf_e4d71bd5-6e8",
+  "taskId": "w5a49ksgp",
+  "args": {
+   "resume": {
+    "surfaces-build-1": "WHERE THINGS STAND (orchestrator, 2026-12-03 13:08); this brief was written on Nov 29 and these lines override it where they differ. 11.1.2, 11.1.3 and 11.1.4 shipped without this lane (11.1.4, release/11.1.2 at 7d760cd54, is latest on npm). release/11.2.0 is at 8a6228b55: 11.2.0-rc.3 (d515ec44b) with 11.1.4 merged in, so phone, repin-leave (the overlay leave fix), dock-frames, specular and repin-ink have all landed there; it is not pushed yet, so read it in the worktree ~/Programming/.glass-release-1120 with git -C only. BASE: a git archive of release/11.2.0 as it stands when your round starts (read its git log first); rows here land in 11.2.0's rc.4 or a later candidate, or in 11.2.1; a fix that applies to release/11.1.2's head may also ride an 11.1.x patch, so say for each fix whether it does. ORDER: row 85 first (LF-38, design/../audit/INBOUND.md line 498): a modal inside nested shadow roots hides only what lies outside its content at each shadow level. Home Assistant's witness is tests/frontend/unit/r15/sheet_shadow.test.ts in ~/Programming/hassio-config at a2c896719 (branches apx/ui-title and apx/ui-sched; its F2 is a known failure that should turn green on the cure); read it there with git -C and git show only, never check out or edit Home Assistant's trees. With rows 68 and 203, take the reading Home Assistant is owed: its bottom detented opaque sheet at 390 in Playwright WebKit. Row 167 now also carries the ports lane's row 56 root (the detent recognizer takes pointer capture at pointerdown; design/ports-1112/ROOT.md row 56, with that critic's sheet-label cell as its RED). LANES BESIDE YOU on the same files: sheet-rows (design/sheet-rows/: G-HS-3, G-HF-SCROLL-1, the detented sheet's whole slide on close) and phone-register (design/phone-register/cure.patch, the sheet's header row and the page hold), both on SheetContent.vue, sheet/styles.css and detents/use.ts; read their patches as they stand and name every shared hunk (git apply --check both orders). Ports' 'three sheet commits' in the brief are stale: take its patches as they stand in design/ports-1112/. Give each of your trees' dev servers its own Vite cacheDir (driver/private-vite-cache/). The kernel zone is near 14.3M and rising about 1.2M an hour; the guard refuses runs at 16M, and a reboot may stop this round: write your records as you go so a resumed seat can continue from them. Machine law added 2026-12-03 (at 01:55 a lane script's skipped cd let its git checkout -- . reset every lane's uncommitted tracked records in the main checkout): run every multi-line script in bash under set -euo pipefail (a script file or bash -c), never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root (git -C <path> rev-parse --show-toplevel prints <path>); never a bare git after a cd.",
+    "surfaces-critic-1": "The build seat's brief was brought up to date at 13:08 (orchestrator): base release/11.2.0 as it stands (8a6228b55 at launch: rc.3 with 11.1.4 merged in), row 85 first with Home Assistant's sheet_shadow witness (hassio-config a2c896719, read only), row 167 carrying the ports lane's row 56 root, and every shared hunk with the sheet-rows and phone-register lanes named. Hold it to each. Machine law added 2026-12-03: run every multi-line script in bash under set -euo pipefail, never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root; never a bare git after a cd.",
+    "surfaces-build-2": "ORCHESTRATOR, 2026-12-04 04:00. Four things change this round beside critic 1's five items:\n(1) Ruling on row 203 against MB-08: row 203's spring back wins. A release toward the edge the host refuses springs back to its rung at once; a host that answers yes later closes the sheet from its rung. No close request that can answer \"later\" is added. The sheet-rows lane's round 3 (running beside you) drops MB-08's hold where the finger left it and its two holding tests; cut row 203 so it lands with MB-08 in either order, or name the order, coordinating through both LANDING files.\n(2) The release head moved: release/11.2.0 now holds, beside rc.3, the 11.1.4 merge and ports' 14 rows, dock-rail's GM-4b and GM-8, the slider's 152, 148 and 150, phone-register's three rows (G-HS-2, G-HF-SCROLL-2 with useRootScrollLock, the touch captions) and sheet-rows' G-HS-3 and G-HF-SCROLL-1. MB-08 is not landed. Read the head's git log first and re-cut every row over it; keep an over cut only where MB-08 still needs one.\n(3) Home Assistant's live check of its round 15 (built on 11.1.3), for row 85, sent 2026-12-04: while a sheet is open, <home-assistant> and action-handler carry aria-hidden=\"true\", and the sheet sits inside <home-assistant> (glass-home, hui-grid-section, hui-sections-view, hui-root, ha-panel-lovelace, home-assistant-main, home-assistant), so the open sheet drops out of the accessibility tree: getByRole('dialog') finds 0 (2 with includeHidden), its \"Home\" heading is not found, its ariaSnapshot is empty, and the aria-hidden helper logs \"aria-hidden div in not contained inside body. Doing nothing\" on every open. After the house sheet's third open and close in one page, <home-assistant> keeps aria-hidden=\"true\" with no data-aria-hidden marker until a reload (Chromium and WebKit, 390 and 1440, light and dark). WebKit only: Escape-closing a room sheet leaves focus on <body> at about 36 ms, not on its opener (.opens-go, still in the page); the house sheet returns focus. Evidence: ~/Programming/hassio-config/docs/restart/apotheosis/safety/witness/UI-TITLE-CHECK/l15-2/probe/ (ax-chromium-390-light.json, where-chromium-390-light.json), uncommitted: read with cat only, never edit, check out or commit in Home Assistant's trees. Make row 85's witness Home Assistant's real nesting (the sheet inside the hidden host chain, with critic 1's live-region cell beside it), turn its third-close case into a cell, and read the WebKit focus return: cure it here if the fault is glass's, or name it for Home Assistant in SITES if it is theirs.\n(4) Row 64c waits on LF-9 as critic 1 says: route it with LF-9, and read LF-9 if the round has time."
+   }
+  },
+  "state": "done 2026-12-04 10:19 (round 4 holds after fixes; nine rows landed with the critic additions; 64c with LF-9, LF-2 the owner)"
+ },
+ "bl-1112-blob.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-blob.js",
+  "runId": "wf_14573378-b01",
+  "taskId": "wnh5c5bcq",
+  "args": {
+   "resume": {
+    "blob-build-1": "WHERE THINGS STAND (orchestrator, 2026-12-03 13:34); this brief was written on Nov 29 and these lines override it where they differ. 11.1.2 to 11.1.4 shipped without this lane (11.1.4, release/11.1.2 at 7d760cd54, is latest on npm). release/11.2.0 is at 88bb811f3 and pushed (CI green): 11.2.0-rc.3 with 11.1.4 merged in, the ports lane's 14 rows and a demo fix; rc.4 is being assembled there. BASE: a git archive of release/11.2.0 as it stands when your round starts (read its git log first; read it in the worktree ~/Programming/.glass-release-1120 with git -C, git log, git show and git archive only). Rows that are fixes and ready in time land in 11.2.0's rc.4 or a later candidate, the rest in 11.2.1; a fix that also applies to release/11.1.2's head may ride an 11.1.x patch, so say for each fix whether it does. ORDER: row 121's reading first (the Blob at rest at 1440, Chromium on the GPU lane and Playwright WebKit, glass's defaults and colour's hero values, fission amplitude 0.8 and morphT 0.3; name the jitter's source), written to ROOT.md and to BM-15's file as the brief says, since BM-15 waits on it; then rows 122 to 127 and 209 at their roots, and row 212 as a reading. Frame timings need the GPU lane (default headless Chromium paints on SwiftShader): run those with full Chrome for Testing and cite that need in the file, one browser per run, closed in a finally. No other running lane touches the Blob or its canvas lifecycle; the dock-rail, sheet-rows, slider and surfaces lanes are live on dock, sheet and slider files, so name any file you share with them. Give each of your trees' dev servers its own Vite cacheDir (driver/private-vite-cache/). The kernel zone is near 14.6M and rising about 1.3M an hour; the guard refuses runs at 16M and a reboot may stop this round: write your records as you go so a resumed seat can continue from them. Machine law added 2026-12-03 (at 01:55 a lane script's skipped cd let its git checkout -- . reset every lane's uncommitted tracked records in the main checkout): run every multi-line script in bash under set -euo pipefail (a script file or bash -c), never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root (git -C <path> rev-parse --show-toplevel prints <path>); never a bare git after a cd.",
+    "blob-critic-1": "The build seat's brief was brought up to date at 13:34 (orchestrator): base release/11.2.0 as it stands (88bb811f3 at launch), row 121's reading first for BM-15, frame timings on the GPU lane, each fix marked for rc.4, 11.2.1 or an 11.1.x patch. Hold it to each. Machine law added 2026-12-03: run every multi-line script in bash under set -euo pipefail, never as a chain in the Bash tool's zsh; give every git command -C and an absolute path you have checked is that tree's own root; never a bare git after a cd."
+   }
+  },
+  "state": "done 2026-12-04 05:40 (round 3 holds after fixes; round 4 follows)"
+ },
+ "bl-1120-dock-rail-r7.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r7.js",
+  "runId": "wf_2d654806-0e5",
+  "taskId": "wzdn4e9cc",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 06:05 (round 8 holds after fixes, GM-12 blocked; GM-5 landed; round 9 follows)"
+ },
+ "bl-1112-slider-r4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-slider-r4.js",
+  "runId": "wf_3f7223e8-1ff",
+  "taskId": "w6cjxw6ck",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 06:00 (round 5 holds after fixes, one blocking item; round 6 follows)"
+ },
+ "bl-1120-sheet-rows-r3.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r3.js",
+  "runId": "wf_8f0512a9-cae",
+  "taskId": "wzymm45te",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 08:45 (round 4 does not hold: a landed close leaves its scrim fade; round 5 follows)"
+ },
+ "bl-1112-blob-r4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-blob-r4.js",
+  "runId": "wf_771a3c7b-ac8",
+  "taskId": "wrih17jtm",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 08:15 (round 5 clean; 209, 124, 127c, 127a and 127d test landed)"
+ },
+ "bl-1112-slider-r6.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1112-slider-r6.js",
+  "runId": "wf_bc68c82b-38b",
+  "taskId": "wvt0a02up",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 07:58 (round 6 holds, nothing blocking; 149, 219 and M-15 landed)"
+ },
+ "bl-1120-dock-rail-r9.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r9.js",
+  "runId": "wf_6a2ff87a-991",
+  "taskId": "wd77jlr02",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 09:05 (round 10 does not hold: the hand-off writes over a site seek; scope ruling, round 11 follows)"
+ },
+ "bl-1120-sheet-rows-r5.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r5.js",
+  "runId": "wf_1b106ab0-2e3",
+  "taskId": "w3jub8x3t",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 10:15 (round 5 holds, nothing blocking; one should-fix)"
+ },
+ "bl-1120-dock-rail-r11.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r11.js",
+  "runId": "wf_ffb64325-831",
+  "taskId": "wckl8e799",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 10:24: round 11 holds after fixes, nothing blocking; S1 taken into round 13"
+ },
+ "bl-1120-capsule-slot.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-capsule-slot.js",
+  "runId": "wf_975d0deb-ffc",
+  "taskId": "wvayhf04u",
+  "args": {
+   "resume": {}
+  },
+  "resumed": "2026-12-04 12:21 as task wpq1i2978 (critic-2 failed on the login expiry)",
+  "state": "done 2026-12-04 15:21: three rounds; round 3 holds after fixes with two blocking items (the static veil, which is GM-12's, and the tracker's step 3); round 4 re-cuts over GM-12's final fade"
+ },
+ "bl-1120-sheet-rows-r7.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r7.js",
+  "runId": "wf_1fdf93a4-e78",
+  "taskId": "wsbegnkwg",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 12:45: round 7 holds after fixes, nothing blocking; S1 (respect a cancelled contextmenu or dragstart) taken in round 9"
+ },
+ "bl-1120-dock-rail-r13.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r13.js",
+  "runId": "wf_6c03b5bb-14e",
+  "taskId": "wq9q176g0",
+  "args": {
+   "resume": {}
+  },
+  "resumed": "2026-12-04 15:22 as task wvquehs11 (stopped by the orchestrator to add B3, the static veil, to build 14)",
+  "state": "done 2026-12-04 17:07: round 14 does not hold (B1 display: contents seats get no fade; B2 WebKit drops a site's filter transition to 0 at the fade's end); round 15 takes the critic's alt-faces"
+ },
+ "bl-1120-slider-press.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-slider-press.js",
+  "runId": "wf_9a8fcf33-968",
+  "taskId": "w4bulspj7",
+  "args": {
+   "resume": {}
+  },
+  "resumed": "2026-12-04 14:46 as task wll6qbknd (build 1 stopped at 13:51 on a usage limit)",
+  "state": "done 2026-12-04 17:52: round 2 holds after fixes with two blocking items in the thumb layer (a clear image on every thumb at rest; a translucent thumb steps 2.6 times the fill); round 3 follows"
+ },
+ "totality-audit-2026-12-04.js": {
+  "scriptPath": "/Users/mkbabb/.claude/projects/-Users-mkbabb-Programming-glass-ui/f7246310-06bc-4dbe-ba5d-5b9bbe793e21/workflows/scripts/totality-audit-2026-12-04-wf_1a745893-1d8.js",
+  "repoCopy": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/totality-audit-2026-12-04.js",
+  "runId": "wf_1a745893-1d8",
+  "taskId": "wi93wp2er",
+  "args": {
+   "now": "2026-12-04 12:24"
+  },
+  "state": "done 2026-12-04 16:04: TOTALITY.md written; two critic rounds, neither converged (round 2: 9 missed, 11 wrong, taken in the second revision, not re-read)"
+ },
+ "bl-1120-sheet-rows-r9.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-sheet-rows-r9.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_52bc6987-897",
+  "taskId": "w8kny8yh8",
+  "state": "done 2026-12-04 14:42: round 9 holds after fixes, nothing blocking; MB-08 is 5d200f87 on b172fbfed; lands in rc.5"
+ },
+ "bl-1120-capsule-slot-r4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-capsule-slot-r4.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_32978566-f5c",
+  "taskId": "wm8ny79x0",
+  "state": "done 2026-12-05 01:45: round 4 clean; M-26 744e3df2 landed on release/11.2.0 as a3201a55f"
+ },
+ "bl-1120-atlas-minor-r9.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-atlas-minor-r9.js",
+  "runId": "wf_5fce86c8-4f5",
+  "taskId": "w3o88vdy7",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 18:20: clean in its second round; M-5, M-4 and M-11-dialog ready for rc.5 after MB-08"
+ },
+ "bl-1204-placement.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-placement.js",
+  "runId": "wf_9787dde2-02a",
+  "taskId": "wgai8sbdm",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 17:23: 282 keys placed (246 booked, 29 retired, 3 closed, 2 written, 1 drafted, 1 ruled); critic 2 holds after fixes with one item (owner note item 1), taken by the records seat"
+ },
+ "bl-1120-dock-rail-r15.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r15.js",
+  "runId": "wf_d0613766-a84",
+  "taskId": "woxvq821j",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 19:47: round 15 held after fixes (one WebKit block, cured in 16); round 16 does not hold (a site's inline filter and the root's own shadow are lost through the fade); round 17 queued with the critic's read cure"
+ },
+ "bl-1204-records.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-records.js",
+  "runId": "wf_a4514b18-e09",
+  "taskId": "wahmco6b4",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 18:55: two rounds; critic 2 holds after fixes, its one item (the atlas letter's DataTable line) corrected by the orchestrator in RECORD.md section 10"
+ },
+ "bl-1120-slider-press-r3.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-slider-press-r3.js",
+  "runId": "wf_bce5e991-870",
+  "taskId": "wcyukg2ki",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 21:10: round 3 clean; cure.patch 48276b44 on b172fbfed; rc4-release seat launched"
+ },
+ "bm-b22-design.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/driver/bm-b22-design.js",
+  "runId": "wf_f0651b37-4eb",
+  "taskId": "wyfcpuhb6",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-04 20:43: four designs ready for the owner after the Fable review's in-place fixes; OWNER.md holds his four questions"
+ },
+ "bl-1120-dock-linger.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_193a8e0c-75e",
+  "taskId": "wwvd20vr5",
+  "state": "done 2026-12-05 01:55: two rounds, holds after fixes (B3 a dock that never folds after a mouse closes its overlay, B4 the atlas rail note); round 3 launched"
+ },
+ "bl-1204-atlas-relay.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-atlas-relay.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_5506397d-2dd",
+  "taskId": "wcb0z7ag1",
+  "state": "done 2026-12-05 00:50: two rounds; G-2 is MB-08's; G-1 does not hold and moves to 11.2.1 (ruled); every row booked; atlas answered"
+ },
+ "bl-1120-dock-rail-r17.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-rail-r17.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_8f0fb4a6-1c7",
+  "taskId": "wp5s1kylv",
+  "state": "done 2026-12-04 21:40: holds after fixes; F1 (a Vue-given box-shadow shows twice during the fade) is a record item, ruled a residual for 11.2.1; GM-12 d9774934 lands in rc.5"
+ },
+ "bl-1204-dock-press.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-dock-press.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_904b85f5-59d",
+  "taskId": "wta2d61nn",
+  "state": "done 2026-12-05 01:58: holds after fixes (two prose and record items); press-1120 bb4a4d2b landed as 90cb12268, pushed"
+ },
+ "rc4-release-resume": {
+  "kind": "agent",
+  "launched": "2026-12-04 21:30",
+  "note": "lands slider-press 48276b44, rebinds the ratchet, reruns what the change reaches, A-B-A, tags v11.2.0-rc.4 and publishes under next",
+  "state": "done 2026-12-04 23:09: 11.2.0-rc.4 published under next (run 47476568340, tag v11.2.0-rc.4 on 7985347cf)"
+ },
+ "bl-1204-menu-shadow.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1204-menu-shadow.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_5f1f0d5c-5c1",
+  "taskId": "wh8invp5d",
+  "state": "done 2026-12-05 03:43: round 2 holds with nothing blocking; b8400c52 landed as 544f552aa, pushed"
+ },
+ "bl-1205-run-mark.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1205-run-mark.js",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_30013262-c34",
+  "taskId": "w330xrc1c",
+  "state": "done 2026-12-05 04:33: round 2 holds after fixes (the wrapper advice, corrected by the orchestrator); R68-1 e99a0faa and GR-1 9f4c92d5 landed as bd36094db and 3c9481d29, pushed"
+ },
+ "bl-1120-dock-linger-r3.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r3.js",
+  "runId": "wf_63ff4f46-662",
+  "taskId": "wtzball7i",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-05 03:55: holds after fixes on B5 (a Select's ringed focus after a pick holds the dock) and B6 (the dock folds under its own open menu at the default offset); round 4, the last, takes the critic's witnessed cures"
+ },
+ "rc5-land-1": {
+  "kind": "script",
+  "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-1.sh",
+  "state": "done 2026-12-05 01:53: six rows landed 6c1f96f17..76414be25, pushed"
+ },
+ "rc5-land-2": {
+  "kind": "script",
+  "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-2.sh",
+  "state": "done 2026-12-05 02:05: the touch-press row landed as 90cb12268, pushed"
+ },
+ "bm-13-field.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BM/driver/bm-13-field.js",
+  "launched": "2026-12-05 02:06",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_a687947a-972",
+  "taskId": "w39fvit9k",
+  "resumed": "2026-12-05 23:27 as task wttqy3zxz (after the reboot)",
+  "state": "done 2026-12-06 00:17: round 3 clean; cure.patch f6ac98ca ready for 11.4.0 once master takes 11.2.0 (the landing rebinds the ratchet)"
+ },
+ "rc5-land-3": {
+  "kind": "script",
+  "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-3.sh",
+  "state": "done 2026-12-05 03:46: the shadow-root menu row landed as 544f552aa, pushed"
+ },
+ "bl-1200-census.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-census.js",
+  "launched": "2026-12-05 03:47",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_5f86549b-74a",
+  "taskId": "w6lt5bxow",
+  "state": "done 2026-12-05 04:42: round 1 does not hold (seven items: Z-12, Z-20/21 and RULINGS-6 uncensused; HandMark and the FourierField maths rows wrong; asChild against Z-22; four keeps on consumer dependence alone); a round 2 after the reboot"
+ },
+ "bl-1120-dock-linger-r4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r4.js",
+  "runId": "wf_890d3ea7-727",
+  "taskId": "wt28aq2m9",
+  "args": {
+   "resume": {}
+  },
+  "resumed": "2026-12-05 23:27 as task wumlk8ddv (after the reboot)",
+  "state": "done 2026-12-06 00:15: holds after fixes; B7 (a bare modifier key holds the dock, code) and B8 (records; a leave across a hint never folds); round 5 narrow and final"
+ },
+ "rc5-land-4": {
+  "kind": "script",
+  "script": "/Users/mkbabb/.dev-logs/glass-1120/rc5-land-4.sh",
+  "state": "done 2026-12-05 04:38: R68-1 and GR-1 landed, pushed"
+ },
+ "rc5-release": {
+  "kind": "agent",
+  "launched": "2026-12-05 23:27",
+  "note": "cuts and publishes 11.2.0-rc.5 from 3c9481d29 (ten rows past rc.4), without the dwell fold",
+  "state": "done 2026-12-06 00:29: 11.2.0-rc.5 published under next (run 47612668733, tag v11.2.0-rc.5 on 24cb192d1)"
+ },
+ "bl-1200-census-r2.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-census-r2.js",
+  "launched": "2026-12-05 23:27",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 01:22: rounds 2 and 3; round 3's critic leaves two record corrections (--dock-plate-border-width stays public; R-339's count), appended to CENSUS.md for the 12.0.0 lanes"
+ },
+ "bl-1120-dock-linger-r5.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r5.js",
+  "launched": "2026-12-06 00:16",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 01:22: holds after fixes, one item (B9: a hint opened by a returned focus holds the dock; one-token read cure)"
+ },
+ "bl-1121-reduced.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-reduced.js",
+  "launched": "2026-12-06 00:20",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 04:55: three rounds; rows 01-06 and 08-13 hold as code; row 07 (the reduced view-transition name strip) has one item"
+ },
+ "bl-1121-menus.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-menus.js",
+  "args": {
+   "resume": {}
+  },
+  "launched": "2026-12-06 01:16",
+  "runId": "wf_3efb905d-18a",
+  "taskId": "wbkrf5h14",
+  "state": "done 2026-12-06 05:58: three rounds; every ready row holds but 190 (the firm plate), which goes to 11.3.0 for the owner's look"
+ },
+ "bl-1121-sheets.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-sheets.js",
+  "launched": "2026-12-06 01:25",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_579a2a9b-457",
+  "state": "done 2026-12-06 05:07: three rounds; the wheel, armed-press and motion-off scrim rows ready for 11.2.1 (cure-without-d15.patch f310ee71); the hand-over held by D15 and three items, parked"
+ },
+ "bl-1120-dock-linger-r6.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r6.js",
+  "launched": "2026-12-06 01:40",
+  "runId": "wf_f15da270-52f",
+  "taskId": "w9egsk9ws",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 03:25: does not hold (B10 a key after a mouse focus holds; B11 the hand-off focus reopens a persistent-face dock)"
+ },
+ "bl-1120-dock-linger-r7.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-dock-linger-r7.js",
+  "launched": "2026-12-06 03:28",
+  "runId": "wf_a2a0ac78-b1e",
+  "taskId": "w1ozwgs6c",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 05:01: does not hold (B12: an Escape-closed overlay's returned focus holds the dock); the fold moves to 11.2.1"
+ },
+ "bl-1121-controls.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-controls.js",
+  "launched": "2026-12-06 04:50",
+  "runId": "wf_2ef21e81-40e",
+  "taskId": "wh6qq8hnf",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 09:08: three rounds; holds after fixes; 22 rows land in 11.2.1, row 0010 with the critic's three-line rebase fix"
+ },
+ "bl-1121-surfaces.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-surfaces.js",
+  "launched": "2026-12-06 04:50",
+  "runId": "wf_67a9a2db-352",
+  "taskId": "wp0i8izhc",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 08:08: three rounds; rows 1-10 land in 11.2.1; row 225 to the next surfaces round; five owner questions"
+ },
+ "bl-1121-reduced-r4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-reduced-r4.js",
+  "launched": "2026-12-06 04:57",
+  "runId": "wf_c43c5bf0-795",
+  "taskId": "wuv0w7cr9",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 07:13: rows 01-06 and 08-13 land in 11.2.1; row 07 (the reduced page fade) goes to the owner as a trade"
+ },
+ "bl-1120-close.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1120-close.js",
+  "launched": "2026-12-06 05:03",
+  "runId": "wf_347e62ee-78b",
+  "taskId": "wpxrp9g8g",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 22:50: round 2 holds after one fix (B1, an 11.2.1 note for menus-1121's re-cut)"
+ },
+ "bl-1121-dock-linger-r8.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-dock-linger-r8.js",
+  "args": {
+   "resume": {}
+  },
+  "launched": "2026-12-06 05:10",
+  "runId": "wf_c092cdb3-028",
+  "taskId": "wpjgyqx3v",
+  "state": "done 2026-12-06 06:34: holds after fixes (N27-N29 at landing); ready for 11.2.1"
+ },
+ "bl-1121-demo.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-demo.js",
+  "launched": "2026-12-06 06:00",
+  "runId": "wf_8b388fa3-b8f",
+  "taskId": "wwc1t9a7f",
+  "args": {
+   "resume": {}
+  },
+  "state": "done 2026-12-06 08:29: two rounds; four rows land in 11.2.1 (R2-1's two sentences at landing); N12 the 11.2.1 stack's eager bytes over the boot-graph ceiling"
+ },
+ "bl-1121-dock.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-dock.js",
+  "launched": "2026-12-06 06:35",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_e78621ec-328",
+  "taskId": "wp1prsrmq",
+  "state": "done 2026-12-07 03:41: four rounds; round 4 holds after fixes (B1 row 04, landed narrowed or held to 11.3.0); lands with the fission and rings"
+ },
+ "bl-1121-rings.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-rings.js",
+  "launched": "2026-12-06 07:14",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_f3fee5bf-779",
+  "taskId": "wytsd7zqv",
+  "state": "closed ~10:00 after five rounds (round 5 holds after fixes); lands in the landing part 3"
+ },
+ "dock-pass-10.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-10.js",
+  "launched": "2026-12-06 08:11",
+  "runId": "wf_9e2fef20-1af",
+  "taskId": "witiin1y6",
+  "args": {
+   "resume": {
+    "harness-10": "RESUME (orchestrator, 2026-12-07 06:14): your previous attempt stopped at 06:04:27 on the guard's disk refusal (39 GB free). The flag cleared at 06:14:27 (61 GB free) after the orchestrator deleted banked lane trees. H1 to H10 are built and pushed (H8 1cc0c95c6, H9 1ccc6306b, H10 c201c17f2), and part H of MEASURE-10.md is written. The one item left unread is H9's WebKit read of touchname (RU-158). Read it under guarded --exclusive webkit, add its reading to part H, push, and return measured=true. If the guard refuses again, stop as before.",
+    "measure-10": "RESUME (orchestrator, 2026-12-07 19:55): your previous attempt stopped at 19:34:47 on the guard's disk refusal (31 GB free against its 40 GB line). It had read 13 of 53 plants in Chromium and left 91 queue items unread in harness/m10m/q/run1. The flag cleared at 19:54:37, at 73 GB free. Read part M of MEASURE-10.md, your tenth OWNER-READ section and your logs first, and keep every reading that stands. Remove STOP. Rebuild dist-m10 from the same tip, fd6dc77cc, and check that the tree's src equals it with nothing planted. Then read the 91 items and the remaining plants under the guard as before. Do not merge v11.2.1, dock-linger or dock-1112; that merge belongs to the 11.3.0 build seat, and this measure reads fd6dc77cc. Update part M and the tenth OWNER-READ section in place, keeping the stop as history, and push the logs. Return measured=true when every cell is read. If the guard refuses again, stop as before. The superseded spool and batch files may stay; list them in part M."
+   }
+  },
+  "state": "closed 2026-12-08 ~04:11: measure complete, NOT READY (code lines 5,771 vs 4,741; G-16 +2,478 B; names 80; gates without biting plants; WebKit probe rows void); verify-10: the NOT READY claim holds, ten claims refuted"
+ },
+ "bl-m1-api.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-m1-api.js",
+  "launched": "2026-12-06 08:30",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_c8ad8a56-df0",
+  "taskId": "wk6maqamt",
+  "state": "closed ~21:00 after four rounds (round 4 does not hold on two items its own cures added: the muted-ink carriers at transparent in dark; the DEV warning dropped from dist); rows go to the 11.3.0 landing by its close ruling (21:01)"
+ },
+ "bl-1130-t17.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-t17.js",
+  "launched": "2026-12-06 09:09",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_30384686-180",
+  "taskId": "wf079jli1",
+  "state": "closed 2026-12-08 ~04:25 after three rounds (round 3 does not hold on one item: Constellation's behaviour watch acts on identity); rows go to the 11.3.0 landing by its close ruling (04:26)"
+ },
+ "bl-1206-capsule-fission.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1206-capsule-fission.js",
+  "launched": "2026-12-06 21:39",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_bcb9cedc-c44",
+  "taskId": "wfwfcgicl",
+  "state": "closed 04:33 (round 2 holds after fixes)"
+ },
+ "glass-11.2.0-final.js": {
+  "scriptPath": "/Users/mkbabb/.claude/projects/-Users-mkbabb-Programming-glass-ui/f7246310-06bc-4dbe-ba5d-5b9bbe793e21/workflows/scripts/glass-11-2-0-final-wf_7c492908-deb.js",
+  "repoCopy": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.0-final.js",
+  "launched": "2026-12-06 22:52",
+  "runId": "wf_7c492908-deb",
+  "taskId": "wxbwyp6nu",
+  "state": "done 2026-12-07 00:02: 11.2.0 published as latest (release run 47751750698, tag v11.2.0 at 8c931641b); master merge a3e3a91ea (not pushed); publish check clean"
+ },
+ "bl-1121-landing.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing.js",
+  "launched": "2026-12-07 00:05",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_2ca1f578-23d",
+  "taskId": "wutekyxu9",
+  "state": "done 2026-12-07 03:10: round 1 holds after two record fixes; release/11.2.1 at ac9de04cd (72 commits on v11.2.0), not pushed"
+ },
+ "bl-1121-sci70.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-sci70.js",
+  "launched": "2026-12-07 03:42",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_9849efe0-b9d",
+  "taskId": "wk8dnocyh",
+  "state": "closed ~05:58 (round 1 holds after fixes; lands in the landing part 3)"
+ },
+ "bl-1121-landing-2.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing-2.js",
+  "launched": "2026-12-07 04:37",
+  "runId": "wf_1aa3c435-299",
+  "taskId": "wlp0n6md5",
+  "state": "closed ~10:10 after three rounds (round 3 holds after fixes; its race-mark cure lands first in part 3)"
+ },
+ "bl-1121-chip-flood.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-chip-flood.js",
+  "launched": "2026-12-07 05:59",
+  "runId": "wf_8e22db2c-14f",
+  "taskId": "wk6pz4rhm",
+  "state": "closed ~10:16 after three rounds (round 3 holds after fixes); lands in the landing part 3 after rings",
+  "args": {
+   "resume": {},
+   "more": {
+    "2": "(see PAUSE-2026-12-05-zone.md, 08:31)"
+   }
   }
+ },
+ "bl-1121-landing-3.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-landing-3.js",
+  "launched": "2026-12-07 10:17",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_3f411a2a-1d3",
+  "taskId": "w8s3tpxiy",
+  "state": "closed ~13:29 after three rounds (round 3 holds after fixes; its B1 fixed in the letters at the close); release/11.2.1 at 72e05af35"
+ },
+ "bl-1121-run-centre.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1121-run-centre.js",
+  "launched": "2026-12-07 11:45",
+  "args": {
+   "resume": {}
+  },
+  "runId": "wf_48b136e2-f54",
+  "taskId": "wx111fqc9",
+  "state": "closed ~20:55 after four rounds (round 4 holds after fixes: a press held while the run glides; two record lines); lands in 11.2.2 by its close ruling (20:58)"
+ },
+ "glass-11.2.1-final.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.1-final.js",
+  "launched": "2026-12-07 13:32",
+  "runId": "wf_8772e377-651",
+  "taskId": "wgbm87hut",
+  "state": "closed ~17:38: 11.2.1 PUBLISHED as latest (tag v11.2.1 483db65a9 on fd26daf23, release run 47932987382, provenance); merged into local master d53270d89; publish check clean"
+ },
+ "bl-1122-landing.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1122-landing.js",
+  "launched": "2026-12-07 20:58",
+  "runId": "wf_9afbe828-dce",
+  "taskId": "whhxya04l",
+  "args": {
+   "resume": {
+    "land1122-build-1": "(the end-rule resume line; see PAUSE-2026-12-05-zone.md, 23:03)"
+   }
+  },
+  "state": "closed 2026-12-08 ~06:15 after two rounds (round 2 clean); release/11.2.2 at 6f79d9e95"
+ },
+ "dock-rulings-10.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-10.js",
+  "launched": "2026-12-08 04:16",
+  "runId": "wf_f86653a4-2f3",
+  "taskId": "wlmob7eun",
+  "args": {},
+  "state": "closed 2026-12-08 ~06:40: RU-189 to RU-253 (43 objections folded, 16 gaps ruled); ORCH-LINES-10 written 06:44; the eleventh pass waits for v11.2.2's tag"
+ },
+ "glass-11.2.2-final.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.2.2-final.js",
+  "launched": "2026-12-08 06:19",
+  "runId": "wf_f5c98d51-6d9",
+  "taskId": "wbjbt4s87",
+  "args": {},
+  "state": "closed ~07:20: 11.2.2 PUBLISHED as latest (tag v11.2.2 ce8a5004a on 3dcbcec54, release run 48055912184, provenance); merged into local master dba0f7719; publish check clean"
+ },
+ "bl-1130-landing.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-landing.js",
+  "launched": "2026-12-08 07:23",
+  "runId": "wf_b3ed6ec5-133",
+  "taskId": "wnxlw0rww",
+  "args": {
+   "resume": {
+    "land1130-build-1": "(resumed after the 07:40 usage limit; see PAUSE-2026-12-05-zone.md, 09:31)"
+   }
+  },
+  "state": "closed 2026-12-09 ~01:07 after five rounds (round 5 holds after fixes, no blocking item); release/11.3.0 at 14698ffe7"
+ },
+ "dock-pass-11.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-11.js",
+  "launched": "2026-12-08 07:26",
+  "runId": "wf_38265e7d-d68",
+  "taskId": "w9q3mvd79",
+  "args": {
+   "resume": {
+    "harness-11": "(unchanged)",
+    "measure-11": "(resumed 01:10: a disk refusal is a wait; see PAUSE-2026-12-05-zone.md)"
+   }
+  },
+  "state": "closed 2026-12-15 ~14:59: measure complete (tip 51be9b238, branch 56e443d95; pack .cache/glass-ui-dock11.tgz), NOT READY (6,548 code lines, G-16 111,736 B, names 79); verify-11 holds NOT READY, 13 claims refuted"
+ },
+ "bl-1130-edge493.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1130-edge493.js",
+  "launched": "2026-12-08 11:58",
+  "runId": "wf_9c6f9345-40f",
+  "taskId": "wzkgpnc56",
+  "args": {},
+  "state": "closed ~13:25 after two rounds (round 2 clean): spec stale (d853acd8d, atlas G1/1); the restated spec and a CHANGELOG line land in the 11.3.0 release; the single-knob fallback goes to the redesign (ORCH-LINES-10 item 15)"
+ },
+ "glass-11.3.0-final.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.3.0-final.js",
+  "launched": "2026-12-09 01:10",
+  "runId": "wf_fdd810c0-9f8",
+  "taskId": "wi2175wt6",
+  "args": {},
+  "state": "closed ~02:25: 11.3.0 PUBLISHED as latest (tag v11.3.0 831c5228c on f4f316d1d, release run 48250223116, provenance; precepts af883ee pushed first); merged into local master 3afd38c5b; publish check clean"
+ },
+ "bm-3-steps.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-3-steps.js",
+  "launched": "2026-12-09 11:28",
+  "runId": "wf_00e3b232-435",
+  "taskId": "w8clqc6hv",
+  "args": {},
+  "state": "closed 2026-12-15 (round 3 holds after fixes, two settle-player items); lands in 11.4.0 by its close ruling (22:53)"
+ },
+ "bm-5-slider.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-5-slider.js",
+  "launched": "2026-12-09 11:28",
+  "runId": "wf_046fc070-422",
+  "taskId": "wm1ab0p0h",
+  "args": {},
+  "state": "closed 2026-12-16 ~01:28 after four rounds (round 4 holds after fixes: three stale texts, the readout wider than its slider); lands in 11.4.0 by its close ruling (01:29)"
+ },
+ "bm-6-presentations.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-6-presentations.js",
+  "launched": "2026-12-15 14:16",
+  "runId": "wf_eeb73c20-b2e",
+  "taskId": "wv6gagd6i",
+  "args": {},
+  "state": "closed 2026-12-16 ~02:45 after three rounds (round 3 holds after fixes: the veil seat on window resize); lands in 11.4.0 by its close ruling (02:46)"
+ },
+ "bl-1140-rows.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-rows.js",
+  "launched": "2026-12-15 14:16",
+  "runId": "wf_8f9906ea-f14",
+  "taskId": "wr9srg6xv",
+  "args": {},
+  "state": "closed 2026-12-15 ~23:40 after three rounds (each holds after fixes; one shadow-root lift item); lands in 11.4.0 by its close ruling (23:42)"
+ },
+ "dock-rulings-11.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-11.js",
+  "launched": "2026-12-15 15:01",
+  "runId": "wf_aa4af766-71e",
+  "taskId": "wkbsb6z89",
+  "args": {},
+  "state": "closed 2026-12-15 ~17:05: RU-254 to RU-322 (fold-11 two rounds; 14 gaps ruled as RU-309 to RU-322); ORCH-LINES-11 written 17:07"
+ },
+ "dock-pass-12.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-12.js",
+  "launched": "2026-12-15 17:07",
+  "runId": "wf_56217a21-cb2",
+  "taskId": "w89nnqmnn",
+  "args": {
+   "resume": {
+    "harness-12": "RESUMED (the orchestrator, 2026-12-15 22:5x). Your first attempt built most of H1 to H5, pushed bl/dock/wi8 to 804f6829c and wrote part H of MEASURE-12.md, then returned measured=false with these not built. Read part H and git log first, keep every reading that stands, and build the rest now, each with its plant in every engine its gate claims: RU-261 (the films every way: press open, pick close, Escape with focus in the dock); RU-262 and RU-313 (the twelve cells wired to a build with a plant); RU-297 (capsule11); RU-290 (atlas's rail cells); RU-278 C3 (gregg's figure dock with its reduce branch in and out); RU-260 (the vertical reopen, and 11.2.2's arms re-expressed); G-10's overlap reader; RU-291 (hasym's ink reader, its 10 px of asymmetry read for cause); RU-283 (:443's phone crop and the three steps); RU-285 (5Y by the strip labeller on the same frame, and WebKit's three mark runs); RU-294 (the unchanged writes' cost on the GPU lane); RU-268 (a) and (c); RU-288 (the cause of WebKit's one-page-short rests); RU-284 (the cause of :1386's painted red); RU-305's grid-light frame in the strip tool and in WebKit; RU-277 (row 128's strip tool). H5's strips wait for the measure seat, as ordered, and do not block. An item that cannot be built after a real attempt is printed with its reason and does not block. Return measured=true when every other item is built and read. THE GUARD'S DISK RULE: when DISK-LOW is set, a new heavy run is refused, and adding work to a run already admitted is a way around that refusal; do not do it again. Wait in the foreground until ~/.claude/guard/DISK-LOW is gone, then run it as its own run. CORNERS ARE HELD: ORCH-LINES-11 item 8 (the owner's order of 2026-12-15 15:35) supersedes the full-capsule corner; build no new corner cell on a capsule, and print corner gates as held.",
+    "measure-12": "RESUMED (the orchestrator, 2026-12-19 12:34). Your earlier attempts of this measure were cut by usage limits (14:40 and 19:24 on 2026-12-16, and 13:18 on 2026-12-17), not by a finding, and the Mac has rebooted since. Read what they left first: MEASURE-12.md's part for this measure, your logs and the runs under measure/harness/m12m/ in the wi8 worktree, and the guard's log. Keep every reading that is complete and was taken on the tip you measure; take again only what is missing or was cut mid-run, and say in MEASURE-12.md which readings came from which attempt. Check the tip has not moved since your first reading before you trust one. A disk refusal (DISK-LOW, set below 40 GB free, cleared above 60) is a wait, not a stop. The kernel-zone refusal line is 20M; if guarded refuses for the zone, stop, record where you are, and report it."
+   }
+  },
+  "state": "done 2026-12-19 ~13:05: harness, source, measure (NOT READY) and verify (claim holds, four corrections); bl/dock/wi8 at d79caf8cc"
+ },
+ "bm-1-toggle.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bm-1-toggle.js",
+  "launched": "2026-12-15 17:07",
+  "runId": "wf_683280a0-9e9",
+  "taskId": "wkajhmeir",
+  "args": {},
+  "state": "closed 2026-12-16 ~03:59 after three rounds (each holds after fixes; the held press to its down target); lands with the dock-redesign minor by its close ruling (04:00)"
+ },
+ "bl-1215-owner95.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1215-owner95.js",
+  "launched": "2026-12-15 18:56",
+  "runId": "wf_d176b03e-fa2",
+  "taskId": "wl0ev2cw6",
+  "args": {},
+  "state": "closed 2026-12-16 ~00:46 after three rounds (8, 6, 4 blocking); the close ruling in VEHICLES.md section 7 binds the four items on their lanes (00:50)"
+ },
+ "bl-1131-mix-crash.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-mix-crash.js",
+  "launched": "2026-12-15 23:03",
+  "runId": "wf_1781df92-0ef",
+  "taskId": "wdnd6gplm",
+  "args": {},
+  "state": "closed 2026-12-16 ~03:44 after three rounds (none clean; the abort is WebKit build 2311 only, Playwright 1.61.x); docs-only row for 11.3.1; glass Playwright 1.61.1 -> 1.66 at the 11.4.0 landing (03:45)"
+ },
+ "bl-1131-o95-wcag.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-o95-wcag.js",
+  "launched": "2026-12-16 00:50",
+  "runId": "wf_368757ff-162",
+  "taskId": "wtjimp43a",
+  "args": {},
+  "state": "closed 2026-12-16 ~07:39 after three rounds (rounds 2-3 hold after fixes; the Reduce Motion press ink on destructive glass Buttons); lands in 11.3.1 by its close ruling (07:40)"
+ },
+ "bl-1140-o95-shape.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-shape.js",
+  "launched": "2026-12-16 01:30",
+  "runId": "wf_339bcd7e-8ba",
+  "taskId": "wfkxnwbak",
+  "args": {},
+  "state": "closed 2026-12-16 ~07:53 after three rounds (round 3 holds after fixes: the Select option row rule); Q2 default to choice 2 (fields bounded, stadium line); opaque switch tweens; lands in 11.4.0 by its close ruling (07:54)"
+ },
+ "bl-1140-o95-hint-strip.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-hint-strip.js",
+  "state": "closed 2026-12-16 ~09:58 after three rounds (round 3 holds after fixes: a strip with no layout gives no reading); lands in 11.4.0 by its close ruling (09:58)",
+  "launched": "2026-12-16 02:46",
+  "runId": "wf_3bbcd19e-ed6",
+  "taskId": "wcpls5pn5",
+  "args": {}
+ },
+ "bl-1140-o95-latch.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-latch.js",
+  "state": "closed 2026-12-16 ~09:35 after three rounds (3, 4, 2 blocking; trial.patch carries the last two: focus hold on focusout, pointer rule to pseudo-elements); lands in 11.4.0 by its close ruling (09:36)",
+  "launched": "2026-12-16 03:46",
+  "runId": "wf_c4dff4d1-413",
+  "taskId": "w63hcpjba",
+  "args": {}
+ },
+ "bl-1140-o95-glide.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-o95-glide.js",
+  "state": "closed 2026-12-16 ~12:52 after three rounds (5, 2, 2): the glide start clamped to its write, getAnimations guarded; departures from VEHICLES accepted; lands in 11.4.0 by its close ruling (12:53)",
+  "launched": "2026-12-16 04:00",
+  "runId": "wf_14241f1c-39a",
+  "taskId": "w5z922jmt",
+  "args": {}
+ },
+ "bl-1131-landing.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1131-landing.js",
+  "launched": "2026-12-16 07:41",
+  "runId": "wf_80114b56-2ec",
+  "taskId": "wm7p8lxez",
+  "args": {},
+  "state": "closed clean 2026-12-16 ~13:23 in round 2; release/11.3.1 at 6d061ebb1 (15 commits on v11.3.0)",
+  "base": "release/11.3.1 @ ~/Programming/.glass-release-1131 (cut from v11.3.0 f4f316d1d, sparse)"
+ },
+ "glass-11.3.1-final.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.3.1-final.js",
+  "launched": "2026-12-16 13:24",
+  "runId": "wf_f8d259e6-8ea",
+  "taskId": "wy8m29qjc",
+  "args": {},
+  "state": "done 2026-12-16: 11.3.1 LIVE as latest (tag 2065e7717 on 6d061ebb1 at 14:07, release run 49880472050, deploy-demo attempt 2); master merge 0c96d3b98 not pushed; publish check clean"
+ },
+ "bl-1140-landing.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing.js",
+  "launched": "2026-12-16 13:24",
+  "runId": "wf_d5b80443-ae2",
+  "taskId": "wydek8cyr",
+  "args": {
+   "resume": {
+    "land1140-build-1": "RESUMED (the orchestrator, 2026-12-17 12:4x). Your earlier attempts of this round were cut by the 5-hour usage limit, at 14:39 and at 19:21 on 2026-12-16, not by a finding. Read your git log on release/11.4.0, this folder's LANDING.md and ROOT.md first; keep every commit and every complete reading, and continue from where they stop. The guard refuses heavy and browser runs while ~/.claude/guard/DISK-LOW is set (free disk was 54 GB at 12:41; it clears above 60 GB): wait in the foreground for the flag to clear, then run; a disk refusal is a wait, not a stop. The kernel-zone refusal line is 20M since 2026-12-17; if guarded refuses for the zone, stop, record where you are, and report it.",
+    "land1140-critic-1": "RESUMED (the orchestrator, 2026-12-19 12:34). An earlier attempt of this critic seat was cut by the 5-hour usage limit at 19:36 on 2026-12-17, not by a finding, and the Mac has rebooted since. If this folder's critique.md or a critic tree holds its partial work, read it first and keep what holds. A disk refusal (DISK-LOW) is a wait, not a stop; if guarded refuses for the kernel zone (20M), stop and report it."
+   }
+  },
+  "state": "closed 2026-12-19 ~17:25 after three rounds (each holds after fixes); release/11.4.0 at fc7dbd380 (48 commits on v11.3.1); one item to part 2",
+  "base": "release/11.4.0 @ ~/Programming/.glass-release-1140 cut from 6d061ebb1 (sparse)",
+  "note": "release/11.4.0 was cut at 6d061ebb1, the v11.3.1 commit itself, so no tag merge is needed"
+ },
+ "dock-rulings-12.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-12.js",
+  "launched": "2026-12-19 13:10",
+  "runId": "wf_c89a1c82-0a8",
+  "taskId": "w4muklvux",
+  "args": {},
+  "state": "done 2026-12-19 ~15:10: RULINGS-12 RU-323..RU-380 after two fold rounds; ORCH-LINES-12 answers its asks (15:14)"
+ },
+ "dock-q26-census.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-q26-census.js",
+  "launched": "2026-12-19 15:14",
+  "runId": "wf_794ac058-d86",
+  "taskId": "w8qg8j40v",
+  "args": {},
+  "state": "done 2026-12-19 ~16:07: three branches unused (about 90 lines), refutation upheld all three; question 26 sent to the owner (16:08)"
+ },
+ "dock-pass-13.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-13.js",
+  "launched": "2026-12-19 16:08",
+  "runId": "wf_af073211-19e",
+  "taskId": "w6k3fdj42",
+  "args": {
+   "resume": {
+    "harness-13": "RESUMED (the orchestrator, 2026-12-19 17:3x). Your first attempt built H4 (the five strips, now with the owner) and H5 (the three tools), read seven of H3's thirteen causes and some of H1's and H2's items, pushed bl/dock/wi8 to 65d394682 and wrote part H of MEASURE-13.md, then returned measured=false. Read part H, its two 'Not built in this session' lists and git log first; keep every reading and strip that stands, and build the rest now: the remaining H1 judges, the H2 cells and H3's six unread causes (RU-338's offset path among them), each with its plant in every engine its gate claims. Do not shoot H4's strips again. An item that cannot be built after a real attempt is printed with its reason and does not block. Return measured=true when every other item is built and read. A disk refusal (DISK-LOW, set at 37 GB on 2026-12-19 17:19; it clears above 60 GB) is a wait, not a stop: wait in the foreground, then run it as its own run."
+   }
+  },
+  "state": "done 2026-12-20 ~20:10: NOT READY (6,658 lines; G-16 112,804 B); verify-13 holds with ten refutations (no-GPU renderer in M, RU-240 long regression, B steps 33 px, WebKit plant legs unrun); bl/dock/wi8 at 1ac730457"
+ },
+ "bl-1140-landing-2.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-2.js",
+  "launched": "2026-12-19 17:26",
+  "runId": "wf_4c45fc94-c4f",
+  "taskId": "wyfyu9h5r",
+  "args": {
+   "resume": {
+    "land1140b-build-2": "RESUMED (the orchestrator, 2026-12-20 19:50). Your earlier attempt of this round was cut by the weekly usage limit, not by a finding; read your git log on release/11.4.0, this folder's LANDING.md and ROOT.md first and keep what holds. The disk flag is CLEAR now (63 GB free at 19:50; it was the cause of round 1's unread browser and build readings), so take every reading round 1 could not (critic-1's B1), with the bundle ratchet and the boot-graph ceiling each rebound in its own commit (B2). THE ORCHESTRATOR'S RULING ON B7: data-latch-live goes, and so does the keep-live path it served. A unit that is out takes no pointer (its own box and every descendant's, pseudo-elements included), with no exception and no new public name; a site that wants a unit always visible does not put v-latch on it. Drop the attribute, its getComputedStyle read and its README, CHANGELOG and MIGRATION lines, and say in the README in one sentence that a latched unit out of view takes no pointer. Cure B3 to B6 at their roots as critic-1 names them (B3 by critique-r1/critic-r1.patch or its equal), each with its witness in both engines."
+   }
+  },
+  "state": "closed 2026-12-21 ~01:53 after three rounds (r2 and r3 hold after fixes); release/11.4.0 at b8dbb0ef3 (105 commits on v11.3.1); three items and the whole reading to part 3",
+  "base": "release/11.4.0 @ fc7dbd380"
+ },
+ "dock-rulings-13.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-rulings-13.js",
+  "launched": "2026-12-20 20:12",
+  "runId": "wf_2137679e-86d",
+  "taskId": "wo89w1dy4",
+  "args": {},
+  "state": "done 2026-12-20 ~22:00: RULINGS-13 RU-381..RU-431 after two fold rounds; ORCH-LINES-13 answers its asks (22:06)"
+ },
+ "dock-pass-14.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-14.js",
+  "launched": "2026-12-20 22:06",
+  "runId": "wf_61b92e32-da9",
+  "taskId": "w4dxetno9",
+  "args": {
+   "resume": {
+    "measure-14": "RESUMED (the orchestrator, after the Mac's reboot). Your first attempt measured the tip ae083394b through 883 queue items until the guard refused every run at the kernel zone's 20M line (2026-12-22 05:23). It returned measured=false only because the WebKit legs of the earlier passes' plants (queue items 3408 to 3599) were refused inside the plant runner and stayed unread. Read part M of MEASURE-14.md and your logs first. Keep every reading that is complete on ae083394b, check the tip has not moved, and read only those WebKit plant legs, now with the refusal code passed through to the queue. Readings banked across the reboot are void only where pmset shows a sleep inside them. Then complete part M's top line and return. The model id: the session moved to Opus 5.6 on 2026-12-23, so claude-opus-5-6 is as expected as claude-opus-5-5; report the one you see and go on.",
+    "verify-14": "The model id: the session moved to Opus 5.6 on 2026-12-23, so claude-opus-5-6 is as expected as claude-opus-5-5; report the one you see and go on."
+   }
+  },
+  "state": "live 2026-12-23 15:15: harness and source from cache, measure-14 running on the WebKit plant legs, then verify-14"
+ },
+ "atlas-r12-answers.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/atlas-r12-answers.js",
+  "launched": "2026-12-20 22:49",
+  "runId": "wf_0189b167-830",
+  "taskId": "w5klatet9",
+  "args": {},
+  "state": "done 2026-12-21 ~00:20: both answers hold after corrections; sent to atlas 00:26"
+ },
+ "bl-1140-landing-3.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-3.js",
+  "launched": "2026-12-21 01:54",
+  "runId": "wf_1d5477f8-61c",
+  "taskId": "wg974gh4o",
+  "args": {},
+  "state": "closed clean 2026-12-21 ~08:00 in round 2; release/11.4.0 at cc6edbad5 (113 commits on v11.3.1)",
+  "base": "release/11.4.0 @ b8dbb0ef3"
+ },
+ "glass-11.4.0-final.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/glass-11.4.0-final.js",
+  "launched": "2026-12-21 16:47 (second attempt)",
+  "runId": "wf_93cb29cc-f70",
+  "taskId": "wwjodt5ci",
+  "args": {},
+  "state": "attempt 2 stopped at publish 2026-12-21 ~17:45: npm E404, NPM_TOKEN secret (set 2026-09-17) expired 2026-12-16; tag v11.4.0 (4d2763569 on 380ec2b57) pushed; release.yml run 50916493122 failed at publish; owner sets a new NPM_TOKEN or a trusted publisher, then gh run rerun 50916493122 --failed (window to ~2027-01-20)"
+ },
+ "bl-1140-landing-4.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1140-landing-4.js",
+  "launched": "2026-12-21 09:15",
+  "runId": "wf_e7a1aa18-ff8",
+  "taskId": "wzne7qtt4",
+  "args": {},
+  "state": "closed clean 2026-12-21 ~16:45 in round 2; release/11.4.0 at 380ec2b57 (121 commits on v11.3.1); the whole exit gate passes",
+  "base": "release/11.4.0 @ e107a8169"
+ },
+ "bl-1141-tests.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1141-tests.js",
+  "launched": "2026-12-21 13:12",
+  "runId": "wf_3d80fee7-53a",
+  "taskId": "w17c500xs",
+  "args": {},
+  "state": "closed 2026-12-21 ~23:15 after four rounds (none held: 2,5,2,2); four rows; round 4 items (rest read at every ownership end; CHANGELOG/SITES Tab wording) built at the 11.4.1 landing (23:16)"
+ },
+ "v1200-plan.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/v1200-plan.js",
+  "launched": "2026-12-21 13:12",
+  "runId": "wf_07923678-373",
+  "taskId": "w2x6n0ou4",
+  "args": {},
+  "state": "done 2026-12-21 ~15:19: 153 rows, 28 lanes, three rounds (r3 holds after fixes; R3-B1/B2 carried into briefs); launch at 11.4.0 publish"
+ },
+ "bl-minor-material.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-minor-material.js",
+  "launched": "2026-12-23 15:16",
+  "runId": "wf_94ee5ed4-856",
+  "taskId": "wc3v0hway",
+  "args": {},
+  "state": "live: round 1 build"
+ },
+ "bl-minor-defaults.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-minor-defaults.js",
+  "launched": "2026-12-23 15:16",
+  "runId": "wf_62d426c6-aaa",
+  "taskId": "w0vkqxc1l",
+  "args": {},
+  "state": "live: round 1 build"
+ },
+ "bl-minor-tile.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-minor-tile.js",
+  "launched": "2026-12-23 15:16",
+  "runId": "wf_92459ae2-84b",
+  "taskId": "w579ewsj8",
+  "args": {},
+  "state": "live: round 1 build"
+ },
+ "bl-minor-a11y.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-minor-a11y.js",
+  "launched": "2026-12-23 15:16",
+  "runId": "wf_741a2fee-817",
+  "taskId": "wq7n6ulg4",
+  "args": {},
+  "state": "live: round 1 build"
+ }
 }
