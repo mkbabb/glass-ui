@@ -7,6 +7,7 @@ import {
     injectDialogRootContext,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { provideRowList } from "../_shared/menu/rowList";
 import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
 import type { ComboboxListEmits } from "../_shared/selection";
 import type { CommandListProps } from "./types";
@@ -25,6 +26,7 @@ const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" }
 const emit = defineEmits<ComboboxListEmits>();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => ({ ...attrs }));
+provideRowList();
 
 /* The third stampless surface (with the hint and the submenu). A dock-anchored
    command palette's own list read as foreign DOM to the dock's click-away, so

@@ -31,6 +31,7 @@ import { deepActive } from "../_shared/focus";
 import {
     holdsFocus,
     keepTriggerPress,
+    loopTab,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
@@ -502,6 +503,7 @@ const contentClass = computed(() =>
             :data-origin="from ? '' : undefined"
             :data-motion-count="motionCount"
             @close-auto-focus="onCloseAutoFocus"
+            @keydown="loopTab"
             :data-dismiss="props.dismiss"
             :data-rebuff="rebuffRung"
             :data-scroll="props.scroll ? '' : undefined"

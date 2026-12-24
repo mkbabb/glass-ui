@@ -21,6 +21,7 @@
                 :aria-modal="open || undefined"
                 :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
                 v-bind="$attrs"
+                @keydown="open && loopTab($event)"
             >
                 <div class="expandable-container__chrome" :hidden="placed">
                     <slot
@@ -77,7 +78,7 @@ import { FocusScope } from "reka-ui";
 import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
-import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
+import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
 import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";

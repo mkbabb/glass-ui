@@ -18,6 +18,11 @@ export interface AccordionProps<TMode extends SelectionMode = SelectionMode> {
     collapsible?: TMode extends "single" ? boolean : never;
     /** Disable interaction for the complete disclosure group. */
     disabled?: boolean;
+    /** Take each item's content out of the page while closed, as it does by default. Give it `false` and
+     *  closed content stays in the page, hidden: the browser's find, a link to a part of it
+     *  and a text fragment then open the item, and a form counts the fields in it. A disabled
+     *  item, which nothing can open, leaves the page either way. */
+    unmountOnHide?: boolean;
     class?: HTMLAttributes["class"];
 }
 
@@ -31,7 +36,7 @@ export interface AccordionSlotProps<TMode extends SelectionMode = SelectionMode>
 
 defineOptions({ name: "Accordion", inheritAttrs: false });
 
-const props = defineProps<AccordionProps<TMode>>();
+const props = withDefaults(defineProps<AccordionProps<TMode>>(), { unmountOnHide: true });
 const emit = defineEmits<AccordionEmits<TMode>>();
 defineSlots<{ default?: (props: AccordionSlotProps<TMode>) => unknown }>();
 
@@ -43,8 +48,6 @@ const forwardedAttrs = computed(() => {
         "as-child": _asChildKebab,
         dir: _dir,
         orientation: _orientation,
-        unmountOnHide: _unmountOnHide,
-        "unmount-on-hide": _unmountOnHideKebab,
         ...forwarded
     } = attrs;
     return forwarded;
@@ -99,6 +102,7 @@ function updateModelValue(value: unknown): void {
         :default-value="inputValue(defaultValue, 'defaultValue')"
         :collapsible="type === 'single' ? collapsible : undefined"
         :disabled="disabled ?? false"
+        :unmount-on-hide="unmountOnHide"
         :class="cn('disclosure', props.class)"
         @update:model-value="updateModelValue"
     >

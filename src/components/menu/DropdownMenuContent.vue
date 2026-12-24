@@ -2,6 +2,7 @@
 import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
 import { unrefElement } from "@vueuse/core";
 import { injectDropdownMenuRootContext } from "reka-ui";
+import { provideRowList } from "../_shared/menu/rowList";
 import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
 import type {
     FocusOutsideEvent,
@@ -45,6 +46,7 @@ const emit = defineEmits<DropdownMenuContentEmits>();
 defineSlots<{ default?: () => unknown }>();
 
 const attrs = useAttrs();
+provideRowList();
 const forwardedAttrs = computed(() => {
     const { loop: _loop, ...forwarded } = attrs;
     return forwarded;

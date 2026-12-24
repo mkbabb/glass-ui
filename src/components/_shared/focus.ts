@@ -20,6 +20,15 @@ export const FOCUSABLE_SELECTOR = [
 ].join(", ");
 
 /**
+ * Whether it is on the page for a person to reach. False inside `display: none`, and inside a
+ * region the browser skips (`hidden="until-found"`), which computed `display` and `visibility`
+ * don't tell.
+ */
+export function shown(el: Element): boolean {
+    return el.checkVisibility?.({ visibilityProperty: true }) ?? true;
+}
+
+/**
  * The focused element, through open shadow roots. In a page whose glass sits in a shadow
  * root, `document.activeElement` is that root's outermost host; this is the element inside
  * it that holds focus. The dock's reads of the focused element go through it, as do the

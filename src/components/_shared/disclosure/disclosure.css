@@ -150,6 +150,33 @@
         animation-name: none;
     }
 
+    /* CLOSED AND STILL IN THE PAGE. The region rests as `hidden="until-found"`: the
+       browser skips its content for paint, focus and the accessibility tree and still
+       finds it, and a find opens the region. It leaves its parent's flow, so the parent's
+       `gap` does not count it, and its own padding, border and margin draw nothing; these
+       are `!important` because a site's utilities set them in a later layer. It keeps
+       a width, that of its nearest positioned ancestor or the window's, so a part inside that
+       measures itself has a line to measure; opening gives it the width of its own place.
+       Where the engine cannot find hidden content, the same rule still hides it. */
+    .disclosure-content[hidden="until-found" i] {
+        position: absolute !important;
+        content-visibility: hidden !important;
+        contain-intrinsic-inline-size: 100vw;
+        block-size: 0 !important;
+        min-block-size: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        border-width: 0 !important;
+    }
+
+    /* OPENED BY A FIND OR A FAILED CHECK (`found.ts`). The browser scrolls to the words as it
+       shows them, so the region has its full height from that frame and fades in. */
+    .disclosure-content[data-found] {
+        animation-name: disclosure-fade-open;
+        animation-duration: var(--duration-control);
+        animation-timing-function: var(--ease-standard);
+    }
+
     .disclosure-content-body {
         padding: 0 0.25rem 1rem;
     }

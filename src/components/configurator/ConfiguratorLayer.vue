@@ -1,8 +1,9 @@
 <script setup lang="ts">
 import "./styles.css";
-import { computed, useId, useSlots, type HTMLAttributes } from "vue";
+import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAttributes } from "vue";
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+import { useFoundRegion } from "../_shared/disclosure/found";
 
 /**
  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
@@ -54,6 +55,12 @@ const props = withDefaults(
          * while the layer is expanded; `"always"` keeps it in the collapsed header too.
          */
         actionsWhen?: "open" | "always";
+        /**
+         * The closed body always stays in the page. Give `false`, its one value, and it can be
+         * reached there: the browser's find, a link to a part of it, a text fragment and a
+         * form's failed check then open the layer. Unset, a closed body is `inert`.
+         */
+        unmountOnHide?: false;
         class?: HTMLAttributes["class"];
         /** Body wrapper class override. */
         bodyClass?: HTMLAttributes["class"];
@@ -65,6 +72,7 @@ const props = withDefaults(
         // withDefaults override is needed.
         defaultOpen: true,
         actionsWhen: "open",
+        unmountOnHide: undefined,
     },
 );
 
@@ -92,6 +100,36 @@ function onToggle(): void {
 }
 
 const stateAttr = computed(() => (open.value ? "open" : "closed"));
+
+/* CLOSED, THE BODY CAN BE THE BROWSER'S TO FIND (`unmountOnHide` false). Once the row has
+   closed the body rests as `hidden="until-found"`: no focus, no accessibility tree, and a
+   find or a text fragment inside it opens the layer. While the row closes, where the engine
+   cannot find hidden content, and by default, `inert` keeps the body out of reach. */
+const kept = () => props.unmountOnHide === false;
+const findable = ref(false);
+const bodyRef = ref<HTMLElement | null>(null);
+const resting = ref(!open.value);
+watch(open, async (next) => {
+    resting.value = false;
+    if (next) return;
+    await nextTick();
+    // The row's own travel: what the body holds may never come to rest (a spinner).
+    const running = bodyRef.value?.getAnimations?.() ?? [];
+    await Promise.allSettled(running.map((animation) => animation.finished));
+    if (!open.value) resting.value = true;
+});
+onMounted(() => (findable.value = "onbeforematch" in HTMLElement.prototype));
+const hidden = computed(() => (kept() && findable.value && resting.value ? "until-found" : undefined));
+
+const show = () => void (open.value = true);
+const triggerRef = ref<HTMLElement | null>(null);
+const { found, onBeforematch, onInvalid } = useFoundRegion({
+    open: () => !!open.value,
+    kept,
+    el: () => bodyRef.value,
+    trigger: () => triggerRef.value,
+    show,
+});
 
 const showActions = computed(
     () => !!slots.actions && (props.actionsWhen === "always" || !!open.value),
@@ -129,6 +167,7 @@ const showActions = computed(
         <div data-slot="configurator-layer-header" class="configurator-layer-header">
         <button
             type="button"
+            ref="triggerRef"
             data-slot="configurator-layer-trigger"
             :class="
                 cn(
@@ -204,15 +243,20 @@ const showActions = computed(
             `data-state` vocabulary so existing consumer CSS (chevron
             rotate, etc.) keeps working.
         -->
-        <!-- inert pulls the collapsed subtree from tab order + a11y tree—the aria-hidden-focus closure -->
         <div
             :id="bodyId"
             role="region"
-            :aria-hidden="!open"
-            :inert="!open || undefined"
+            :aria-label="label"
+            ref="bodyRef"
+            :hidden="hidden"
+            :aria-hidden="!open && !kept()"
+            :inert="(!open && !hidden) || undefined"
             :data-state="stateAttr"
             class="configurator-layer-region grid"
             :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
+            :data-found="found || undefined"
+            @beforematch="onBeforematch($event) && show()"
+            @invalid.capture="onInvalid"
         >
             <div class="min-h-0 min-w-0 overflow-clip">
                 <!-- The inter-row divider reads the
@@ -259,9 +303,23 @@ const showActions = computed(
  * fade's clock is `!important`, so no other layered rule replaces it; the row's change
  * is a zero-length transition held by a delay.
  */
+@keyframes configurator-layer-found {
+    from {
+        opacity: 0;
+    }
+}
 @layer components {
     .configurator-layer-region {
         transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
+    }
+    /* Opened by a find or a failed check: at its full height at once, and faded in
+       (`_shared/disclosure/found.ts`). */
+    .configurator-layer-region[data-found] {
+        grid-template-rows: minmax(0, 1fr) !important;
+        transition: none;
+    }
+    .configurator-layer-region[data-found] > * {
+        animation: configurator-layer-found var(--duration-control) var(--ease-standard);
     }
     @media (prefers-reduced-motion: reduce) {
         .configurator-layer-region {

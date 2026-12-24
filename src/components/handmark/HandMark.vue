@@ -14,6 +14,7 @@
 -->
 <script setup lang="ts">
 import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
+import { shown } from "../_shared/focus";
 import { FRAME_MS } from "../../composables/motion/core/constants";
 import {
     BAND_HEIGHT,
@@ -391,6 +392,7 @@ function watchEntry(el: HTMLElement): void {
 }
 
 let ro: ResizeObserver | null = null;
+let opened: ResizeObserver | null = null;
 let motionQuery: MediaQueryList | null = null;
 
 /** Turning reduced motion on (or printing) shows every mark complete, so it is drawn. */
@@ -414,11 +416,25 @@ onMounted(() => {
     if (typeof ResizeObserver !== "undefined" && root.value) {
         ro = new ResizeObserver(() => measure());
         ro.observe(root.value);
+        /* In a region that is closed and still in the page the lines are of another width, or
+           there are none to read, and an inline box tells its observer nothing. The block
+           round it does, as the region opens. */
+        if (!shown(root.value)) {
+            opened = new ResizeObserver(() => {
+                if (!root.value || !shown(root.value)) return;
+                opened?.disconnect();
+                measure();
+                // As on mount: the second reading has the first's frames for its origin.
+                void nextTick(measure);
+            });
+            opened.observe(blockScope(root.value));
+        }
     }
 });
 
 onBeforeUnmount(() => {
     ro?.disconnect();
+    opened?.disconnect();
     motionQuery?.removeEventListener?.("change", onMotion);
     seen?.disconnect();
 });

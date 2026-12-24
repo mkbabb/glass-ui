@@ -14,6 +14,7 @@ import type {
     PointerDownOutsideEvent,
 } from "../_shared/interaction";
 import {
+    loopTab,
     outsideAttrs,
     overlayContentAttrs,
     restingAnchor,
@@ -322,6 +323,7 @@ const onEscapeKeyDown = useLayerEscape({
                 inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
             @escape-key-down="onEscapeKeyDown"
+            @keydown="usesHoverRoot || loopTab($event)"
             @pointer-down-outside="onPointerDownOutside"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="

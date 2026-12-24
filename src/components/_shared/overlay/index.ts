@@ -43,3 +43,4 @@ export {
 } from "./root-scroll-lock";
 export { useSheetWidth } from "./sheet-width";
 export { useModalShortcutBarrier } from "./shortcuts";
+export { loopTab } from "./tab-loop";

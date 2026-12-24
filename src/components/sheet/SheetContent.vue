@@ -19,6 +19,7 @@ import { surfaceClass } from "../_shared/surface/resolve";
 import {
     holdsFocus,
     keepTriggerPress,
+    loopTab,
     returnFocusQuietly,
     useExitPress,
     useModalShortcutBarrier,
@@ -573,6 +574,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                 :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                 data-slot="sheet-content"
                 @close-auto-focus="onCloseAutoFocus"
+                @keydown="loopTab"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
                 @focus-outside="shadow.focusOutside"
                 @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
