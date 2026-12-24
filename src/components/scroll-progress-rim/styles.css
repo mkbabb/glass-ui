@@ -74,6 +74,15 @@
         inline-size: var(--scroll-progress-rim-width);
     }
 
+    /* The way the spectrum runs. */
+    .scroll-progress-rim {
+        --_rim-axis: to right;
+    }
+
+    .scroll-progress-rim:dir(rtl) {
+        --_rim-axis: to left;
+    }
+
     /* What the clip cuts off along the axis: the part past the value, less the lag a
        running glide draws behind it (below). */
     .scroll-progress-rim__stroke,

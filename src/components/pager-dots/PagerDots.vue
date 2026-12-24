@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { FunctionalComponent, HTMLAttributes } from "vue";
 import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
+import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
@@ -374,8 +375,9 @@ function isEditable(target: EventTarget | null): boolean {
 function onKeydown(e: KeyboardEvent): void {
     if (isEditable(e.target)) return;
     const from = activeIndex.value;
-    const nextKey = vertical.value ? "ArrowDown" : "ArrowRight";
-    const prevKey = vertical.value ? "ArrowUp" : "ArrowLeft";
+    const rtl = isRtl(rootEl.value);
+    const nextKey = vertical.value ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prevKey = vertical.value ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
     let handled = true;
     switch (e.key) {
         case nextKey:

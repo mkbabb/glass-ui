@@ -7,6 +7,7 @@ import {
     DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
+import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
@@ -364,11 +365,12 @@ function onGripKeydown(event: KeyboardEvent) {
     const rungs = ladder.value;
     const last = rungs.length - 1;
     let index = rungIndex.value;
+    const rtl = event.currentTarget instanceof Element && isRtl(event.currentTarget);
     if (event.key === "Home") index = 0;
     else if (event.key === "End") index = last;
-    else if (event.key === "ArrowUp" || event.key === "ArrowRight")
+    else if (event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight"))
         index = Math.min(last, index + 1);
-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft")
+    else if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft"))
         index = Math.max(0, index - 1);
     else return;
     event.preventDefault();

@@ -76,7 +76,7 @@ const spectrum = computed(() => (props.stops?.length ? props.stops : DEFAULT_STO
 // The spectrum is a LINEAR gradient along the fill axis (never an angular conic):
 // as the pill grows it reveals more of the band — the liquid-volume read of law 12.
 const spectrumGradient = computed(() => {
-    const axis = props.orientation === "vertical" ? "to top" : "to right";
+    const axis = props.orientation === "vertical" ? "to top" : "var(--_rim-axis)";
     const stops = spectrum.value;
     if (stops.length === 1) {
         return `linear-gradient(${axis}, ${stops[0]}, ${stops[0]})`;

@@ -59,7 +59,11 @@ const NextIcon = computed(() =>
             data-slot="carousel-pager-prev"
             @click="deck.prev()"
         >
-            <component :is="PrevIcon" class="size-4" aria-hidden="true" />
+            <component
+                :is="PrevIcon"
+                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
+                aria-hidden="true"
+            />
         </Button>
 
         <!-- The counter announces, unless another part of the carousel does. It shares the
@@ -84,7 +88,11 @@ const NextIcon = computed(() =>
             data-slot="carousel-pager-next"
             @click="deck.next()"
         >
-            <component :is="NextIcon" class="size-4" aria-hidden="true" />
+            <component
+                :is="NextIcon"
+                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
+                aria-hidden="true"
+            />
         </Button>
     </div>
 </template>

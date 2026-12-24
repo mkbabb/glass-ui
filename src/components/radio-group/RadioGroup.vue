@@ -25,6 +25,7 @@ export interface RadioGroupEmits {
 <script setup lang="ts">
 import { computed, ref } from "vue";
 import { RadioGroupRoot, useForwardProps } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { controlStateAttrs } from "../_shared/control";
 import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
@@ -34,6 +35,7 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
     orientation: "vertical",
 });
 const emit = defineEmits<RadioGroupEmits>();
+const direction = useDirection();
 
 const delegatedProps = computed(() => {
     const {
@@ -101,6 +103,7 @@ installPress();
         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
         :model-value="value"
         :disabled="props.disabled || fieldsetDisabled"
+        :dir="props.dir ?? direction"
         :class="cn('radio-group', props.class)"
         @update:model-value="updateModelValue"
     >

@@ -1,3 +1,4 @@
+import { isRtl } from "../../../composables/dom/useDirection";
 import {
     onBeforeUnmount,
     onMounted,
@@ -67,8 +68,10 @@ export function handleDeckKey(
     if (isControl(e.target)) return false;
 
     const vertical = (toValue(opts.axis) ?? "horizontal") === "vertical";
-    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
-    const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
+    const heard = e.currentTarget instanceof Element ? e.currentTarget : e.target;
+    const rtl = heard instanceof Element && isRtl(heard);
+    const nextKey = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
+    const prevKey = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
 
     switch (e.key) {
         case nextKey:

@@ -50,11 +50,13 @@
        mask reads the two customs; at rest both are 0px so the gradient is a flat
        opaque pass-through (no feather). */
     .fading-scroll {
+        /* The start is the edge the row reads from. */
+        --_fade-to: to right;
         /* The base mask is axis-specialized by the modifier classes below. The
            default-x case uses the inline ramp; the y case the block ramp. */
         mask-image:
             linear-gradient(
-                to right,
+                var(--_fade-to),
                 transparent 0,
                 black var(--fade-start),
                 black calc(100% - var(--fade-end)),
@@ -65,11 +67,14 @@
             linear-gradient(black, black),
             linear-gradient(black, black);
     }
+    .fading-scroll:dir(rtl) {
+        --_fade-to: to left;
+    }
     .fading-scroll--x {
         overflow-x: auto;
         mask-image:
             linear-gradient(
-                to right,
+                var(--_fade-to),
                 transparent 0,
                 black var(--fade-start),
                 black calc(100% - var(--fade-end)),

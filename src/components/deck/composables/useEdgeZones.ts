@@ -1,3 +1,4 @@
+import { isRtl } from "../../../composables/dom/useDirection";
 import { onBeforeUnmount, onMounted, ref, type Ref } from "vue";
 
 /* useEdgeZones — arm the stage's edge affordances for a FINE pointer only.
@@ -47,7 +48,7 @@ export function useEdgeZones(
         const box = el.getBoundingClientRect();
         const width = Math.max(1, Math.min(box.width * band, box.width / 2));
         const zone = Math.max(width, Math.min(minBand, box.width / 2));
-        const x = e.clientX - box.left;
+        const x = isRtl(el) ? box.right - e.clientX : e.clientX - box.left;
         atStart.value = x >= 0 && x <= zone;
         atEnd.value = x >= box.width - zone && x <= box.width;
     }

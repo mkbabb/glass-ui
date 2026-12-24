@@ -18,6 +18,7 @@ export interface ContextMenuEmits {
 
 <script setup lang="ts">
 import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { provideMenuFamily } from "./context";
 import { CONTEXT_MENU_FAMILY } from "./family-context";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -30,6 +31,7 @@ withDefaults(defineProps<ContextMenuProps>(), {
 });
 const emit = defineEmits<ContextMenuEmits>();
 defineSlots<{ default?: () => unknown }>();
+const direction = useDirection();
 
 /* A region-anchored menu: it opens from a right click, a long press or the keyboard
    context key on the `DropdownMenuTrigger` region, never from caller-owned open state.
@@ -44,7 +46,7 @@ installPress();
     <RekaContextMenuRoot
         data-slot="menu"
         data-menu-trigger="context"
-        :dir="dir"
+        :dir="dir ?? direction"
         :modal="modal"
         @update:open="emit('update:open', $event)"
     >

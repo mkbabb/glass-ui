@@ -22,6 +22,7 @@ export interface DropdownMenuEmits {
 
 <script setup lang="ts">
 import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { provideMenuFamily } from "./context";
 import { CLICK_MENU_FAMILY } from "./family-click";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -42,6 +43,7 @@ withDefaults(defineProps<DropdownMenuProps>(), {
 });
 const emit = defineEmits<DropdownMenuEmits>();
 defineSlots<{ default?: () => unknown }>();
+const direction = useDirection();
 
 /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
@@ -56,7 +58,7 @@ installPress();
         data-menu-trigger="click"
         :open="open"
         :default-open="defaultOpen ?? false"
-        :dir="dir"
+        :dir="dir ?? direction"
         :modal="modal"
         @update:open="emit('update:open', $event)"
     >

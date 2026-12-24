@@ -151,6 +151,12 @@ describe("ScrollProgressRim edge=\"border\"", () => {
         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
     });
 
+    it("gives the stroke and the fill the one cut their clips read", () => {
+        const rule = STYLES.match(/([^{}]*)\{\s*--_scroll-progress-rim-cut:/)?.[1] ?? "";
+        expect(rule).toContain(".scroll-progress-rim__stroke,");
+        expect(rule).toContain(".scroll-progress-rim__fill");
+    });
+
     it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);

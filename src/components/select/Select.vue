@@ -23,6 +23,7 @@ export interface SelectEmits {
 import { computed, watch } from "vue";
 import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
 import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+import { useDirection } from "../../composables/dom/useDirection";
 import { isSelectionValue } from "../_shared/selection";
 import { provideSelectOpenInput } from "./openInput";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -54,6 +55,7 @@ const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
     reset: (next) => set(next as SelectionValue),
 });
 watch(invalid, (next) => (field.invalid.value = next));
+const direction = useDirection();
 
 function updateModelValue(value: unknown): void {
     if (!isSelectionValue(value)) {
@@ -71,6 +73,7 @@ installPress();
         v-bind="forwarded"
         :model-value="chosen"
         :disabled="props.disabled || fieldsetDisabled"
+        :dir="props.dir ?? direction"
         @update:model-value="updateModelValue"
         @update:open="emit('update:open', $event)"
     >

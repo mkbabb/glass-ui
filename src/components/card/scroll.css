@@ -97,6 +97,10 @@
         transform-origin: 0 50%;
     }
 
+    .card-header--shrink > [data-slot="card-title"]:dir(rtl) {
+        transform-origin: 100% 50%;
+    }
+
     .card-header--shrink[data-condensed="true"] {
         padding-block-start: var(--card-gap);
     }

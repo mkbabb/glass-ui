@@ -20,6 +20,7 @@
  * and clearing a transform animates home instead of snapping.
  */
 
+import { isRtl } from "../../composables/dom/useDirection";
 import { createGhost, type Ghost } from "./ghost";
 import {
     ACTIVATION_HOLD_MS,
@@ -633,8 +634,9 @@ export function createDragController(deps: DragControllerDeps): DragController {
 
         const current = proposal?.index ?? findIndex(id);
         let next = current;
-        if (key === "ArrowUp" || key === "ArrowLeft") next -= 1;
-        else if (key === "ArrowDown" || key === "ArrowRight") next += 1;
+        const rtl = event.target instanceof Element && isRtl(event.target);
+        if (key === "ArrowUp" || key === (rtl ? "ArrowRight" : "ArrowLeft")) next -= 1;
+        else if (key === "ArrowDown" || key === (rtl ? "ArrowLeft" : "ArrowRight")) next += 1;
         else if (key === "Home") next = 0;
         else if (key === "End") next = deps.getItems().length - 1;
         else return;

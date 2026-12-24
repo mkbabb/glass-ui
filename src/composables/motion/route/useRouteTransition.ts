@@ -30,6 +30,7 @@
 // mutation is a callback, the destination is resolved by a callback, so this ships on the
 // engine-free `motion-core` subpath beside the substrate it wraps.
 
+import { isRtl } from "../../dom/useDirection";
 import { startViewTransition } from "../core/useViewTransition";
 import type { RouteNavClass } from "./routeGrammar";
 
@@ -171,7 +172,7 @@ export function routeTransition(options: RouteTransitionOptions): {
         named.push(...nameElement(labelOf(source), ROUTE_LABEL_NAME));
     }
     if (root && direction !== undefined) {
-        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
+        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction) * (isRtl(root) ? -1 : 1)));
     }
 
     const lateral = nav === "lateral" && !prefersReducedMotion();

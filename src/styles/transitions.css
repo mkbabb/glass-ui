@@ -62,6 +62,12 @@
         opacity: 0;
         transform: translateX(-0.75rem);
     }
+    .pane-swap-enter-from:dir(rtl) {
+        transform: translateX(-0.75rem);
+    }
+    .pane-swap-leave-to:dir(rtl) {
+        transform: translateX(0.75rem);
+    }
 
     /* ── Metric swap (compact number/value crossfade) ── */
     .metric-swap-enter-active {

@@ -181,7 +181,7 @@ installPress();
                     // focus-ring under the full four-state contract. The press
                     // springs on the same register every band atom uses.
                     'group w-full py-2',
-                    'tap-squish transition-control text-left focus-ring',
+                    'tap-squish transition-control text-start focus-ring',
                 )
             "
             :aria-expanded="open"

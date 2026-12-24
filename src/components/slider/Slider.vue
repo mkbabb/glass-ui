@@ -42,6 +42,7 @@ import {
     SliderTrack,
     useForwardPropsEmits,
 } from "reka-ui";
+import { useDirection } from "../../composables/dom/useDirection";
 import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
 import { heldMark } from "../../composables/motion/engage/engageMarks";
 import { frameStep } from "../../composables/motion/spring/exitClock";
@@ -103,6 +104,7 @@ const delegatedProps = computed(() => {
 });
 
 const forwarded = useForwardPropsEmits(delegatedProps);
+const direction = useDirection();
 
 /* THE GROUP'S NAME IS THE THUMB'S. The attributes that name or describe the slider go to
    the element with the role (the thumb binds them below). On the root, a `span` with no
@@ -1791,6 +1793,7 @@ try {
         :style="hostStyle"
         v-bind="mergeProps(forwarded, rootAttrs)"
         :disabled="isDisabled"
+        :dir="props.dir ?? direction"
         :model-value="own"
         @update:model-value="onRekaUpdate"
         @value-commit="onRekaCommit"

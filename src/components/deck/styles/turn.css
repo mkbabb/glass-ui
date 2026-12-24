@@ -91,14 +91,21 @@
         pointer-events: none;
         transform-style: preserve-3d;
         /* ONE composite transform on the spring clock. */
-        transform: translate3d(var(--turn-x, 0), 0, 0) scale(var(--turn-s, 1))
-            rotateY(var(--turn-r, 0deg));
+        --_turn-sign: 1;
+        transform: translate3d(calc(var(--turn-x, 0px) * var(--_turn-sign)), 0, 0)
+            scale(var(--turn-s, 1)) rotateY(calc(var(--turn-r, 0deg) * var(--_turn-sign)));
         transform-origin: var(--turn-origin, 0% 50%);
         transition:
             opacity var(--turn-fade) var(--ease-standard),
             visibility 0s linear var(--turn-dur),
             transform var(--turn-dur) var(--spring-world);
         will-change: opacity, transform;
+    }
+
+    /* A page read from the right turns the other way, about its right edge. */
+    .deck-stage[data-register="turn"] .deck-slide:dir(rtl) {
+        --_turn-sign: -1;
+        transform-origin: var(--turn-origin, 100% 50%);
     }
 
     /* PREV — pushed off the leading edge, dipped under. */

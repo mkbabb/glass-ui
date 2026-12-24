@@ -5,6 +5,7 @@ import { springPreset } from "../../composables/motion/spring/springPresets";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useSpring } from "../../composables/motion/spring/useSpring";
+import { isRtl } from "../../composables/dom/useDirection";
 import { HitArea } from "../_shared/hit/HitArea";
 import { accentFor, aggregate, fillFor, layout } from "./geometry";
 import type { TimelineProps, TimelineSegment } from "./types";
@@ -222,8 +223,11 @@ function focusMark(i: number): void {
 }
 
 function onMarkKeydown(event: KeyboardEvent, i: number): void {
-    if (event.key === "ArrowRight" || event.key === "ArrowDown") focusMark(i + 1);
-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") focusMark(i - 1);
+    const [ahead, behind] = isRtl(rootRef.value)
+        ? ["ArrowLeft", "ArrowRight"]
+        : ["ArrowRight", "ArrowLeft"];
+    if (event.key === ahead || event.key === "ArrowDown") focusMark(i + 1);
+    else if (event.key === behind || event.key === "ArrowUp") focusMark(i - 1);
     else if (event.key === "Home") focusMark(0);
     else if (event.key === "End") focusMark(list.value.length - 1);
     else return;
@@ -424,6 +428,12 @@ installPress();
            past each end. The plate reserves it on the inline axis as the marks row
            reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
         padding-inline: 0.75rem;
+        /* The axis runs the way the page reads: what travels along it takes this sign. */
+        --_tl-sign: 1;
+    }
+
+    .tl:dir(rtl) {
+        --_tl-sign: -1;
     }
 
     .tl__track,
@@ -460,8 +470,8 @@ installPress();
     .tl__mark-seat {
         position: absolute;
         top: 50%;
-        left: calc(var(--tl-at) * 100%);
-        translate: -50% -50%;
+        inset-inline-start: calc(var(--tl-at) * 100%);
+        translate: calc(-50% * var(--_tl-sign)) -50%;
         display: flex;
         line-height: 0;
         pointer-events: none;
@@ -479,7 +489,7 @@ installPress();
     .tl__span {
         position: absolute;
         inset-block: 0;
-        left: calc(var(--tl-l) * 100%);
+        inset-inline-start: calc(var(--tl-l) * 100%);
         width: calc(var(--tl-w) * 100%);
         overflow: hidden;
     }
@@ -492,7 +502,7 @@ installPress();
         position: absolute;
         inset: 0;
         background: var(--tl-accent);
-        transform: translateX(calc((var(--tl-f) - 1) * 100%));
+        transform: translateX(calc((var(--tl-f) - 1) * 100% * var(--_tl-sign)));
     }
 
     .tl__track[data-advancing] .tl__fill {
@@ -506,7 +516,7 @@ installPress();
     .tl__cap {
         position: absolute;
         inset-block: 0;
-        right: 0;
+        inset-inline-end: 0;
         inline-size: var(--timeline-track-h);
         border-radius: var(--radius-pill);
         background: var(--tl-accent);
@@ -715,7 +725,7 @@ installPress();
 @keyframes tl-detail {
     from {
         opacity: 0;
-        translate: calc(var(--tl-dir) * var(--space-atom)) 0;
+        translate: calc(var(--tl-dir) * var(--_tl-sign) * var(--space-atom)) 0;
     }
     to {
         opacity: 1;

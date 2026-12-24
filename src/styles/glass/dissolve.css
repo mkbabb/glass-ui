@@ -188,6 +188,20 @@
         transform-origin: right bottom;
     }
 
+    /* The mark sits by the inline axis, so the bloom's origin crosses with it. */
+    .glass-corner-host[data-corner="top-right"]:dir(rtl) {
+        transform-origin: left top;
+    }
+    .glass-corner-host[data-corner="top-left"]:dir(rtl) {
+        transform-origin: right top;
+    }
+    .glass-corner-host[data-corner="bottom-right"]:dir(rtl) {
+        transform-origin: left bottom;
+    }
+    .glass-corner-host[data-corner="bottom-left"]:dir(rtl) {
+        transform-origin: right bottom;
+    }
+
     .glass-corner-affordance {
         position: absolute;
         z-index: 1;

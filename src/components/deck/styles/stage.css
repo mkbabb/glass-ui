@@ -102,12 +102,12 @@
         display: flex;
         overflow: auto;
         overscroll-behavior: contain;
-        scroll-snap-type: x mandatory;
+        scroll-snap-type: inline mandatory;
         scrollbar-width: none;
     }
     .deck-stage[data-register="snap"][data-axis="vertical"] .deck-strip {
         flex-direction: column;
-        scroll-snap-type: y mandatory;
+        scroll-snap-type: block mandatory;
     }
     .deck-stage[data-register="snap"] .deck-strip::-webkit-scrollbar {
         display: none;

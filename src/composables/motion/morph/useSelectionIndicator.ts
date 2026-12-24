@@ -12,6 +12,7 @@ import {
 // alternative was a second spelling of `string | number` living here, which the
 // grammar law forbids outright.
 import type { SelectionValue } from "../../../components/_shared/selection";
+import { useDirection } from "../../dom/useDirection";
 
 /**
  * useSelectionIndicator is the library's single traveling-indicator writer. The dock
@@ -241,6 +242,12 @@ export function useSelectionIndicator<O extends SelectionOption>(
         () => vertical.value,
         () => nextTick(updateSliders),
     );
+
+    // The strip turned: the item is on the other side, and the indicator is there with it.
+    watch(useDirection(() => containerRef.value), () => {
+        placed = false;
+        nextTick(updateSliders);
+    });
 
     // ── Lifecycle ──
     //
