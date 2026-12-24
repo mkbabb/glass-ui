@@ -1,0 +1,1445 @@
+diff --git a/demo/shell/BottomDock.vue b/demo/shell/BottomDock.vue
+index 13b087e..a202a4e 100644
+--- a/demo/shell/BottomDock.vue
++++ b/demo/shell/BottomDock.vue
+@@ -222,6 +222,10 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
+     max-inline-size: min(60vw, 42rem);
+     flex: 1 1 auto;
+     white-space: nowrap;
++    /* The seats beside the strip stand closer than its feather is wide, so the feather is
++       narrower and lies over the strip's own padding. */
++    --fade-scroll-width: 0.5rem;
++    margin-inline: 0;
+ }
+ .demo-bottom-dock__tabs > * {
+     flex: 0 0 auto;
+diff --git a/src/components/card/scroll.css b/src/components/card/scroll.css
+index b08150f..9c78983 100644
+--- a/src/components/card/scroll.css
++++ b/src/components/card/scroll.css
+@@ -25,11 +25,11 @@
+        (This was the contract from the class's first cut: "apply to the scroll
+        wrapper inside a `<Card>`".)
+ 
+-       THE FEATHER is the ONE edge-fade register (utilities/base-misc.css
+-       §FADING-SCROLL): the same registered ramp custom, the same
+-       `--fade-scroll-width` (16px) public knob, the same keyframe. Only the mask
+-       shape is restated — that register's own idiom, stated three times in its
+-       own file for its three axes.
++       THE FEATHER reads the edge register (utilities/base.css §FADING-SCROLL): the
++       same registered width and the same `--fade-scroll-width` (16px) public knob. A
++       FadingScroll's feather is fixed over the port's own padding; this host has none to
++       lay it over, so its feather closes over the last of the scroll instead. A port that is
++       both (`<FadingScroll class="card-scroll-host">`) keeps the FadingScroll's.
+ 
+        THE TRAILING EDGE ONLY. A mask is fixed to the padding box, not to the
+        scrolled content, so a leading ramp would feather the STICKY header this
+@@ -44,6 +44,8 @@
+            answers by moving the scroll back across the threshold, which flips the
+            header again. The host keeps its scroll where the reader put it. */
+         overflow-anchor: none;
++    }
++    .card-scroll-host:where(:not(.fading-scroll)) {
+         mask-image: linear-gradient(
+             to bottom,
+             black calc(100% - var(--fade-end)),
+@@ -52,7 +54,15 @@
+     }
+ 
+     @supports (animation-timeline: scroll()) {
+-        .card-scroll-host {
++        @keyframes gl-fade-end-out {
++            from {
++                --fade-end: var(--fade-scroll-width);
++            }
++            to {
++                --fade-end: 0px;
++            }
++        }
++        .card-scroll-host:where(:not(.fading-scroll)) {
+             animation: gl-fade-end-out linear both;
+             animation-timeline: scroll(self block);
+             animation-range: calc(100% - var(--fade-scroll-width)) 100%;
+diff --git a/src/components/command/CommandList.vue b/src/components/command/CommandList.vue
+index 0a06d58..d9d170d 100644
+--- a/src/components/command/CommandList.vue
++++ b/src/components/command/CommandList.vue
+@@ -75,16 +75,14 @@ function revealChecked(list: HTMLElement): void {
+ </script>
+ 
+ <template>
+-    <!-- The list is the scroll port AND the fade port, one element — so the edge
+-       feather reads the same scroll state the rows scroll in. The `role="presentation"`
++    <!-- The list is the scroll port and the fade port, one element: the feather lies over
++       its own pad (styles.css), and the rows pass under it. The `role="presentation"`
+        wrapper div that used to sit inside is gone: it named nothing, and an extra
+        node between a listbox and its options is a node the a11y tree has to walk. -->
+     <RekaComboboxContent
+         ref="listRef"
+         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
+         data-slot="command-list"
+-        data-fade-start
+-        data-fade-end
+         :disable-outside-pointer-events="false"
+         :force-mount="leaving || undefined"
+         :data-surface="props.surface"
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 0f8360d..8c7532f 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -177,11 +177,9 @@
+            viewport tightens. It used to be a bare `60vh`, which on mobile measures
+            against the *largest* viewport and so let the list run under the URL bar. */
+         max-height: var(--overlay-max-block);
+-        /* The BLOCK axis is `.fading-scroll--y`'s (utilities/base-misc.css) — the list
+-           composes it for the edge feather, and that class already declares
+-           `overflow-y: auto`. Re-declaring it here was a same-value duplicate: one
+-           authority per axis, so only the inline axis this component actually owns is
+-           stated. */
++        /* The block axis is `.fading-scroll--y`'s (utilities/base-misc.css): the list
++           wears it for the edge feather, and that class declares `overflow-y: auto`, so
++           only the inline axis is stated here. */
+         overflow-x: hidden;
+         /* A scroll that reaches the list's end stops there: the page behind it, or the
+            Dialog's body around it, does not take the rest. */
+@@ -190,6 +188,11 @@
+         /* The plate pad — one axis, `--overlay-pad` 12, shared with the menu family.
+            `--panel-padding`'s 6 was a fourth number off the space series. */
+         padding: var(--overlay-pad);
++        /* The feather is as wide as that pad, so the first and last rows stand clear of it
++           where the list rests at an end. A list given less padding of its own fades over
++           what it has (`.fading-scroll`, utilities/base-misc.css). */
++        --fade-start: min(var(--fade-scroll-width), var(--overlay-pad));
++        --fade-end: min(var(--fade-scroll-width), var(--overlay-pad));
+     }
+ 
+     .command__group {
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index 97753c5..32269ee 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -13,7 +13,7 @@ import {
+  * Scroll behavior for the controls column.
+  *
+  * - `auto`   — the controls column renders a <FadingScroll axis="y"> scroll-port
+- *              (sharp at rest, feathered while overflowing); controls scroll when
++ *              (a hard edge at its head, a feather at its foot); controls scroll when
+  *              their intrinsic height exceeds the host. Default.
+  * - `always` — same <FadingScroll> scroll-port + thin scrollbar. Use when
+  *              authors want a fixed-height studio regardless of content.
+@@ -359,8 +359,7 @@ const containerStyle = computed(() => {
+ // The controls column uses <FadingScroll axis="y">. The
+ // `never` mode does NOT scroll (the host owns overflow — a popover/sheet host),
+ // so it renders a plain `<div>`; `auto`/`always` render the FadingScroll
+-// scroll-port (which sets `overflow-y: auto` itself + drives the per-edge
+-// scroll-state mask — sharp at rest, feathered while overflowing). `scrollMode`
++// scroll port, which sets `overflow-y: auto` itself. `scrollMode`
+ // thus selects the wrapper element, not a class.
+ const controlsScrolls = computed(() => props.scrollMode !== "never");
+ </script>
+@@ -458,12 +457,14 @@ const controlsScrolls = computed(() => props.scrollMode !== "never");
+         >
+             <!-- Controls column (layered config body) —
+                  the `auto`/`always` scroll modes render the <FadingScroll axis="y">
+-                 scroll-port (sharp at rest, feathered while overflowing) off the
+-                 retired `.scroll-fade-y` mask; `never` renders a plain div (the
+-                 host owns overflow). -->
++                 scroll port; `never` renders a plain div (the host owns overflow). The
++                 port fills the aside from edge to edge, so its first section stands at
++                 the aside's own edge, hard, and its foot feathers over its own padding
++                 (styles.css). -->
+             <FadingScroll
+                 v-if="controlsScrolls"
+                 axis="y"
++                :fade-start="false"
+                 class="configurator-controls flex-1 min-h-0 scrollbar-thin"
+             >
+                 <slot
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 3fc2783..d2c5dd2 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -114,6 +114,16 @@
+     .configurator-presets [role="group"] {
+         gap: var(--configurator-preset-row-gap);
+     }
++    /* The track's feathers reach into the row's own padding (`px-3`), so they are as wide
++       as it. */
++    .configurator-presets .configurator-gallery-track {
++        --fade-scroll-width: 0.75rem;
++    }
++    /* The controls port fills the aside, with the footer right under it: its foot takes no
++       reach, and the feather there lies over the port's own padding. */
++    .configurator-aside > .configurator-controls {
++        margin-block-end: 0;
++    }
+ 
+     /* 3. The DIVIDER register — dark-adaptive. The
+      *    section + inter-row dividers must survive the dark glass-floating plate:
+diff --git a/src/components/fading-scroll/FadingScroll.vue b/src/components/fading-scroll/FadingScroll.vue
+index 6871d31..ab03c95 100644
+--- a/src/components/fading-scroll/FadingScroll.vue
++++ b/src/components/fading-scroll/FadingScroll.vue
+@@ -1,31 +1,26 @@
+ <script setup lang="ts">
+-// FadingScroll — the library's single scroll-state-driven edge-fade primitive
+-// A thin default-slotted scroll-port wrapper: the root IS
+-// the scroll port, the default slot IS the scrolled content. The start edge
+-// feathers ONLY past `scroll > 0`, the end edge ONLY while trailing overflow
+-// remains — so the at-rest no-overflow edge is SHARP (the "Shy" defect,
+-// where the static `.scroll-fade-*` mask half-erased the first card's chrome at
+-// rest, is structurally impossible here).
+-//
+-// DUAL-PATH, single writer (mirrors `scroll-driven.css` / `useScrollProgress`):
+-//   - NATIVE PRIMARY: the `.fading-scroll` CSS recipe (utilities/base.css) drives
+-//     the per-edge `--fade-start` / `--fade-end` mask-width customs off a
+-//     `scroll(self inline|block)` timeline inside an `@supports
+-//     (animation-timeline: scroll())` block — ZERO JS on a supporting engine.
+-//   - JS FALLBACK: `useFadingScroll` writes the SAME customs, feature-detect-gated
+-//     OFF when the native timeline is supported (no double-feather).
+-// The CSS axis is selected by `data-fade-axis` (the root attr); the fallback
+-// reads the same `axis` prop.
+-import { computed, ref, toRef, watch } from "vue";
+-import { useFadingScroll } from "./composables/useFadingScroll";
++// FadingScroll: a scroll port with a fixed feather at each end. The root is the port and
++// the default slot its content. The feathers never change: each covers padding of the
++// port's own, so content at rest at an end stands clear of it and content that scrolls
++// passes under it. The stylesheet draws it all (`.fading-scroll`, utilities/base-misc.css);
++// no script reads the scroll and nothing is written while it moves.
++import { computed } from "vue";
+ 
+ const props = withDefaults(
+     defineProps<{
+         /** Scroll axis. `"x"` is the horizontal strip, `"y"` the vertical column. Default `"x"`. */
+         axis?: "x" | "y";
+-        /** Feather the start edge once scrolled past the start. Default `true`. */
++        /**
++         * Feather the start edge: content that has scrolled past the start fades under it,
++         * and at the start it stands clear. `false` draws a hard edge there and leaves the
++         * port no room of its own on that side. Default `true`.
++         */
+         fadeStart?: boolean;
+-        /** Feather the end edge while trailing overflow remains. Default `true`. */
++        /**
++         * Feather the end edge: content still to come fades under it, and at the end the
++         * last of it stands clear. `false` draws a hard edge there and leaves the port no
++         * room of its own on that side. Default `true`.
++         */
+         fadeEnd?: boolean;
+         /** Name the scroll port and expose it as a region. */
+         ariaLabel?: string;
+@@ -35,27 +30,11 @@ const props = withDefaults(
+     { axis: "x", fadeStart: true, fadeEnd: true },
+ );
+ 
+-const rootRef = ref<HTMLElement | null>(null);
+ const namedRegion = computed(() => Boolean(props.ariaLabel || props.ariaLabelledby));
+-
+-// The JS fallback. On a native-`scroll(self)`-supporting engine this attaches
+-// nothing (the CSS recipe is the sole writer); otherwise it writes the per-edge
+-// customs off the live scroll state. Single writer either way.
+-const fadingScroll = useFadingScroll(rootRef, {
+-    axis: toRef(props, "axis"),
+-    fadeStart: toRef(props, "fadeStart"),
+-    fadeEnd: toRef(props, "fadeEnd"),
+-});
+-
+-watch(
+-    () => [props.axis, props.fadeStart, props.fadeEnd],
+-    fadingScroll.measure,
+-);
+ </script>
+ 
+ <template>
+     <div
+-        ref="rootRef"
+         class="fading-scroll"
+         :class="axis === 'y' ? 'fading-scroll--y' : 'fading-scroll--x'"
+         :data-fade-axis="axis"
+diff --git a/src/components/fading-scroll/README.md b/src/components/fading-scroll/README.md
+index 7c59aef..31854b4 100644
+--- a/src/components/fading-scroll/README.md
++++ b/src/components/fading-scroll/README.md
+@@ -1,14 +1,8 @@
+-# FadingScroll — the scroll-state-driven edge-fade primitive
++# FadingScroll
+ 
+-`<FadingScroll>` is glass-ui's ONE scroll-state-aware edge-fade primitive: a thin
+-default-slotted scroll-port wrapper whose start edge feathers ONLY past
+-`scroll > 0` and whose end edge feathers ONLY while trailing overflow remains. It
+-supersedes the scroll-blind static `.scroll-fade-*` mask utilities (a clean
+-break, no alias) — those feathered BOTH edges unconditionally, so the first
+-card's chrome was half-erased at rest (the "Shy" defect). Here the at-rest
+-no-overflow edge is SHARP by construction.
+-
+-It reaches consumers via `@mkbabb/glass-ui/fading-scroll`.
++A scroll port whose two ends feather. `<FadingScroll>` is the port and its default slot the
++content: a chip strip on `axis="x"`, a column on `axis="y"`. It ships on
++`@mkbabb/glass-ui/fading-scroll`.
+ 
+ ```vue
+ <script setup lang="ts">
+@@ -16,93 +10,130 @@ import { FadingScroll } from "@mkbabb/glass-ui/fading-scroll";
+ </script>
+ 
+ <template>
+-    <!-- horizontal chip strip — feathers the right edge while it overflows -->
+     <FadingScroll axis="x" aria-label="Filters" class="flex gap-2 scrollbar-hidden">
+         <button v-for="c in chips" :key="c.id">{{ c.label }}</button>
+     </FadingScroll>
+ 
+-    <!-- vertical controls column — feathers the bottom edge while it overflows -->
+     <FadingScroll axis="y" class="flex-1 min-h-0 scrollbar-thin">
+         <ConfiguratorLayer v-for="s in sections" :key="s.id" v-bind="s" />
+     </FadingScroll>
+ </template>
+ ```
+ 
+----
+-
+ ## Props
+ 
+-| prop        | type            | default | meaning                                          |
+-| ----------- | --------------- | ------- | ------------------------------------------------ |
+-| `axis`      | `"x"` \| `"y"`  | `"x"`   | scroll axis (horizontal strip / vertical column) |
+-| `fadeStart` | `boolean`       | `true`  | feather the start edge once scrolled past start  |
+-| `fadeEnd`   | `boolean`       | `true`  | feather the end edge while trailing overflow      |
+-| `ariaLabel` / `ariaLabelledby` | `string` | — | optional accessible name; named ports become `role="region"` |
+-
+-The root IS the scroll port; the default slot IS the scrolled content. Pass the
+-flex/overflow/scrollbar utilities (`flex gap-2`, `scrollbar-hidden`, `min-h-0`)
+-on `<FadingScroll>` itself — they land on the scroll-port root.
+-Unnamed ports remain ordinary focusable scroll containers; Glass does not create
+-repeated, indistinguishable region landmarks.
+-
+-## The dual-path single-writer mechanism
+-
+-The edge fade is a `mask-image` whose per-edge ramp width is driven by two
+-registered `@property <length-percentage>` customs — `--fade-start` and
+-`--fade-end` — that interpolate between `0` (sharp) and `--fade-scroll-width`
+-(feathered). There is exactly ONE writer of those customs at a time:
+-
+-- **Native primary** — on an engine that supports `animation-timeline: scroll()`
+-  (Baseline Newly Available, the same bar `scroll-driven.css` cleared), the
+-  `.fading-scroll` CSS recipe in `src/styles/utilities/base.css` drives the
+-  customs off a `scroll(self inline)` (axis `x`) / `scroll(self block)` (axis
+-  `y`) timeline. `animation-range` opens `--fade-start` only once `scroll > 0`
+-  and closes `--fade-end` when there is no trailing overflow. ZERO JS.
+-- **JS fallback** — `useFadingScroll(el, { axis, fadeStart, fadeEnd })` (this
+-  dir's composable) writes the SAME customs off logical inline/block progress +
+-  `scrollWidth/Height −
+-  clientWidth/Height` with a `ResizeObserver` (the shared `useResizeObserver`
+-  substrate) + a rAF-coalesced `scroll` listener. It is feature-detect-gated OFF
+-  (`supportsScrollTimeline()`) when the native timeline is supported, so the two
+-  paths NEVER both write. Horizontal RTL progress normalizes negative,
+-  positive-ascending, and positive-descending `scrollLeft` models before edge
+-  selection — no double-feather (the `scroll-driven.css` /
+-  `useScrollProgress` discipline).
+-
+-## `useFadingScroll` — the composable form
+-
+-When wrapping the scroll port in a `<FadingScroll>` node would re-parent a
+-load-bearing anchor (e.g. the SegmentedTabs `variant="underline"` indicator
+-anchored on the container root), call `useFadingScroll(containerRef)` directly on
+-the existing scroll element — no extra DOM node. The composable applies the same
+-`--fade-start` / `--fade-end` customs to the element it is given.
+-
+-## PRM — a legibility cue, not motion
+-
+-Under `prefers-reduced-motion: reduce` the edge fade does NOT vanish (unlike the
+-`scroll-driven.css` animations, which sit under `no-preference` and disappear).
+-The fade is a legibility cue, so it stays present — it simply stops interpolating
+-(the native side drops the animated feather; the discrete overflow-edge presence
+-stays correct, which is also exactly what the JS fallback always did).
+-
+-## The token surface
+-
+-`--fade-scroll-width` (default `1rem`, inheriting, retunable on any ancestor) is
+-the public knob — it supersedes the retired `--mask-fade-width`. The registered
+-`@property` interpolation customs `--fade-start` / `--fade-end` are INTERNAL, not
+-a public token.
+-
+-## Colocation map
++| Prop | Type | Default | Meaning |
++|---|---|---|---|
++| `axis` | `"x"` \| `"y"` | `"x"` | the axis the port scrolls on |
++| `fadeStart` | `boolean` | `true` | feather the start edge; `false` draws a hard edge there |
++| `fadeEnd` | `boolean` | `true` | feather the end edge; `false` draws a hard edge there |
++| `ariaLabel`, `ariaLabelledby` | `string` | none | name the port, which makes it a `role="region"` |
++
++Classes and attributes land on the port. It is a Tab stop; pass `tabindex="-1"` where its
++content already takes the focus. A port with no name stays an ordinary focusable scroller, so
++a page does not fill with regions nobody can tell apart.
++
++## The feather
++
++The feathers never change. On each side that feathers the port pads itself by
++`--fade-scroll-width` (1rem, set on any ancestor) and reaches out of its place by as much, so:
++
++- at rest at an end, that feather covers empty padding, and the content stands where it would
++  with no feather, whole;
++- content that scrolls passes under the feather and fades;
++- content that fits is never touched.
++
++It is a mask and native scroll: no script, no scroll listener, no animation, in every browser
++and under Reduce Motion alike. A strip that runs right to left feathers from the right.
++
++A port's width, height or cap measures its content (`box-sizing: content-box`), so
++`max-h-80` is 80 of content, and the feathers stand outside it.
++
++### Where the port has no room to reach
+ 
++The port reaches `--fade-scroll-width` past its place at each feathering end. That is right
++inside a padded card, or in a column whose `gap` is at least as wide. Where the port fills a
++plate from edge to edge, or a neighbour stands closer than that, take the reach back on that
++side with a margin of 0. The feather then lies over the port's own padding, inside its place,
++and the content rests that much further in:
++
++```vue
++<FadingScroll axis="y" class="my-0 flex-1 min-h-0">…</FadingScroll>
+ ```
+-fading-scroll/
+-├── FadingScroll.vue                 # the scroll-port wrapper (root = port, slot = content)
+-├── composables/
+-│   └── useFadingScroll.ts           # the JS fallback writer + the composable form
+-├── index.ts                         # barrel
+-└── README.md                        # this file
++
++A port sized to 100% of a plate that clips (`h-full` in a card with `overflow: hidden`) also
++takes `box-sizing: border-box`, or it runs past the plate by its own padding and the plate
++cuts the feather off:
++
++```vue
++<FadingScroll axis="y" class="my-0 box-border h-full min-h-0">…</FadingScroll>
+ ```
+ 
+-The CSS half lives in `src/styles/utilities/base.css` (the `.fading-scroll`
+-recipe + the `@property` customs); the token lives in
+-`src/styles/tokens/offsets-sizing.css` (`--fade-scroll-width`).
++Where there is some room but less than the feather, narrow it. A `ConfiguratorLayer`'s body
++clips 8px above and below its content, so a port in one sets `--fade-scroll-width: 0.5rem`.
++
++Or draw a hard edge there with `:fade-start="false"`: under a sticky header, for example,
++whose own edge already says that more is above.
++
++### Margins, sizes and padding of your own
++
++The reach is a negative margin, so a margin of yours on the scroll axis takes it away and the
++content moves by one feather. Tailwind's `space-y-*` and `space-x-*` are such margins: they
++set both on every child but the last. Space the column with `gap`, or put the port in a plain
++`<div>` and let the margin fall on that:
++
++```vue
++<div class="space-y-4">
++    <div><FadingScroll axis="y" class="max-h-80">…</FadingScroll></div>
++    <p>…</p>
++</div>
++```
++
++A `ConfiguratorLayer`'s body is a `space-y-2` column, so a port with rows after it in one
++takes the `<div>` too. For a margin on the port alone, take the feather off it:
++`margin-block-start: calc(1rem - var(--fade-scroll-width))`.
++
++`content-box` holds on the other axis as well. A column with `w-full` and side padding comes
++out wider than its host by that padding, and a strip with a set height and block padding
++taller by it. Drop the `w-full`, since a block fills its host without it, or set
++`box-sizing: border-box`. With `border-box` a size or cap on the scroll axis counts the
++feathers too, so add their two widths to it.
++
++Padding of your own on the port's scroll axis replaces the feather's, and the feather never
++passes it: over 8px of padding a 1rem feather fades for those 8px and stops. Keep it at
++`--fade-scroll-width` or more, with the margin at 0, or put it on the content.
++
++A block whose text or tracks run past its own box, such as a `<pre>`, a formula or a grid of
++fixed columns, leaves its end under the feather, since the port's padding follows the
++block's box. Size the block by its content: `width: max-content; min-width: 100%`.
++
++An inline box does the same in Safari, which leaves the port's end padding out past an
++`inline-flex`, `inline-grid` or `inline-block` child that overflows. Give such a row
++`display: flex` or `grid` and `width: max-content`, or make the port itself a flex row.
++
++### Bringing something into view
++
++`scrollIntoView()` and the browser's own scroll to a focused control stop clear of the
++feather: the port sets `scroll-padding` to its width. Script that measures by hand has to
++leave the same room, since `getBoundingClientRect()`, `clientWidth` and `clientHeight` all
++take in the padding under the feathers:
++
++```ts
++const box = port.getBoundingClientRect(), style = getComputedStyle(port);
++const left = box.left + parseFloat(style.paddingLeft);
++const right = box.right - parseFloat(style.paddingRight);
++```
++
++### A feather on a scroller you cannot wrap
++
++Put the classes and the two attributes on the element; the stylesheet does the rest:
++
++```html
++<ul class="fading-scroll fading-scroll--x" data-fade-start data-fade-end>…</ul>
++```
++
++`--fade-scroll-width` is the public knob. `--fade-start` and `--fade-end`, the widths the mask
++reads, are internal.
++
++The recipe is in `src/styles/utilities/base-misc.css`, and the token in
++`src/styles/tokens/offsets.css`.
+diff --git a/src/components/fading-scroll/composables/useFadingScroll.ts b/src/components/fading-scroll/composables/useFadingScroll.ts
+deleted file mode 100644
+index b310b5a..0000000
+--- a/src/components/fading-scroll/composables/useFadingScroll.ts
++++ /dev/null
+@@ -1,185 +0,0 @@
+-// useFadingScroll — the JS fallback writer for the scroll-state-driven edge
+-// fade. The single shared scroll-aware measurement path (it generalizes the
+-// per-row measure loop into one writer).
+-//
+-// DUAL-PATH with a SINGLE writer (the `scroll-driven.css` / `useScrollProgress`
+-// discipline). The native `@supports (animation-timeline: scroll())` CSS recipe
+-// in `utilities/base.css` owns the visual axis on the compositor when the engine
+-// supports it; this composable is the feature-detected fallback that writes the
+-// SAME `--fade-start` / `--fade-end` mask-width customs. The two never both
+-// write: `supportsScrollTimeline()` gates the listener/observer machinery OFF on
+-// a supporting engine, so there is no double-feather.
+-//
+-// PRM is NOT an outer gate here (unlike `scroll-driven.css`). The edge fade is a
+-// LEGIBILITY cue, not motion — under `prefers-reduced-motion: reduce` it does
+-// not vanish; the discrete overflow-edge presence stays correct (the customs are
+-// written present-or-absent, the native side drops the interpolation, the
+-// fallback was always discrete). So this composable runs under PRM too.
+-
+-import { onBeforeUnmount, onMounted, ref, unref } from "vue";
+-import type { MaybeRef, Ref } from "vue";
+-import { useResizeObserver } from "../../../composables/dom/useResizeObserver";
+-import { supportsScrollTimeline } from "../../../composables/motion/scroll/supportsCssTimeline";
+-import { SNAP_TOLERANCE } from "../constants";
+-
+-type RtlScrollType = "negative" | "positive-ascending" | "positive-descending";
+-
+-let rtlScrollType: RtlScrollType | undefined;
+-
+-function getRtlScrollType(): RtlScrollType {
+-    if (rtlScrollType || typeof document === "undefined")
+-        return rtlScrollType ?? "negative";
+-
+-    const port = document.createElement("div");
+-    const content = document.createElement("div");
+-    port.dir = "rtl";
+-    port.style.cssText =
+-        "position:absolute;inset:0 auto auto 0;visibility:hidden;width:4px;height:1px;overflow:scroll";
+-    content.style.width = "8px";
+-    port.append(content);
+-    document.body.append(port);
+-
+-    if (port.scrollLeft > 0) rtlScrollType = "positive-descending";
+-    else {
+-        port.scrollLeft = 1;
+-        rtlScrollType = port.scrollLeft === 0 ? "negative" : "positive-ascending";
+-    }
+-
+-    port.remove();
+-    return rtlScrollType;
+-}
+-
+-/** Normalize every browser RTL scrollLeft model to distance from inline-start. */
+-export function normalizeHorizontalScrollLeft(
+-    scrollLeft: number,
+-    max: number,
+-    direction: string,
+-    type?: RtlScrollType,
+-): number {
+-    const rtlType = type ?? (direction === "rtl" ? getRtlScrollType() : undefined);
+-    const logical = direction !== "rtl"
+-        ? scrollLeft
+-        : rtlType === "negative"
+-          ? -scrollLeft
+-          : rtlType === "positive-descending"
+-            ? max - scrollLeft
+-            : scrollLeft;
+-    return Math.min(max, Math.max(0, logical));
+-}
+-
+-export interface UseFadingScrollOptions {
+-    /** Scroll axis. `"x"` reads scrollLeft/Width; `"y"` reads scrollTop/Height. Default `"x"`. */
+-    axis?: MaybeRef<"x" | "y">;
+-    /** Feather the start edge once scrolled past the start. Default `true`. */
+-    fadeStart?: MaybeRef<boolean>;
+-    /** Feather the end edge while trailing overflow remains. Default `true`. */
+-    fadeEnd?: MaybeRef<boolean>;
+-}
+-
+-export interface UseFadingScrollControls {
+-    /** True when this composable is the ACTIVE writer (the native timeline is absent). */
+-    readonly active: Readonly<Ref<boolean>>;
+-    /** Re-measure the scroll state and rewrite the customs. Safe to call manually. */
+-    measure: () => void;
+-    /** Detach all listeners/observers. Auto-called on unmount in a component scope. */
+-    stop: () => void;
+-}
+-
+-/**
+- * Drive the per-edge `--fade-start` / `--fade-end` mask-width customs off an
+- * element's live scroll state, the JS fallback for the native `scroll(self)`
+- * timeline. On a supporting engine this attaches NOTHING (the CSS recipe is the
+- * sole writer); on a non-supporting engine it measures `scrollLeft/Top`,
+- * `scrollWidth/Height − clientWidth/Height`, a `ResizeObserver` (the shared
+- * `useResizeObserver` substrate) + a rAF-coalesced `scroll` listener, writing
+- * `--fade-start = --fade-scroll-width` only past `scroll > 0` and `--fade-end`
+- * only while trailing overflow remains. The customs default to `0px` (no
+- * feather) so the at-rest no-overflow edge is SHARP.
+- *
+- * @param target the scroll-port element (the same element the CSS customs apply to)
+- */
+-export function useFadingScroll(
+-    target: MaybeRef<HTMLElement | null>,
+-    options: UseFadingScrollOptions = {},
+-): UseFadingScrollControls {
+-    const { axis = "x", fadeStart = true, fadeEnd = true } = options;
+-
+-    // The composable is the ACTIVE writer only when the native timeline is
+-    // absent. On a supporting engine `active` is false and nothing attaches.
+-    const active = ref(!supportsScrollTimeline());
+-
+-    let rafId = 0;
+-    let resizeStop: (() => void) | null = null;
+-
+-    function applyEdges(start: boolean, end: boolean): void {
+-        const el = unref(target);
+-        if (!el) return;
+-        // The customs read `var(--fade-scroll-width)` for a feathered edge and
+-        // `0px` for a sharp one — the same two endpoints the native
+-        // `animation-range` interpolates between.
+-        el.style.setProperty("--fade-start", start ? "var(--fade-scroll-width)" : "0px");
+-        el.style.setProperty("--fade-end", end ? "var(--fade-scroll-width)" : "0px");
+-    }
+-
+-    function measure(): void {
+-        const el = unref(target);
+-        if (!el) return;
+-        const horizontal = unref(axis) === "x";
+-        const max =
+-            horizontal
+-                ? el.scrollWidth - el.clientWidth
+-                : el.scrollHeight - el.clientHeight;
+-        const pos = horizontal
+-            ? normalizeHorizontalScrollLeft(
+-                  el.scrollLeft,
+-                  max,
+-                  getComputedStyle(el).direction,
+-              )
+-            : Math.min(max, Math.max(0, el.scrollTop));
+-        const atStart = pos <= SNAP_TOLERANCE;
+-        const atEnd = pos >= max - SNAP_TOLERANCE;
+-        applyEdges(unref(fadeStart) && !atStart, unref(fadeEnd) && !atEnd);
+-    }
+-
+-    // rAF-coalesce the scroll handler — a single in-flight frame per burst. This
+-    // is the `useScrollProgress` fallback idiom (a one-shot coalescing guard, NOT
+-    // a free-running `useRAFLoop`, which would burn frames while the strip sits
+-    // idle — the scroll fade only needs a measure on the scroll/resize edge).
+-    function onScroll(): void {
+-        if (rafId) return;
+-        rafId = requestAnimationFrame(() => {
+-            rafId = 0;
+-            measure();
+-        });
+-    }
+-
+-    function attach(): void {
+-        const el = unref(target);
+-        if (!el) return;
+-        el.addEventListener("scroll", onScroll, { passive: true });
+-        // Width/height changes shift the overflow extent — re-measure on resize
+-        // via the shared substrate (rAF-batched dispatch built in).
+-        const ro = useResizeObserver(target as Ref<HTMLElement | null>, measure);
+-        resizeStop = ro.stop;
+-        measure();
+-    }
+-
+-    function stop(): void {
+-        const el = unref(target);
+-        el?.removeEventListener("scroll", onScroll);
+-        resizeStop?.();
+-        resizeStop = null;
+-        if (rafId) {
+-            cancelAnimationFrame(rafId);
+-            rafId = 0;
+-        }
+-    }
+-
+-    onMounted(() => {
+-        if (!active.value) return; // native timeline owns the axis — attach nothing
+-        attach();
+-    });
+-    onBeforeUnmount(stop);
+-
+-    return { active, measure, stop };
+-}
+diff --git a/src/components/fading-scroll/constants.ts b/src/components/fading-scroll/constants.ts
+deleted file mode 100644
+index 5dc4c09..0000000
+--- a/src/components/fading-scroll/constants.ts
++++ /dev/null
+@@ -1,12 +0,0 @@
+-/**
+- * Module-scope constant colocated with the FadingScroll family. Promoted out of
+- * `composables/useFadingScroll.ts` verbatim.
+- */
+-
+-/**
+- * Tolerance (CSS px) absorbing scroll-snap jitter — `snap-mandatory` parks the
+- * active card a few px off the true start, so the start edge reads as sharp until
+- * the user genuinely scrolls past the first child. Promoted verbatim from the
+- * bespoke `PresetPickerRow` SNAP_TOLERANCE.
+- */
+-export const SNAP_TOLERANCE = 12;
+diff --git a/src/components/fading-scroll/index.ts b/src/components/fading-scroll/index.ts
+index 2ed022e..4107344 100644
+--- a/src/components/fading-scroll/index.ts
++++ b/src/components/fading-scroll/index.ts
+@@ -1,6 +1 @@
+ export { default as FadingScroll } from "./FadingScroll.vue";
+-export {
+-    useFadingScroll,
+-    type UseFadingScrollOptions,
+-    type UseFadingScrollControls,
+-} from "./composables/useFadingScroll";
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7aa8367..ef945de 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -298,19 +298,17 @@ const onEscapeKeyDown = useLayerEscape({
+                 {{ sheetName }}
+             </div>
+             <!-- The scroll buttons serve a mouse resting over the anchored list. The phone
+-                 sheet scrolls by touch and wheel, and its fade edges show there is more, so it
++                 sheet scrolls by touch and wheel, and a row its edge cuts shows there is more, so it
+                  opens without them: on an overflowing sheet they were a mount in its first
+                  frame and a row of its room. -->
+             <SelectScrollButton v-if="!sheet" direction="up" />
+-            <!-- The viewport is the scroll port AND the fade port: one element, so the
+-                 edge feather reads the SAME scroll state reka scrolls. Its inset and
++            <!-- The viewport is the scroll port and the fade port, one element: the
++                 feather lies over its own inset. That inset, the feather's width and
+                  the option corner derived from it are precompiled together in
+                  glass/overlay-plate.css — the law lives beside the plate it measures
+                  against, not in a utility here. -->
+             <RekaSelectViewport
+                 data-slot="select-viewport"
+-                data-fade-start
+-                data-fade-end
+                 :class="
+                     cn(
+                         'fading-scroll fading-scroll--y w-full',
+diff --git a/src/composables/motion/scroll/scrollReader.ts b/src/composables/motion/scroll/scrollReader.ts
+index 0f914bf..935688c 100644
+--- a/src/composables/motion/scroll/scrollReader.ts
++++ b/src/composables/motion/scroll/scrollReader.ts
+@@ -71,8 +71,8 @@ function readExtent(source: ScrollSource): number {
+  * Attach ONE rAF-coalesced scroll listener to the source and call `onTick(reader)`
+  * once per scroll burst (a single in-flight frame). The `onTick` callback reads the
+  * live `position()`/`extent()` off the returned reader. The listener is the SAME
+- * `{ passive: true }` scroll listener `useScrollTracker` and `useFadingScroll`
+- * already used — factored to ONE site.
++ * `{ passive: true }` scroll listener `useScrollTracker` already used — factored to ONE
++ * site.
+  *
+  * @param source the scroll source (element / Window / null)
+  * @param onTick called once per coalesced scroll frame with the live reader
+@@ -86,7 +86,7 @@ export function createScrollReader(
+ 
+     function schedule(): void {
+         // The one-shot coalescing guard — at most one in-flight frame per burst (the
+-        // `useScrollProgress`/`useFadingScroll` fallback idiom, NOT a free-running loop).
++        // `useScrollProgress` fallback idiom, NOT a free-running loop).
+         if (rafId) return;
+         if (typeof requestAnimationFrame !== "function") {
+             // SSR / a test runner with no rAF: run synchronously (the listener still
+diff --git a/src/composables/motion/scroll/useScrollTrigger.ts b/src/composables/motion/scroll/useScrollTrigger.ts
+index 56e3b29..b1c8725 100644
+--- a/src/composables/motion/scroll/useScrollTrigger.ts
++++ b/src/composables/motion/scroll/useScrollTrigger.ts
+@@ -25,7 +25,7 @@
+ // is the legitimate JS-on-a-native-engine case: the ramp is native, the EVENTS are
+ // JS, one reader.
+ //
+-// PRM (the discrete-events-survive model, the useFadingScroll precedent). Under
++// PRM (the discrete-events-survive model). Under
+ // `prefers-reduced-motion: reduce` the continuous `progress` ramp drops to a
+ // DISCRETE snap (the native CSS ramp's interpolation drops via the outer PRM gate;
+ // the JS `progress` snaps to the nearest endpoint) — but `onCross`/`onEnter`/
+@@ -230,8 +230,8 @@ export function useScrollTrigger(
+         // storm); the crossing direction is read off the position delta (so a tiny
+         // jitter at the boundary does not re-fire — the trigger is below `flipDeltaPx`
+         // tolerance only matters for the `direction` ref, the crossing itself is the
+-        // strict past/not-past flip). The crossing events fire under PRM too (the
+-        // useFadingScroll discrete-survives model) — they are NOT gated on `reduced`.
++        // strict past/not-past flip). The crossing events fire under PRM too — they are
++        // NOT gated on `reduced`.
+         for (let i = 0; i < triggers.length; i++) {
+             const t = triggers[i];
+             const px = resolveTriggerPx(t.at, reader);
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35..edd0be2 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -460,6 +460,10 @@
+     [data-slot="select-viewport"] {
+         padding: var(--overlay-viewport-inset);
+         overscroll-behavior: contain;
++        /* The feather (`.fading-scroll`, which the viewport wears) lies over the inset and
++           no further, so an option at rest at an end stands clear of it. */
++        --fade-start: min(var(--fade-scroll-width), var(--overlay-viewport-inset));
++        --fade-end: min(var(--fade-scroll-width), var(--overlay-viewport-inset));
+     }
+ 
+     /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 71e60e7..fc1223d 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -17,11 +17,9 @@
+     --lift-lg: -4px;
+ 
+     /* Layout tokens */
+-    /* `--fade-scroll-width` is the public edge-fade ramp
+-       width knob for `<FadingScroll>` (inheriting, retunable on any ancestor).
+-       It superseded the scroll-BLIND `.scroll-fade-*` static masks' knob
+-       `--mask-fade-width`, which retired in a CLEAN BREAK (no alias) at the
+-       4.1.0 cut — alongside the static utilities. */
++    /* How wide a scroller's edge feathers: a FadingScroll's two ends, and the room its port
++       pads and reaches by; a panning SegmentedTabs strip's cut end; `.card-scroll-host`'s
++       foot. Set it on any ancestor; 0px draws a hard edge. */
+     --fade-scroll-width: 1rem;
+     /* Dock content overflow caps. When dock content exceeds
+        these dimensions, the inner `.dock-layers` (horizontal) /
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index c013b4a..516daa3 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -1,8 +1,7 @@
+ /* utilities/base-misc.css
+    The @layer components FORM/INTERACTION TAIL — depth-text,
+-   preserve-3d, ios input fix, fading-scroll (scroll-state-driven edge fade) +
+-   the @supports (animation-timeline: scroll()) native path, deferred-section,
+-   gold-shimmer, kbd.
++   preserve-3d, ios input fix, fading-scroll (the fixed edge feather),
++   deferred-section, gold-shimmer, kbd.
+    this partial holds the post-tap-squish tail so
+    each partial stays under the no-god-module 500-line bound. @import-ed by
+    utilities.css IMMEDIATELY AFTER base.css — two adjacent same-`@layer
+@@ -37,24 +36,30 @@
+         font-size: max(1rem, 1em);
+     }
+ 
+-    /* ── Fading scroll — the scroll-STATE-driven edge fade ──
+-       `<FadingScroll>`'s recipe. Each edge's ramp width is a registered
+-       `--fade-start` / `--fade-end` custom (above, default 0px = SHARP), driven
+-       by the
+-       `scroll(self)` timeline so the start edge feathers only past `scroll > 0`
+-       and the end edge only while trailing overflow remains.
++    /* ── Fading scroll: a scroll port with a fixed feather at each end ──
++       `<FadingScroll>`'s recipe; the root is the port. The feathers never change. On each
++       side that feathers (`data-fade-start`, `data-fade-end`) the port pads itself by the
++       feather's width, `--fade-scroll-width`, and reaches out of its place by as much, so
++       at rest the feather covers empty padding and the content keeps its place, whole.
++       Scrolled content passes under it. Native scroll alone: no timeline, no script, and
++       nothing to animate.
+ 
+-       The root IS the scroll port (the component sets overflow via the consumer's
+-       utilities — `overflow-x-auto` / `overflow-y-auto` come from the class the
+-       consumer passes; the axis floor below sets the OTHER axis). The 4-stop
+-       mask reads the two customs; at rest both are 0px so the gradient is a flat
+-       opaque pass-through (no feather). */
++       A port that feathers measures its content (`content-box`), so a width, height or cap
++       set on it leaves the content the room it names, whatever the feather adds outside.
++
++       Where the port has no room to reach into (it fills a plate, or a neighbour stands
++       closer than the feather is wide), take the reach back with a margin of 0 on that
++       side; the feather then lies over the port's own padding, inside its place. A part
++       whose list pads itself (the Select's, the Command's) wears the class without the two
++       attributes and sets the internal widths to its own pad.
++
++       The second mask layer keeps the port's content box opaque, so a feather never passes
++       the padding under it: a port padded by less than its feather is wide fades over that
++       padding alone, and its content at rest is still whole. */
+     .fading-scroll {
+-        /* The base mask is axis-specialized by the modifier classes below. The
+-           default-x case uses the inline ramp; the y case the block ramp. */
+         mask-image:
+             linear-gradient(
+-                to right,
++                var(--_fade-direction),
+                 transparent 0,
+                 black var(--fade-start),
+                 black calc(100% - var(--fade-end)),
+@@ -63,37 +68,49 @@
+             linear-gradient(black, black),
+             linear-gradient(black, black),
+             linear-gradient(black, black),
++            linear-gradient(black, black),
+             linear-gradient(black, black);
++        mask-clip: border-box, content-box, border-box, border-box, border-box, border-box;
++    }
++    .fading-scroll:where([data-fade-start], [data-fade-end]) {
++        box-sizing: content-box;
++    }
++    .fading-scroll:where([data-fade-start]) {
++        --fade-start: var(--fade-scroll-width);
++    }
++    .fading-scroll:where([data-fade-end]) {
++        --fade-end: var(--fade-scroll-width);
+     }
+     .fading-scroll--x {
++        --_fade-direction: to right;
+         overflow-x: auto;
+-        mask-image:
+-            linear-gradient(
+-                to right,
+-                transparent 0,
+-                black var(--fade-start),
+-                black calc(100% - var(--fade-end)),
+-                transparent 100%
+-            ),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black);
++    }
++    .fading-scroll--x:where(:dir(rtl)) {
++        --_fade-direction: to left;
++    }
++    .fading-scroll--x:where([data-fade-start]) {
++        margin-inline-start: calc(-1 * var(--fade-scroll-width));
++        padding-inline-start: var(--fade-scroll-width);
++        scroll-padding-inline-start: var(--fade-scroll-width);
++    }
++    .fading-scroll--x:where([data-fade-end]) {
++        margin-inline-end: calc(-1 * var(--fade-scroll-width));
++        padding-inline-end: var(--fade-scroll-width);
++        scroll-padding-inline-end: var(--fade-scroll-width);
+     }
+     .fading-scroll--y {
++        --_fade-direction: to bottom;
+         overflow-y: auto;
+-        mask-image:
+-            linear-gradient(
+-                to bottom,
+-                transparent 0,
+-                black var(--fade-start),
+-                black calc(100% - var(--fade-end)),
+-                transparent 100%
+-            ),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black),
+-            linear-gradient(black, black);
++    }
++    .fading-scroll--y:where([data-fade-start]) {
++        margin-block-start: calc(-1 * var(--fade-scroll-width));
++        padding-block-start: var(--fade-scroll-width);
++        scroll-padding-block-start: var(--fade-scroll-width);
++    }
++    .fading-scroll--y:where([data-fade-end]) {
++        margin-block-end: calc(-1 * var(--fade-scroll-width));
++        padding-block-end: var(--fade-scroll-width);
++        scroll-padding-block-end: var(--fade-scroll-width);
+     }
+ 
+     /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
+@@ -104,8 +121,8 @@
+     .fading-scroll {
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: calc(-1 * var(--focus-ring-width));
+-        mask-size: 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
+-        mask-position: 0 0, top, bottom, left, right;
++        mask-size: 100% 100%, 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
++        mask-position: 0 0, 0 0, top, bottom, left, right;
+         mask-repeat: no-repeat;
+         /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
+         --_transition-reduced:
+@@ -118,6 +135,7 @@
+     .fading-scroll:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         mask-size:
++            100% 100%,
+             100% 100%,
+             100% var(--focus-ring-width),
+             100% var(--focus-ring-width),
+@@ -125,82 +143,6 @@
+             var(--focus-ring-width) 100%;
+     }
+ 
+-    /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
+-       timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
+-       Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
+-       wrapped in `prefers-reduced-motion: no-preference` — the fade is a
+-       LEGIBILITY cue, not motion, so it stays present under PRM (it merely stops
+-       interpolating; the discrete overflow-edge presence stays correct, and the
+-       registered customs make even the static endpoints land right). */
+-    @supports (animation-timeline: scroll()) {
+-        /* The start edge: from sharp (0) to feathered, completing within the
+-           first `--fade-scroll-width` of scroll — so at `scroll = 0` the start is
+-           SHARP and it ramps in only once the user genuinely scrolls past. */
+-        @keyframes gl-fade-start-in {
+-            from {
+-                --fade-start: 0px;
+-            }
+-            to {
+-                --fade-start: var(--fade-scroll-width);
+-            }
+-        }
+-        /* The end edge: feathered while trailing overflow remains, ramping OUT to
+-           sharp over the last `--fade-scroll-width` of scroll — so at the scroll
+-           end (no trailing overflow) the end is SHARP. */
+-        @keyframes gl-fade-end-out {
+-            from {
+-                --fade-end: var(--fade-scroll-width);
+-            }
+-            to {
+-                --fade-end: 0px;
+-            }
+-        }
+-        /* x axis — `scroll(self inline)`; two animations on the ONE element, each
+-           gated by `animation-range` to the start / end sliver of the scroll
+-           distance. `fadeStart`/`fadeEnd` props toggle their respective
+-           animation off via the `[data-fade-*]` presence attrs. */
+-        .fading-scroll--x[data-fade-start] {
+-            animation: gl-fade-start-in linear both;
+-            animation-timeline: scroll(self inline);
+-            animation-range: 0 var(--fade-scroll-width);
+-        }
+-        .fading-scroll--x[data-fade-end] {
+-            animation: gl-fade-end-out linear both;
+-            animation-timeline: scroll(self inline);
+-            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
+-        }
+-        /* BOTH edges on one element compose as two named animations. */
+-        .fading-scroll--x[data-fade-start][data-fade-end] {
+-            animation:
+-                gl-fade-start-in linear both,
+-                gl-fade-end-out linear both;
+-            animation-timeline: scroll(self inline), scroll(self inline);
+-            animation-range:
+-                0 var(--fade-scroll-width),
+-                calc(100% - var(--fade-scroll-width)) 100%;
+-        }
+-        /* y axis — `scroll(self block)`. */
+-        .fading-scroll--y[data-fade-start] {
+-            animation: gl-fade-start-in linear both;
+-            animation-timeline: scroll(self block);
+-            animation-range: 0 var(--fade-scroll-width);
+-        }
+-        .fading-scroll--y[data-fade-end] {
+-            animation: gl-fade-end-out linear both;
+-            animation-timeline: scroll(self block);
+-            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
+-        }
+-        .fading-scroll--y[data-fade-start][data-fade-end] {
+-            animation:
+-                gl-fade-start-in linear both,
+-                gl-fade-end-out linear both;
+-            animation-timeline: scroll(self block), scroll(self block);
+-            animation-range:
+-                0 var(--fade-scroll-width),
+-                calc(100% - var(--fade-scroll-width)) 100%;
+-        }
+-    }
+-
+     /* ── Deferred section — render-skip an offscreen subtree ──────
+        `content-visibility: auto` skips layout/paint/style of an offscreen
+        subtree — the INP-under-load lever (heavy-substrate consumers).
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index 73f2abc..f555e9d 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -11,30 +11,16 @@
+    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ 
+ /* ═══════════════════════════════════════════════
+-   §FADING-SCROLL — the per-edge mask-width interpolation customs
++   §FADING-SCROLL — each edge's feather width
+ 
+-   `<FadingScroll>`'s scroll-state-driven edge fade is a `mask-image` whose two
+-   per-edge ramp widths are these registered `@property <length-percentage>`
+-   customs. Registered (not bare custom props) so they INTERPOLATE smoothly off
+-   the `scroll(self)` timeline below — an unregistered custom would jump between
+-   the textual `0px` / `var(--fade-scroll-width)` endpoints rather than feathering.
+-   `inherits: false`: each scroll port owns its own edge state (an ancestor must
+-   never push a fade-width onto an unrelated descendant strip — the retired
+-   `--progress-crescendo` / `--ripple-radius` registrations followed the same rule).
+-   `initial-value: 0px` = the SHARP floor: an at-rest, no-overflow edge has NO
+-   feather (the "Shy" defect — the static `.scroll-fade-*` mask half-erased
+-   the first card's chrome at rest — is structurally impossible because the
+-   default is sharp and the timeline OPENS the feather only on real scroll).
++   A feathering port masks its two ends by these registered lengths, 0 by default, which
++   is a hard edge. `.fading-scroll` (base-misc.css) sets them once, from
++   `--fade-scroll-width`, on each side that feathers. They are registered so that the two
++   parts whose feather does change can tween them: a panning SegmentedTabs strip
++   (components/tabs/styles/segmented.css) and `.card-scroll-host` (components/card/scroll.css).
++   `inherits: false`, so a port never passes its feather to a port inside it.
+ 
+-   These customs are INTERNAL (not a public token). The public knob is
+-   `--fade-scroll-width` (offsets-sizing.css). Co-registered HERE (the consuming
+-   CSS file) per the `@property --dock-morph-t` in dock.css precedent — a
+-   component's typed property rides its own recipe file.
+-
+-   Co-written by the `useFadingScroll` JS fallback (the dual-path single writer):
+-   the native `scroll(self)` timeline below owns these customs on a supporting
+-   engine, the composable writes the SAME two customs when it is absent. Never
+-   both — the composable feature-detect-gates OFF under timeline support.
++   They are internal. The public knob is `--fade-scroll-width` (tokens/offsets.css).
+    ═══════════════════════════════════════════════ */
+ @property --fade-start {
+     syntax: "<length-percentage>";
+diff --git a/tests-visual/fading-scroll.spec.ts b/tests-visual/fading-scroll.spec.ts
+index 165237d..bc3704b 100644
+--- a/tests-visual/fading-scroll.spec.ts
++++ b/tests-visual/fading-scroll.spec.ts
+@@ -1,241 +1,59 @@
+-// BA.W-FADING-SCROLL — fading-scroll.spec.ts, the BINDING π edge-fade readback (the
+-// captured own-surface at-rest-sharp truth; the cardinal-lesson DELTA). proof:fading-scroll
+-// proves the recipe SOURCE; THIS spec proves the painted RENDER — the AZ P-1 source-green/
+-// visually-broken gap is the close-class failure BA exists to fix, so the live readback of
+-// the per-edge mask-width customs + the captured frames are the binding truth, never the
+-// source diff alone.
+-//
+-// THE BINDING ARMS (the W7 readback):
+-//   (a) THE MECHANISM — a self-mounted overflowing `.fading-scroll--x` strip: at-rest
+-//       (scrollLeft = 0) the resolved `--fade-start` is 0px (start edge SHARP — the R8-08
+-//       defect gone) and `--fade-end` feathers (trailing overflow cue present); scrolled to
+-//       the end, `--fade-end` collapses to 0px (sharp) and `--fade-start` feathers; a strip
+-//       that FITS (no overflow) shows NEITHER edge feathered. Both axes (x + y).
+-//   (b) THE LIVE AURORA SURFACES (the real migrated consumers) — the `/substrates/aurora`
+-//       route's `<FadingScroll axis="y">` controls column reads `--fade-start: 0px` at rest
+-//       (top edge sharp); the PresetPickerRow `<FadingScroll axis="x">` reads `--fade-start:
+-//       0px` at rest (the first card's chrome sharp).
+-//   (c) THE BLOB MOOD ROW (the R8-08 surface) — the `/substrates/blob` mood-preset row, once
+-//       wrapped in `<FadingScroll axis="x">` (the W-GOO-REDRESS coordination seam), reads
+-//       `--fade-start: 0px` at rest. Tolerant if the wrap has not yet landed (the sibling's
+-//       file) — recorded SKIP, not a false RED.
+-//
+-// At ≥2 viewports, BOTH modes. Fail-CLOSED on the mechanism arm: an at-rest start feather /
+-// an end feather on a fitting strip reds the recompute, exit non-zero.
++// FadingScroll's fixed feather, read off the page: content at rest at an end is whole, a
++// port that fits is untouched, and scrolling writes nothing and runs no animation.
+ 
+ import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { fileURLToPath } from "node:url";
+-import { mkdirSync } from "node:fs";
+ 
+-const VISUAL_DIR = fileURLToPath(
+-    new URL("../docs/tranches/BA/audit/visual", import.meta.url),
+-);
+-
+-const VIEWPORTS = [
+-    { name: "mobile", width: 390, height: 844 },
+-    { name: "desktop", width: 1280, height: 800 },
+-] as const;
+-
+-async function setDark(page: Page, dark: boolean): Promise<void> {
+-    await page.evaluate((d) => {
+-        document.documentElement.classList.toggle("dark", d);
+-    }, dark);
+-}
+-
+-// Resolve a CSS length custom (e.g. "0px" / "16px") to a number of px.
+-function pxOf(raw: string): number {
+-    const m = raw.trim().match(/^(-?[\d.]+)px$/);
+-    return m ? Number(m[1]) : NaN;
+-}
+-
+-// ── (a) THE MECHANISM — a self-mounted overflowing strip ─────────────────────────────────
+ for (const axis of ["x", "y"] as const) {
+-    test(`mechanism — .fading-scroll--${axis} at-rest start SHARP, scrolled end SHARP, fits NEITHER`, async ({
+-        page,
+-    }) => {
++    test(`a feathering port on ${axis} keeps its content's place and whole ends`, async ({ page }) => {
+         await page.goto("/", { waitUntil: "networkidle" });
+-        const result = await page.evaluate(async (ax) => {
+-            // Mount an OVERFLOWING strip and a FITTING strip with the recipe class.
+-            const mk = (overflow: boolean) => {
+-                const el = document.createElement("div");
+-                el.className = `fading-scroll fading-scroll--${ax}`;
+-                el.setAttribute("data-fade-start", "");
+-                el.setAttribute("data-fade-end", "");
+-                const horizontal = ax === "x";
+-                el.style.cssText = horizontal
+-                    ? "width:300px;height:60px;display:flex;gap:8px;"
+-                    : "width:60px;height:300px;display:flex;flex-direction:column;gap:8px;";
+-                const n = overflow ? 12 : 1;
++        const read = await page.evaluate(async (ax) => {
++            const x = ax === "x";
++            const host = document.createElement("div");
++            host.style.cssText = "position:fixed;top:100px;left:100px;width:300px;height:300px;display:flex;flex-direction:column;align-items:stretch;";
++            const mk = (n: number, feather: boolean) => {
++                const port = document.createElement("div");
++                port.className = `fading-scroll fading-scroll--${ax}`;
++                if (feather) port.toggleAttribute("data-fade-start", true), port.toggleAttribute("data-fade-end", true);
++                port.style.cssText = `display:flex;flex-direction:${x ? "row" : "column"};min-height:0;`;
+                 for (let i = 0; i < n; i++) {
+                     const c = document.createElement("div");
+-                    c.style.cssText = horizontal
+-                        ? "flex:0 0 120px;height:40px;background:#888;"
+-                        : "flex:0 0 120px;width:40px;background:#888;";
+-                    el.appendChild(c);
++                    c.style.cssText = "flex:0 0 120px;min-width:40px;min-height:40px;background:#888;";
++                    port.append(c);
+                 }
+-                document.body.appendChild(el);
+-                return el;
+-            };
+-            // The BINDING readback: drive the ACTUAL scroll position and read the
+-            // resolved per-edge customs. The single writer (native scroll(self)
+-            // timeline on chromium-headless-new, the JS fallback elsewhere) drives
+-            // --fade-start/--fade-end off the REAL scrollLeft/Top — so we never write
+-            // the customs by hand (that would fight the live animation); we scroll and
+-            // observe, which is the truth the user reads.
+-            const overflowing = mk(true);
+-            const fitting = mk(false);
+-            // The composable doesn't run on a hand-mounted node (no Vue instance), so
+-            // on the native engine the CSS recipe is the writer; to also exercise the
+-            // discrete path deterministically we dispatch a scroll + a settle frame.
+-            const horizontal = ax === "x";
+-            const maxOf = (el: HTMLElement) =>
+-                horizontal
+-                    ? el.scrollWidth - el.clientWidth
+-                    : el.scrollHeight - el.clientHeight;
+-            const settle = () =>
+-                new Promise((r) =>
+-                    requestAnimationFrame(() => requestAnimationFrame(r)),
+-                );
+-            const scrollTo = (el: HTMLElement, frac: number) => {
+-                const max = maxOf(el);
+-                if (horizontal) el.scrollLeft = max * frac;
+-                else el.scrollTop = max * frac;
+-            };
+-            await settle();
+-
+-            // AT REST (scroll 0): start edge SHARP, end edge FEATHERED (overflow present).
+-            scrollTo(overflowing, 0);
+-            await settle();
+-            const atRest = {
+-                fadeStart: getComputedStyle(overflowing).getPropertyValue("--fade-start"),
+-                fadeEnd: getComputedStyle(overflowing).getPropertyValue("--fade-end"),
+-                hasMask:
+-                    getComputedStyle(overflowing).maskImage !== "none" ||
+-                    getComputedStyle(overflowing).webkitMaskImage !== "none",
+-            };
+-
+-            // SCROLLED TO END (frac 1): start edge FEATHERED, end edge SHARP.
+-            scrollTo(overflowing, 1);
+-            await settle();
+-            const atEnd = {
+-                fadeStart: getComputedStyle(overflowing).getPropertyValue("--fade-start"),
+-                fadeEnd: getComputedStyle(overflowing).getPropertyValue("--fade-end"),
++                host.replaceChildren(port);
++                document.body.append(host);
++                return port;
+             };
+-
+-            // FITS (no overflow): NEITHER edge feathered (scroll 0, range never opens).
+-            const fits = {
+-                fadeStart: getComputedStyle(fitting).getPropertyValue("--fade-start"),
+-                fadeEnd: getComputedStyle(fitting).getPropertyValue("--fade-end"),
+-                max: maxOf(fitting),
++            const near = (el: Element) => (x ? el.getBoundingClientRect().left : el.getBoundingClientRect().top) - 100;
++            const far = (el: Element) => (x ? el.getBoundingClientRect().right : el.getBoundingClientRect().bottom) - 100;
++            const frame = () => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
++
++            const plain = near(mk(12, false).firstElementChild!);
++            const port = mk(12, true);
++            const atStart = near(port.firstElementChild!);
++            let writes = 0;
++            const watch = new MutationObserver((l) => (writes += l.length));
++            watch.observe(port, { attributes: true, subtree: true });
++            const mask = getComputedStyle(port).maskImage;
++            for (let i = 1; i <= 20; i++) {
++                if (x) port.scrollLeft = (port.scrollWidth * i) / 20;
++                else port.scrollTop = (port.scrollHeight * i) / 20;
++                await frame();
++            }
++            watch.disconnect();
++            const out = {
++                plain,
++                atStart,
++                atEnd: far(port.lastElementChild!),
++                writes,
++                sameMask: getComputedStyle(port).maskImage === mask,
++                animations: port.getAnimations({ subtree: true }).length,
+             };
+-
+-            overflowing.remove();
+-            fitting.remove();
+-            return { atRest, atEnd, fits };
++            host.remove();
++            return out;
+         }, axis);
+-
+-        // AT REST: start edge SHARP (0px), end edge FEATHERED (> 0).
+-        expect(pxOf(result.atRest.fadeStart)).toBe(0);
+-        expect(pxOf(result.atRest.fadeEnd)).toBeGreaterThan(0);
+-        expect(result.atRest.hasMask).toBe(true);
+-        // SCROLLED TO END: start FEATHERED, end SHARP.
+-        expect(pxOf(result.atEnd.fadeStart)).toBeGreaterThan(0);
+-        expect(pxOf(result.atEnd.fadeEnd)).toBe(0);
+-        // FITS: NEITHER edge feathered.
+-        expect(result.fits.max).toBeLessThanOrEqual(0);
+-        expect(pxOf(result.fits.fadeStart)).toBe(0);
+-        expect(pxOf(result.fits.fadeEnd)).toBe(0);
+-    });
+-}
+-
+-// ── (b) THE LIVE AURORA SURFACES (the real migrated consumers) ───────────────────────────
+-test("live — aurora controls column + preset row read --fade-start: 0px at rest", async ({
+-    page,
+-}) => {
+-    await page.goto("/substrates/aurora", { waitUntil: "networkidle" });
+-    await page.waitForTimeout(400);
+-    const readings = await page.evaluate(() => {
+-        const out: { sel: string; fadeStart: string | null }[] = [];
+-        // The migrated surfaces carry the .fading-scroll recipe class. Read every
+-        // .fading-scroll port that is at scroll 0 and report its resolved --fade-start.
+-        const ports = Array.from(
+-            document.querySelectorAll<HTMLElement>(".fading-scroll"),
+-        );
+-        for (const el of ports) {
+-            const atStart = (el.scrollLeft || 0) <= 1 && (el.scrollTop || 0) <= 1;
+-            if (!atStart) continue;
+-            out.push({
+-                sel: el.getAttribute("data-fade-axis") ?? el.className,
+-                fadeStart: getComputedStyle(el).getPropertyValue("--fade-start").trim(),
+-            });
+-        }
+-        return out;
++        expect(read.atStart).toBeCloseTo(read.plain, 1);
++        expect(read.atEnd).toBeCloseTo(300, 0);
++        expect(read).toMatchObject({ writes: 0, sameMask: true, animations: 0 });
+     });
+-    // At least one migrated FadingScroll port present, and every at-rest port reads
+-    // --fade-start: 0px (the start edge SHARP — no at-rest feather).
+-    expect(readings.length).toBeGreaterThan(0);
+-    for (const r of readings) {
+-        expect(pxOf(r.fadeStart ?? "")).toBe(0);
+-    }
+-});
+-
+-// ── (c) THE BLOB MOOD ROW (the R8-08 surface; the W-GOO-REDRESS coordination seam) ───────
+-test("live — blob mood row start edge SHARP at rest (post W-GOO-REDRESS wrap)", async ({
+-    page,
+-}) => {
+-    await page.goto("/substrates/blob", { waitUntil: "networkidle" });
+-    await page.waitForTimeout(400);
+-    const reading = await page.evaluate(() => {
+-        // The mood row is wrapped in <FadingScroll axis="x"> by W-GOO-REDRESS. If the
+-        // wrap has not yet landed (the sibling's file), report null → SKIP, not a RED.
+-        const port = document.querySelector<HTMLElement>(
+-            '[role="tablist"][aria-label="Blob presets"]',
+-        );
+-        if (!port) return { found: false, fadeStart: null as string | null };
+-        // The port itself OR its FadingScroll ancestor carries the recipe.
+-        const fader = port.closest<HTMLElement>(".fading-scroll") ?? port;
+-        const isFader = fader.classList.contains("fading-scroll");
+-        return {
+-            found: isFader,
+-            fadeStart: isFader
+-                ? getComputedStyle(fader).getPropertyValue("--fade-start").trim()
+-                : null,
+-        };
+-    });
+-    if (!reading.found) {
+-        test.skip(true, "blob mood-row <FadingScroll> wrap not yet landed (W-GOO-REDRESS seam)");
+-        return;
+-    }
+-    expect(pxOf(reading.fadeStart ?? "")).toBe(0);
+-});
+-
+-// ── THE CAPTURED DELTA — the blob mood row + the aurora column (both modes) ───────────────
+-for (const vp of VIEWPORTS) {
+-    for (const mode of [false, true] as const) {
+-        test(`DELTA capture — blob mood row [${mode ? "dark" : "light"}] @ ${vp.name}`, async ({
+-            page,
+-        }) => {
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.setViewportSize({ width: vp.width, height: vp.height });
+-            await page.goto("/substrates/blob", { waitUntil: "networkidle" });
+-            await setDark(page, mode);
+-            await page.waitForTimeout(500);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}W-FADING-SCROLL-blob-after-${mode ? "dark" : "light"}-${vp.name}.png`,
+-            });
+-        });
+-        test(`DELTA capture — aurora controls column [${mode ? "dark" : "light"}] @ ${vp.name}`, async ({
+-            page,
+-        }) => {
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.setViewportSize({ width: vp.width, height: vp.height });
+-            await page.goto("/substrates/aurora", { waitUntil: "networkidle" });
+-            await setDark(page, mode);
+-            await page.waitForTimeout(500);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}W-FADING-SCROLL-aurora-after-${mode ? "dark" : "light"}-${vp.name}.png`,
+-            });
+-        });
+-    }
+ }
+diff --git a/tests/components/fading-scroll.contract.test.ts b/tests/components/fading-scroll.contract.test.ts
+index 42cbb7a..b968954 100644
+--- a/tests/components/fading-scroll.contract.test.ts
++++ b/tests/components/fading-scroll.contract.test.ts
+@@ -1,7 +1,8 @@
+ import { mount } from "@vue/test-utils";
+-import { describe, expect, it } from "vitest";
++import { describe, expect, it, vi } from "vitest";
++import { createApp } from "vue";
++import * as surface from "@glass/components/fading-scroll";
+ import FadingScroll from "@glass/components/fading-scroll/FadingScroll.vue";
+-import { normalizeHorizontalScrollLeft } from "@glass/components/fading-scroll/composables/useFadingScroll";
+ 
+ describe("FadingScroll", () => {
+     it("creates a region only when the caller names the scroll port", () => {
+@@ -19,14 +20,34 @@ describe("FadingScroll", () => {
+         });
+     });
+ 
+-    it("normalizes every horizontal RTL scrollLeft model from inline-start", () => {
+-        expect(normalizeHorizontalScrollLeft(40, 100, "ltr", "negative")).toBe(40);
+-        expect(normalizeHorizontalScrollLeft(-40, 100, "rtl", "negative")).toBe(40);
+-        expect(
+-            normalizeHorizontalScrollLeft(40, 100, "rtl", "positive-ascending"),
+-        ).toBe(40);
+-        expect(
+-            normalizeHorizontalScrollLeft(60, 100, "rtl", "positive-descending"),
+-        ).toBe(40);
++    it("marks each side that feathers, and only that side", () => {
++        const both = mount(FadingScroll);
++        expect(both.attributes()).toMatchObject({ "data-fade-start": "", "data-fade-end": "" });
++
++        const end = mount(FadingScroll, { props: { fadeStart: false } });
++        expect(end.attributes("data-fade-start")).toBeUndefined();
++        expect(end.attributes("data-fade-end")).toBe("");
++    });
++
++    it("listens to no scroll and writes nothing when it moves", async () => {
++        // Mounted by Vue alone: the test utility's own mount listens to every event.
++        const listen = vi.spyOn(HTMLElement.prototype, "addEventListener");
++        const host = document.body.appendChild(document.createElement("div"));
++        const app = createApp(FadingScroll);
++        app.mount(host);
++        const el = host.firstElementChild as HTMLElement;
++        const before = el.outerHTML;
++        el.scrollLeft = 40;
++        el.dispatchEvent(new Event("scroll"));
++        await new Promise((r) => setTimeout(r, 50));
++
++        expect(listen.mock.calls.filter(([type]) => type === "scroll")).toEqual([]);
++        expect(el.outerHTML).toBe(before);
++        listen.mockRestore();
++        app.unmount();
++    });
++
++    it("ships the component alone", () => {
++        expect(Object.keys(surface)).toEqual(["FadingScroll"]);
+     });
+ });

@@ -1,0 +1,29 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 1 test using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag (1.0m)
+
+
+  1) [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('code').filter({ hasText: 'linear(' }).first()
+
+
+       97 |         // the readout code block under the playground (the break-all linear() literal).
+       98 |         const readout = page.locator("code", { hasText: "linear(" }).first();
+    >  99 |         await readout.scrollIntoViewIfNeeded();
+          |                       ^
+      100 |         await expect(readout).toBeVisible();
+      101 |         const before = await readout.innerText();
+      102 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/scroll-1200/trees/t/tests-visual/motion-demo.spec.ts:99:23
+
+    Error Context: tests-visual/test-results/motion-demo-motion-demo-π--e30ce-near-readout-on-slider-drag-chromium-headless-new/error-context.md
+
+  1 failed
+    [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag 

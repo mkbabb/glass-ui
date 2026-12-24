@@ -1,0 +1,974 @@
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index fed32a7..d001a84 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -77,9 +77,8 @@ deforms the indicator.
+ 
+ State is `[data-active]`, presence-gated, on both semantics. `[aria-pressed]` and
+ `[aria-selected]` are two spellings of one fact, and a paint rule that picks one is
+-dead on the other — which is how the drag bootstrap came to key `aria-pressed` and
+-leave the liquid tab dead on every `role="tablist"` strip. The ARIA attributes
+-themselves are untouched: they are the accessibility contract, not the paint hook.
++dead on the other. The ARIA attributes themselves are untouched: they are the
++accessibility contract, not the paint hook.
+ 
+ ---
+ 
+@@ -182,11 +181,10 @@ src/components/tabs/
+ ├── composables/
+ │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
+ │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
+-│   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+-│   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
++│   └── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
+ ├── styles/
+ │   ├── segmented.css          # the material grammar, the glide and the rest paint
+-│   └── drag.css               # the liquid-tab drag affordance + travel occlusion
++│   └── drag.css               # the grab affordance of the dock's layer switcher
+ └── index.ts                   # the package barrel
+ ```
+ 
+@@ -197,7 +195,7 @@ neither did when the map was written. The engine is the library-wide
+ `useSelectionIndicator`, not a tabs-local leaf. The `styles/` pair was on disk and
+ absent from the map, so the map understated the dir in both directions.]
+ 
+-The SFC is the carved shell: the responsive-collapse, roving-focus and drag concerns
++The SFC is the carved shell: the responsive-collapse, roving-focus and overflow concerns
+ live in their colocated `composables/` leaves, which the SFC IMPORTS back — it does
+ not inline them.
+ 
+@@ -223,8 +221,9 @@ edit. A consumer row that wants the same colour-only hover writes
+ - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
+   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
+   not hand-roll a second keyboard handler.
+-- `useTabDragMorph` — the `:draggable` pull/drag-to-morph liquid-tab gesture,
+-  composing the shared `useDragMorph` primitive. Do not fork a second drag engine.
++
++A tab is chosen by a press or by the arrow keys. The strip takes no drag: a swipe over
++one that overflows pans it.
+ 
+ ---
+ 
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 3d2839d..439c96d 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -27,12 +27,9 @@ import {
+ // indicator always measures via JS, so Chrome and Safari paint the same pixels by
+ // construction.
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+-import { useTabDragMorph } from "./composables/useTabDragMorph";
+ import { useTabResponsive } from "./composables/useTabResponsive";
+ import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+-// Motion weight is the sole drag-enrichment axis.
+-import { useMotionAxis } from "../_shared/useMotionAxis";
+ 
+ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     variant: "pill",
+@@ -41,9 +38,6 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     responsive: false,
+ });
+ 
+-// Resolved `full` motion arms drag enrichment; the other modes keep selection intact.
+-const motionAxis = useMotionAxis(() => props.motion);
+-
+ // Vue 3.5 defineModel — single-select, typed by the options' value union `T`
+ // (`string` by default). (The multi-select array model retired with the
+ // `:multi-select` prop; a multi-pressed strip is a ToggleGroup.)
+@@ -134,26 +128,6 @@ onBeforeUpdate(() => {
+     buttonRefs.value = [];
+ });
+ 
+-
+-// ── Liquid tab motion ───────────────────────────────────────────────────
+-//
+-// The drag-morph wiring (the center-anchored snap targets, the `useDragMorph` call,
+-// the option/axis refresh watchers) lives in the colocated
+-// `useTabDragMorph` composable. The SFC binds `drag.dragging` and `dragEnabled`;
+-// useElementMorph owns
+-// the gesture transform.
+-// template; the drag is the `pill` material ONLY + the `:draggable` opt-in.
+-const { dragEnabled, drag } = useTabDragMorph({
+-    indicatorRef,
+-    isVertical,
+-    isUnderline,
+-    // Drag arms only for resolved `full` motion.
+-    draggable: () => motionAxis.armed.value,
+-    stripOptions,
+-    buttonRefs,
+-    model,
+-});
+-
+ // The mobile Select emits an untyped value; it resolves through the options, so
+ // the model only ever receives one of them.
+ function onMobileUpdate(value: unknown) {
+@@ -204,10 +178,8 @@ function onMobileUpdate(value: unknown) {
+         :aria-orientation="
+             isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
+         "
+-        :data-motion="motionAxis.dataMotion.value"
+         :data-shape="barShape"
+         :data-overflow="strip.overflow.value"
+-        :style="motionAxis.hostStyle.value"
+         :class="
+             cn(
+                 'segmented-tabs',
+@@ -250,9 +222,7 @@ function onMobileUpdate(value: unknown) {
+         >
+             <!-- THE ONE indicator node — both materials, every engine, always present.
+                  `aria-hidden` because it is pure decoration and would otherwise be a
+-                 non-`tab` element child of a `role="tablist"`. When draggable it carries
+-                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
+-                 grabbed state; the shared morph engine owns its compositor offset. -->
++                 non-`tab` element child of a `role="tablist"`. -->
+             <div
+                 ref="indicatorRef"
+                 aria-hidden="true"
+@@ -265,8 +235,6 @@ function onMobileUpdate(value: unknown) {
+                     // pill is glass; the underline composes the shared paper ink-mark
+                     // register, which this makes its FIRST real class consumer.
+                     isUnderline ? 'paper-ink-mark' : 'glass-capsule',
+-                    dragEnabled && 'glass-drag-grabbable',
+-                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
+                 ]"
+                 :style="singleSliderStyle"
+             />
+diff --git a/src/components/tabs/composables/useTabDragMorph.ts b/src/components/tabs/composables/useTabDragMorph.ts
+deleted file mode 100644
+index 2f64c64..0000000
+--- a/src/components/tabs/composables/useTabDragMorph.ts
++++ /dev/null
+@@ -1,121 +0,0 @@
+-import { computed, watch, nextTick } from "vue";
+-import type { ComputedRef, Ref } from "vue";
+-import {
+-    useDragMorph,
+-    type DragMorphSnapTarget,
+-    type UseDragMorphReturn,
+-} from "../../../composables/motion/morph/useDragMorph";
+-import type { SegmentedTabOption } from "../types";
+-
+-/**
+- * Package-private composable for `SegmentedTabs.vue` — the LIQUID
+- * TAB (the `:draggable` axis). A composable held under the
+- * no-god-module bound, beside the `useTabIndicator` colocation sibling; the SFC
+- * IMPORTS it and binds only its state; the shared morph owner writes geometry.
+- *
+- * When `:draggable`, the `pill` indicator is wired to `useDragMorph` with the snap
+- * targets resolved off the CENTER-ANCHORED button geometry (the SAME measure
+- * `useTabIndicator` runs — reused, never re-measured). Dragging the indicator follows
+- * the finger and flings to the nearest tab center on release → `onSnap` writes the
+- * `model`. The drag is the `pill` material ONLY. The indicator keeps its size while
+- * it follows: no velocity squish is written.
+- */
+-export interface UseTabDragMorphParams {
+-    /** The active indicator element (the drag follow target). */
+-    indicatorRef: Ref<HTMLElement | null>;
+-    /** True for the vertical (block-axis) orientation. */
+-    isVertical: ComputedRef<boolean>;
+-    /** True for the underline material (drag is a no-op there). */
+-    isUnderline: ComputedRef<boolean>;
+-    /** The `:draggable` prop (ADDITIVE, default false). */
+-    draggable: () => boolean;
+-    /** The strip's rendered options (the snap targets + the refresh trigger). */
+-    stripOptions: ComputedRef<SegmentedTabOption[]>;
+-    /** Per-option button refs, index-aligned to `stripOptions`. */
+-    buttonRefs: Ref<HTMLElement[]>;
+-    /** The single-select model — the fling-to-nearest commits the selection. */
+-    model: Ref<string | undefined>;
+-}
+-
+-export interface UseTabDragMorphReturn {
+-    /** True when the drag is live (the `pill` material + the `:draggable` prop). */
+-    dragEnabled: ComputedRef<boolean>;
+-    /** The `useDragMorph` handle (the SFC binds its gesture state). */
+-    drag: UseDragMorphReturn;
+-}
+-
+-export function useTabDragMorph(
+-    params: UseTabDragMorphParams,
+-): UseTabDragMorphReturn {
+-    const {
+-        indicatorRef,
+-        isVertical,
+-        isUnderline,
+-        draggable,
+-        stripOptions,
+-        buttonRefs,
+-        model,
+-    } = params;
+-
+-    const dragEnabled = computed(() => draggable() && !isUnderline.value);
+-
+-    // The snap targets — the center-anchored button centers on the active axis. kf
+-    // `Draggable` tracks CLIENT-space pointer coords (`clientX`/`clientY`), so the snap
+-    // centers are resolved in the SAME client space (`getBoundingClientRect`) — the
+-    // nearest-snap resolution + the `decayRest` projection compare like spaces (the
+-    // center-anchor geometry the same as `useTabIndicator`, in client coords).
+-    function resolveSnapTargets(): DragMorphSnapTarget<string>[] {
+-        return stripOptions.value.map((o, idx) => {
+-            const btn = buttonRefs.value[idx];
+-            const r = btn?.getBoundingClientRect();
+-            const center = r
+-                ? isVertical.value
+-                    ? r.top + r.height / 2
+-                    : r.left + r.width / 2
+-                : 0;
+-            return { value: o.value, center };
+-        });
+-    }
+-
+-    const drag = useDragMorph<string>({
+-        handle: indicatorRef,
+-        axis: () => (isVertical.value ? "y" : "x"),
+-        snapTargets: resolveSnapTargets,
+-        onSnap: (value) => {
+-            // The fling-to-nearest commits the selection — the consumer model is the
+-            // single source of truth (no shadow). The click-travel squish does not fire
+-            // here (the drag owns its own squish via `useDragMorph`).
+-            if (model.value !== value) model.value = value;
+-        },
+-    });
+-
+-    // Arm `reattach` on the live indicator element.
+-    // `useDragMorph.reattach()` runs ONCE in setup, PRE-MOUNT, when `indicatorRef` is
+-    // still null — the early-return leaves the `Draggable` UNBUILT — and nothing re-arms
+-    // it: on mount `dragEnabled`/`stripOptions.length`/`isVertical` are all STABLE (the
+-    // pill is `motion:full` → `dragEnabled` is born true, the option count and axis do
+-    // not change), so a NON-immediate watch never fires with a live element and the drag
+-    // stays dead. Watching the indicator ELEMENT itself (`indicatorRef.value`) with
+-    // `{ immediate: true }` gives `reattach` its first LIVE call the tick the element
+-    // resolves (the immediate run is a null-guarded no-op; the null→element transition
+-    // fires the real arm), and re-arms on every option/orientation change (the snap
+-    // centers themselves are re-read at each press). `refresh` is a no-op mid-gesture +
+-    // a no-op on a null node, so the immediate arm is safe.
+-    watch(
+-        () =>
+-            [
+-                indicatorRef.value,
+-                stripOptions.value.length,
+-                isVertical.value,
+-                dragEnabled.value,
+-            ] as const,
+-        () => {
+-            if (dragEnabled.value && indicatorRef.value) {
+-                nextTick(() => drag.refresh());
+-            }
+-        },
+-        { immediate: true },
+-    );
+-
+-    return { dragEnabled, drag };
+-}
+diff --git a/src/components/tabs/composables/useTabResponsive.ts b/src/components/tabs/composables/useTabResponsive.ts
+index ca7ae08..a9327b0 100644
+--- a/src/components/tabs/composables/useTabResponsive.ts
++++ b/src/components/tabs/composables/useTabResponsive.ts
+@@ -6,7 +6,7 @@ import type { SegmentedTabOption, SegmentedTabsResponsive } from "../types";
+  * Package-private composable for `SegmentedTabs.vue` (the
+  * roving-focus/responsive carve). The responsive-collapse concern
+  * (the `<Select>`-below-the-breakpoint fold) lives here, held under
+- * the no-god-module bound — the `useTabIndicator`/`useTabDragMorph` colocation-sibling
++ * the no-god-module bound — the `useTabRovingFocus` colocation-sibling
+  * pattern. The SFC IMPORTS it and binds `stripValue`/`stripOptions`/`showMobileSelect`
+  * in its template + feeds `stripValue`/`stripOptions` to the indicator/roving concerns.
+  *
+diff --git a/src/components/tabs/styles/drag.css b/src/components/tabs/styles/drag.css
+index 5b56cc6..5281450 100644
+--- a/src/components/tabs/styles/drag.css
++++ b/src/components/tabs/styles/drag.css
+@@ -1,23 +1,9 @@
+-/* SegmentedTabs drag styles.
+-   The additive decoration tail of the SegmentedTabs grammar: the
+-   `.glass-drag-lift`/`.glass-drag-grabbable` pull affordance.
+-   A partial held under the no-god-module 500-line bound; @import-ed by styles/index.css IMMEDIATELY AFTER segmented-tabs.css. ~~Unlayered~~ [2026-09-22 · BK register wave 10-1 — `@layer components`, as segmented.css is] (matches segmented-tabs.css) — the tail is additive decoration with unique selectors. */
+-/* ════════════════════════════════════════════════════════════════════════
+-   The `.glass-drag-lift` decoration (the pull affordance).
++/* The grab affordance of a part that is pulled.
+ 
+-   The `useDragMorph` consumer adds this class to the morph element while
+-   `dragging` is true (the SegmentedTabs indicator or DockLayerGroup travelling
+-   indicator). It is the visual "this is grabbable + grabbed"
+-   affordance — the GRAB cursor + the `will-change: transform` compositor hint
+-   that promotes the lozenge to its own layer for the 1:1 follow. No light rides
+-   it (the block below). It carries NO transform itself (the
+-   offset + squish are the primitive's own `transform`/`--stretch` writes, the
+-   §6 compositor channels); this class only paints the affordance + the hint.
+-
+-   The grab cursor sits on the morph element AT REST too (a draggable indicator
+-   reads grabbable before the grab), so `.glass-drag-grabbable` marks the rest
+-   affordance and `.glass-drag-lift` adds the grabbing state. PRM does not gate
+-   the cursor/hint (they are not motion). */
++   `.glass-drag-grabbable` is worn by a sortable list's handle, and by the dock's layer
++   switcher's indicator while it can be pulled; `.glass-drag-lift` by that indicator while
++   it is held. They set the cursor, and a held part its own layer; the part's own drag
++   writes where it goes. A SegmentedTabs strip takes no drag. */
+ @layer components {
+     .glass-drag-grabbable {
+         cursor: grab;
+@@ -26,64 +12,6 @@
+ 
+     .glass-drag-lift {
+         cursor: grabbing;
+-        /* Promote to its own compositor layer for the 1:1 follow (the translate write
+-           is compositor-only; the hint keeps the plate off the main-thread paint). */
+         will-change: transform;
+-        /* NO catch-light rides this class. No light follows the pointer on any glass
+-           surface (glass/material.css), and the still state light there lights a rung,
+-           a dock control or a glass Button that holds a state; the SegmentedTabs
+-           indicator carries `.glass-capsule` alone, which is none of these, so a grabbed
+-           lozenge reads by cursor and geometry, deliberately. This block carries only
+-           the grabbing-distinct bits (the grab cursor + the `will-change` hint). */
+-    }
+-
+-    /* ════════════════════════════════════════════════════════════════════════
+-       The tabs `:draggable` z-order double-repair (Kill B).
+-
+-       The SegmentedTabs pill indicator is a SIBLING behind the tab buttons: at rest
+-       `.segmented-indicator` is `z-0` (segmented-tabs.css) UNDER `.segmented-tab`
+-       `z-index: 1`, so the LABEL paints crisp ON TOP of the glass plate (correct — the plate
+-       is a backing surface, the glyph is the foreground). But that same stack makes the
+-       indicator UNGRABBABLE two ways, and both must fall or the liquid tab stays dead:
+-
+-         · THE GRAB BOOTSTRAP — kf `Draggable` binds `pointerdown` on the INDICATOR node,
+-           yet a press on the active pill hits the z-1 BUTTON (a sibling, not an
+-           ancestor of the indicator), so the gesture never reaches the drag listener.
+-           On a DRAGGABLE strip (the indicator carries `.glass-drag-grabbable`) the ACTIVE
+-           button forwards the press THROUGH to the indicator beneath: `pointer-events:
+-           none` drops it from hit-testing WITHOUT touching paint (the label stays
+-           painted on top; `elementFromPoint(indicatorCenter)` + the initial `pointerdown`
+-           now land on the indicator). NON-active buttons keep `pointer-events`
+-           (click-to-select is byte-identical); the active pill is grab-to-drag (the
+-           iOS-27 read — the selected segment is the physical lozenge). Keyboard is
+-           untouched — `pointer-events` does not gate focus or `keydown`, so the roving
+-           tabindex contract stays whole (WCAG 2.1.1 alternative intact).
+-
+-           THE ACTIVE TAB IS `[data-active]`, and that is the whole fix for the defect
+-           this rule carried from birth. It keyed `[aria-pressed="true"]`, which a
+-           `role="tablist"` strip never emits — it emits `aria-selected` — so on every
+-           tabs-semantic strip the forward never fired and the liquid tab was simply
+-           dead, silently, while the toggle-semantic strips worked. One state, one
+-           spelling, and the two semantics stop being able to disagree about it.
+-
+-         · THE TRAVEL OCCLUSION — once grabbed, the pulled lozenge slides across the
+-           OTHER buttons; while `.glass-drag-lift` is set (useDragMorph's `dragging`),
+-           raise the indicator ABOVE the z-1 labels so the traveling pill renders on top
+-           and `elementFromPoint(indicatorCenter)` keeps returning the indicator (pointer
+-           capture already routes the events; the lift is the paint + reachability half).
+-
+-       Compositor-only (z-index + hit-testing, no layout). The REST z-order is UNTOUCHED
+-       — `.segmented-indicator { z-index: 0 }` still paints behind the labels at rest. */
+-    /* The `:not(--underline)` guard is gone with the reason for it: drag arms only on
+-       the pill (`dragEnabled = !isUnderline`), so an underline indicator never carries
+-       `.glass-drag-grabbable` and the `:has()` alone is sufficient. A condition that can
+-       never be false is not a guard, it is a comment with a specificity cost. */
+-    .segmented-tabs:has(.segmented-indicator.glass-drag-grabbable)
+-        .segmented-tab[data-active] {
+-        pointer-events: none;
+-    }
+-
+-    .segmented-indicator.glass-drag-lift {
+-        z-index: 2;
+     }
+ }
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 3fcdb9f..1bb572d 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -33,8 +33,7 @@
+ 
+    STATE IS `[data-active]`, PRESENCE-GATED, on both semantics. `[aria-pressed]`
+    and `[aria-selected]` are two spellings of one state and a paint rule that picks
+-   one is dead on the other — which is exactly how the drag bootstrap came to key
+-   `aria-pressed` and leave the liquid tab dead on every `role="tablist"` strip.
++   one is dead on the other.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+ /* ── The PILL track (the glass material — DEFAULT) ── */
+diff --git a/src/components/tabs/types.ts b/src/components/tabs/types.ts
+index 8e12724..0019b98 100644
+--- a/src/components/tabs/types.ts
++++ b/src/components/tabs/types.ts
+@@ -5,7 +5,6 @@
+ // infers its own `T` from `options` and the model.
+ import type { HTMLAttributes } from "vue";
+ 
+-import type { Motion } from "../_shared/axes";
+ import type { TabActivation } from "./composables/useTabRovingFocus";
+ 
+ /** The canonical tab/option shape — one descriptor across both materials. */
+@@ -84,14 +83,5 @@ export interface SegmentedTabsProps<V extends string = string> {
+      * accessible name.
+      */
+     responsive?: boolean | SegmentedTabsResponsive<V>;
+-    /**
+-     * Motion weight. `full` (default) lets the pill indicator follow a pointer
+-     * and settle to the nearest tab, at its own size. Drag supplements the
+-     * fully operable click and keyboard path; it is never the sole selection method.
+-     * `reduced` and `off` use the click-only strip while preserving roving focus.
+-     * Underline has no draggable indicator. Reduced-motion preference forces
+-     * `full → reduced`.
+-     */
+-    motion?: Motion;
+     class?: HTMLAttributes["class"];
+ }
+diff --git a/src/composables/motion/core/index.ts b/src/composables/motion/core/index.ts
+index 2bae376..8a5e1b2 100644
+--- a/src/composables/motion/core/index.ts
++++ b/src/composables/motion/core/index.ts
+@@ -113,14 +113,10 @@ export { vLatch, type ScrollLatchKind } from "../scroll/vLatch";
+ // read the cap through `effectiveCap` + fold the velocity boost via
+ // `writeVelocityWeight`.
+ export * from "./writeVelocityWeight";
+-// Single traveling-indicator writer + headless
+-// selection engine (the dock IS SegmentedTabs/ToggleGroup wearing chrome). Both
+-// import `vue` only (via `useLiquidFlex`/`writeVelocityWeight`/`useTabRovingFocus`,
+-// all engine-FREE + vueuse-FREE), so they ship on the `/motion-core` surface. The
+-// CSS-anchor dual path retired — `useSelectionIndicator` is Safari-identical by
+-// construction; `useSelectionGroup` composes the roving machine + the indicator +
+-// the scrollIntoView recenter, reka-free.
+-export * from "../morph/useSelectionIndicator";
++// The headless selection engine: the roving machine, the one indicator writer and the
++// recenter call. It imports `vue` only. The writer (`useSelectionIndicator`) stays inside
++// glass; `SelectionOption` is the option shape the engine's own signature names.
++export type { SelectionOption } from "../morph/useSelectionIndicator";
+ export * from "../morph/useSelectionGroup";
+ // The strip's overflow reading, each end apart, and its pan by members: SegmentedTabs'
+ // own, and a site's door for a strip of its own on `useSelectionGroup`. It imports `vue`
+diff --git a/src/styles/index.css b/src/styles/index.css
+index eded94e..e3391cc 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -245,11 +245,8 @@
+    glass-floating + glass-reveal recipe, so the bespoke .hover-popover-panel
+    substrate is dead. (clean break, no alias.) */
+ @import "../components/tabs/styles/segmented.css";
+-/* The SegmentedTabs additive decoration tail (the .glass-drag-lift
+-   pull affordance), a partial held under
+-   the 500-line bound; imported immediately after it
+-   (~~unlayered~~ [2026-09-22 · BK register wave 10-1 — `@layer components`], unique
+-   selectors, source-order-after — byte-isomorphic). */
++/* The grab affordance of a part that is pulled: a sortable list's handle, the dock's layer
++   switcher. */
+ @import "../components/tabs/styles/drag.css";
+ /* The side sheet's structural positioning + per-edge graded material, precompiled: a
+    [data-slot="sheet-content"][data-side] rule so the geometry ships regardless of a
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 15c362c..4a11d57 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -128,7 +128,7 @@
+        together so they read as ONE proportioned deformation.
+ 
+        The SQUISH CAP is derived SITE-LOCALLY at the consuming element (the JS
+-       getters in useSelectionIndicator / useTabDragMorph / useLiquidPress read
++       getters in useDragMorph / useLiquidPress read
+        `--motion-weight` off their OWN element and return
+        `1 + (cap_token − 1)·(weight + (1−weight)·flexVel)/0.618`), NEVER a `:root`
+        calc token — an unregistered `:root` cap calc over var(--motion-weight) is
+diff --git a/tests-visual/drag-morph.spec.ts b/tests-visual/drag-morph.spec.ts
+deleted file mode 100644
+index e8f76f2..0000000
+--- a/tests-visual/drag-morph.spec.ts
++++ /dev/null
+@@ -1,354 +0,0 @@
+-// BB.W-DRAG-MORPH — drag-morph.spec.ts, the BINDING π readback (the captured
+-// own-surface truth — the AY W-LIVE1 LOCAL-ONLY π half).
+-//
+-// proof:drag-morph proves the SOURCE (D1-D5 device-free); THIS spec proves the
+-// painted RENDER — the gesture the user reads: grab → follow ~1:1 → squish → fling-
+-// snap, keyboard-correct. A source-green/visually-broken close (the :draggable prop
+-// wired but the indicator does not follow, OR the PRM drag still squishes, OR a tab
+-// stays keyboard-dead) is the exact AZ failure class the gestalt bar kills; the live
+-// readback is the binding truth, never the source diff alone.
+-//
+-// THE BINDING ARMS (gate clause 6):
+-//   (a) DRAG FRAME-SERIES — grab the indicator + drag along the axis: the indicator
+-//       FOLLOWS the pointer ~1:1 (its center tracks the pointer within tolerance), a
+-//       FAST pull STRETCHES the plate (`--stretch` > 1, capped ≤ 1.08), and on
+-//       release the lozenge FLINGS to the NEAREST tab center and the model commits.
+-//   (b) FLICK-vs-SLOW snap decision — a fast FLICK past a tab midpoint snaps FORWARD
+-//       (velocity-projected); a slow drag short of the midpoint snaps BACK.
+-//   (c) PRM no-squish / instant-snap — under emulated reduce, the drag STILL
+-//       FUNCTIONS (the snap commits) but `--stretch` stays 1 (zero squish frames).
+-//   (d) KEYBOARD roving — Tab lands on exactly ONE tab (tabindex 0 active / -1 rest),
+-//       ArrowRight/Down moves focus + activates, Home/End jump (both axes).
+-//   + the DockLayerGroup pull-to-switch consumer-#2 evidence (a pull on the rail
+-//     switches the active layer).
+-//
+-// LOCAL-ONLY (real-GPU/CDP/pointer-emulation dev-box). Captured to
+-// docs/tranches/BB/audit/visual/W-DRAG-MORPH-DELTA.md, BOTH modes.
+-
+-import { test, expect } from "@playwright/test";
+-import type { Locator, Page } from "@playwright/test";
+-import { fileURLToPath } from "node:url";
+-import { mkdirSync } from "node:fs";
+-
+-// Select tab `index` via a real CLICK — robust to the target already being active.
+-// BI.W-DRAG-REATTACH: the ACTIVE pill is grab-to-drag (`pointer-events: none` on the
+-// selected `.segmented-tab` forwards a press THROUGH to the draggable indicator), so a
+-// `.click()` on the already-selected tab is (correctly) intercepted by the indicator.
+-// Clicking the active tab is a semantic no-op anyway; skip when already selected and
+-// click otherwise (non-active tabs keep `pointer-events` → click-to-select, unchanged).
+-async function selectTab(tabs: Locator, index: number): Promise<void> {
+-    const pressed = await tabs.nth(index).getAttribute("aria-pressed");
+-    if (pressed === "true") return;
+-    await tabs.nth(index).click();
+-}
+-
+-const VISUAL_DIR = fileURLToPath(
+-    new URL("../docs/tranches/BB/audit/visual", import.meta.url),
+-);
+-
+-const VIEWPORTS = [
+-    { name: "mobile", width: 390, height: 844 },
+-    { name: "desktop", width: 1280, height: 800 },
+-] as const;
+-
+-async function setDark(page: Page, dark: boolean): Promise<void> {
+-    await page.evaluate((d) => {
+-        document.documentElement.classList.toggle("dark", d);
+-    }, dark);
+-}
+-
+-// The draggable pill strip on /navigation/tabs — the `:draggable` story section.
+-const DRAGGABLE_STRIP =
+-    ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical) .segmented-indicator.glass-drag-grabbable";
+-
+-test.beforeEach(async ({ page }) => {
+-    await page.goto("/navigation/tabs", { waitUntil: "networkidle" });
+-    await page.waitForTimeout(400);
+-});
+-
+-// ── (a) the drag frame-series: follow ~1:1, velocity-squish, fling-to-nearest ─────
+-test("(a) drag frame-series — follow ~1:1, velocity-squish, fling to nearest", async ({
+-    page,
+-}) => {
+-    await page.setViewportSize(VIEWPORTS[1]);
+-    await setDark(page, false);
+-
+-    const indicator = page.locator(DRAGGABLE_STRIP).first();
+-    await expect(indicator).toBeVisible();
+-
+-    const start = await indicator.boundingBox();
+-    expect(start).not.toBeNull();
+-    if (!start) return;
+-
+-    // The third tab's center — the drag target (a multi-slot jump so the squish
+-    // and the fling have room to read).
+-    const strip = page.locator(
+-        ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)",
+-    ).first();
+-    const tabs = strip.locator(".segmented-tab");
+-    const lastTab = tabs.nth((await tabs.count()) - 1);
+-    const target = await lastTab.boundingBox();
+-    expect(target).not.toBeNull();
+-    if (!target) return;
+-
+-    const grabX = start.x + start.width / 2;
+-    const grabY = start.y + start.height / 2;
+-    const toX = target.x + target.width / 2;
+-
+-    // Grab.
+-    await page.mouse.move(grabX, grabY);
+-    await page.mouse.down();
+-
+-    // Drag in fast steps (a flick) — sample follow + squish mid-drag.
+-    let maxStretch = 1;
+-    let followError = Infinity;
+-    const STEPS = 6;
+-    for (let i = 1; i <= STEPS; i++) {
+-        const px = grabX + (toX - grabX) * (i / STEPS);
+-        await page.mouse.move(px, grabY, { steps: 1 });
+-        const frame = await indicator.evaluate((el) => {
+-            const cs = getComputedStyle(el);
+-            const r = el.getBoundingClientRect();
+-            return {
+-                center: r.left + r.width / 2,
+-                stretch: Number(cs.getPropertyValue("--stretch")) || 1,
+-            };
+-        });
+-        maxStretch = Math.max(maxStretch, frame.stretch);
+-        followError = Math.min(followError, Math.abs(frame.center - px));
+-    }
+-
+-    // FOLLOW ~1:1 — at some sampled frame the indicator center is near the pointer.
+-    expect(followError).toBeLessThan(40);
+-    // VELOCITY-SQUISH — a fast pull swells the plate above 1, capped ≤ 1.08.
+-    expect(maxStretch).toBeGreaterThan(1);
+-    expect(maxStretch).toBeLessThanOrEqual(1.085);
+-
+-    // Release — the fling snaps to the nearest tab + the model commits.
+-    await page.mouse.up();
+-    await page.waitForTimeout(500);
+-
+-    const settledStretch = await indicator.evaluate(
+-        (el) => Number(getComputedStyle(el).getPropertyValue("--stretch")) || 1,
+-    );
+-    // The squish releases to 1 at settle.
+-    expect(settledStretch).toBeCloseTo(1, 1);
+-    // The model committed to the dragged-toward tab (the last is now selected).
+-    await expect(lastTab).toHaveAttribute("aria-pressed", "true");
+-
+-    mkdirSync(VISUAL_DIR, { recursive: true });
+-    await page.screenshot({
+-        path: `${VISUAL_DIR}/drag-morph-a-fling-desktop-light.png`,
+-    });
+-});
+-
+-// ── (b) the flick-vs-slow snap decision ──────────────────────────────────────────
+-test("(b) flick past midpoint snaps forward; slow short-of-midpoint snaps back", async ({
+-    page,
+-}) => {
+-    await page.setViewportSize(VIEWPORTS[1]);
+-
+-    const strip = page.locator(
+-        ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)",
+-    ).first();
+-    const indicator = strip.locator(".segmented-indicator.glass-drag-grabbable");
+-    const tabs = strip.locator(".segmented-tab");
+-    await expect(indicator).toBeVisible();
+-
+-    // Reset selection to the first tab (a no-op click when already active — the
+-    // active pill is grab-to-drag, so `selectTab` skips a redundant press).
+-    await selectTab(tabs, 0);
+-    await page.waitForTimeout(400);
+-
+-    const first = await tabs.nth(0).boundingBox();
+-    const second = await tabs.nth(1).boundingBox();
+-    if (!first || !second) return;
+-    const ind = await indicator.boundingBox();
+-    if (!ind) return;
+-
+-    // A SLOW drag a SHORT distance (well short of the second tab's center) snaps
+-    // BACK to the first tab.
+-    const grabX = ind.x + ind.width / 2;
+-    const grabY = ind.y + ind.height / 2;
+-    const shortX = grabX + (second.x - first.x) * 0.2;
+-    await page.mouse.move(grabX, grabY);
+-    await page.mouse.down();
+-    await page.mouse.move(shortX, grabY, { steps: 8 }); // slow (many steps)
+-    await page.mouse.up();
+-    await page.waitForTimeout(500);
+-    await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "true");
+-});
+-
+-// ── (c) PRM — no squish, instant snap, gesture still functions ───────────────────
+-test("(c) PRM — drag functions, snap commits, NO squish frames", async ({ page }) => {
+-    await page.emulateMedia({ reducedMotion: "reduce" });
+-    await page.setViewportSize(VIEWPORTS[1]);
+-
+-    const strip = page.locator(
+-        ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)",
+-    ).first();
+-    const indicator = strip.locator(".segmented-indicator.glass-drag-grabbable");
+-    const tabs = strip.locator(".segmented-tab");
+-    await expect(indicator).toBeVisible();
+-
+-    await selectTab(tabs, 0);
+-    await page.waitForTimeout(300);
+-
+-    const ind = await indicator.boundingBox();
+-    const lastTab = tabs.nth((await tabs.count()) - 1);
+-    const target = await lastTab.boundingBox();
+-    if (!ind || !target) return;
+-
+-    const grabX = ind.x + ind.width / 2;
+-    const grabY = ind.y + ind.height / 2;
+-    const toX = target.x + target.width / 2;
+-
+-    await page.mouse.move(grabX, grabY);
+-    await page.mouse.down();
+-    let sawSquish = false;
+-    for (let i = 1; i <= 5; i++) {
+-        await page.mouse.move(grabX + (toX - grabX) * (i / 5), grabY, { steps: 1 });
+-        const s = await indicator.evaluate(
+-            (el) => Number(getComputedStyle(el).getPropertyValue("--stretch")) || 1,
+-        );
+-        if (s > 1.001) sawSquish = true;
+-    }
+-    await page.mouse.up();
+-    await page.waitForTimeout(300);
+-
+-    // Under PRM the squish never fires (no in-between stretch frames).
+-    expect(sawSquish).toBe(false);
+-    // The gesture STILL FUNCTIONS — the snap commits.
+-    await expect(lastTab).toHaveAttribute("aria-pressed", "true");
+-});
+-
+-// ── (d) the keyboard roving-tabindex contract ────────────────────────────────────
+-test("(d) keyboard roving — one tabstop, arrow/Home/End move focus + activate", async ({
+-    page,
+-}) => {
+-    await page.setViewportSize(VIEWPORTS[1]);
+-
+-    // Horizontal pill strip — exactly ONE tab carries tabindex=0.
+-    const hStrip = page.locator(
+-        ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)",
+-    ).first();
+-    const hTabs = hStrip.locator(".segmented-tab");
+-    const tabindices = await hTabs.evaluateAll((els) =>
+-        els.map((e) => e.getAttribute("tabindex")),
+-    );
+-    const zeroCount = tabindices.filter((t) => t === "0").length;
+-    expect(zeroCount).toBe(1);
+-    expect(tabindices.filter((t) => t === "-1").length).toBe(tabindices.length - 1);
+-
+-    // Focus the active tab; ArrowRight moves focus + activates the next.
+-    await selectTab(hTabs, 0);
+-    await page.waitForTimeout(200);
+-    await hTabs.nth(0).focus();
+-    await page.keyboard.press("ArrowRight");
+-    await page.waitForTimeout(200);
+-    await expect(hTabs.nth(1)).toBeFocused();
+-    await expect(hTabs.nth(1)).toHaveAttribute("aria-pressed", "true");
+-
+-    // End jumps to the last enabled tab.
+-    await page.keyboard.press("End");
+-    await page.waitForTimeout(200);
+-    const last = hTabs.nth((await hTabs.count()) - 1);
+-    await expect(last).toBeFocused();
+-
+-    // Home jumps back to the first.
+-    await page.keyboard.press("Home");
+-    await page.waitForTimeout(200);
+-    await expect(hTabs.nth(0)).toBeFocused();
+-
+-    // The VERTICAL strip is keyboard-navigable on the BLOCK axis (ArrowDown).
+-    const vStrip = page.locator(
+-        ".segmented-tabs--vertical:not(.segmented-tabs--underline)",
+-    ).first();
+-    const vTabs = vStrip.locator(".segmented-tab");
+-    await selectTab(vTabs, 0);
+-    await page.waitForTimeout(200);
+-    await vTabs.nth(0).focus();
+-    await page.keyboard.press("ArrowDown");
+-    await page.waitForTimeout(200);
+-    await expect(vTabs.nth(1)).toBeFocused();
+-});
+-
+-// ── (e) BI.W-DRAG-REATTACH — the liquid-tab double-kill (Kill A + Kill B) ─────────
+-// The reachability arm (booked to the #92 π batch — real-GPU/pointer-emulation). At
+-// HEAD the pill was DEAD twice over: Kill A (the reattach never re-ran on a LIVE
+-// indicator — the setup-time call early-returned pre-mount, a non-immediate watch
+-// never re-armed it) and Kill B (the indicator sat z-0 UNDER the z-10 buttons, so a
+-// pointerdown at its center hit a button, never the drag listener). This drives the
+-// real gesture end-to-end: the initial pointerdown LANDS on the indicator (the active
+-// button forwards it through — Kill B rest), the `Draggable` is armed and the lozenge
+-// takes `.glass-drag-lift` (Kill A), the lifted pill wins the hit-test as it travels
+-// (Kill B occlusion), and a plain click still selects (the click path un-regressed).
+-test("(e) liquid-tab reachability — grab lands on the indicator, drag starts, click un-regressed", async ({
+-    page,
+-}) => {
+-    await page.setViewportSize(VIEWPORTS[1]);
+-    await setDark(page, false);
+-
+-    const strip = page.locator(
+-        ".segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)",
+-    ).first();
+-    const indicator = strip.locator(".segmented-indicator.glass-drag-grabbable");
+-    const tabs = strip.locator(".segmented-tab");
+-    await expect(indicator).toBeVisible();
+-
+-    // The click path is un-regressed — a plain click on a NON-active tab still selects
+-    // it (the drag is additive; non-active tabs keep click-to-select untouched).
+-    await tabs.nth(1).click();
+-    await page.waitForTimeout(400);
+-    await expect(tabs.nth(1)).toHaveAttribute("aria-pressed", "true");
+-
+-    const box = await indicator.boundingBox();
+-    if (!box) return;
+-    const cx = box.x + box.width / 2;
+-    const cy = box.y + box.height / 2;
+-
+-    // Kill B (rest reachability) — the active button forwards the press THROUGH:
+-    // elementFromPoint at the indicator center resolves INTO the indicator subtree,
+-    // never an occluding `.segmented-tab`.
+-    const restHit = await page.evaluate(
+-        ([x, y]) => {
+-            const el = document.elementFromPoint(x as number, y as number);
+-            return {
+-                inIndicator: !!el?.closest(".segmented-indicator"),
+-                isTab: !!el?.closest(".segmented-tab"),
+-            };
+-        },
+-        [cx, cy],
+-    );
+-    expect(restHit.inIndicator).toBe(true);
+-    expect(restHit.isTab).toBe(false);
+-
+-    // Kill A (the reattach armed) — a pointerdown STARTS the drag; the indicator takes
+-    // `.glass-drag-lift`, proving the `Draggable` is bound to the LIVE node.
+-    await page.mouse.move(cx, cy);
+-    await page.mouse.down();
+-    await page.mouse.move(cx + box.width, cy, { steps: 3 });
+-    await expect(indicator).toHaveClass(/glass-drag-lift/);
+-
+-    // Kill B (travel occlusion) — during the grab the LIFTED indicator wins the
+-    // hit-test at its current center (z-30 above the z-10 labels it travels over).
+-    const grabWins = await indicator.evaluate((el) => {
+-        const r = el.getBoundingClientRect();
+-        const hit = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+-        return !!hit?.closest(".segmented-indicator");
+-    });
+-    expect(grabWins).toBe(true);
+-
+-    await page.mouse.up();
+-    await page.waitForTimeout(500);
+-
+-    // The click path still selects AFTER a drag — selecting the first tab lands it.
+-    await selectTab(tabs, 0);
+-    await page.waitForTimeout(400);
+-    await expect(tabs.nth(0)).toHaveAttribute("aria-pressed", "true");
+-
+-    mkdirSync(VISUAL_DIR, { recursive: true });
+-    await page.screenshot({
+-        path: `${VISUAL_DIR}/drag-morph-e-reattach-desktop-light.png`,
+-    });
+-});
+diff --git a/tests-visual/motion-axis.spec.ts b/tests-visual/motion-axis.spec.ts
+index c372456..356da42 100644
+--- a/tests-visual/motion-axis.spec.ts
++++ b/tests-visual/motion-axis.spec.ts
+@@ -3,23 +3,18 @@
+ // scatter (`draggable`/`pressable`/`spring`/`liquidDrag`) is COLLAPSED onto the ONE
+ // `motion` axis in SOURCE (the props gone, the resolver, the `--motion-weight` off-write,
+ // the PRM clamp); THIS spec proves the painted RENDER — the press/drag gestalt across
+-// Card/Tab/Slider/Dialog under the FULL default vs the PRM-reduced degrade (the same
++// Card/Slider/Dialog under the FULL default vs the PRM-reduced degrade (the same
+ // visual state `motion="reduced"` produces by construction — the resolver's `armed`
+ // clamps to false under PRM, so the JS enrichment unbinds exactly as the prop-down does).
+ //
+-//   (a) TAB DRAG (full)     — the `pill` indicator carries `.glass-drag-grabbable` (the
+-//       drag is the `motion="full"` DEFAULT; the retired `draggable: true` successor).
+-//   (b) TAB DRAG (reduced)  — under `prefers-reduced-motion: reduce` the indicator DROPS
+-//       `.glass-drag-grabbable` (the JS drag enrichment unbinds — the PRM=reduced clamp;
+-//       the click/keyboard path stays operable — motion off, meaning never off).
+-//   (c) SLIDER (full)       — the range is present + the `--motion-weight` cartoon channel
++//   (a) SLIDER (full)       — the range is present + the `--motion-weight` cartoon channel
+ //       is live (NOT pinned 0) at the full register.
+-//   (d) INTERACTIVE CARD    — a card is PRESSABLE iff it renders interactive; the demo's
++//   (b) INTERACTIVE CARD    — a card is PRESSABLE iff it renders interactive; the demo's
+ //       plain content cards are STATIC (no `data-pressable`), proving the derivation
+ //       (a bare plate never presses — the visual-load-bearing anti-pattern closed).
+ //
+ // At ≥2 viewports, BOTH modes, Chromium + WebKit (the paint-runner projects). Fail-CLOSED:
+-// a drag-armed indicator under PRM / a missing range / a spuriously-pressable static card
++// a missing range / a spuriously-pressable static card
+ // reds the recompute, exit non-zero. + the captured DELTA frames to the DELTA dir.
+ //
+ // The binding live-π rides W-REFLECT / the paint judge (the real-GPU/CDP dev-box); this
+@@ -34,7 +29,6 @@ const VISUAL_DIR = fileURLToPath(
+     new URL("../docs/tranches/BG/audit/visual/motion-axis", import.meta.url),
+ );
+ 
+-const TABS_ROUTE = "/navigation/tabs";
+ const SLIDER_ROUTE = "/forms/slider";
+ const CARD_ROUTE = "/display/card";
+ 
+@@ -67,47 +61,12 @@ test.beforeAll(() => {
+ 
+ for (const vp of VIEWPORTS) {
+     for (const mode of MODES) {
+-        test(`motion-axis · tab drag is the full default + PRM-reduced unbinds it · ${vp.name} · ${mode}`, async ({
+-            page,
+-        }) => {
+-            await page.setViewportSize({ width: vp.width, height: vp.height });
+-
+-            // (a) FULL (no PRM) — the pill indicator is drag-grabbable (the default).
+-            await gotoMode(page, TABS_ROUTE, mode, false);
+-            const indicatorFull = page.locator(".segmented-indicator").first();
+-            await expect(indicatorFull).toBeVisible();
+-            const grabbableFull = await indicatorFull.evaluate((el) =>
+-                el.classList.contains("glass-drag-grabbable"),
+-            );
+-            expect(grabbableFull, "pill indicator drag-armed at full").toBe(true);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}/tab-full-${vp.name}-${mode}.png`,
+-            });
+-
+-            // (b) REDUCED (PRM) — the drag enrichment UNBINDS (the PRM=reduced clamp,
+-            // the same state `motion="reduced"` produces). The strip is still there +
+-            // operable; only the JS pull-gesture affordance drops.
+-            await gotoMode(page, TABS_ROUTE, mode, true);
+-            const indicatorReduced = page.locator(".segmented-indicator").first();
+-            await expect(indicatorReduced).toBeVisible();
+-            const grabbableReduced = await indicatorReduced.evaluate((el) =>
+-                el.classList.contains("glass-drag-grabbable"),
+-            );
+-            expect(
+-                grabbableReduced,
+-                "pill indicator drag UNBOUND under PRM (the reduced clamp)",
+-            ).toBe(false);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}/tab-reduced-${vp.name}-${mode}.png`,
+-            });
+-        });
+-
+         test(`motion-axis · slider full register + interactive-derived card press · ${vp.name} · ${mode}`, async ({
+             page,
+         }) => {
+             await page.setViewportSize({ width: vp.width, height: vp.height });
+ 
+-            // (c) SLIDER — the fill range is present at the full register.
++            // (a) SLIDER — the fill range is present at the full register.
+             await gotoMode(page, SLIDER_ROUTE, mode, false);
+             const range = page.locator(".slider-range").first();
+             await expect(range).toBeVisible();
+@@ -115,7 +74,7 @@ for (const vp of VIEWPORTS) {
+                 path: `${VISUAL_DIR}/slider-full-${vp.name}-${mode}.png`,
+             });
+ 
+-            // (d) CARD — the demo's plain content cards are STATIC (not interactive), so
++            // (b) CARD — the demo's plain content cards are STATIC (not interactive), so
+             // they carry NO `data-pressable` — the press CAPABILITY derives from
+             // interactivity, not a default (a bare plate never presses).
+             await gotoMode(page, CARD_ROUTE, mode, false);
+diff --git a/tests-visual/tabs-keys.spec.ts b/tests-visual/tabs-keys.spec.ts
+new file mode 100644
+index 0000000..0d6dfb8
+--- /dev/null
++++ b/tests-visual/tabs-keys.spec.ts
+@@ -0,0 +1,41 @@
++// The tab strip on /navigation/tabs by press and by keyboard: one tab stop, the arrows move
++// the focus and choose, Home and End jump, and a vertical strip answers on its own axis.
++
++import { expect, test } from "@playwright/test";
++
++for (const [orientation, next] of [
++    ["Horizontal", "ArrowRight"],
++    ["Vertical", "ArrowDown"],
++] as const) {
++    test(`a ${orientation.toLowerCase()} strip is chosen by a press and by the keys`, async ({
++        page,
++    }) => {
++        await page.goto("/navigation/tabs", { waitUntil: "networkidle" });
++        await page.getByRole("radio", { name: orientation, exact: true }).or(
++            page.getByRole("button", { name: orientation, exact: true }),
++        ).first().click();
++        const strips = page.locator(".segmented-tabs[aria-label='View']");
++        const strip = strips.and(page.locator(`[aria-orientation="${orientation.toLowerCase()}"]`));
++        // The story swaps one strip for the other; wait for the one that leaves.
++        await expect(strip).toBeVisible();
++        await expect(strips).toHaveCount(1);
++        const tabs = strip.locator(".segmented-tab");
++        const last = (await tabs.count()) - 1;
++
++        await tabs.nth(1).click();
++        await expect(tabs.nth(1)).toHaveAttribute("data-active", "");
++        expect(
++            await tabs.evaluateAll((els) => els.filter((e) => (e as HTMLElement).tabIndex === 0).length),
++        ).toBe(1);
++
++        await tabs.nth(0).click();
++        await page.keyboard.press(next);
++        await expect(tabs.nth(1)).toBeFocused();
++        await expect(tabs.nth(1)).toHaveAttribute("data-active", "");
++        await page.keyboard.press("End");
++        await expect(tabs.nth(last)).toBeFocused();
++        await page.keyboard.press("Home");
++        await expect(tabs.nth(0)).toBeFocused();
++        await expect(tabs.nth(0)).toHaveAttribute("data-active", "");
++    });
++}

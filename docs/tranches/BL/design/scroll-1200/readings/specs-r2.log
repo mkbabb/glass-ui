@@ -1,0 +1,30 @@
+
+  7) [chromium-headless-new] › tests-visual/css-critical.spec.ts:154:5 › FOUC-safe: above-the-fold chrome paints identically with/without the deferred tail — dark 
+
+    Error: the deferred cascade must be genuinely present in the union (SFC-scoped sheets + deferred component recipes) — a vacuous no-op would not prove the FOUC-safe floor
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0
+    Received:   0
+
+      174 |             disabled.sfcSheets + disabled.recipeRules,
+      175 |             "the deferred cascade must be genuinely present in the union (SFC-scoped sheets + deferred component recipes) — a vacuous no-op would not prove the FOUC-safe floor",
+    > 176 |         ).toBeGreaterThan(0);
+          |           ^
+      177 |
+      178 |         // (3) re-measure + assert the above-the-fold geometry (x/y/w) is PIXEL-STABLE.
+      179 |         const critGeometry = await readChromeGeometry(page);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/scroll-1200/trees/t/tests-visual/css-critical.spec.ts:176:11
+
+    Error Context: tests-visual/test-results/css-critical-FOUC-safe-abo-3a62a-ut-the-deferred-tail-—-dark-chromium-headless-new/error-context.md
+
+  7 failed
+    [chromium-headless-new] › tests-visual/config-chassis.spec.ts:63:13 › W1 — the slotted slider width contract › slotted slider width ≥ 1px @ mobile light 
+    [chromium-headless-new] › tests-visual/config-chassis.spec.ts:63:13 › W1 — the slotted slider width contract › slotted slider width ≥ 1px @ mobile dark 
+    [chromium-headless-new] › tests-visual/config-chassis.spec.ts:63:13 › W1 — the slotted slider width contract › slotted slider width ≥ 1px @ desktop light 
+    [chromium-headless-new] › tests-visual/config-chassis.spec.ts:63:13 › W1 — the slotted slider width contract › slotted slider width ≥ 1px @ desktop dark 
+    [chromium-headless-new] › tests-visual/config-chassis.spec.ts:106:1 › W4 — the DERIVE chip group's rightmost chip is not clipped 
+    [chromium-headless-new] › tests-visual/css-critical.spec.ts:154:5 › FOUC-safe: above-the-fold chrome paints identically with/without the deferred tail — light 
+    [chromium-headless-new] › tests-visual/css-critical.spec.ts:154:5 › FOUC-safe: above-the-fold chrome paints identically with/without the deferred tail — dark 
+  7 passed (26.0s)

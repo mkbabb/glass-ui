@@ -1,0 +1,50 @@
+diff --git a/docs/canon/motion-system.md b/docs/canon/motion-system.md
+--- a/docs/canon/motion-system.md
++++ b/docs/canon/motion-system.md
+@@ -97,7 +97,6 @@
+ The SOTA scroll-driven CHOREOGRAPHY rides the NATIVE `scroll()`/`view()`/`timeline-scope`
+ substrate — glass-ui ships the native register; **the no-Lenis/GSAP/Locomotive fence is
+ binding** (a 20-40KB JS runtime the native-first identity refuses). `src/styles/scroll-
+-choreography.css` mints `.scroll-build` (route-enter page-build), `.scroll-cascade` (section
+-cascade), `.scroll-pin`/`.scroll-pin-stage` (scroll-pinned), and `.smooth-scroll` (native
+-`scroll-behavior: smooth`, not a rAF momentum loop). All compositor-only and reduced-motion
+-aware.
++choreography.css` carries the hidden state of `v-latch`, the two-way latch that shows a unit as
++it arrives and hides it once it is out of view, and `.smooth-scroll` (native `scroll-behavior:
++smooth`, not a rAF momentum loop). `src/styles/scroll-driven.css` carries `.scroll-progress`.
+diff --git a/docs/consumer-evidence/useStagger.md b/docs/consumer-evidence/useStagger.md
+--- a/docs/consumer-evidence/useStagger.md
++++ b/docs/consumer-evidence/useStagger.md
+@@ -20,5 +20,5 @@
+ ## Note
+ 
+ `useStaggerReveal` (the IO-gated cousin) is DELETED at REDUCTION W3 (A11 ∩ R6) — zero
+-consumers anywhere, its `[data-scroll-reveal]` CSS recipe is the replacement. `useStagger` is
++consumers anywhere; `v-latch` shows a unit as it arrives. `useStagger` is
+ the keeper, never the reverse.
+diff --git a/docs/design/affordance-map.md b/docs/design/affordance-map.md
+--- a/docs/design/affordance-map.md
++++ b/docs/design/affordance-map.md
+@@ -81,7 +81,7 @@
+ | **DockIconButton** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `tap-squish`/`:active` | — | ✓ `.focus-ring` | `DockIconButton.vue`·`dock/styles/controls/icon-button.css` |
+ | **DockTabButton / DockSelectTrigger / DockDropdownTrigger** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `:active` press | — | ✓ `.focus-ring` (`dock.css`) | `dock/styles/controls/triggers.css`·`dock/styles/controls/tab-button.css` |
+ | **DarkModeToggle** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `:active` press | — | ✓ `.focus-ring` (`dark-mode-toggle.css`) | `dark-mode-toggle/dark-mode-toggle.css` |
+-| **SegmentedTabs pill indicator** (variant="pill") | ui/tabs | ✓ glass plate | ✓ tier `::before` | — (glides at its own size; no squish on travel or drag) | ✓ `:draggable` (`useDragMorph`, no squish written) | ✓ roving-tabindex | `useTabIndicator.ts`·`useDragMorph.ts`; reads the eased `snappy` |
++| **SegmentedTabs pill indicator** (variant="pill") | ui/tabs | ✓ glass plate | ✓ tier `::before` | — (glides at its own size; no squish on travel) | — (a press or the arrow keys choose) | ✓ roving-tabindex | `useTabIndicator.ts`·`useDragMorph.ts`; reads the eased `snappy` |
+ | **SegmentedTabs underline indicator** (variant="underline") | ui/tabs | — (a hairline does not lift) | — | — (a hairline does not squish) | — | ✓ roving-tabindex | the ink mark SLIDES on `--spring-snappy` (recorded — the paper material) |
+ | **menu row** (Dropdown/Context/Select/Combobox/Command items) | ui/dropdown-menu, ui/context-menu, ui/select, ui/combobox, ui/command | ✓ `--menu-row-lift` -1px on `--spring-smooth` | — (a row is quiet — gleam reserved for the trigger) | — (select-on-click, no squish) | — | ✓ `data-highlighted` + `.focus-ring` | `menu.css` (the lift rides `--spring-smooth`, co-timed with the bg tint) |
+ | **Card** (`selected` present → `role="option"`) | card | ✓ `--fill-hover` fill, bracketed in `@media (hover: hover)` | — (the Card primitive dropped its `specular` prop; `v-specular` still ships for a surface that arms it) | ✓ `:active` `--scale-press-sm` on the spatial spring leg | — | ✓ `:focus-visible` outline + the glow leg | `Card.vue`·`card/styles.css` — CSS only: there is no press composable and no press scalar on the card. An inert content group gets no pointer answer at all. `@utility cartoon-surface` is decoration (border + cast) and adds no interaction engine |
+diff --git a/docs/design/tunable-anim.md b/docs/design/tunable-anim.md
+--- a/docs/design/tunable-anim.md
++++ b/docs/design/tunable-anim.md
+@@ -137,9 +137,7 @@
+ | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
+ | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
+ | reveal blur | `--glass-reveal-blur` | per-register: overlay 6px / menu 2px / tooltip 0px / transient 8px | [0,8px] | per-instance |
+-| cascade rise | `--scroll-cascade-rise` | 1.25rem | per-instance | override |
+-| cascade window | `--scroll-cascade-range-end` | 45% | [0%,100%] | override |
+-| latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise and the `[data-scroll-reveal]` lift |
++| latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise |
+ 
+ `--glass-reveal-blur` has NO single default: `reveal.css` binds it per enter-register from
+ `--enter-{overlay,menu,tooltip,transient}-blur` (`motion-registers.css`). The literal `4px`

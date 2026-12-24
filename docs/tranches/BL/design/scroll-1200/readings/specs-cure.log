@@ -1,0 +1,69 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 12 tests using 1 worker
+
+  ✓   1 [chromium-headless-new] › tests-visual/fading-scroll.spec.ts:7:5 › a feathering port on x keeps its content's place and whole ends (965ms)
+  ✓   2 [chromium-headless-new] › tests-visual/fading-scroll.spec.ts:7:5 › a feathering port on y keeps its content's place and whole ends (958ms)
+  ✓   3 [chromium-headless-new] › tests-visual/motion-axis.spec.ts:64:9 › motion-axis · slider full register + interactive-derived card press · mobile · light (1.7s)
+  ✓   4 [chromium-headless-new] › tests-visual/motion-axis.spec.ts:64:9 › motion-axis · slider full register + interactive-derived card press · mobile · dark (1.6s)
+  ✓   5 [chromium-headless-new] › tests-visual/motion-axis.spec.ts:64:9 › motion-axis · slider full register + interactive-derived card press · desktop · light (1.8s)
+  ✓   6 [chromium-headless-new] › tests-visual/motion-axis.spec.ts:64:9 › motion-axis · slider full register + interactive-derived card press · desktop · dark (1.9s)
+  ✘   7 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag (1.0m)
+  ✓   8 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:121:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the scroll-register story mounts the progress bar and the latch (1.2s)
+  ✓   9 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:134:9 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › G-CLOSE — capture the motion-suite DELTA (light) (2.3s)
+  ✓  10 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:134:9 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › G-CLOSE — capture the motion-suite DELTA (dark) (2.4s)
+  ✓  11 [chromium-headless-new] › tests-visual/motion-demo.spec.ts:158:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › G-CLOSE — write the purple-readback JSON (1.6s)
+  ✘  12 [chromium-headless-new] › tests-visual/tabs-keys.spec.ts:12:1 › keyboard roving — one tabstop, arrow/Home/End move focus + activate (6.5s)
+
+
+  1) [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.scrollIntoViewIfNeeded: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('code').filter({ hasText: 'linear(' }).first()
+
+
+       97 |         // the readout code block under the playground (the break-all linear() literal).
+       98 |         const readout = page.locator("code", { hasText: "linear(" }).first();
+    >  99 |         await readout.scrollIntoViewIfNeeded();
+          |                       ^
+      100 |         await expect(readout).toBeVisible();
+      101 |         const before = await readout.innerText();
+      102 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/scroll-1200/trees/t/tests-visual/motion-demo.spec.ts:99:23
+
+    Error Context: tests-visual/test-results/motion-demo-motion-demo-π--e30ce-near-readout-on-slider-drag-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/tabs-keys.spec.ts:12:1 › keyboard roving — one tabstop, arrow/Home/End move focus + activate 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  locator('.segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)').first().locator('.segmented-tab').nth(1)
+    Expected: "true"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" with timeout 5000ms
+      - waiting for locator('.segmented-tabs:not(.segmented-tabs--underline):not(.segmented-tabs--vertical)').first().locator('.segmented-tab').nth(1)
+        14 × locator resolved to <button role="tab" tabindex="0" type="button" data-active="" aria-selected="true" class="segmented-tab">List</button>
+           - unexpected value "null"
+
+
+      34 |     await page.waitForTimeout(200);
+      35 |     await expect(hTabs.nth(1)).toBeFocused();
+    > 36 |     await expect(hTabs.nth(1)).toHaveAttribute("aria-pressed", "true");
+         |                                ^
+      37 |
+      38 |     // End jumps to the last enabled tab.
+      39 |     await page.keyboard.press("End");
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/scroll-1200/trees/t/tests-visual/tabs-keys.spec.ts:36:32
+
+    Error Context: tests-visual/test-results/tabs-keys-keyboard-roving--7c733-ome-End-move-focus-activate-chromium-headless-new/error-context.md
+
+  2 failed
+    [chromium-headless-new] › tests-visual/motion-demo.spec.ts:93:5 › motion-demo (π lane — the robust /motion render, fail-CLOSED) › the spring playground updates the linear() readout on slider drag 
+    [chromium-headless-new] › tests-visual/tabs-keys.spec.ts:12:1 › keyboard roving — one tabstop, arrow/Home/End move focus + activate 
+  10 passed (1.4m)

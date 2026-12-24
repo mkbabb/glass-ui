@@ -1,0 +1,759 @@
+diff --git a/demo/capture/capture.css b/demo/capture/capture.css
+index d49631f..1b94428 100644
+--- a/demo/capture/capture.css
++++ b/demo/capture/capture.css
+@@ -22,7 +22,7 @@
+ /* ── 1 · Kill every animation + transition ──────────────────────────────────
+  *
+  * Animating `transform` can promote a layer. With no animation, every entrance
+- * (`gl-cascade-build`, `gl-reveal-in`, the suffuse pops and metal shimmer)
++ * (the suffuse pops and metal shimmer)
+  * reverts to its base style — which is the SETTLED state
+  * for the recipes whose `from` lives only in a keyframe. `transition: none` jumps
+  * any in-flight hover/state transition to its target. */
+@@ -48,15 +48,12 @@ html[data-capture] * {
+ 
+ /* ── 3 · Settle the entrance recipes whose BASE state is hidden ─────────────
+  *
+- * Entrance recipes such as `.scroll-cascade > *` put their hidden
+- * `from` only in a keyframe, so killing the animation reveals them. Force every
++ * An entrance recipe that puts its hidden `from` only in a keyframe is revealed by
++ * killing the animation. Force every
+  * entrance-recipe child to its settled visible end-state. Scoped to entrance-
+  * recipe descendants only, so a
+  * real settled transform elsewhere (a centered dialog, the dock morph) is
+  * untouched. */
+-html[data-capture] .scroll-cascade > *,
+-html[data-capture] .scroll-cascade--columns > *,
+-html[data-capture] [data-scroll-reveal] > *,
+ html[data-capture] [data-reveal] {
+     opacity: 1 !important;
+     transform: none !important;
+diff --git a/demo/stories/motion/scroll.stage.vue b/demo/stories/motion/scroll.stage.vue
+index 3c3e078..9fc66e0 100644
+--- a/demo/stories/motion/scroll.stage.vue
++++ b/demo/stories/motion/scroll.stage.vue
+@@ -1,14 +1,14 @@
+ <script setup lang="ts">
+ // Scroll Progress' stage: one column that scrolls inside the stage. `bar` draws a
+ // progress bar across its top, `rim` the progress rim along its foot with a dot per
+-// chapter, `reveal` lifts each block in as it enters, `latch` shows each chapter as it
+-// arrives from either edge and hides it once it is out of view.
++// chapter, `latch` shows each chapter as it arrives from either edge and hides it once it
++// is out of view.
+ import { ref } from "vue";
+ import { Skeleton } from "@glass/components/skeleton";
+ import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
+ import { useScrollLatch, vLatch } from "@glass/composables/motion/core";
+ 
+-withDefaults(defineProps<{ mode?: "bar" | "rim" | "reveal" | "latch" }>(), { mode: "rim" });
++withDefaults(defineProps<{ mode?: "bar" | "rim" | "latch" }>(), { mode: "rim" });
+ 
+ const CHAPTERS = 8;
+ const LINES = [100, 92, 97, 64];
+@@ -36,7 +36,7 @@ function onScroll(e: Event): void {
+                 @scroll.passive="onScroll"
+             >
+                 <div v-if="mode === 'bar'" class="scroll-stage-bar scroll-progress" aria-hidden="true" />
+-                <div class="scroll-stage-body" :data-scroll-reveal="mode === 'reveal' ? '' : undefined">
++                <div class="scroll-stage-body">
+                     <template v-if="mode === 'latch'">
+                         <section v-for="c in CHAPTERS" :key="c" v-latch class="scroll-stage-chapter">
+                             <Skeleton class="scroll-stage-heading" />
+diff --git a/demo/stories/motion/scroll.vue b/demo/stories/motion/scroll.vue
+index f1ecd64..d234181 100644
+--- a/demo/stories/motion/scroll.vue
++++ b/demo/stories/motion/scroll.vue
+@@ -8,7 +8,7 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import ScrollStage from "./scroll.stage.vue";
+ 
+-const mode = ref<"bar" | "rim" | "reveal" | "latch">("rim");
++const mode = ref<"bar" | "rim" | "latch">("rim");
+ 
+ const snippet = `<script setup>
+ import { ref } from "vue";
+@@ -59,7 +59,6 @@ useScrollLatch({ root: column });
+                     :options="[
+                         { value: 'bar', label: 'Bar' },
+                         { value: 'rim', label: 'Rim' },
+-                        { value: 'reveal', label: 'Reveal' },
+                         { value: 'latch', label: 'Latch' },
+                     ]"
+                 />
+diff --git a/src/composables/motion/scroll/supportsCssTimeline.ts b/src/composables/motion/scroll/supportsCssTimeline.ts
+index 76a722a..0d84217 100644
+--- a/src/composables/motion/scroll/supportsCssTimeline.ts
++++ b/src/composables/motion/scroll/supportsCssTimeline.ts
+@@ -47,8 +47,8 @@ export function supportsScrollTimeline(): boolean {
+ }
+ 
+ /**
+- * Genuine support for a `view()` timeline + `animation-range` (the
+- * `[data-scroll-reveal]` recipe). The `view()` value carries the range probe
++ * Genuine support for a `view()` timeline + `animation-range`. The `view()` value
++ * carries the range probe
+  * implicitly — an engine new enough for `view()` carries `animation-range`.
+  */
+ export function supportsViewTimeline(): boolean {
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index e10691e..13ab8e6 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -12,9 +12,8 @@
+      • MOUNT  — this file (`.liquid-enter`), plain @keyframes-on-mount, the Safari-15
+                 floor, the DEFAULT. Zero JS. Route changes use native View Transitions,
+                 not this recipe.
+-     • SCROLL — `.scroll-cascade` (scroll-choreography.css), the section cascade; this
+-                file does NOT touch it. The retired `.scroll-build` page-build recipe
+-                and its `gl-page-build` clobber fence do not survive.
++     • SCROLL — `v-latch` (scroll-choreography.css), a unit shown as it arrives and
++                hidden once it is out of view; this file does not touch it.
+      • TRIGGER— `useLiquidReveal` (the JS source-rect bloom).
+ 
+    THE FOUR CHANNELS (the spatial/effects split):
+diff --git a/src/styles/index.css b/src/styles/index.css
+index e3391cc..6c35ad5 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -145,21 +145,13 @@
+  *                              <style> blocks. Includes the native top-layer
+  *                              `@starting-style` entry/exit grammar.
+  *  10a. scroll-driven.css    — native scroll-driven recipes (.scroll-progress
+- *                              + [data-scroll-reveal]); the `@supports`-gated
+- *                              primary over the JS-composable fallback.
+- *  10a'. scroll-choreography.css — the scroll-choreography register
+- *                              (.scroll-build page-build / .scroll-cascade
+- *                              section-cascade + the native .smooth-scroll
+- *                              opt-in) on the native
+- *                              scroll()/view()/timeline-scope substrate; NO
+- *                              Lenis/GSAP dependency. Also the hidden state of
+- *                              the two-way latch, [data-latch="out"].
+- *  10a''. scroll-chrome.css  — the scroll-driven floating-
+- *                              CHROME collapse recipe (.scroll-chrome reads
+- *                              --chrome-collapse-t for the compositor shrink/
+- *                              quiet/shadow-lift; PERSISTENT-by-default, crisp
+- *                              blur, never-invisible quiet, PRM-discrete). The
+- *                              useScrollChrome JS machine owns the snap + ramp.
++ *                              alone), under `@supports`.
++ *  10a'. scroll-choreography.css — the native .smooth-scroll opt-in and the
++ *                              hidden state of the two-way latch,
++ *                              [data-latch="out"].
++ *  10a''. scroll-chrome.css  — a floating bar's collapse (.scroll-chrome):
++ *                              a state `useScrollChrome` sets once per change
++ *                              of scroll direction, played on one curve.
+  *  10b. view-transition.css  — the `.gl-list-item` View-Transitions group
+  *                              recipe + `--vt-*` axes (the
+  *                              `useViewTransition` substrate's CSS half).
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index bdc0530..9e06071 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -1,166 +1,14 @@
+ /*
+- * scroll-choreography.css — the SOTA scroll-driven CHOREOGRAPHY register
++ * scroll-choreography.css: two scroll registers with no timeline of their own
+  *
+- * Cascade rung AFTER scroll-driven.css. glass-ui owns the native scroll-driven
+- * SUBSTRATE (scroll-driven.css `scroll()`/`view()` + the `--demo-main-progress`
+- * named timeline + the `supportsCssTimeline` harden) but composes none of the
+- * CHOREOGRAPHY — the page-load BUILD, the section CASCADE + the smooth-scroll
+- * register. The award-winners
+- * hand-roll these on Lenis+GSAP (a 20-40KB JS dependency); glass-ui ships the
+- * NATIVE register — the platform now ships `scroll()`/`view()`/`timeline-scope`
+- * natively, off the compositor at 60fps (the no-net-dep fence; the 2026
+- * universal-support convergence). NO Lenis/GSAP/Locomotive dependency, ever.
++ *   .smooth-scroll  — the native `scroll-behavior: smooth`, opted into by class.
++ *   [data-latch]    — the two-way scroll latch's hidden state (`v-latch`); an observer
++ *                     writes it, so it is not bound to the scroll.
+  *
+- *   .scroll-build   — RETIRED. Route changes use the native View Transition owner,
+- *                     not a per-child mount stagger.
+- *   .scroll-cascade — the orchestrated section cascade (per-child view() timeline,
+- *                     the implicit stagger [NO setTimeout], the spring-clocked
+- *                     coupled transform+opacity build).
+- *   .smooth-scroll  — the native scroll-behavior: smooth opt-in (PRM-gated,
+- *                     zero runtime — a smooth-scroll under reduce is a vestibular
+- *                     concern, so the smooth interpolation is dropped under PRM).
+- *   [data-latch]    — the two-way scroll latch's hidden state (`v-latch`); an
+- *                     observer writes it, so it is not bound to the scroll.
+- *
+- * THE DISCIPLINE (mirrors scroll-driven.css EXACTLY — the exemplary outer-gate):
+- * the whole register sits under `@media (prefers-reduced-motion: no-preference)`
+- * so under PRM no scroll/build animation attaches at all and content renders in
+- * its terminal state (the `from` keyframe never applies because the animation
+- * never binds). The `view()`-cascade recipe sits under a second
+- * `@supports (animation-timeline: …)` gate so a non-supporting engine gets the
+- * STATIC cascade layout.
+- *
+- * COMPOSITOR-ONLY (the proof:no-layout-animation floor): every
+- * @keyframes step + transition animates ONLY transform/translate/scale/opacity/
+- * clip-path — NEVER a layout-triggering property (no height/padding/inline-size/
+- * top/grid-template). The SPATIAL (transform) legs ride the per-spring `--spring-*`
+- * + the matching `--spring-*-duration` settle clock (P2/P4); the EFFECTS (opacity)
+- * legs ride the no-overshoot `--ease-out` bezier (P1/P3 — a fade must never
+- * overshoot). The spring tokens are READ-ONLY (the clock fence — this
+- * register THREADS them, it never re-tunes a spring value or a duration).
++ * Both stand under `prefers-reduced-motion: no-preference`: reduced, a scroll jumps and no
++ * unit is hidden.
+  */
+ 
+-/* ─────────────────────────────────────────────────────────────────────────────
+- * The liquid-weight scroll tokens.
+- *
+- * The `--ease-scroll-spring` is the compositor spring-scrub the cascade rides
+- * (ZERO JS), golden-proportioned (1/φ family). */
+-:root {
+-    /* The spring-shaped compositor cascade ease — `--spring-world`, the row that
+-       owns substrate travel and scroll choreography (a single cubic-bezier), which
+-       SHIPS unconditionally: every target engine takes it, so it is the sole source. */
+-    --ease-scroll-spring: var(--spring-world);
+-}
+-
+-/* ─────────────────────────────────────────────────────────────────────────────
+- * .scroll-build — RETIRED.
+- *
+- * Route navigation is owned by one native View Transition around the atomic route
+- * update, with no per-child `--i` stagger or Vue leave window.
+- * The `gl-page-build`/`gl-page-build-fade` keyframes + the `--scroll-build-rise`/
+- * `--scroll-build-step` tokens are deleted with it (clean break, no alias). The
+- * `.scroll-cascade`/`.smooth-scroll` registers below are UNTOUCHED —
+- * they are scroll-driven, not the mount-driven page entrance.
+- * ─────────────────────────────────────────────────────────────────────────── */
+-
+-/* ─────────────────────────────────────────────────────────────────────────────
+- * .scroll-cascade — the orchestrated section cascade.
+- *
+- * Extends the bare `[data-scroll-reveal] > *` 6px fade into the SOTA coordinated
+- * build: the per-child `view()` timeline stays the implicit-stagger mechanism (each
+- * child owns its own timeline — NO setTimeout cascade), but the entrance is the
+- * spring-clocked coupled build (a deeper rise + a tighter reveal window). It sits
+- * under the PRM no-preference gate + the `@supports (animation-timeline: view())`
+- * gate (the scroll-driven.css discipline) — under PRM/non-support the sections
+- * render at their terminal state.
+- * ─────────────────────────────────────────────────────────────────────────── */
+-@media (prefers-reduced-motion: no-preference) {
+-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+-        @keyframes gl-cascade-build {
+-            from {
+-                /* EFFECTS leg — the coupled fade (no overshoot). */
+-                opacity: 0;
+-                /* SPATIAL leg — the build rise (a transform, compositor-only). */
+-                transform: translateY(var(--scroll-cascade-rise, 1.25rem));
+-            }
+-            to {
+-                opacity: 1;
+-                transform: translateY(0);
+-            }
+-        }
+-
+-        @layer components {
+-            .scroll-cascade > * {
+-                /* The view()-timeline drives the build off each child's OWN entry into
+-                   the viewport (the implicit stagger). The progress-bound timeline maps
+-                   the entrance across the `animation-range` window; the keyframe's
+-                   coupled transform+opacity build is the orchestrated cascade (vs the
+-                   bare 6px reveal). `linear` is the right easing for a SCROLL-bound
+-                   progress map (the spring shaping lives in the section's own settle
+-                   where the build is mount-driven; a scroll-bound timeline reads
+-                   1:1 with scroll position — a spring on a scrubbed timeline reads as
+-                   a scrubbed spring, which is correct here as the linear progress map).
+-
+-                   The easing is the spring-shaped
+-                   `--ease-scroll-spring` (an alias of `--spring-world`) — each card's
+-                   scroll-scrubbed entrance reads with
+-                   spring WEIGHT, ZERO JS (the platform carries it on the compositor);
+-                   the row is critically damped, because a world that overshoots reads
+-                   as an earthquake. The
+-                   Safari-degrade-to-cel-slam arm lives in the entrance-reveal scope. */
+-                animation: gl-cascade-build auto var(--ease-scroll-spring, linear) both;
+-                animation-timeline: view(block);
+-                animation-range: entry 0% entry var(--scroll-cascade-range-end, 57%);
+-            }
+-
+-            /* The horizontal-scroller variant — a `view(inline)` axis. */
+-            .scroll-cascade.scroll-cascade--inline > * {
+-                animation-timeline: view(inline);
+-            }
+-        }
+-
+-        /* The OPT-IN column-stagger variant (the Codrops nuance — even columns
+-           from top, odd from below). A GRID-surface flourish, NOT the default (the
+-           proportion fence: a uniform vertical cascade is the calm StoryPage
+-           default; the column-stagger is the front-door grid showcase). A consumer
+-           sets `--col` (the column index) per child; even/odd rise from opposite
+-           directions, offset by `--scroll-cascade-column-stagger`. */
+-        @keyframes gl-cascade-build-col-even {
+-            from {
+-                opacity: 0;
+-                transform: translateY(calc(-1 * var(--scroll-cascade-rise, 1.25rem)));
+-            }
+-            to {
+-                opacity: 1;
+-                transform: translateY(0);
+-            }
+-        }
+-        /* The per-column stagger. The stagger is a
+-           range PERCENTAGE (view()-timeline units), NOT a time: a `ms` value like
+-           `60ms` for `--scroll-cascade-column-stagger` makes
+-           `calc(57% + 60ms * 0)` mix `%` with `ms` (an INVALID calc — the whole
+-           animation-range drops) AND multiply by a literal `0` (every column
+-           reads the SAME range end, zero stagger). The offset is a `%` scaled by the
+-           consumer-set `--col` index, so column N ends its build `N × stagger` later —
+-           the even/odd column cascade the Codrops nuance intends. The stagger grows
+-           with the range end, by the same factor, so each column is seen to land
+-           where it did (scroll-tokens.css). */
+-        @layer components {
+-            .scroll-cascade.scroll-cascade--columns > * {
+-                animation-range: entry 0%
+-                    entry
+-                    calc(
+-                        var(--scroll-cascade-range-end, 57%) +
+-                            var(--scroll-cascade-column-stagger, 7.6%) * var(--col, 0)
+-                    );
+-            }
+-            .scroll-cascade.scroll-cascade--columns > *:nth-child(even) {
+-                animation-name: gl-cascade-build-col-even;
+-            }
+-        }
+-    }
+-}
+-
+ /* ─────────────────────────────────────────────────────────────────────────────
+  * .smooth-scroll — the native smooth-scroll opt-in.
+  *
+diff --git a/src/styles/scroll-driven.css b/src/styles/scroll-driven.css
+index be83e57..2a37e5f 100644
+--- a/src/styles/scroll-driven.css
++++ b/src/styles/scroll-driven.css
+@@ -1,50 +1,15 @@
+ /*
+- * scroll-driven.css — native scroll-driven CSS animations.
++ * scroll-driven.css: a progress bar on the browser's own scroll timeline
+  *
+- * Cascade rung after animations.css. Two token-first recipe families that move
+- * the scroll-progress + stagger-reveal work OFF the main thread (the consumer
+- * INP lever): the browser runs them on the compositor instead of a rAF/IO
+- * listener loop in JS.
++ *   .scroll-progress — a 0..1 scaleX bar that a `scroll()` timeline drives, with no
++ *                      script. A page that wants the number in JS asks `useScrollProgress`,
++ *                      which is another instrument and not this one's fallback.
+  *
+- *   .scroll-progress      — a 0..1 scaleX bar driven by a `scroll()` timeline.
+- *                           The `useScrollProgress` composable replacement.
+- *   [data-scroll-reveal]  — fade + lift on entry, one `view()` timeline PER
+- *                           child (the stagger is implicit — no setTimeout
+- *                           cascade). It plays with the scroll, on the way in
+- *                           only. The two-way reveal, a unit shown at a line and
+- *                           hidden once it is out of view, is `v-latch`
+- *                           (scroll-choreography.css).
++ * A unit that shows as it arrives and hides once it is out of view is `v-latch`
++ * (scroll-choreography.css), whose observer writes a unit's state when it flips.
+  *
+- * THESE RECIPES ARE THE WHOLE AXIS — there is no JS twin gating itself off behind
+- * them (BK #19 W-SHIM-PURGE). The prior arrangement called itself "dual-path with a
+- * single writer": `useScrollProgress` re-derived `supportsScrollTimeline()` at module
+- * load and, when it held, attached NOTHING — so the composable's ref froze at its
+- * mount value while reading alive at every call site. That is an inert arm, not a
+- * fallback, and its one consumer opted out of it. The composable now always attaches
+- * and is simply a DIFFERENT instrument: a caller who wants the NUMBER in JS asks for
+- * the number; a caller who wants the compositor axis writes the class here and no JS
+- * runs at all. This reveal has no JS writer; `v-latch`'s is an observer that writes a
+- * unit's state when it flips, and no frame of the scroll runs script.
+- *
+- * Baseline: `scroll-driven-animations` = Newly Available.
+- *
+- * Reduced-motion is the OUTER gate: the whole `@supports` block sits under
+- * `prefers-reduced-motion: no-preference`, so under PRM no scroll animation
+- * attaches at all and content renders in its terminal state (the `from`
+- * keyframe is never applied because the animation never binds).
+- *
+- * MEMBERSHIP, read off the tree. #18 deleted `ScrollNativeBody.vue`, the repo's only
+- * markup writer of both selectors, and routed the missing specimen to #19 as RT-18B;
+- * #19 PAID it — `demo/stories/motion/scroll.vue` mounts BOTH registers alongside the
+- * `useScrollScene` spine, so the axis has one in-repo specimen showing all three
+- * writers at once. The live cross-repo writers that kept both registers off the dead
+- * list in the first place (RATIFICATION §1.1) stand:
+- *   .scroll-progress     → fourier-analysis `web/src/components/paper/PaperView.vue:314`
+- *                          (`class="paper-progress-bar scroll-progress"`).
+- *   [data-scroll-reveal] → speedtest `src/components/survey/SurveyWizard.vue:88`
+- *                          (the FadingScroll host; its `:641` cascade table names
+- *                          `[data-scroll-reveal] > *` by rule).
+- * Reach is read off the tree, never off this comment.
++ * Under `prefers-reduced-motion: reduce`, and where the browser has no scroll timelines,
++ * the bar rests at nothing.
+  */
+ 
+ /* ── Scroll progress (scroll() timeline) — drives a 0..1 scaleX bar.
+@@ -81,29 +46,3 @@
+         }
+     }
+ }
+-
+-/* ── View-driven entry (view() timeline) — the reveal bound to the scroll.
+- * Each child of a `[data-scroll-reveal]` scroller fades + lifts on entry. The
+- * stagger is implicit in the per-element view-timeline (each child owns its
+- * own timeline), so NO setTimeout cascade is needed. Horizontal scrollers add
+- * `.scroll-reveal--inline` for a `view(inline)` axis. */
+-@media (prefers-reduced-motion: no-preference) {
+-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
+-        @keyframes gl-reveal-in {
+-            from {
+-                opacity: 0;
+-                transform: translateY(var(--scroll-reveal-rise, 6px));
+-            }
+-        }
+-        @layer components {
+-            [data-scroll-reveal] > * {
+-                animation: gl-reveal-in auto linear both;
+-                animation-timeline: view(block);
+-                animation-range: entry 0% entry var(--scroll-reveal-range-end, 60%);
+-            }
+-            [data-scroll-reveal].scroll-reveal--inline > * {
+-                animation-timeline: view(inline);
+-            }
+-        }
+-    }
+-}
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index befc0bc..ffe1969 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -50,11 +50,10 @@
+    passes gone, and no front-load, so no frame takes more than a fifth of it. The
+    `.glass-reveal` exit reads `--exit-overlay-duration`.
+ 
+-   ── press / morph / cascade — NAMES over shipped recipes (zero paint change) ──
++   ── press / morph — NAMES over shipped recipes (zero paint change) ──
+    These names point at their existing source tokens; no unused alias is minted:
+      · press   → `--spring-press` (the tap; useLiquidPress + --glass-btn-press-t)
+      · morph   → `--spring-dock` / `--spring-dock-duration` (the dock box morph)
+-     · cascade → the `.scroll-cascade` / `--scroll-cascade-*` recipe
+ 
+    ── Mid-duration spring decision ─────────────────────────────────────────────
+    A value.js consumer surfaced a spring-clock gap between the tap and the slowest
+diff --git a/src/styles/tokens/scroll-tokens.css b/src/styles/tokens/scroll-tokens.css
+index f93ac9d..30c6a39 100644
+--- a/src/styles/tokens/scroll-tokens.css
++++ b/src/styles/tokens/scroll-tokens.css
+@@ -11,43 +11,11 @@
+    view-transition.css — every visual knob a token so a consumer retunes without
+    editing library source. */
+ :root {
+-    /* SCROLL-DRIVEN (scroll-driven.css). These are the recipes' OWN knobs — the
+-       registers have no JS twin to stay in step with (BK #19 struck
+-       `useScrollProgress`'s inert CSS-primary arm; the composable is now simply a
+-       different instrument, not a fallback path).
+-       `--scroll-progress-scroller` is RETIRED (clean break,
+-       no alias): the recipe reads a FULL-value `--scroll-progress-timeline` (default
+-       `scroll(nearest block)`), never a `<dashed-ident>` fragment inside `scroll()`. */
++    /* The latch's rise (`v-latch`): how far a unit travels from the edge it comes in by.
++       A progress bar's timeline is `--scroll-progress-timeline`, a whole value
++       (default `scroll(nearest block)`). */
+     --scroll-reveal-rise: 6px;
+-    --scroll-reveal-range-end: 60%;
+ 
+-    /* The scroll-CHOREOGRAPHY register knobs (the page-build /
+-       section-cascade recipes in scroll-choreography.css). These
+-       EXTEND the --scroll-reveal-* substrate above; the existing three are READ-ONLY
+-       (the cascade COMPOSES them, it never re-tunes them). All distances are
+-       compositor (transform) channels; the clocks are the per-spring settle clocks
+-       (scheme-motion.css), threaded, never re-tuned. */
+-    /* The page-build `.scroll-build` recipe is RETIRED; route navigation is owned
+-       by the native View Transition substrate, not a per-child stagger. The
+-       `--scroll-build-rise`/`--scroll-build-step` tokens are deleted with it; the ONE
+-       surviving reader (the StoryHero `<h1>` entrance rise) owns its own
+-       `--story-hero-rise` distance with an inline fallback default
+-       (`translateY(var(--story-hero-rise, 1.5rem))` in demo/stories/story-hero.css),
+-       so the library mints no src token here (the demo register's own knob). */
+-    /* .scroll-cascade — the orchestrated section cascade (the per-child view()
+-       timeline, the spring-clocked coupled build). The rise lifts the bare
+-       --scroll-reveal-rise 6px to a perceptible SOTA build; the range-end is the
+-       reveal window (a touch tighter than the bare reveal so each section lands
+-       crisply rather than dragging a long fade tail). The build rides the world
+-       curve over that range, and the range is the curve's whole length, so the build
+-       lands at 45 % of the entry. The column-stagger delay is the opt-in
+-       .scroll-cascade--columns grid-variant knob, a range PERCENTAGE, NOT a time: it
+-       is ADDED to the `%` range-end and scaled by the per-child `--col` index, so a
+-       `60ms` time would make the calc invalid `% + ms`. Column N lands at 45 % plus
+-       6 % a column. */
+-    --scroll-cascade-rise: 1.25rem;
+-    --scroll-cascade-range-end: 45%;
+-    --scroll-cascade-column-stagger: 6%;
+     /* TOP-LAYER (animations.css §TOP-LAYER). The `@starting-style` entry/exit
+        grammar for native `<dialog>` / `[popover]` glass surfaces. The backdrop dim
+        uses the house alpha-derivative `color-mix(in srgb, var(--background) Npct,
+diff --git a/tests-visual/css-critical.spec.ts b/tests-visual/css-critical.spec.ts
+index 1c324cc..bfbc196 100644
+--- a/tests-visual/css-critical.spec.ts
++++ b/tests-visual/css-critical.spec.ts
+@@ -21,7 +21,7 @@
+ //      exactly the build-time `../glass-ui.css` SFC fold that lands in DEFERRED), and
+ //      (b) the deferred-component-recipe rules in the union sheet (matched by the
+ //      deferred-partial selector signatures — `.glass-menu-*`, `.feedback-tone-*`,
+-//      `.dock-*`, `.configurator-*`, `.cartoon-*`, `.scroll-build/-cascade/-chrome`,
++//      `.dock-*`, `.configurator-*`, `.cartoon-*`, `.scroll-chrome`,
+ //      `.scroll-progress-rim`, `.segmented-tab`, `.glass-chip`, `.paper-*`,
+ //      `.floating-panel`) — KEEPING the critical token cascade + glass ladder + typography
+ //      + theme AND the consumer's own Tailwind layout (which a real consumer ships
+@@ -106,7 +106,7 @@ async function disableDeferredCascade(page: Page): Promise<{ sfcSheets: number;
+         // .glass-wash/.glass-quiet/.glass-resting/.glass-btn are critical glass.css rules,
+         // NOT matched here) and the consumer Tailwind layout.
+         const DEFERRED_SIG =
+-            /\.(glass-menu|feedback-tone|dock-|configurator|cartoon|floating-panel|scroll-build|scroll-cascade|scroll-chrome|scroll-progress-rim|segmented-tab|glass-chip|paper-texture|paper-grain|paper-underpaint|hover-popover|drawer-)/;
++            /\.(glass-menu|feedback-tone|dock-|configurator|cartoon|floating-panel|scroll-chrome|scroll-progress-rim|segmented-tab|glass-chip|paper-texture|paper-grain|paper-underpaint|hover-popover|drawer-)/;
+         for (const sheet of Array.from(document.styleSheets)) {
+             let rules: CSSRuleList;
+             try {
+diff --git a/tests-visual/motion-demo.spec.ts b/tests-visual/motion-demo.spec.ts
+index 59827af..07df589 100644
+--- a/tests-visual/motion-demo.spec.ts
++++ b/tests-visual/motion-demo.spec.ts
+@@ -7,8 +7,8 @@
+ //     family of real-twin polylines (the SVG <polyline> grid, not a 10-row stub).
+ //   · SPRING-PLAYGROUND-LIVE — dragging the response/ζ slider CHANGES the linear()
+ //     readout (a runtime observation, not a static witness).
+-//   · SCROLL-REGISTER — the specimen story mounts both native registers
+-//     (`.scroll-progress` + `[data-scroll-reveal]`) AND the `useScrollScene` spine.
++//   · SCROLL-REGISTER — the specimen story mounts the progress bar (`.scroll-progress`)
++//     and the two-way latch (`v-latch`).
+ //   · PURPLE-IDENTITY — the dominant motion accent (the plot stroke + the driven dot)
+ //     resolves to the violet --viz-legendre family (oklch ~317.5°), NOT warm-red.
+ //
+@@ -117,27 +117,15 @@ test.describe("motion-demo (π lane — the robust /motion render, fail-CLOSED)"
+         expect(after).toContain("linear(");
+     });
+ 
+-    // ── SCROLL-REGISTER DEMO: the specimen page mounts all three writers ─────────
+-    // #18 deleted the merged scroll/VT story whole (route + `ScrollNativeBody`), which
+-    // left this arm navigating a route that no longer existed and asserting a
+-    // View-Transition reorder list that went with it. #19 rebuilt the SPECIMEN at
+-    // `/motion/scroll` (RT-18B + RT-18H(b)) — the two CSS registers plus the
+-    // `useScrollScene` spine — so the arm is re-trued to what the page now IS: the
+-    // reorder-list clause is struck with its subject, not re-pointed at a stand-in.
+-    test("the scroll-register story mounts both native registers + the JS spine", async ({ page }) => {
++    // ── SCROLL-REGISTER DEMO: the specimen page mounts the bar and the latch ─────
++    test("the scroll-register story mounts the progress bar and the latch", async ({ page }) => {
+         await page.setViewportSize({ width: 1280, height: 900 });
+         await page.goto("/motion/scroll", { waitUntil: "networkidle" });
+ 
+-        const text = await page.locator("body").innerText();
+-        expect(text).toContain("scroll-progress");
+-        expect(text).toContain("data-scroll-reveal");
+-        expect(text).toContain("useScrollScene");
+-
++        await page.getByRole("button", { name: "Bar", exact: true }).click();
+         await expect(page.locator(".scroll-progress")).toBeAttached();
+-        await expect(page.locator("[data-scroll-reveal]")).toBeAttached();
+-        // The spine WRITES its damped value — the property is present on its host,
+-        // which no native timeline can produce.
+-        await expect(page.locator('[style*="--scene-t"]')).toBeAttached();
++        await page.getByRole("button", { name: "Latch", exact: true }).click();
++        await expect(page.locator("[data-latch]").first()).toBeAttached();
+     });
+ 
+     // ── G-CLOSE: capture the DELTA pair (gallery, springs, scroll, bezier) ────────
+diff --git a/tests-visual/scroll-motion.spec.ts b/tests-visual/scroll-motion.spec.ts
+deleted file mode 100644
+index 841b924..0000000
+--- a/tests-visual/scroll-motion.spec.ts
++++ /dev/null
+@@ -1,172 +0,0 @@
+-// BB.W-SCROLL-MOTION — scroll-motion.spec.ts, the BINDING π scroll-choreography
+-// readback (the captured own-surface page-assembles-itself truth; the cardinal-lesson
+-// DELTA). proof:scroll-motion proves the recipe SOURCE; THIS spec proves the painted
+-// RENDER — the AZ P-1 source-green/visually-broken gap is the close-class failure this
+-// tranche exists to fix, so the live readback of the page-build frame-series + the
+-// section-cascade scroll-through + the PRM single-paint
+-// is the binding truth, never the source diff alone.
+-//
+-// THE BINDING ARMS (the clause-7 readback):
+-//   (a) THE PAGE-BUILD frame-series — on a route-enter, the .scroll-build container's
+-//       beats (chrome, hero, body) arrive on a coordinated coupled-fade build (a per-beat
+-//       animation-delay stagger), NOT a flat single fade. Read back: each beat resolves a
+-//       non-zero animation-delay (the coordinated stagger) + a transform on a --spring-*
+-//       clock (the SOTA build vs a flat fade).
+-//   (b) THE SECTION-CASCADE scroll-through — scrolling a StoryPage reveals each section as
+-//       a spring-clocked coupled build keyed off its OWN view() timeline (the implicit
+-//       stagger, no setTimeout). Read back: the .scroll-cascade children resolve an
+-//       animation-timeline (view()) + the coupled transform+opacity recipe.
+-//   (c) THE SCROLL-PINNED phase sweep — DELETED at BK.#18 W-DELETE with the whole
+-//       `.scroll-pin` register + `useScrollPin` (see the strike at the arm site below).
+-//       Its route const was dead too and is re-pointed at BK #19 (RT-18G).
+-//   (d) THE PRM static-layout — under emulated `prefers-reduced-motion: reduce`, the
+-//       page-build is a single-paint terminal state (no animation binds) and the cascade
+-//       shows the static terminal sections.
+-//
+-// At ≥2 viewports, BOTH modes. The capture lands at the W-SCROLL-MOTION-DELTA dir. The
+-// page-build/cascade demonstration surface is the `/motion/scroll` register specimen. LOCAL-ONLY (real-GPU/CDP dev-box, the AY W-LIVE1 split), backstopped on CI by
+-// proof:live-verified-ledger — never re-run server-side.
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { fileURLToPath } from "node:url";
+-import { mkdirSync } from "node:fs";
+-
+-const VISUAL_DIR = fileURLToPath(
+-    new URL("../docs/tranches/BB/audit/visual", import.meta.url),
+-);
+-
+-// The route this spec reads back. The scroll-choreography recipes (`.scroll-cascade` + the section build) paint on any
+-// StoryPage; the scroll-register specimen is the page that mounts them deliberately.
+-const ROUTE = "/motion/scroll";
+-
+-const VIEWPORTS = [
+-    { name: "mobile", width: 390, height: 844 },
+-    { name: "desktop", width: 1280, height: 800 },
+-] as const;
+-
+-async function setDark(page: Page, dark: boolean): Promise<void> {
+-    await page.evaluate((d) => {
+-        document.documentElement.classList.toggle("dark", d);
+-    }, dark);
+-}
+-
+-test.beforeAll(() => {
+-    mkdirSync(VISUAL_DIR, { recursive: true });
+-});
+-
+-// ── (a) the page-build — the coordinated coupled-fade stagger ─────────────────────────
+-test("page-build — the .scroll-build beats arrive on a coordinated stagger (not a flat fade)", async ({
+-    page,
+-}) => {
+-    await page.goto(ROUTE, { waitUntil: "networkidle" });
+-
+-    const beats = await page.evaluate(() => {
+-        const root = document.querySelector(".scroll-build");
+-        if (!root) return null;
+-        const children = Array.from(root.children) as HTMLElement[];
+-        return children.map((el) => {
+-            const cs = getComputedStyle(el);
+-            return {
+-                delay: cs.animationDelay,
+-                name: cs.animationName,
+-                duration: cs.animationDuration,
+-            };
+-        });
+-    });
+-
+-    // If the build register has not yet mounted on this surface, record a SKIP rather
+-    // than a false RED (the sibling-chassis dependency). The binding assert is when the
+-    // build is present: the beats carry DISTINCT delays (the coordinated stagger).
+-    test.skip(!beats || beats.length < 2, "the .scroll-build container is not on this route");
+-    const delays = beats!.map((b) => b.delay);
+-    const distinct = new Set(delays);
+-    // A coordinated build has ≥2 distinct delays (chrome at 0, hero/body staggered) OR
+-    // a non-`none` animation-name (the build binds) — a flat fade has one uniform delay.
+-    expect(beats!.every((b) => b.name !== "none")).toBe(true);
+-    expect(distinct.size).toBeGreaterThanOrEqual(2);
+-});
+-
+-// ── (b) the section-cascade — view() timeline + coupled build ─────────────────────────
+-test("section-cascade — .scroll-cascade children ride a view() timeline + coupled build", async ({
+-    page,
+-}) => {
+-    await page.goto(ROUTE, { waitUntil: "networkidle" });
+-
+-    const cascade = await page.evaluate(() => {
+-        const root = document.querySelector(".scroll-cascade");
+-        if (!root) return null;
+-        const child = root.children[0] as HTMLElement | undefined;
+-        if (!child) return null;
+-        const cs = getComputedStyle(child);
+-        return {
+-            timeline: cs.animationTimeline,
+-            name: cs.animationName,
+-        };
+-    });
+-
+-    test.skip(!cascade, "the .scroll-cascade container is not on this route");
+-    // The cascade rides a view() timeline (the implicit stagger). On a supporting engine
+-    // animationTimeline resolves to a `view(...)` token; on a non-supporting engine the
+-    // @supports gate skips the recipe (the static terminal layout — a correct read).
+-    const ridesTimeline =
+-        /view/.test(cascade!.timeline) || cascade!.name !== "none";
+-    expect(ridesTimeline).toBe(true);
+-});
+-
+-// ── (c) the scroll-pinned — DELETED at BK.#18 W-DELETE ────────────────────────────────
+-// Arm (c) asserted `.scroll-pin-stage` sticky + the named `--gl-pin` timeline link. The
+-// WHOLE `.scroll-pin` register (`@property --pin-t`, `.scroll-pin`, `.scroll-pin-stage`,
+-// both phase recipes, the 5 tokens) and `useScrollPin` were carried out at BK.#18 with
+-// their sole importer — there is no subject left to read back. Its `test.skip(!pin, "the
+-// .scroll-pin showcase is not on this route")` guard could never again be false, so the
+-// arm would have survived as a PERMANENT SILENT PASS — the masking class. Deleted rather
+-// than skipped: a gate with no subject is ABSENT, never GREEN (⊕²⁵ status vocabulary).
+-
+-// ── (d) the PRM static-layout — no build/cascade animation under reduce ───────────────
+-test("PRM — under reduce the page-build is a single-paint terminal state (no transform frames)", async ({
+-    page,
+-}) => {
+-    await page.emulateMedia({ reducedMotion: "reduce" });
+-    await page.goto(ROUTE, { waitUntil: "networkidle" });
+-
+-    const underReduce = await page.evaluate(() => {
+-        const root = document.querySelector(".scroll-build");
+-        if (!root) return null;
+-        const child = root.children[0] as HTMLElement | undefined;
+-        if (!child) return null;
+-        return getComputedStyle(child).animationName;
+-    });
+-
+-    test.skip(underReduce === null, "the .scroll-build container is not on this route");
+-    // Under PRM the no-preference @media gate means the build never binds — the
+-    // animation-name resolves to `none` (the terminal state, no transform frames).
+-    expect(underReduce).toBe("none");
+-});
+-
+-// ── DELTA captures — the page-build/cascade/pin, both modes, ≥2 viewports ─────────────
+-for (const vp of VIEWPORTS) {
+-    for (const mode of [false, true] as const) {
+-        test(`DELTA capture — scroll-choreography [${mode ? "dark" : "light"}] @ ${vp.name}`, async ({
+-            page,
+-        }) => {
+-            await page.setViewportSize({ width: vp.width, height: vp.height });
+-            await page.goto(ROUTE, { waitUntil: "networkidle" });
+-            await setDark(page, mode);
+-            // Let the page-build entrance settle, then capture the assembled state.
+-            await page.waitForTimeout(900);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}/W-SCROLL-MOTION-${mode ? "dark" : "light"}-${vp.name}-build.png`,
+-            });
+-            // Scroll through to exercise the section-cascade.
+-            await page.evaluate(() => {
+-                const main = document.querySelector(".demo-main-scroller");
+-                if (main) main.scrollTop = main.scrollHeight * 0.5;
+-            });
+-            await page.waitForTimeout(600);
+-            await page.screenshot({
+-                path: `${VISUAL_DIR}/W-SCROLL-MOTION-${mode ? "dark" : "light"}-${vp.name}-scroll.png`,
+-            });
+-        });
+-    }
+-}
+diff --git a/tests/design/drive-tokens.test.ts b/tests/design/drive-tokens.test.ts
+index a53b778..4ccf8f9 100644
+--- a/tests/design/drive-tokens.test.ts
++++ b/tests/design/drive-tokens.test.ts
+@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest";
+ // of the table's twelve rows, not on `--card-press-t` alone: only `--glass-btn-press-t`
+ // is registered there, `--dock-morph-t` is registered in `components/dock/styles/index.css`,
+ // and the remaining ten are choreography knobs the table's own preamble distinguishes
+-// from the registered 0..1 scalars (`--scroll-cascade-rise` is a length; registering it
++// from the registered 0..1 scalars (`--scroll-reveal-rise` is a length; registering it
+ // would be a fiction). So the assertion is scoped to what was measured and to what the
+ // defect actually is: EXISTENCE. The registration gap is recorded in the lane record,
+ // not asserted here.
+diff --git a/tests/styles/spring-authority.test.ts b/tests/styles/spring-authority.test.ts
+index afc1fa4..3a92d61 100644
+--- a/tests/styles/spring-authority.test.ts
++++ b/tests/styles/spring-authority.test.ts
+@@ -241,7 +241,7 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
+     //     scope entirely. That row's `ContinuousMarkers.vue` site was that shape and
+     //     was found by hand, NOT by this arm (the file itself died at BK #46).
+     //   · a curve ALIAS other than `--transition-liquid-spatial`: only that one
+-    //     indirection resolves, so `--ease-scroll-spring` · `--vt-ease` ·
++    //     indirection resolves, so `--vt-ease` ·
+     //     `--dock-resize-spring` · `--enter-overlay-spring` · `--enter-menu-spring`
+     //     each hide a foreign clock beside them.
+     // `SOURCES` is `src` only — `demo/` is unfenced (swept clean by hand at this cut).
