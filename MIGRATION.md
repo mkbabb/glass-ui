@@ -2847,6 +2847,18 @@ same at every tier.
   utilities read them instead of fixed weights, so one override dials the letterform
   weight. Purely additive; the defaults are unchanged.
 
+### `useDockFission` and the critical stylesheet split
+
+4.2.0 is the last version that carries these. 5.0.0 removed them with no alias.
+
+| Retired (5.0.0) | Successor |
+|---|---|
+| `useDockFission` · `DOCK_SPLIT_SIGNATURES` · `DockSplitContext` · `DockSplitVector` · `DockSplitSquishPeak` · `DockSplitSignature` · `DockFissionPieceRegistration` · `DockFissionPieceHandle` · `UseDockFissionOptions` · `UseDockFissionReturn` (`./dock`) | None. |
+| `./styles/critical` · `./styles/deferred`, with the `dist/styles/critical-partition.mjs` that listed which sheet held each part | One import, `@mkbabb/glass-ui/styles`. |
+
+No published version carries `useLiquidSpine` or `docs/canon/primitives.json`, so nothing
+imports either.
+
 ## 4.1.0
 
 **The Canvas2D fourier renderer and the three-view split retire onto the WebGPU
