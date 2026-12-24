@@ -266,8 +266,20 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 551 KiB = 564,224 B, 445 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-23 · 11.4.1, the dock run's rest] 551 -> 552 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of 11.4.0 and after each of 11.4.1's rows in turn:
+//    563,793 B and 564,548 B, 58 + 1 files each, 324 B past 551 KiB. All 755 B are in the
+//    entry chunk, which carries the shell's own dock: 628 for the record of the seat a run
+//    rests on and its hold through a resize, 42 for reading that rest once nothing owns the
+//    run, and 85 for the open's own focus drop. The Slider's row adds none. The bytes are
+//    the dock's behaviour from its first open, so they can't leave the boot.
+//
+//    SO: the byte ceiling is rebound to 552 KiB = 565,248 B, 700 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 551 * 1024;
+const MAX_EAGER_JS_BYTES = 552 * 1024;
 
 export interface BootGraphViolation {
     file: string;
