@@ -22,7 +22,7 @@ export function libraryFileName(_format: string, entryName: string) {
 // (abrogated at BB.W-DRAWER-ABROGATE — the house reka substrate owns the snap
 // math now) externalized packages no longer in the graph — removed (no alias).
 // Every JS runtime peer the source imports is externalized here, and every entry
-// here is a declared peer or a subpath of one (E1/E2, scripts/profile-bundle.mjs),
+// here is a declared peer or a subpath of one (scripts/payload.mjs holds it),
 // or `@mkbabb/fourier`, glass's one runtime dependency, kept external so a page that
 // imports the package itself loads one copy of it.
 // The peer set is larger: `tailwindcss` and `tw-animate-css` are CSS-plane peers,

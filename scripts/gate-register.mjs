@@ -53,14 +53,14 @@
 // C20. Suppression in neither direction; an allowlist only suppresses one way.
 //
 // ON `unbound`. [2026-08-08 · BK #65 — the figures are re-measured at the binding cut;
-// the prose stands, ~~51~~ **45** of 60 doc seats carry no executable of that name
+// the prose stands, ~~51~~ ~~45~~ **46** of 60 doc seats carry no executable of that name
 // (13 bound + 2 arm-only + 45 = 60), and #65's five cursor-named binds are what moved it
 // from 50.] That is a REPORTED FIGURE, not a failure: driving it to zero would mean
 // minting gate names into code, which is precisely the gates-abrogation mandate's
 // forbidden class. #65 RULED the strike-or-name question by MEASUREMENT rather than
 // argument: `nameIsLive` over `git ls-files tests scripts` finds a live-name executable
 // for 19 of the 50 that were unbound at HEAD, of which one (`AURORA`, a one-word seat
-// name matching `scripts/profile-bundle.mjs`) is a demonstrated false positive. Five were
+// name a script's prose matched) is a demonstrated false positive. Five were
 // bound here on a cursor route; the rest await a per-seat live-title read, and NONE is
 // bound on the scan alone.
 // What this script DOES fail on is a binding that was CLAIMED and is not there — a seat

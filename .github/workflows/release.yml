@@ -62,6 +62,8 @@ jobs:
               run: npm run typecheck
             - name: build
               run: npm run build
+            - name: what a site loads, by entry
+              run: npm run payload
             - name: verify packed package
               run: npm run verify:package
             # gate:boot-graph's BUILD arm measures a freshly built dist-demo/; the build

@@ -759,7 +759,6 @@ describe("Row 8 package falsifiers", () => {
                     try {
                         // A synthetic root has no \`.published-roster\` and is not owed
                         // one — this arm plants a CSS parse defect, not a name removal.
-                        // Same opt-out the byte ratchet takes for the same reason.
                         const evidence = verifyExportTypes({ repositoryRoot: root, artifactRoot: root + "/dist", allowMissingRatchet: true });
                         return { terminal: "CLEAN", css: evidence.css };
                     } catch (error) {
@@ -893,49 +892,8 @@ describe("Row 8 package falsifiers", () => {
         // Subprocess probe — verifier module load flakes vitest's 5s default under the full battery.
     }, 30_000);
 
-    // Both directions are a REBIND. A growth was always loud; a shrink used to pass
-    // silently, accumulating headroom until the ceiling meant nothing — so the
-    // later-coordinate mode now demands the datum move deliberately, in both
-    // directions, and only exact equality rides through.
-    it("G-BUNDLE-RATCHET: rejects datum±1 — every movement of the datum is a deliberate rebind", () => {
-        const fixture = mkdtempSync(resolve(tmpdir(), "glass-ratchet-hostile-"));
-        try {
-            writeFileSync(resolve(fixture, ".bundle-ratchet"), "1097643\n");
-            const verifier = pathToFileURL(resolve("scripts/verify-export-types.mjs")).href;
-            const probe = `
-                import { ratchetEvidence } from ${JSON.stringify(verifier)};
-                const root = process.argv[1];
-                const results = [];
-                const attempt = (bytes, options) => {
-                    try {
-                        return ratchetEvidence(root, bytes, options);
-                    } catch (error) {
-                        return error.message;
-                    }
-                };
-                results.push(attempt(1097642, { firstAdoption: true }));
-                await import("node:fs").then(({ writeFileSync }) => writeFileSync(root + "/.bundle-ratchet", "1097642\\n"));
-                results.push(attempt(1097642, { firstAdoption: true }));
-                results.push(attempt(1097643));
-                results.push(attempt(1097641));
-                results.push(attempt(1097642));
-                console.log(JSON.stringify(results));
-            `;
-            const results = JSON.parse(runVerifierProbe(probe, fixture));
-            expect(results[0]).toMatch(/first-adoption bundle ratchet requires exact equality/);
-            expect(results[1]).toMatchObject({ mode: "first-adoption", equal: true });
-            expect(results[2]).toMatch(/bundle ratchet increase forbidden/);
-            expect(results[3]).toMatch(/bundle ratchet shrink — rebind down deliberately/);
-            expect(results[4]).toMatchObject({ mode: "later-coordinate", equal: true });
-        } finally {
-            rmSync(fixture, { recursive: true, force: true });
-        }
-        // Subprocess probe — verifier module load flakes vitest's 5s default under the full battery.
-    }, 30_000);
-
-    // The NAME ratchet, hostile the same way. `.bundle-ratchet` pins the package's
-    // size; `.published-roster` pins the names it publishes — the `@theme` tokens and
-    // the `@utility` classes a consumer reaches by name. It exists because thirteen
+    // The NAME ratchet. `.published-roster` pins the names the package publishes — the
+    // `@theme` tokens and the `@utility` classes a consumer reaches by name. It exists because thirteen
     // tokens and three utilities left at 8.0.0 with no MIGRATION row and nothing
     // noticed for two majors.
     //
@@ -944,8 +902,7 @@ describe("Row 8 package falsifiers", () => {
     // the name cited in another row's successor cell — the first spelling of this arm
     // tested the whole file for the substring and would have gone silent on most of the
     // live roster. The removal is fine; the SILENCE is the defect. A GROWTH is excused
-    // by nothing, and an ABSENT datum throws — same posture as the byte ratchet, and
-    // for the same reason.
+    // by nothing, and an ABSENT datum throws: an armless ratchet reads as a green one.
     it("G-NO-ORPHAN-EXPORT: the published-roster ratchet bites in both directions, and MIGRATION excuses only a shrink", () => {
         const fixture = mkdtempSync(resolve(tmpdir(), "glass-roster-hostile-"));
         try {
@@ -966,8 +923,7 @@ describe("Row 8 package falsifiers", () => {
                     }
                 };
                 // 0 · no datum at all — a synthetic root is not this repo. An absent
-                //     datum THROWS, the way the byte ratchet's does; the caller has to
-                //     ask for the armless read.
+                //     datum THROWS; the caller has to ask for the armless read.
                 results.push(attempt(["theme --kept"]));
                 results.push(attempt(["theme --kept"], { allowMissingRatchet: true }).status);
                 bind(datum);
@@ -1021,7 +977,7 @@ describe("Row 8 package falsifiers", () => {
     }, 30_000);
 
     // The datum this repo actually ships is bound to the emitted roster, and the
-    // committed pair agrees — the same equality the byte ratchet asserts, on names.
+    // committed pair agrees.
     // Driven through the verifier's own staged path (a subprocess, like every probe
     // here), so what it measures is exactly what `npm run verify:package` measures.
     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster", () => {

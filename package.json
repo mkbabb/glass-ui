@@ -528,7 +528,7 @@
         "iter-test-watch": "vitest --watch",
         "prepare": "npm run build",
         "prepublishOnly": "npm run typecheck && npm run build && npm test",
-        "profile:bundle": "node scripts/profile-bundle.mjs",
+        "payload": "node scripts/payload.mjs",
         "release": "bash scripts/release.sh",
         "test": "vitest run",
         "test:browser": "vitest run --config vitest.browser.config.ts",
