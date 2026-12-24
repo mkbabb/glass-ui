@@ -1,0 +1,8 @@
+#!/bin/bash
+# In each site's newest ref: its own tw-animate classes, and glass classes it writes itself.
+P="$HOME/Programming"; TW='(^|[^a-z-])(animate-in|animate-out|fade-in(-[0-9]+)?|fade-out(-[0-9]+)?|zoom-in(-[0-9]+)?|zoom-out(-[0-9]+)?|slide-in-from-[a-z]+(-[0-9a-z]+)?|slide-out-to-[a-z]+(-[0-9a-z]+)?|accordion-down|accordion-up)([^a-z-]|$)'
+G='(^|["'"'"' .])(sheet-animate|glass-menu-row|disclosure-trigger|disclosure-icon|field-control|feedback-tone|segmented-tab|glass-dock|dock-[a-z-]+|accent-tone|card-(title|header|content|description|footer)|data-table[a-z-]*|table-(container|cell|head|row)|status-dot|avatar__[a-z]+|metric-[a-z-]+|cartoon-surface|glass-chip|button)(["'"'"' {.,:]|$)'
+g() { local n="$1" r="$2" ref="$3" d="$4"; echo "== $n"; git -C "$P/$r" grep -nE "$TW" "$ref" -- "$d*.vue" "$d*.ts" "$d*.css" "$d*.html" ':!docs' ':!*/docs/*' ':!*test*' ':!*proto*' ':!*bench*' ':!*e2e*' | sed "s#^$ref:##" | grep -vE ':[0-9]+: *(\*|//|/\*)' | cut -c1-150 | head -${N:-14}; }
+[ "$1" = glass ] && TW="$G"
+g atlas atlas u/o95-r12-atlas src/; g sci-o95 sci-report u/o95-r12-sci dashboards/; g value value.js origin/master demo/; g keyframes keyframes.js kf662 demo/; g fourier fourier-analysis f62g web/src/; g daraksha daraksha origin/master src/; g gaggle gaggle site-r-w6 dashboard/src/; g tranche-c gaggle tranche-c dashboard/src/; g hassio hassio-config master frontend/src/; g slides slides npig src/; g wedding wedding refine src/; g wedding-admin wedding refine admin/; g speedtest speedtest glass-10.1 src/; g parkway parkway npig/v3 src/
+echo "== gregg"; (cd "$P/gregg" && git grep --no-index -nE "$TW" -- src | cut -c1-150 | head -14)

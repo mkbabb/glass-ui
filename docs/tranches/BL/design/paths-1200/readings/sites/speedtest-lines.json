@@ -1,0 +1,47 @@
+{
+ "at": "Thu Dec 24 2026 12:28:29 GMT-0500 (Eastern Standard Time)",
+ "rows": [
+  {
+   "f": "src/design/index.css",
+   "line": 7,
+   "old": "@import \"tw-animate-css\";",
+   "to": null,
+   "why": "glass uses none of it, and neither does the site"
+  },
+  {
+   "f": "src/design/tokens.css",
+   "line": 57,
+   "old": "\"Plus Jakarta Sans\", \"Plus Jakarta Sans Fallback\", system-ui, sans-serif;",
+   "to": "var(--font-stack-text);",
+   "why": "glass's own stack, whose stand-ins have new names"
+  },
+  {
+   "f": "index.html",
+   "line": 274,
+   "old": "import fontsHref from \"@mkbabb/glass-ui/styles/fonts?url\";",
+   "to": "import \"@mkbabb/glass-ui/styles/fonts\";",
+   "why": "371 B, the files by URL"
+  },
+  {
+   "f": "index.html",
+   "line": 275,
+   "old": "import { loadFonts } from \"./src/fonts/loadFonts.ts\";",
+   "to": null,
+   "why": "nothing to defer"
+  },
+  {
+   "f": "index.html",
+   "line": 277,
+   "old": "loadFonts(fontsHref);",
+   "to": null,
+   "why": "the same"
+  },
+  {
+   "f": "package.json",
+   "line": 91,
+   "old": "        \"tw-animate-css\": \"^1.4.0\",",
+   "to": null,
+   "why": "no longer a peer"
+  }
+ ]
+}

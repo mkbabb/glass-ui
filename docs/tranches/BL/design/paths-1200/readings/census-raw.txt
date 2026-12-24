@@ -1,0 +1,698 @@
+== atlas u/o95-r12-atlas be90b8da 12-22 03:27
+package.json:154:        "tw-animate-css": "^1.4.0",
+src/design/tokens/radius.css:15:   `@mkbabb/glass-ui/styles`. Glass 11.4.0 ships `--radius-mark`, `--radius-control` and `--radius-surface`
+src/vite/preset.ts:17://     @import "@mkbabb/glass-ui/styles";
+src/vite/preset.ts:34:export const ROOT_IMPORTS = ["tailwindcss", "@mkbabb/glass-ui/styles", "@mkbabb/atlas/styles"] as const;
+styles/index.css:4:   compiles it, after that root imports tailwindcss and @mkbabb/glass-ui/styles, in ONE .css file:
+styles/index.css:7:       @import "@mkbabb/glass-ui/styles";
+styles/index.css:35:@source "../**/*.js"; /* atlas's own class candidates: the compiled component modules */
+styles/index.css:36:@import "tw-animate-css";
+styles/index.css:42:@import "@mkbabb/glass-ui/styles/font-files" layer(atlas.recipes);
+tests/browser/glass-root.css:4:@import "tw-animate-css";
+tests/browser/glass-root.css:5:@import "@mkbabb/glass-ui/styles";
+tests/browser/glass-root.css:6:@source "../../src";
+tests/browser/interaction/EntityDetail.compare.coarse.browser.spec.ts:23:import plexLatin from "@mkbabb/glass-ui/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2?url";
+tests/browser/interaction/EntityDetail.dock.coarse.browser.spec.ts:20:import plexLatin from "@mkbabb/glass-ui/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2?url";
+tests/browser/utilities.css:6:@source "../../src";
+tests/component/charts/frame/o1123-9-dock-close-lift.spec.ts:50:        const dock = readFileSync(join(__dirname, "../../../../node_modules/@mkbabb/glass-ui/dist/dock.js"), "utf8");
+tests/unit/design/contrast.ts:13:const glassCss = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles/tokens/light-dark.css"), "utf8");
+tests/unit/design/hover-plate.spec.ts:12:    /--on-glass-muted:\s*([^;]+);/.exec(source(`node_modules/@mkbabb/glass-ui/dist/styles/tokens/${file}`))![1]!;
+tests/unit/laws/rc1-sheet-exit.spec.ts:19:        const css = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/components/sheet/styles.css"), "utf8");
+tests/unit/laws/styles-contract.spec.ts:23:const ROOT = '@import "tailwindcss";\n@import "@mkbabb/glass-ui/styles";\n@import "./index.css";\n';
+tests/unit/laws/styles-contract.spec.ts:137:// The consumer's root reads atlas's class candidates from `dist/**/*.js` (`@source "../**/*.js"` in
+tests/unit/laws/styles-contract.spec.ts:199:        const glassDist = dirname(dirname(fileURLToPath(import.meta.resolve("@mkbabb/glass-ui/styles"))));
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:38:        const glass = readFileSync(resolve(process.cwd(), "node_modules/@mkbabb/glass-ui/dist/styles/typography/scale.css"), "utf8");
+tests/unit/platform/u-b7-glass-shape-tokens.spec.ts:17:        const glass = read("node_modules/@mkbabb/glass-ui/dist/styles/theme/radius.css");
+tests/unit/vite/fixtures/direct/styles.css:2:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/fixtures/indirect/styles.css:2:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/fixtures/ownlayer/styles.css:2:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/fixtures/reference/styles.css:2:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/fixtures/sfc/App.vue:4:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/fixtures/swapped/styles.css:3:@import "@mkbabb/glass-ui/styles";
+tests/unit/vite/preset.spec.ts:14:const ROOT = '@import "tailwindcss";\n@import "@mkbabb/glass-ui/styles";\n@import "@mkbabb/atlas/styles";\n';
+tests/unit/vite/preset.spec.ts:39:        expect(() => checkRootOrder('@import "tailwindcss";\n@import "@mkbabb/atlas/styles";\n@import "@mkbabb/glass-ui/styles";', "/x/styles.css")).toThrow(
+tests/unit/vite/preset.spec.ts:45:        expect(() => checkRootOrder('@import "@mkbabb/glass-ui/styles";\n@import "tailwindcss";\n@import "@mkbabb/atlas/styles";')).toThrow(/atlas:root-order/));
+tests/unit/vite/preset.spec.ts:47:        expect(() => checkRootOrder('@import "tailwindcss";\n/* @import "@mkbabb/glass-ui/styles"; */\n@import "@mkbabb/atlas/styles";')).toThrow(/atlas:root-order/));
+tests/unit/vite/preset.spec.ts:101:        pre('@import "tailwindcss";\n@import "@mkbabb/glass-ui/styles";\n@import "./atlas-part.css";', "/app/styles.css");
+tests/unit/vite/preset.spec.ts:116:        "/app/node_modules/@mkbabb/glass-ui/dist/toggle-group.css",
+tests/unit/vite/preset.spec.ts:117:        "/app/node_modules/.vite/deps/../../@mkbabb/glass-ui/dist/label.css",
+== sci-report u/o95-r12-sci 0e29a45c0 12-22 03:04
+dashboards/index.html:117:            href="../node_modules/@mkbabb/glass-ui/dist/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2"
+dashboards/package.json:42:        "tw-animate-css": "^1.2.5",
+dashboards/styles.css:6:@import "@mkbabb/glass-ui/styles";
+tests/unit/n7-critical-css-caption-floor.spec.ts:40:        const dir = join(process.cwd(), "node_modules/@mkbabb/glass-ui/dist/styles/tokens");
+tests/unit/rc1-fixed-lengths.spec.ts:61:        const glass = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles/tokens/scheme-motion.css"), "utf8");
+tests/unit/rc1-fixed-lengths.spec.ts:65:        const registers = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles/tokens/motion-registers.css"), "utf8");
+tests/unit/school-grades/layer-inks.spec.ts:11:const GLASS = resolve(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles");
+tests/unit/school-grades/tokens.spec.ts:336:        const glass = readFileSync(resolve(process.cwd(), "node_modules/@mkbabb/glass-ui/dist/components/button/styles.css"), "utf8");
+tests/unit/u-b4-plate-chase.spec.ts:58:            '@import "@mkbabb/glass-ui/styles"',
+tests/unit/u-b5-filter-hierarchy.spec.ts:55:            join(ROOT, "node_modules/@mkbabb/glass-ui/dist/components/toggle-group/ToggleGroup.vue.d.ts"),
+tests/unit/u-b7-route-preload.spec.ts:56:        expect(href).toBe("../node_modules/@mkbabb/glass-ui/dist/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2");
+tests/unit/u-b8-demand-highlight-band.spec.ts:16:        const css = read("node_modules/@mkbabb/glass-ui/dist/handmark.css");
+tests/unit/u-b8-demand-highlight-band.spec.ts:22:        const js = read("node_modules/@mkbabb/glass-ui/dist/handmark.js");
+== sci-report u/school-grades-sci 6944eca90 12-22 04:15
+dashboards/index.html:117:            href="../node_modules/@mkbabb/glass-ui/dist/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2"
+dashboards/package.json:42:        "tw-animate-css": "^1.2.5",
+dashboards/styles.css:6:@import "@mkbabb/glass-ui/styles";
+tests/unit/n7-critical-css-caption-floor.spec.ts:40:        const dir = join(process.cwd(), "node_modules/@mkbabb/glass-ui/dist/styles/tokens");
+tests/unit/rc1-fixed-lengths.spec.ts:61:        const glass = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles/tokens/scheme-motion.css"), "utf8");
+tests/unit/rc1-fixed-lengths.spec.ts:65:        const registers = readFileSync(join(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles/tokens/motion-registers.css"), "utf8");
+tests/unit/school-grades/layer-inks.spec.ts:11:const GLASS = resolve(ROOT, "node_modules/@mkbabb/glass-ui/dist/styles");
+tests/unit/school-grades/tokens.spec.ts:346:        const glass = readFileSync(resolve(process.cwd(), "node_modules/@mkbabb/glass-ui/dist/components/button/styles.css"), "utf8");
+tests/unit/u-b4-plate-chase.spec.ts:58:            '@import "@mkbabb/glass-ui/styles"',
+tests/unit/u-b5-filter-hierarchy.spec.ts:55:            join(ROOT, "node_modules/@mkbabb/glass-ui/dist/components/toggle-group/ToggleGroup.vue.d.ts"),
+tests/unit/u-b7-route-preload.spec.ts:56:        expect(href).toBe("../node_modules/@mkbabb/glass-ui/dist/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2");
+tests/unit/u-b8-demand-highlight-band.spec.ts:16:        const css = read("node_modules/@mkbabb/glass-ui/dist/handmark.css");
+tests/unit/u-b8-demand-highlight-band.spec.ts:22:        const js = read("node_modules/@mkbabb/glass-ui/dist/handmark.js");
+== value.js origin/master b447e4304 11-29 19:10
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/styles/animations.css:3: * are provided by @mkbabb/glass-ui/styles/animations.css. */
+demo/styles/foundation.css:2:@import "tw-animate-css";
+demo/styles/foundation.css:15: * uses), so the explicit `@source` below stays load-bearing regardless.
+demo/styles/foundation.css:21: * with the proof-theater at `6d6d3521`. The `@source` directives below are
+demo/styles/foundation.css:32: * (inv-N-7). The two `@source` directives below (declared after the glass-ui
+demo/styles/foundation.css:56: *                    utilities, and `@source "../components"` for Tailwind's
+demo/styles/foundation.css:59: *                    (its semantics depend on Tailwind v4 `@theme` + `@source`).
+demo/styles/foundation.css:69:@import "@mkbabb/glass-ui/styles";
+demo/styles/foundation.css:70:@import "@mkbabb/glass-ui/styles.css";
+demo/styles/foundation.css:107:@source "../app/**/*.{vue,ts,html}";
+demo/styles/foundation.css:108:@source "../**/*.{vue,ts,html}";
+demo/test/glass/color-mix-depth.test.ts:25:const GLASS = join(ROOT, "node_modules/@mkbabb/glass-ui/dist");
+demo/test/shell/reka-binding-idiom.test.ts:30:// installed producer bytes (`node_modules/@mkbabb/glass-ui/dist/glass-ui.js`,
+e2e/smoke/a11y-control-targets.spec.ts:271: * height variable from the axis — measured at `node_modules/@mkbabb/glass-ui/dist`:
+e2e/smoke/a11y-select-title.spec.ts:525:        resolve(REPO_ROOT, "node_modules/@mkbabb/glass-ui/dist/components/slider/styles.css"),
+e2e/smoke/dual-pane-1440.spec.ts:61:const GLASS_STYLES = resolve(HERE, "../../node_modules/@mkbabb/glass-ui/dist/styles");
+e2e/smoke/oracles/o14-preview-truth.spec.ts:388:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o14-preview-truth.spec.ts:455:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o15-dock-register.spec.ts:64:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o17-easing-composition.spec.ts:57:    // (`node_modules/@mkbabb/glass-ui/dist/easing.js:338`): the EasingPicker's
+e2e/smoke/oracles/o17-easing-composition.spec.ts:68:    // (`glass-ui/dist/easing.js:77-78`), and the stage also mounts a second
+e2e/smoke/oracles/o17-easing-composition.spec.ts:263:    // `glass-ui/dist/easing.js:635-670`); the canvas keeps its 2 endpoints.
+e2e/visual/capture.ts:95:        createRequire(import.meta.url).resolve("@mkbabb/glass-ui/styles/fonts"),
+e2e/visual/capture.ts:176:        createRequire(import.meta.url).resolve("@mkbabb/glass-ui/styles"),
+package.json:119:        "tw-animate-css": "^1.4.0",
+plugins/vite-defer-glass-fonts.ts:11: * corpus that `@import "@mkbabb/glass-ui/styles/fonts"` inlined into that bundle
+plugins/vite-defer-glass-fonts.ts:15: * utilities, `tw-animate-css`, and the demo's own CSS — is only gzip ~86 KB, i.e.
+plugins/vite-defer-glass-fonts.ts:20: * `@mkbabb/glass-ui/styles/fonts` export, and ships metric-compatible
+plugins/vite-defer-glass-fonts.ts:52:const FONTS_SPECIFIER = "@mkbabb/glass-ui/styles/fonts";
+scripts/ci/oracle-slate.mjs:350:    const glass = join(ROOT, "node_modules/@mkbabb/glass-ui/dist");
+test/ink-real-composite.test.ts:81:    return readFileSync(join(repo, "node_modules/@mkbabb/glass-ui/dist/styles/tokens", file), "utf8");
+== value.js val-431 8d68b2a4f 12-04 21:34
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/styles/animations.css:3: * are provided by @mkbabb/glass-ui/styles/animations.css. */
+demo/styles/foundation.css:2:@import "tw-animate-css";
+demo/styles/foundation.css:15: * uses), so the explicit `@source` below stays load-bearing regardless.
+demo/styles/foundation.css:21: * with the proof-theater at `6d6d3521`. The `@source` directives below are
+demo/styles/foundation.css:32: * (inv-N-7). The two `@source` directives below (declared after the glass-ui
+demo/styles/foundation.css:56: *                    utilities, and `@source "../components"` for Tailwind's
+demo/styles/foundation.css:59: *                    (its semantics depend on Tailwind v4 `@theme` + `@source`).
+demo/styles/foundation.css:69:@import "@mkbabb/glass-ui/styles";
+demo/styles/foundation.css:70:@import "@mkbabb/glass-ui/styles.css";
+demo/styles/foundation.css:107:@source "../app/**/*.{vue,ts,html}";
+demo/styles/foundation.css:108:@source "../**/*.{vue,ts,html}";
+demo/test/glass/color-mix-depth.test.ts:25:const GLASS = join(ROOT, "node_modules/@mkbabb/glass-ui/dist");
+demo/test/shell/reka-binding-idiom.test.ts:30:// installed producer bytes (`node_modules/@mkbabb/glass-ui/dist/glass-ui.js`,
+e2e/smoke/a11y-control-targets.spec.ts:271: * height variable from the axis — measured at `node_modules/@mkbabb/glass-ui/dist`:
+e2e/smoke/a11y-select-title.spec.ts:525:        resolve(REPO_ROOT, "node_modules/@mkbabb/glass-ui/dist/components/slider/styles.css"),
+e2e/smoke/dual-pane-1440.spec.ts:61:const GLASS_STYLES = resolve(HERE, "../../node_modules/@mkbabb/glass-ui/dist/styles");
+e2e/smoke/oracles/o14-preview-truth.spec.ts:388:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o14-preview-truth.spec.ts:455:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o15-dock-register.spec.ts:64:        // dropped at the seam (`node_modules/@mkbabb/glass-ui/dist/watercolor-dot.js`).
+e2e/smoke/oracles/o17-easing-composition.spec.ts:57:    // (`node_modules/@mkbabb/glass-ui/dist/easing.js:338`): the EasingPicker's
+e2e/smoke/oracles/o17-easing-composition.spec.ts:68:    // (`glass-ui/dist/easing.js:77-78`), and the stage also mounts a second
+e2e/smoke/oracles/o17-easing-composition.spec.ts:263:    // `glass-ui/dist/easing.js:635-670`); the canvas keeps its 2 endpoints.
+e2e/visual/capture.ts:95:        createRequire(import.meta.url).resolve("@mkbabb/glass-ui/styles/fonts"),
+e2e/visual/capture.ts:176:        createRequire(import.meta.url).resolve("@mkbabb/glass-ui/styles"),
+package.json:119:        "tw-animate-css": "^1.4.0",
+plugins/vite-defer-glass-fonts.ts:11: * corpus that `@import "@mkbabb/glass-ui/styles/fonts"` inlined into that bundle
+plugins/vite-defer-glass-fonts.ts:15: * utilities, `tw-animate-css`, and the demo's own CSS — is only gzip ~86 KB, i.e.
+plugins/vite-defer-glass-fonts.ts:20: * `@mkbabb/glass-ui/styles/fonts` export, and ships metric-compatible
+plugins/vite-defer-glass-fonts.ts:52:const FONTS_SPECIFIER = "@mkbabb/glass-ui/styles/fonts";
+scripts/ci/oracle-slate.mjs:350:    const glass = join(ROOT, "node_modules/@mkbabb/glass-ui/dist");
+test/ink-real-composite.test.ts:81:    return readFileSync(join(repo, "node_modules/@mkbabb/glass-ui/dist/styles/tokens", file), "utf8");
+== keyframes.js origin/master fae4b7c4 12-04 12:34
+demo/app/App.vue:138:// (`view-transition.css`, loaded via `@import "@mkbabb/glass-ui/styles"`). The
+demo/app/App.vue:493:   "@mkbabb/glass-ui/styles"` — no demo-side VT CSS duplicates it. */
+demo/app/embed/embed.css:4:@import "@mkbabb/glass-ui/styles/font-files";
+demo/app/transition/useSceneTransition.ts:17: * (loaded via `@import "@mkbabb/glass-ui/styles"`) owns the LOOK of the swap (the
+demo/styles/design-idioms.css:544:   slide no longer depends on tw-animate-css's internal `enter` name. */
+demo/styles/fonts.css:7:@import "@mkbabb/glass-ui/styles/fonts";
+demo/styles/style.css:2:@import "tw-animate-css";
+demo/styles/style.css:3:@import "@mkbabb/glass-ui/styles";
+package.json:109:        "tw-animate-css": "^1.4.0",
+test/demo/app/critical-css-ground.test.ts:22:const TOKENS = path.resolve(import.meta.dirname, "../../../node_modules/@mkbabb/glass-ui/dist/styles/tokens");
+test/demo/instrument/playback-ribbon-contract.test.ts:565:const GLASS_DIST = "node_modules/@mkbabb/glass-ui/dist";
+test/demo/instrument/sfc-load.probe.test.ts:37: * node_modules/@mkbabb/glass-ui/dist/useSpring-*.js` — the externalized producer
+vitest.config.ts:48:        // (`@mkbabb/glass-ui/dist/dock.js:24` → `useSpring-*.js`). vitest
+vitest.config.ts:55:        //   node_modules/@mkbabb/glass-ui/dist/useSpring-9u2_shxV.js
+== keyframes.js kf662 d1265c38 12-04 21:23
+demo/app/App.vue:138:// (`view-transition.css`, loaded via `@import "@mkbabb/glass-ui/styles"`). The
+demo/app/App.vue:493:   "@mkbabb/glass-ui/styles"` — no demo-side VT CSS duplicates it. */
+demo/app/embed/embed.css:4:@import "@mkbabb/glass-ui/styles/font-files";
+demo/app/transition/useSceneTransition.ts:17: * (loaded via `@import "@mkbabb/glass-ui/styles"`) owns the LOOK of the swap (the
+demo/styles/design-idioms.css:544:   slide no longer depends on tw-animate-css's internal `enter` name. */
+demo/styles/fonts.css:7:@import "@mkbabb/glass-ui/styles/fonts";
+demo/styles/style.css:2:@import "tw-animate-css";
+demo/styles/style.css:3:@import "@mkbabb/glass-ui/styles";
+package.json:109:        "tw-animate-css": "^1.4.0",
+test/demo/app/critical-css-ground.test.ts:22:const TOKENS = path.resolve(import.meta.dirname, "../../../node_modules/@mkbabb/glass-ui/dist/styles/tokens");
+test/demo/instrument/playback-ribbon-contract.test.ts:565:const GLASS_DIST = "node_modules/@mkbabb/glass-ui/dist";
+test/demo/instrument/sfc-load.probe.test.ts:37: * node_modules/@mkbabb/glass-ui/dist/useSpring-*.js` — the externalized producer
+vitest.config.ts:48:        // (`@mkbabb/glass-ui/dist/dock.js:24` → `useSpring-*.js`). vitest
+vitest.config.ts:55:        //   node_modules/@mkbabb/glass-ui/dist/useSpring-9u2_shxV.js
+== fourier-analysis origin/master 8fa4188 11-28 21:25
+web/e2e/visualization-crud.spec.ts:604:        // fix: `grep -c 'inert' node_modules/@mkbabb/glass-ui/dist/glass-ui.js`
+web/package.json:33:        "tw-animate-css": "^1.4.0",
+web/src/components/layout/DarkModeToggle.vue:64: * `cat node_modules/@mkbabb/glass-ui/dist/components/dark-mode-toggle/DarkModeToggle.vue.d.ts`:
+web/src/components/paper/PaperView.vue:12:import { useSidebarState } from "@mkbabb/glass-ui/sidebar";
+web/src/components/paper/paperToc.ts:25:import type { GenericSidebarState } from "@mkbabb/glass-ui/sidebar";
+web/src/components/ui/tooltip/index.ts:15: * `cat node_modules/@mkbabb/glass-ui/dist/components/tooltip/index.d.ts` →
+web/src/components/ui/tooltip/index.ts:37: *    node_modules/@mkbabb/glass-ui/dist/tooltip.js` → **0**. Both pins discard
+web/src/components/ui/tooltip/index.ts:110: * -- '--z-tooltip: *[^;}]*|--z-popover: *[^;}]*' node_modules/@mkbabb/glass-ui/dist
+web/src/components/visualization/VisualizationView.vue:1122:       '--ease-apple-spring' node_modules/@mkbabb/glass-ui/dist | wc -l` → 0,
+web/src/style.css:2:@import "tw-animate-css";
+web/src/style.css:3:@import "@mkbabb/glass-ui/styles";
+web/src/style.css:44:   "@mkbabb/glass-ui/styles/fonts"`. Measured, not preferred:
+web/src/style.css:493:   tokens are authored in `glass-ui/dist/styles/tokens/{color-radius,dark-arm,
+== fourier-analysis f62g fdee343 12-04 12:27
+web/e2e/visualization-crud.spec.ts:604:        // fix: `grep -c 'inert' node_modules/@mkbabb/glass-ui/dist/glass-ui.js`
+web/package.json:33:        "tw-animate-css": "^1.4.0",
+web/src/components/layout/DarkModeToggle.vue:64: * `cat node_modules/@mkbabb/glass-ui/dist/components/dark-mode-toggle/DarkModeToggle.vue.d.ts`:
+web/src/components/paper/PaperView.vue:12:import { useSidebarState } from "@mkbabb/glass-ui/sidebar";
+web/src/components/paper/paperToc.ts:25:import type { GenericSidebarState } from "@mkbabb/glass-ui/sidebar";
+web/src/components/ui/tooltip/index.ts:15: * `cat node_modules/@mkbabb/glass-ui/dist/components/tooltip/index.d.ts` →
+web/src/components/ui/tooltip/index.ts:37: *    node_modules/@mkbabb/glass-ui/dist/tooltip.js` → **0**. Both pins discard
+web/src/components/ui/tooltip/index.ts:110: * -- '--z-tooltip: *[^;}]*|--z-popover: *[^;}]*' node_modules/@mkbabb/glass-ui/dist
+web/src/components/visualization/VisualizationView.vue:1122:       '--ease-apple-spring' node_modules/@mkbabb/glass-ui/dist | wc -l` → 0,
+web/src/style.css:2:@import "tw-animate-css";
+web/src/style.css:3:@import "@mkbabb/glass-ui/styles";
+web/src/style.css:44:   "@mkbabb/glass-ui/styles/fonts"`. Measured, not preferred:
+web/src/style.css:488:   tokens are authored in `glass-ui/dist/styles/tokens/{color-radius,dark-arm,
+== daraksha origin/master 33b37e7 12-14 15:04
+package.json:38:        "tw-animate-css": "1.4.0",
+src/fonts.css:2:   rather than through `@mkbabb/glass-ui/styles/fonts`, which inlines every
+src/fonts.css:10:    src: url("@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
+src/fonts.css:19:    src: url("@mkbabb/glass-ui/fonts/fira-code/fira-code-latin.woff2") format("woff2");
+src/styles.css:2:@import "tw-animate-css";
+src/styles.css:3:@import "@mkbabb/glass-ui/styles";
+test/glass-repro/dock-cutcap.css:2:   tw-animate-css beside tailwind), and nothing of daraksha. */
+test/glass-repro/dock-cutcap.css:4:@import "tw-animate-css";
+test/glass-repro/dock-cutcap.css:5:@import "@mkbabb/glass-ui/styles";
+vite.config.ts:73:        const dir = fileURLToPath(new URL("./node_modules/@mkbabb/glass-ui/dist/styles/tokens/", import.meta.url));
+== gaggle site-r-w6 fde26852 12-21 13:39
+dashboard/package.json:30:    "tw-animate-css": "1.4.0",
+dashboard/proto/F0/style.css:2:@import "tw-animate-css";
+dashboard/proto/F0/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F0/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F0/style.css:8:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F0/style.css:9:@source "./";
+dashboard/proto/F0/style.css:10:@source "../kit";
+dashboard/proto/F1/style.css:2:@import "tw-animate-css";
+dashboard/proto/F1/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F1/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F1/style.css:8:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F1/style.css:9:@source "./";
+dashboard/proto/F1/style.css:10:@source "../kit";
+dashboard/proto/F2/style.css:2:@import "tw-animate-css";
+dashboard/proto/F2/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F2/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F2/style.css:5:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F3/style.css:2:@import "tw-animate-css";
+dashboard/proto/F3/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F3/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F3/style.css:5:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F4/style.css:2:@import "tw-animate-css";
+dashboard/proto/F4/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F4/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F4/style.css:5:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F5/style.css:2:@import "tw-animate-css";
+dashboard/proto/F5/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F5/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F5/style.css:8:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F5/style.css:9:@source "./";
+dashboard/proto/F5/style.css:10:@source "../kit";
+dashboard/proto/F6/style.css:2:@import "tw-animate-css";
+dashboard/proto/F6/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/F6/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/F6/style.css:9:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/F6/style.css:10:@source "./";
+dashboard/proto/F6/style.css:11:@source "../kit";
+dashboard/proto/M/style.css:2:@import "tw-animate-css";
+dashboard/proto/M/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/M/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/M/style.css:8:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/M/style.css:9:@source "./";
+dashboard/proto/M/style.css:10:@source "../kit";
+dashboard/proto/R/kit/check/palette.mjs:31:const tokDir = at("../../../../node_modules/@mkbabb/glass-ui/dist/styles/tokens/");
+dashboard/proto/R/kit/style.css:2:@import "tw-animate-css";
+dashboard/proto/R/kit/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/R/kit/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/R/kit/style.css:7:@source "../../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/R/kit/style.css:8:@source "../page";
+dashboard/proto/R/kit/style.css:9:@source "./";
+dashboard/proto/kit/check/palette.mjs:36:const tokDir = at("../../../node_modules/@mkbabb/glass-ui/dist/styles/tokens/");
+dashboard/proto/kit/style.css:2:@import "tw-animate-css";
+dashboard/proto/kit/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/proto/kit/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/proto/kit/style.css:7:@source "../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/proto/kit/style.css:8:@source "./";
+dashboard/scripts/check/palette.mjs:114:    const tokDir = at("../../node_modules/@mkbabb/glass-ui/dist/styles/tokens/");
+dashboard/scripts/check/palette.mjs:131:    const tokDir = at("../../node_modules/@mkbabb/glass-ui/dist/styles/tokens/");
+dashboard/scripts/check/palette.mjs:207:    const tokDir = at("../../node_modules/@mkbabb/glass-ui/dist/styles/tokens/");
+dashboard/scripts/test/report/rw5data.test.ts:253:        b["assets/aurora-i.js"] = chunk(["/x/node_modules/@mkbabb/glass-ui/dist/aurora.js"]);
+dashboard/src/report/styles/kit.css:2:@import "tw-animate-css";
+dashboard/src/report/styles/kit.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/src/report/styles/kit.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/src/report/styles/kit.css:9:@source "../../../node_modules/@mkbabb/glass-ui/dist";
+dashboard/src/report/styles/kit.css:10:@source "../page";
+dashboard/src/report/styles/kit.css:11:@source "./";
+dashboard/src/style.css:2:@import "tw-animate-css";
+dashboard/src/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/src/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/src/style.css:5:@source "../node_modules/@mkbabb/glass-ui/dist";
+dashboard/src/style.css:6:@source not "./report";
+== gaggle tranche-c 3890dbe9 12-21 21:46
+dashboard/package.json:26:    "tw-animate-css": "1.4.0",
+dashboard/src/style.css:2:@import "tw-animate-css";
+dashboard/src/style.css:3:@import "@mkbabb/glass-ui/styles";
+dashboard/src/style.css:4:@import "@mkbabb/glass-ui/styles/fonts";
+dashboard/src/style.css:5:@source "../node_modules/@mkbabb/glass-ui/dist";
+== hassio-config master 66d986eca 12-24 04:49
+frontend/package.json:39:        "tw-animate-css": "1.4.0",
+frontend/scripts/codegen-scale.ts:221: * modules its bundle ships (the sheet's `@source` lines), and in the kit's own source.
+frontend/scripts/codegen-theme.ts:77:    createRequire(import.meta.url).resolve("@mkbabb/glass-ui/styles")
+frontend/scripts/gates/bundle_allowance.ts:296:     * shake's and the present spring's clocks in the motion bridge, the kit's @source lines for
+frontend/scripts/gates/bundle_allowance.ts:315:     * @source lines and scale, ownPress gone), measured on db0560d22's build: the entry 74.2 to
+frontend/scripts/gates/library_reach.ts:33:export const GLASS_DIST = join(FRONTEND, "node_modules/@mkbabb/glass-ui/dist");
+frontend/src/core/glass_css_route.ts:16: * - Tailwind reads class names (`@source`) from exactly the glass-ui modules the bundle ships, one
+frontend/src/core/glass_css_route.ts:32:export const GLASS_DIST = join(FRONTEND, "node_modules/@mkbabb/glass-ui/dist");
+frontend/src/core/glass_css_route.ts:38:const SOURCE = /@source\s+"([^"]+)"/g;
+frontend/src/core/glass_css_route.ts:40:const DIST_PATH = "../../node_modules/@mkbabb/glass-ui/dist";
+frontend/src/core/glass_css_route.ts:55:/** The dist names of what `css` reaches by `pattern` (`@import` or `@source`), from `sheetDir`. */
+frontend/src/core/glass_css_route.ts:75:/** The glass-ui modules `css` has Tailwind read (`@source`), by their dist names. */
+frontend/src/core/glass_css_route.ts:112:/** Each way the sheet's `@source` lines differ from the glass-ui modules shipped, as a sentence. */
+frontend/src/core/glass_css_route.ts:120:                `@source "${DIST_PATH}/${name}.js"`
+frontend/src/core/glass_css_route.ts:126:                `src/core/sheet.css reads glass-ui's ${name}.js (@source), which the bundle does ` +
+frontend/src/core/glass_css_route.ts:132:/** The sheet's glass-ui `@source` lines for the modules `shipped`, in order, ready to paste. */
+frontend/src/core/glass_css_route.ts:136:        .map((name) => `@source "${DIST_PATH}/${name}.js";`)
+frontend/src/core/glass_css_route.ts:141: * The plugin; `sheet` is the shadow sheet whose `@import` and `@source` lines are checked, both
+frontend/src/core/glass_css_route.ts:189:                          `src/core/sheet.css's glass-ui @source lines, for this bundle:`,
+frontend/src/core/sheet.css:22:@import "tw-animate-css";
+frontend/src/core/sheet.css:23:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/tokens.css";
+frontend/src/core/sheet.css:24:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/typography.css";
+frontend/src/core/sheet.css:25:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/theme.css";
+frontend/src/core/sheet.css:26:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass.css";
+frontend/src/core/sheet.css:27:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/track-well.css";
+frontend/src/core/sheet.css:28:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/glass-specular-track.css";
+frontend/src/core/sheet.css:29:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/paper.css";
+frontend/src/core/sheet.css:30:@import "../../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/index.css";
+frontend/src/core/sheet.css:31:@import "../../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/controls.css";
+frontend/src/core/sheet.css:32:@import "../../node_modules/@mkbabb/glass-ui/dist/components/card/styles.css";
+frontend/src/core/sheet.css:33:@import "../../node_modules/@mkbabb/glass-ui/dist/components/_shared/feedback/feedback-tone.css";
+frontend/src/core/sheet.css:34:@import "../../node_modules/@mkbabb/glass-ui/dist/components/_shared/feedback/dot-ring.css";
+frontend/src/core/sheet.css:35:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/transitions.css";
+frontend/src/core/sheet.css:36:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/animations.css";
+frontend/src/core/sheet.css:37:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/viz-reveal.css";
+frontend/src/core/sheet.css:38:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/scroll-driven.css";
+frontend/src/core/sheet.css:39:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/scroll-choreography.css";
+frontend/src/core/sheet.css:40:@import "../../node_modules/@mkbabb/glass-ui/dist/components/card/scroll.css";
+frontend/src/core/sheet.css:41:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/scroll-chrome.css";
+frontend/src/core/sheet.css:42:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/utilities.css";
+frontend/src/core/sheet.css:43:@import "../../node_modules/@mkbabb/glass-ui/dist/components/_shared/menu/menu.css";
+frontend/src/core/sheet.css:44:@import "../../node_modules/@mkbabb/glass-ui/dist/components/button/styles.css";
+frontend/src/core/sheet.css:45:@import "../../node_modules/@mkbabb/glass-ui/dist/components/tabs/styles/segmented.css";
+frontend/src/core/sheet.css:46:@import "../../node_modules/@mkbabb/glass-ui/dist/components/tabs/styles/drag.css";
+frontend/src/core/sheet.css:47:@import "../../node_modules/@mkbabb/glass-ui/dist/components/sheet/styles.css";
+frontend/src/core/sheet.css:48:@import "../../node_modules/@mkbabb/glass-ui/dist/components/dialog/styles.css";
+frontend/src/core/sheet.css:49:@import "../../node_modules/@mkbabb/glass-ui/dist/components/slider/styles.css";
+frontend/src/core/sheet.css:50:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/components.css" layer(components);
+frontend/src/core/sheet.css:51:@import "../../node_modules/@mkbabb/glass-ui/dist/styles/accessibility.css";
+frontend/src/core/sheet.css:52:@import "../../node_modules/@mkbabb/glass-ui/dist/index.css";
+frontend/src/core/sheet.css:53:@import "../../node_modules/@mkbabb/glass-ui/dist/switch.css";
+frontend/src/core/sheet.css:54:@import "../../node_modules/@mkbabb/glass-ui/dist/control.css";
+frontend/src/core/sheet.css:55:@import "../../node_modules/@mkbabb/glass-ui/dist/toggle-group.css";
+frontend/src/core/sheet.css:56:@import "../../node_modules/@mkbabb/glass-ui/dist/skeleton.css";
+frontend/src/core/sheet.css:57:@import "../../node_modules/@mkbabb/glass-ui/dist/disclosure-context.css";
+frontend/src/core/sheet.css:58:@import "../../node_modules/@mkbabb/glass-ui/dist/checkbox.css";
+frontend/src/core/sheet.css:59:@import "../../node_modules/@mkbabb/glass-ui/dist/radio-group.css";
+frontend/src/core/sheet.css:60:@import "../../node_modules/@mkbabb/glass-ui/dist/separator.css";
+frontend/src/core/sheet.css:61:@import "../../node_modules/@mkbabb/glass-ui/dist/status-dot.css";
+frontend/src/core/sheet.css:62:@import "../../node_modules/@mkbabb/glass-ui/dist/label.css";
+frontend/src/core/sheet.css:63:@import "../../node_modules/@mkbabb/glass-ui/dist/labeled-field.css";
+frontend/src/core/sheet.css:64:@import "../../node_modules/@mkbabb/glass-ui/dist/progress.css";
+frontend/src/core/sheet.css:65:@import "../../node_modules/@mkbabb/glass-ui/dist/number-field.css";
+frontend/src/core/sheet.css:66:@import "../../node_modules/@mkbabb/glass-ui/dist/components/metric/styles.css";
+frontend/src/core/sheet.css:67:@source "..";
+frontend/src/core/sheet.css:68:@source "../../node_modules/@mkbabb/glass-ui/dist/DialogContent-Y063zxNG.js";
+frontend/src/core/sheet.css:69:@source "../../node_modules/@mkbabb/glass-ui/dist/DotRing-Blh4Mc3Q.js";
+frontend/src/core/sheet.css:70:@source "../../node_modules/@mkbabb/glass-ui/dist/DropdownMenuTrigger-CgtZgqU7.js";
+frontend/src/core/sheet.css:71:@source "../../node_modules/@mkbabb/glass-ui/dist/Surface-Dm6woSrB.js";
+frontend/src/core/sheet.css:72:@source "../../node_modules/@mkbabb/glass-ui/dist/_plugin-vue_export-helper-B3ysoDQm.js";
+frontend/src/core/sheet.css:73:@source "../../node_modules/@mkbabb/glass-ui/dist/asElement-CRnm6A2v.js";
+frontend/src/core/sheet.css:74:@source "../../node_modules/@mkbabb/glass-ui/dist/badge-C9HjqFIY.js";
+frontend/src/core/sheet.css:75:@source "../../node_modules/@mkbabb/glass-ui/dist/button-285tRadW.js";
+frontend/src/core/sheet.css:76:@source "../../node_modules/@mkbabb/glass-ui/dist/card-BI5SELW8.js";
+frontend/src/core/sheet.css:77:@source "../../node_modules/@mkbabb/glass-ui/dist/checkbox-COLnvULu.js";
+frontend/src/core/sheet.css:78:@source "../../node_modules/@mkbabb/glass-ui/dist/chip.js";
+frontend/src/core/sheet.css:79:@source "../../node_modules/@mkbabb/glass-ui/dist/class-names-Cgi7eT1S.js";
+frontend/src/core/sheet.css:80:@source "../../node_modules/@mkbabb/glass-ui/dist/collapsible-C8Kt9Ovp.js";
+frontend/src/core/sheet.css:81:@source "../../node_modules/@mkbabb/glass-ui/dist/color.js";
+frontend/src/core/sheet.css:82:@source "../../node_modules/@mkbabb/glass-ui/dist/constants-GpmcAEa5.js";
+frontend/src/core/sheet.css:83:@source "../../node_modules/@mkbabb/glass-ui/dist/content-NUTl56EW.js";
+frontend/src/core/sheet.css:84:@source "../../node_modules/@mkbabb/glass-ui/dist/control-DJp15L4U.js";
+frontend/src/core/sheet.css:85:@source "../../node_modules/@mkbabb/glass-ui/dist/control.css_vue_type_style_index_0_src_true_lang-D2hdtjs4.js";
+frontend/src/core/sheet.css:86:@source "../../node_modules/@mkbabb/glass-ui/dist/createContext-BhkE9mLH.js";
+frontend/src/core/sheet.css:87:@source "../../node_modules/@mkbabb/glass-ui/dist/dark-Co8f8KJv.js";
+frontend/src/core/sheet.css:88:@source "../../node_modules/@mkbabb/glass-ui/dist/dialog-BEYwzt4j.js";
+frontend/src/core/sheet.css:89:@source "../../node_modules/@mkbabb/glass-ui/dist/disclosure-context-Biy3ssGY.js";
+frontend/src/core/sheet.css:90:@source "../../node_modules/@mkbabb/glass-ui/dist/dock.js";
+frontend/src/core/sheet.css:91:@source "../../node_modules/@mkbabb/glass-ui/dist/escape-CDFJ2DBW.js";
+frontend/src/core/sheet.css:92:@source "../../node_modules/@mkbabb/glass-ui/dist/exit-press-BLhyAe91.js";
+frontend/src/core/sheet.css:93:@source "../../node_modules/@mkbabb/glass-ui/dist/exitClock-CuEbxsmP.js";
+frontend/src/core/sheet.css:94:@source "../../node_modules/@mkbabb/glass-ui/dist/fieldPaint-Ci77oajZ.js";
+frontend/src/core/sheet.css:95:@source "../../node_modules/@mkbabb/glass-ui/dist/focus-CIrBO1E0.js";
+frontend/src/core/sheet.css:96:@source "../../node_modules/@mkbabb/glass-ui/dist/glass-ui.js";
+frontend/src/core/sheet.css:97:@source "../../node_modules/@mkbabb/glass-ui/dist/input-DZqNORkp.js";
+frontend/src/core/sheet.css:98:@source "../../node_modules/@mkbabb/glass-ui/dist/keyboard.js";
+frontend/src/core/sheet.css:99:@source "../../node_modules/@mkbabb/glass-ui/dist/label-DbbEMuBJ.js";
+frontend/src/core/sheet.css:100:@source "../../node_modules/@mkbabb/glass-ui/dist/labeled-field.js";
+frontend/src/core/sheet.css:101:@source "../../node_modules/@mkbabb/glass-ui/dist/leave-finished-CttbISt9.js";
+frontend/src/core/sheet.css:102:@source "../../node_modules/@mkbabb/glass-ui/dist/leaving-popper-D_Nsikku.js";
+frontend/src/core/sheet.css:103:@source "../../node_modules/@mkbabb/glass-ui/dist/menu-DcgrO1I3.js";
+frontend/src/core/sheet.css:104:@source "../../node_modules/@mkbabb/glass-ui/dist/metric.js";
+frontend/src/core/sheet.css:105:@source "../../node_modules/@mkbabb/glass-ui/dist/modal-layers-CwaSqzkc.js";
+frontend/src/core/sheet.css:106:@source "../../node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js";
+frontend/src/core/sheet.css:107:@source "../../node_modules/@mkbabb/glass-ui/dist/number-field-CRN1Ipu6.js";
+frontend/src/core/sheet.css:108:@source "../../node_modules/@mkbabb/glass-ui/dist/origin-GBUwpgS_.js";
+frontend/src/core/sheet.css:109:@source "../../node_modules/@mkbabb/glass-ui/dist/outside-DvAwLNOn.js";
+frontend/src/core/sheet.css:110:@source "../../node_modules/@mkbabb/glass-ui/dist/ownAnimation-BgLR5tO-.js";
+frontend/src/core/sheet.css:111:@source "../../node_modules/@mkbabb/glass-ui/dist/participation-DihEvLKo.js";
+frontend/src/core/sheet.css:112:@source "../../node_modules/@mkbabb/glass-ui/dist/primitive-B2t2jdqM.js";
+frontend/src/core/sheet.css:113:@source "../../node_modules/@mkbabb/glass-ui/dist/progress-BUn0Bw7Z.js";
+frontend/src/core/sheet.css:114:@source "../../node_modules/@mkbabb/glass-ui/dist/radio-group-Bbom1QWc.js";
+frontend/src/core/sheet.css:115:@source "../../node_modules/@mkbabb/glass-ui/dist/resolve-DdrNvBby.js";
+frontend/src/core/sheet.css:116:@source "../../node_modules/@mkbabb/glass-ui/dist/root-scroll-lock-hPwz1o9z.js";
+frontend/src/core/sheet.css:117:@source "../../node_modules/@mkbabb/glass-ui/dist/scrollReader-Brf5cQNo.js";
+frontend/src/core/sheet.css:118:@source "../../node_modules/@mkbabb/glass-ui/dist/selection-DqIULxRG.js";
+frontend/src/core/sheet.css:119:@source "../../node_modules/@mkbabb/glass-ui/dist/separator-DpNISY7-.js";
+frontend/src/core/sheet.css:120:@source "../../node_modules/@mkbabb/glass-ui/dist/sheet-Bb86X2NR.js";
+frontend/src/core/sheet.css:121:@source "../../node_modules/@mkbabb/glass-ui/dist/shortcuts-DXJ_GPw2.js";
+frontend/src/core/sheet.css:122:@source "../../node_modules/@mkbabb/glass-ui/dist/skeleton-2-vnpGNx.js";
+frontend/src/core/sheet.css:123:@source "../../node_modules/@mkbabb/glass-ui/dist/slider-BbNcRXCi.js";
+frontend/src/core/sheet.css:124:@source "../../node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js";
+frontend/src/core/sheet.css:125:@source "../../node_modules/@mkbabb/glass-ui/dist/status-dot-DFGOmnWH.js";
+frontend/src/core/sheet.css:126:@source "../../node_modules/@mkbabb/glass-ui/dist/supportsCssTimeline-Di9gzleG.js";
+frontend/src/core/sheet.css:127:@source "../../node_modules/@mkbabb/glass-ui/dist/switch-OTlBVdNc.js";
+frontend/src/core/sheet.css:128:@source "../../node_modules/@mkbabb/glass-ui/dist/title-3G3lU3hW.js";
+frontend/src/core/sheet.css:129:@source "../../node_modules/@mkbabb/glass-ui/dist/toast-Bx-_eV5s.js";
+frontend/src/core/sheet.css:130:@source "../../node_modules/@mkbabb/glass-ui/dist/toggle-group-lWJ8f4vu.js";
+frontend/src/core/sheet.css:131:@source "../../node_modules/@mkbabb/glass-ui/dist/tooltip-H1b5hSo-.js";
+frontend/src/core/sheet.css:132:@source "../../node_modules/@mkbabb/glass-ui/dist/useBarShape-CmP35Z8o.js";
+frontend/src/core/sheet.css:133:@source "../../node_modules/@mkbabb/glass-ui/dist/useDragVelocity-Cvhd05f9.js";
+frontend/src/core/sheet.css:134:@source "../../node_modules/@mkbabb/glass-ui/dist/useIntersectionPause-CzKR3EyP.js";
+frontend/src/core/sheet.css:135:@source "../../node_modules/@mkbabb/glass-ui/dist/useLiquidFlex-TJZmRqyY.js";
+frontend/src/core/sheet.css:136:@source "../../node_modules/@mkbabb/glass-ui/dist/useLiquidPress-DimnSaeH.js";
+frontend/src/core/sheet.css:137:@source "../../node_modules/@mkbabb/glass-ui/dist/useMotionAxis-D-rtIhca.js";
+frontend/src/core/sheet.css:138:@source "../../node_modules/@mkbabb/glass-ui/dist/useReducedMotion-vCXA_vyM.js";
+frontend/src/core/sheet.css:139:@source "../../node_modules/@mkbabb/glass-ui/dist/useResizeObserver-Bv3nN46q.js";
+frontend/src/core/sheet.css:140:@source "../../node_modules/@mkbabb/glass-ui/dist/useResolveTokenColor-B2FfJnd9.js";
+frontend/src/core/sheet.css:141:@source "../../node_modules/@mkbabb/glass-ui/dist/useScrollChrome-CM3eUjbr.js";
+frontend/src/core/sheet.css:142:@source "../../node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-Cl6BFSjz.js";
+frontend/src/core/sheet.css:143:@source "../../node_modules/@mkbabb/glass-ui/dist/useSpring-CGxwo3MK.js";
+frontend/src/core/sheet.css:144:@source "../../node_modules/@mkbabb/glass-ui/dist/useSpringMount-YsZEO0Va.js";
+frontend/src/core/sheet.css:145:@source "../../node_modules/@mkbabb/glass-ui/dist/value-DMhh2R94.js";
+frontend/src/core/sheet.css:146:@source "../../node_modules/@mkbabb/glass-ui/dist/valueDomain-DXRzfc8l.js";
+frontend/src/core/sheet.css:147:@source "../../node_modules/@mkbabb/glass-ui/dist/writeVelocityWeight-DGcDfxkE.js";
+www/glass/chunks/Ring.ClPGj3zL.js:2932://#region node_modules/@mkbabb/glass-ui/dist/selection-DqIULxRG.js
+www/glass/chunks/Ring.ClPGj3zL.js:2937://#region node_modules/@mkbabb/glass-ui/dist/DropdownMenuTrigger-CgtZgqU7.js
+www/glass/chunks/Ring.ClPGj3zL.js:3086://#region node_modules/@mkbabb/glass-ui/dist/menu-DcgrO1I3.js
+www/glass/chunks/Ring.ClPGj3zL.js:3435://#region node_modules/@mkbabb/glass-ui/dist/control.css_vue_type_style_index_0_src_true_lang-D2hdtjs4.js
+www/glass/chunks/Ring.ClPGj3zL.js:3454://#region node_modules/@mkbabb/glass-ui/dist/switch-OTlBVdNc.js
+www/glass/chunks/Ring.D2uqrZJ9.js:2932://#region node_modules/@mkbabb/glass-ui/dist/selection-DqIULxRG.js
+www/glass/chunks/Ring.D2uqrZJ9.js:2937://#region node_modules/@mkbabb/glass-ui/dist/DropdownMenuTrigger-CgtZgqU7.js
+www/glass/chunks/Ring.D2uqrZJ9.js:3086://#region node_modules/@mkbabb/glass-ui/dist/menu-DcgrO1I3.js
+www/glass/chunks/Ring.D2uqrZJ9.js:3435://#region node_modules/@mkbabb/glass-ui/dist/control.css_vue_type_style_index_0_src_true_lang-D2hdtjs4.js
+www/glass/chunks/Ring.D2uqrZJ9.js:3454://#region node_modules/@mkbabb/glass-ui/dist/switch-OTlBVdNc.js
+www/glass/chunks/card-BI5SELW8.7Bx1iU3G.js:4://#region node_modules/@mkbabb/glass-ui/dist/Surface-Dm6woSrB.js
+www/glass/chunks/card-BI5SELW8.7Bx1iU3G.js:49://#region node_modules/@mkbabb/glass-ui/dist/scrollReader-Brf5cQNo.js
+www/glass/chunks/card-BI5SELW8.7Bx1iU3G.js:90://#region node_modules/@mkbabb/glass-ui/dist/card-BI5SELW8.js
+www/glass/chunks/card-BI5SELW8.OTL4cR1F.js:4://#region node_modules/@mkbabb/glass-ui/dist/Surface-Dm6woSrB.js
+www/glass/chunks/contract.HzYzfj3P.js:4893://#region node_modules/@mkbabb/glass-ui/dist/class-names-Cgi7eT1S.js
+www/glass/chunks/contract.HzYzfj3P.js:5061://#region node_modules/@mkbabb/glass-ui/dist/DotRing-Blh4Mc3Q.js
+www/glass/chunks/contract.HzYzfj3P.js:5086://#region node_modules/@mkbabb/glass-ui/dist/useLiquidFlex-TJZmRqyY.js
+www/glass/chunks/contract.HzYzfj3P.js:5119://#region node_modules/@mkbabb/glass-ui/dist/asElement-CRnm6A2v.js
+www/glass/chunks/contract.HzYzfj3P.js:5127://#region node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js
+www/glass/chunks/contract.HzYzfj3P.js:5143://#region node_modules/@mkbabb/glass-ui/dist/exitClock-CuEbxsmP.js
+www/glass/chunks/contract.HzYzfj3P.js:5586://#region node_modules/@mkbabb/glass-ui/dist/useSpring-CGxwo3MK.js
+www/glass/chunks/contract.HzYzfj3P.js:5625://#region node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js
+www/glass/chunks/contract.HzYzfj3P.js:5676://#region node_modules/@mkbabb/glass-ui/dist/writeVelocityWeight-DGcDfxkE.js
+www/glass/chunks/contract.HzYzfj3P.js:5693://#region node_modules/@mkbabb/glass-ui/dist/useLiquidPress-DimnSaeH.js
+www/glass/chunks/contract.HzYzfj3P.js:5805://#region node_modules/@mkbabb/glass-ui/dist/useBarShape-CmP35Z8o.js
+www/glass/chunks/contract.HzYzfj3P.js:5827://#region node_modules/@mkbabb/glass-ui/dist/button-285tRadW.js
+www/glass/chunks/createContext-BhkE9mLH.BqrR9FGc.js:152://#region node_modules/@mkbabb/glass-ui/dist/createContext-BhkE9mLH.js
+www/glass/chunks/dock_parts.8pPpI5uF.js:59://#region node_modules/@mkbabb/glass-ui/dist/useResolveTokenColor-B2FfJnd9.js
+www/glass/chunks/dock_parts.8pPpI5uF.js:68://#region node_modules/@mkbabb/glass-ui/dist/ownAnimation-BgLR5tO-.js
+www/glass/chunks/dock_parts.8pPpI5uF.js:74://#region node_modules/@mkbabb/glass-ui/dist/dock.js
+www/glass/chunks/dock_parts.BwkAieDI.js:59://#region node_modules/@mkbabb/glass-ui/dist/useResolveTokenColor-B2FfJnd9.js
+www/glass/chunks/dock_parts.BwkAieDI.js:68://#region node_modules/@mkbabb/glass-ui/dist/ownAnimation-BgLR5tO-.js
+www/glass/chunks/dock_parts.BwkAieDI.js:74://#region node_modules/@mkbabb/glass-ui/dist/dock.js
+www/glass/chunks/items.Dy_IMJ5O.js:911://#region node_modules/@mkbabb/glass-ui/dist/value-DMhh2R94.js
+www/glass/chunks/items.Dy_IMJ5O.js:1002://#region node_modules/@mkbabb/glass-ui/dist/color.js
+www/glass/chunks/items.L6xWFRr7.js:911://#region node_modules/@mkbabb/glass-ui/dist/value-DMhh2R94.js
+www/glass/chunks/items.L6xWFRr7.js:1002://#region node_modules/@mkbabb/glass-ui/dist/color.js
+www/glass/chunks/items.yrR_mnOZ.js:911://#region node_modules/@mkbabb/glass-ui/dist/value-DMhh2R94.js
+www/glass/chunks/items.yrR_mnOZ.js:932://#region node_modules/@mkbabb/glass-ui/dist/color.js
+www/glass/chunks/kit.jCZ-HG6T.js:989://#region node_modules/@mkbabb/glass-ui/dist/class-names-Cgi7eT1S.js
+www/glass/chunks/kit.jCZ-HG6T.js:1157://#region node_modules/@mkbabb/glass-ui/dist/DotRing-Blh4Mc3Q.js
+www/glass/chunks/kit.jCZ-HG6T.js:1182://#region node_modules/@mkbabb/glass-ui/dist/useLiquidFlex-TJZmRqyY.js
+www/glass/chunks/kit.jCZ-HG6T.js:1215://#region node_modules/@mkbabb/glass-ui/dist/asElement-CRnm6A2v.js
+www/glass/chunks/kit.jCZ-HG6T.js:1223://#region node_modules/@mkbabb/glass-ui/dist/motionTempo-BKtIIfEW.js
+www/glass/chunks/kit.jCZ-HG6T.js:1239://#region node_modules/@mkbabb/glass-ui/dist/exitClock-CuEbxsmP.js
+www/glass/chunks/kit.jCZ-HG6T.js:1901://#region node_modules/@mkbabb/glass-ui/dist/useSpring-CGxwo3MK.js
+www/glass/chunks/kit.jCZ-HG6T.js:1940://#region node_modules/@mkbabb/glass-ui/dist/springPresets-Cbe0Voqg.js
+www/glass/chunks/kit.jCZ-HG6T.js:1991://#region node_modules/@mkbabb/glass-ui/dist/writeVelocityWeight-DGcDfxkE.js
+www/glass/chunks/kit.jCZ-HG6T.js:2008://#region node_modules/@mkbabb/glass-ui/dist/useLiquidPress-DimnSaeH.js
+www/glass/chunks/kit.jCZ-HG6T.js:2120://#region node_modules/@mkbabb/glass-ui/dist/useBarShape-CmP35Z8o.js
+www/glass/chunks/kit.jCZ-HG6T.js:2142://#region node_modules/@mkbabb/glass-ui/dist/button-285tRadW.js
+www/glass/chunks/labeled-field.viT0HTn3.js:610://#region node_modules/@mkbabb/glass-ui/dist/control.css_vue_type_style_index_0_src_true_lang-D2hdtjs4.js
+www/glass/chunks/labeled-field.viT0HTn3.js:629://#region node_modules/@mkbabb/glass-ui/dist/switch-OTlBVdNc.js
+www/glass/chunks/primitive-B2t2jdqM.BtEW7CxF.js:1://#region node_modules/@mkbabb/glass-ui/dist/primitive-B2t2jdqM.js
+www/glass/chunks/room_presence.BFUlCnZ6.js:1210://#region node_modules/@mkbabb/glass-ui/dist/metric.js
+www/glass/chunks/scrollReader-Brf5cQNo.DWsD4wSG.js:1://#region node_modules/@mkbabb/glass-ui/dist/scrollReader-Brf5cQNo.js
+www/glass/chunks/sheet.CRvFC1yS.js:758://#region node_modules/@mkbabb/glass-ui/dist/focus-CIrBO1E0.js
+www/glass/chunks/sheet.CRvFC1yS.js:775://#region node_modules/@mkbabb/glass-ui/dist/root-scroll-lock-hPwz1o9z.js
+www/glass/chunks/sheet.CRvFC1yS.js:855://#region node_modules/@mkbabb/glass-ui/dist/outside-DvAwLNOn.js
+www/glass/chunks/sheet.CRvFC1yS.js:920://#region node_modules/@mkbabb/glass-ui/dist/title-3G3lU3hW.js
+www/glass/chunks/sheet.CRvFC1yS.js:1119://#region node_modules/@mkbabb/glass-ui/dist/useSpringMount-YsZEO0Va.js
+www/glass/chunks/sheet.CRvFC1yS.js:1239://#region node_modules/@mkbabb/glass-ui/dist/useReducedMotion-vCXA_vyM.js
+www/glass/chunks/sheet.CRvFC1yS.js:1264://#region node_modules/@mkbabb/glass-ui/dist/exit-press-BLhyAe91.js
+www/glass/chunks/sheet.CRvFC1yS.js:1275://#region node_modules/@mkbabb/glass-ui/dist/keyboard.js
+www/glass/chunks/sheet.CRvFC1yS.js:1334://#region node_modules/@mkbabb/glass-ui/dist/shortcuts-DXJ_GPw2.js
+www/glass/chunks/sheet.CRvFC1yS.js:1344://#region node_modules/@mkbabb/glass-ui/dist/origin-GBUwpgS_.js
+www/glass/chunks/sheet.CRvFC1yS.js:1354://#region node_modules/@mkbabb/glass-ui/dist/useResizeObserver-Bv3nN46q.js
+www/glass/chunks/sheet.CRvFC1yS.js:1393://#region node_modules/@mkbabb/glass-ui/dist/useMotionAxis-D-rtIhca.js
+www/glass/chunks/sheet.CRvFC1yS.js:1409://#region node_modules/@mkbabb/glass-ui/dist/DialogContent-Y063zxNG.js
+www/glass/chunks/sheet.CRvFC1yS.js:1715://#region node_modules/@mkbabb/glass-ui/dist/sheet-Bb86X2NR.js
+www/glass/chunks/shell_dock.5fQzF7Z0.js:34://#region node_modules/@mkbabb/glass-ui/dist/supportsCssTimeline-Di9gzleG.js
+www/glass/chunks/shell_dock.5fQzF7Z0.js:43://#region node_modules/@mkbabb/glass-ui/dist/useScrollChrome-CM3eUjbr.js
+www/glass/chunks/shell_dock.5fQzF7Z0.js:124://#region node_modules/@mkbabb/glass-ui/dist/dark-Co8f8KJv.js
+www/glass/chunks/shell_dock.BlWm0VRh.js:34://#region node_modules/@mkbabb/glass-ui/dist/supportsCssTimeline-Di9gzleG.js
+www/glass/chunks/shell_dock.BlWm0VRh.js:43://#region node_modules/@mkbabb/glass-ui/dist/useScrollChrome-CM3eUjbr.js
+www/glass/chunks/shell_dock.BlWm0VRh.js:124://#region node_modules/@mkbabb/glass-ui/dist/dark-Co8f8KJv.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:44://#region node_modules/@mkbabb/glass-ui/dist/useResolveTokenColor-B2FfJnd9.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:53://#region node_modules/@mkbabb/glass-ui/dist/supportsCssTimeline-Di9gzleG.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:62://#region node_modules/@mkbabb/glass-ui/dist/dark-Co8f8KJv.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:140://#region node_modules/@mkbabb/glass-ui/dist/useScrollChrome-CM3eUjbr.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:221://#region node_modules/@mkbabb/glass-ui/dist/ownAnimation-BgLR5tO-.js
+www/glass/chunks/shell_dock.DutUgi2Q.js:227://#region node_modules/@mkbabb/glass-ui/dist/dock.js
+www/glass/chunks/timesheet.BhGP-vI4.js:10://#region node_modules/@mkbabb/glass-ui/dist/input-DZqNORkp.js
+www/glass/chunks/tip.CADTfIJ_.js:2202://#region node_modules/@mkbabb/glass-ui/dist/resolve-DdrNvBby.js
+www/glass/chunks/tip.CADTfIJ_.js:2207://#region node_modules/@mkbabb/glass-ui/dist/escape-CDFJ2DBW.js
+www/glass/chunks/tip.CADTfIJ_.js:2228://#region node_modules/@mkbabb/glass-ui/dist/constants-GpmcAEa5.js
+www/glass/chunks/tip.CADTfIJ_.js:2254://#region node_modules/@mkbabb/glass-ui/dist/participation-DihEvLKo.js
+www/glass/chunks/tip.CADTfIJ_.js:2305://#region node_modules/@mkbabb/glass-ui/dist/content-NUTl56EW.js
+www/glass/chunks/tip.CADTfIJ_.js:2324://#region node_modules/@mkbabb/glass-ui/dist/leave-finished-CttbISt9.js
+www/glass/chunks/tip.CADTfIJ_.js:2349://#region node_modules/@mkbabb/glass-ui/dist/tooltip-H1b5hSo-.js
+www/glass/chunks/tip.cC6K3q20.js:2201://#region node_modules/@mkbabb/glass-ui/dist/resolve-DdrNvBby.js
+www/glass/chunks/tip.cC6K3q20.js:2206://#region node_modules/@mkbabb/glass-ui/dist/escape-CDFJ2DBW.js
+www/glass/chunks/tip.cC6K3q20.js:2227://#region node_modules/@mkbabb/glass-ui/dist/createContext-BhkE9mLH.js
+www/glass/chunks/tip.cC6K3q20.js:2250://#region node_modules/@mkbabb/glass-ui/dist/constants-GpmcAEa5.js
+www/glass/chunks/tip.cC6K3q20.js:2276://#region node_modules/@mkbabb/glass-ui/dist/participation-DihEvLKo.js
+www/glass/chunks/tip.cC6K3q20.js:2327://#region node_modules/@mkbabb/glass-ui/dist/content-NUTl56EW.js
+www/glass/chunks/tip.cC6K3q20.js:2346://#region node_modules/@mkbabb/glass-ui/dist/leave-finished-CttbISt9.js
+www/glass/chunks/tip.cC6K3q20.js:2371://#region node_modules/@mkbabb/glass-ui/dist/tooltip-H1b5hSo-.js
+www/glass/chunks/world.C_ILCgxb.js:2350://#region node_modules/@mkbabb/glass-ui/dist/focus-CIrBO1E0.js
+www/glass/chunks/world.C_ILCgxb.js:2367://#region node_modules/@mkbabb/glass-ui/dist/root-scroll-lock-hPwz1o9z.js
+www/glass/chunks/world.C_ILCgxb.js:2447://#region node_modules/@mkbabb/glass-ui/dist/outside-DvAwLNOn.js
+www/glass/chunks/world.C_ILCgxb.js:2512://#region node_modules/@mkbabb/glass-ui/dist/title-3G3lU3hW.js
+www/glass/chunks/world.C_ILCgxb.js:2711://#region node_modules/@mkbabb/glass-ui/dist/useSpringMount-YsZEO0Va.js
+www/glass/chunks/world.C_ILCgxb.js:2831://#region node_modules/@mkbabb/glass-ui/dist/useReducedMotion-vCXA_vyM.js
+www/glass/chunks/world.C_ILCgxb.js:2856://#region node_modules/@mkbabb/glass-ui/dist/exit-press-BLhyAe91.js
+www/glass/chunks/world.C_ILCgxb.js:2867://#region node_modules/@mkbabb/glass-ui/dist/keyboard.js
+www/glass/chunks/world.C_ILCgxb.js:2926://#region node_modules/@mkbabb/glass-ui/dist/shortcuts-DXJ_GPw2.js
+www/glass/chunks/world.C_ILCgxb.js:2936://#region node_modules/@mkbabb/glass-ui/dist/origin-GBUwpgS_.js
+www/glass/chunks/world.C_ILCgxb.js:2946://#region node_modules/@mkbabb/glass-ui/dist/useResizeObserver-Bv3nN46q.js
+www/glass/chunks/world.C_ILCgxb.js:2985://#region node_modules/@mkbabb/glass-ui/dist/useMotionAxis-D-rtIhca.js
+www/glass/chunks/world.C_ILCgxb.js:3001://#region node_modules/@mkbabb/glass-ui/dist/DialogContent-Y063zxNG.js
+www/glass/chunks/world.C_ILCgxb.js:3272://#region node_modules/@mkbabb/glass-ui/dist/useDragVelocity-Cvhd05f9.js
+www/glass/chunks/world.C_ILCgxb.js:3330://#region node_modules/@mkbabb/glass-ui/dist/useIntersectionPause-CzKR3EyP.js
+www/glass/chunks/world.C_ILCgxb.js:3380://#region node_modules/@mkbabb/glass-ui/dist/_plugin-vue_export-helper-B3ysoDQm.js
+www/glass/chunks/world.C_ILCgxb.js:3431://#region node_modules/@mkbabb/glass-ui/dist/progress-BUn0Bw7Z.js
+www/glass/chunks/world.C_ILCgxb.js:3563://#region node_modules/@mkbabb/glass-ui/dist/sheet-Bb86X2NR.js
+www/glass/chunks/world.C_ILCgxb.js:4477://#region node_modules/@mkbabb/glass-ui/dist/slider-BbNcRXCi.js
+www/glass/chunks/world.C_ILCgxb.js:5043://#region node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-Cl6BFSjz.js
+www/glass/chunks/world.C_ILCgxb.js:5266://#region node_modules/@mkbabb/glass-ui/dist/toggle-group-lWJ8f4vu.js
+www/glass/chunks/world.C_ILCgxb.js:6316://#region node_modules/@mkbabb/glass-ui/dist/metric.js
+www/glass/chunks/world.C_ILCgxb.js:6633://#region node_modules/@mkbabb/glass-ui/dist/chip.js
+www/glass/chunks/world.DHkDbVcw.js:3086://#region node_modules/@mkbabb/glass-ui/dist/selection-DqIULxRG.js
+www/glass/chunks/world.DHkDbVcw.js:3091://#region node_modules/@mkbabb/glass-ui/dist/rowClass-DYOXwxhO.js
+www/glass/chunks/world.DHkDbVcw.js:3100://#region node_modules/@mkbabb/glass-ui/dist/useDragVelocity-Cvhd05f9.js
+www/glass/chunks/world.DHkDbVcw.js:3158://#region node_modules/@mkbabb/glass-ui/dist/useIntersectionPause-CzKR3EyP.js
+www/glass/chunks/world.DHkDbVcw.js:3208://#region node_modules/@mkbabb/glass-ui/dist/skeleton-2-vnpGNx.js
+www/glass/chunks/world.DHkDbVcw.js:3326://#region node_modules/@mkbabb/glass-ui/dist/valueDomain-DXRzfc8l.js
+www/glass/chunks/world.DHkDbVcw.js:3338://#region node_modules/@mkbabb/glass-ui/dist/progress-BUn0Bw7Z.js
+www/glass/chunks/world.DHkDbVcw.js:3419://#region node_modules/@mkbabb/glass-ui/dist/select-BV8-pfFg.js
+www/glass/chunks/world.DHkDbVcw.js:3743://#region node_modules/@mkbabb/glass-ui/dist/slider-BbNcRXCi.js
+www/glass/chunks/world.DHkDbVcw.js:4268://#region node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-Cl6BFSjz.js
+www/glass/chunks/world.DHkDbVcw.js:4491://#region node_modules/@mkbabb/glass-ui/dist/toggle-group-lWJ8f4vu.js
+www/glass/chunks/world.DHkDbVcw.js:7154://#region node_modules/@mkbabb/glass-ui/dist/chip.js
+www/glass/chunks/world.DHkDbVcw.js:8207://#region node_modules/@mkbabb/glass-ui/dist/useDragMorph-CzwKGBbj.js
+www/glass/chunks/world.DHkDbVcw.js:8597://#region node_modules/@mkbabb/glass-ui/dist/tabs-Bgx39iiC.js
+www/glass/chunks/world.ck8y7xFP.js:2350://#region node_modules/@mkbabb/glass-ui/dist/focus-CIrBO1E0.js
+www/glass/chunks/world.ck8y7xFP.js:2367://#region node_modules/@mkbabb/glass-ui/dist/root-scroll-lock-hPwz1o9z.js
+www/glass/chunks/world.ck8y7xFP.js:2447://#region node_modules/@mkbabb/glass-ui/dist/outside-DvAwLNOn.js
+www/glass/chunks/world.ck8y7xFP.js:2512://#region node_modules/@mkbabb/glass-ui/dist/title-3G3lU3hW.js
+www/glass/chunks/world.ck8y7xFP.js:2711://#region node_modules/@mkbabb/glass-ui/dist/useSpringMount-YsZEO0Va.js
+www/glass/chunks/world.ck8y7xFP.js:2831://#region node_modules/@mkbabb/glass-ui/dist/useReducedMotion-vCXA_vyM.js
+www/glass/chunks/world.ck8y7xFP.js:2856://#region node_modules/@mkbabb/glass-ui/dist/exit-press-BLhyAe91.js
+www/glass/chunks/world.ck8y7xFP.js:2867://#region node_modules/@mkbabb/glass-ui/dist/keyboard.js
+www/glass/chunks/world.ck8y7xFP.js:2926://#region node_modules/@mkbabb/glass-ui/dist/shortcuts-DXJ_GPw2.js
+www/glass/chunks/world.ck8y7xFP.js:2936://#region node_modules/@mkbabb/glass-ui/dist/origin-GBUwpgS_.js
+www/glass/chunks/world.ck8y7xFP.js:2946://#region node_modules/@mkbabb/glass-ui/dist/useResizeObserver-Bv3nN46q.js
+www/glass/chunks/world.ck8y7xFP.js:2985://#region node_modules/@mkbabb/glass-ui/dist/useMotionAxis-D-rtIhca.js
+www/glass/chunks/world.ck8y7xFP.js:3001://#region node_modules/@mkbabb/glass-ui/dist/DialogContent-Y063zxNG.js
+www/glass/chunks/world.ck8y7xFP.js:3272://#region node_modules/@mkbabb/glass-ui/dist/useDragVelocity-Cvhd05f9.js
+www/glass/chunks/world.ck8y7xFP.js:3330://#region node_modules/@mkbabb/glass-ui/dist/useIntersectionPause-CzKR3EyP.js
+www/glass/chunks/world.ck8y7xFP.js:3380://#region node_modules/@mkbabb/glass-ui/dist/_plugin-vue_export-helper-B3ysoDQm.js
+www/glass/chunks/world.ck8y7xFP.js:3431://#region node_modules/@mkbabb/glass-ui/dist/progress-BUn0Bw7Z.js
+www/glass/chunks/world.ck8y7xFP.js:3563://#region node_modules/@mkbabb/glass-ui/dist/sheet-Bb86X2NR.js
+www/glass/chunks/world.ck8y7xFP.js:4477://#region node_modules/@mkbabb/glass-ui/dist/slider-BbNcRXCi.js
+www/glass/chunks/world.ck8y7xFP.js:5043://#region node_modules/@mkbabb/glass-ui/dist/useSelectionGroup-Cl6BFSjz.js
+www/glass/chunks/world.ck8y7xFP.js:5266://#region node_modules/@mkbabb/glass-ui/dist/toggle-group-lWJ8f4vu.js
+www/glass/chunks/world.ck8y7xFP.js:6316://#region node_modules/@mkbabb/glass-ui/dist/metric.js
+www/glass/chunks/world.ck8y7xFP.js:6633://#region node_modules/@mkbabb/glass-ui/dist/chip.js
+www/glass/glass-ha.0nDu6JUE.js:128:var st = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.CnYhtphG.js:120:var et = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+www/glass/glass-ha.DikLuToI.js:120:var et = ":host{--duration-fast:var(--l-motion-duration-fast);--duration-normal:var(--l-motion-duration-normal);--duration-slow:var(--l-motion-duration-slow);--spring-press:var(--l-motion-spring-
+== slides npig 3cec2cb 11-09 13:04
+package.json:45:    "tw-animate-css": "^1.4.0",
+src/decks/feedback-coder/theme.css:36:   (node_modules/@mkbabb/glass-ui/dist/styles/tokens.css). Old token names
+src/styles/index.css:12:@import "tw-animate-css";
+src/styles/index.css:13:@import "@mkbabb/glass-ui/styles";
+src/styles/index.css:15:@source "../../node_modules/@mkbabb/glass-ui/dist";
+== wedding notes-1223 64bd5ea 12-24 01:02
+admin/style.css:4:@import "tw-animate-css";
+admin/style.css:5:@import "@mkbabb/glass-ui/styles";
+admin/style.css:6:@source "../admin";
+admin/style.css:7:@source "../node_modules/@mkbabb/glass-ui/dist";
+admin/style.css:16:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
+admin/style.css:24:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+admin/style.css:32:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/fira-code/fira-code-latin.woff2") format("woff2");
+src/styles.css:5:@import "../node_modules/@mkbabb/glass-ui/dist/styles/tokens.css";
+src/styles.css:6:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/radius.css";
+src/styles.css:7:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/bridges.css";
+src/styles.css:8:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/dark.css";
+src/styles.css:9:@import "../node_modules/@mkbabb/glass-ui/dist/styles/glass.css";
+src/styles.css:10:@import "../node_modules/@mkbabb/glass-ui/dist/styles/utilities/base.css";
+src/styles.css:11:@import "../node_modules/@mkbabb/glass-ui/dist/components/button/styles.css";
+src/styles.css:12:@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/index.css";
+src/styles.css:13:@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/controls.css";
+src/styles.css:20:@source not "./fluid/demo";
+src/styles.css:22:@source not "../admin";
+src/styles.css:23:@source not "../demo";
+src/styles.css:24:@source not "../design";
+src/styles.css:25:@source not "../scripts";
+src/styles.css:26:@source not "../test";
+src/styles.css:27:@source not "../server";
+src/styles.css:28:@source not "../functions";
+src/styles.css:31:@source not "./album.json";
+src/styles.css:32:@source not "./paper.json";
+src/styles.css:35:@source not "./newspaper";
+src/styles.css:37:@source not inline("shadow ring blur filter backdrop-filter transition transform outline ease-in-out ease-out underline italic text-wrap");
+== wedding refine ee04388 12-24 04:34
+admin/style.css:4:@import "tw-animate-css";
+admin/style.css:5:@import "@mkbabb/glass-ui/styles";
+admin/style.css:6:@source "../admin";
+admin/style.css:7:@source "../node_modules/@mkbabb/glass-ui/dist";
+admin/style.css:16:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
+admin/style.css:24:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+admin/style.css:32:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/fira-code/fira-code-latin.woff2") format("woff2");
+src/styles.css:5:@import "../node_modules/@mkbabb/glass-ui/dist/styles/tokens.css";
+src/styles.css:6:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/radius.css";
+src/styles.css:7:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/bridges.css";
+src/styles.css:8:@import "../node_modules/@mkbabb/glass-ui/dist/styles/theme/dark.css";
+src/styles.css:9:@import "../node_modules/@mkbabb/glass-ui/dist/styles/glass.css";
+src/styles.css:10:@import "../node_modules/@mkbabb/glass-ui/dist/styles/utilities/base.css";
+src/styles.css:11:@import "../node_modules/@mkbabb/glass-ui/dist/components/button/styles.css";
+src/styles.css:12:@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/index.css";
+src/styles.css:13:@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/controls.css";
+src/styles.css:20:@source not "./fluid/demo";
+src/styles.css:22:@source not "../admin";
+src/styles.css:23:@source not "../demo";
+src/styles.css:24:@source not "../design";
+src/styles.css:25:@source not "../scripts";
+src/styles.css:26:@source not "../test";
+src/styles.css:27:@source not "../server";
+src/styles.css:28:@source not "../functions";
+src/styles.css:31:@source not "./album.json";
+src/styles.css:32:@source not "./paper.json";
+src/styles.css:35:@source not "./newspaper";
+src/styles.css:37:@source not inline("shadow ring blur filter backdrop-filter transition transform outline ease-in-out ease-out underline italic text-wrap");
+== speedtest glass-10.1 4af04ba0 11-15 17:17
+index.html:194:            `@mkbabb/glass-ui/styles` barrel (and out of its
+index.html:197:            `@mkbabb/glass-ui/styles/fonts` (→ `dist/styles/fonts.css`,
+index.html:265:            // `@mkbabb/glass-ui/styles/fonts` (~102 KB gz of base64 woff2),
+index.html:266:            // split OUT of the critical `@mkbabb/glass-ui/styles` barrel so
+index.html:274:            import fontsHref from "@mkbabb/glass-ui/styles/fonts?url";
+package.json:91:        "tw-animate-css": "^1.4.0",
+scripts/probes/dev-coldcss.mjs:15:// `@source "…/@mkbabb/glass-ui/dist/**/*.js"` directive makes that JIT scan all
+scripts/probes/dev-coldcss.mjs:178:// cost on a forced-cold key (the `@source` JIT re-scan) and the warm-read cost
+scripts/proof/adapters/bundle.mjs:48:    // plus the indivisible `@mkbabb/glass-ui/styles` Tailwind-v4 barrel. Its
+src/design/index.css:4:   barrel below adds its own `@source` for its compiled dist. */
+src/design/index.css:6:@source "../";
+src/design/index.css:7:@import "tw-animate-css";
+src/design/index.css:17:   Reality check (read from node_modules/@mkbabb/glass-ui/dist/styles,
+src/design/index.css:40:   barrel also declares `@source "../*.js"`, which scans the installed dist's
+src/design/index.css:42:@import "@mkbabb/glass-ui/styles";
+src/design/tokens.css:57:        "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif;
+src/design/tokens.css:237:       "@mkbabb/glass-ui/styles"` precedes this sheet in `index.css`),
+src/design/tokens.css:892:       `@mkbabb/glass-ui/styles` import in `src/style.css`; no consumer-
+src/features/speedtest/ui/MeterColumn.vue:569:            `@source "../components"` does NOT scan (it resolves to
+src/features/speedtest/ui/MeterColumn.vue:572:            the design home (`@source` over the installed dist JS).
+src/fonts/loadFonts.ts:6: * the critical `@mkbabb/glass-ui/styles` barrel into a separate subpath
+src/fonts/loadFonts.ts:7: * export `@mkbabb/glass-ui/styles/fonts` (→ `dist/styles/fonts.css`). The
+src/fonts/loadFonts.ts:13: * Re-adding `@import "@mkbabb/glass-ui/styles/fonts"` to `styles/style.css`
+tests/phase-color-parity.test.ts:9: *      `@mkbabb/glass-ui/dist/styles/tokens.css` (CSS / DOM consumers
+tests/phase-color-parity.test.ts:68:    "../node_modules/@mkbabb/glass-ui/dist/styles/tokens.css",
+vite.config.mjs:114:        // `@source "…/@mkbabb/glass-ui/dist/**/*.js"` directive (the scan that
+vite.config.mjs:141:        // DDR-AW-DEVLOAD) `@source` narrowing and the sibling-watch decouple
+vite.config.mjs:160:            // by `@import "@mkbabb/glass-ui/styles"`) declared `@font-face`
+vite.config.mjs:164:            // payload faces into the separate `@mkbabb/glass-ui/styles/fonts`
+vite.config.mjs:170:            // `node_modules/@mkbabb/glass-ui/dist/` — already within the
+vite.config.mjs:603:                        // `glass-ui/dist/keyframes-presets.js`). The
+vite.config.mjs:805:                // JS subpaths are listed — `@mkbabb/glass-ui/styles` and
+== parkway npig/v3 cc8e18a 11-06 15:35
+package.json:41:    "tw-animate-css": "^1.2.5",
+src/style.css:2:@import "tw-animate-css";
+src/style.css:3:@import "@mkbabb/glass-ui/styles";
+src/style.css:4:@source "../node_modules/@mkbabb/glass-ui/dist";
+== gregg working tree
+package.json:33:    "tw-animate-css": "^1.2.5",
+src/style.css:2:@import "tw-animate-css";
+src/style.css:3:@import "@mkbabb/glass-ui/styles";
+src/style.css:4:@source "../node_modules/@mkbabb/glass-ui/dist";
+src/style.css:12:   ("Plus Jakarta Sans Fallback") covers the swap. No preload: WebKit fetched a preloaded
+src/style.css:19:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
+src/style.css:27:    src: url("../node_modules/@mkbabb/glass-ui/dist/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2") format("woff2");

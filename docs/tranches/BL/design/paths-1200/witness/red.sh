@@ -1,0 +1,11 @@
+#!/bin/bash
+# The two halves crossed. Letter's lines on the base package, and a site's own lines on the cure: each must fail where it names a form the other lacks.
+H="$(cd "$(dirname "$0")" && pwd)"; U="$H/../../upkeep-minor/trees"; S="$U/site"; G="$HOME/.claude/guard/guarded"; O="$H/../readings/red.txt"; : > "$O"
+say() { echo "$*" | tee -a "$O"; }
+run() { (cd "$2" && "$G" --timeout 10 -- bash -c "$3") > "$H/../trees/red.log" 2>&1; local rc=$?; say "$1: exit $rc"; grep -v guarded "$H/../trees/red.log" | grep -iE "error|not exported|resolve|ERESOLVE|does not" | grep -v "at build time" | head -2 | cut -c1-260 | tee -a "$O"; }
+P=(--ignore-scripts --prefer-offline --no-audit --no-fund --no-save)
+C="$S/hassio-master/frontend"; (cd "$C" && npm install "${P[@]}" "$U/packed.tgz" @mkbabb/keyframes.js@6.6.1 >/dev/null 2>&1); run "Home Assistant, the letter's lines on the base package" "$C" "npm run build"; (cd "$C" && npm install "${P[@]}" "$H/../trees/packed.tgz" @mkbabb/keyframes.js@6.6.1 >/dev/null 2>&1)
+C="$S/value"; (cd "$C" && npm install "${P[@]}" "$U/packed.tgz" @mkbabb/keyframes.js@6.6.1 >/dev/null 2>&1); (cd "$C" && echo 'import "@mkbabb/glass-ui/styles/button";' > demo/red.ts && node -e 'import.meta.resolve; try { console.log(import.meta.resolve("@mkbabb/glass-ui/styles/button")); } catch (e) { console.log(e.code); process.exit(1); }' --input-type=module) 2>&1 | sed 's/^/a part sheet on the base package: /' | tee -a "$O"; (cd "$C" && npm install "${P[@]}" "$H/../trees/packed.tgz" @mkbabb/keyframes.js@6.6.1 >/dev/null 2>&1); : > "$C/demo/red.ts"
+git -C "$HOME/Programming/value.js" show origin/master:demo/styles/foundation.css > "$C/demo/styles/foundation.css"; run "value.js, its own lines on the cure" "$C" "npx vite build --mode gh-pages"
+C="$S/fourier/web"; git -C "$HOME/Programming/fourier-analysis" show origin/master:web/src/components/paper/PaperView.vue > "$C/src/components/paper/PaperView.vue"; run "fourier, its own sidebar import on the cure" "$C" "npm run build"
+C="$S/parkway"; git -C "$HOME/Programming/parkway" show npig/v3:package.json > "$C/package.json"; run "parkway, TypeScript 5 beside the cure" "$C" "npm install --dry-run ${P[*]} $(cd "$H/../trees" && pwd)/packed.tgz"

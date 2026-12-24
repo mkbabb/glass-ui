@@ -1,0 +1,277 @@
+diff --git a/src/composables/sidebar/index.ts b/demo/stories/navigation/sidebar/index.ts
+similarity index 100%
+rename from src/composables/sidebar/index.ts
+rename to demo/stories/navigation/sidebar/index.ts
+diff --git a/src/composables/sidebar/types.ts b/demo/stories/navigation/sidebar/types.ts
+similarity index 100%
+rename from src/composables/sidebar/types.ts
+rename to demo/stories/navigation/sidebar/types.ts
+diff --git a/src/composables/sidebar/useClickDelegate.ts b/demo/stories/navigation/sidebar/useClickDelegate.ts
+similarity index 100%
+rename from src/composables/sidebar/useClickDelegate.ts
+rename to demo/stories/navigation/sidebar/useClickDelegate.ts
+diff --git a/src/composables/sidebar/useLazyLoader.ts b/demo/stories/navigation/sidebar/useLazyLoader.ts
+similarity index 100%
+rename from src/composables/sidebar/useLazyLoader.ts
+rename to demo/stories/navigation/sidebar/useLazyLoader.ts
+diff --git a/src/composables/sidebar/useScrollTo.ts b/demo/stories/navigation/sidebar/useScrollTo.ts
+similarity index 100%
+rename from src/composables/sidebar/useScrollTo.ts
+rename to demo/stories/navigation/sidebar/useScrollTo.ts
+diff --git a/src/composables/sidebar/useScrollTracker.ts b/demo/stories/navigation/sidebar/useScrollTracker.ts
+similarity index 98%
+rename from src/composables/sidebar/useScrollTracker.ts
+rename to demo/stories/navigation/sidebar/useScrollTracker.ts
+index feae035..f4e93be 100644
+--- a/src/composables/sidebar/useScrollTracker.ts
++++ b/demo/stories/navigation/sidebar/useScrollTracker.ts
+@@ -8,7 +8,7 @@
+  */
+ import { ref, computed, watch, onMounted, onUnmounted, nextTick, toValue } from "vue";
+ import type { MaybeRefOrGetter, Ref } from "vue";
+-import { createScrollReader, type ScrollReader } from "../motion/scroll/scrollReader";
++import { createScrollReader, type ScrollReader } from "@glass/composables/motion/scroll/scrollReader";
+ import type { TreeNode, TreeIndexEntry, ScrollTrackerOptions } from "./types";
+ 
+ export function useScrollTracker<T extends TreeNode>(
+diff --git a/src/composables/sidebar/useSidebarFollow.ts b/demo/stories/navigation/sidebar/useSidebarFollow.ts
+similarity index 100%
+rename from src/composables/sidebar/useSidebarFollow.ts
+rename to demo/stories/navigation/sidebar/useSidebarFollow.ts
+diff --git a/src/composables/sidebar/useSidebarState.ts b/demo/stories/navigation/sidebar/useSidebarState.ts
+similarity index 100%
+rename from src/composables/sidebar/useSidebarState.ts
+rename to demo/stories/navigation/sidebar/useSidebarState.ts
+diff --git a/src/composables/sidebar/useTreeIndex.ts b/demo/stories/navigation/sidebar/useTreeIndex.ts
+similarity index 100%
+rename from src/composables/sidebar/useTreeIndex.ts
+rename to demo/stories/navigation/sidebar/useTreeIndex.ts
+diff --git a/demo/stories/navigation/toc-tracking.stage.vue b/demo/stories/navigation/toc-tracking.stage.vue
+index d89608e..eeb0a06 100644
+--- a/demo/stories/navigation/toc-tracking.stage.vue
++++ b/demo/stories/navigation/toc-tracking.stage.vue
+@@ -12,7 +12,7 @@ import {
+     useLazyLoader,
+     useTreeIndex,
+     type SidebarSection,
+-} from "@glass/composables/sidebar";
++} from "./sidebar";
+ 
+ const CHAPTERS = [
+     "Overview",
+diff --git a/demo/stories/navigation/toc-tracking.vue b/demo/stories/navigation/toc-tracking.vue
+index 1e937e2..7488197 100644
+--- a/demo/stories/navigation/toc-tracking.vue
++++ b/demo/stories/navigation/toc-tracking.vue
+@@ -6,7 +6,7 @@ import TocTrackingStage from "./toc-tracking.stage.vue";
+ 
+ const snippet = `<script setup lang="ts">
+ import { ref } from "vue";
+-import { useScrollTracker, useTreeIndex } from "@mkbabb/glass-ui/sidebar";
++import { useScrollTracker, useTreeIndex } from "./sidebar";
+ 
+ const doc = ref<HTMLElement | null>(null);
+ const { index } = useTreeIndex(sections);
+diff --git a/package.json b/package.json
+index 37bb4c1..db686f8 100644
+--- a/package.json
++++ b/package.json
+@@ -34,9 +34,6 @@
+             "motion-core": [
+                 "dist/motion-core.d.ts"
+             ],
+-            "sidebar": [
+-                "dist/sidebar.d.ts"
+-            ],
+             "infinite-scroll": [
+                 "dist/infinite-scroll.d.ts"
+             ],
+@@ -255,10 +252,6 @@
+             "types": "./dist/motion-core.d.ts",
+             "import": "./dist/motion-core.js"
+         },
+-        "./sidebar": {
+-            "types": "./dist/sidebar.d.ts",
+-            "import": "./dist/sidebar.js"
+-        },
+         "./infinite-scroll": {
+             "types": "./dist/infinite-scroll.d.ts",
+             "import": "./dist/infinite-scroll.js"
+diff --git a/scripts/data/payload.json b/scripts/data/payload.json
+index 5e27199..f2717fb 100644
+--- a/scripts/data/payload.json
++++ b/scripts/data/payload.json
+@@ -6,8 +6,7 @@
+     "@mkbabb/glass-ui/carousel": 20480,
+     "@mkbabb/glass-ui/motion": 15104,
+     "@mkbabb/glass-ui/motion-core": 22272,
+-    "@mkbabb/glass-ui/sidebar": 4608,
+-    "@mkbabb/glass-ui/infinite-scroll": 1792,
++    "@mkbabb/glass-ui/infinite-scroll": 2816,
+     "@mkbabb/glass-ui/axes": 512,
+     "@mkbabb/glass-ui/blob-config": 1024,
+     "@mkbabb/glass-ui/dock-trigger": 6400,
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 218d431..6e98218 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -280,18 +280,6 @@
+         "writeVelocityWeight",
+         "yieldToMain"
+     ],
+-    "@mkbabb/glass-ui/sidebar": [
+-        "buildTreeIndex",
+-        "isActive",
+-        "isInActiveChain",
+-        "useClickDelegate",
+-        "useLazyLoader",
+-        "useScrollTo",
+-        "useScrollTracker",
+-        "useSidebarFollow",
+-        "useSidebarState",
+-        "useTreeIndex"
+-    ],
+     "@mkbabb/glass-ui/infinite-scroll": [
+         "InfiniteScroll",
+         "useInfiniteScroll"
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index fa98973..e354b50 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -25,7 +25,7 @@
+ //   INTERNAL — has an `index.ts` but is reached ONLY via the root barrel / a
+ //              curated barrel / is pure substrate; NOT a subpath. (deny)
+ //   CURATED  — published, but through a hand-curated flat barrel (the SCC-trap
+-//              surfaces — `dark`/`keyboard`/`motion`/`sidebar`) NOT through this
++//              surfaces — `dark`/`keyboard`/`motion`) NOT through this
+ //              dir's `index.ts`. The dir must still be NAMED so it is not flagged
+ //              unclassified.
+ //
+@@ -138,7 +138,7 @@ export const COMPOSABLE_CLASS = {
+     color: "PUBLISH", dom: "PUBLISH", reactive: "PUBLISH",
+     // CURATED (4) — the vueuse/keyframes-bearing SCC-trap surfaces published via a
+     // hand-curated flat barrel at src/<name>.ts, NOT this subtree's index.ts.
+-    dark: "CURATED", keyboard: "CURATED", motion: "CURATED", sidebar: "CURATED",
++    dark: "CURATED", keyboard: "CURATED", motion: "CURATED",
+     // INTERNAL (3) — substrate (context DI factory / glass GL substrate) + the client
+     // fuzzy ENGINE.
+     // [2026-08-25 · BK #42 W-SEARCH] `search` MINTS as INTERNAL, and it is this map's
+@@ -181,7 +181,6 @@ export const CURATED = {
+     carousel: "src/components/carousel/index.ts",
+     motion: "src/composables/motion/index.ts",
+     "motion-core": "src/composables/motion/core/index.ts",
+-    sidebar: "src/composables/sidebar/index.ts",
+     "infinite-scroll": "src/components/infinite-scroll/index.ts",
+     // BH.W-AXIS-GRAMMAR — the types-only `/axes` discovery subpath (the honest
+     // `/api` successor: the four grammar axes + their frozen tuples, GENERATED).
+diff --git a/tests/composables/sidebar/useLazyLoader.test.ts b/tests/demo/sidebar/useLazyLoader.test.ts
+similarity index 97%
+rename from tests/composables/sidebar/useLazyLoader.test.ts
+rename to tests/demo/sidebar/useLazyLoader.test.ts
+index 0747842..20276ec 100644
+--- a/tests/composables/sidebar/useLazyLoader.test.ts
++++ b/tests/demo/sidebar/useLazyLoader.test.ts
+@@ -1,7 +1,7 @@
+ import { nextTick } from "vue";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { TestIntersectionObserver } from "../../setup";
+-import { useLazyLoader } from "@glass/composables/sidebar/useLazyLoader";
++import { useLazyLoader } from "../../../demo/stories/navigation/sidebar/useLazyLoader";
+ import { mountComposable } from "../../utils/mountComposable";
+ 
+ describe("useLazyLoader (the progressive batch-render count)", () => {
+diff --git a/tests/composables/sidebar/useScrollTo.test.ts b/tests/demo/sidebar/useScrollTo.test.ts
+similarity index 95%
+rename from tests/composables/sidebar/useScrollTo.test.ts
+rename to tests/demo/sidebar/useScrollTo.test.ts
+index 7f7dba8..35bad06 100644
+--- a/tests/composables/sidebar/useScrollTo.test.ts
++++ b/tests/demo/sidebar/useScrollTo.test.ts
+@@ -1,7 +1,7 @@
+ import { effectScope, ref, type EffectScope } from "vue";
+ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+-import { useScrollTo } from "@glass/composables/sidebar/useScrollTo";
+-import type { TreeIndexEntry } from "@glass/composables/sidebar/types";
++import { useScrollTo } from "../../../demo/stories/navigation/sidebar/useScrollTo";
++import type { TreeIndexEntry } from "../../../demo/stories/navigation/sidebar/types";
+ 
+ // These specs assert the SYNCHRONOUS ensureTargetLoaded partial-load (the
+ // visibleCount math), not the rAF scroll settle. Stub rAF to a no-op so the
+diff --git a/tests/composables/sidebar/useScrollTracker.test.ts b/tests/demo/sidebar/useScrollTracker.test.ts
+similarity index 97%
+rename from tests/composables/sidebar/useScrollTracker.test.ts
+rename to tests/demo/sidebar/useScrollTracker.test.ts
+index 2db1bd7..72e98d5 100644
+--- a/tests/composables/sidebar/useScrollTracker.test.ts
++++ b/tests/demo/sidebar/useScrollTracker.test.ts
+@@ -1,10 +1,10 @@
+ import { nextTick, ref } from "vue";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { TestIntersectionObserver } from "../../setup";
+-import { useScrollTracker } from "@glass/composables/sidebar/useScrollTracker";
+-import { useTreeIndex } from "@glass/composables/sidebar/useTreeIndex";
++import { useScrollTracker } from "../../../demo/stories/navigation/sidebar/useScrollTracker";
++import { useTreeIndex } from "../../../demo/stories/navigation/sidebar/useTreeIndex";
+ import { mountComposable } from "../../utils/mountComposable";
+-import type { SidebarSection } from "@glass/composables/sidebar/types";
++import type { SidebarSection } from "../../../demo/stories/navigation/sidebar/types";
+ 
+ // ── Fixture — a 2-root tree, each root with 2 children ───────────────────────
+ //   root-a → [child-a1, child-a2]
+diff --git a/tests/composables/sidebar/useSidebarFollow.test.ts b/tests/demo/sidebar/useSidebarFollow.test.ts
+similarity index 97%
+rename from tests/composables/sidebar/useSidebarFollow.test.ts
+rename to tests/demo/sidebar/useSidebarFollow.test.ts
+index 9c8607c..4c4d14e 100644
+--- a/tests/composables/sidebar/useSidebarFollow.test.ts
++++ b/tests/demo/sidebar/useSidebarFollow.test.ts
+@@ -9,7 +9,7 @@
+ 
+ import { nextTick, ref } from "vue";
+ import { afterEach, describe, expect, it } from "vitest";
+-import { useSidebarFollow } from "@glass/composables/sidebar/useSidebarFollow";
++import { useSidebarFollow } from "../../../demo/stories/navigation/sidebar/useSidebarFollow";
+ import { mountComposable } from "../../utils/mountComposable";
+ 
+ function stub(el: HTMLElement, key: string, value: number): void {
+diff --git a/tests/composables/sidebar/useTreeIndex.test.ts b/tests/demo/sidebar/useTreeIndex.test.ts
+similarity index 98%
+rename from tests/composables/sidebar/useTreeIndex.test.ts
+rename to tests/demo/sidebar/useTreeIndex.test.ts
+index 478eec3..a1d4cf3 100644
+--- a/tests/composables/sidebar/useTreeIndex.test.ts
++++ b/tests/demo/sidebar/useTreeIndex.test.ts
+@@ -5,7 +5,7 @@ import {
+     isActive,
+     isInActiveChain,
+     useTreeIndex,
+-} from "@glass/composables/sidebar";
++} from "../../../demo/stories/navigation/sidebar";
+ 
+ const tree = [
+     {
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index e98f4f6..2fc98ad 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -36,7 +36,6 @@ import * as MotionCore from "@glass/composables/motion/core";
+ import * as PopoverSurface from "@glass/components/popover";
+ import * as ProgressSurface from "@glass/components/progress";
+ import * as SelectSurface from "@glass/components/select";
+-import * as Sidebar from "@glass/composables/sidebar";
+ import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim";
+ import * as SortableListSurface from "@glass/components/sortable-list";
+ import * as StatusDotSurface from "@glass/components/status-dot";
+@@ -300,12 +299,6 @@ const subpathRuntimeExports = [
+     // Search` binding this row read is struck with it. The cut is proven POSITIVELY
+     // instead, by the export-key census below and by `regen-exports` reproducing
+     // package.json exactly at 68 keys.
+-    // The `ProgressiveSidebar` SFC is gone; the `./sidebar` subpath now
+-    // surfaces composables only.
+-    { subpath: "sidebar", surface: Sidebar, name: "useScrollTracker" },
+-    { subpath: "sidebar", surface: Sidebar, name: "useSidebarFollow" },
+-    { subpath: "sidebar", surface: Sidebar, name: "useTreeIndex" },
+-    { subpath: "sidebar", surface: Sidebar, name: "buildTreeIndex" },
+     {
+         subpath: "dark-mode-toggle",
+         surface: DarkModeToggleSurface,

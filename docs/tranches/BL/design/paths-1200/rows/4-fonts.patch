@@ -1,0 +1,555 @@
+diff --git a/demo/chassis/code/code-face.ts b/demo/chassis/code/code-face.ts
+index c6eef0e..f0096f7 100644
+--- a/demo/chassis/code/code-face.ts
++++ b/demo/chassis/code/code-face.ts
+@@ -8,16 +8,15 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
+  *
+  * The face is added from script, not declared in a stylesheet. When a stylesheet holding
+  * `@layer` rules joins the document between two others (a route's lazy stylesheets
+- * finishing out of order), Chromium makes a new object for every `@font-face` rule; the
+- * new `optional` face finds its file in memory and is used at once, so code laid out in
+- * the fallback while the face loaded would change face in one frame. A face added from
+- * script is kept, and with it the fallback it gave.
++ * finishing out of order), Chromium makes a new object for every `@font-face` rule, which
++ * loads again, and code on the page falls back for a frame. A face added from script is
++ * kept.
+  */
+ const face =
+     typeof document !== "undefined" && "fonts" in document
+         ? new FontFace("Fira Code", `url(${faceUrl}) format("woff2")`, {
+               weight: "300 700",
+-              display: "optional",
++              display: "swap",
+               unicodeRange:
+                   "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
+           })
+diff --git a/demo/demo.css b/demo/demo.css
+index 2250a2c..4154c92 100644
+--- a/demo/demo.css
++++ b/demo/demo.css
+@@ -1,42 +1,18 @@
+ /*
+- * The demo dogfoods the PUBLISHED brand faces — the library DEFAULT register.
+- *
+- * The canonical published faces are Plus Jakarta Sans (brand text + display,
+- * OFL 1.1) + Fira Code (mono), shipped via the `./styles/fonts` export
+- * (`dist/styles/fonts.css`). The demo loads exactly those faces so it shows a
+- * consumer precisely what `@mkbabb/glass-ui/styles/fonts` delivers — no
+- * third-party CDN, no off-canon families, and no typography preset: the demo
+- * renders the library default with zero override.
+- *
+- * The published `src/styles/fonts.css` `@font-face` rules reference the
+- * woff2 via the `url("@mkbabb/glass-ui/fonts/…")` package-specifier shape
+- * that the publish-time `publishStyleAssets` plugin base64-inlines at
+- * library build. That bare-specifier `url()` does NOT resolve in the
+- * demo's Vite dev/preview context (Vite's CSS pipeline doesn't resolve
+- * bare specifiers in `url()` — the very Option-A blocker documented in
+- * vite.config.ts). So the demo re-declares the SAME faces (identical
+- * family names, weight axes, unicode-range subsetting, and font-display
+- * registers as fonts.css) but points at the source woff2 by a demo-
+- * resolvable relative path — `../src/fonts/<family>/<face>.woff2`. These
+- * are the SAME binaries the publish step inlines, so the demo renders the
+- * published corpus byte-for-byte. The relative-path declaration lives in
+- * the demo (NOT in the shipped fonts.css), keeping the publisher contract
+- * untouched while the demo dogfoods the real faces. Font declarations
+- * must be first so the bundler hoists them above all rules.
++ * The demo paints the published brand faces, Plus Jakarta Sans and Fira Code, from the
++ * files `@mkbabb/glass-ui/styles/fonts` points at, with the same families, weights, ranges
++ * and `swap`. It declares them itself: the Latin text face in index.html's head, beside its
++ * preload, and the Latin code face from script (demo/chassis/code/code-face.ts). Here are
++ * the two Latin-ext faces, which no route's first screen uses. Font declarations come first
++ * so the bundler hoists them above all rules.
+  */
+ 
+-/* The Latin text face is declared in index.html's head, which starts its load as
+-   it is parsed, and the Latin code face is added from script
+-   (demo/chassis/code/code-face.ts); here are the two Latin-ext faces, which no
+-   route's first screen uses.
+-
+-   ── Plus Jakarta Sans (brand text + display) — published OFL 1.1 face,
+-   variable wght 200..800. `font-display: optional` mirrors fonts.css. */
++/* ── Plus Jakarta Sans (text and display), variable, wght 200..800. */
+ @font-face {
+     font-family: "Plus Jakarta Sans";
+     font-style: normal;
+     font-weight: 200 800;
+-    font-display: optional;
++    font-display: swap;
+     src: url("../src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2")
+         format("woff2");
+     unicode-range:
+@@ -45,8 +21,7 @@
+         U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+ }
+ 
+-/* ── Fira Code (canonical mono) — published OFL face, variable wght
+-   300..700. `font-display: swap` mirrors fonts.css (post-LCP register). */
++/* ── Fira Code (code), variable, wght 300..700. */
+ @font-face {
+     font-family: "Fira Code";
+     font-style: normal;
+diff --git a/demo/shell/configurator/preset-editor/defaults.ts b/demo/shell/configurator/preset-editor/defaults.ts
+index 163e072..f635adc 100644
+--- a/demo/shell/configurator/preset-editor/defaults.ts
++++ b/demo/shell/configurator/preset-editor/defaults.ts
+@@ -8,15 +8,19 @@ import type { ConfigBaseline, Density, FontOption, FontSlots, WritableField } fr
+ export const STORAGE_KEY = "glass-ui-demo-config";
+ export const PRESET_LINK_ID = "glass-ui-demo-preset-link";
+ 
++/** The library's `--font-stack-text` (src/styles/tokens/scheme-motion.css). */
++const BRAND_STACK =
++    '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback SF", "Plus Jakarta Sans Fallback Segoe", "Plus Jakarta Sans Fallback Roboto", "Plus Jakarta Sans Fallback Arial", system-ui, sans-serif';
++
+ // The shipped-canon font picker. Every stack names ONLY a self-hosted face
+ // (Plus Jakarta Sans, Fira Code — declared in src/styles/fonts.css +
+-// demo/demo.css), its Capsize-calibrated "* Fallback" wrapper, or a generic
++// demo/demo.css), its "* Fallback" stand-ins, or a generic
+ // system keyword. No option advertises a face the browser cannot paint.
+ export const FONT_OPTIONS: readonly FontOption[] = [
+     {
+         id: "plus-jakarta-sans",
+         label: "Plus Jakarta Sans",
+-        stack: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
++        stack: BRAND_STACK,
+     },
+     {
+         id: "fira-code",
+@@ -38,9 +42,9 @@ export const FONT_OPTIONS: readonly FontOption[] = [
+ export const DEFAULT_CONFIG: ConfigBaseline = {
+     preset: "default",
+     font: {
+-        serif: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
+-        sans: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
+-        display: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
++        serif: BRAND_STACK,
++        sans: BRAND_STACK,
++        display: BRAND_STACK,
+         mono: '"Fira Code", "Fira Code Fallback", "Fira Mono", monospace',
+     },
+     scaleBase: 16,
+diff --git a/index.html b/index.html
+index 715cfe1..3b7e7af 100644
+--- a/index.html
++++ b/index.html
+@@ -33,29 +33,27 @@
+         <!-- What the first screen paints: Latin text in the text face on every
+              route, and on a few (the home page, the tables, the metrics) figures
+              or code in the code face. No first screen uses a Latin-ext character,
+-             so the Latin text face is declared here, the Latin code face is added
+-             from script by demo/chassis/code/code-face.ts (which says why), and the
+-             two Latin-ext faces stay in demo.css. Both Latin faces are
+-             `font-display: optional`: a face is used only if it is in hand when
+-             text first needs it, and one that arrives later is never swapped in,
+-             so no page waits for a font and no text changes face once painted;
+-             the face is cached for the next load.
+-             The text face's load starts as the head is parsed. A page whose first
+-             screen sets the code face says so in its route row (`codeFace`), and
+-             the router starts the face's load as a navigation to it starts, beside
+-             its chunks; elsewhere the face loads when code first appears. Where a
+-             face arrives too late, WebKit counts it as failed and rejects the
+-             load; the page keeps the fallback, so the rejection is caught. No
+-             preload: a preload is used only when its request mode matches the
+-             engine's own font request, `cors` in Chromium and `no-cors` in
+-             WebKit, so one preload tag is fetched twice by one engine or the
+-             other. -->
++             so the Latin text face is declared and preloaded here, the Latin code
++             face is added from script by demo/chassis/code/code-face.ts (which says
++             why), and the two Latin-ext faces stay in demo.css. Every face is
++             `font-display: swap`: text paints at once in a stand-in as wide as the
++             face and takes the face when it arrives. A page whose first screen sets
++             the code face says so in its route row (`codeFace`), and the router
++             starts the face's load as a navigation to it starts, beside its chunks;
++             elsewhere the face loads when code first appears. -->
++        <link
++            rel="preload"
++            as="font"
++            type="font/woff2"
++            crossorigin
++            href="/src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2"
++        />
+         <style>
+             @font-face {
+                 font-family: "Plus Jakarta Sans";
+                 font-style: normal;
+                 font-weight: 200 800;
+-                font-display: optional;
++                font-display: swap;
+                 src: url("/src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2")
+                     format("woff2");
+                 unicode-range:
+@@ -64,18 +62,6 @@
+                     U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+             }
+         </style>
+-        <script>
+-            document.fonts.load('1em "Plus Jakarta Sans"').catch(() => {});
+-        </script>
+-
+-        <!-- The /styles cascade is the one byte-complete union entry
+-             `@mkbabb/glass-ui/styles` (the minified cascade). The earlier
+-             critical/deferred split loader recipe retired here:
+-             after the publish-time minify the ~13KB saving was not worth the
+-             split's coordination and extra exports, so a consumer imports
+-             the single `@mkbabb/glass-ui/styles` entry. The demo's DEV server
+-             bundles the library SOURCE cascade through demo.css
+-             (`@import "../src/styles/index.css"`, the union for HMR simplicity). -->
+     </head>
+     <body>
+         <div id="app"></div>
+diff --git a/scripts/fonts/calibrate-fallback.mjs b/scripts/fonts/calibrate-fallback.mjs
+new file mode 100644
+index 0000000..1516de8
+--- /dev/null
++++ b/scripts/fonts/calibrate-fallback.mjs
+@@ -0,0 +1,79 @@
++#!/usr/bin/env node
++/**
++ * Solves the stand-in faces for Plus Jakarta Sans (src/styles/typography/scale.css).
++ *
++ * A stand-in is a face the reader's machine has, scaled so that text set in it takes the
++ * room the brand face will. `size-adjust` is the brand face's advance width over the local
++ * face's for one line of text; `ascent-override` and `descent-override` are the brand
++ * face's own, over that scale. Text is read at 16px and a heading at 48px, since SF draws
++ * itself narrower as it grows. The widths are read in a browser, from the brand's woff2 and
++ * from each local face the machine has. A face it lacks is named, not solved: Segoe UI needs
++ * Windows and Roboto needs Android or Linux.
++ *
++ *     node scripts/fonts/calibrate-fallback.mjs [--engine webkit]
++ */
++import { readFileSync } from "node:fs";
++import { resolve } from "node:path";
++
++const BRAND = resolve(import.meta.dirname, "../../src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2");
++/** The brand face's ascent and descent over its em (its `hhea` table). */
++const METRICS = { ascent: 1.038, descent: 0.222 };
++const TEXT = "The quick brown fox jumps over the lazy dog while the glass settles over the field and the ink reads.";
++const HEADING = "Typography carries the whole system";
++const FACES = [
++    { family: "SF", weight: 400, text: TEXT, names: ["System Font", "-apple-system", "SFPro-Regular"] },
++    { family: "SF", weight: 700, text: HEADING, names: ["System Font", "-apple-system", "SFPro-Bold"] },
++    { family: "Segoe", weight: 400, text: TEXT, names: ["Segoe UI"] },
++    { family: "Roboto", weight: 400, text: TEXT, names: ["Roboto Regular", "Roboto-Regular"] },
++    { family: "Arial", weight: 400, text: TEXT, names: ["Arial", "ArialMT"] },
++    { family: "Arial", weight: 700, text: HEADING, names: ["Arial Bold", "Arial-BoldMT"] },
++];
++
++const { default: playwright } = await import("playwright");
++const engine = process.argv.includes("--engine") ? process.argv[process.argv.indexOf("--engine") + 1] : "chromium";
++const browser = await playwright[engine].launch(
++    process.env.PLAYWRIGHT_EXECUTABLE ? { executablePath: process.env.PLAYWRIGHT_EXECUTABLE } : {},
++);
++try {
++    const page = await browser.newPage();
++    const widths = await page.evaluate(
++        async ({ brand, faces }) => {
++            const bytes = Uint8Array.from(atob(brand), (char) => char.charCodeAt(0));
++            const load = async (family, source, weight) => {
++                const face = new FontFace(family, source, { weight });
++                await face.load();
++                document.fonts.add(face);
++            };
++            await load("Brand", bytes, "200 800");
++            const width = (family, weight, text) => {
++                const span = document.createElement("span");
++                span.style.cssText = `position:absolute;white-space:nowrap;font:${weight} ${weight === 400 ? 16 : 48}px "${family}"`;
++                span.textContent = text;
++                document.body.append(span);
++                return span.getBoundingClientRect().width;
++            };
++            const rows = [];
++            for (const [index, { weight, text, names }] of faces.entries()) {
++                try {
++                    await load(`Local${index}`, names.map((name) => `local("${name}")`).join(", "), String(weight));
++                    rows.push(width("Brand", weight, text) / width(`Local${index}`, weight, text));
++                } catch {
++                    rows.push(null);
++                }
++            }
++            return rows;
++        },
++        { brand: readFileSync(BRAND).toString("base64"), faces: FACES },
++    );
++    const percent = (value) => `${(value * 100).toFixed(4)}%`;
++    for (const [index, { family, weight }] of FACES.entries()) {
++        const scale = widths[index];
++        console.log(
++            scale === null
++                ? `${family} ${weight}: this machine has no such face`
++                : `${family} ${weight}: size-adjust ${percent(scale)}; ascent-override ${percent(METRICS.ascent / scale)}; descent-override ${percent(METRICS.descent / scale)}`,
++        );
++    }
++} finally {
++    await browser.close();
++}
+diff --git a/src/styles/font-files.css b/src/styles/font-files.css
+index 273e7c1..a715d4b 100644
+--- a/src/styles/font-files.css
++++ b/src/styles/font-files.css
+@@ -1,17 +1,9 @@
+ /*
+- * font-files.css — every packaged face, delivered as woff2 FILES.
++ * font-files.css: every packaged face, the brand faces and IBM Plex Sans.
+  *
+- * Published as `@mkbabb/glass-ui/styles/font-files` (dist/styles/font-files.css).
+- * The build flattens the `@import` below into this sheet and points every `url()`
+- * at the shipped file beside it (`../fonts/<family>/<face>.woff2`). A consumer that
+- * `@import`s the sheet through a bundler gets each file hashed and copied, and the
+- * browser fetches a face only when text on the page uses it, so the faces cost no
+- * CSS bytes and an unused family costs nothing at all.
+- *
+- * The brand faces (Plus Jakarta Sans, Fira Code) are declared once, in fonts.css,
+- * which also ships on its own as `@mkbabb/glass-ui/styles/fonts` with the faces
+- * inlined as data URLs, for consumers that emit that sheet verbatim. IBM Plex Sans
+- * ships only as files, here.
++ * Published as `@mkbabb/glass-ui/styles/font-files`. It is `styles/fonts` with Plex added,
++ * for a site that sets its text in Plex. A family nothing on the page uses costs its
++ * declaration and no download.
+  */
+ @import "./fonts.css";
+ 
+@@ -24,7 +16,7 @@
+     font-style: normal;
+     font-weight: 100 700;
+     font-display: swap;
+-    src: url("@mkbabb/glass-ui/fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2") format("woff2");
++    src: url("../fonts/ibm-plex-sans/ibm-plex-sans-latin.woff2") format("woff2");
+     unicode-range:
+         U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+         U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+@@ -36,7 +28,7 @@
+     font-style: italic;
+     font-weight: 100 700;
+     font-display: swap;
+-    src: url("@mkbabb/glass-ui/fonts/ibm-plex-sans/ibm-plex-sans-italic-latin.woff2") format("woff2");
++    src: url("../fonts/ibm-plex-sans/ibm-plex-sans-italic-latin.woff2") format("woff2");
+     unicode-range:
+         U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+         U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+diff --git a/src/styles/fonts.css b/src/styles/fonts.css
+index a795285..2ffb033 100644
+--- a/src/styles/fonts.css
++++ b/src/styles/fonts.css
+@@ -1,23 +1,14 @@
+ /*
+- * fonts.css — the brand faces (Plus Jakarta Sans, Fira Code), declared once.
++ * fonts.css: the brand faces, Plus Jakarta Sans and Fira Code.
+  *
+- * Two deliveries, one record:
++ * Published as `@mkbabb/glass-ui/styles/fonts`. Each `url()` points at the woff2 file the
++ * package ships beside it (`dist/fonts/`, exported as `@mkbabb/glass-ui/fonts/*`), so the
++ * sheet holds no font bytes and the browser fetches a face when text on the page uses it.
++ * A site's bundler hashes and copies the files.
+  *
+- *   `@mkbabb/glass-ui/styles/fonts` (dist/styles/fonts.css) — this sheet with
+- *   every face inlined at build as a `data:font/woff2;base64,…` URL. It is
+- *   self-contained, so it works however a consumer emits it, including a Vite
+- *   `?url` import or a plugin that copies the sheet verbatim, neither of which
+- *   follows a `url()`. It costs about 131 KB of CSS.
+- *
+- *   `@mkbabb/glass-ui/styles/font-files` (dist/styles/font-files.css) — these
+- *   faces and IBM Plex Sans with each `url()` pointing at the woff2 file shipped
+- *   under `dist/fonts/` (font-files.css). A consumer that `@import`s it through a
+- *   bundler pays no font bytes in its CSS, and the browser fetches a face only
+- *   when it is used.
+- *
+- * Neither is `@import`ed by `styles/index.css`, so the critical entry carries no
+- * font payload. The calibrated `local()` fallback faces live in typography.css on
+- * the critical path; they paint during the load window.
++ * `swap`: text paints at once in the calibrated stand-in (typography/scale.css) and takes
++ * the brand face when it arrives, on the first visit as on any other. Preload the Latin
++ * file (README, "Fonts") and it is there for the first frame.
+  */
+ 
+ /* ═══════════════════════════════════════════════
+@@ -25,16 +16,13 @@
+    ═══════════════════════════════════════════════ */
+ 
+ /* Plus Jakarta Sans — Latin subset (basic Latin + ASCII punctuation +
+-   common diacritics). Variable font: a single woff2 covers wght 200..800.
+-   `font-display: optional` keeps the LCP off the font-load critical path
+-   — combined with the calibrated fallback face in typography.css, the swap
+-   is no-shift on geometry and never disrupts paint. */
++   common diacritics). Variable font: a single woff2 covers wght 200..800. */
+ @font-face {
+     font-family: "Plus Jakarta Sans";
+     font-style: normal;
+     font-weight: 200 800;
+-    font-display: optional;
+-    src: url("@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
++    font-display: swap;
++    src: url("../fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2");
+     unicode-range:
+         U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+         U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+@@ -49,8 +37,8 @@
+     font-family: "Plus Jakarta Sans";
+     font-style: normal;
+     font-weight: 200 800;
+-    font-display: optional;
+-    src: url("@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2") format("woff2");
++    font-display: swap;
++    src: url("../fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2") format("woff2");
+     unicode-range:
+         U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+         U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+@@ -62,17 +50,13 @@
+    ═══════════════════════════════════════════════ */
+ 
+ /* Fira Code — Latin subset (ASCII + ligatures + box-drawing prereqs).
+-   Variable font: a single woff2 covers wght 300..700. `font-display:
+-   swap` is acceptable here because Fira Code is post-LCP (mono-register
+-   admin labels + tabular numerics render below the fold; FOUT is a
+-   minor visual blip, not a layout shift since the system mono fallback
+-   matches geometry via the calibrated fallback face in typography.css). */
++   Variable font: a single woff2 covers wght 300..700. */
+ @font-face {
+     font-family: "Fira Code";
+     font-style: normal;
+     font-weight: 300 700;
+     font-display: swap;
+-    src: url("@mkbabb/glass-ui/fonts/fira-code/fira-code-latin.woff2") format("woff2");
++    src: url("../fonts/fira-code/fira-code-latin.woff2") format("woff2");
+     unicode-range:
+         U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
+         U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122,
+@@ -87,7 +71,7 @@
+     font-style: normal;
+     font-weight: 300 700;
+     font-display: swap;
+-    src: url("@mkbabb/glass-ui/fonts/fira-code/fira-code-latin-ext.woff2") format("woff2");
++    src: url("../fonts/fira-code/fira-code-latin-ext.woff2") format("woff2");
+     unicode-range:
+         U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
+         U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 15c362c..0a87aac 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -41,13 +41,14 @@
+        ONE brand register: Plus Jakarta Sans (text + display) + Fira Code (mono).
+        --font-stack-text drives the body/heading/prose/display register — the
+        library DEFAULT is the register every live surface paints (the demo +
+-       consumers render Plus Jakarta everywhere). The calibrated "Plus Jakarta
+-       Sans Fallback" / "Fira Code Fallback" faces (declared in typography.css)
+-       wrap the system stacks with Capsize metric overrides so the swap window
+-       is geometry-neutral (zero CLS). --font-stack-display aliases the text
++       consumers render Plus Jakarta everywhere). After it come four stand-ins, one a
++       platform, and Fira Code's one (typography/scale.css): local faces scaled to the
++       brand face's width, for the time before its file arrives. --font-stack-display aliases the text
+        register: there is no separate display-serif voice. */
+     --font-stack-text:
+-        "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif;
++        "Plus Jakarta Sans", "Plus Jakarta Sans Fallback SF",
++        "Plus Jakarta Sans Fallback Segoe", "Plus Jakarta Sans Fallback Roboto",
++        "Plus Jakarta Sans Fallback Arial", system-ui, sans-serif;
+     --font-stack-display: var(--font-stack-text);
+     --font-stack-sans: var(--font-stack-text);
+     --font-stack-mono: "Fira Code", "Fira Code Fallback", "Fira Mono", monospace;
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index fdea39a..912f9a7 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -11,56 +11,74 @@
+    OFL FACE FILES — Plus Jakarta Sans (brand display)
+    ═══════════════════════════════════════════════ */
+ 
+-/* The payload-bearing "Plus Jakarta Sans" faces live in `fonts.css`
+-   (`@mkbabb/glass-ui/styles/fonts`), split off the critical entry path so
+-   `./styles` does not carry the ~99 KB-gzipped font binary. The calibrated
+-   `local()` fallback face below carries NO payload, stays on the critical
+-   path, and paints during the `font-display: optional` window. Its metric
+-   overrides (per system face) were derived via @capsizecss/core's
+-   `createFontStack` against the bundled latin woff2 — the swap is metrically
+-   neutral (no CLS). */
++/* The "Plus Jakarta Sans" files are declared in `fonts.css`
++   (`@mkbabb/glass-ui/styles/fonts`). These stand in until they arrive, each a face the
++   reader's machine has, scaled so a line of Latin text is as long as the brand face sets
++   it. Each has a name of its own, and `--font-stack-text` lists them in this order, so a
++   machine takes the first it has: faces that share a name and a weight replace one another.
++
++   SF and Arial are solved by scripts/fonts/calibrate-fallback.mjs, within 1% of the brand
++   face on a line of text at 16px and a heading at 48px (SF narrows as it grows). Segoe UI's and Roboto's numbers are
++   Capsize's, from the average width of Latin text, and are not measured. */
+ @font-face {
+-    font-family: "Plus Jakarta Sans Fallback";
+-    src:
+-        local("System Font"), local(".SFNS-Regular"), local(".SFNSText-Regular"),
+-        local("-apple-system");
+-    ascent-override: 92.3784%;
+-    descent-override: 19.7572%;
+-    size-adjust: 112.3639%;
++    font-family: "Plus Jakarta Sans Fallback SF";
++    font-weight: 200 500;
++    src: local("System Font"), local("-apple-system"), local("SFPro-Regular");
++    size-adjust: 101.5959%;
++    ascent-override: 102.1695%;
++    descent-override: 21.8513%;
++    line-gap-override: 0%;
++}
++@font-face {
++    font-family: "Plus Jakarta Sans Fallback SF";
++    font-weight: 600 800;
++    src: local("System Font"), local("-apple-system"), local("SFPro-Bold");
++    size-adjust: 104.8330%;
++    ascent-override: 99.0146%;
++    descent-override: 21.1765%;
++    line-gap-override: 0%;
+ }
+ @font-face {
+-    font-family: "Plus Jakarta Sans Fallback";
++    font-family: "Plus Jakarta Sans Fallback Segoe";
+     src: local("Segoe UI"), local("SegoeUI");
++    size-adjust: 105.5577%;
+     ascent-override: 98.3348%;
+     descent-override: 21.0311%;
+-    size-adjust: 105.5577%;
++    line-gap-override: 0%;
+ }
+ @font-face {
+-    font-family: "Plus Jakarta Sans Fallback";
++    font-family: "Plus Jakarta Sans Fallback Roboto";
+     src: local("Roboto Regular"), local("Roboto-Regular");
++    size-adjust: 105.2101%;
+     ascent-override: 98.6597%;
+     descent-override: 21.1006%;
+-    size-adjust: 105.2101%;
++    line-gap-override: 0%;
+ }
+ @font-face {
+-    font-family: "Plus Jakarta Sans Fallback";
++    font-family: "Plus Jakarta Sans Fallback Arial";
++    font-weight: 200 500;
+     src: local("Arial"), local("ArialMT");
+-    ascent-override: 98.8763%;
+-    descent-override: 21.147%;
++    size-adjust: 103.6518%;
++    ascent-override: 100.1430%;
++    descent-override: 21.4179%;
++    line-gap-override: 0%;
++}
++@font-face {
++    font-family: "Plus Jakarta Sans Fallback Arial";
++    font-weight: 600 800;
++    src: local("Arial Bold"), local("Arial-BoldMT");
++    size-adjust: 101.1915%;
++    ascent-override: 102.5777%;
++    descent-override: 21.9386%;
+     line-gap-override: 0%;
+-    size-adjust: 104.9796%;
+ }
+ 
+ /* ═══════════════════════════════════════════════
+    OFL FACE FILES — Fira Code (canonical mono)
+    ═══════════════════════════════════════════════ */
+ 
+-/* The payload-bearing "Fira Code" faces live in `fonts.css`
+-   (`@mkbabb/glass-ui/styles/fonts`), split off the critical entry path. The
+-   calibrated `local()` fallback face below carries NO payload, stays on the
+-   critical path, and covers the `font-display: swap` window. Its metric
+-   overrides reference Roboto Mono (the platform monos cluster within ~2%);
+-   size-adjust ≈ 1.0 makes the swap geometrically transparent. */
++/* The "Fira Code" files are declared in `fonts.css` too. The stand-in holds its place:
++   the platforms' code faces are within about 2% of one another. */
+ @font-face {
+     font-family: "Fira Code Fallback";
+     src:

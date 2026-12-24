@@ -1,0 +1,54 @@
+{
+ "at": "Thu Dec 24 2026 12:10:15 GMT-0500 (Eastern Standard Time)",
+ "rows": [
+  {
+   "f": "styles/index.css",
+   "line": 36,
+   "old": "@import \"tw-animate-css\";",
+   "to": null,
+   "why": "glass uses none of it, and neither does the site"
+  },
+  {
+   "f": "package.json",
+   "line": 154,
+   "old": "        \"tw-animate-css\": \"^1.4.0\",",
+   "to": null,
+   "why": "no longer a peer"
+  },
+  {
+   "f": "package.json",
+   "line": 175,
+   "old": "\"typescript\": \"^5.9.0\"",
+   "to": "\"typescript\": \"^6.0.3\"",
+   "why": "the optional peer is >=6.0, and npm refuses an older one"
+  },
+  {
+   "f": "tests/browser/glass-root.css",
+   "line": 4,
+   "old": "@import \"tw-animate-css\";",
+   "to": null,
+   "why": ""
+  },
+  {
+   "f": "tests/unit/laws/styles-contract.spec.ts",
+   "line": 172,
+   "old": "\"zoom-reset\": \"action hook (ZoomLens)\",",
+   "to": "\"zoom-reset\": \"action hook (ZoomLens)\", \"zoom-in\": \"action hook (ZoomLens)\", \"zoom-out\": \"action hook (ZoomLens)\",",
+   "why": "tw-animate-css had utilities by these names"
+  },
+  {
+   "f": "tests/unit/laws/rc1-sheet-exit.spec.ts",
+   "line": 19,
+   "old": "dist/components/sheet/styles.css",
+   "to": "dist/styles/sheet.css",
+   "why": "the part's one sheet"
+  },
+  {
+   "f": "tests/unit/laws/rc1-sheet-exit.spec.ts",
+   "line": 21,
+   "old": "data-side=\"bottom\"",
+   "to": "data-side=\"?bottom\"?",
+   "why": "the published sheet drops the quotes"
+  }
+ ]
+}

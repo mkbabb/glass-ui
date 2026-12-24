@@ -1,0 +1,7 @@
+// Every class list an element of the demo wears, with its menus and dialogs opened: node worn.mjs --dir <dist-demo>
+// tools/worn.sh then asks the build's own check which of them hold two utilities a site could reorder.
+import fs from "node:fs"; import { arg, F, launch, serve, sleep } from "./lib.mjs";
+const pages = JSON.parse(fs.readFileSync(F + "/../upkeep-minor/readings/ssr-render-cure.json")).rows.map((r) => r.url); const s = await serve(arg("dir")), b = await launch(), worn = new Map();
+const take = async (p, url) => { for (const c of await p.evaluate(() => [...new Set([...document.querySelectorAll("[class]")].map((e) => e.getAttribute("class").trim().replace(/\s+/g, " ")))])) if (c.includes(" ") && !worn.has(c)) worn.set(c, url); };
+try { for (const url of pages) { const c = await b.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "reduce" }); try { const p = await c.newPage(); await p.goto(s.url + url, { waitUntil: "load" }); await sleep(400); await take(p, url); const l = p.locator("main [aria-haspopup]"), n = Math.min(6, await l.count()); for (let i = 0; i < n; i++) { try { await l.nth(i).click({ timeout: 1000 }); await sleep(250); await take(p, url); await p.keyboard.press("Escape"); await sleep(150); } catch {} } } finally { await c.close(); } } } finally { await b.close(); s.close(); }
+fs.writeFileSync(F + "/trees/worn.json", JSON.stringify([...worn])); console.log(pages.length, "pages,", worn.size, "class lists");

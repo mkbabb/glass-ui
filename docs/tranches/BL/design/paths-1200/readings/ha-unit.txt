@@ -1,0 +1,30 @@
+Home Assistant's unit tests, Thu Dec 24 12:53:11 EST 2026. The letter's lines on this package, codegen-scale and codegen-theme run once after the install:
+      Tests  6 failed | 1799 passed (1805)
+ FAIL  ../tests/frontend/unit/gates/glass_map.test.ts > the glass-map gate > the real tree is GREEN
+ FAIL  ../tests/frontend/unit/gates/theme_drift.test.ts > theme-drift gate (UM-09) > the CLI exits 0 on the real tree
+ FAIL  ../tests/frontend/unit/r15/motion.test.ts > glass-ui 11.1.3's clocks, as its note for this house names them > the theme carries the six spring clocks, the same in each of its themes
+ FAIL  ../tests/frontend/unit/r18/resident_reason.test.ts > the scan (R-MED-2) > every reason a page carries is in the table
+ FAIL  ../tests/frontend/unit/theme/theme.test.ts > glass theme > renders deterministically
+ FAIL  ../tests/frontend/unit/tiles/runs_always_gate.test.ts > nothing of ours turns a thing that runs always off (O22) > every turn-off and toggle sits in a file this gate names
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
++ FAIL frontend/src/tiles/dial.ts gives an element the role "slider": use glass-ui's part, or list the file in GLASS-MAP.md's KEEP with what glass-ui lacks
+AssertionError: expected 'glass-map: RED (1)\nFAIL frontend/src…' to contain 'glass-map: GREEN'
+r15/motion reads the press spring's clock, 0.28s before and 0.12s in 11.4.0; it isn't this lane's. theme.test wants 11.3.0 by number; theme_drift wants git to track the copy; the other three read files an older refresh left in the copy.
+
+Its own lines on the base package:
+      Tests  13 failed | 1784 passed (1797)
+ FAIL  ../tests/frontend/unit/core/build_claims.test.ts > npm run build > the copy of the package builds as the package does
+ FAIL  ../tests/frontend/unit/core/glass_css_route.test.ts > the sheet's glass-ui imports > each @source line names a glass-ui module, never the whole dist (P9)
+ FAIL  ../tests/frontend/unit/core/sheet_sources.test.ts > the sheet's Tailwind sources (R81) > the scanned sources are the package's src and glass-ui modules, one file each (P9)
+ FAIL  ../tests/frontend/unit/gates/bundle_budget.test.ts > bundle-budget gate (UM-12) > the production entry builds inside the budget and carries the foundation
+ FAIL  ../tests/frontend/unit/gates/emit_resources.test.ts > emit > emits the production build of src/main.ts
+ FAIL  ../tests/frontend/unit/gates/glass_map.test.ts > the glass-map gate > the real tree is GREEN
+ FAIL  ../tests/frontend/unit/gates/scale_drift.test.ts [ ../tests/frontend/unit/gates/scale_drift.test.ts ]
+ FAIL  ../tests/frontend/unit/gates/theme_drift.test.ts > theme-drift gate (UM-09) > the CLI exits 0 on the real tree
+ FAIL  ../tests/frontend/unit/r14/lights_look.test.ts > the pill's room (R14-D50, OW-27; HIGH-1, MED-3) > the lengths are 8 and 16 on every width, outside the phone query
+ FAIL  ../tests/frontend/unit/r18/resident_reason.test.ts > the scan (R-MED-2) > every reason a page carries is in the table
+ FAIL  ../tests/frontend/unit/strategy/budget.test.ts > the production bundle > carries the strategy inside the entry and chunk budgets, its code in a lazy chunk
+ FAIL  ../tests/frontend/unit/theme/theme.test.ts > glass theme > renders deterministically
+ FAIL  ../tests/frontend/unit/tiles/glyph_sizes.test.ts > glyph sizes (P18) > a glyph beside words is the library's lg rung and a bubble's its xl, 20 and 24
+ FAIL  ../tests/frontend/unit/tiles/runs_always_gate.test.ts > nothing of ours turns a thing that runs always off (O22) > every turn-off and toggle sits in a file this gate names
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯

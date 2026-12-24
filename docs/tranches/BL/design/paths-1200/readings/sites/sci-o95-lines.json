@@ -1,0 +1,54 @@
+{
+ "at": "Thu Dec 24 2026 12:11:28 GMT-0500 (Eastern Standard Time)",
+ "rows": [
+  {
+   "f": "dashboards/package.json",
+   "line": 42,
+   "old": "        \"tw-animate-css\": \"^1.2.5\",",
+   "to": null,
+   "why": "no longer a peer"
+  },
+  {
+   "f": "dashboards/package.json",
+   "line": 43,
+   "old": "\"typescript\": \"^5.8\"",
+   "to": "\"typescript\": \"^6.0.3\"",
+   "why": "the optional peer is >=6.0, and npm refuses an older one"
+  },
+  {
+   "f": "tsconfig.json",
+   "line": 19,
+   "old": "    \"baseUrl\": \".\",\n",
+   "to": "",
+   "why": "TypeScript 6 reports it"
+  },
+  {
+   "f": "tsconfig.json",
+   "line": 21,
+   "old": "\"@/*\": [\"dashboards/*\"]",
+   "to": "\"@/*\": [\"./dashboards/*\"]",
+   "why": "from the file, with no baseUrl"
+  },
+  {
+   "f": "tests/unit/school-grades/tokens.spec.ts",
+   "line": 336,
+   "old": "dist/components/button/styles.css",
+   "to": "dist/styles/button.css",
+   "why": "the part's one sheet"
+  },
+  {
+   "f": "tests/unit/u-b8-demand-highlight-band.spec.ts",
+   "line": 16,
+   "old": "dist/handmark.css",
+   "to": "dist/styles/handmark.css",
+   "why": "the part's one sheet"
+  },
+  {
+   "f": "tests/unit/u-b8-demand-highlight-band.spec.ts",
+   "line": 20,
+   "old": "--hm-band:light-dark",
+   "to": "--hm-band:\\s*light-dark",
+   "why": "the part's one sheet"
+  }
+ ]
+}

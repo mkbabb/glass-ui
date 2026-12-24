@@ -1,0 +1,2434 @@
+{
+ "at": "Thu Dec 24 2026 05:20:03 GMT-0500 (Eastern Standard Time)",
+ "n": 73,
+ "list": [
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "dock.css",
+    "s": ".dock-icon-button[data-tier=secondary]",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ]
+   ],
+   "on": "dock-icon-button glass-capsule-hover",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "dock.css",
+    "s": ".dock-icon-button:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "none"
+    ],
+    [
+     "outline-style",
+     "2px solid Highlight !",
+     "none"
+    ],
+    [
+     "outline-width",
+     "2px solid Highlight !",
+     "none"
+    ]
+   ],
+   "on": "dock-icon-button glass-capsule-hover",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-icon-button:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".dock-icon-button.dock-icon-button:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "none",
+     "2px solid Highlight"
+    ]
+   ],
+   "on": "dock-icon-button glass-capsule-hover",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is([aria-invalid=\"true\"],:user-invalid)",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "field.css",
+    "s": ".field-control",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-top-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-top-color",
+     "var(--destructive) !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-right-color",
+     "var(--destructive) !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-bottom-color",
+     "var(--destructive) !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-left-color",
+     "var(--destructive) !",
+     "var(--field-control-ink)"
+    ]
+   ],
+   "on": "field-control glass-control-edge",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is([aria-invalid=\"true\"],:user-invalid)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "field.css",
+    "s": ".field-control",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "solid"
+    ],
+    [
+     "border-top-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px"
+    ],
+    [
+     "border-top-color",
+     "Mark !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-right-color",
+     "Mark !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-bottom-color",
+     "Mark !",
+     "var(--field-control-ink)"
+    ],
+    [
+     "border-left-color",
+     "Mark !",
+     "var(--field-control-ink)"
+    ]
+   ],
+   "on": "field-control glass-control-edge",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "card.css",
+    "s": ".card[role=option]:hover",
+    "m": "@media (hover:hover)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "--card-fill var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "--card-fill var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "--card-fill var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "--card-fill var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "glass-resting card scene-page",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "card.css",
+    "s": ".card[role=option]:hover",
+    "m": "@media (hover:hover)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "--card-fill var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),background-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "glass-resting card scene-page",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".glass-dock[data-held] .dock-plate",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "border-color var(--duration-fast) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "border-color var(--duration-fast) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "border-color var(--duration-fast) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "border-color var(--duration-fast) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "dock-plate",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".glass-dock[data-held] .dock-plate",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "border-color var(--duration-fast) var(--ease-standard)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "dock-plate",
+   "at": "/"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "dock.css",
+    "s": ".dock-tab-button[data-tier=secondary]",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "1px solid var(--glass-border-quiet)"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "1px solid var(--glass-border-quiet)"
+    ]
+   ],
+   "on": "dock-tab-button",
+   "at": "/foundations/colors"
+  },
+  {
+   "a": {
+    "f": "disclosure.css",
+    "s": ".disclosure-trigger.disclosure-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".focus-ring:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-offset",
+     "2px",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "disclosure-trigger story-code-trigger focus-ring interactive-item transition-control",
+   "at": "/foundations/colors"
+  },
+  {
+   "a": {
+    "f": "disclosure.css",
+    "s": ".disclosure-trigger.disclosure-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".interactive-item:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-offset",
+     "2px",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "disclosure-trigger story-code-trigger focus-ring interactive-item transition-control",
+   "at": "/foundations/colors"
+  },
+  {
+   "a": {
+    "f": "disclosure.css",
+    "s": ".disclosure-trigger.disclosure-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".focus-ring:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-style",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-width",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-offset",
+     "2px",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "disclosure-trigger story-code-trigger focus-ring interactive-item transition-control",
+   "at": "/foundations/colors"
+  },
+  {
+   "a": {
+    "f": "disclosure.css",
+    "s": ".disclosure-trigger.disclosure-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".interactive-item:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-style",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-width",
+     "var(--focus-ring-width) var(--_focus-ring-rest) transparent",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ]
+   ],
+   "on": "disclosure-trigger story-code-trigger focus-ring interactive-item transition-control",
+   "at": "/foundations/colors"
+  },
+  {
+   "a": {
+    "f": "constellation.css",
+    "s": ".constellation[role=\"button\"][data-v-7a4f0b28]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "outline-color var(--duration-instant) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "outline-color var(--duration-instant) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "outline-color var(--duration-instant) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "outline-color var(--duration-instant) var(--ease-standard)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "constellation absolute inset-0",
+   "at": "/substrates"
+  },
+  {
+   "a": {
+    "f": "constellation.css",
+    "s": ".constellation[role=\"button\"][data-v-7a4f0b28]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "outline-color var(--duration-instant) var(--ease-standard)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "constellation absolute inset-0",
+   "at": "/substrates"
+  },
+  {
+   "a": {
+    "f": "configurator.css",
+    "s": ".configurator-layer-region[data-state=\"closed\"][data-v-4650731f]",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-delay",
+     "var(--duration-control)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "configurator-layer-region grid",
+   "at": "/substrates/aurora"
+  },
+  {
+   "a": {
+    "f": "configurator.css",
+    "s": ".configurator>.configurator-aside",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "backdrop-filter",
+     "var(--glass-blur-floating)",
+     "none"
+    ],
+    [
+     "backdrop-filter",
+     "var(--glass-blur-floating)",
+     "none"
+    ]
+   ],
+   "on": "configurator-aside flex min-h-0 min-w-0 flex-col",
+   "at": "/substrates/aurora"
+  },
+  {
+   "a": {
+    "f": "configurator.css",
+    "s": ".configurator>.configurator-presets",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "backdrop-filter",
+     "var(--glass-blur-floating)",
+     "none"
+    ],
+    [
+     "backdrop-filter",
+     "var(--glass-blur-floating)",
+     "none"
+    ]
+   ],
+   "on": "configurator-presets shrink-0 px-3",
+   "at": "/substrates/aurora"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "toggle-group.css",
+    "s": ".toggle-group__item.toggle-group__item",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "1px solid buttontext"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "1px solid buttontext"
+    ]
+   ],
+   "on": "toggle-group__item control-surface glass-control-edge glass-capsule-hover focus-ring",
+   "at": "/forms"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "toggle-group.css",
+    "s": ".toggle-group__item[data-state=\"on\"]",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "border-top-color",
+     "currentColor !",
+     "highlight"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "highlight"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "highlight"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "highlight"
+    ]
+   ],
+   "on": "toggle-group__item control-surface glass-control-edge glass-capsule-hover focus-ring",
+   "at": "/forms"
+  },
+  {
+   "a": {
+    "f": "alert.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "b": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-text,var(--font-stack-text))",
+     "var(--font-stack-sans)"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "configurator.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "data-table.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "infinite-scroll.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "table.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "tabs.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "chip.css",
+    "s": ".font-sans",
+    "m": ""
+   },
+   "b": {
+    "f": "toast.css",
+    "s": ".text-small",
+    "m": ""
+   },
+   "d": [
+    [
+     "font-family",
+     "var(--font-stack-sans)",
+     "var(--font-text,var(--font-stack-text))"
+    ]
+   ],
+   "on": "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none gap-1.5 px-3.5 py-1.5",
+   "at": "/forms/chip"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row.glass-menu-row",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".interactive-item:hover",
+    "m": "@media (hover: hover)"
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row:focus:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row:focus:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[data-highlighted]:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[data-highlighted]:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[data-state=open]:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[data-state=open]:not([data-disabled])",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[aria-current=page]",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".interactive-item:hover",
+    "m": "@media (hover: hover)"
+   },
+   "d": [
+    [
+     "background-color",
+     "var(--menu-row-bg)",
+     "color-mix(in srgb,var(--accent) 50%,transparent)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row[aria-current=page]",
+    "m": "@supports (color:color-mix(in lab,red,red))"
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".interactive-item:hover",
+    "m": "@media (hover: hover)"
+   },
+   "d": [
+    [
+     "background-color",
+     "color-mix(in oklab,var(--menu-row-bg) 50%,transparent)",
+     "color-mix(in srgb,var(--accent) 50%,transparent)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row:hover:not([data-disabled])",
+    "m": "@media (hover:hover)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row:hover:not([data-disabled])",
+    "m": "@media (hover:hover)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),translate var(--spring-dock-duration) var(--spring-dock),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "menu.css",
+    "s": ".glass-menu-row.glass-menu-row",
+    "m": "@media (prefers-reduced-motion:reduce)"
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".interactive-item:hover",
+    "m": "@media (hover: hover)"
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--engage-control-engage-release) var(--ease-standard),color var(--engage-control-engage-release) var(--ease-standard),border-color var(--engage-control-engage-release) var(--ease-standard),box-shadow var(--engage-control-engage-release) var(--ease-standard)",
+     "background-color var(--engage-control-engage-attack) var(--ease-standard),color var(--engage-control-engage-attack) var(--ease-standard),border-color var(--engage-control-engage-attack) var(--ease-standard),box-shadow var(--engage-control-engage-attack) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard),scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial)"
+    ]
+   ],
+   "on": "command__item interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 tex",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "expandable-container.css",
+    "s": ".expandable-container[data-state=\"expanded\"][data-leaving]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--spring-dock-exit-duration) var(--exit-curve)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--spring-dock-exit-duration) var(--exit-curve)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--spring-dock-exit-duration) var(--exit-curve)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--spring-dock-exit-duration) var(--exit-curve)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "expandable-container expandable-stage-box",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "expandable-container.css",
+    "s": ".expandable-container[data-state=\"expanded\"][data-leaving]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color var(--spring-dock-exit-duration) var(--exit-curve)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "expandable-container expandable-stage-box",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "expandable-container.css",
+    "s": ".expandable-container [data-part=\"trigger\"]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "backdrop-filter",
+     "var(--glass-blur-wash)",
+     "none"
+    ],
+    [
+     "backdrop-filter",
+     "var(--glass-blur-wash)",
+     "none"
+    ]
+   ],
+   "on": "expandable-container expandable-stage-box",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "expandable-container.css",
+    "s": ".expandable-container[data-state=\"expanded\"][data-leaving]",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color .12s var(--exit-curve) !",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color .12s var(--exit-curve) !",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color .12s var(--exit-curve) !",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color .12s var(--exit-curve) !",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "expandable-container expandable-stage-box",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "expandable-container.css",
+    "s": ".expandable-container[data-state=\"expanded\"][data-leaving]",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "background-color .12s var(--exit-curve) !",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "expandable-container expandable-stage-box",
+   "at": "/containers"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "menu.css",
+    "s": "[data-open-input=pointer] .glass-menu-row:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "#0000"
+    ]
+   ],
+   "on": "menu__item interactive-item glass-menu-row",
+   "at": "/containers/dropdown-menu"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "menu.css",
+    "s": "[data-open-input=pointer] .glass-menu-row:focus-visible",
+    "m": "@media (forced-colors:active)"
+   },
+   "d": [
+    [
+     "outline-offset",
+     "-2px !",
+     "-2px"
+    ],
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ],
+    [
+     "outline-style",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ],
+    [
+     "outline-width",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ]
+   ],
+   "on": "menu__item interactive-item glass-menu-row",
+   "at": "/containers/dropdown-menu"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "menu.css",
+    "s": ".glass-menu-row.glass-menu-row[data-highlighted]",
+    "m": "@media (forced-colors:active)"
+   },
+   "d": [
+    [
+     "outline-offset",
+     "-2px !",
+     "-2px"
+    ],
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ],
+    [
+     "outline-style",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ],
+    [
+     "outline-width",
+     "2px solid Highlight !",
+     "2px solid highlight"
+    ]
+   ],
+   "on": "menu__item interactive-item glass-menu-row",
+   "at": "/containers/dropdown-menu"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "pager-dots.css",
+    "s": ".pager-dot[data-v-cac5edd6]",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "0"
+    ]
+   ],
+   "on": "pager-dot focus-ring",
+   "at": "/navigation"
+  },
+  {
+   "a": {
+    "f": "pager-dots.css",
+    "s": ".goo-dot[data-retarget][data-v-cac5edd6]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-delay",
+     "0s",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "goo-dot",
+   "at": "/navigation"
+  },
+  {
+   "a": {
+    "f": "pager-dots.css",
+    "s": ".goo-dot[data-flip][data-v-cac5edd6]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "goo-dot",
+   "at": "/navigation"
+  },
+  {
+   "a": {
+    "f": "pager-dots.css",
+    "s": ".goo-dot[data-flip][data-v-cac5edd6]",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "none",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "goo-dot",
+   "at": "/navigation"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "tabs.css",
+    "s": ".segmented-tabs--underline .segmented-tab:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-offset",
+     "-2px !",
+     "-4px"
+    ]
+   ],
+   "on": "segmented-tab",
+   "at": "/navigation/tabs"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-dropdown-trigger:focus-visible",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".menu__trigger:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "var(--dock-ring-width) solid var(--dock-ring-color)",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "var(--dock-ring-width) solid var(--dock-ring-color)",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "var(--dock-ring-width) solid var(--dock-ring-color)",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-offset",
+     "var(--dock-ring-offset)",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "menu__trigger dock-trigger dock-dropdown-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/overlay-plate.css",
+    "s": ":where(.menu__trigger):focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-style",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-width",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ]
+   ],
+   "on": "menu__trigger dock-trigger dock-dropdown-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-dropdown-trigger",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/overlay-plate.css",
+    "s": ":where(.menu__trigger):focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-style",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-width",
+     "none",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ]
+   ],
+   "on": "menu__trigger dock-trigger dock-dropdown-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-trigger:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".dock-dropdown-trigger.dock-dropdown-trigger:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "none",
+     "2px solid Highlight"
+    ]
+   ],
+   "on": "menu__trigger dock-trigger dock-dropdown-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-dropdown-trigger:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".dock-dropdown-trigger.dock-dropdown-trigger:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "none",
+     "2px solid Highlight"
+    ]
+   ],
+   "on": "menu__trigger dock-trigger dock-dropdown-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-trigger:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".dock-select-trigger.dock-select-trigger:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "none",
+     "2px solid Highlight"
+    ]
+   ],
+   "on": "dock-trigger dock-select-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "dock.css",
+    "s": ".dock-select-trigger:focus:not(:focus-visible)",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".dock-select-trigger.dock-select-trigger:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-style",
+     "none",
+     "2px solid Highlight"
+    ],
+    [
+     "outline-width",
+     "none",
+     "2px solid Highlight"
+    ]
+   ],
+   "on": "dock-trigger dock-select-trigger",
+   "at": "/dock"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "data-table.css",
+    "s": ".data-table-card.data-table-card",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "1px solid var(--border)"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "1px solid var(--border)"
+    ]
+   ],
+   "on": "data-table-row-interactive focus-ring data-table-card glass-quiet",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "data-table.css",
+    "s": ".data-table-row-interactive",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/ladder.css",
+    "s": ".glass-quiet",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "background-color var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)",
+     "background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "background-color var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)",
+     "background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "background-color var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)",
+     "background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "background-color var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)",
+     "background-color var(--duration-fast) var(--ease-standard),border-color var(--duration-fast) var(--ease-standard),backdrop-filter var(--duration-fast) var(--ease-standard),box-shadow var(--duration-fast) var(--ease-standard),outline-color var(--duration-instant) var(--ease-standard)"
+    ]
+   ],
+   "on": "data-table-row-interactive focus-ring data-table-card glass-quiet",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],[data-state=\"checked\"],[data-state=\"on\"] )",
+    "m": "@media (prefers-contrast: more)"
+   },
+   "b": {
+    "f": "timeline.css",
+    "s": ".tl__mark[data-v-ef2ea723]",
+    "m": ""
+   },
+   "d": [
+    [
+     "border-top-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-top-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-top-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-right-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-right-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-right-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-bottom-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-bottom-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-bottom-color",
+     "currentColor !",
+     "0"
+    ],
+    [
+     "border-left-width",
+     "2px !",
+     "0"
+    ],
+    [
+     "border-left-style",
+     "solid !",
+     "0"
+    ],
+    [
+     "border-left-color",
+     "currentColor !",
+     "0"
+    ]
+   ],
+   "on": "tl__mark",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "timeline.css",
+    "s": ".tl__mark[data-v-ef2ea723]:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-style",
+     "2px solid Highlight !",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-width",
+     "2px solid Highlight !",
+     "var(--focus-ring-width) solid var(--focus-ring-color)"
+    ],
+    [
+     "outline-offset",
+     "-2px !",
+     "2px"
+    ]
+   ],
+   "on": "tl__mark",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "accessibility.css",
+    "s": ":is( [aria-current]:not([aria-current=\"false\"]),[aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"],:is([data-state=\"checked\"],[data-state=\"on\"]):not( :is([aria-selected=\"true\"],[aria-pressed=\"true\"],[aria-checked=\"true\"]) * ) ):not(.control-bit)",
+    "m": "@media (forced-colors: active)"
+   },
+   "b": {
+    "f": "timeline.css",
+    "s": ".tl__mark[data-v-ef2ea723]:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-color",
+     "2px solid Highlight !",
+     "highlight"
+    ]
+   ],
+   "on": "tl__mark",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "sortable-list.css",
+    "s": ".sortable-list[data-sortable-landing] .sortable-item",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "none",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "sortable-item",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "sortable-list.css",
+    "s": ".sortable-list[data-sortable-landing] .sortable-item",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "none",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "sortable-item",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "sortable-list.css",
+    "s": ".sortable-list[data-sortable-closing] .sortable-item",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-duration",
+     "var(--spring-press-duration)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "var(--spring-press)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "sortable-item",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "sortable-list.css",
+    "s": ".sortable-list[data-sortable-closing] .sortable-item",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "var(--spring-press-duration)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "sortable-item",
+   "at": "/data"
+  },
+  {
+   "a": {
+    "f": "data-table.css",
+    "s": ".data-table .data-table-sort",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/a11y-overrides.css",
+    "s": ".focus-ring:focus-visible",
+    "m": "@media (forced-colors: active)"
+   },
+   "d": [
+    [
+     "outline-offset",
+     "calc(-1 * var(--focus-ring-width))",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "data-table-sort focus-ring",
+   "at": "/data/data-table"
+  },
+  {
+   "a": {
+    "f": "data-table.css",
+    "s": ".data-table .data-table-sort",
+    "m": ""
+   },
+   "b": {
+    "f": "utilities/base.css",
+    "s": ".focus-ring:focus-visible",
+    "m": ""
+   },
+   "d": [
+    [
+     "outline-offset",
+     "calc(-1 * var(--focus-ring-width))",
+     "var(--focus-ring-offset)"
+    ]
+   ],
+   "on": "data-table-sort focus-ring",
+   "at": "/data/data-table"
+  },
+  {
+   "a": {
+    "f": "deck.css",
+    "s": ".deck-stage[data-register=turn] .deck-slide",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": ""
+   },
+   "d": [
+    [
+     "transition-property",
+     "opacity var(--turn-fade) var(--ease-standard),visibility 0s linear var(--turn-dur),transform var(--turn-dur) var(--spring-world)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-duration",
+     "opacity var(--turn-fade) var(--ease-standard),visibility 0s linear var(--turn-dur),transform var(--turn-dur) var(--spring-world)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-timing-function",
+     "opacity var(--turn-fade) var(--ease-standard),visibility 0s linear var(--turn-dur),transform var(--turn-dur) var(--spring-world)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ],
+    [
+     "transition-delay",
+     "opacity var(--turn-fade) var(--ease-standard),visibility 0s linear var(--turn-dur),transform var(--turn-dur) var(--spring-world)",
+     "--glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard)"
+    ]
+   ],
+   "on": "deck-slide deck-demo-slide glass-floating",
+   "at": "/motion"
+  },
+  {
+   "a": {
+    "f": "deck.css",
+    "s": ".deck-stage[data-register=turn] .deck-slide",
+    "m": ""
+   },
+   "b": {
+    "f": "glass/grasp.css",
+    "s": ":not([data-held]):has(> .glass-grasp-carrier[data-grasp=\"grasp\"])",
+    "m": "@media (prefers-reduced-motion: reduce)"
+   },
+   "d": [
+    [
+     "transition-duration",
+     "opacity var(--turn-fade) var(--ease-standard),visibility 0s linear var(--turn-dur),transform var(--turn-dur) var(--spring-world)",
+     "var(--duration-fast)"
+    ]
+   ],
+   "on": "deck-slide deck-demo-slide glass-floating",
+   "at": "/motion"
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+import fs from "node:fs"; import path from "node:path"; const D = path.resolve(process.argv[2], "dist");
+for (const e of process.argv.slice(3)) { const seen = new Set(), css = []; (function v(f) { if (seen.has(f)) return; seen.add(f); for (const m of fs.readFileSync(D + "/" + f, "utf8").matchAll(/(?:^|[;}\n])\s*(?:import|export)\s*(?:[^"'()]*?from\s*)?["']\.\/([^"']+)["']/g)) m[1].endsWith(".css") ? css.push(path.basename(m[1], ".css") + "<" + f) : v(m[1]); })(e + ".js"); console.log(e, css.join(" ")); }

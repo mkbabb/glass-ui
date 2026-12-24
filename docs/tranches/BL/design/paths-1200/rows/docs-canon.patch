@@ -1,0 +1,126 @@
+--- a/docs/canon/consumer-wiring.md
++++ b/docs/canon/consumer-wiring.md
+@@ -6,9 +6,7 @@
+ 
+ ```css
+ @import "tailwindcss";
+-@import "tw-animate-css";
+ @import "@mkbabb/glass-ui/styles";
+-@source "../node_modules/@mkbabb/glass-ui/dist";   /* template-utility content-scan */
+ @variant dark (&:where(.dark, .dark *));
+ 
+ /* then override tokens locally */
+@@ -28,45 +26,23 @@
+ `saturate()` companion), never the composed `--glass-blur-*` directly — the substitution-
+ vs-redeclaration discipline. The composed token is generated, never hand-set.
+ 
+-## `tw-animate-css` is required for the animation grammar
++## The foundation and the parts
+ 
+-glass-ui's CSS `@apply`s the `animate-in`/`animate-out`/`fade-*`/`zoom-*` data-state
+-utilities that Dialog, Sheet, Popover, and DropdownMenu emit; Tailwind v4 flags these as
+-unknown utilities without the plugin. Consumers of those primitives must
+-`npm install tw-animate-css` and add `@import "tw-animate-css";` (shown above). It ships as
+-an optional peer so package tooling surfaces the hint without forcing a hard install on
+-Button-only consumers.
++`@mkbabb/glass-ui/styles` is the foundation: tokens, theme, type, glass material, shared
++utilities and accessibility. The script a part is imported from imports the part's stylesheet,
++`dist/styles/<part>.css`, which opens with the layer order and carries every utility the part's
++markup wears, compiled. The sheets may come in any order.
+ 
+-## The critical / deferred load strategy (BC.W-CSS-CRITICAL)
++A place a script's CSS does not reach (a shadow root, a sheet built by hand) imports the part's
++sheet by name, `@mkbabb/glass-ui/styles/<part>`, and the sheet of each part drawn inside it.
+ 
+-`@import "@mkbabb/glass-ui/styles"` is the byte-complete one-import path. A consumer chasing
+-first paint splits the load: `./styles/critical` (tokens + the 5-rung glass ladder +
+-typography + theme — ~47% of the monolith gzip) render-blocking-early, and
+-`./styles/deferred` (the component recipes + SFC fold + utilities) non-blocking. The LOAD
+-ORDER is load-bearing — critical BEFORE deferred so the deferred recipes cascade correctly
+-over the critical ladder. The library ships the two partitioned files; the consumer chooses
+-the strategy. FOUC-safe (`tests-visual/css-critical.spec.ts`).
++Tailwind has nothing to scan in the package. The library's own build compiles each part's
++utilities (`vite.utility-emit.ts`): one alone in `@layer utilities.glass`, under any utility a
++page writes, and a pair that one element wears together in `@layer utilities`, so the later of
++the two holds. A theme value that a sheet reads and no foundation file declares is written with
++its default as the fallback, since a site's Tailwind emits only the theme values it sees used.
+ 
+-## The `@source` must reach the compiled render-functions
+-
+-glass-ui's compiled templates (`dist/*.js` render functions) reference layout utilities
+-(`h-full`, `shrink-0`, …) and CVA variant classes as plain class strings. Tailwind v4 only
+-generates a utility it FINDS during content scanning, and a consumer scanning only its own
+-`src/` never sees glass-ui's. Add an `@source` directive pointing at the installed dist —
+-and it must reach the flat compiled `dist/*.js`, NOT the `dist/components/` `.d.ts` mirror
+-(that recorded rule is BA.W-EMISSION). Without it, glass-ui's components render with their
+-layout/variant utilities silently absent.
+-
+-## The self-emission class is CLOSED at the root (BA.W-EMISSION)
+-
+-glass-ui's OWN structural arbitrary utilities never silently die in a consumer. Two seams:
+-(1) the primary self-emission path is `vite.style-assets.ts emitComponentUtilities` (P9) —
+-it scans the compiled dist for class-shaped tokens, safelists them via `@source inline()`,
+-compiles against glass-ui's own `@theme`, and ships the resulting utility RULES into
+-`dist/styles/components.css` (a bare consumer with no `@source` gets `rounded-panel` &c. for
+-free); (2) glass-ui's OWN `@source "../*.js"` backstop in `src/styles/index.css`. Fully-
+-arbitrary bracket utilities are PRE-COMPILED into shipped CSS instead (the Select collision-
+-bound, the Slider size axis).
++`scripts/lib/part-sheets.mjs` lists the parts and `vite.part-sheets.ts` writes their sheets.
+ 
+ **The `.scroll-gutter-stable` discipline (presets-in-consumers).** An app-shell route
+ scroller that HOSTS portaled picker/menu overlays (Select / DropdownMenu / any reka overlay
+--- a/docs/canon/dependencies.md
++++ b/docs/canon/dependencies.md
+@@ -13,13 +13,13 @@
+ 
+ | Package | Role |
+ |---------|------|
+-| `vue` ^3.5 | Framework |
+-| `reka-ui` ^2.0 | Headless UI primitives |
+-| `@vueuse/core` ^14.0 | Dark mode and event utilities (optional) |
++| `vue` ^3.5.25 | Framework |
++| `reka-ui` ^2.10.1 | Headless UI primitives |
++| `@vueuse/core` ^14.0 | Dark mode and event utilities |
+ | `tailwindcss` ^4.0 | Utility CSS |
+ | `@lucide/vue` ^1.16.0 | Icon set |
+-| `tw-animate-css` ^1.2.5 | Overlay data-state utilities (optional) |
+-| `@mkbabb/keyframes.js` ^6.0.0 | Spring/keyframe runtime |
++| `typescript` >=6.0 | The declarations read its DOM library, which names WebGPU from 6.0 (optional) |
++| `@mkbabb/keyframes.js` ^6.6.1 | Spring/keyframe runtime |
+ | `@mkbabb/value.js` ^4.0.0 | Color, CSS and easing capabilities (optional) |
+ | `vue-component-type-helpers` ^3.0.3 | Type closure for reka-ui's emitted declarations — reka-ui imports it and declares it nowhere |
+ 
+@@ -27,10 +27,8 @@
+ 
+ - **All deps are peer.** There is no bundled runtime dependency; the consumer owns the
+   install and the single-instance resolution.
+-- **`tw-animate-css` is an OPTIONAL peer** (`peerDependenciesMeta[...].optional = true`).
+-  It is required only for the animated overlay surfaces (Dialog / Popover /
+-  DropdownMenu emit `animate-in`/`animate-out` data-state utilities); a Button-only
+-  consumer never needs it. See `consumer-wiring.md`.
++- **`typescript` is an optional peer.** A site without TypeScript installs as before. npm
++  refuses an install beside TypeScript 5: an optional peer that is present must be in range.
+ - **The keyframes/value.js spine.** Glass consumes Keyframes 6 and the
+   `@mkbabb/value.js/color`, `/css` and `/easing` capabilities from Value 4. The removed
+   Value root is neither imported nor externalized.
+--- a/docs/canon/exports-and-subpaths.md
++++ b/docs/canon/exports-and-subpaths.md
+@@ -20,14 +20,14 @@
+ ## The flat semantic subpaths
+ 
+ Each published component or composable family ships through a flat subpath such
+-as `@mkbabb/glass-ui/dock`, `/aurora`, or `/sidebar`. The build emits one
++as `@mkbabb/glass-ui/dock`, `/aurora`, or `/keyboard`. The build emits one
+ independently tree-shakable `dist/<name>.js` entry per family. Entries resolve
+ straight to owner barrels; there is no `src/subpaths/` mirror layer or root
+ pass-through layer.
+ 
+-CSS consumers use `@mkbabb/glass-ui/styles` or
+-`@mkbabb/glass-ui/styles.css`; fonts use
+-`@mkbabb/glass-ui/styles/fonts`. The retired critical/deferred CSS split is not
++CSS uses `@mkbabb/glass-ui/styles`, the foundation, and
++`@mkbabb/glass-ui/styles/<part>` where a part's script does not bring its sheet; fonts
++use `@mkbabb/glass-ui/styles/fonts`. The retired critical/deferred CSS split is not
+ part of the public surface.
+ 
+ Each JavaScript export carries `{ types, import }` conditions (plus `default`

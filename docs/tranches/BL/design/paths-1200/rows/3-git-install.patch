@@ -1,0 +1,12 @@
+diff --git a/package.json b/package.json
+index 0466195..8e625e7 100644
+--- a/package.json
++++ b/package.json
+@@ -519,7 +519,6 @@
+         "iter-check": "vue-tsc --noEmit --project tsconfig.src.json",
+         "iter-test": "vitest run --reporter=verbose",
+         "iter-test-watch": "vitest --watch",
+-        "prepare": "npm run build",
+         "prepublishOnly": "npm run typecheck && npm run build && npm test",
+         "payload": "node scripts/payload.mjs",
+         "release": "bash scripts/release.sh",

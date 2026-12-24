@@ -1,0 +1,89 @@
+{
+ "at": "Thu Dec 24 2026 12:30:14 GMT-0500 (Eastern Standard Time)",
+ "rows": [
+  {
+   "f": "src/styles.css",
+   "line": 11,
+   "old": "@import \"../node_modules/@mkbabb/glass-ui/dist/components/button/styles.css\";",
+   "to": null,
+   "why": "the Button's script brings it"
+  },
+  {
+   "f": "src/styles.css",
+   "line": 12,
+   "old": "@import \"../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/index.css\";",
+   "to": null,
+   "why": "the dock's script brings it"
+  },
+  {
+   "f": "src/styles.css",
+   "line": 13,
+   "old": "@import \"../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/controls.css\";",
+   "to": null,
+   "why": "the same"
+  },
+  {
+   "f": "src/styles.css",
+   "line": 1447,
+   "old": "var(--card-fill)",
+   "to": "var(--leaf-fill)",
+   "why": "glass's Card declares --card-fill on itself, and its script now brings that sheet"
+  },
+  {
+   "f": "src/styles.css",
+   "line": 2160,
+   "old": "var(--card-fill)",
+   "to": "var(--leaf-fill)",
+   "why": "glass's Card declares --card-fill on itself, and its script now brings that sheet"
+  },
+  {
+   "f": "src/tokens.css",
+   "line": 23,
+   "old": "--card-fill: color-mix",
+   "to": "--leaf-fill: color-mix",
+   "why": "glass's Card declares --card-fill on itself, and its script now brings that sheet"
+  },
+  {
+   "f": "src/parts/pictures.css",
+   "line": 25,
+   "old": "var(--card-fill)",
+   "to": "var(--leaf-fill)",
+   "why": "glass's Card declares --card-fill on itself, and its script now brings that sheet"
+  },
+  {
+   "f": "admin/style.css",
+   "line": 4,
+   "old": "@import \"tw-animate-css\";",
+   "to": null,
+   "why": "glass uses none of it, and neither does the site"
+  },
+  {
+   "f": "admin/style.css",
+   "line": 7,
+   "old": "@source \"../node_modules/@mkbabb/glass-ui/dist\";",
+   "to": null,
+   "why": "glass's sheets carry their own utilities"
+  },
+  {
+   "f": "admin/style.css",
+   "line": 16,
+   "old": "../node_modules/@mkbabb/glass-ui/dist/fonts/",
+   "to": "@mkbabb/glass-ui/fonts/",
+   "why": "the export, not the dist path"
+  },
+  {
+   "f": "admin/style.css",
+   "line": 24,
+   "old": "../node_modules/@mkbabb/glass-ui/dist/fonts/",
+   "to": "@mkbabb/glass-ui/fonts/",
+   "why": "the export, not the dist path"
+  },
+  {
+   "f": "admin/style.css",
+   "line": 32,
+   "old": "../node_modules/@mkbabb/glass-ui/dist/fonts/",
+   "to": "@mkbabb/glass-ui/fonts/",
+   "why": "the export, not the dist path"
+  }
+ ]
+}
