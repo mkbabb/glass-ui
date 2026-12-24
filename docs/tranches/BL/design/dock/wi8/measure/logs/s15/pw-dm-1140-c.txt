@@ -1,0 +1,211 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 8 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill (996ms)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre (1.3s)
+  ✘  3 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag (902ms)
+  ✘  4 [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag (904ms)
+  ✘  5 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) (3.9s)
+  ✘  6 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) (4.0s)
+  ✘  7 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) (3.9s)
+  ✘  8 [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set (440ms)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill 
+
+    Error: min ({"id":"min","thumb":{"l":24,"r":44,"t":12,"b":32,"w":20,"h":20},"range":{"l":-228.25,"r":43.75,"t":12,"b":32,"w":272,"h":20},"track":{"l":24,"r":296,"t":12,"b":32,"w":272,"h":20},"opacity":1,"visibility":"visible","paint":"rgba(0, 0, 0, 0)"}): thumb painted
+
+    expect(received).not.toMatch(expected)
+
+    Expected pattern: not /rgba\(0, 0, 0, 0\)|transparent/
+    Received string:      "rgba(0, 0, 0, 0)"
+
+      389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);
+      390 |         expect(row.visibility, `${cell}: thumb visible`).toBe("visible");
+    > 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\(0, 0, 0, 0\)|transparent/);
+          |                                                         ^
+      392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);
+      393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);
+      394 |         // Inscribed: inside the track on both axes, and inside the fill.
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:391:57
+
+    Error Context: test-results/s15-dm-1140-c/release-10-1-5-g3-the-Slid-64159-mid-and-max-inside-the-fill-chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre 
+
+    Error: the loupe mounts on the grasp ({"mounted":false,"p":0.25,"x":null,"fillW":null,"centre":73,"fillEnd":83})
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      497 |     });
+      498 |     await page.mouse.up();
+    > 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);
+          |                                                                                       ^
+      500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+      501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+      502 | });
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:499:87
+
+    Error Context: test-results/s15-dm-1140-c/release-10-1-5-c1-a-value--cea51-point-is-the-thumb-s-centre-chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+
+    Error: dark fill 186,183,171,255 is quiet
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 80
+    Received:    255
+
+      1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.
+      1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);
+    > 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);
+           |                                                          ^
+      1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);
+      1619 |         await page.mouse.move(2, 790);
+      1620 |         if (test.info().project.use.isMobile) return;
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58
+
+    Error Context: test-results/s15-dm-1140-c/release-10-1-5-critique-7--78b10-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+
+    Error: dark fill 186,183,171,255 is quiet
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 80
+    Received:    255
+
+      1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.
+      1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);
+    > 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);
+           |                                                          ^
+      1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);
+      1619 |         await page.mouse.move(2, 790);
+      1620 |         if (test.info().project.use.isMobile) return;
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58
+
+    Error Context: test-results/s15-dm-1140-c/release-10-1-5-m3-O-167-th-dacfe-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md
+
+  5) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: test-results/s15-dm-1140-c/release-11-0-2-slider-·-a--f3c43-ts-fill-at-0-50-and-100-sm--chromium-headless-new/error-context.md
+
+  6) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: test-results/s15-dm-1140-c/release-11-0-2-slider-·-a--2df42-ts-fill-at-0-50-and-100-md--chromium-headless-new/error-context.md
+
+  7) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: test-results/s15-dm-1140-c/release-11-0-2-slider-·-a--a87ef-ts-fill-at-0-50-and-100-lg--chromium-headless-new/error-context.md
+
+  8) [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rgb(28, 25, 23)"
+    Received: "rgba(0, 0, 0, 0)"
+
+      270 |     });
+      271 |     info.annotations.push({ type: "slider", description: JSON.stringify(r) });
+    > 272 |     expect(r.unset).toBe(r.ink);
+          |                     ^
+      273 |     expect(r.set).toBe("rgb(200, 30, 60)");
+      274 | });
+      275 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:272:21
+
+    Error Context: test-results/s15-dm-1140-c/release-11-0-2-slider-·-th-572e8----slider-thumb-bg-when-set-chromium-headless-new/error-context.md
+
+  8 failed
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:361:1 › g3 the Slider thumb is visible and one size at min, mid and max, inside the fill 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:438:1 › c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › critique 7, coarse phone › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+    [chromium-headless-new] › tests-visual/release-10-1-5.spec.ts:1601:5 › m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag 
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) 
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) 
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) 
+    [chromium-headless-new] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set 
