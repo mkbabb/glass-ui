@@ -144,6 +144,11 @@
         gap: 0.375rem;
     }
 
+    /* The page's muted ink reads 4.36:1 on this wash; the next rung clears 4.5. */
+    .metric[data-posture="cell"] :is(.metric__label, .metric__context) {
+        color: var(--muted-foreground-strong);
+    }
+
     /* ── The two layout composers — placement only, zero visual authority ──────── */
     .metric-stack {
         container: metric-stack / inline-size;

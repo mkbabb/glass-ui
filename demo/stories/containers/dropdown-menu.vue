@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { ref } from "vue";
+import { ConfigProvider } from "reka-ui";
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StoryStage from "../../chassis/stage/StoryStage.vue";
 import StoryVariants from "../../chassis/variants/StoryVariants.vue";
@@ -37,7 +38,10 @@ const snippet = `<DropdownMenu>
     <StoryPage>
         <template #stage>
             <StoryStage size="tall">
-                <MenuStage :mode="mode" open-on-load />
+                <!-- Drawn inside the page's `<main>`, since it is open before anyone asks. -->
+                <ConfigProvider teleport-to="#demo-main">
+                    <MenuStage :mode="mode" open-on-load />
+                </ConfigProvider>
             </StoryStage>
         </template>
 

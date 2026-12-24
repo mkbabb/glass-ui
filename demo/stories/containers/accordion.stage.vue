@@ -41,6 +41,7 @@ const FAQ = [
 
 <template>
     <div class="accordion-stage">
+        <h2 class="sr-only">Questions</h2>
         <StageSwap :swap-key="mode" class="accordion-stage-swap">
             <Accordion v-if="mode === 'single'" type="single" collapsible default-value="ship">
                 <AccordionItem v-for="item in FAQ" :key="item.id" :value="item.id">

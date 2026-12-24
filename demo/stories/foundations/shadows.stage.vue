@@ -13,7 +13,7 @@ const LEVELS = [
     <div class="shadows-stage">
         <Card v-for="l in LEVELS" :key="l.tier" :tier="l.tier" size="sm" class="shadows-card">
             <CardHeader>
-                <CardTitle as="h3">{{ l.title }}</CardTitle>
+                <CardTitle as="h2">{{ l.title }}</CardTitle>
             </CardHeader>
         </Card>
     </div>

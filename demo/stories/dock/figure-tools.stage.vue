@@ -31,7 +31,7 @@ const points = (values: readonly number[]): string => {
     <div class="figures">
         <Card v-for="f in FIGURES" :key="f" size="sm" class="figure">
             <div class="figure-head">
-                <CardTitle as="h3" class="figure-title text-body">{{ f }}</CardTitle>
+                <CardTitle as="h2" class="figure-title text-body">{{ f }}</CardTitle>
                 <div class="figure-dock">
                     <GlassDock
                         collapse="closed"

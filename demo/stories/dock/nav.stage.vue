@@ -95,7 +95,7 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
                         aria-label="Site"
                     >
                         <DropdownMenu v-if="narrow">
-                            <DockTrigger for="dropdown" aria-label="Pages">
+                            <DockTrigger for="dropdown" :aria-label="`Pages: ${label(page)}`">
                                 <span class="text-small">{{ label(page) }}</span>
                                 <ChevronDown class="h-3 w-3" aria-hidden="true" />
                             </DockTrigger>

@@ -53,7 +53,7 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
                         <Circle class="size-5" aria-hidden="true" />
                         <span>Cell</span>
                     </Chip>
-                    <Chip shape="icon" aria-label="Icon">
+                    <Chip shape="icon" role="img" aria-label="Icon">
                         <Sparkles class="size-4" aria-hidden="true" />
                     </Chip>
                 </StoryVariantRow>
