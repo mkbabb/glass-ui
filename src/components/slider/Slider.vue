@@ -45,6 +45,7 @@ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
 import { frameStep } from "../../composables/motion/spring/exitClock";
 import { useOptionalDockContext } from "../dock/composables/dockContext";
 import { useDockHold } from "../dock/composables/useDockHold";
+import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
 import { resolveValueMarks } from "../_shared/field/valueDomain";
 import { deepActive } from "../_shared/focus";
 import { useHoldToken } from "../_shared/overlay";
@@ -117,6 +118,12 @@ const grabbed = ref(false);
 const own = ref<number[]>([
     ...(props.modelValue ?? props.defaultValue ?? [props.min ?? 0]),
 ]);
+// What a reset gives back: the value the site last wrote, never an echo of the hand's.
+const { given, change } = useGivenValue<number[] | undefined>(
+    () => (props.modelValue ? [...props.modelValue] : undefined),
+    (a, b) => a?.join() === b?.join(),
+);
+const first = [...own.value];
 watch(
     () => props.modelValue,
     (next) => {
@@ -128,9 +135,9 @@ watch(
     { deep: true },
 );
 
-const stream = useFrameCoalesce<number[]>((value) =>
-    emits("update:modelValue", value),
-);
+const send = (value: number[]): void =>
+    change(value, () => emits("update:modelValue", value));
+const stream = useFrameCoalesce<number[]>(send);
 
 /** Outside a grab, return `own` to the model the consumer holds once the render that
     carries it has run (the value just delivered, a declined step, or a clock's write). */
@@ -147,9 +154,27 @@ function onRekaUpdate(next: number[] | undefined): void {
         stream.push(next);
         return;
     }
-    emits("update:modelValue", next);
+    send(next);
     followModel();
 }
+
+/* The form's own word: its reset, and a disabled `<fieldset>` round the slider, which the
+   platform does not apply to a part built from spans. */
+const fieldsetDisabled = useFieldsetDisabled(getRootEl);
+const isDisabled = computed(() => props.disabled || fieldsetDisabled.value);
+useFormParticipation<number[]>({
+    host: getRootEl,
+    name: () => props.name,
+    value: () => own.value,
+    initial: () => [...(props.defaultValue ?? given() ?? first)],
+    reset: (value) => {
+        // It glides, as any value set from outside the hand does.
+        if (value.join() !== own.value.join()) paceWrite();
+        own.value = value;
+        emits("update:modelValue", value);
+        followModel();
+    },
+});
 
 function onRekaCommit(value: number[]): void {
     stream.flush();
@@ -162,7 +187,7 @@ function onRekaCommit(value: number[]): void {
 let grabbedBy: number | null = null;
 
 function onGrab(event: PointerEvent): void {
-    if (props.disabled || event.button !== 0 || grabbed.value) return;
+    if (isDisabled.value || event.button !== 0 || grabbed.value) return;
     // The hand's value lands under the finger, whatever a write from outside left gliding.
     pace.value = null;
     grabbed.value = true;
@@ -291,10 +316,10 @@ function onPress(event: PointerEvent): void {
     stopped.delete(event.pointerId);
     leftToPage = false;
     const finger = event.pointerType === "touch" || event.pointerType === "pen";
-    if (replaying || !finger || props.disabled || !event.isTrusted) {
+    if (replaying || !finger || isDisabled.value || !event.isTrusted) {
         // A press that reached the root under a floating thumb is that thumb's, so the
         // thumb is grabbed where it is.
-        const thumb = replaying || props.disabled ? null : nearestThumb(event);
+        const thumb = replaying || isDisabled.value ? null : nearestThumb(event);
         if (thumb && !(event.target as Element).closest(".slider-thumb")) {
             event.stopImmediatePropagation();
             event.preventDefault();
@@ -642,7 +667,7 @@ onBeforeUnmount(() => {
 
 // A disabled slider takes no hold: a press on it changes nothing it shows or reports.
 const { isHeld } = useDockHold(getRootEl, {
-    enabled: () => !props.disabled && intent === null && !leftToPage,
+    enabled: () => !isDisabled.value && intent === null && !leftToPage,
 });
 
 /* THE EXPANDED VIEW (styles.css). While the slider is in use, its body (the track and the
@@ -700,7 +725,7 @@ let fingerId: number | null = null;
 const inUse = computed(
     () =>
         expandOn.value &&
-        !props.disabled &&
+        !isDisabled.value &&
         (isHeld.value || fingerDown.value || focusKey.value || hovered.value),
 );
 const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
@@ -1401,7 +1426,7 @@ function onFocusIn(event: FocusEvent): void {
 
 function onKeyDownCapture(event: KeyboardEvent): void {
     if (STEP_KEYS.has(event.key)) {
-        if (!props.disabled) markTravel();
+        if (!isDisabled.value) markTravel();
         focusKey.value = true;
     }
     const thumb = pressFocused;
@@ -1516,7 +1541,7 @@ watch(
 
 function onTravelPress(event: PointerEvent): void {
     travelPressed = true;
-    if (event.button > 0 || props.disabled) return;
+    if (event.button > 0 || isDisabled.value) return;
     if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
     markTravel();
 }
@@ -1744,6 +1769,7 @@ try {
         :data-touch="touched || undefined"
         :style="hostStyle"
         v-bind="forwarded"
+        :disabled="isDisabled"
         :model-value="own"
         @update:model-value="onRekaUpdate"
         @value-commit="onRekaCommit"

@@ -13,6 +13,7 @@ defineOptions({ name: "LabeledSwitch" });
  * `modelValue?: boolean`. */
 const props = withDefaults(defineProps<LabeledSwitchProps>(), {
     modelValue: undefined,
+    defaultValue: undefined,
 });
 const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
 

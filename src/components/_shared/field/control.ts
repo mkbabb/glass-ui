@@ -1,4 +1,4 @@
-import { computed, type AriaAttributes } from "vue";
+import { computed, type AriaAttributes, type Ref } from "vue";
 
 export type FieldControlState = "default" | "invalid" | "readonly" | "disabled";
 
@@ -25,15 +25,17 @@ function resolveFieldControlState(
 export function useFieldControlState(
     props: { disabled?: boolean; invalid?: boolean; readonly?: boolean },
     attrs: Record<string, unknown>,
+    /** What the form says of the field (`participation.ts`). */
+    form: { disabled?: Readonly<Ref<boolean>>; invalid?: Readonly<Ref<boolean>> } = {},
 ) {
     const ariaInvalid = computed<AriaAttributes["aria-invalid"]>(() =>
-        props.invalid
+        props.invalid || form.invalid?.value
             ? "true"
             : (attrs["aria-invalid"] as AriaAttributes["aria-invalid"]),
     );
     const state = computed(() =>
         resolveFieldControlState(
-            Boolean(props.disabled),
+            Boolean(props.disabled) || form.disabled?.value === true,
             Boolean(props.readonly),
             isAriaInvalid(ariaInvalid.value),
         ),

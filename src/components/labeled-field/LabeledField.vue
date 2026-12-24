@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { computed, useId } from "vue";
+import { computed, ref, useId } from "vue";
+import { useFieldsetDisabled } from "../_shared/field/participation";
 import { Label } from "../label";
 import type { LabeledFieldProps, LabeledFieldSlotProps } from "./types";
 
@@ -28,22 +29,27 @@ const describedBy = computed(() => [
     errorMessageId.value,
 ].filter(Boolean).join(" ") || undefined);
 const required = computed(() => props.requirement === "required");
+// A disabled `<fieldset>` dims the label with the control it names.
+const rootRef = ref<HTMLElement | null>(null);
+const fieldsetDisabled = useFieldsetDisabled(() => rootRef.value);
+const off = computed(() => props.disabled || fieldsetDisabled.value);
 </script>
 
 <template>
     <div
+        ref="rootRef"
         class="labeled-field"
         data-slot="labeled-field"
         :data-layout="layout"
         :data-invalid="invalid || undefined"
-        :data-disabled="disabled || undefined"
+        :data-disabled="off || undefined"
     >
         <div class="labeled-field-copy">
             <Label
                 :id="labelId"
                 :for="controlLabelable ? controlId : undefined"
                 :requirement="requirement"
-                :disabled="disabled"
+                :disabled="off"
             >
                 {{ label }}
             </Label>
@@ -58,7 +64,7 @@ const required = computed(() => props.requirement === "required");
                 :described-by="describedBy"
                 :error-id="errorMessageId"
                 :invalid="invalid"
-                :disabled="disabled"
+                :disabled="off"
                 :required="required"
             />
             <p

@@ -20,7 +20,9 @@ export interface SelectEmits {
 </script>
 
 <script setup lang="ts">
+import { computed, watch } from "vue";
 import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
+import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import { isSelectionValue } from "../_shared/selection";
 import { provideSelectOpenInput } from "./openInput";
 
@@ -28,14 +30,35 @@ defineOptions({ name: "Select", inheritAttrs: false });
 
 const props = defineProps<SelectProps>();
 const emit = defineEmits<SelectEmits>();
-const forwarded = useForwardProps(props);
-provideSelectOpenInput();
+const delegatedProps = computed(() => {
+    const {
+        modelValue: _modelValue,
+        defaultValue: _defaultValue,
+        disabled: _disabled,
+        ...delegated
+    } = props;
+    return delegated;
+});
+const forwarded = useForwardProps(delegatedProps);
+const field = provideSelectOpenInput();
+
+const host = () => field.trigger.value;
+const { value: chosen, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));
+const fieldsetDisabled = useFieldsetDisabled(host);
+const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
+    host,
+    name: () => props.name,
+    value: () => chosen.value,
+    initial,
+    reset: (next) => set(next as SelectionValue),
+});
+watch(invalid, (next) => (field.invalid.value = next));
 
 function updateModelValue(value: unknown): void {
     if (!isSelectionValue(value)) {
         throw new TypeError("[glass-ui] Select received a non-scalar value.");
     }
-    emit("update:modelValue", value);
+    set(value);
 }
 </script>
 
@@ -43,6 +66,8 @@ function updateModelValue(value: unknown): void {
     <RekaSelectRoot
         data-slot="select"
         v-bind="forwarded"
+        :model-value="chosen"
+        :disabled="props.disabled || fieldsetDisabled"
         @update:model-value="updateModelValue"
         @update:open="emit('update:open', $event)"
     >

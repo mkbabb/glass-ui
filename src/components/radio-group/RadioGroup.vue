@@ -23,10 +23,11 @@ export interface RadioGroupEmits {
 </script>
 
 <script setup lang="ts">
-import { computed } from "vue";
+import { computed, ref } from "vue";
 import { RadioGroupRoot, useForwardProps } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { controlStateAttrs } from "../_shared/control";
+import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 
 const props = withDefaults(defineProps<RadioGroupProps>(), {
     orientation: "vertical",
@@ -34,10 +35,32 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
 const emit = defineEmits<RadioGroupEmits>();
 
 const delegatedProps = computed(() => {
-    const { class: _class, invalid: _invalid, ...delegated } = props;
+    const {
+        class: _class,
+        invalid: _invalid,
+        modelValue: _modelValue,
+        defaultValue: _defaultValue,
+        disabled: _disabled,
+        ...delegated
+    } = props;
     return delegated;
 });
 const forwarded = useForwardProps(delegatedProps);
+
+const rootRef = ref();
+const host = () => partElement(rootRef.value);
+const { value, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));
+const fieldsetDisabled = useFieldsetDisabled(host);
+const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
+    host,
+    name: () => props.name,
+    value: () => value.value,
+    initial,
+    reset: (next) => set(next as SelectionValue),
+    focus: () =>
+        host()?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]') ??
+        host()?.querySelector<HTMLElement>('[role="radio"]:not(:disabled)'),
+});
 
 /* THE RUNTIME THROW IS GONE (ADJ-5). It re-policed at RUNTIME a contract the TYPE
  * surface already closes — `RadioGroupItemProps.value: SelectionValue` is the only
@@ -63,15 +86,18 @@ const forwarded = useForwardProps(delegatedProps);
  * defect table called it: it is the library's ONE grammar for the
  * `SelectionValue`-over-`AcceptableValue` seam, live at `select/Select.vue` — and
  * minting a third answer here is the very defect (D13) this lane exists to close. */
-function updateModelValue(value: unknown): void {
-    emit("update:modelValue", value as SelectionValue);
+function updateModelValue(next: unknown): void {
+    set(next as SelectionValue);
 }
 </script>
 
 <template>
     <RadioGroupRoot
         data-slot="radio-group"
-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
+        ref="rootRef"
+        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
+        :model-value="value"
+        :disabled="props.disabled || fieldsetDisabled"
         :class="cn('radio-group', props.class)"
         @update:model-value="updateModelValue"
     >

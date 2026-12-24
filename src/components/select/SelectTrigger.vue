@@ -8,13 +8,14 @@ export interface SelectTriggerProps {
 </script>
 
 <script setup lang="ts">
-import { computed, useAttrs } from "vue";
+import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
 import {
     injectSelectRootContext,
     SelectIcon as RekaSelectIcon,
     SelectTrigger as RekaSelectTrigger,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
+import { partElement } from "../_shared/field/participation";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { injectSelectOpenInput } from "./openInput";
@@ -33,8 +34,11 @@ const openInput = injectSelectOpenInput();
 const selectRoot = injectSelectRootContext(null);
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
-    return forwarded;
+    return openInput?.invalid.value ? { ...forwarded, "aria-invalid": "true" } : forwarded;
 });
+const triggerRef = ref();
+onMounted(() => openInput && (openInput.trigger.value = partElement(triggerRef.value)));
+onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
 </script>
 
 <template>
@@ -53,6 +57,7 @@ const forwardedAttrs = computed(() => {
        without it a trigger a host sets lower (a compact `h-8`) painted under the touch
        target on a phone. -->
     <RekaSelectTrigger
+        ref="triggerRef"
         data-slot="select-trigger"
         data-control-target
         v-bind="forwardedAttrs"

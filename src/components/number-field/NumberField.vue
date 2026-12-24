@@ -1,9 +1,10 @@
 <script setup lang="ts">
-import { NumberFieldRoot, useForwardPropsEmits } from "reka-ui";
-import { computed, type HTMLAttributes, provide, useAttrs } from "vue";
+import { NumberFieldRoot, useForwardProps } from "reka-ui";
+import { computed, type HTMLAttributes, provide, ref, useAttrs } from "vue";
 import { cn } from "../_shared/class-names";
 import type { ControlSize } from "../_shared/control";
 import { useFieldControlState } from "../_shared/field/control";
+import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
 import { numberFieldContextKey } from "./context";
 
@@ -34,10 +35,31 @@ const attrs = useAttrs();
 defineOptions({ inheritAttrs: false });
 
 const delegatedProps = computed(() => {
-    const { class: _, invalid: __, size: ___, ...delegated } = props;
+    const {
+        class: _,
+        invalid: __,
+        size: ___,
+        modelValue: ____,
+        defaultValue: _____,
+        disabled: ______,
+        ...delegated
+    } = props;
     return delegated;
 });
-const { ariaInvalid, forwardedAttrs } = useFieldControlState(props, attrs);
+
+const rootRef = ref();
+const host = () => partElement(rootRef.value);
+const { value: held, set, initial } = useFieldValue<number>(props, (next) => emits("update:modelValue", next));
+const fieldsetDisabled = useFieldsetDisabled(host);
+const { invalid } = useFormParticipation<number | null | undefined>({
+    host,
+    name: () => props.name,
+    value: () => held.value,
+    initial,
+    reset: (next) => set(next as number),
+    focus: () => host()?.querySelector<HTMLElement>('[role="spinbutton"]'),
+});
+const { ariaInvalid, forwardedAttrs } = useFieldControlState(props, attrs, { invalid });
 const required = computed(() => props.required === true);
 const size = computed(() => props.size);
 
@@ -48,15 +70,19 @@ const size = computed(() => props.size);
 // stops on. The root keeps only the forwarded attrs a caller aimed at it.
 provide(numberFieldContextKey, { ariaInvalid, required, size });
 
-const forwarded = useForwardPropsEmits(delegatedProps, emits);
+const forwarded = useForwardProps(delegatedProps);
 const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }));
 </script>
 
 <template>
     <NumberFieldRoot
         data-slot="number-field"
+        ref="rootRef"
         v-bind="bindings"
+        :model-value="held"
+        :disabled="props.disabled || fieldsetDisabled"
         :class="cn('number-field', props.class)"
+        @update:model-value="set"
     >
         <slot />
     </NumberFieldRoot>

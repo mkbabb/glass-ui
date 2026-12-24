@@ -1,8 +1,9 @@
 <script setup lang="ts">
-import { computed, type HTMLAttributes } from "vue";
-import { SwitchRoot, SwitchThumb, useForwardPropsEmits } from "reka-ui";
+import { computed, ref, type HTMLAttributes } from "vue";
+import { SwitchRoot, SwitchThumb, useForwardProps } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { type ControlProps, controlStateAttrs } from "../_shared/control";
+import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
 import type { SelectionValue } from "../_shared/selection";
 
@@ -14,7 +15,10 @@ export interface SwitchProps extends PrimitiveProps, FormFieldProps, ControlProp
     class?: HTMLAttributes["class"];
 }
 
-const props = defineProps<SwitchProps>();
+const props = withDefaults(defineProps<SwitchProps>(), {
+    modelValue: undefined,
+    defaultValue: undefined,
+});
 const emit = defineEmits<{
     "update:modelValue": [value: boolean];
 }>();
@@ -27,10 +31,30 @@ const emit = defineEmits<{
  * way. `String(2)` and `2` submit identically; the public surface simply stops
  * pretending only one of them is allowed. */
 const delegatedProps = computed(() => {
-    const { class: _class, invalid: _invalid, value, ...delegated } = props;
+    const {
+        class: _class,
+        invalid: _invalid,
+        modelValue: _modelValue,
+        defaultValue: _defaultValue,
+        disabled: _disabled,
+        value,
+        ...delegated
+    } = props;
     return { ...delegated, value: value === undefined ? undefined : String(value) };
 });
-const forwarded = useForwardPropsEmits(delegatedProps, emit);
+const forwarded = useForwardProps(delegatedProps);
+
+const rootRef = ref();
+const host = () => partElement(rootRef.value);
+const { value: checked, set, initial } = useFieldValue<boolean>(props, (next) => emit("update:modelValue", next));
+const fieldsetDisabled = useFieldsetDisabled(host);
+const { invalid } = useFormParticipation<boolean>({
+    host,
+    name: () => props.name,
+    value: () => checked.value ?? false,
+    initial: () => initial() ?? false,
+    reset: set,
+});
 </script>
 
 <template>
@@ -42,8 +66,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
          was; the refuted "fix" to 48 × 24 / pad 2 is what would have broken it. -->
     <SwitchRoot
         data-slot="switch"
-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
+        ref="rootRef"
+        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
+        :model-value="checked"
+        :disabled="props.disabled || fieldsetDisabled"
         :class="cn('switch control-bit tap-squish', props.class)"
+        @update:model-value="set($event as boolean)"
     >
         <span class="control-bit__face" aria-hidden="true">
             <!-- The thumb IS the switch's mark and keeps its own translate channel;
