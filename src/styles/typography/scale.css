@@ -160,14 +160,14 @@
        The three emphatic registers each hard-coded their font-weight literal, so a
        consumer tuning the bold-letterform character (a lighter title, a heavier
        display) had to fork every @utility. These name the weight the way the size
-       ladder names --type-*: the semantic.css utilities read them; the literals are
-       byte-identical defaults (display 600, heading/title 700). The public
+       ladder names --type-*: the semantic.css utilities read them. All three rest at
+       regular: a title is told from its text by its size. The public
        --font-display-weight knob feeds the canonical internal display register so a
        consumer override reaches every display utility without a utility fork. */
-    --font-display-weight: 600;
+    --font-display-weight: 400;
     --type-weight-display: var(--font-display-weight);
-    --type-weight-heading: 700;
-    --type-weight-title: 700;
+    --type-weight-heading: 400;
+    --type-weight-title: 400;
 
     /* Line heights & letter spacing live at tokens.css §0 as the canonical
        --type-leading-* / --type-tracking-* rungs. theme.css bridges them

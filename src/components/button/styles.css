@@ -4,8 +4,7 @@
    ONE OWNER PER CHANNEL, KEYED ON ONE ATTRIBUTE. This file declares no
    `backdrop-filter` and no bare `--glass-capsule-fill`: the material is
    `.glass-capsule`'s, and every rule here re-points a RUNG the register already
-   reads. `[data-emphasis]` owns the plate (which rung, how thick, how heavy the
-   label); `[data-tone]` owns the HUE and nothing else; `[data-size]` owns the box.
+   reads. `[data-emphasis]` owns the plate (which rung, how thick); `[data-tone]` owns the HUE and nothing else; `[data-size]` owns the box.
    A cell is the product of the three and no rule keys on two of them at once —
    which is how the HEAD form ended up with a primary-destructive and a
    secondary-destructive that were pixel-identical modulo one font-weight.
@@ -190,7 +189,6 @@
        the token table still proves it holds. */
     .button[data-emphasis="primary"] {
         --glass-depth: var(--glass-depth-content);
-        font-weight: 600;
     }
 
     .button[data-emphasis="secondary"] {

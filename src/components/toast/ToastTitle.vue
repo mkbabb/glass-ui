@@ -11,7 +11,7 @@ const props = defineProps<ToastTitleProps>();
 </script>
 
 <template>
-    <RekaToastTitle :class="cn('text-small font-semibold', props.class)">
+    <RekaToastTitle :class="cn('text-body', props.class)">
         <slot />
     </RekaToastTitle>
 </template>

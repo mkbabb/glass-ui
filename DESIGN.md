@@ -795,7 +795,7 @@ The matching `.text-display-mega`, `.text-display-hero`,
 `.text-display-audacious` utilities mirror the `.text-display-5`
 shape: `font-family: var(--font-display)` (Plus Jakarta Sans
 through the `--font-stack-display` bridge), `font-weight:
-var(--type-weight-display)` (`--font-display-weight`, 600),
+var(--type-weight-display)` (`--font-display-weight`, 400),
 `font-optical-sizing: auto`, no `font-variation-settings`
 (`src/styles/typography/semantic.css:37-46`). A consumer that
 rebrands `--font-display` in its `@theme` gets its stack at the
@@ -845,7 +845,7 @@ the tokens but want a smaller ceiling can reset them locally:
 | `--font-serif`          | ~~Computer Modern Serif → Georgia fallback~~ `var(--font-stack-text)`, Plus Jakarta Sans (`theme/bridges.css:88`); math is `--font-serif-math`, `serif` (`theme/literals.css:118`) | ~~Body, prose, headings, math~~ [2026-09-22 · O-23/O-32 R2 — 0 `var(--font-serif)` readers in `src/` at HEAD; body, prose and headings read `--font-text`, math is the Tailwind-minted `font-serif-math` utility over `--font-serif-math` (`theme/literals.css:118`).] |
 | `--font-sans`           | ~~`var(--font-brand-sans)`~~ `var(--font-stack-sans)` → `var(--font-stack-text)` (`theme/bridges.css:89`; `tokens/scheme-motion.css:51`) | System sans fallback (rarely direct)                |
 | `--font-mono`           | ~~Fira Code → Fira Mono → monospace~~ `"Fira Code", "Fira Code Fallback", "Fira Mono", monospace` (`tokens/scheme-motion.css:52`) | Code, monospace, admin labels                       |
-| `--font-display-weight` | ~~400~~ 600 (`typography/scale.css:165`; `--type-weight-display` reads it at :166) | Display utility weight default                      |
+| `--font-display-weight` | 400 (`typography/scale.css:165`; `--type-weight-display` reads it at :166) | Display utility weight default                      |
 
 ```css
 /* theme/bridges.css:86-90 — @theme inline */
@@ -865,7 +865,7 @@ the tokens but want a smaller ceiling can reset them locally:
 --font-serif-math: serif;
 
 /* typography/scale.css:165 */
---font-display-weight: 600;
+--font-display-weight: 400;
 ```
 
 Override these through the bridges' own seam: re-declare `--font-display` /
@@ -899,18 +899,18 @@ its size is `--dock-label-size` when set, else `--dock-control-size` (fallback
 
 | Class                     | Font                  | Size                                             | Weight                           | Line                       | Tracking                         | Other                                                    |
 | ------------------------- | --------------------- | ------------------------------------------------ | -------------------------------- | -------------------------- | -------------------------------- | -------------------------------------------------------- |
-| `.text-display-audacious` | display (`:37`)       | `--type-display-audacious`                       | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-audacious` | display (`:37`)       | `--type-display-audacious`                       | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
 | `.text-hero`              | display (`:55`)       | `--text-hero-size` → `--type-display-audacious` | 300                              | `--text-hero-leading` → 0.84 | `--text-hero-tracking` → −0.03em | `ss01`/`tnum`/`lnum`, tabular lining nums, `inline-block`, `nowrap` |
-| `.text-display-hero`      | display (`:73`)       | `--type-display-hero`                            | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display-mega`      | display (`:83`)       | `--type-display-mega`                            | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display-5`         | display (`:93`)       | `--type-display-5`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display-4`         | display (`:103`)      | `--type-display-4`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display-3`         | display (`:113`)      | `--type-display-3`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display-2`         | display (`:123`)      | `--type-display-2`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-display`           | display (`:133`)      | `--type-display-1`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
-| `.text-title`             | text (`:146`)         | `--type-title`                                   | `--type-weight-title` (700)      | `--type-leading-heading` (1.2) | `--type-tracking-tight` (−0.025em) | `text-wrap: balance`                                     |
-| `.text-heading`           | text (`:155`)         | `--type-heading`                                 | `--type-weight-heading` (700)    | `--type-leading-heading` (1.2) | —                                | `text-wrap: balance`                                     |
-| `.text-subheading`        | text (`:163`)         | `--type-subheading`                              | 600                              | `--type-leading-body` (1.5) | —                                | `text-wrap: balance`                                     |
+| `.text-display-hero`      | display (`:73`)       | `--type-display-hero`                            | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-mega`      | display (`:83`)       | `--type-display-mega`                            | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-5`         | display (`:93`)       | `--type-display-5`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-4`         | display (`:103`)      | `--type-display-4`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-3`         | display (`:113`)      | `--type-display-3`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display-2`         | display (`:123`)      | `--type-display-2`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-display`           | display (`:133`)      | `--type-display-1`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+| `.text-title`             | text (`:146`)         | `--type-title`                                   | `--type-weight-title` (400)      | `--type-leading-heading` (1.2) | `--type-tracking-tight` (−0.025em) | `text-wrap: balance`                                     |
+| `.text-heading`           | text (`:155`)         | `--type-heading`                                 | `--type-weight-heading` (400)    | `--type-leading-heading` (1.2) | —                                | `text-wrap: balance`                                     |
+| `.text-subheading`        | text (`:163`)         | `--type-subheading`                              | 400                              | `--type-leading-body` (1.5) | —                                | `text-wrap: balance`                                     |
 | `.text-prose`             | text (`:199`)         | `--type-prose`                                   | 400                              | `--type-leading-prose` (1.618) | —                             | `text-wrap: pretty`                                      |
 | `.text-body`              | text (`:209`)         | `--type-body`                                    | 400                              | `--type-leading-body` (1.5) | —                                | `text-wrap: pretty`                                      |
 | `.text-small`             | text (`:217`)         | `--type-small`                                   | 400                              | `--type-leading-small` (1.4) | —                               | —                                                        |
@@ -981,7 +981,7 @@ changes intent paint; it does not mint a second variant or surface axis.
 
 ### `Badge` CVA component
 
-Pill primitive for inline metadata, status chips, and count indicators. CVA root composes `focus-ring inline-flex items-center rounded-full border font-semibold transition-colors`; the `variant` axis paints fill+border and the `size` axis governs typography + padding.
+Pill primitive for inline metadata, status chips, and count indicators. CVA root composes `focus-ring inline-flex items-center rounded-full border font-medium transition-colors`; the `variant` axis paints fill+border and the `size` axis governs typography + padding.
 
 ### Variants
 
@@ -1521,7 +1521,7 @@ Reusable sets in `transitions.css`. Each defines enter/leave-active + enter-from
 | `dropdown`     | Opacity + translateY + scale         | 300 ms `--spring-snappy` | 100 ms opacity-only      | Dropdown menus               |
 | `tab-fade`     | Opacity                              | 200 ms `--ease-standard` | 200 ms `--ease-standard` | Tab content swap             |
 | `pane-swap`    | Opacity + translateX (mode="out-in") | 300 ms `--spring-smooth` | 300 ms `--ease-out`      | Pane content swap            |
-| `metric-swap`  | Opacity + translateY + scale(0.95)   | 300 ms `--spring-smooth` | 200 ms `--ease-standard` | Metric value crossfade       |
+| `metric-swap`  | Opacity + translateY                 | 300 ms `--spring-smooth` | 200 ms `--ease-standard` | Metric value crossfade       |
 | `pane-slide`   | Opacity + max-height                 | 550 ms `--spring-gentle` | 550 ms `--ease-out`      | Collapsible panes            |
 | `pane-left`    | translateX(−110%) + rotate(−2°)      | 450 ms `--spring-snappy` | 300 ms `--ease-out`      | Left pane nav                |
 | `pane-right`   | translateX(110%) + rotate(2°)        | 450 ms `--spring-snappy` | 300 ms `--ease-out`      | Right pane nav               |

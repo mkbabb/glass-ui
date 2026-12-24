@@ -34,7 +34,7 @@ const forwardedAttrs = computed(() => {
         v-bind="forwardedAttrs"
         :class="
             cn(
-                'py-1 ps-7 pe-2 text-[length:var(--dropdown-text-secondary)] font-semibold',
+                'py-1 ps-7 pe-2 text-[length:var(--dropdown-text-secondary)] font-normal text-muted-foreground',
                 props.class,
             )
         "

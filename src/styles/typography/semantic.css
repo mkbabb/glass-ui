@@ -210,15 +210,13 @@
     font-family: var(--font-text);
     font-size: var(--type-subheading);
     line-height: var(--type-leading-body);
-    font-weight: 600;
+    font-weight: 400;
     text-wrap-style: balance;
 }
 
 /* Canonical dock control label register — text labels INSIDE
-   `.dock-tab-button` (Start, Next, Submit, …) that want an emphatic character
-   without `.text-heading`'s `font-weight: 700` (which reads as literal bold in
-   a dock pill). Weight 400 — Plus Jakarta reads heavier than its numeric weight
-   at pill size, so regular is the not-bold register.
+   `.dock-tab-button` (Start, Next, Submit, …). Weight 400: Plus Jakarta reads
+   heavier than its numeric weight at pill size.
 
    The label TRACKS the control height by ratio (the
    dock-oversize chronic close): the font is a PROPORTION of the
