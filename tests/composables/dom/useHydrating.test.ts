@@ -1,4 +1,4 @@
-import { createApp, createSSRApp, defineAsyncComponent, defineComponent, h, nextTick, ref, Suspense, type Component } from "vue";
+import { createApp, createSSRApp, defineAsyncComponent, defineComponent, h, nextTick, ref, Suspense, type Component, type VNode } from "vue";
 import { renderToString } from "vue/server-renderer";
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
@@ -93,6 +93,41 @@ describe("a component over a server's markup", () => {
             expect(said.filter((line) => /ydrat/.test(line))).toEqual([]);
             app.unmount();
         }
+    });
+
+    it("is false on the page for a part that comes back under an awaited setup", async () => {
+        const seen: boolean[] = [];
+        const on = ref(true);
+        const Part = defineComponent(() => (seen.push(useHydrating().value), () => h("i")));
+        const kept = h(Part);
+        const under = (child: () => VNode) =>
+            defineComponent({
+                async setup() {
+                    await Promise.resolve();
+                    return () => h("b", [on.value ? child() : null]);
+                },
+            });
+        const turn = async () => {
+            await vi.waitFor(() => expect(seen).toHaveLength(1));
+            for (on.value of [false, true]) await nextTick();
+        };
+        const Page = under(() => kept);
+        const app = createApp(() => h(Suspense, null, { default: () => h(Page) }));
+        app.mount(document.createElement("div"));
+        await turn();
+        app.unmount();
+        expect(seen).toEqual([false, false]);
+
+        const Served = under(() => h(Part));
+        const tree = { render: () => h("div", [h(Suspense, null, { default: () => h(Served) })]) };
+        const host = document.createElement("div");
+        host.innerHTML = await renderToString(createSSRApp(tree));
+        seen.length = 0;
+        const live = createSSRApp(tree);
+        live.mount(host);
+        await turn();
+        live.unmount();
+        expect(seen).toEqual([true, false]);
     });
 
     for (const [name, use] of [

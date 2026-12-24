@@ -11,7 +11,8 @@ const LIVE: Readonly<Ref<boolean>> = shallowRef(false);
 /**
  * Vue sets a vnode's `el` before setup when it hydrates, and so does a vnode kept from an
  * earlier mount, which Vue clones with its old `el`. Only a server's markup gives every
- * component above one too, up to the root or to the lazy part whose chunk came in.
+ * component above one too while none of them has mounted, up to the root, to the lazy part
+ * whose chunk came in, or to the component whose awaited setup did.
  */
 function overServerMarkup(instance: ComponentInternalInstance): boolean {
     let at = instance;
@@ -20,8 +21,10 @@ function overServerMarkup(instance: ComponentInternalInstance): boolean {
         // What `defineAsyncComponent` returns; it makes a new vnode at each render.
         if ("__asyncLoader" in (at.parent.type as object)) return true;
         at = at.parent;
-        // A component whose own setup was awaited hydrates after its parent has mounted.
-        if (at.vnode.el && (at as { asyncDep?: unknown }).asyncDep) return true;
+        // A component whose own setup was awaited hydrates after its parent has mounted. It
+        // keeps its `asyncDep` for good, so once it has mounted itself its later children are
+        // made on the page.
+        if (at.vnode.el && !at.isMounted && (at as { asyncDep?: unknown }).asyncDep) return true;
     }
     return false;
 }
