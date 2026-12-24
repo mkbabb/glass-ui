@@ -1,0 +1,3 @@
+fix(dock): the run's rest is read once nothing owns the run, however it was let go
+
+The rest a run holds through a resize was read a beat after its last scroll, and given up if a hand, a settle or a glide owned the run then. Only a glide's landing asked again, so a press held through that beat, or a wheel in a glide's tail that ended on a seat, left the run with no rest, and WebKit 2287 moved it by a seat in one frame when a seat near the start widened. The read now waits while the run is owned, one read for every way the ownership ends, and the landing's own is gone. Three cells read it: the press at 390 and 393, and the wheel at 390.

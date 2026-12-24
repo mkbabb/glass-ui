@@ -1,0 +1,141 @@
+
+Running 8 tests using 1 worker
+
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) (2.1s)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) (1.8s)
+  ✘  3 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) (2.4s)
+  ✓  4 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:845:1 › O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390) (3.9s)
+  ✘  5 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) (1.8s)
+  ✘  6 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) (1.8s)
+  ✘  7 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) (2.4s)
+  ✓  8 [coarse-touch] › tests-visual/release-10-1-2.spec.ts:845:1 › O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390) (4.0s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-75465-the-run-s-start-844-to-390--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-6b59a-s-the-run-s-end-844-to-390--chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-acd47-ark-moves-to-it-844-to-390--chromium-headless-new/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    151
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-75465-the-run-s-start-844-to-390--coarse-touch/error-context.md
+
+  5) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    151
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-6b59a-s-the-run-s-end-844-to-390--coarse-touch/error-context.md
+
+  6) [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    151
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-acd47-ark-moves-to-it-844-to-390--coarse-touch/error-context.md
+
+  6 failed
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+    [coarse-touch] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+  2 passed (26.5s)

@@ -1,0 +1,3 @@
+fix(dock): a resting run keeps the seat it rests on, or its end, when any seat changes length
+
+The run's first seats can't be centred and share one snap position. WebKit 2287 re-snaps by place among the distinct positions, so when a seat near the start changed width the whole run moved by a seat in one frame; in every engine a run resting at its end was left short of it when one of its last seats widened. The run now records the seat it rests on once its travel is still, or its end, observes every seat's box, and writes that seat's offset before the frame paints. A run the page scrolled off its current seat keeps the seat it was left on.

@@ -43,3 +43,11 @@ CARRIED FROM THE UPKEEP LANE (bl-minor-upkeep, closed 2026-12-24 04:15 after thr
 - WebKit: ring and top layer on the final build, unread since round 2.
 - LANDING says in one line why the hydration change is a cure for a minor.
 - --shadow-card keeps reading what it reads on 11.4.0. RULED (2026-12-24 04:15): its own value goes to 12.0.0's material lane, since --glass-shadow-resting stops reaching a Card with it.
+
+CARRIED FROM THE PARTS LANE (bl-minor-parts, closed 2026-12-24 04:54 after three rounds; design/parts-minor/critique.md, round 3). Its patch stands; land cure-on-lanes.patch, not cure.patch.
+- THE WORDS, REQUIRED: in a right-to-left page a Slider now turns under a site's own physical track and marks. The CHANGELOG says that a gradient, mark or pointer reading of the site's own over a Slider turns with it, or the Slider takes dir="ltr". Home Assistant's letter names its Temperature rail (frontend/src/tiles/hues.ts, light_sheet.ts:138-140) and HoursBar.ts; value.js's names ComponentSliders.vue; LANDING carries the Home Assistant right-to-left reading.
+- crowd.ts skips a neighbour that is hidden (visibility, clip-path) or inert; today it cuts a Button's touch area to 3 px. Its own commit with a cell.
+- speedtest's letter names the h-7 and h-9 Buttons in DashboardMapControls.vue (:54, :85, :123, :154), which go from 44 to 50 px on touch. The CHANGELOG's Select row says an empty trigger is 50 px wide and one with only a min-w class shrinks to it.
+- The case of a Button resizing more often than every 80 ms joins ruling 3 in LANDING, and crowd.ts's head comment says what a touch costs where each control has its own layer.
+- a11y-minor's Select height cell takes the value parts-minor's LANDING gives.
+

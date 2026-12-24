@@ -1,0 +1,53 @@
+diff --git a/src/components/labeled-field/LabeledField.vue b/src/components/labeled-field/LabeledField.vue
+index fcc95e4..c8bec6e 100644
+--- a/src/components/labeled-field/LabeledField.vue
++++ b/src/components/labeled-field/LabeledField.vue
+@@ -131,18 +131,24 @@ const required = computed(() => props.requirement === "required");
+        above the stacked gap because a horizontal seam needs more air than a vertical one,
+        and a rung below `--space-family`, which is what separates sibling FIELDS. */
+     .labeled-field[data-layout="horizontal"] {
+-        grid-template-columns: minmax(8rem, 0.382fr) minmax(0, 1fr);
+-        gap: var(--space-body);
++        display: flex;
++        flex-wrap: wrap;
++        gap: var(--space-atom) var(--space-body);
+         align-items: start;
+     }
+ 
+-    @media (max-width: 36rem) {
+-        .labeled-field[data-layout="horizontal"] {
+-            grid-template-columns: minmax(0, 1fr);
+-            /* Collapsed to the stacked layout, it returns to the stacked rung — the same
+-               token the default arm declares, not a second decision about spacing. */
+-            gap: var(--space-atom);
+-        }
++    /* The field stacks by its own width, wherever it sits: under 36rem each column asks for
++       more than a line and takes one, and from 36rem up neither asks for any and the two
++       share the line. A container query would do the same and cost the field its content
++       width, so a popover sized to its fields would close on them. */
++    .labeled-field[data-layout="horizontal"] > * {
++        flex: 1 1 calc((36rem - 100%) * 999);
++        max-inline-size: 100%;
++    }
++
++    .labeled-field[data-layout="horizontal"] > .labeled-field-copy {
++        flex-grow: 0.382;
++        min-inline-size: 8rem;
+     }
+ }
+ </style>
+diff --git a/src/components/labeled-field/README.md b/src/components/labeled-field/README.md
+index 71db2af..39a3c01 100644
+--- a/src/components/labeled-field/README.md
++++ b/src/components/labeled-field/README.md
+@@ -24,8 +24,8 @@ without styling the control.
+ </LabeledField>
+ ```
+ 
+-`layout="horizontal"` places label copy beside the control and returns to document-order stacking
+-on narrow viewports. The default layout is stacked. No mode adds a divider, control paint, hidden
++`layout="horizontal"` places label copy beside the control, and stacks them in document order when
++the field itself is narrower than 36rem, in a wide window as in a narrow one. The default layout is stacked. No mode adds a divider, control paint, hidden
+ label, tooltip trigger, or trailing action.
+ 
+ `LabeledInput`, `LabeledSlider`, and `LabeledSwitch` are thin typed adapters for their respective

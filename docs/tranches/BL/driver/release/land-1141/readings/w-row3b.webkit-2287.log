@@ -1,0 +1,72 @@
+
+Running 3 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) (3.5s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) (3.5s)
+  ✘  3 [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.4s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      751 |         await page.waitForTimeout(200);
+      752 |         const after = await restOf(page);
+    > 753 |         expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                       ^
+      754 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      755 |     });
+      756 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:753:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-ade87-a-held-press-let-it-go-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      751 |         await page.waitForTimeout(200);
+      752 |         const after = await restOf(page);
+    > 753 |         expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                       ^
+      754 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      755 |     });
+      756 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:753:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-15796-a-held-press-let-it-go-393--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      795 |     await page.waitForTimeout(200);
+      796 |     const after = await restOf(page);
+    > 797 |     expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                   ^
+      798 |     expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      799 | });
+      800 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:797:51
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-adff8-a-glide-s-tail-left-it-390--webkit/error-context.md
+
+  3 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 

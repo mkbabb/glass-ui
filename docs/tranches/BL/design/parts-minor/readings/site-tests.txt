@@ -1,0 +1,1348 @@
+
+=== atlas u/o95-r12-atlas be90b8da 12-22 03:27, 799 test files
+-- tokens
+tests/browser/charts/readout/ReadoutFacts.floor.browser.spec.ts:15:        el.style.cssText = "width:400px;--type-small:0.6rem";
+tests/browser/charts/readout/ReadoutFacts.floor.browser.spec.ts:31:        el.style.cssText = "width:400px;--type-caption:16px";
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:98:        // O73 R-1 re-pins 12 to 20: the back matter sits `--space-family` under the contents (DK-2r).
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:544:// `--type-small`, weight 500; the back matter (Glossary, Saved views, the theme) at the caption step held
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:545:// at 14 px, weight 400, with 16 px glyphs, 20 px (`--space-family`) under the contents. Both in the dock's
+tests/component/charts/check3-reading-caption-floor.spec.ts:3:// 100 Mbps note, and Figures 3 and 4's axis titles. Each sets glass's caption step (`--type-caption`),
+tests/component/charts/check3-reading-caption-floor.spec.ts:14:        expect(style).toMatch(/\.viz-reading \{\s*--reading-caption: var\(--type-caption\);\s*\}/);
+tests/component/charts/check3-reading-caption-floor.spec.ts:15:        expect(style).toMatch(/\.viz-reading > \* \{\s*--type-caption: max\(0\.875rem, var\(--reading-caption\)\);\s*\}/);
+tests/component/charts/check3-reading-caption-floor.spec.ts:21:        expect(legend).toContain("font-size: var(--type-caption);");
+tests/component/charts/check3-reading-caption-floor.spec.ts:22:        expect(axis).toContain("font-size: var(--type-caption);");
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:6:// segmented strip, its name at --type-caption (12 px).
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:64:        expect(source).toMatch(/:global\(\.plate-dial__label\) \{[^}]*font-size: max\(0\.875rem, var\(--type-caption\)\);/);
+tests/component/charts/legend/dp1-names.spec.ts:53:        expect(rule(agg, ".agg-stat__value")).toMatch(/font-size:\s*var\(--type-title\)/);
+tests/component/charts/legend/dp2-case.spec.ts:103:        expect(block(agg, ".agg-stat__value {")).toMatch(/font-size:\s*var\(--type-title\)/);
+tests/component/design/recipes/mp64-m11-caption-floor.spec.ts:3:// figures' source lines measured 12.18 px, glass's `--type-caption` at that width.
+tests/component/design/recipes/mp64-m11-caption-floor.spec.ts:11:        expect(recipe).toMatch(/font-size: max\(0\.875rem, var\(--type-caption\)\);/);
+tests/component/editorial/fold-a1.spec.ts:51:            /font-size: var\(--type-heading\);\s*font-weight: 600;/,
+tests/component/editorial/fold-a1.spec.ts:62:        expect(rule(sfc, ".crown-figure__unit {")).toMatch(/font-size: var\(--type-heading\);[\s\S]*color: var\(--foreground\)/);
+tests/component/filter/ui/dp1-filter-drawer.spec.ts:16:        expect(sheet).toMatch(/padding-block-end:\s*calc\(var\(--space-family\) \+ var\(--dock-bar-reserve/);
+tests/component/filter/ui/o1123-13-view-text-size.spec.ts:13:        expect(sfc).not.toMatch(/--type-caption/);
+tests/component/filter/ui/o1123-13-view-text-size.spec.ts:17:        expect(sfc.match(/class="min-h-\[44px\] text-\(length:--type-small\)"/g)).toHaveLength(2);
+tests/component/filter/ui/o1123-13-view-text-size.spec.ts:18:        expect(sfc).toMatch(/\.source-browser__provenance \{\s*margin: 0;\s*font-size: var\(--type-small\);/);
+tests/component/filter/ui/o1123-13-view-text-size.spec.ts:19:        expect(sfc).toMatch(/:deep\(\.source-browser__head\) \{\s*font-size: var\(--type-small\);/);
+tests/component/filter/ui/o1123-13-view-text-size.spec.ts:20:        expect(sfc).toMatch(/@media \(--phone\) \{\s*\.source-browser__viewport :deep\(\.source-browser__cell-text\) \{\s*font-size: var\(--type-body\);/);
+tests/component/filter/ui/o1123-16-filter-scroll-bar.spec.ts:22:        expect(body).toContain("margin-inline-end: calc(-1 * var(--space-family));");
+tests/component/filter/ui/o1123-16-filter-scroll-bar.spec.ts:23:        expect(body).toContain("padding-inline-end: var(--space-family);");
+tests/component/filter/ui/o95-a3a-facets.spec.ts:143:        expect(sfc).toMatch(/\.range-facet__stops \{[^}]*font-size: max\(14px, var\(--type-caption\)\)/);
+tests/unit/charts/a2-fold-axis-rung.spec.ts:13:        expect(css).toMatch(/--type-figure-axis: var\(--type-caption\);/);
+tests/unit/laws/dd-control-type.spec.ts:18:        expect(type).toMatch(/--type-control: var\(--type-small\);/);
+tests/unit/laws/dd-control-type.spec.ts:19:        expect(type).toMatch(/@media \(pointer: coarse\) \{\s*:root \{\s*--type-control: max\(1rem, var\(--type-small\)\);/);
+tests/unit/laws/prose-floor.spec.ts:4:// (0 at a desk, `--type-body` under the phone seam), and each prose role of the plate, the place sheet,
+tests/unit/laws/prose-floor.spec.ts:41:        expect(phone).toMatch(/--type-prose-floor:\s*var\(--type-body\);/);
+tests/unit/laws/prose-floor.spec.ts:51:        expect(fontSize(rule(recipes, "@utility text-note"))).toBe("max(0.875rem, var(--type-caption), var(--type-prose-floor))");
+tests/unit/laws/prose-floor.spec.ts:52:        expect(fontSize(rule(recipes, "@utility text-caption"))).toBe("max(0.875rem, var(--type-caption))");
+tests/unit/laws/prose-floor.spec.ts:57:        expect(size).toBe("max(0.875rem, var(--type-caption))");
+tests/unit/platform/chrome/dock/components/rc1-palette-leave.spec.ts:70:        expect(decl(rest!, "--menu-row-lift")).toBe("0px");
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:5:// labels, the "Records" heading and each record's citing figures on `--type-micro`, which atlas holds
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:7:// `--type-small` starts at 14 px (clamp(0.875rem, …)). Red before the row: five rules on `--type-micro`.
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:28:        expect(rule(head)).toMatch(/font-size:\s*var\(--type-small\)/);
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:39:        expect(glass).toMatch(/--type-small:\s*clamp\(\s*0\.875rem,/);
+tests/unit/platform/provenance/w6-appendix-floor.spec.ts:41:        expect(atlas).not.toMatch(/--type-small:/);
+-- looks
+tests/browser/charts/frame/ChartFrame.dockseat.browser.spec.ts:1:// P3-dock-5 / P3-dock-6 (carried P2-crit-12): the figure dock's cells are one 44 px round face, and in
+tests/browser/charts/frame/ChartFrame.dockseat.browser.spec.ts:95:        it(`every cell is the one 44 px round face at ${width}`, async () => {
+tests/browser/charts/frame/ChartFrame.dockseat.browser.spec.ts:101:                expect([Math.round(r.width), Math.round(r.height)], c.dataset.action).toEqual([44, 44]);
+tests/browser/charts/frame/ChartFrame.dockseat.browser.spec.ts:114:        expect(dock.width, "no wider than its cells").toBeLessThanOrEqual(4 * 44 + 8 + 1);
+tests/browser/charts/frame/ChartFrame.dockseat.browser.spec.ts:118:    // centre reaches it (the open dock once shrank to its 44 px lane and its cells ran off the plate).
+tests/browser/charts/frame/PlateControls.browser.spec.ts:3:// muted) before its glass segmented strip, a separator between groups, the figure's own period control
+tests/browser/charts/frame/PlateControls.browser.spec.ts:42:    { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "bw", choices: [{ value: "bw", label: "Bandwidth" }, { value: "cost", label: "Co
+tests/browser/charts/frame/PlateControls.browser.spec.ts:43:    { kind: "segmented", key: "grain", label: "Time step", dial: true, default: "year", choices: [{ value: "year", label: "Year" }, { value: "decade", label: "D
+tests/browser/charts/frame/PlateControls.browser.spec.ts:126:        expect(row.querySelector(".segmented-tabs"), "no strip at rest").toBeNull();
+tests/browser/charts/frame/PlateControls.browser.spec.ts:150:        const options = [...seatOf("measure")!.querySelectorAll<HTMLElement>("[role='option']")];
+tests/browser/charts/frame/PlateControls.browser.spec.ts:176:        expect(row.querySelector(".segmented-tabs")).toBeNull();
+tests/browser/charts/frame/PlateControls.coarse.browser.spec.ts:22:    { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "bw", choices: [{ value: "bw", label: "Bandwidth" }, { value: "cost", lab
+tests/browser/charts/frame/PlateControls.coarse.browser.spec.ts:23:    { kind: "segmented", key: "flag", label: "PSU type", dial: true, default: "d", choices: [{ value: "d", label: "Districts" }, { value: "c", label: "Ch
+tests/browser/charts/frame/VizPlate.st-p2.browser.spec.ts:51:        { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" }, { value: "per", labe
+tests/browser/charts/frame/VizPlate.st-p2.browser.spec.ts:52:        { kind: "segmented", key: "grain", label: "Time step", dial: true, default: "year", choices: [{ value: "year", label: "Year" }, { value: "decade", labe
+tests/browser/charts/frame/VizPlate.st-p3.browser.spec.ts:41:        { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" }, { value: "per", labe
+tests/browser/charts/frame/VizPlate.st-p3.browser.spec.ts:42:        { kind: "segmented", key: "grain", label: "Time step", dial: true, default: "year", choices: [{ value: "year", label: "Year" }, { value: "decade", labe
+tests/browser/charts/frame/dial-grammar.browser.spec.ts:36:    { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" }, { value: "per", label: "Pe
+tests/browser/charts/frame/dial-grammar.browser.spec.ts:38:        kind: "segmented",
+tests/browser/charts/frame/dial-grammar.browser.spec.ts:197:        // caption step held at 14 px, weight 400, in the dock's full ink (glass RU-44: hierarchy by size
+tests/browser/charts/frame/dial-grammar.coarse.browser.spec.ts:49:        { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" }, { value: "per",
+tests/browser/charts/frame/dial-grammar.coarse.browser.spec.ts:50:        { kind: "segmented", key: "grain", label: "Time step", dial: true, default: "year", choices: [{ value: "year", label: "Fiscal year" }, { value: "m
+tests/browser/charts/frame/dial-grammar.coarse.browser.spec.ts:52:            kind: "segmented",
+tests/browser/charts/frame/menus-sideways.coarse.browser.spec.ts:31:    ({ key, label, kind: "segmented", scope: "local", default: choices[0], choices: choices.map((c) => ({ value: c, label: c })) }) as unknown as VizOpt
+tests/browser/charts/geo/GeoChoropleth.points.coarse.browser.spec.ts:2:// lone point's hit target is 44 px tall, and the press radius the gathering reads is 24 px, so a crowd
+tests/browser/charts/geo/GeoChoropleth.points.coarse.browser.spec.ts:34:    it("gives a lone point a 44 px target and gathers at the 24 px press radius", async () => {
+tests/browser/charts/geo/GeoChoropleth.points.coarse.browser.spec.ts:68:        expect(hit.height).toBeGreaterThanOrEqual(44);
+tests/browser/charts/geo/GeoChoropleth.select-trace.browser.spec.ts:337:        const drawn = toFrame(t.zoom.view.value, t.zoom.frame.value!, { x: 97, y: 44 });
+tests/browser/charts/geo/GeoChoropleth.select-trace.browser.spec.ts:347:        const want = nearestFractionLocal(ring, 97, 44);
+tests/browser/charts/geo/SelectionRegion.browser.spec.ts:76:            expect(m.region.querySelector('[role="option"]')?.getAttribute("aria-selected")).toBe("true");
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:3:// drawn size and answer a 44 px hit area on a coarse pointer: the stepped key's "Every speed"
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:23:/** The control answers a press 21 px above and below its centre (a 44 px hit area). */
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:35:    it("answer a 44 px hit area while keeping their drawn size", async () => {
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:47:                // P4-filters-11: a provenance record link keeps its line and answers 44 px.
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:58:        expect(summary.getBoundingClientRect().height).toBeLessThan(44);
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:60:        expect(filters.getBoundingClientRect().height).toBeLessThan(44);
+tests/browser/charts/legend/HitSlop.coarse.browser.spec.ts:63:        expect(source.getBoundingClientRect().height).toBeLessThan(44);
+tests/browser/charts/marks/MultiYearFigure.options.browser.spec.ts:24:        kind: "segmented",
+tests/browser/charts/marks/MultiYearFigure.options.browser.spec.ts:34:        kind: "segmented",
+tests/browser/charts/scene/ChapterStage.caption-seat.browser.spec.ts:128:        await userEvent.click([...seat.querySelectorAll<HTMLElement>("[role='option']")].find((b) => b.textContent?.includes("CAT 2"))!);
+tests/browser/charts/scene/ChapterStage.scene-control.browser.spec.ts:1:// O-12 S-2 (PLAN §5.1): a stage's scenes move only by its segmented control. Wheeling through the
+tests/browser/charts/scene/ChapterStage.scene-control.browser.spec.ts:119:        const labels = [...seat.querySelectorAll("[role='option']")].map((b) => b.textContent?.trim());
+tests/browser/charts/scene/ChapterStage.scene-control.browser.spec.ts:121:        await userEvent.click([...seat.querySelectorAll<HTMLElement>("[role='option']")].find((b) => b.textContent?.includes("Size"))!);
+tests/browser/charts/scene/ChapterStage.scene-control.browser.spec.ts:165:            for (const b of seat.querySelectorAll<HTMLElement>("[role='option']")) {
+tests/browser/charts/scene/StickyScene.year-control.browser.spec.ts:119:        const options = [...document.querySelectorAll<HTMLElement>('[role="option"]')];
+tests/browser/charts/zoom/zoom-escape.browser.spec.ts:5://   · the lens rests in the plot's bottom-left corner as one 44 px seat named "Zoom in on <title>"; its
+tests/browser/charts/zoom/zoom-escape.browser.spec.ts:177:    it("rests in the plot's corner as one 44 px seat named for the figure", async () => {
+tests/browser/charts/zoom/zoom-escape.browser.spec.ts:183:        expect(Math.round(r.width)).toBe(44);
+tests/browser/charts/zoom/zoom-escape.browser.spec.ts:184:        expect(Math.round(r.height)).toBe(44);
+tests/browser/charts/zoom/zoom-escape.browser.spec.ts:221:        expect(Math.round(t.lens().getBoundingClientRect().width)).toBe(44);
+tests/browser/design/foundations/base.focus.browser.spec.ts:36:        const cs = await tabTo(`<div role="menuitemradio" tabindex="0" class="glass-menu-row" style="border-radius:12px">Row</div>`);
+tests/browser/engine-setup.ts:10:// (Dock.home "rests as a 44 × 44 circle" read open in the serial Chromium lane). Each file now starts
+tests/browser/filter/FilterPanel.group.browser.spec.ts:80:                    h("section", { id: "one", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "one")]),
+tests/browser/filter/FilterPanel.group.browser.spec.ts:81:                    h("section", { id: "two", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "two")]),
+tests/browser/filter/FilterPanel.group.browser.spec.ts:143:        const sheet = q("[data-slot='sheet-content']");
+tests/browser/filter/FilterPanel.group.browser.spec.ts:169:    expect(await until(() => q("[data-slot='sheet-content']") !== null, 2000), `${width}: the drawer opens`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:170:    expect(await atRest("[data-slot='sheet-content']"), `${width}: the drawer lands`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:188:    expect(await until(() => q("[data-slot='sheet-content']") === null, 2000), `${width}: the sheet leaves`).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:207:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:210:        expect(await until(() => q("[data-slot='sheet-content']") === null, 2000)).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:216:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:225:        expect(await until(() => q("[data-slot='sheet-content']") === null, 2000)).toBe(true);
+tests/browser/filter/FilterPanel.group.browser.spec.ts:228:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/DataDialog.browser.spec.ts:47:        { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" }, { value: "per", label: "Per
+tests/browser/filter/ui/DataDialog.browser.spec.ts:165:            expect(dialog()!.getAttribute("data-slot")).toBe(width < 768 ? "sheet-content" : "dialog-content");
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:24:import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@mkbabb/glass-ui/select";
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:78:                            h(SelectTrigger, { "data-testid": "filter-body-select", "aria-label": "Window" }, { default: () => h(SelectValue, { placeholder: "
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:127:                    h("section", { id: "one", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "one")]),
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:128:                    h("section", { id: "two", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "two")]),
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:196:            expect(await until(() => !!q(".cp-drawer__body .segmented-tabs"))).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:198:            const strip = q(".cp-drawer__body .segmented-tabs")!;
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:200:            const items = [...strip.querySelectorAll<HTMLElement>(".segmented-tab")];
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:234:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:306:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:326:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:341:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:406:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:437:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:480:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:502:// Read on dist-n30-2 at 390 by touch, both engines (hotfix-2026-11-30/HF-SHEET.md): under glass's 44 px
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:503:// grip row the head was a second 44 px row holding "Filters", and the body began 121 px down the sheet.
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:504:// On a phone the head is the title's line; Clear N follows the title, keeps a 44 px target that covers
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:506:// Fails before: the head is 44 px and the body starts 121 px down the sheet; Clear N sits under the ✕;
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:514:            expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:529:            expect(hit.height + 2 * reach, "Clear N's target").toBeGreaterThanOrEqual(44);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:546:        expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:547:        const sheet = q("[data-slot='sheet-content']")!;
+tests/browser/filter/ui/FilterPanel.field.coarse.browser.spec.ts:58:                default: () => [h("section", { id: "one", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "one")])],
+tests/browser/filter/ui/FilterPanel.scroll.coarse.browser.spec.ts:5:// where glass's range thumbs carry their 44 px slop.
+tests/browser/filter/ui/FilterPanel.scroll.coarse.browser.spec.ts:77:                default: () => [h("section", { id: "one", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "one")])],
+tests/browser/filter/ui/FilterPanel.scroll.coarse.browser.spec.ts:117:    expect(await atRest("[data-slot='sheet-content']")).toBe(true);
+tests/browser/filter/ui/FilterPanel.title.browser.spec.ts:53:                default: () => [h("section", { id: "one", class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, "one")])],
+tests/browser/filter/ui/VizOptionsBand.row.browser.spec.ts:19:    ({ key, label, kind: "segmented", scope: "local", default: choices[0], choices: choices.map((c) => ({ value: c, label: c })) }) as unknown as VizOptionSpe
+tests/browser/filter/ui/VizOptionsBand.row.browser.spec.ts:54:        expect(host!.querySelector(".segmented-tabs, [role='group'], [role='tablist']"), "no strip").toBeNull();
+tests/browser/interaction/EntityDetail.dock.coarse.browser.spec.ts:2:// seats are 44 px, their labels 16 px; every seat lies inside the half sheet's visible box with nothing
+tests/browser/interaction/EntityDetail.dock.coarse.browser.spec.ts:85:    it("three 44 px seats with 16 px labels inside the half sheet and the 0.3 detent, nothing scrolled, nothing sideways", async () => {
+tests/browser/interaction/EntityDetail.dock.coarse.browser.spec.ts:101:            expect(Math.round(r.height), "a 44 px seat under a finger").toBe(44);
+tests/browser/interaction/EntityDetail.dock.coarse.browser.spec.ts:185:            expect(Math.round(r.height)).toBe(44);
+tests/browser/interaction/EntityDetail.head.browser.spec.ts:3:// outline beside a 20 px name in two lines over a 12 px kind line (83 px), after glass's 44 px grip row
+tests/browser/interaction/EntityDetail.head.browser.spec.ts:82:            expect(dockRow, "the dock's row: one stadium and the gap above it").toBeLessThanOrEqual(44 + 16);
+tests/browser/mount-site.ts:105:                              h("section", { id, class: "beat essay-beat", style: "min-height:1400px;max-width:480px;margin-inline:auto" }, [
+tests/browser/mount-site.ts:117:            h("main", { id: "main-content", style: "min-height:2400px;padding:120px 24px" }, [h("h1", null, name)]),
+tests/browser/platform/chrome/dock/Dock.bar-field.coarse.browser.spec.ts:3:// 44 px glyph seats, with Glossary beside it at the same size. Search is the bar's one action on the
+tests/browser/platform/chrome/dock/Dock.bar-field.coarse.browser.spec.ts:7:// before: Search is a 44 × 44 glyph seat with no word, Glossary's and the theme's glyphs 22 px.
+tests/browser/platform/chrome/dock/Dock.bar-field.coarse.browser.spec.ts:40:            expect.soft(Math.abs(f.height - 44), `the field is 44 px tall: ${reading()}`).toBeLessThanOrEqual(0.5);
+tests/browser/platform/chrome/dock/Dock.bar-room.browser.spec.ts:33:            const chev = face().querySelector(".dock-select-trigger__chevron")!.getBoundingClientRect();
+tests/browser/platform/chrome/dock/Dock.corner.browser.spec.ts:90:        expect(Math.round(end.w)).toBe(44);
+tests/browser/platform/chrome/dock/Dock.crest-still.browser.spec.ts:6:// 44 × 44 at (34, 34), concentric with the open rail's top cap, so the crest holds its place through
+tests/browser/platform/chrome/dock/Dock.crest-still.browser.spec.ts:53:                expect([Math.round(disc.left), Math.round(disc.top), Math.round(disc.width), Math.round(disc.height)]).toEqual([34, 34, 44, 44]);
+tests/browser/platform/chrome/dock/Dock.crest-still.browser.spec.ts:80:                expect([Math.round(back.left), Math.round(back.top), Math.round(back.width), Math.round(back.height)]).toEqual([34, 34, 44, 44]);
+tests/browser/platform/chrome/dock/Dock.crest-still.browser.spec.ts:170:// now rides the posture's own scalar. The 2 px left is glass's copy (its crest region copied 44 x 40),
+tests/browser/platform/chrome/dock/Dock.focus.browser.spec.ts:151:        await expect.poll(() => document.querySelectorAll("[role='listbox'] [role='option']").length, { timeout: 3000 }).toBeGreaterThan(0);
+tests/browser/platform/chrome/dock/Dock.focus.browser.spec.ts:152:        const names = [...document.querySelectorAll("[role='listbox'] [role='option']")].map((o) => o.textContent?.trim());
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:3:// held entry left out, the companion last. Every other route rests as a 44 × 44 circle.
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:53:    // disc rests, the field on its line, 44 px rows 2 px apart, 12 px to the rows and to the foot.
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:95:        for (const h of geometry.rowHeights) expect(Math.abs(h - 44), JSON.stringify(geometry)).toBeLessThanOrEqual(0.5);
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:215:    it("rests as a 44 × 44 circle on a dashboard route", async () => {
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:221:        expect(Math.round(box.width)).toBe(44);
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:222:        expect(Math.round(box.height)).toBe(44);
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:384:            expect(Math.abs(share(f.w, 44, end.w) - share(f.h, 44, end.h)), `@${f.t.toFixed(0)}`).toBeLessThan(0.05);
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:399:        expect(size(end)).toBe("44.0x44.0");
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:405:        const disc = fs.findIndex((f) => Math.abs(f.w - 44) < 0.5 && Math.abs(f.h - 44) < 0.5);
+tests/browser/platform/chrome/dock/Dock.home.browser.spec.ts:546:// full ink (glass RU-44): a route's icon takes its title's ink, never the muted ink glass resolves to pure
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:57:        expect(Math.round(end.w)).toBe(44);
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:58:        expect(Math.round(end.h)).toBe(44);
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:69:// width ride left the home rail out, so the fold stepped the width from 311.59 to 44 px in its first
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:199:// O65 B1 (O29-motion-6, with crest (a)'s 44 px disc; owner item 65 S08). The ring is the disc's own
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:202:// from the disc's box to the crest region's 44 x 221 at opacity 1, and the close faded it in from
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:243:    const onDisc = (b: DOMRect) => [b.left - 34, b.top - 34, b.width - 44, b.height - 44].every((d) => Math.abs(d) <= 0.25);
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:255:            ["open", open, 44, open.at(-1)!.h],
+tests/browser/platform/chrome/dock/Dock.move.browser.spec.ts:256:            ["close", close, close[0].h, 44],
+tests/browser/platform/chrome/dock/Dock.radius.browser.spec.ts:36:        expect(corner(disc), "the disc: half its 44 px side").toEqual([22, 22]);
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:83:    const rows = [...el.querySelectorAll<HTMLElement>("[role='option']")];
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:113:                    default: () => ["one", "two"].map((id) => h("section", { id, style: "min-height:1400px" }, [h("h2", null, id)])),
+tests/browser/platform/chrome/dock/Dock.sheet-plate.browser.spec.ts:187:            const p = plate("[data-slot='dialog-content'], [role='dialog'][data-state='open']");
+tests/browser/platform/chrome/dock/Dock.sitehold.browser.spec.ts:29:    { tid: "dock-saved-views", surface: "[role='listbox'] [role='option']" },
+tests/browser/platform/chrome/dock/components/DockSearchPalette.browser.spec.ts:69:const options = () => [...(content()?.querySelectorAll<HTMLElement>("[role='option']") ?? [])];
+tests/browser/platform/chrome/dock/components/DockSearchPalette.coarse.browser.spec.ts:6:// own geometry (pinned to the top, a 44 px field, Cancel) is glass's phone register (relay G73-1); this
+tests/browser/platform/chrome/dock/components/DockSearchPalette.coarse.browser.spec.ts:46:const options = () => [...(content()?.querySelectorAll<HTMLElement>("[role='option']") ?? [])];
+tests/browser/platform/chrome/shell/PlatformShell.focus.browser.spec.ts:98:                        h("section", { style: "max-width:720px;margin-inline:auto;min-height:1800px" }, [
+tests/browser/platform/chrome/shell/PlatformShell.gutter.browser.spec.ts:19:    // U/ST P2A-23: the start gutter clears the rail's disc (its rest + 44 px + 8 px), so no card's
+tests/browser/platform/chrome/shell/PlatformShell.gutter.browser.spec.ts:27:        expect([Math.round(disc.left), Math.round(disc.top), Math.round(disc.width)], "the disc at its rest").toEqual([34, 34, 44]);
+tests/browser/platform/chrome/shell/SiteShell.dock-transition.browser.spec.ts:5:// with its own aspect ratio: on the fold a 44 × 78.5 miniature of the home rail hung under the disc for
+tests/browser/platform/chrome/shell/SiteShell.home-first-frame.browser.spec.ts:4:// read the homepage as not home: the first paint was the 44 px disc, and when the route committed glass
+tests/browser/platform/chrome/shell/SiteShell.home-first-frame.browser.spec.ts:80:        expect(Math.round(last.box[2])).toBe(44);
+tests/browser/platform/chrome/shell/SiteShell.home-first-frame.browser.spec.ts:81:        expect(Math.round(last.box[3])).toBe(44);
+tests/browser/platform/chrome/surfaces/page-hold.coarse.browser.spec.ts:79:                    h("section", { id: "one", class: "essay-beat", style: "min-height:4200px" }, [
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:78:                    h("section", { id: "one", class: "essay-beat", style: "min-height:900px" }, [
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:88:                        h("section", { id, class: "essay-beat", style: "min-height:1400px" }, [h("h2", null, LABELS[i + 1])]),
+tests/browser/platform/chrome/surfaces/surface-seat.browser.spec.ts:230:const SHEETS = "[data-slot='sheet-content'], [data-testid='entity-detail']";
+tests/browser/platform/chrome/surfaces/view-wheel.browser.spec.ts:67:                    h("section", { id: "one", class: "essay-beat", style: "min-height:4200px" }, [
+tests/browser/platform/provenance/DataViewerRoute.browser.spec.ts:131:        expect(await until(() => !!document.querySelector('[role="option"]'), 1500)).toBe(true);
+tests/browser/platform/provenance/DataViewerRoute.browser.spec.ts:132:        const option = [...document.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent?.trim() === "2024")!;
+tests/browser/platform/provenance/DataViewerRoute.browser.spec.ts:153:        expect(await until(() => !!document.querySelector('[role="option"]'), 1500)).toBe(true);
+tests/browser/platform/provenance/DataViewerRoute.browser.spec.ts:154:        await userEvent.click([...document.querySelectorAll<HTMLElement>('[role="option"]')].find((o) => o.textContent?.trim() === "2025")!);
+tests/browser/platform/provenance/DataViewerRoute.dictionary.coarse.browser.spec.ts:232:            expect(width < 768 ? box.top : box.left, "the scrim shows beside the sheet, room for a finger").toBeGreaterThanOrEqual(4
+tests/browser/platform/provenance/ProvenanceAppendix.browser.spec.ts:1:// O73 SH-8 (OW70-68): "Back to the figure" keeps its words; below 768 px its box is a 44 px row (block
+tests/browser/platform/provenance/ProvenanceAppendix.browser.spec.ts:54:        it(`${w}: keeps its words; below 768 px a 44 px row at the caption step`, async () => {
+tests/browser/platform/provenance/ProvenanceAppendix.browser.spec.ts:66:                    expect(r.height, "a 44 px row").toBeGreaterThanOrEqual(44);
+tests/browser/platform/provenance/ProvenanceAppendix.browser.spec.ts:110:            expect(toggle.getBoundingClientRect().height, "a 44 px row").toBeGreaterThanOrEqual(44);
+tests/component/charts/a2-fold-dock-and-bars.spec.ts:32:        expect(docked).toMatch(/class="[^"]*dock-select-trigger[^"]*period-control__select/);
+tests/component/charts/a2-fold-dock-and-bars.spec.ts:34:        expect(loose).not.toContain("dock-select-trigger");
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:6:// segmented strip, its name at --type-caption (12 px).
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:15:    kind: "segmented",
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:33:        expect(html).toMatch(/class="[^"]*dock-select-trigger[^"]*plate-dial/);
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:55:    it("lists the choices as glass's options, not a segmented strip in a popover", () => {
+tests/component/charts/frame/dd-plate-dial-select.spec.ts:81:        expect(source).not.toMatch(/select-content|\[role="option"\]|max-inline-size: min\(/);
+tests/component/charts/frame/mp64-a3-plate-dial-keys.spec.ts:4:// SelectTrigger (through the dock's select trigger), so Enter, Space and ArrowDown open the listbox with
+tests/component/charts/legend/dp2-case.spec.ts:100:    // U/OW AP-02: every stat value is glass's title rung (32.9 px at 1440); no stat outranks the title.
+tests/component/charts/w-lift-floors.spec.ts:74:        const counties = [...cells(1, 6), ...cells(1, 30), ...cells(1, 44)];
+tests/component/editorial/fold-a1.spec.ts:119:        expect(select).not.toMatch(/SelectTrigger/);
+tests/component/editorial/fold-a1.spec.ts:223:            /:global\(\[data-slot="sheet-content"\]\.cp-drawer\[data-filter-drawer\]\[data-form="sheet"\]\) \{[^}]*border-start-start-radius: var\(--radius-surface\);\s*borde
+tests/component/filter/ui/dp1-filter-drawer.spec.ts:15:        const sheet = /:global\(\[data-slot="sheet-content"\]\.cp-drawer\[data-filter-drawer\]\[data-form="sheet"\]\) \{[^}]*\}/.exec(panel)![0];
+tests/component/filter/ui/dp2-filters.spec.ts:39:    it("one recipe, a 44 px ::after centred on the control", () => {
+tests/component/filter/ui/r12-drawer-repair.spec.ts:179:    it("36 px under a fine pointer and 44 px under a coarse one, from one length", () => {
+tests/component/filter/ui/r12-drawer-repair.spec.ts:188:        expect(css).not.toMatch(/min-block-size: (36|44)px/);
+tests/component/platform/chrome/brand/r12-brand-head.spec.ts:26:        minWidth: 410, minHeight: 48, clear: 11, ground: "light",
+tests/component/platform/chrome/brand/r12-brand-head.spec.ts:31:        minWidth: 188, minHeight: 94, clear: 11, ground: "light",
+tests/component/platform/chrome/brand/r12-brand-head.spec.ts:211:    // not the crest. Were the name a seal, its link would be centred in a least 40 px box (44 on a phone), so where
+tests/component/platform/embed/EmbedFrame.spec.ts:40:                      art: { src: "/lockup.png", width: 2400, height: 282, minWidth: 410, minHeight: 48, clear: 11, ground: "light", source: "x" },
+tests/unit/charts/composables/ow-r2-echart-tween.spec.ts:110:        const from = trend("Bandwidth (Gbps)", [30, 38, 44, 50, 55, 60]);
+tests/unit/charts/composables/ow-r2-echart-tween.spec.ts:112:        const both = trend("Bandwidth (Gbps)", [30, null, 44, 50, 55, 60]);
+tests/unit/charts/geo/hex-point-layer.spec.ts:136:    // Re-pinned by N-7 POINTS P-2 (R68-L3: a point mark's hit target is 24 px across with a mouse and 44 px
+tests/unit/charts/geo/insets.spec.ts:2:// 640 × 400, 358 × 224, 343 × 214 and 288 × 180, six 44 px frames in a 2 × 3 block inside the card, at
+tests/unit/charts/geo/insets.spec.ts:27:        it(`a ${w} × ${h} card: six 44 px frames in a 2 × 3 block inside the card, 16 px from the map, letters ${letters ? "printed" : "left out"}`, () => {
+tests/unit/charts/geo/insets.spec.ts:38:                expect(c.frame.width).toBe(44);
+tests/unit/charts/geo/insets.spec.ts:39:                expect(c.frame.height).toBe(44);
+tests/unit/charts/geo/insets.spec.ts:40:                expect(c.radius).toBeCloseTo(44 * 0.18, 5);
+tests/unit/charts/geo/insets.spec.ts:56:            const cellH = letters ? 44 + 2 + Math.round(px * 1.3) : 44;
+tests/unit/charts/geo/insets.spec.ts:75:        const frame = { x: 100, y: 50, width: 44, height: 44 };
+tests/unit/charts/lib/format.o45-faces.spec.ts:120:        expect(formatMultiplier(1.44)).toBe("+44%");
+tests/unit/charts/lib/format.o45-faces.spec.ts:123:        expect(formatHeader({ value: 1.44, kind: "multiple" })).toBe("+44%");
+tests/unit/charts/lib/format.o45-faces.spec.ts:142:        const values = [-0.0004, -0.42, -1, -1.44, -6.2564, -640, -999_960, -324_069_904, -8.92e9];
+tests/unit/charts/lib/format.o54-faces.spec.ts:11:// "+44.0%", "+1.0"), a share under 0.05% reads "<0.1%", and the sheet's declared decimal prints "3.0".
+tests/unit/charts/lib/format.o54-faces.spec.ts:149:        expect(formatMultiplier(1.44)).toBe("+44%");
+tests/unit/charts/lib/format.o54-faces.spec.ts:152:        expect(formatMultiplier(1.445)).toBe("+44.5%");
+tests/unit/charts/lib/format.o54-faces.spec.ts:210:        0.02, 0.5, 0.71, 0.98, 1, 1.04, 1.44, 1.97, 2, 6.98, 9.96, 15, 71, 166.97, 167, 999.96, 1_000, 1_645,
+tests/unit/charts/w-l0-viz-set.spec.ts:32:            kind: "segmented",
+tests/unit/design/radius-audit.spec.ts:133:    it("draws no track and no plate round a segmented group in a dock or the filter drawer", () => {
+tests/unit/design/radius-audit.spec.ts:134:        const track = rule(":is(.glass-dock, .cp-drawer) .segmented-tabs");
+tests/unit/design/radius-audit.spec.ts:138:        const plate = rule(":is(.glass-dock, .cp-drawer) .segmented-indicator");
+tests/unit/design/radius-audit.spec.ts:141:        expect(rule(":is(.glass-dock, .cp-drawer) .segmented-indicator::after")).toMatch(/block-size:\s*2px;/);
+tests/unit/design/radius-audit.spec.ts:143:        const chosen = rule(":is(.glass-dock, .cp-drawer) .segmented-tab[data-active]");
+tests/unit/design/tokens/ink-floor.spec.ts:16:        "%s body ink sits at L 0.44 or below",
+tests/unit/design/tokens/ink-floor.spec.ts:17:        (name) => expect(clamp(name)).toBeLessThanOrEqual(0.44),
+tests/unit/design/tokens/ink-floor.spec.ts:24:        expect(readFileSync(resolve(process.cwd(), "src/charts/frame/FigureSlug.vue"), "utf8")).toContain("min(l, 0.44)");
+tests/unit/design/tokens/white-theme.spec.ts:88:    // A data hue set as text wears the paired-ink clamp: L ≤ 0.44 for body text, L ≤ 0.60 for large.
+tests/unit/design/tokens/white-theme.spec.ts:95:    it.each(poles)("%s as body ink (L 0.44) clears 4.5:1 and as large ink (L 0.60) clears 3:1", (name) => {
+tests/unit/design/tokens/white-theme.spec.ts:97:        expect(wcagContrast(ink(accent, 0.44), WHITE_GROUND)).toBeGreaterThanOrEqual(4.5);
+tests/unit/editorial/ex44-d21-rider.spec.ts:6:describe("EX-44 · figureLabelFor — the cover figure-label (D21 residue 3, pure + total)", () => {
+tests/unit/editorial/ex44-d21-rider.spec.ts:59:    it("a numbered chapter is BYTE-IDENTICAL to the pre-EX-44 formula (no regression)", () => {
+tests/unit/interaction/o95-a1b-hover-rows.spec.ts:40:        expect(cardLines([{ height: 44, lineHeight: 20 }])).toBe(2);
+tests/unit/interaction/o95-a1b-phone-least.spec.ts:99:// margin, 1 px of rule, 6 px of padding and a 44 px act.
+tests/unit/laws/b7-menu-census.spec.ts:14:    // the glass SelectTrigger's ARIA so the accessibility tree does not change when the Select swaps
+tests/unit/laws/b7-menu-census.spec.ts:40:    ["role=option", /role="option"/],
+tests/unit/laws/dd-control-type.spec.ts:27:        ["src/filter/ui/FilterPanel.vue", '.cp-drawer__body :deep(:is(button, [role="radio"], [role="option"], input, select))'],
+tests/unit/laws/dp1-dock.spec.ts:35:        expect(seat).toMatch(/'dock-trigger dock-select-trigger dock-theme usf-dock__theme'/);
+tests/unit/laws/dp1-dock.spec.ts:138:        expect(band).toMatch(/<Select\s+v-if="spec\.kind === 'segmented' \|\| spec\.kind === 'select'"/);
+tests/unit/laws/o18-n3-two-decimals.spec.ts:25:        expect(formatMultiplier(1.44)).toBe("+44%"); // a zero tenth drops (O54-1)
+tests/unit/laws/r12-integrate.spec.ts:5://    BRAND's seal in the dock is the seat itself, 44 px round (law 5), its ring 2 px clear of the 40 px seal.
+tests/unit/laws/r12-integrate.spec.ts:52:describe("BRAND's seal in the dock is a 44 px seat", () => {
+tests/unit/laws/r12-integrate.spec.ts:54:    it("is 44 px round, the 40 px seal at its centre, its ring on the circle's edge", () => {
+tests/unit/laws/type-floor.spec.ts:2:// text below 12 px (RC6 had 44 such literals in 27 files, 9–11.5 px tick tags, chip counts and seam
+tests/unit/laws/u-f60-cl4-atlas.spec.ts:154:    kind: "segmented" as const,
+tests/unit/lib/search/rank.spec.ts:76:        expect(names("44")).toEqual([]);
+tests/unit/platform/chrome/brand/brand-form.spec.ts:15:        minWidth: 410, minHeight: 48, clear: 11, ground: "light",
+tests/unit/platform/chrome/brand/brand-form.spec.ts:20:        minWidth: 188, minHeight: 94, clear: 11, ground: "light",
+tests/unit/platform/chrome/brand/brand-form.spec.ts:95:                        expect(block, where).toBeGreaterThanOrEqual(art.minHeight);
+tests/unit/platform/chrome/brand/brand-form.spec.ts:106:        const big: BrandArt = { src: "/big.svg", width: 64, height: 64, minWidth: 48, minHeight: 48, clear: 4, ground: "any", source: "test" };
+tests/unit/platform/chrome/brand/brand-mark-shape.spec.ts:5:// 40 px box (44 on a phone), and where the lockup gives way to the name in one cell, the name would fade in at the
+tests/unit/platform/chrome/brand/brand-mark-shape.spec.ts:19:        minWidth: 410, minHeight: 48, clear: 11, ground: "light",
+tests/unit/platform/chrome/brand/brand-mark-shape.spec.ts:24:        minWidth: 188, minHeight: 94, clear: 11, ground: "light",
+tests/unit/platform/chrome/brand/brand-mark-style.spec.ts:5:// footprint, a seal row is a 44 px target, rc.11's route crest keeps rc.11's size, and no ring or line of the mark
+tests/unit/platform/chrome/brand/brand-mark-style.spec.ts:149:    it("stands in a line of 44 px or more", () => {
+tests/unit/platform/chrome/brand/brand-mark-style.spec.ts:187:    it("beside the brand's name (Menu, an embed's credit) makes a row 44 px tall", () => {
+tests/unit/platform/chrome/brand/brand-title-slot.spec.ts:11:    src: "/school-grades/fi-logo.png", width: 2400, height: 282, minWidth: 410, minHeight: 48, clear: 11, ground: "light", source: "test",
+tests/unit/platform/chrome/dock/dock-face.spec.ts:49:        // The built seats' own sums (DockDesk): Find's glyph 44 px and its gap; "Filters" with its count's square
+tests/unit/platform/chrome/dock/dock-plan.spec.ts:227:    find: { word: 70, glyph: 44 },
+tests/unit/platform/chrome/dock/dock-plan.spec.ts:234:    find: { word: 81, glyph: 44 },
+tests/unit/platform/chrome/dock/dock-plan.spec.ts:289:        expect(phonePlan(SCI_PHONE, 81 + 99 + 44 + 18 + 150)).toMatchObject({ where: "one", clip: null, numeral: false });
+tests/unit/platform/chrome/dock/dock-plan.spec.ts:334:        find: { word: 82, glyph: 44 },
+tests/unit/platform/chrome/dock/dock-plan.spec.ts:338:        // 82 + 99 + 44 + one 9 px gap = 234.
+tests/unit/platform/chrome/dock/figure-controls.spec.ts:27:const MEASURE: VizOptionSpec = { kind: "segmented", key: "measure", label: "Measure", dial: true, default: "total", choices: [{ value: "total", label: "Total" },
+tests/unit/platform/chrome/dock/figure-controls.spec.ts:35:    it("maps segmented and select to a choice, a switch to a toggle, and a dial to lead", () => {
+tests/unit/platform/chrome/dock/o95-r11-rail-repair.spec.ts:145:    // edge of the seal's own 44 px circle, 2 px clear of the 40 px seal. It stands on the page line, which never
+tests/unit/platform/chrome/dock/o95-r11-rail-repair.spec.ts:147:    it("the brand's seat is on the page line, and its ring is on the edge of BrandMark's 44 px circle", () => {
+tests/unit/platform/chrome/dock/r12-integrate-plan.spec.ts:14:    gap, a hairline where one follows it): the views' select 62 + 4 + 13, Find's glyph 44 + 4, the held Filters seat
+tests/unit/platform/chrome/dock/r12-integrate-plan.spec.ts:15:    74 + 4 + 13, Menu's glyph 44 + 4 + 13. Its long forms are the default size's. The crest at the size the reader's
+tests/unit/platform/chrome/dock/r12-phone-name-size.spec.ts:16:    find: { word: 82, glyph: 44 },
+tests/unit/platform/chrome/dock/r12-phone-name-size.spec.ts:29:        const at = (m: number) => phonePlan(EDD, m + 44 + 18 + 82);
+tests/unit/platform/chrome/dock/r12-release-repair.spec.ts:148:    find: { word: 81, glyph: 44 },
+tests/unit/platform/chrome/dock/r12-seat-tween.spec.ts:246:            getBoundingClientRect: () => ({ ...at(), width: 98.4, height: 44 }),
+tests/unit/platform/chrome/dock/r12-w-faults.spec.ts:51:    find: { word: 81, glyph: 44 },
+tests/unit/platform/embed/embed.spec.ts:58:        minHeight: h / 4,
+tests/unit/platform/embed/frame-watch.spec.ts:192:        // runs to 900 (a min-height): a box on the way up is read by what it holds, so the frame can shrink.
+
+=== sci-report u/school-grades-sci 6944eca90 12-22 04:15, 666 test files
+-- tokens
+tests/browser/hf15-reading-page.browser.spec.ts:146:            probe.style.fontSize = "var(--type-display-2)";
+tests/browser/home-hero.browser.spec.ts:562:                    probe.style.cssText = "position:absolute;inline-size:var(--space-family)";
+tests/browser/home-hero.browser.spec.ts:654:                        probe.style.cssText = "position:absolute;inline-size:var(--card-pad)";
+tests/browser/n30-scroll-10-ecf-window-values.browser.spec.ts:58:                title: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--type-title")) * 16,
+tests/browser/svf/svf-stack.browser.spec.ts:5:// one gap (8 px, `--space-atom`) under the dock's bottom, read from the box atlas publishes on the root
+tests/unit/check3-edition-line-floor.spec.ts:13:        expect(rule).toContain("font-size: max(0.875rem, var(--type-caption), var(--type-prose-floor));");
+tests/unit/dd-ecf-option-counts.spec.ts:18:        expect(rule).not.toMatch(/--type-caption/);
+tests/unit/home/headline-tile-card.spec.ts:62:        expect(css).toMatch(/\.headline-tile \{[^}]*padding: var\(--card-pad\);/);
+tests/unit/home/headline-tile-card.spec.ts:82:        expect(css).toMatch(/\.headline-tiles__grid \{[^}]*gap: var\(--space-family\);/);
+tests/unit/n30-viz-5-route-keys.spec.ts:24:        expect(block(phone, ".sci-map-marks {")).toContain("font-size: var(--type-small);");
+tests/unit/n30-viz-6-bead-territories.spec.ts:28:        expect(src.slice(at, src.indexOf("}", at))).toContain("font-size: var(--type-small);");
+tests/unit/n7-critical-css-caption-floor.spec.ts:3:// 768 px whatever the pointer, in an `@media (width < 768px)` block that holds `--type-caption-floor` alone, beside
+tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:19:    "@media (width<768px){:root{--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:28:        const narrow = slice.indexOf("@media (width<768px){:root{--type-caption-floor:.875rem}}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:36:        expect(slice).not.toContain("--space-body");
+tests/unit/n7-critical-css-caption-floor.spec.ts:42:        const block = glass.match(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;\}\}/u)?.[0];
+tests/unit/n7-critical-css-caption-floor.spec.ts:44:        expect(deriveCriticalCss(`:root{--type-caption-floor:.75rem}${block}`)).toMatch(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;?\}\}$/u);
+tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and (min-width:768px){:
+tests/unit/n7-critical-css-caption-floor.spec.ts:51:        expect(out).toContain("@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:52:        expect(out).not.toContain("--space-body");
+tests/unit/n7-critical-css-prose-floor.spec.ts:3:// `@media (--phone){:root{--type-prose-floor:var(--type-body)}}`, which the consumer's build writes as
+tests/unit/n7-critical-css-prose-floor.spec.ts:16:            "@layer atlas.recipes{:root{--type-micro:.75rem;--type-prose-floor:0px}" +
+tests/unit/n7-critical-css-prose-floor.spec.ts:17:            "@media(max-width:767.98px){:root{--type-prose-floor:var(--type-body)}}" +
+tests/unit/n7-critical-css-prose-floor.spec.ts:18:            "@media(max-width:767.98px){:root{--shell-head-reserve:1rem;--type-prose-floor:var(--type-body)}}}";
+tests/unit/n7-critical-css-prose-floor.spec.ts:21:        const phone = slice.indexOf("@media(max-width:767.98px){:root{--type-prose-floor:var(--type-body)}}");
+tests/unit/svf/tool-layout.spec.ts:163:    it("the page and the figures' row take --space-section; the head takes --space-body", () => {
+tests/unit/svf/tool-layout.spec.ts:169:        expect(rule(".svf-tool__head")).toMatch(/gap: var\(--space-body/u);
+tests/unit/svf/tool-words.spec.ts:88:            expect(r, `${file} .${cls}`).toMatch(/font-size: max\(14px, var\(--type-caption/u);
+tests/unit/u-b7-critical-css.spec.ts:16:    "@layer theme{:root,:host{--spacing:.25rem}}" +
+tests/unit/u-b7-critical-css.spec.ts:33:        expect(slice).toContain("@layer atlas.recipes{@layer theme{:root,:host{--spacing:.25rem}}");
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:115:        const plain = slice.indexOf(":root{--ui-scale:1;--control-floor:0px");
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+tests/unit/u-st-sci-a.spec.ts:148:        expect(src("home/hero/HeadlineTile.vue")).toContain("font-size: min(var(--type-display-2), calc(100cqi /");
+-- looks
+tests/browser/bead/features/map/bead-camera.browser.spec.ts:9://   · the sheet's Close does the same (the map stayed at 6.44× before);
+tests/browser/bead/features/map/data-table.browser.spec.ts:71:            const e = [...document.querySelectorAll('[role="option"][data-highlighted], [role="option"]:focus')].find((x) => x.getClientRects().length);
+tests/browser/hf-11-internal-only.browser.spec.ts:108:            await page.waitForSelector("[role=option]", { timeout: 10_000 });
+tests/browser/hf-11-internal-only.browser.spec.ts:112:                options: [...document.querySelectorAll("[role=option]")].map((o) => (o.textContent ?? "").trim()),
+tests/browser/home-glance.browser.spec.ts:667:                        sheet: [...document.querySelectorAll('[data-slot="sheet-content"], [role="dialog"]')].filter((d) => d.getClientRects().length).length,
+tests/browser/home-hero.browser.spec.ts:742:            const item = group.locator("[role='option']", { hasText: /^\s*Funding\s*$/ });
+tests/browser/home.browser.spec.ts:8://      44 px tall; at 390 the lede is inside the first viewport and the first tile takes a 2 px focus
+tests/browser/home.browser.spec.ts:138:                    check(row.h >= 44, `${cell}: ${row.id} is ${row.h} px tall`);
+tests/browser/n30-scroll-15-home-hero-fit.browser.spec.ts:3:// production. The hero's side column is 288 px, and its pager (six 44 px dot targets under a finger, in a
+tests/browser/sci-east-motion.browser.spec.ts:120:                // Wide, the control is a segmented row; narrow, glass folds it into a select.
+tests/browser/sci-east-motion.browser.spec.ts:125:                const options = async () => page.locator(`#${await select.getAttribute("aria-controls")} [role="option"]`);
+tests/browser/svf/change-table.browser.spec.ts:51:                    r.segments = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=option]")].map((o) => o.innerText.replace(/\s+/gu, " ").trim(
+tests/browser/svf/checks.browser.spec.ts:391:                const options = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=option]")].map((o) => o.innerText.trim()));
+tests/browser/svf/checks.browser.spec.ts:555:// V-8n (CHECK-N-8c-chromium F-2): under "Anomalies, 2025 to 2026" the no-data ground painted 1.53 (light) and 1.44
+tests/browser/svf/drawer.browser.spec.ts:71:                    [...document.querySelectorAll<HTMLElement>(".glass-dock [data-slot=select-trigger], [data-testid=svf-download]")]
+tests/browser/svf/map-1.browser.spec.ts:117:/** Pick an item in a seat that is a segmented control or a select, by its words. */
+tests/browser/svf/map-1.browser.spec.ts:126:    await page.locator(`[role=option]:has-text("${label}")`).first().click();
+tests/browser/svf/map-1.browser.spec.ts:896:                page.evaluate(() => [...document.querySelectorAll("[data-testid=svf-strip] [role=option]")].map((e) => {
+tests/browser/svf/map-2.browser.spec.ts:3:// D70-33, D70-42, D70-43, D70-44). Each case is written to fail on MAP-1's candidate (the dist at c5f5018d)
+tests/browser/svf/map-2.browser.spec.ts:311:    it.each([C1440, C390])("a school's address opens the school's sheet, with no line about its district (D70-44) ($name)", async (cell) => {
+tests/browser/svf/map-2.browser.spec.ts:317:        note(`D70-44 ${cell.name}`, r);
+tests/browser/svf/map-2.browser.spec.ts:348:                    // option in the page; it is not the shade list's (was every [role=option] outside the strip).
+tests/browser/svf/map-2.browser.spec.ts:349:                    [...document.querySelectorAll("[role=option]")].filter((e) => !e.closest("[data-testid=svf-strip], [data-testid=selection-region]")).map((e) => (e.textConte
+tests/browser/svf/map-2.browser.spec.ts:504:                seat: await page.locator("[data-testid=svf-strip] [role=option][aria-selected=true]").getAttribute("data-year"),
+tests/browser/svf/map.browser.spec.ts:243:            const seats = await page.locator("[data-testid=svf-strip] [role=option]").count();
+tests/browser/svf/map.browser.spec.ts:245:                if (!(await hoverEl(page, "[data-testid=svf-strip] [role=option]", i))) continue;
+tests/browser/svf/map.browser.spec.ts:312:            const seat = page.locator("[data-testid=svf-strip] [role=option]").nth(8);
+tests/browser/svf/map.browser.spec.ts:314:            await hoverEl(page, "[data-testid=svf-strip] [role=option]", 8);
+tests/browser/svf/report-editions.browser.spec.ts:109:                expect(grid.short, "44 px to press").toBe(0);
+tests/browser/svf/search.browser.spec.ts:75:                            [...document.querySelectorAll<HTMLElement>("[data-testid=svf-search-list] [role=option]")].map((o) => {
+tests/browser/svf/search.browser.spec.ts:89:                const first = await page.locator("[data-testid=svf-search-list] [role=option]").first().innerText();
+tests/browser/svf/search.browser.spec.ts:99:                const lit = () => page.locator("[data-testid=svf-search-list] [role=option][data-highlighted]").getAttribute("data-testid");
+tests/browser/svf/timeline.browser.spec.ts:34:        [...document.querySelectorAll(`${sel} [role=option]`)].map((e) => {
+tests/browser/svf/timeline.browser.spec.ts:48:                    const seats = [...grid.querySelectorAll<HTMLElement>("[role=option]")];
+tests/browser/svf/timeline.browser.spec.ts:110:                    const seats = page.locator(`${STRIP} [role=option]`);
+tests/browser/svf/tool-docks.browser.spec.ts:21:        [...document.querySelectorAll<HTMLElement>("[data-testid=svf-docks] [data-slot=select-trigger], [data-testid=svf-table-dock] [data-slot=select-trigger]")]
+tests/browser/svf/tool-docks.browser.spec.ts:89:                        const controls = [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger], button, [role=slider]")]
+tests/browser/svf/tool-overrides.browser.spec.ts:36:                return [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger]")].some((t) => t.getBoundingClientRect().right > db.right - 4 || db.right > inner
+tests/browser/svf/tool-table.browser.spec.ts:109:// V73-10 (OW70-26): below 768 px each sort head's button fills a row at least 44 px tall.
+tests/browser/svf/tool-table.browser.spec.ts:110:describe("V73-10: a phone's sort heads are 44 px rows", () => {
+tests/browser/svf/tool-table.browser.spec.ts:118:                for (const h of heads) expect(h.h, h.text).toBeGreaterThanOrEqual(44);
+tests/browser/svf/tool-words.browser.spec.ts:189:                const options = page.locator("[role=option]");
+tests/browser/svf/trigger-well.browser.spec.ts:27:                    const all = [...document.querySelectorAll<HTMLElement>(".glass-dock [data-slot=select-trigger], .glass-dock [data-testid=svf-download]")].filter(
+tests/browser/svf/trigger-well.browser.spec.ts:56:                            return !!hit && dock.contains(hit) && !hit.closest("button, [role=combobox], [data-slot=select-trigger], a, input, svg, span");
+tests/browser/svf/views.browser.spec.ts:119:                const options = page.locator("[data-slot=select-content] [role=option]");
+tests/browser/svf/views.browser.spec.ts:122:                await page.locator('[role=option]:has-text("Regions")').first().tap();
+tests/browser/svf/words-s44.browser.spec.ts:38:    const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/browser/svf/yearchart-sweep.browser.spec.ts:143:                [...document.querySelectorAll<HTMLElement>("[data-testid=svf-strip] [role=option]")].map((s) => {
+tests/browser/usf/features/flow/show-all-floor.browser.spec.ts:86:        it(`at ${width} by touch the button prints at 14 px or more and keeps its 44 px row`, async () => {
+tests/browser/usf/features/flow/show-all-floor.browser.spec.ts:91:            expect(b!.height).toBeGreaterThanOrEqual(44);
+tests/unit/check3-mp23-cover.spec.ts:4:// digest's N-44.contracted).
+tests/unit/check3-mp23-cover.spec.ts:20:    it("the 115 districts read 503 kbps in fiscal year 2026, the digest's N-44.contracted", () => {
+tests/unit/check3-mp23-cover.spec.ts:24:        expect(facts.contractedPerStudentKbps!).toBeCloseTo(need("N-44.contracted").raw, 1);
+tests/unit/check3-mp23-cover.spec.ts:25:        expect(formatKbpsPerStudent(facts.contractedPerStudentKbps!)).toBe(need("N-44.contracted").printed);
+tests/unit/eddiediff/census-mounted.spec.ts:59:        const tabs = w.findAll("[data-testid=edd-grain] .segmented-tab");
+tests/unit/eddiediff/census-mounted.spec.ts:166:        const tabs = w.findAll("[data-testid=edd-lists] .segmented-tab");
+tests/unit/eddiediff/owed.spec.ts:111:        expect(20 + 24 + 0).toBe(44);
+tests/unit/home/headlines.spec.ts:4:// prints a signed change ("+44.0%"), which "… the fiscal year 2015 total" cannot carry, so the feed's
+tests/unit/legis-parity.spec.ts:8:// (N-44's Jones County and Stanly County), which /sci's cover and IV do not print as the Update does
+tests/unit/n7-critical-css-caption-floor.spec.ts:5:// window under a mouse the slice's base floor (0.75rem) came after the linked sheet and won: a segmented tab read
+tests/unit/o0-selregion-window.spec.ts:18:    it("RENDER: mounting ~315 keys paints exactly ONE [role=option] node (not 315)", () => {
+tests/unit/o0-selregion-window.spec.ts:20:        const options = w.findAll('[role="option"]');
+tests/unit/o0-selregion-window.spec.ts:47:        expect(w.findAll('[role="option"]').length).toBe(1); // STILL one node — windowed
+tests/unit/o0-selregion-window.spec.ts:58:        expect(w.findAll('[role="option"]').length).toBe(1);
+tests/unit/o95-c-contrast.spec.ts:67:        return oklch(Math.min(L, 0.44), C, h);
+tests/unit/o95-c-contrast.spec.ts:71:        expect(light).toContain("--ecf-teal-band: oklch(from var(--ecf-teal-high) min(l, 0.44) c h);");
+tests/unit/o95-c-contrast.spec.ts:93:        // atlas's ink clamp over the warm pole oklch(62% .17 28): L at most 0.44, C at most 0.17.
+tests/unit/o95-c-contrast.spec.ts:94:        expect(ratio(oklch(0.44, 0.17, 28), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/o95-c-contrast.spec.ts:122:        expect(ratio(oklch(0.44, 0.17, 28), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/o95-c-contrast.spec.ts:123:        expect(ratio(oklch(0.44, 0.13, 245), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/owner-1117-h12-ecf-units.spec.ts:27:        expect(ECF_UNITS_DIAL).toMatchObject({ kind: "segmented", key: "flag", scope: "global", dial: true, default: "LEA" });
+tests/unit/school-grades/brand.spec.ts:64:        expect([FI.lockup!.minWidth, FI.lockup!.minHeight, FI.lockup!.clear]).toEqual([410, 48, 11]);
+tests/unit/school-grades/brand.spec.ts:65:        expect([FI.stacked!.minWidth, FI.stacked!.minHeight, FI.stacked!.clear]).toEqual([188, 94, 11]);
+tests/unit/school-grades/corners.spec.ts:112:        const CONTROL = /\.grades-bar\b[^,]*(?:\bbutton\b|\.grades-(?:seat|button|wseat|tool)\b|select-trigger|\.segmented-tabs)/;
+tests/unit/school-grades/figure-shell.spec.ts:234:        // A button that acts and an icon alone: the edge, and the 44 px press area.
+tests/unit/school-grades/figure-shell.spec.ts:237:        // Its 44 px press area is placed on the button itself, at a weight over `.grades-button`'s `all: unset`, which
+tests/unit/school-grades/figures-mount.spec.ts:293:        expect(area(".grades-wdial > .segmented-tabs")).toBe("3 / 1 / 4 / 3");
+tests/unit/school-grades/frame.spec.ts:252:        expect(overCount(IN_BOX + 28, FOOT_LINE + 16)).toBe(44);
+tests/unit/school-grades/frame.spec.ts:256:        expect(fitHeight(520, 1176, 900, 44)).toBe(900 - ABOVE_AND_UNDER - 44);
+tests/unit/school-grades/frame.spec.ts:260:        expect(fitHeight(260, 390, 400, 44)).toBe(Math.round(400 * PHONE_SHARE));
+tests/unit/school-grades/tokens.spec.ts:302:        const bar = rules.find((r) => r.selector.includes(".grades-bar :is(.grades-seat, .grades-button, .grades-wseat, [data-slot=\"select-trigger\"])") && !/:hover|:focus/.te
+tests/unit/school-grades/tokens.spec.ts:312:    it("gives the segmented control no track: no edge, no ground, no clip; the chosen option ink over a 2 px ink rule, the others graphite (DESIGN-v4 6.2)", () => {
+tests/unit/school-grades/tokens.spec.ts:313:        const track = body(".segmented-tabs:not(.segmented-tabs--underline)");
+tests/unit/school-grades/tokens.spec.ts:317:        const rule = body(".segmented-indicator");
+tests/unit/school-grades/tokens.spec.ts:321:        expect(body(".segmented-tabs:not(.segmented-tabs--underline) .segmented-tab")).toMatch(/color: var\(--grades-graphite\)/);
+tests/unit/school-grades/tokens.spec.ts:322:        expect(body(".segmented-tab[data-active]")).toMatch(/color: var\(--grades-ink\)/);
+tests/unit/school-grades/tokens.spec.ts:323:        expect(body(".segmented-tab:not([data-active]):hover")).toMatch(/background: var\(--grades-sunk\)/);
+tests/unit/school-grades/tokens.spec.ts:324:        expect(skin).not.toMatch(/\.segmented-tab \+ \.segmented-tab/);
+tests/unit/school-grades/tokens.spec.ts:338:        expect(body('[data-slot="select-trigger"]')).toMatch(/--control-surface-rim: var\(--grades-edge\)/);
+tests/unit/school-grades/tokens.spec.ts:353:        expect(body('.grades-layer:where([data-slot="sheet-content"])')).toMatch(/z-index: var\(--z-panel\)/);
+tests/unit/sci/features/scatter/c2-followons.spec.ts:150:            value: `${formatUsdPerUnit(cat2PerStudent(row("27A"))!)}, at the $25,000 floor, 44 students`,
+tests/unit/svf/copy-lint.spec.ts:128:const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/unit/svf/tool-export.spec.ts:172:                    SelectTrigger: true,
+tests/unit/svf/tool-legend.spec.ts:114:    // registry, which misses 23 to 32 a year: in 2026 the legend read 44, 28 and 103 charters where the
+tests/unit/svf/tool-select-fit.spec.ts:17:/** Each `<SelectTrigger …>` opening tag, whole. */
+tests/unit/svf/tool-select-fit.spec.ts:19:    return [...text.matchAll(/<SelectTrigger\b[^>]*>/gu)].map((m) => m[0]);
+tests/unit/svf/tool-shade.spec.ts:77:// ramp: none, 1, 2, 3 or more. Districts 2018 to 2026: 44 never changed, 51 once, 13 twice, 7 three times
+tests/unit/svf/tool-shade.spec.ts:81:    // 44, 51, 13 and 7).
+tests/unit/svf/tool-shade.spec.ts:82:    it("districts by the years their discount changed, 2018 to 2027: 44, 49, 12 and 10", () => {
+tests/unit/svf/tool-shade.spec.ts:89:        expect([0, 1, 2, 3].map((k) => cls.filter((x) => x === k).length)).toEqual([44, 49, 12, 10]);
+tests/unit/svf/tool-strip.spec.ts:105:        const opts = strip.findAll("[role=option]");
+tests/unit/svf/tool-strip.spec.ts:113:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:123:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:136:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:144:        const focused = () => strip.findAll("[role=option]").filter((o) => o.attributes("tabindex") === "0").map((o) => o.attributes("data-year"));
+tests/unit/svf/tool-strip.spec.ts:153:        expect(w.findAll("[data-testid=svf-strip] [role=option][aria-selected=true]").map((o) => o.attributes("data-year"))).toEqual(["2024"]);
+tests/unit/svf/tool-strip.spec.ts:185:            expect(w.findAll("[data-testid=svf-strip] [role=option][aria-selected=true]").map((o) => o.attributes("data-year"))).toEqual([String(y)]);
+tests/unit/svf/tool-strip.spec.ts:202:        expect(strip.findAll("[role=option]")).toHaveLength(years.length);
+tests/unit/svf/tool-strip.spec.ts:204:        expect(strip.findAll("[role=option][aria-disabled]")).toHaveLength(0);
+tests/unit/svf/tool-strip.spec.ts:238:        const refs = w.findAll("[data-testid=svf-strip] [role=option]").map((o) => o.get(".svf-strip__ref").text());
+tests/unit/svf/tool-strip.spec.ts:340:// ── O68 V-9b (DIAG-70 D70-13's cause, met again by V-9's controls). Glass's SelectTrigger is `w-full`, so in
+tests/unit/svf/tool-verify-a2.spec.ts:2:// faults 1 to 3 and §6 owed row 3; DIAG-70 D70-42, D70-43, D70-44, OW70-36 and OW70-37), on the served
+tests/unit/svf/tool-verify-a2.spec.ts:142:describe("a school's address opens the school (D70-44, turned round by owner item 74)", () => {
+tests/unit/svf/words-s44.spec.ts:96:const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/unit/u-b3-ecf-consultants-cursor.spec.ts:61:            kind: "segmented",
+tests/unit/u-b7-critical-css.spec.ts:101:// R-303 (G7; U/P18-W0): glass's coarse-pointer block resets the scale and the 44 px control floor on
+tests/unit/u-b7-critical-css.spec.ts:104:describe("R-303: at 390 by touch, a dock control is 44 px or taller (the coarse block rides the inline)", () => {
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+tests/unit/u-b7-s3-figures.spec.ts:294:        // named segmented groups; the Options popover lists the rest (Program).
+tests/unit/u-b7-s3-repair.spec.ts:12://   · O-12 scenes: the /sci scatter scenes each carry the label the segmented control prints, and the
+tests/unit/u-b7-s3-repair.spec.ts:246:describe("O-12: the /sci scatter scenes change only from the segmented control", () => {
+tests/unit/u-b7-usf-u4-population-size.spec.ts:33:        expect(populationMarkPx(1000, maxPop, { min: 10, max: 44 })).toBe(10);
+tests/unit/u-b7b-route-warm.spec.ts:4:// 3.44–5.00 s, hero LCP 5.30 s on the phone profile). The guard now starts the view and the body
+tests/unit/u-dp1-sci-b.spec.ts:237:describe("P1-names-44 · every cross-link names its target route", () => {
+tests/unit/u-dp4-sci.spec.ts:219:        const [lo, hi] = niceDomain([-3.2, 10.7, 25.8]);
+tests/unit/u-dp4-sci.spec.ts:221:        expect(hi).toBeGreaterThanOrEqual(25.8);
+tests/unit/u-dp4-sci.spec.ts:222:        expect(lo).toBeGreaterThan(-25.8);
+tests/unit/u-dp5-sci.spec.ts:109:describe("P4-crit-44 / P5-filters-14 · /demand declares its own as-of", () => {
+tests/unit/u-dp5-sci.spec.ts:475:describe("P5-names-44 / P5-names-46 · the utilization plate names its measure and range once", () => {
+tests/unit/u-dp5-sci.spec.ts:495:describe("P4-crit-48 / P5-legends-44 · the germination plate and the penalty formula", () => {
+tests/unit/u-fold-r1.spec.ts:149:        const pts = [p("37", "North Carolina", 214), p("34", "New Jersey", 1292), p("11", "District of Columbia", 11512), p("44", "Rhode Island", 1060)];
+tests/unit/u-fold-s1.spec.ts:77:        expect(at768).toContain("calc(var(--cp-inset, 1.25rem) + 2.75rem + 0.5rem)");
+tests/unit/u-fold-s3.spec.ts:123:        expect(shareBarSize(0.26, 0.26)).toBe("calc(1.0000 * (100% - 2.75rem))");
+tests/unit/u-fold-s3.spec.ts:124:        expect(shareBarSize(0.13, 0.26)).toBe("calc(0.5000 * (100% - 2.75rem))");
+tests/unit/u-st-p1-sci.spec.ts:16:    const insets = { left: 64, right: 44, top: 44, bottom: 72 };
+tests/unit/u-st-p1-sci.spec.ts:20:        expect(g.width).toBe(504 - 44 - 72);
+tests/unit/u-st-p1-sci.spec.ts:25:        expect(Math.abs(g.left - 64 - (g.right - 44))).toBeLessThan(1);
+tests/unit/u-tp-r1-ecf.spec.ts:24:            ["ECF funding requested", "$44,451,317"], // O54-1: no zero tenth
+tests/unit/usf-o-d6-analytic-beats.spec.ts:36:    const insets = { left: 64, right: 44, top: 44, bottom: 72 };
+tests/unit/usf-o-d6-analytic-beats.spec.ts:45:        // availH = 500 - 44 - 72 = 384 (the constraining, shorter dimension) — the square side.
+tests/unit/usf-o-d6-analytic-beats.spec.ts:47:        // The leftover width (1000-64-44-384=508) splits evenly onto left/right (+254 each).
+tests/unit/usf-o-d6-analytic-beats.spec.ts:49:        expect(grid.right).toBe(44 + 254);
+tests/unit/usf-o-d6-analytic-beats.spec.ts:51:        expect(grid.top).toBe(44);
+tests/unit/usf/features/retention/NetRetentionMap.spec.ts:1:// tests/unit/usf/features/retention/NetRetentionMap.spec.ts — VAL-1 V-44. /usf's "Disbursements per $1
+tests/unit/usf/features/retention/NetRetentionMap.spec.ts:28:describe("V-44 · the per-$1 face sorts on the unrounded value", () => {
+tests/unit/v19-l44-usf-2021-marker.spec.ts:1:// Validation 2026-11-19, ledger row 44 (usf:U-2021): the decade marker said "FY2021: no FCC Monitoring
+tests/unit/v19-l44-usf-2021-marker.spec.ts:13:describe("ledger row 44: the 2021 marker claims only what holds", () => {
+tests/unit/w-ecf-a07-viewset.spec.ts:2:// rendered forms as ONE `VizSetContract` on the contract, the segmented `view` dial is DERIVED
+tests/unit/w-ecf-a07-viewset.spec.ts:70:            kind: "segmented",
+tests/unit/w-ecf-a07-viewset.spec.ts:168:        expect(spec.kind).toBe("segmented");
+tests/unit/wv-r296-home-digests.spec.ts:38:    // row 44: report year 2021 is not on disk.
+
+=== sci-report u/o95-r12-sci 0e29a45c0 12-22 03:04, 656 test files
+-- tokens
+tests/browser/hf15-reading-page.browser.spec.ts:146:            probe.style.fontSize = "var(--type-display-2)";
+tests/browser/home-hero.browser.spec.ts:562:                    probe.style.cssText = "position:absolute;inline-size:var(--space-family)";
+tests/browser/home-hero.browser.spec.ts:654:                        probe.style.cssText = "position:absolute;inline-size:var(--card-pad)";
+tests/browser/n30-scroll-10-ecf-window-values.browser.spec.ts:58:                title: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--type-title")) * 16,
+tests/browser/svf/svf-stack.browser.spec.ts:5:// one gap (8 px, `--space-atom`) under the dock's bottom, read from the box atlas publishes on the root
+tests/unit/check3-edition-line-floor.spec.ts:13:        expect(rule).toContain("font-size: max(0.875rem, var(--type-caption), var(--type-prose-floor));");
+tests/unit/dd-ecf-option-counts.spec.ts:18:        expect(rule).not.toMatch(/--type-caption/);
+tests/unit/home/headline-tile-card.spec.ts:62:        expect(css).toMatch(/\.headline-tile \{[^}]*padding: var\(--card-pad\);/);
+tests/unit/home/headline-tile-card.spec.ts:82:        expect(css).toMatch(/\.headline-tiles__grid \{[^}]*gap: var\(--space-family\);/);
+tests/unit/n30-viz-5-route-keys.spec.ts:24:        expect(block(phone, ".sci-map-marks {")).toContain("font-size: var(--type-small);");
+tests/unit/n30-viz-6-bead-territories.spec.ts:28:        expect(src.slice(at, src.indexOf("}", at))).toContain("font-size: var(--type-small);");
+tests/unit/n7-critical-css-caption-floor.spec.ts:3:// 768 px whatever the pointer, in an `@media (width < 768px)` block that holds `--type-caption-floor` alone, beside
+tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:19:    "@media (width<768px){:root{--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:28:        const narrow = slice.indexOf("@media (width<768px){:root{--type-caption-floor:.875rem}}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:36:        expect(slice).not.toContain("--space-body");
+tests/unit/n7-critical-css-caption-floor.spec.ts:42:        const block = glass.match(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;\}\}/u)?.[0];
+tests/unit/n7-critical-css-caption-floor.spec.ts:44:        expect(deriveCriticalCss(`:root{--type-caption-floor:.75rem}${block}`)).toMatch(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;?\}\}$/u);
+tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and (min-width:768px){:
+tests/unit/n7-critical-css-caption-floor.spec.ts:51:        expect(out).toContain("@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}");
+tests/unit/n7-critical-css-caption-floor.spec.ts:52:        expect(out).not.toContain("--space-body");
+tests/unit/n7-critical-css-prose-floor.spec.ts:3:// `@media (--phone){:root{--type-prose-floor:var(--type-body)}}`, which the consumer's build writes as
+tests/unit/n7-critical-css-prose-floor.spec.ts:16:            "@layer atlas.recipes{:root{--type-micro:.75rem;--type-prose-floor:0px}" +
+tests/unit/n7-critical-css-prose-floor.spec.ts:17:            "@media(max-width:767.98px){:root{--type-prose-floor:var(--type-body)}}" +
+tests/unit/n7-critical-css-prose-floor.spec.ts:18:            "@media(max-width:767.98px){:root{--shell-head-reserve:1rem;--type-prose-floor:var(--type-body)}}}";
+tests/unit/n7-critical-css-prose-floor.spec.ts:21:        const phone = slice.indexOf("@media(max-width:767.98px){:root{--type-prose-floor:var(--type-body)}}");
+tests/unit/svf/tool-layout.spec.ts:163:    it("the page and the figures' row take --space-section; the head takes --space-body", () => {
+tests/unit/svf/tool-layout.spec.ts:169:        expect(rule(".svf-tool__head")).toMatch(/gap: var\(--space-body/u);
+tests/unit/svf/tool-words.spec.ts:88:            expect(r, `${file} .${cls}`).toMatch(/font-size: max\(14px, var\(--type-caption/u);
+tests/unit/u-b7-critical-css.spec.ts:16:    "@layer theme{:root,:host{--spacing:.25rem}}" +
+tests/unit/u-b7-critical-css.spec.ts:33:        expect(slice).toContain("@layer atlas.recipes{@layer theme{:root,:host{--spacing:.25rem}}");
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:115:        const plain = slice.indexOf(":root{--ui-scale:1;--control-floor:0px");
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+tests/unit/u-st-sci-a.spec.ts:148:        expect(src("home/hero/HeadlineTile.vue")).toContain("font-size: min(var(--type-display-2), calc(100cqi /");
+-- looks
+tests/browser/bead/features/map/bead-camera.browser.spec.ts:9://   · the sheet's Close does the same (the map stayed at 6.44× before);
+tests/browser/bead/features/map/data-table.browser.spec.ts:71:            const e = [...document.querySelectorAll('[role="option"][data-highlighted], [role="option"]:focus')].find((x) => x.getClientRects().length);
+tests/browser/hf-11-internal-only.browser.spec.ts:108:            await page.waitForSelector("[role=option]", { timeout: 10_000 });
+tests/browser/hf-11-internal-only.browser.spec.ts:112:                options: [...document.querySelectorAll("[role=option]")].map((o) => (o.textContent ?? "").trim()),
+tests/browser/home-glance.browser.spec.ts:667:                        sheet: [...document.querySelectorAll('[data-slot="sheet-content"], [role="dialog"]')].filter((d) => d.getClientRects().length).length,
+tests/browser/home-hero.browser.spec.ts:742:            const item = group.locator("[role='option']", { hasText: /^\s*Funding\s*$/ });
+tests/browser/home.browser.spec.ts:8://      44 px tall; at 390 the lede is inside the first viewport and the first tile takes a 2 px focus
+tests/browser/home.browser.spec.ts:138:                    check(row.h >= 44, `${cell}: ${row.id} is ${row.h} px tall`);
+tests/browser/n30-scroll-15-home-hero-fit.browser.spec.ts:3:// production. The hero's side column is 288 px, and its pager (six 44 px dot targets under a finger, in a
+tests/browser/sci-east-motion.browser.spec.ts:120:                // Wide, the control is a segmented row; narrow, glass folds it into a select.
+tests/browser/sci-east-motion.browser.spec.ts:125:                const options = async () => page.locator(`#${await select.getAttribute("aria-controls")} [role="option"]`);
+tests/browser/svf/change-table.browser.spec.ts:51:                    r.segments = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=option]")].map((o) => o.innerText.replace(/\s+/gu, " ").trim(
+tests/browser/svf/checks.browser.spec.ts:391:                const options = await page.evaluate(() => [...document.querySelectorAll<HTMLElement>("[role=option]")].map((o) => o.innerText.trim()));
+tests/browser/svf/checks.browser.spec.ts:555:// V-8n (CHECK-N-8c-chromium F-2): under "Anomalies, 2025 to 2026" the no-data ground painted 1.53 (light) and 1.44
+tests/browser/svf/drawer.browser.spec.ts:71:                    [...document.querySelectorAll<HTMLElement>(".glass-dock [data-slot=select-trigger], [data-testid=svf-download]")]
+tests/browser/svf/map-1.browser.spec.ts:117:/** Pick an item in a seat that is a segmented control or a select, by its words. */
+tests/browser/svf/map-1.browser.spec.ts:126:    await page.locator(`[role=option]:has-text("${label}")`).first().click();
+tests/browser/svf/map-1.browser.spec.ts:896:                page.evaluate(() => [...document.querySelectorAll("[data-testid=svf-strip] [role=option]")].map((e) => {
+tests/browser/svf/map-2.browser.spec.ts:3:// D70-33, D70-42, D70-43, D70-44). Each case is written to fail on MAP-1's candidate (the dist at c5f5018d)
+tests/browser/svf/map-2.browser.spec.ts:311:    it.each([C1440, C390])("a school's address opens the school's sheet, with no line about its district (D70-44) ($name)", async (cell) => {
+tests/browser/svf/map-2.browser.spec.ts:317:        note(`D70-44 ${cell.name}`, r);
+tests/browser/svf/map-2.browser.spec.ts:348:                    // option in the page; it is not the shade list's (was every [role=option] outside the strip).
+tests/browser/svf/map-2.browser.spec.ts:349:                    [...document.querySelectorAll("[role=option]")].filter((e) => !e.closest("[data-testid=svf-strip], [data-testid=selection-region]")).map((e) => (e.textConte
+tests/browser/svf/map-2.browser.spec.ts:504:                seat: await page.locator("[data-testid=svf-strip] [role=option][aria-selected=true]").getAttribute("data-year"),
+tests/browser/svf/map.browser.spec.ts:243:            const seats = await page.locator("[data-testid=svf-strip] [role=option]").count();
+tests/browser/svf/map.browser.spec.ts:245:                if (!(await hoverEl(page, "[data-testid=svf-strip] [role=option]", i))) continue;
+tests/browser/svf/map.browser.spec.ts:312:            const seat = page.locator("[data-testid=svf-strip] [role=option]").nth(8);
+tests/browser/svf/map.browser.spec.ts:314:            await hoverEl(page, "[data-testid=svf-strip] [role=option]", 8);
+tests/browser/svf/report-editions.browser.spec.ts:109:                expect(grid.short, "44 px to press").toBe(0);
+tests/browser/svf/search.browser.spec.ts:75:                            [...document.querySelectorAll<HTMLElement>("[data-testid=svf-search-list] [role=option]")].map((o) => {
+tests/browser/svf/search.browser.spec.ts:89:                const first = await page.locator("[data-testid=svf-search-list] [role=option]").first().innerText();
+tests/browser/svf/search.browser.spec.ts:99:                const lit = () => page.locator("[data-testid=svf-search-list] [role=option][data-highlighted]").getAttribute("data-testid");
+tests/browser/svf/timeline.browser.spec.ts:34:        [...document.querySelectorAll(`${sel} [role=option]`)].map((e) => {
+tests/browser/svf/timeline.browser.spec.ts:48:                    const seats = [...grid.querySelectorAll<HTMLElement>("[role=option]")];
+tests/browser/svf/timeline.browser.spec.ts:110:                    const seats = page.locator(`${STRIP} [role=option]`);
+tests/browser/svf/tool-docks.browser.spec.ts:21:        [...document.querySelectorAll<HTMLElement>("[data-testid=svf-docks] [data-slot=select-trigger], [data-testid=svf-table-dock] [data-slot=select-trigger]")]
+tests/browser/svf/tool-docks.browser.spec.ts:89:                        const controls = [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger], button, [role=slider]")]
+tests/browser/svf/tool-overrides.browser.spec.ts:36:                return [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger]")].some((t) => t.getBoundingClientRect().right > db.right - 4 || db.right > inner
+tests/browser/svf/tool-table.browser.spec.ts:109:// V73-10 (OW70-26): below 768 px each sort head's button fills a row at least 44 px tall.
+tests/browser/svf/tool-table.browser.spec.ts:110:describe("V73-10: a phone's sort heads are 44 px rows", () => {
+tests/browser/svf/tool-table.browser.spec.ts:118:                for (const h of heads) expect(h.h, h.text).toBeGreaterThanOrEqual(44);
+tests/browser/svf/tool-words.browser.spec.ts:189:                const options = page.locator("[role=option]");
+tests/browser/svf/trigger-well.browser.spec.ts:27:                    const all = [...document.querySelectorAll<HTMLElement>(".glass-dock [data-slot=select-trigger], .glass-dock [data-testid=svf-download]")].filter(
+tests/browser/svf/trigger-well.browser.spec.ts:56:                            return !!hit && dock.contains(hit) && !hit.closest("button, [role=combobox], [data-slot=select-trigger], a, input, svg, span");
+tests/browser/svf/views.browser.spec.ts:119:                const options = page.locator("[data-slot=select-content] [role=option]");
+tests/browser/svf/views.browser.spec.ts:122:                await page.locator('[role=option]:has-text("Regions")').first().tap();
+tests/browser/svf/words-s44.browser.spec.ts:38:    const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/browser/svf/yearchart-sweep.browser.spec.ts:143:                [...document.querySelectorAll<HTMLElement>("[data-testid=svf-strip] [role=option]")].map((s) => {
+tests/browser/usf/features/flow/show-all-floor.browser.spec.ts:86:        it(`at ${width} by touch the button prints at 14 px or more and keeps its 44 px row`, async () => {
+tests/browser/usf/features/flow/show-all-floor.browser.spec.ts:91:            expect(b!.height).toBeGreaterThanOrEqual(44);
+tests/unit/check3-mp23-cover.spec.ts:4:// digest's N-44.contracted).
+tests/unit/check3-mp23-cover.spec.ts:20:    it("the 115 districts read 503 kbps in fiscal year 2026, the digest's N-44.contracted", () => {
+tests/unit/check3-mp23-cover.spec.ts:24:        expect(facts.contractedPerStudentKbps!).toBeCloseTo(need("N-44.contracted").raw, 1);
+tests/unit/check3-mp23-cover.spec.ts:25:        expect(formatKbpsPerStudent(facts.contractedPerStudentKbps!)).toBe(need("N-44.contracted").printed);
+tests/unit/eddiediff/census-mounted.spec.ts:59:        const tabs = w.findAll("[data-testid=edd-grain] .segmented-tab");
+tests/unit/eddiediff/census-mounted.spec.ts:166:        const tabs = w.findAll("[data-testid=edd-lists] .segmented-tab");
+tests/unit/eddiediff/owed.spec.ts:111:        expect(20 + 24 + 0).toBe(44);
+tests/unit/home/headlines.spec.ts:4:// prints a signed change ("+44.0%"), which "… the fiscal year 2015 total" cannot carry, so the feed's
+tests/unit/legis-parity.spec.ts:8:// (N-44's Jones County and Stanly County), which /sci's cover and IV do not print as the Update does
+tests/unit/n7-critical-css-caption-floor.spec.ts:5:// window under a mouse the slice's base floor (0.75rem) came after the linked sheet and won: a segmented tab read
+tests/unit/o0-selregion-window.spec.ts:18:    it("RENDER: mounting ~315 keys paints exactly ONE [role=option] node (not 315)", () => {
+tests/unit/o0-selregion-window.spec.ts:20:        const options = w.findAll('[role="option"]');
+tests/unit/o0-selregion-window.spec.ts:47:        expect(w.findAll('[role="option"]').length).toBe(1); // STILL one node — windowed
+tests/unit/o0-selregion-window.spec.ts:58:        expect(w.findAll('[role="option"]').length).toBe(1);
+tests/unit/o95-c-contrast.spec.ts:67:        return oklch(Math.min(L, 0.44), C, h);
+tests/unit/o95-c-contrast.spec.ts:71:        expect(light).toContain("--ecf-teal-band: oklch(from var(--ecf-teal-high) min(l, 0.44) c h);");
+tests/unit/o95-c-contrast.spec.ts:93:        // atlas's ink clamp over the warm pole oklch(62% .17 28): L at most 0.44, C at most 0.17.
+tests/unit/o95-c-contrast.spec.ts:94:        expect(ratio(oklch(0.44, 0.17, 28), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/o95-c-contrast.spec.ts:122:        expect(ratio(oklch(0.44, 0.17, 28), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/o95-c-contrast.spec.ts:123:        expect(ratio(oklch(0.44, 0.13, 245), PAGE.light.card)).toBeGreaterThanOrEqual(4.5);
+tests/unit/owner-1117-h12-ecf-units.spec.ts:27:        expect(ECF_UNITS_DIAL).toMatchObject({ kind: "segmented", key: "flag", scope: "global", dial: true, default: "LEA" });
+tests/unit/school-grades/corners.spec.ts:112:        const CONTROL = /\.grades-bar\b[^,]*(?:\bbutton\b|\.grades-(?:seat|button|wseat|tool)\b|select-trigger|\.segmented-tabs)/;
+tests/unit/school-grades/figures-mount.spec.ts:293:        expect(area(".grades-wdial > .segmented-tabs")).toBe("3 / 1 / 4 / 3");
+tests/unit/school-grades/frame.spec.ts:252:        expect(overCount(IN_BOX + 28, FOOT_LINE + 16)).toBe(44);
+tests/unit/school-grades/frame.spec.ts:256:        expect(fitHeight(520, 1176, 900, 44)).toBe(900 - ABOVE_AND_UNDER - 44);
+tests/unit/school-grades/frame.spec.ts:260:        expect(fitHeight(260, 390, 400, 44)).toBe(Math.round(400 * PHONE_SHARE));
+tests/unit/school-grades/tokens.spec.ts:296:        const bar = rules.find((r) => r.selector.includes(".grades-bar :is(.grades-seat, .grades-button, .grades-wseat, [data-slot=\"select-trigger\"])") && !/:hover|:focus/.te
+tests/unit/school-grades/tokens.spec.ts:306:    it("gives the segmented control no track: no edge, no ground, no clip; the chosen option an ink cell at the control corner", () => {
+tests/unit/school-grades/tokens.spec.ts:307:        const track = body(".segmented-tabs:not(.segmented-tabs--underline)");
+tests/unit/school-grades/tokens.spec.ts:311:        expect(body(".segmented-indicator")).toMatch(/border-radius: var\(--grades-radius-control\)/);
+tests/unit/school-grades/tokens.spec.ts:312:        expect(skin).not.toMatch(/\.segmented-tab \+ \.segmented-tab/);
+tests/unit/school-grades/tokens.spec.ts:316:        expect(body(".segmented-indicator")).toMatch(/background: var\(--grades-ink\)/);
+tests/unit/school-grades/tokens.spec.ts:317:        expect(body('.segmented-tab[data-active]')).toMatch(/color: var\(--grades-paper\)/);
+tests/unit/school-grades/tokens.spec.ts:328:        expect(body('[data-slot="select-trigger"]')).toMatch(/--control-surface-rim: var\(--grades-edge\)/);
+tests/unit/school-grades/tokens.spec.ts:343:        expect(body('.grades-layer:where([data-slot="sheet-content"])')).toMatch(/z-index: var\(--z-panel\)/);
+tests/unit/sci/features/scatter/c2-followons.spec.ts:150:            value: `${formatUsdPerUnit(cat2PerStudent(row("27A"))!)}, at the $25,000 floor, 44 students`,
+tests/unit/svf/copy-lint.spec.ts:128:const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/unit/svf/tool-export.spec.ts:172:                    SelectTrigger: true,
+tests/unit/svf/tool-legend.spec.ts:114:    // registry, which misses 23 to 32 a year: in 2026 the legend read 44, 28 and 103 charters where the
+tests/unit/svf/tool-select-fit.spec.ts:17:/** Each `<SelectTrigger …>` opening tag, whole. */
+tests/unit/svf/tool-select-fit.spec.ts:19:    return [...text.matchAll(/<SelectTrigger\b[^>]*>/gu)].map((m) => m[0]);
+tests/unit/svf/tool-shade.spec.ts:77:// ramp: none, 1, 2, 3 or more. Districts 2018 to 2026: 44 never changed, 51 once, 13 twice, 7 three times
+tests/unit/svf/tool-shade.spec.ts:81:    // 44, 51, 13 and 7).
+tests/unit/svf/tool-shade.spec.ts:82:    it("districts by the years their discount changed, 2018 to 2027: 44, 49, 12 and 10", () => {
+tests/unit/svf/tool-shade.spec.ts:89:        expect([0, 1, 2, 3].map((k) => cls.filter((x) => x === k).length)).toEqual([44, 49, 12, 10]);
+tests/unit/svf/tool-strip.spec.ts:105:        const opts = strip.findAll("[role=option]");
+tests/unit/svf/tool-strip.spec.ts:113:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:123:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:136:        const opts = w.findAll("[data-testid=svf-strip] [role=option]");
+tests/unit/svf/tool-strip.spec.ts:144:        const focused = () => strip.findAll("[role=option]").filter((o) => o.attributes("tabindex") === "0").map((o) => o.attributes("data-year"));
+tests/unit/svf/tool-strip.spec.ts:153:        expect(w.findAll("[data-testid=svf-strip] [role=option][aria-selected=true]").map((o) => o.attributes("data-year"))).toEqual(["2024"]);
+tests/unit/svf/tool-strip.spec.ts:185:            expect(w.findAll("[data-testid=svf-strip] [role=option][aria-selected=true]").map((o) => o.attributes("data-year"))).toEqual([String(y)]);
+tests/unit/svf/tool-strip.spec.ts:202:        expect(strip.findAll("[role=option]")).toHaveLength(years.length);
+tests/unit/svf/tool-strip.spec.ts:204:        expect(strip.findAll("[role=option][aria-disabled]")).toHaveLength(0);
+tests/unit/svf/tool-strip.spec.ts:238:        const refs = w.findAll("[data-testid=svf-strip] [role=option]").map((o) => o.get(".svf-strip__ref").text());
+tests/unit/svf/tool-strip.spec.ts:340:// ── O68 V-9b (DIAG-70 D70-13's cause, met again by V-9's controls). Glass's SelectTrigger is `w-full`, so in
+tests/unit/svf/tool-verify-a2.spec.ts:2:// faults 1 to 3 and §6 owed row 3; DIAG-70 D70-42, D70-43, D70-44, OW70-36 and OW70-37), on the served
+tests/unit/svf/tool-verify-a2.spec.ts:142:describe("a school's address opens the school (D70-44, turned round by owner item 74)", () => {
+tests/unit/svf/words-s44.spec.ts:96:const CONTROL = "button, label, a, option, [role=option], [role=tab]";
+tests/unit/u-b3-ecf-consultants-cursor.spec.ts:61:            kind: "segmented",
+tests/unit/u-b7-critical-css.spec.ts:101:// R-303 (G7; U/P18-W0): glass's coarse-pointer block resets the scale and the 44 px control floor on
+tests/unit/u-b7-critical-css.spec.ts:104:describe("R-303: at 390 by touch, a dock control is 44 px or taller (the coarse block rides the inline)", () => {
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+tests/unit/u-b7-s3-figures.spec.ts:294:        // named segmented groups; the Options popover lists the rest (Program).
+tests/unit/u-b7-s3-repair.spec.ts:12://   · O-12 scenes: the /sci scatter scenes each carry the label the segmented control prints, and the
+tests/unit/u-b7-s3-repair.spec.ts:246:describe("O-12: the /sci scatter scenes change only from the segmented control", () => {
+tests/unit/u-b7-usf-u4-population-size.spec.ts:33:        expect(populationMarkPx(1000, maxPop, { min: 10, max: 44 })).toBe(10);
+tests/unit/u-b7b-route-warm.spec.ts:4:// 3.44–5.00 s, hero LCP 5.30 s on the phone profile). The guard now starts the view and the body
+tests/unit/u-dp1-sci-b.spec.ts:237:describe("P1-names-44 · every cross-link names its target route", () => {
+tests/unit/u-dp4-sci.spec.ts:219:        const [lo, hi] = niceDomain([-3.2, 10.7, 25.8]);
+tests/unit/u-dp4-sci.spec.ts:221:        expect(hi).toBeGreaterThanOrEqual(25.8);
+tests/unit/u-dp4-sci.spec.ts:222:        expect(lo).toBeGreaterThan(-25.8);
+tests/unit/u-dp5-sci.spec.ts:109:describe("P4-crit-44 / P5-filters-14 · /demand declares its own as-of", () => {
+tests/unit/u-dp5-sci.spec.ts:475:describe("P5-names-44 / P5-names-46 · the utilization plate names its measure and range once", () => {
+tests/unit/u-dp5-sci.spec.ts:495:describe("P4-crit-48 / P5-legends-44 · the germination plate and the penalty formula", () => {
+tests/unit/u-fold-r1.spec.ts:149:        const pts = [p("37", "North Carolina", 214), p("34", "New Jersey", 1292), p("11", "District of Columbia", 11512), p("44", "Rhode Island", 1060)];
+tests/unit/u-fold-s1.spec.ts:77:        expect(at768).toContain("calc(var(--cp-inset, 1.25rem) + 2.75rem + 0.5rem)");
+tests/unit/u-fold-s3.spec.ts:123:        expect(shareBarSize(0.26, 0.26)).toBe("calc(1.0000 * (100% - 2.75rem))");
+tests/unit/u-fold-s3.spec.ts:124:        expect(shareBarSize(0.13, 0.26)).toBe("calc(0.5000 * (100% - 2.75rem))");
+tests/unit/u-st-p1-sci.spec.ts:16:    const insets = { left: 64, right: 44, top: 44, bottom: 72 };
+tests/unit/u-st-p1-sci.spec.ts:20:        expect(g.width).toBe(504 - 44 - 72);
+tests/unit/u-st-p1-sci.spec.ts:25:        expect(Math.abs(g.left - 64 - (g.right - 44))).toBeLessThan(1);
+tests/unit/u-tp-r1-ecf.spec.ts:24:            ["ECF funding requested", "$44,451,317"], // O54-1: no zero tenth
+tests/unit/usf-o-d6-analytic-beats.spec.ts:36:    const insets = { left: 64, right: 44, top: 44, bottom: 72 };
+tests/unit/usf-o-d6-analytic-beats.spec.ts:45:        // availH = 500 - 44 - 72 = 384 (the constraining, shorter dimension) — the square side.
+tests/unit/usf-o-d6-analytic-beats.spec.ts:47:        // The leftover width (1000-64-44-384=508) splits evenly onto left/right (+254 each).
+tests/unit/usf-o-d6-analytic-beats.spec.ts:49:        expect(grid.right).toBe(44 + 254);
+tests/unit/usf-o-d6-analytic-beats.spec.ts:51:        expect(grid.top).toBe(44);
+tests/unit/usf/features/retention/NetRetentionMap.spec.ts:1:// tests/unit/usf/features/retention/NetRetentionMap.spec.ts — VAL-1 V-44. /usf's "Disbursements per $1
+tests/unit/usf/features/retention/NetRetentionMap.spec.ts:28:describe("V-44 · the per-$1 face sorts on the unrounded value", () => {
+tests/unit/v19-l44-usf-2021-marker.spec.ts:1:// Validation 2026-11-19, ledger row 44 (usf:U-2021): the decade marker said "FY2021: no FCC Monitoring
+tests/unit/v19-l44-usf-2021-marker.spec.ts:13:describe("ledger row 44: the 2021 marker claims only what holds", () => {
+tests/unit/w-ecf-a07-viewset.spec.ts:2:// rendered forms as ONE `VizSetContract` on the contract, the segmented `view` dial is DERIVED
+tests/unit/w-ecf-a07-viewset.spec.ts:70:            kind: "segmented",
+tests/unit/w-ecf-a07-viewset.spec.ts:168:        expect(spec.kind).toBe("segmented");
+tests/unit/wv-r296-home-digests.spec.ts:38:    // row 44: report year 2021 is not on disk.
+
+=== value.js val-431 8d68b2a4f 12-04 21:34, 701 test files
+-- tokens
+demo/test/shell/x-0hm-proportion.test.ts:11: * D-31: the vote's coarse-pointer target meets `--touch-target`.
+demo/test/shell/x-0hm-proportion.test.ts:110:describe("D-31 — the vote's coarse target meets --touch-target", () => {
+demo/test/shell/x-0hm-proportion.test.ts:116:        expect(rule![1]).toMatch(/inset-block:[^;]*var\(--touch-target/);
+demo/test/shell/x-0hm-proportion.test.ts:117:        expect(rule![1]).toMatch(/inset-inline:[^;]*var\(--touch-target/);
+e2e/smoke/a11y-control-targets.spec.ts:266: * `--control-h-*` size axis.
+e2e/smoke/a11y-control-targets.spec.ts:273: *   components/button/styles.css        --button-size:             var(--control-h-{xs,sm,md,lg})
+e2e/smoke/a11y-control-targets.spec.ts:274: *   components/toggle-group/styles.css  --toggle-group-item-size:  var(--control-h-{sm,md,lg})
+e2e/smoke/a11y-control-targets.spec.ts:275: *   search.js                           --control-pill-h:          var(--control-h-{sm,lg})
+e2e/smoke/a11y-control-targets.spec.ts:276: *   components/_shared/field-control.css --field-control-height:   var(--control-h-{sm,md,lg})
+e2e/smoke/a11y-control-targets.spec.ts:343:                    controlFloor: resolve(el, "var(--control-floor)"),
+e2e/smoke/a11y-control-targets.spec.ts:387:            if (row.token <= 0) continue; // the rung publishes no --control-h-* token
+e2e/smoke/a11y-select-title.spec.ts:52: * B2 (`W4.md:389`) — "`blockSize` of each trigger == the resolved `--control-h-sm`, and
+e2e/smoke/a11y-select-title.spec.ts:55: * measured. The lift arm drives `--ui-scale` / `--control-floor` to the values the
+e2e/smoke/a11y-select-title.spec.ts:58: * --control-floor: var(--touch-target, 2.75rem); } }`) and re-measures: a trigger whose
+e2e/smoke/a11y-select-title.spec.ts:206:                style.textContent = `:root{--ui-scale:${override.uiScale} !important;--control-floor:${override.controlFloor} !important;}`;
+e2e/smoke/a11y-select-title.spec.ts:287:                    tokenSm: resolveLen(el, "var(--control-h-sm)"),
+e2e/smoke/a11y-select-title.spec.ts:433:                    `${where}: --control-h-sm resolved to 0 — the producer size axis is not in this element's cascade`,
+e2e/smoke/a11y-select-title.spec.ts:439:                    `${where}: blockSize=${row.blockSize} != --control-h-sm=${row.tokenSm} (fine)`,
+e2e/smoke/a11y-select-title.spec.ts:445:                    `${where}: --control-h-sm did not lift under the coarse axis (${row.tokenSm} → ${lifted.tokenSm})`,
+e2e/smoke/a11y-select-title.spec.ts:450:                    `${where}: blockSize=${lifted.blockSize} != --control-h-sm=${lifted.tokenSm} under the coarse axis — the height does not ride the axis`,
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:20: *   SS8-0523  the flag badge renders at `--type-small` (no caption size).
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:200:    test("SS8-0523 · the flag badge renders at --type-small", async ({ page }) => {
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:206:            probe.style.fontSize = "var(--type-small)";
+e2e/smoke/mobile/a11y-control-targets.spec.ts:14: * (a control reaching `--control-floor`, not merely clearing 24px) is asserted only
+e2e/smoke/mobile/a11y-control-targets.spec.ts:249: * rides the `--control-h-*` axis iff it declares one of the producer's four published
+e2e/smoke/mobile/a11y-control-targets.spec.ts:307:                    controlFloor: resolve(el, "var(--control-floor)"),
+e2e/smoke/mobile/a11y-control-targets.spec.ts:375:                        `< --control-floor=${row.controlFloor} [class="${row.cls}"]`,
+e2e/smoke/mobile/a11y-control-targets.spec.ts:386:    // `--control-h-*` axis — the mobile dock substitutes a dropdown trigger
+e2e/smoke/mobile/a11y-control-targets.spec.ts:399:        "controls that never take the coarse lift to --control-floor",
+e2e/smoke/mobile/blob-presence-mobile.spec.ts:28:    // (φ·--type-display-2 + 0.75rem) / 0.76, and CSS clamp lets MIN beat MAX.
+e2e/smoke/mobile/channel-console.spec.ts:48: * `--slider-touch-target`, 2.875rem), the targets of two neighbouring rails
+e2e/smoke/oracles/o10-type-locks.spec.ts:101:        // one golden rung, display-3 → --type-display-2 (landed 5f273ae). The lock
+e2e/smoke/oracles/o10-type-locks.spec.ts:103:        const display2 = await resolveTokenPx(page, "--type-display-2");
+e2e/smoke/oracles/o10-type-locks.spec.ts:104:        const display1 = await resolveTokenPx(page, "--type-display-1");
+e2e/smoke/oracles/o10-type-locks.spec.ts:158:        const display2 = await resolveTokenPx(page, "--type-display-2");
+e2e/smoke/oracles/o10-type-locks.spec.ts:172:        // title's own rung (`--pane-title-size`, PaneHeader) floors one rung
+e2e/smoke/oracles/o10-type-locks.spec.ts:173:        // higher, at --type-title. X-DS pass 9 (V9C-02), a named re-aim: the
+e2e/smoke/oracles/o10-type-locks.spec.ts:177:        const display1 = await resolveTokenPx(page, "--type-display-1");
+e2e/smoke/oracles/o10-type-locks.spec.ts:178:        const heading = await resolveTokenPx(page, "--type-heading");
+e2e/smoke/oracles/o10-type-locks.spec.ts:179:        const titleRung = await resolveTokenPx(page, "--type-title");
+e2e/smoke/oracles/o12-blob-seat.spec.ts:29:    // (φ·--type-display-2 + 0.75rem) / 0.76, and CSS clamp lets MIN beat MAX.
+test/css/bbnf-gap.test.ts:207:        expect(roundTrip("calc(2*var(--spacing)*-1)")).toEqual(call("calc", space(
+test/css/bbnf-gap.test.ts:208:            num(2), kw("*"), call("var", kw("--spacing")), kw("*"), num(-1))));
+test/css/bbnf-gap.test.ts:223:        expect(parseStylesheet(".a { margin-inline: calc(2*var(--spacing)*-1); }").ok).toBe(true);
+test/parser-totality.test.ts:8: * §1 is the 56-vector empty-/whitespace-body battery: 14 function heads that
+test/parser-totality.test.ts:74:// ── §1 · the 56 empty-/whitespace-body vectors ───────────────────────────────
+test/parser-totality.test.ts:96:describe("X-W9.a §1 · empty- and whitespace-body totality (56 vectors)", () => {
+-- looks
+demo/test/about/ss8-b09-ink.test.ts:13: * region (the live plate under the glyphs read rgb(126 25 44)), and the ink
+demo/test/about/ss8-b09-ink.test.ts:142:    it("the default seed's dark ink clears 4.5:1 on the measured plate rgb(126 25 44)", () => {
+demo/test/about/ss8-b09-ink.test.ts:144:        expect(clears(ink, toOklch("rgb(126 25 44)"))).toBe(true);
+demo/test/color-session/format-color.test.ts:64:    ["rgb8", "rgb(154 31 30 / 83%)", "rgb(154 31 30 / 83%)", "oklch(44.872% 0.15941 26.528deg / 82.66%)"],
+demo/test/extract/ss8-b25-cures.test.ts:98:    const content = document.querySelector<HTMLElement>('[data-slot="dialog-content"]');
+demo/test/mix/paint-stage.test.ts:121:    const goldChip = outlineRadii(D, D, cornersOf(["45.5059% 25.4385%", "54.4941% 44.8601%", "23.5472% 55.1399%", "76.4528% 74.5615%"]));
+demo/test/palettes/palette-specimen.test.ts:36:    'button, a[href], input, select, textarea, [tabindex], [contenteditable], [role="button"], [role="link"], [role="menuitem"], [role="checkbox"], [role="switch"]';
+demo/test/palettes/ss8-b16-cures.test.ts:41:    const content = document.querySelector<HTMLElement>('[data-slot="dialog-content"]')!;
+demo/test/picker/space-list-specimens.test.ts:36:        name: "select-item",
+demo/test/picker/space-list-specimens.test.ts:37:        setup: (_, { slots }) => () => h("div", { class: "select-item" }, [slots.default?.(), slots.description?.()]),
+demo/test/picker/space-list-specimens.test.ts:39:    SelectTrigger: slotted("select-trigger"),
+demo/test/shell/button-voice.test.ts:123:        /@mkbabb\/glass-ui\/(segmented-tabs|tabs)/.test(readFileSync(f, "utf8"))
+e2e/smoke/a11y-control-targets.spec.ts:9: * `e2e/smoke/mobile/a11y-control-targets.spec.ts` (project `smoke-mobile`, Pixel 7).
+e2e/smoke/a11y-control-targets.spec.ts:20: *             [role=checkbox],[role=switch],[role=menuitem],[tabindex]:not([tabindex="-1"])
+e2e/smoke/a11y-control-targets.spec.ts:59:    "[role=menuitem]",
+e2e/smoke/a11y-gradient-stop-grammar.spec.ts:673:            expect(g.hitW, "the coarse hit rung").toBeGreaterThanOrEqual(44);
+e2e/smoke/a11y-gradient-stop-grammar.spec.ts:674:            expect(g.hitH, "the coarse hit rung").toBeGreaterThanOrEqual(44);
+e2e/smoke/a11y-select-title.spec.ts:58: * --control-floor: var(--touch-target, 2.75rem); } }`) and re-measures: a trigger whose
+e2e/smoke/a11y-select-title.spec.ts:79:// same precedent `a11y-control-targets.spec.ts` set one unit earlier in this wave.
+e2e/smoke/a11y-select-title.spec.ts:92:const TRIGGER = '[data-slot="select-trigger"]';
+e2e/smoke/a11y-select-title.spec.ts:102:const COARSE_CONTROL_FLOOR = "2.75rem";
+e2e/smoke/a11y-select-title.spec.ts:182:    throw new Error(`select-trigger geometry never settled on ${route}`);
+e2e/smoke/admin/fixtures/a11y-battery.ts:67:                'button, a[href], input, select, textarea, [role="button"], [role="menuitem"], [role="tab"], [role="link"], [role="checkbox"], [role="switch"]';
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:19: *   SS8-0513  Audit Refresh is 28×28 fine, 44×44 coarse.
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:21: *   SS8-0524  coarse 390 Flagged controls are ≥ 44 px (Chromium arm).
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:140:    test("SS8-0513 · Audit Refresh is 44×44 coarse", async ({ page }) => {
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:143:        expect([Math.round(b!.width), Math.round(b!.height)]).toEqual([44, 44]);
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:146:    test("SS8-0524 · Flagged Dismiss and delete are ≥ 44 px (Chromium arm)", async ({ page }) => {
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:152:        expect(d!.height).toBeGreaterThanOrEqual(44);
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:153:        expect(Math.min(del!.width, del!.height)).toBeGreaterThanOrEqual(44);
+e2e/smoke/c40-card-menu.spec.ts:67:        .locator('[role="menuitem"]')
+e2e/smoke/c40-card-menu.spec.ts:103:            .locator('[role="menuitem"]')
+e2e/smoke/c40-dock-glyph.spec.ts:51:            const trigger = document.querySelector<HTMLElement>(".view-select-trigger");
+e2e/smoke/c40-dock-glyph.spec.ts:151:        const { frames, t0 } = await traceGlyphs(page, ".view-select-trigger", () => option.click());
+e2e/smoke/c40-dock-glyph.spec.ts:214:                    const trigger = document.querySelector<HTMLElement>(".view-select-trigger")!;
+e2e/smoke/c40-picker-one-box.spec.ts:73:                // glass's segmented tabs size their indicator by a width and
+e2e/smoke/c40-picker-one-box.spec.ts:77:                if (target instanceof Element && target.closest(".segmented-indicator")) continue;
+e2e/smoke/c40-readout.spec.ts:56:        .locator('[role="option"][data-space]')
+e2e/smoke/c40-readout.spec.ts:65:    const opt = page.locator(`[role="option"][data-space="${space}"]`);
+e2e/smoke/c40-readout.spec.ts:133:test.describe("the figures are 44 px targets on touch", () => {
+e2e/smoke/c40-readout.spec.ts:136:    test("each figure's box is 44 px tall or more", async ({ page }) => {
+e2e/smoke/c40-readout.spec.ts:142:        for (const h of heights) expect(h).toBeGreaterThanOrEqual(44);
+e2e/smoke/mobile/a11y-control-targets.spec.ts:19: * the fine twin — see `e2e/smoke/a11y-control-targets.spec.ts` for the full citation.
+e2e/smoke/mobile/a11y-control-targets.spec.ts:44:    "[role=menuitem]",
+e2e/smoke/mobile/a11y-control-targets.spec.ts:387:    // (`menu__trigger`) and segmented tabs for the desktop shell's producer
+e2e/smoke/mobile/blob-presence-mobile.spec.ts:62: *       race; measured at 390: draws 37/44/39 = frames 37/44/39), and the
+e2e/smoke/mobile/c40-column-change.spec.ts:67:            if (rec.press >= 0 && rec.answered < 0 && document.querySelector('.view-select-trigger [data-view-glyph="picker"]'))
+e2e/smoke/mobile/control-density.spec.ts:9: * 44 px touch floor.
+e2e/smoke/mobile/control-density.spec.ts:16: * control rung. About's word is the smaller; on touch it answers 44 px, read
+e2e/smoke/mobile/control-density.spec.ts:31:    '[data-slot="select-trigger"]',
+e2e/smoke/mobile/control-density.spec.ts:37:    test(`${route}: every select, field and icon button is 44 to 50 px tall`, async ({ page }) => {
+e2e/smoke/mobile/control-density.spec.ts:63:        expect(short, `under 44 px: ${JSON.stringify(short)}`).toEqual([]);
+e2e/smoke/mobile/slider-band.spec.ts:49:            expect(band.target, `${name}: the touch target's height`).toBeGreaterThanOrEqual(44);
+e2e/smoke/mobile/swatch-touch.spec.ts:9: * tall oval, and no seat is under the 44 px touch target.
+e2e/smoke/mobile/swatch-touch.spec.ts:32:        expect(Math.min(s.w, s.h), `${where}: a ${s.w}x${s.h} seat is under the touch target`).toBeGreaterThanOrEqual(44);
+e2e/smoke/mobile/swatch-touch.spec.ts:42:    test(`every swatch seat on ${where} is square and 44 px or more`, async ({ page }) => {
+e2e/smoke/mobile/swatch-touch.spec.ts:54:test("every swatch seat on Extract's result is square and 44 px or more", async ({ page }) => {
+e2e/smoke/o1109b-name-height.spec.ts:47:    ["oklch(44.03% 0.1603 303.37)", "rebeccapurple"],
+e2e/smoke/od19-v2-dock-settle.spec.ts:61:                        seat: el.closest(".view-select-trigger") ? "trigger" : el.closest(".dock-seal") ? "seal" : null,
+e2e/smoke/oracles/o10-type-locks.spec.ts:164:        // regions"): the mobile pane index and its segmented Picker/About
+e2e/smoke/oracles/o10-type-locks.spec.ts:263: * count via the min-height mechanism; (ii) the render never EXCEEDS the
+e2e/smoke/oracles/o10-type-locks.spec.ts:288:            const optionCount = await page.locator('[role="option"]').count();
+e2e/smoke/oracles/o10-type-locks.spec.ts:295:                const option = page.locator('[role="option"]').nth(i);
+e2e/smoke/oracles/o10-type-locks.spec.ts:323:                        minHeightPx: Number.parseFloat(cs.minHeight),
+e2e/smoke/oracles/o10-type-locks.spec.ts:335:                        row.minHeightPx - row.lock * row.lineHeightPx,
+e2e/smoke/oracles/o10-type-locks.spec.ts:339:                        `${space}: min-height ${row.minHeightPx} ≠ lock ${row.lock} × ${row.lineHeightPx}`,
+e2e/smoke/oracles/o14-preview-truth.spec.ts:320:                '[role="option"] .palettes-ramp-text',
+e2e/smoke/oracles/o18-contrast-census.spec.ts:713:            const icon = page.locator(".view-select-trigger svg").first();
+e2e/smoke/oracles/o18-contrast-census.spec.ts:725:                        const t = document.querySelector(".view-select-trigger");
+e2e/smoke/oracles/o18-contrast-census.spec.ts:749:                        ".view-select-trigger svg",
+e2e/smoke/oracles/o18-contrast-census.spec.ts:787:                ".view-select-trigger svg",
+e2e/smoke/oracles/o21-gradient-rail.spec.ts:467:    for (const f of [0.12, 0.2, 0.28, 0.36, 0.44, 0.52, 0.6, 0.72, 0.8, 0.88]) {
+e2e/smoke/oracles/o23-specimen-gamut-honesty.spec.ts:168:        Array.from(root.querySelectorAll<HTMLElement>("[role=option][data-space]")).map(
+e2e/smoke/oracles/o27-focus-affordance.spec.ts:200:        expect(hit.w).toBeGreaterThanOrEqual(44);
+e2e/smoke/oracles/o27-focus-affordance.spec.ts:201:        expect(hit.h).toBeGreaterThanOrEqual(44);
+e2e/smoke/oracles/o29-scene-contracts.spec.ts:52:    'button, input, select, textarea, a[href], [role="button"], [role="slider"], [role="combobox"], [role="switch"], [role="tab"], [role="checkbox"], [role="menuitem"], [r
+e2e/smoke/oracles/o30-space-catalog-truth.spec.ts:125:                list.querySelectorAll<HTMLElement>("[role=option][data-space]"),
+e2e/smoke/oracles/o31-specimen-legibility.spec.ts:57:        Array.from(root.querySelectorAll<HTMLElement>("[role=option]")).map(
+e2e/smoke/oracles/o32-specimen-dot-identity.spec.ts:59:        Array.from(root.querySelectorAll<HTMLElement>("[role=option][data-space]")).map(
+e2e/smoke/oracles/o33-dock-actionbar-b05.spec.ts:16: *   - 0140         coarse pointer: the Tools target clears the 44 px floor; at
+e2e/smoke/oracles/o33-dock-actionbar-b05.spec.ts:373:        test("the Tools target holds the 44 px coarse floor", async ({ page }) => {
+e2e/smoke/oracles/o33-dock-actionbar-b05.spec.ts:376:            expect(b.height).toBeGreaterThanOrEqual(44 - 0.5);
+e2e/smoke/oracles/o33-dock-actionbar-b05.spec.ts:377:            expect(b.width).toBeGreaterThanOrEqual(44 - 0.5);
+e2e/smoke/oracles/readout-seam.spec.ts:10: * 2-line lock reserved `min-height: 2 × 1.12em` while the live tuple inked
+e2e/smoke/oracles/readout-seam.spec.ts:19: * min-height ≡ lock × line-height (O-10b's row), the card rect never moves,
+e2e/smoke/oracles/readout-seam.spec.ts:43: * (vertical rhythm, OM-3: a min-height remainder is flex slack, a defect
+e2e/smoke/oracles/readout-seam.spec.ts:52:    minHeightPx: number;
+e2e/smoke/oracles/readout-seam.spec.ts:79:            minHeightPx: Number.parseFloat(cs.minHeight),
+e2e/smoke/oracles/readout-seam.spec.ts:113:            Math.abs(row.minHeightPx - row.lock * row.lineHeightPx),
+e2e/smoke/oracles/readout-seam.spec.ts:160:            Math.abs(row.boxHeight - row.minHeightPx),
+e2e/smoke/perf/drag-frame-budget.spec.ts:18: * Baseline: 49.8 ms p50 (~20 fps, 31/44 janked) — the tranche's #1 perf target,
+e2e/smoke/perf/o5-boot-pacing.spec.ts:30: * ── BORN-RED BY DESIGN: the born-RED reference is the recorded 44→315ms hole
+e2e/smoke/perf/o5-boot-pacing.spec.ts:136:        `boot jitter spike ${maxDelta.toFixed(1)}ms = ${(maxDelta / median).toFixed(1)}× median (> ${SPIKE_RATIO}×) — the 44→315ms hole class; re-measured at X-W2 (2026-09-17), c
+e2e/smoke/popup-exits.spec.ts:217:        await armLeaveFilm(page, '[data-slot="dialog-content"]');
+e2e/smoke/popup-exits.spec.ts:238:    await armLeaveFilm(page, '[data-slot="sheet-content"]');
+e2e/smoke/popup-exits.spec.ts:271:    await armLeaveFilm(page, '[data-slot="dialog-content"]');
+e2e/smoke/ss8-b20-gradient.spec.ts:11: *     clipped, overlaps the render, or runs off the right edge (UIA-V-44 +
+e2e/smoke/ss8-z2-picker-cohort.spec.ts:91:            const r = (s: string) => { const e = document.querySelector(s); if (!e) return null; const b = e.getBoundingClientRect(); const cs = getComputedStyle(e); return { s, 
+e2e/smoke/ss8-z2-picker-cohort.spec.ts:156:        await expect(page.locator('[role="option"][data-space]').first()).toBeVisible();
+e2e/smoke/ss8-z2-picker-cohort.spec.ts:157:        const rows = await page.evaluate(() => [...document.querySelectorAll('[role="option"][data-space]')].map((r) => {
+e2e/smoke/ss8-z2-picker-cohort.spec.ts:186:            const opt = page.locator(`[role="option"][data-space="${space}"]`);
+e2e/smoke/views/c60u-mix-seats.spec.ts:8: * the next colour sit a step above glass's `lg` seat: 52 px (were 44).
+e2e/smoke/w12-dock.spec.ts:94:        const ref = document.querySelector(".glass-dock .view-select-trigger");
+e2e/smoke/w12-dock.spec.ts:408:        const trigger = page.locator(".glass-dock .view-select-trigger");
+e2e/smoke/w12-text-trigger.spec.ts:54:    { name: "picker", selector: ".title-row [data-slot=select-trigger]" },
+e2e/smoke/w12-text-trigger.spec.ts:204:                        const focusedOption = page.locator("[role=option]:focus");
+e2e/smoke/w12-text-trigger.spec.ts:218:                        await page.locator(`[role=option][data-space="${target}"]`).click();
+e2e/smoke/webgl-blob-idle.spec.ts:39: *       37/44/39 = frames 37/44/39 (`W12U-evidence/b/probe-idle-cost.mjs`).
+e2e/visual/capture.ts:747: * clicked `.pane-segmented-control button.segmented-tab`, the 390 pane switch
+e2e/visual/census.ts:43: *    second frame per dual scene, reached through the pane segmented control —
+test/css/wpt-values/wpt/css/css-anchor-position/anchor-size-parse-valid.html:20:  'min-height',
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:103:    fuzzy_test_computed_color(`color-mix(in hsl, hsl(120deg 20% 40%), hsl(30deg 20% none))`, `color(srgb 0.44 0.48 0.32)`);
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:228:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 25%, lch(50 60 70deg / .8))`, `lch(44.285714 54.285714 60 / 
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:229:    fuzzy_test_computed_color(`color-mix(in lch, 25% lch(10 20 30deg / .4), lch(50 60 70deg / .8))`, `lch(44.285714 54.285714 60 / 
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:232:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 25%, lch(50 60 70deg / .8) 75%)`, `lch(44.285714 54.285714 6
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:233:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 30%, lch(50 60 70deg / .8) 90%)`, `lch(44.285714 54.285714 6
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:234:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 12.5%, lch(50 60 70deg / .8) 37.5%)`, `lch(44.285714 54.2857
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:428:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 25%, lab(50 60 70 / .8))`, `lab(44.285714 54.285714 64.28571 / 
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:429:    fuzzy_test_computed_color(`color-mix(in lab, 25% lab(10 20 30 / .4), lab(50 60 70 / .8))`, `lab(44.285714 54.285714 64.28571 / 
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:432:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 25%, lab(50 60 70 / .8) 75%)`, `lab(44.285714 54.285714 64.2857
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:433:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 30%, lab(50 60 70 / .8) 90%)`, `lab(44.285714 54.285714 64.2857
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-color-mix-function.html:434:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 12.5%, lab(50 60 70 / .8) 37.5%)`, `lab(44.285714 54.285714 64.
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-relative-color.html:540:  fuzzy_test_computed_color(`lch(from red calc((49.44 - l) * infinity) 0 0)`, `lch(0 0 0)`);
+test/css/wpt-values/wpt/css/css-color/parsing/color-computed-relative-color.html:541:  fuzzy_test_computed_color(`lch(from blue calc((49.44 - l) * infinity) 0 0)`, `lch(100 0 0)`);
+test/css/wpt-values/wpt/css/css-easing/linear-timing-functions-syntax.html:52:test_computed_value("animation-timing-function", "linear(0, 1.3, 1, 0.92, 1, 0.99, 1, 1.004, 0.998, 1 100% 100%)", "linear(0 0%, 1.3 11.111111
+test/css/wpt-values/wpt/css/css-grid/parsing/grid-area-valid.html:45:test_valid_value("grid-column-start", "Z -44", "-44 Z");
+test/css/wpt-values/wpt/css/css-values/calc-size/calc-size-parsing.html:13:test_valid_value("min-height",   "calc-size(auto, size)");
+test/css/wpt-values/wpt/css/css-values/calc-size/calc-size-parsing.html:19:test_invalid_value("min-height", "calc-size(none, size)");
+test/css/wpt-values/wpt/css/css-values/calc-size/calc-size-parsing.html:29:test_valid_value("min-height",      "calc-size(max-content, size)");
+test/css/wpt-values/wpt/css/css-values/calc-size/calc-size-parsing.html:108:test_invalid_value("min-height", "calc-size(content, size)");
+test/css/wpt/color-computed-color-mix-function.html:103:    fuzzy_test_computed_color(`color-mix(in hsl, hsl(120deg 20% 40%), hsl(30deg 20% none))`, `color(srgb 0.44 0.48 0.32)`);
+test/css/wpt/color-computed-color-mix-function.html:228:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 25%, lch(50 60 70deg / .8))`, `lch(44.285714 54.285714 60 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:229:    fuzzy_test_computed_color(`color-mix(in lch, 25% lch(10 20 30deg / .4), lch(50 60 70deg / .8))`, `lch(44.285714 54.285714 60 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:232:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 25%, lch(50 60 70deg / .8) 75%)`, `lch(44.285714 54.285714 60 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:233:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 30%, lch(50 60 70deg / .8) 90%)`, `lch(44.285714 54.285714 60 / 0.7)`); // Scale down > 100% 
+test/css/wpt/color-computed-color-mix-function.html:234:    fuzzy_test_computed_color(`color-mix(in lch, lch(10 20 30deg / .4) 12.5%, lch(50 60 70deg / .8) 37.5%)`, `lch(44.285714 54.285714 60 / 0.35)`); // Scale up < 10
+test/css/wpt/color-computed-color-mix-function.html:428:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 25%, lab(50 60 70 / .8))`, `lab(44.285714 54.285714 64.28571 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:429:    fuzzy_test_computed_color(`color-mix(in lab, 25% lab(10 20 30 / .4), lab(50 60 70 / .8))`, `lab(44.285714 54.285714 64.28571 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:432:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 25%, lab(50 60 70 / .8) 75%)`, `lab(44.285714 54.285714 64.28571 / 0.7)`);
+test/css/wpt/color-computed-color-mix-function.html:433:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 30%, lab(50 60 70 / .8) 90%)`, `lab(44.285714 54.285714 64.28571 / 0.7)`); // Scale down > 100% 
+test/css/wpt/color-computed-color-mix-function.html:434:    fuzzy_test_computed_color(`color-mix(in lab, lab(10 20 30 / .4) 12.5%, lab(50 60 70 / .8) 37.5%)`, `lab(44.285714 54.285714 64.28571 / 0.35)`); // Scale up < 10
+test/easing-export-stability.test.ts:77:            "ease-out-quart": [0.165, 0.84, 0.44, 1],
+
+=== keyframes.js kf662 d1265c38 12-04 21:23, 409 test files
+-- tokens
+test/demo/app/page-gutter.test.ts:8: *     the Sheet's own inset (glass `--space-family`) + the pane body's 1rem
+test/demo/app/page-gutter.test.ts:53:        expect(decl![1]).toMatch(/var\(--space-family\)/);
+test/demo/app/page-gutter.test.ts:103:            /padding-inline:\s*max\(\s*0px,\s*calc\(\s*var\(--page-gutter\)\s*-\s*var\(--space-family\)\s*-\s*1rem\s*\)\s*\)\s*;/,
+test/demo/lib-cogency-w13x.test.ts:159:        expect(idioms).toMatch(/--pane-label-col:\s*calc\(var\(--control-label\)/);
+test/demo/restraint-canon.test.ts:95:            /\.param-row > \.param-value \{[\s\S]*?font-size: var\(--control-label\)/,
+-- looks
+test/compile/easing-identity.test.ts:21: * key removal (a boot `throw` at `registry.ts:44`, the G-KF3-6 fence) and a key addition (it
+test/demo/app/chrome-dock-triggers.test.ts:119:        await vi.waitFor(() => expect(document.querySelectorAll("[role=listbox] [role=option]").length).toBe(SCENES.length + 1));
+test/demo/app/mbabb-menu-dialogs.test.ts:198:        expect(menu()!.querySelector("[role=menuitemcheckbox]")).toBeNull();
+test/demo/app/mbabb-menu-dialogs.test.ts:275:        const radios = [...group.querySelectorAll<HTMLElement>("[role=menuitemradio]")];
+test/demo/app/mbabb-menu-dialogs.test.ts:291:        expect(menu()!.querySelector("[role=menuitemradio]")).toBeNull();
+test/demo/app/mbabb-menu-share-keyboard.test.ts:98:    const row = [...document.body.querySelectorAll<HTMLElement>('[role="menuitem"]')].find(
+test/demo/instrument/a2-ke-l1-5-seat-truth-shared.test.ts:15:const custom = [0.11, 0.22, 0.33, 0.44] as const;
+test/demo/instrument/channel-options-render-edge.test.ts:123:    SelectTrigger: passthrough("SelectTriggerStub"),
+test/demo/instrument/channel-options-render-edge.test.ts:227:// `setPointerCapture` — reka's SelectTrigger calls the first two inside its
+test/demo/instrument/channel-options-render-edge.test.ts:461:            // reka's SelectTrigger opens on a primary-button mouse pointerdown.
+test/demo/instrument/channel-options-w13x.test.ts:61:    SelectTrigger: passthrough("SelectTriggerStub"),
+test/demo/instrument/channel-options-w13x.test.ts:596:            const triggers = [...wrapper.element.querySelectorAll('[data-stub="SelectTriggerStub"]')];
+test/demo/instrument/channel-options-w13x.test.ts:613:            const after = [...wrapper.element.querySelectorAll('[data-stub="SelectTriggerStub"]')];
+test/demo/instrument/channel-options-w13x.test.ts:629:            const triggers = [...wrapper.element.querySelectorAll('[data-stub="SelectTriggerStub"]')];
+test/demo/instrument/channel-options-w13x.test.ts:643:            for (const cls of classOf("SelectTriggerStub")) expect(cls).toContain("gap-1.5");
+test/demo/instrument/playback-ribbon-contract.test.ts:72:        SelectTrigger: passthrough("SelectTriggerStub"),
+test/demo/instrument/timeline-is-the-channel.test.ts:967:    it("(44) a blend's frames re-render nothing in the pane: the frame reads the edit's result from the press", async () => {
+test/demo/instrument/transport-play-press-moved.test.ts:18:const box = (el: Element, x: number, y: number, w = 44, h = 44) => {
+test/demo/instrument/transport-play-press-moved.test.ts:46:    box(neighbour, 760, 800, 120, 44);
+test/demo/instrument/transport-play-press-moved.test.ts:53:    box(neighbour, 700, 800, 120, 44);
+test/demo/scenes/easing-picker-hierarchy.test.ts:12: *   (2) the family filter is ONE glass segmented control (`SegmentedTabs`),
+test/demo/scenes/easing-picker-hierarchy.test.ts:60:        // jsdom implements no Web Animations; the segmented control's indicator
+test/demo/scenes/easing-picker-hierarchy.test.ts:129:    it("(1)(2) the gallery renders the one picker: a segmented family filter, then a divider, then the grid", async () => {
+test/demo/scenes/easing-picker-hierarchy.test.ts:137:            // ONE glass segmented control — never a ToggleGroup of loose pills.
+test/demo/scenes/easing-picker-hierarchy.test.ts:138:            expect(filter.classList.contains("segmented-tabs")).toBe(true);
+test/demo/scenes/easing-picker-hierarchy.test.ts:144:            expect(filter.classList.contains("segmented-tabs--underline")).toBe(false);
+test/demo/scenes/easing-picker-hierarchy.test.ts:158:            expect(picker.querySelector(".segmented-tabs")).toBeNull();
+test/demo/scenes/easing-picker-hierarchy.test.ts:161:            expect(trigger.closest(".segmented-tabs__mobile")).not.toBeNull();
+test/demo/scenes/matrix-editor.test.ts:184:describe("owner-1112 [44] — every column of the matrix reads as one aligned column", () => {
+test/demo/scenes/r4shared-rows.test.ts:11: *    44 px inline slot.
+test/demo/scenes/r4shared-rows.test.ts:50:    it("the anchor fills the row's height and holds a 44 px inline slot", () => {
+test/demo/scenes/spring-entry-timing.test.ts:97:        // BEFORE: 1.00002 from 44% on — a 56% dead tail (13 of 26 stops).
+test/demo/scenes/spring-reverse-one-time-base.test.ts:10: * demo clock already runs the Sweep backwards (KFA-44) AND the channel carries
+test/demo/scenes/spring-solver-truth.test.ts:202:describe("(9) KFA-44 — Reverse runs the sweep backwards", () => {
+test/e2e/page-items.spec.mjs:268:                const minHeight = Math.min(...seen.map((f) => f.height));
+test/e2e/page-items.spec.mjs:270:                expect(minHeight, "no frame shorter than the box before the clear").toBeGreaterThanOrEqual(before.height - 1);
+test/e2e/slider-thumb.spec.mjs:98:    test("the time scrub answers a finger over a 44 px band", async ({ page }) => {
+test/e2e/slider-thumb.spec.mjs:104:        expect(band).toBeGreaterThanOrEqual(44);
+test/e2e/timeline.spec.mjs:454:        // (fc384d1a: 44° in one frame)
+test/e2e/timeline.spec.mjs:494:        // between the stops (0 % and 100 %): a press within a stop's 44 px
+test/e2e/url-only.spec.mjs:82:    await page.locator("[role=option]", { hasText: new RegExp(`^\\s*${label}\\s*$`) }).first().click();
+test/e2e/url-state.spec.mjs:179:    await page.locator("[role=option]", { hasText: /^\s*Easing\s*$/ }).first().click();
+test/internal/scheduler-posttask-probe.test.ts:122:        // `scheduler.ts:44` probes `scheduler.yield` LIVE on each call and
+
+=== fourier-analysis f62g fdee343 12-04 12:27, 177 test files
+-- tokens
+web/e2e/coarse-pointer.spec.ts:14: * PaperSidebar's `--ui-scale: 1.5` / `--control-floor: 2.75rem` pair, `FV-11`'s
+web/e2e/coarse-pointer.spec.ts:39:const TOUCH_TARGET_PX = 44; // `--touch-target: 2.75rem` at the 16px root
+web/e2e/coarse-pointer.spec.ts:68:        // `--control-floor: 2.75rem` pair `fr-PaperSidebar` books. glass-ui
+web/e2e/coarse-pointer.spec.ts:70:        // --ui-coarse-scale,1.5); --control-floor: var(--touch-target,2.75rem)}}`
+web/e2e/coarse-pointer.spec.ts:86:            probe.style.width = "var(--control-floor)";
+web/e2e/coarse-pointer.spec.ts:87:            probe.style.height = "var(--touch-target)";
+web/e2e/coarse-pointer.spec.ts:92:                controlFloorToken: root.getPropertyValue("--control-floor").trim(),
+web/e2e/coarse-pointer.spec.ts:93:                touchTargetToken: root.getPropertyValue("--touch-target").trim(),
+web/e2e/f-w14-admin-idiom.spec.ts:21: *   `--type-small`, every meta line on `--type-micro` (none larger than the
+web/e2e/f-w14-admin-idiom.spec.ts:22: *   title), flag detail on `--type-caption`; one title rung across panels;
+web/e2e/f-w14-admin-idiom.spec.ts:138:                            expect.soft(c.px, `audit cell "${c.text}" above --type-small (${rung.small})`).toBeLessThanOrEqual(rung.small + 0.5);
+web/e2e/f-w14-admin-idiom.spec.ts:152:                        expect.soft(t.px, `title "${t.text}" on --type-small (${rung.small})`).toBeCloseTo(rung.small, 0);
+web/e2e/f-w14-admin-idiom.spec.ts:158:                        expect.soft(near(m.px, rung.micro), `meta "${m.text}" ${m.px}px on --type-micro (${rung.micro})`).toBe(true);
+web/e2e/f-w14-admin-idiom.spec.ts:161:                        expect.soft(near(d.px, rung.caption), `detail "${d.text}" ${d.px}px on --type-caption (${rung.caption})`).toBe(true);
+web/e2e/f-w14u-eq.spec.ts:352:                const caption = rung("--type-caption");
+web/e2e/f-w14u-eq.spec.ts:353:                const rungs = ["--type-caption", "--type-small", "--type-body", "--type-subheading", "--type-heading", "--type-title", "--type-prose"]
+web/e2e/f-w14u-misc.spec.ts:317:            probe.style.fontSize = "var(--type-caption)";
+web/e2e/f-w14u-paper.spec.ts:182:            probe.style.blockSize = "var(--control-h-sm)";
+web/e2e/f-w14u-paper.spec.ts:381:            probe.style.blockSize = "var(--control-h-sm)";
+web/e2e/f-w14u-vedit.spec.ts:466:        // the glyph takes the hue and glass's `--menu-row-bg` carries its tint.
+web/e2e/f-w14v-au3.spec.ts:129:            // title margin: --space-residue on one card, --space-body on another).
+-- looks
+web/e2e/coarse-pointer.spec.ts:14: * PaperSidebar's `--ui-scale: 1.5` / `--control-floor: 2.75rem` pair, `FV-11`'s
+web/e2e/coarse-pointer.spec.ts:15: * 44-vs-60px discordance, `fr-ImageUpload L:L-i2`'s drag path — had no witness
+web/e2e/coarse-pointer.spec.ts:39:const TOUCH_TARGET_PX = 44; // `--touch-target: 2.75rem` at the 16px root
+web/e2e/coarse-pointer.spec.ts:68:        // `--control-floor: 2.75rem` pair `fr-PaperSidebar` books. glass-ui
+web/e2e/coarse-pointer.spec.ts:70:        // --ui-coarse-scale,1.5); --control-floor: var(--touch-target,2.75rem)}}`
+web/e2e/coarse-pointer.spec.ts:75:        // comes back as its declared token (`"2.75rem"`), so reading one and
+web/e2e/coarse-pointer.spec.ts:102:        expect(tokens.controlFloorToken).toBe("2.75rem");
+web/e2e/coarse-pointer.spec.ts:103:        expect(tokens.touchTargetToken).toBe("2.75rem");
+web/e2e/coarse-pointer.spec.ts:109:        // `FV-11`'s 44-vs-60px discordance and glass's `[data-size="icon"]`
+web/e2e/contour-extraction.spec.ts:117:        await page.locator('[role="option"]').filter({ hasText: "Otsu Threshold" }).click();
+web/e2e/f-w13-image-controls.spec.ts:149:        await expect(strategy).toHaveAttribute("data-slot", "select-trigger");
+web/e2e/f-w14-admin-table.spec.ts:34:            timestamp: "2026-09-17T22:44:10Z",
+web/e2e/f-w14-dpr.spec.ts:9: * X.F.W14 `.p` — OA-44, crisp visualizations (COHESION §0bw; frame
+web/e2e/f-w14-uia-r2.spec.ts:46:            const selected = page.locator('[role="option"][aria-selected="true"]');
+web/e2e/f-w14-uia-r2.spec.ts:77:                [...document.querySelectorAll('[role="option"] .paper-search-label')].map((label) => {
+web/e2e/f-w14-uia.spec.ts:178:        // with host load — at load 44.5 it crossed the 30 s default mid-hover
+web/e2e/f-w14u-shell.spec.ts:436:            const rows = [...m.querySelectorAll<HTMLElement>('[role="menuitem"]')];
+web/e2e/f-w14u-shell.spec.ts:491:        const logOuts = await page.locator("button:visible, [role='menuitem']:visible").filter({ hasText: /^\s*Log out\s*$/ }).count();
+web/e2e/f-w14u-vedit.spec.ts:283:            const kids = [...m.querySelectorAll<HTMLElement>('[role="menuitem"], [role="menuitemcheckbox"], [role="separator"]')];
+web/e2e/f-w14v-au1.spec.ts:21: *   L2-17  the Like control and the About links are ≥ 44 px on touch.
+web/e2e/f-w14v-au1.spec.ts:395:// ── L2-17: the under-44 px controls on touch ─────────────────────────────────
+web/e2e/f-w14v-au1.spec.ts:398:    test("the modal Like, the /equation layer triggers and the About links are ≥ 44 px", async ({ page }) => {
+web/e2e/f-w14v-au1.spec.ts:407:        expect.soft(like!.height, "modal Like block size").toBeGreaterThanOrEqual(44);
+web/e2e/f-w14v-au1.spec.ts:425:            expect.soft(b!.height, `About link "${(await a.textContent())?.trim()}"`).toBeGreaterThanOrEqual(44);
+web/e2e/f-w14v-au1.spec.ts:437:        for (const [name, h] of trig) expect.soft(h, `/equation trigger "${name}"`).toBeGreaterThanOrEqual(44);
+web/e2e/f-w14v-au4.spec.ts:181:                const dialog = page.locator('[data-slot="dialog-content"]');
+web/e2e/f-w14v-au4.spec.ts:202:test.describe("L2-10 — admin checkboxes are ≥ 44 px on touch", () => {
+web/e2e/f-w14v-au4.spec.ts:212:        expect(await seat(page.locator("article.gallery-card").getByRole("checkbox")), "card").toBeGreaterThanOrEqual(44);
+web/e2e/f-w14v-au4.spec.ts:216:        expect(Math.min(b.w, b.h), `user row checkbox ${b.w}x${b.h}`).toBeGreaterThanOrEqual(44);
+web/e2e/fixtures/gallery.ts:111:            timestamp: "2026-09-17T22:44:10Z",
+web/e2e/float-dock-url.spec.ts:25: * p1 — at 390 the app dock is four seats within the plate (~44 px either
+web/e2e/float-dock-url.spec.ts:26: *      side); the sections menu absorbs the page's tools; no seat under 44 px.
+web/e2e/float-dock-url.spec.ts:144:            expect(x.w, `${x.name} width`).toBeGreaterThanOrEqual(44);
+web/e2e/float-dock-url.spec.ts:145:            expect(x.h, `${x.name} height`).toBeGreaterThanOrEqual(44);
+web/e2e/gallery-admin-a11y.spec.ts:16: * (`GAB-10(b)`, folding `AA-44`). This spec is the first reading.
+web/e2e/menu-glyphs.spec.ts:28:        [...m.querySelectorAll("[role=menuitem], [role=menuitemcheckbox], [role=menuitemradio]")]
+web/e2e/o41-shell-rows.spec.ts:76:    test("@coarse audit 43: chips are 46 px or less on a touch screen, every target 44 px or more", async ({ page }) => {
+web/e2e/o41-shell-rows.spec.ts:85:        for (const b of boxes) expect(b.h, `${b.name} height`).toBeGreaterThanOrEqual(44 - 0.5);
+web/e2e/o41-shell-rows.spec.ts:104:    test("@coarse G: every seat in the open plot column is 44 by 44", async ({ page }) => {
+web/e2e/o41-shell-rows.spec.ts:116:            expect(c.w, `${c.name} width`).toBeGreaterThanOrEqual(44 - 0.5);
+web/e2e/o41-shell-rows.spec.ts:117:            expect(c.h, `${c.name} height`).toBeGreaterThanOrEqual(44 - 0.5);
+web/e2e/o41-shell-tocbar.spec.ts:10: * readout, the dock's glyph, the 44 px touch cell.
+web/e2e/o41-shell-tocbar.spec.ts:44:        expect(cell.width).toBeCloseTo(44, 0);
+web/e2e/o41-shell-tocbar.spec.ts:45:        expect(cell.height).toBeCloseTo(44, 0);
+web/e2e/o41-shell-tocbar.spec.ts:65:        expect(c.width).toBeCloseTo(44, 0);
+web/e2e/o41-shell-tocbar.spec.ts:66:        expect(c.height).toBeCloseTo(44, 0);
+web/e2e/o41-stage-dock.spec.ts:10: * On a phone it is one plate of two rows (the scrub alone, then seven 44 px
+web/e2e/paper-search.spec.ts:26: * the paper", `role="listbox"` named "Search results", `role="option"` rows —
+web/e2e/popup-exits.spec.ts:42:            await expect(page.locator(".paper-search-results [role=option]").first()).toBeVisible({ timeout: 15_000 });
+web/e2e/popup-exits.spec.ts:52:            { probe: { selector: "[role=option]" } },
+web/e2e/popup-exits.spec.ts:61:            probe: { selector: "[role=option]" },
+web/e2e/popup-exits.spec.ts:82:        await expect(page.locator(".paper-search-results [role=option]").first()).toBeVisible({ timeout: 15_000 });
+web/e2e/popup-exits.spec.ts:88:            probe: { selector: "[role=option]" },
+web/e2e/popup-exits.spec.ts:99:            () => page.locator(".paper-search-results [role=option]").first().click(),
+web/e2e/popup-exits.spec.ts:100:            { probe: { selector: "[role=option]" } },
+web/e2e/popup-exits.spec.ts:111:        const palette = page.locator("[data-slot=dialog-content].search-palette");
+web/e2e/popup-exits.spec.ts:117:            "[data-slot=dialog-content].search-palette",
+web/e2e/popup-exits.spec.ts:119:            { probe: { selector: "[role=option]" } },
+web/e2e/timeline-scrub.spec.ts:269: * height on a desk and glass's 44 px touch cell under a coarse pointer; the
+web/e2e/timeline-scrub.spec.ts:323:    test("@coarse the slider's box is 44 px tall", async ({ page }) => {
+web/e2e/visual-checkpoint.spec.ts:150:        // → 0 (AA-44's packet root), and the label is a paint-only token.
+web/e2e/visualization-ux.spec.ts:106:    // `SelectTrigger` `button-name` fix in `ContourSettings.vue` stands.
+web/src/components/visualization/lib/workspace-query.test.ts:92:        expect(formatWorkspaceQuery({ wash: 44.6 })).toEqual({ wash: "45" });
+
+=== daraksha origin/master 33b37e7 12-14 15:04, 84 test files
+-- tokens
+-- looks
+e2e/colour.spec.ts:53:const sheet = (page: Page) => page.locator('[data-slot="sheet-content"]');
+e2e/colour.spec.ts:72:            const el = document.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+e2e/colour.spec.ts:329:    expect(await page.evaluate(() => !!document.activeElement?.closest('[data-slot="sheet-content"]'))).toBe(true);
+e2e/dock.spec.ts:164:        expect(Math.min(s[2]!, s[3]!), "a 44 px target").toBeGreaterThanOrEqual(43.5);
+e2e/dock.spec.ts:217:// 10/11 of the 44 px control: no icon padding, the plate 6 px above and below). The seats' icons, the folded
+e2e/dock.spec.ts:220:// 390 and 430 the five seats are still 44 px targets inside the screen (Colour: a page whose open dock is the pages' row).
+e2e/dock.spec.ts:277:            expect(Math.min(w, h), `${at}: a 44 px target`).toBeGreaterThanOrEqual(43.5);
+e2e/dock.spec.ts:284:        // Only as tall as it must be: the 44 px seats, 6 px above and below, and its rim (it was 64 open).
+e2e/dock.spec.ts:285:        expect(g.h, `${at}: the plate's height`).toBeLessThanOrEqual(44 + 12 + 2.5);
+e2e/dock.spec.ts:330:// share of a seat (20 px in a 40 px seat on a desk, 22 in 44 on a phone), about half the site dock's 2x (THIRTY-SECOND
+e2e/dock.spec.ts:338:    // The reader has none (owner, 22 Nov: SPEC-44 §10.3 = A): its views are the site dock's, English and Text its head
+e2e/dock.spec.ts:531:            // (THIRTY-SECOND order: "the 2x icons look good"; 40 px in a 44 px seat), never a 16 px mark beside them.
+e2e/dock.spec.ts:634:// seat a 44 px target, the seat beside the plate and inside the screen (on a phone the reader's surah turns stand down
+e2e/dock.spec.ts:664:                expect(Math.min(x.width, x.height), `${at} ${x.name}: a 44 px target`).toBeGreaterThanOrEqual(43.5);
+e2e/dock.spec.ts:665:                // The site dock's 2x: a 40 px glyph in its 44 px seat (THIRTY-SECOND order).
+e2e/dock.spec.ts:953:// both of the dock's layers; and the whole dock no longer slides sideways as it opens and folds (it moved 32.9 px, and
+e2e/dock.spec.ts:988:            // exactly at glass's floors (44 px targets, the focus ring's 4 px reserve at each plate's ends and before the
+e2e/folio.spec.ts:83:/** Every page part of the surah laid out (the leaf keeps the part shown and its neighbours laid out, the rest hidden: T31 SPEC-44 A0). */
+e2e/folio.spec.ts:788:            expect(box.width).toBeGreaterThanOrEqual(44);
+e2e/folio.spec.ts:789:            expect(box.height).toBeGreaterThanOrEqual(44);
+e2e/folio.spec.ts:1026:test("marker: a 44 px target; Focus from it is a glance, never remembered, and has its way on and its translation", async ({ page }, info) => {
+e2e/folio.spec.ts:1030:    expect(target).toBeGreaterThanOrEqual(44);
+e2e/folio.spec.ts:1039:        expect(Math.min(box.width, box.height)).toBeGreaterThanOrEqual(44);
+e2e/folio.spec.ts:1090:test("small text: the panel's labels and toggles, the head dock's tooltips, the tray's reference and the credit in About are 14 px or more; the credit's links are 44 px tall; the tray's words a run
+e2e/folio.spec.ts:1095:    // 32.9 / 25.9 px (they were 20.4 / 16 and 25.9 / 20.4).
+e2e/folio.spec.ts:1123:    // for About, the site dock's i, where it stands at 14 px or more with its links a finger's 44 px.
+e2e/folio.spec.ts:1129:        for (const a of await page.getByTestId("credit-card").locator("a").all()) await expect.poll(async () => (await a.boundingBox())!.height).toBeGreaterThanOrEqual(44);
+e2e/folio.spec.ts:1800: * link the two texts" (T31 SPEC-44 A4), sharpened by FIFTY-NINTH order (H): "over-engineered and AI-like. Sharper, more
+e2e/folio.spec.ts:2073: * FORTY-FOURTH order (K): "In beside view, it should be stylized like two pages" (T31 SPEC-44 A3). Beside, where the
+e2e/folio.spec.ts:2869:    // No page dock at the top right (owner, 22 Nov: SPEC-44 §10.3 = A): the English's place is a row of Text's panel.
+e2e/folio.spec.ts:3025:    // No page dock comes or goes with the English (SPEC-44 §10.3 = A: its place is a row of Text's panel).
+e2e/portraits-card.ts:37: * - below the pips the card keeps its own side pad (a finger's 44 px cell may keep 2 px more, so the cell stands
+e2e/portraits.spec.ts:1434:            expect([...heights][0], `${at}: the icon seat's height`).toBeGreaterThanOrEqual(touch ? 44 : 40);
+e2e/portraits.spec.ts:1684:    // A touch tablet held upright (768x1024, 820x1180; a coarse pointer, so glass's 44 px cells): the eighteen cells in
+e2e/reader-fill.spec.ts:45:    { w: 390, h: 844, cls: "P", tall: 0.79, type: 32.9 },
+e2e/reader-fill.spec.ts:46:    { w: 844, h: 390, cls: "L", tall: 0.56, type: 32.9 },
+e2e/reader-fill.spec.ts:48:    { w: 1280, h: 720, cls: "D", tall: 0.75, type: 32.9 },
+e2e/reader-fill.spec.ts:49:    { w: 1440, h: 900, cls: "D", tall: 0.8, type: 32.9 },
+e2e/reader-fill.spec.ts:50:    { w: 1920, h: 1080, cls: "D", tall: 0.82, type: 44.0 },
+e2e/reader-turns.spec.ts:318:test("a change of view lays out only the rows near the screen, and every part holds the new view once it settles (T31 SPEC-44 B2)", async ({ page }, info) => {
+e2e/seat.ts:6: * reader has none: its views are its site dock's, its surah's tools its head dock's, T31 §6 and SPEC-44 §10.3 = A). The page's "i"
+e2e/smoke.spec.ts:189:                // The reader has no page dock (owner, 22 Nov: SPEC-44 §10.3 = A: the English's place is a row of its
+e2e/smoke.spec.ts:686:    // No page dock at the top right (SPEC-44 §10.3 = A).
+e2e/state.spec.ts:52:        const sheet = page.locator('[data-slot="sheet-content"]');
+e2e/state.spec.ts:134:        await expect(page.locator('[data-slot="sheet-content"]')).toBeVisible({ timeout: 15_000 });
+e2e/veil-manuscript.spec.ts:754:        // FORTY-FOURTH order (K), in the mode (T31 SPEC-44 A3): Beside's spread wears the frame's own gold rule and rose
+e2e/veil-seat.spec.ts:137: * (SPEC-44 §10.3 = A: the English's place is a row of its Text panel). No "i": it is a seat of the site dock beside the
+e2e/veil-seventh.spec.ts:144:    expect(Math.min(m.width, m.height), "the clasp's target").toBeGreaterThanOrEqual(44);
+e2e/veil-seventh.spec.ts:571:        // Every seat's box, its target whole (a coarse seat's 44 px).
+e2e/veil-tag.spec.ts:9: * - At rest: left of the clasp, its target 44 px or more; a passing pointer swings it and moves no other box.
+e2e/veil-tag.spec.ts:170:        test("it hangs left of the clasp, its target 44 px or more, in the fixed layer", async ({ page }) => {
+e2e/veil-tag.spec.ts:175:            // A 44 px square about the tag's centre takes the press at each corner (the slop turns with it).
+e2e/veil-tag.spec.ts:183:            expect(hits, "each corner of a 44 px target").toEqual([true, true, true, true]);
+e2e/veil-tag.spec.ts:280:        // The eyelet: a 44 px button.
+test/veil-manuscript.test.ts:251:        expect(flecks.filter((c) => /o-pn-fleck-b/.test(c))).toHaveLength(44);
+
+=== gaggle site-r-w6 fde26852 12-21 13:39, 80 test files
+-- tokens
+dashboard/scripts/test/report/rw4fix2.test.ts:109:        expect(head).toMatch(/\.r-head__title \{[^}]*font-size: var\(--type-display-2\);[^}]*white-space: nowrap;/);
+dashboard/scripts/test/report/rw4fix2.test.ts:110:        expect(head).toMatch(/@media \(max-width: 1023px\) \{[^@]*?\.r-head__title \{\s*font-size: var\(--type-display-1\);/);
+-- looks
+dashboard/proto/R/kit/words.test.ts:61:    for (const age of [10, 125, 7300]) push(w.f20.caption({ ageS: age, reach: REACH, since: 44 }), w.f20.caption({ ageS: age, reach: null, since: 0 }));
+dashboard/proto/R/kit/words.test.ts:129:        expect(barredIn("44 items are waiting on a report.", "team").length).toBeGreaterThan(0);
+dashboard/proto/R/kit/words.test.ts:148:        expect(TEAM_WORDS.todayLede(x)).toBe("That report stops at 7:02 a.m. today, so the other 44 have no answer yet. All times are Eastern.");
+dashboard/proto/R/kit/words.test.ts:150:        expect(VENDOR_WORDS.todayLede(x)).toBe("That report's last entry is at 7:02 a.m. today. The other 44 will show your answer once a later report covers them. All times are Ea
+dashboard/scripts/test/report/rw10dock.test.ts:31:    it("the seats' pill is 30 px in a 44 px seat, 14 px words at 500 with 10 px a side, the words' box trimmed to cap height and baseline", () => {
+dashboard/scripts/test/report/rw10dock.test.ts:160:    it("the phone's arrows and level seat hold the 44 px floor", () => {
+dashboard/scripts/test/report/rw12fix.test.ts:17:        expect(css).toMatch(/\.r-pop--sheet \[data-slot="sheet-content-region"\] \{\s*grid-template-rows: minmax\(0, 1fr\);\s*grid-auto-rows: auto;\s*align-content: stretc
+dashboard/scripts/test/report/rw13dock.test.ts:41:    it("its seats are 36 px at a desk with a 44 px hit area, 44 px on a coarse pointer", () => {
+dashboard/scripts/test/report/rw2c.test.ts:103:        const s = TEAM_ONLY.scoreBridge({ out: 44, scored: 42, inTime: 25, counted: 11 });
+dashboard/scripts/test/report/rw2c.test.ts:104:        expect(s).toBe("Of the 44 items out written to need an alert, 42 are scored here (two were set aside or did not arrive); 25 have drawn an alert in time, and 11 of th
+dashboard/scripts/test/report/words.test.ts:121:    for (const age of [10, 125, 7300]) push(w.f20.caption({ ageS: age, reach: REACH, since: 44 }), w.f20.caption({ ageS: age, reach: null, since: 0 }));
+dashboard/scripts/test/report/words.test.ts:197:        expect(barredIn("44 items are waiting on a report.", "team").length).toBeGreaterThan(0);
+
+=== hassio-config apx/ui-w6 411e70945 12-24 02:19, 683 test files
+-- tokens
+frontend/scripts/gates/library_reach_rows.ts:101:        why: `${HOOK} (--slider-touch-target): a rail's touch region at the owner's 44 on a coarse pointer`,
+tests/frontend/component/core/board_sheets.component.ts:27:        expect(declared(sheetFor("kit"), "--dock-touch-target")).toContain(":host 44px");
+tests/frontend/component/core/board_sheets.component.ts:39:        expect(declared(kit, "--control-h-md").filter((d) => d.endsWith(" 44px"))).toEqual([]);
+tests/frontend/e2e/witness/r11/u7/probe.css:34:    --dock-touch-target: 44px;
+tests/frontend/e2e/witness/r11/u7/probe.css:35:    --type-small: 15px;
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:249:        ".sheet { --control-h-md: 44px; --control-h-lg: 44px; --control-text: 15px;" +
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:250:            " --control-text-sm: 15px; --control-label: 15px; --type-small: 15px;" +
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:251:            " --type-caption: 15px; }"
+tests/frontend/e2e/witness/r12/board/rooms.ts:181:                "--radius-inset": "var(--card-pad)"
+tests/frontend/e2e/witness/r12/u7_reads.ts:160:        const pad = Number.parseFloat(style.getPropertyValue("--card-pad"));
+tests/frontend/e2e/witness/r12/u8_reads.ts:182:            // A slider's coarse floor is the library's own 24 (`--slider-touch-target`), filed
+tests/frontend/e2e/witness/r12_u3.witness.ts:280:            "--control-h-lg); a sheet's that and the library's body gap, 56 on a computer and",
+tests/frontend/e2e/witness/r13/board/u2_faces.ts:129:                style: "margin:0;font-size:var(--type-display-2);font-weight:700;letter-spacing:-0.02em;color:var(--foreground)"
+tests/frontend/e2e/witness/r13/board/u2_faces.ts:135:            { style: "margin:0;font-size:var(--type-body);color:var(--ink-soft)" },
+tests/frontend/e2e/witness/r13/board/u2_faces.ts:147:                { style: "font-size:var(--type-body);color:var(--ink-soft)" },
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:9: * 3. flat rows: no glass of their own, `--space-body` apart, the kinds `--space-family` apart
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:93:            { style: "font-size:var(--type-body);font-weight:500;min-inline-size:0" },
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:158:                  style: form === "r12" ? undefined : "margin-block:var(--space-family)"
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:163:                style: `display:grid;gap:${form === "r12" ? "8px" : "var(--space-body)"}`
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:193:                ...(form === "r12" ? {} : { "--card-pad": "var(--space-family)" }),
+tests/frontend/e2e/witness/r13/board/u2_rooms.ts:195:                "--radius-inset": "var(--card-pad)"
+tests/frontend/e2e/witness/r13/regions.ts:6: * root: on a coarse pointer the root is its touch region (`--slider-touch-target`), and its thumb
+tests/frontend/unit/gates/scale_drift.test.ts:65:        expect(token("--dock-touch-target")).toEqual(["44px"]);
+tests/frontend/unit/gates/scale_drift.test.ts:71:        const floor = scale.tokens.filter((d) => d.property === "--control-floor");
+tests/frontend/unit/gates/scale_drift.test.ts:74:            ["@media (pointer: coarse)", "var(--touch-target,44px)"]
+tests/frontend/unit/gates/scale_drift.test.ts:80:        for (const name of ["--dock-run-gap", "--dock-control-size", "--spacing", "--text-base"])
+tests/frontend/unit/r13/library_parts.test.ts:63:        expect(plates).toMatch(/--radius-inset: var\(--card-pad\);/);
+tests/frontend/unit/r13/library_parts.test.ts:68:            [...text.matchAll(/--(radius-card|card-pad):/g)].map((m) => `${file} ${m[1]}`)
+tests/frontend/unit/r13/library_parts.test.ts:71:            "tiles/css/plate.css card-pad",
+tests/frontend/unit/r13/library_parts.test.ts:75:            /--radius-card: var\(--radius-3xl\);\n {4}--card-pad: var\(--space-family\);/
+tests/frontend/unit/r13/library_parts.test.ts:181:            /font-size: var\(--type-small\)/
+tests/frontend/unit/r13/library_parts.test.ts:191:            "--type-body",
+tests/frontend/unit/r13/library_parts.test.ts:218:        expect(problems([css(":host { --type-body: 16px; }")])).toEqual([]);
+tests/frontend/unit/r13/library_parts.test.ts:223:        ["a type re-point", ".x { --type-body: 17px; }", /type token/],
+tests/frontend/unit/r13/shell.test.ts:206:            /\/\* LF-51:[^*]*\*\/\n@media \(pointer: coarse\) \{\n {4}\.shell-dock \{\n {8}--dock-collapsed-summary-min-size: var\(--touch-target\);\n {4}\}\n\}/
+tests/frontend/unit/r13/shell.test.ts:210:            /\/\* The owner's 44 rule:[^*]*\*\/\n\.rail \{\n {4}--slider-touch-target: var\(--touch-target\);\n\}/
+tests/frontend/unit/r13/shell.test.ts:215:            "--slider-touch-target"
+tests/frontend/unit/r14/lights_look.test.ts:114:        expect(pill["padding-inline"]).toBe("var(--space-residue) var(--pill-name-pad-end)");
+tests/frontend/unit/r14/lights_look.test.ts:116:        expect(pill["min-block-size"]).toBe("var(--touch-target)");
+-- looks
+frontend/scripts/gates/bundle_allowance.ts:262:     * on glass-ui's `SegmentedTabs` with reka's roving focus, its segmented and drag styles in the
+frontend/scripts/gates/library_reach_rows.ts:37:        selector: '[data-slot="dialog-content"].sheet',
+frontend/scripts/gates/library_reach_rows.ts:43:        selector: '[data-slot="dialog-content"].sheet[data-wide]',
+frontend/scripts/gates/library_reach_rows.ts:50:        why: "over a head the library's grip is 13 px high: a finger takes it to the head's foot (44)",
+frontend/scripts/gates/library_reach_rows.ts:55:        selector: '[data-slot="sheet-content"].sheet[data-wide]',
+frontend/scripts/gates/library_reach_rows.ts:95:        why: `${HOOK}: a tab seat's inline padding tighter (--dock-density-comfortable-tab-padding-inline, R14-D2, OW-7); the folded dock's one seat at the owner's 44 on a 
+frontend/scripts/gates/library_reach_rows.ts:101:        why: `${HOOK} (--slider-touch-target): a rail's touch region at the owner's 44 on a coarse pointer`,
+frontend/scripts/gates/library_reach_rows.ts:191:        selector: '[data-slot="sheet-content"][data-surface="opaque"].sheet',
+frontend/scripts/gates/library_reach_rows.ts:197:        selector: '[data-slot="sheet-content"].sheet',
+frontend/scripts/gates/library_reach_rows.ts:203:        selector: '[data-slot="dialog-content"].sheet[data-pinned]',
+frontend/scripts/gates/library_reach_rows.ts:209:        selector: '[data-slot="dialog-content"].sheet[data-pinned] .sheet-frame',
+frontend/scripts/gates/library_reach_rows.ts:267:        why: "the hold's clear floored at 44 on HA's 14 px root (WCAG 2.5.5)",
+frontend/scripts/gates/library_reach_rows.ts:338:        why: "a page's own button face: the floor's act 36 tall in a line of 44, a head's inks",
+frontend/scripts/gates/library_reach_rows.ts:339:        goes: "a Button of 36 whose touch is 44"
+frontend/scripts/gates/library_reach_rows.ts:344:        why: "a page's own button face: the floor's act 36 tall in a line of 44, a head's inks",
+frontend/scripts/gates/library_reach_rows.ts:345:        goes: "a Button of 36 whose touch is 44"
+frontend/scripts/gates/library_reach_rows.ts:350:        why: "a page's own button face: the floor's act 36 tall in a line of 44, a head's inks",
+frontend/scripts/gates/library_reach_rows.ts:351:        goes: "a Button of 36 whose touch is 44"
+frontend/scripts/gates/library_reach_rows.ts:401:        why: "a page's own button face: the floor's act 36 tall in a line of 44, a head's inks",
+frontend/scripts/gates/library_reach_rows.ts:402:        goes: "a Button of 36 whose touch is 44"
+tests/fixtures/scenes-before-d2.yaml:132:      supported_features: 44
+tests/fixtures/scenes-before-r5w.yaml:132:      supported_features: 44
+tests/frontend/cards/glass-house-engine/house_engine.component.ts:326:            expect(Math.min(target.width, target.height), target.what).toBeGreaterThanOrEqual(44);
+tests/frontend/component/core/blur_block.component.ts:244:        const plate = mounted?.root.querySelector("[data-slot=dialog-content]");
+tests/frontend/component/core/blur_block.component.ts:253:        expect(mounted?.root.querySelector("[data-slot=sheet-content]")).not.toBeNull();
+tests/frontend/component/core/blur_block.component.ts:262:            const sheet = mounted?.root.querySelector("[data-slot=sheet-content]");
+tests/frontend/component/core/blur_block.component.ts:272:            const plate = mounted?.root.querySelector("[data-slot=dialog-content]");
+tests/frontend/component/core/blur_block.component.ts:274:            expect(mounted?.root.querySelector("[data-slot=sheet-content]")).toBeNull();
+tests/frontend/component/core/clock_form.component.ts:2:// since Dec 6 at 00:10' and 'Dec 6 at 23:44', where Chromium and the fix5 unit tests write 'Dec 6,
+tests/frontend/component/core/clock_form.component.ts:19:        expect(clockTime(Date.UTC(2026, 11, 6, 23, 44), NOW, { ...UTC, hour12: true })).toBe(
+tests/frontend/component/core/clock_form.component.ts:20:            "Dec 6, 11:44 PM"
+tests/frontend/component/core/sheet_head.component.ts:69:    '[data-slot="sheet-content"] [data-slot="dialog-close"], [data-slot="sheet-content"] [data-slot="sheet-close"]';
+tests/frontend/component/features/glyphs.component.ts:2:// channel, the 44 px target, the measured contrast in both modes, and motion that only
+tests/frontend/component/features/glyphs.component.ts:58:        "the raised hand is the datum: no echo text, a 44 px clear named for what it clears (1rem = %s)",
+tests/frontend/component/features/glyphs.component.ts:60:            // The e2e lane measured glass-ui's 2.75rem rung at 38.5 px inside HA's frontend.
+tests/frontend/component/features/glyphs.component.ts:72:            expect(box?.width).toBeGreaterThanOrEqual(44);
+tests/frontend/component/features/glyphs.component.ts:73:            expect(box?.height).toBeGreaterThanOrEqual(44);
+tests/frontend/component/glass-house/house.component.ts:198:    test("every target is at least 44 by 44 and shows a focus ring", async () => {
+tests/frontend/component/glass-house/house.component.ts:205:            expect(Math.min(target.width, target.height), target.what).toBeGreaterThanOrEqual(44);
+tests/frontend/e2e/features/features.spec.ts:121:        expect(target?.width).toBeGreaterThanOrEqual(44);
+tests/frontend/e2e/features/features.spec.ts:122:        expect(target?.height).toBeGreaterThanOrEqual(44);
+tests/frontend/e2e/gates/a11y.spec.ts:7: * - every interactive target at least 44 by 44 on touch (the owner's rule), and WCAG 2.5.8's 24
+tests/frontend/e2e/gates/a11y.spec.ts:36:export const MIN_TARGET_PX = 44;
+tests/frontend/e2e/gates/a11y.spec.ts:115:        // The owner's 44 is for a finger; a fine pointer is held to WCAG 2.5.8's 24.
+tests/frontend/e2e/gates/a11y.spec.ts:119:            // reads a ten-thousandth under its 44.
+tests/frontend/e2e/gates/blur_roots.spec.ts:296:                expect(await sheet.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/e2e/gates/inspect.ts:50:        '[role="slider"], [role="checkbox"], [role="tab"], [role="link"], [role="option"], ' +
+tests/frontend/e2e/witness/days.witness.ts:8: * - the ring holds the day, night and sleep arcs and three handles, each a 44 px target, no two
+tests/frontend/e2e/witness/days.witness.ts:101:        if (times.join(" ") !== "day night sleep" || r.handles.some((b) => Math.min(b.w, b.h) < 44))
+tests/frontend/e2e/witness/final.witness.ts:78:/** What only switches, as it stands in a room's grid: a chip about 44 px tall (move 10). */
+tests/frontend/e2e/witness/last_ten/cells.ts:11:const PLATE = "[data-slot=dialog-content], [data-slot=sheet-content]";
+tests/frontend/e2e/witness/last_ten/recorder.ts:242:    /^(width|height|top|left|right|bottom|inset.*|margin.*|padding.*|grid-template.*|block-size|inline-size|max-height|max-width|min-height|font-size|line-height|border
+tests/frontend/e2e/witness/r11/u15.ts:85:            `2 one column of four, 44 or more tall, words 15 or more: ${at}`,
+tests/frontend/e2e/witness/r11/u15.ts:90:                        i.height >= 44 &&
+tests/frontend/e2e/witness/r11/u7/dock_fit.ts:200:        if (seat.width < 44 || seat.height < 44)
+tests/frontend/e2e/witness/r11/u7/dock_fit.ts:201:            out.push(`${at}: the ${seat.tab} seat is ${seat.width} x ${seat.height}, under 44`);
+tests/frontend/e2e/witness/r11/u7/pictures.ts:6: *   set to 44, 52 and 60px by one rule in each card's shadow root (a bubble of 44, the rest
+tests/frontend/e2e/witness/r11/u7/pictures.ts:56: * 44, the row's own top and bottom borders counted, the rest split above and below.
+tests/frontend/e2e/witness/r11/u7/pictures.ts:69:                const pad = Math.max(0, (height - 44 - edges) / 2);
+tests/frontend/e2e/witness/r11/u7/pictures.ts:72:                    `.row { box-sizing: border-box; min-height: ${height}px !important;` +
+tests/frontend/e2e/witness/r11/u7/pictures.ts:120:                    for (const height of [44, 52, 60]) {
+tests/frontend/e2e/witness/r11/u7/probe.css:36:    /* glass-ui's published tab-seat height: its default is 38px, under the 44 target. */
+tests/frontend/e2e/witness/r12/dock_measure.ts:23:    /** Pressable seats smaller than 44 in either axis, by their names. */
+tests/frontend/e2e/witness/r12/dock_measure.ts:147:    "| Where | Dock (w × h) | Resting seat | Its glyph | Gap | Plate padding | Selected seat | Its content | End region | Run | Out of sight | Under 44 |",
+tests/frontend/e2e/witness/r12/sheet_read.ts:5: * - `sheetRead`: the open sheet's part (`dialog-content` or `sheet-content`), its surface, its
+tests/frontend/e2e/witness/r12/size_table.ts:203:        "1.5; the library's default is 1.5), so a button and a choice are 44 there, not 54 to 66:",
+tests/frontend/e2e/witness/r12/u7_reads.ts:163:            if (box.height < 44) said.push(`${at}: a row ${box.height.toFixed(0)} tall`);
+tests/frontend/e2e/witness/r12/u8_reads.ts:10: *   - on a coarse pointer, every pressable part 44 on both axes, measured from the DOM (M20): its
+tests/frontend/e2e/witness/r12/u8_reads.ts:11: *     box, or where its box is smaller, the 44 square round its centre hit-tested to it (a hit
+tests/frontend/e2e/witness/r12/u8_reads.ts:104:    // M20: every pressable part 44 on a coarse pointer.
+tests/frontend/e2e/witness/r12/u8_reads.ts:118:            "[role=menuitem]",
+tests/frontend/e2e/witness/r12/u8_reads.ts:119:            "[role=menuitemradio]",
+tests/frontend/e2e/witness/r12/u8_reads.ts:120:            "[role=option]",
+tests/frontend/e2e/witness/r12/u8_reads.ts:187:                    `${filed}a target under 44: ${named(el)} ${Math.round(box.width)}x${Math.round(box.height)} (${missed.join("; ")})`
+tests/frontend/e2e/witness/r12_u1.witness.ts:14: *    sideways, and no dock seat is under 44 on touch.
+tests/frontend/e2e/witness/r12_u1.witness.ts:246:/** Every page's top on a phone: no page scrolls sideways, no dock seat under 44. */
+tests/frontend/e2e/witness/r12_u1.witness.ts:257:            said.push(`${screen.name} ${width} ${scheme}: under 44: ${m.small.join("; ")}`);
+tests/frontend/e2e/witness/r12_u1.witness.ts:362:            "  glass-ui's own defaults in px on the host, so a seat is 40 on a mouse and 44 on touch",
+tests/frontend/e2e/witness/r12_u1.witness.ts:366:            "  the library's own 44 square, the faces stacked corner to corner inside it, so the six",
+tests/frontend/e2e/witness/r12_u1.witness.ts:376:    // The dock's own: no seat under 44 on touch, nothing of the dock past the window's edge. A
+tests/frontend/e2e/witness/r12_u1.witness.ts:381:            /under 44|sideways \(.*dock|out of sight with a warning|on a phone's dock|spills/.test(
+tests/frontend/e2e/witness/r12_u2.witness.ts:57:    supported_features: 44
+tests/frontend/e2e/witness/r12_u3.witness.ts:279:            "padding; a sheet's spans the sheet's body. Height: a row's 44 (glass-ui's",
+tests/frontend/e2e/witness/r12_u7.witness.ts:153:                        .locator(".dock-menu [role=menuitem]")
+tests/frontend/e2e/witness/r12_u8.witness.ts:16: *    gone thing says so once) and the office's page (its thermostat card's name a 44 target). Each
+tests/frontend/e2e/witness/r13/board/u2_marks.ts:9: *   selected form; off, the library's untoned rest; the bubble a 44 circle, the capsule a stadium
+tests/frontend/e2e/witness/r13/board/u2_marks.ts:46: * The bubble as the dashboard draws it (`tiles/tile.ts`): the product's `chipAttrs` on a 44
+tests/frontend/e2e/witness/r13/regions.ts:2: * The 44 regions (R13-DESIGN 1.7, U3), read in the page (`page.evaluate(readRegions)`): every
+tests/frontend/e2e/witness/r13/regions.ts:3: * target a finger can press inside the glass cards, across their shadow roots, each with its 44
+tests/frontend/e2e/witness/r13/regions.ts:4: * region (its box, grown about its centre to 44 by 44 where it is smaller), and each pair of
+tests/frontend/e2e/witness/r13/regions.ts:10: * detent sheet's grip is a block the sheet's width and 44 tall, and glass-ui's Close stands inside
+tests/frontend/e2e/witness/r13/regions.ts:21:/** Two targets whose 44 regions overlap, and by how much (px across, px down). */
+tests/frontend/e2e/witness/r13/regions.ts:40:    const REGION = 44;
+tests/frontend/e2e/witness/r13/regions.ts:43:        '[role="switch"], [role="tab"], [role="checkbox"], [role="radio"], [role="menuitem"], ' +
+tests/frontend/e2e/witness/r13/u6_reads.ts:5: * closing read (`r12/u8_reads.ts` `closingRead`) runs beside this one: the 44 targets, no word under
+tests/frontend/e2e/witness/r13/u6_reads.ts:224: * rail's touch region to 44 itself, so a rail under 44 is the dashboard's. A sheet's Close whose
+tests/frontend/e2e/witness/r13/u6_reads.ts:225: * 44 square reaches its grip is the library's (LF-49).
+tests/frontend/e2e/witness/r13/u6_reads.ts:233:        else if (/a target under 44: button[^"]*"Close"/.test(line) && /detent/.test(line))
+tests/frontend/e2e/witness/r13/u6_sweep.ts:10: * (`r12/u8_reads.ts`: 44 targets on a coarse pointer, rails included; no word under 14; no
+tests/frontend/e2e/witness/r13/u6_sweep.ts:201: * Where each knob's 44 is taken round it: the boxes under its foot and its sides, and how its
+tests/frontend/e2e/witness/r13/u6_sweep.ts:202: * unseen 44 (its `::after`) is drawn, so a miss names its cause.
+tests/frontend/e2e/witness/r14/sheet_frames.ts:93:                    const plate = root.querySelector<HTMLElement>('[data-slot="sheet-content"]');
+tests/frontend/e2e/witness/r14/u3_run.ts:334: * The dock at three phones, on a touch screen (a finger's 44 px seats), the worded dock at 1440,
+tests/frontend/e2e/witness/r14/u9_run.ts:192: * 16 past its end at least; a one-line pill 44 tall, its lead concentric with its end; a two-line
+tests/frontend/e2e/witness/r14/u9_run.ts:221:                (m) => Math.abs(m.height - 44) > 0.5 || m.leadOff > 1 || m.leadMid > 1
+tests/frontend/e2e/witness/r14_sheet_exit.witness.ts:72:const PLATE = '[data-slot="sheet-content"]';
+tests/frontend/e2e/witness/r15/sheet_exit.ts:41:                    el.matches("[data-slot=sheet-content],[data-slot=dialog-content]") &&
+tests/frontend/e2e/witness/r16/plants_lane.ts:3: * R16-D63; OW-44), on the rig's Kitchen, whose plant lights (the plant groups' labels) the rig
+tests/frontend/e2e/witness/r16/rails_lane.ts:8: * - A finger (390): on a coarse pointer the rail's box is 44 px across its track; a tap sets the
+tests/frontend/e2e/witness/r16/rails_lane.ts:88:        holds(run, `${tag} box`, !coarse || box.height >= 44 - 0.5, { coarse, height: box.height });
+tests/frontend/e2e/witness/round10.ts:76:    // A handle's disc stands 7 px inside its 44 px target (`schedule.css`).
+tests/frontend/e2e/witness/round5.ts:30:    // A line is the parts whose middles stand together: a 44 px target and a word share one.
+tests/frontend/e2e/witness/round6.ts:10: * - on a phone the light chips stand two to a row (R10 fix round 2), each a 44 px target, every name whole, lit
+tests/frontend/e2e/witness/round6.ts:67:            small: buttons.filter((b) => b.getBoundingClientRect().height < 44).length,
+tests/frontend/e2e/witness/round6.ts:117:        if (list.small > 0) failures.push(`${at}: ${list.small} chips under a 44 px target`);
+tests/frontend/e2e/witness/stack.witness.ts:15: *   2), every seat is a 44 px target (glass-ui's gliding selected plate, `.dock-run-mark`, is in
+tests/frontend/e2e/witness/stack.witness.ts:314:                `${at}: every seat a 44 px target`,
+tests/frontend/e2e/witness/stack.witness.ts:315:                seen.targets.every((w) => w >= 44),
+tests/frontend/e2e/witness/touch.witness.ts:7: * Then the 44 regions (R13-DESIGN 1.7, U3), at 360, 390 and 430 on a coarse pointer: a rail's
+tests/frontend/e2e/witness/touch.witness.ts:8: * root is 44 tall, and no two targets' 44 regions overlap on Home (its first room's sheet open: a
+tests/frontend/e2e/witness/touch.witness.ts:132:/** The phone widths the 44 regions are measured at (R13-DESIGN 1.7). */
+tests/frontend/e2e/witness/touch.witness.ts:144:test("a rail's root is 44 on a coarse pointer, and no two 44 regions overlap", async ({
+tests/frontend/e2e/witness/touch.witness.ts:186:        expect.soft(read.overlaps, `${at}: two 44 regions overlap`).toEqual([]);
+tests/frontend/e2e/witness/u12.witness.ts:173:            const items = await p.locator(".dock-menu [role='menuitemradio']").allTextContents();
+tests/frontend/e2e/witness/u12.witness.ts:205:            await p.locator(".dock-menu [role='menuitemradio']", { hasText: "Upstairs" }).click();
+tests/frontend/e2e/witness/u12.witness.ts:235:            const items = await p.locator(".dock-menu [role=menuitem]").allTextContents();
+tests/frontend/e2e/witness/u12.witness.ts:249:            await p.locator(".dock-menu [role=menuitem]", { hasText: "Not working" }).click();
+tests/frontend/e2e/witness/u12_keys.ts:174:            await p.locator(".dock-menu [role=menuitem]", { hasText: word }).click();
+tests/frontend/e2e/witness/u12_parts.ts:139:                ".segmented-tabs, .status-pills, .dark-mode-toggle-button, .dock-trigger"
+tests/frontend/e2e/witness/u13.witness.ts:99:        `choices and buttons 44 tall, no word under 15px: ${at}`,
+tests/frontend/e2e/witness/u13.witness.ts:100:        seen.heights.every((h) => h === 44) && seen.smallest >= 15,
+tests/frontend/e2e/witness/u13.witness.ts:120:    supported_features: 44
+tests/frontend/e2e/witness/u13.witness.ts:142:            hits.length > 0 && hits.every((hit) => hit.above && hit.below && hit.height >= 44),
+tests/frontend/e2e/witness/u13.witness.ts:165:            supported_features: 44
+tests/frontend/e2e/witness/u18.witness.ts:54:            got.items.every((i) => (i.box?.h ?? 0) >= 44 && i.svgFirst && i.fits),
+tests/frontend/unit/core/glass_css_route.test.ts:50:    test("the Schedule's choice of form draws glass-ui's segmented tabs: their styles are in (R14-D12)", () => {
+tests/frontend/unit/core/glass_css_route.test.ts:51:        for (const part of ["tabs/styles/segmented.css", "tabs/styles/drag.css"])
+tests/frontend/unit/gates/bundle_budget.test.ts:159:        // 14's U4 step (the segmented tabs' styles in the kit's sheet) and glass-ui 11.1.1's (its
+tests/frontend/unit/gates/r14_sheet_frames.test.ts:77:        // glass-ui 11.1.1's veil: 0.28 + 0.44 t, standing at 0.28 past the edge till the unmount.
+tests/frontend/unit/gates/r14_sheet_frames.test.ts:81:            top === null ? 0 : 0.28 + 0.44 * Math.max(0, 1 - top / HEIGHT)
+tests/frontend/unit/gates/scale_drift.test.ts:25:        expect(toPx("max(calc(2.75rem * var(--s)), var(--f))")).toBe(
+tests/frontend/unit/r13/library_parts.test.ts:80:        expect(rule(read("tiles/css/sheet.css"), '[data-slot="dialog-content"].sheet')).toMatch(
+tests/frontend/unit/r13/library_parts.test.ts:189:        slots: new Set(["dialog-content"]),
+tests/frontend/unit/r13/shell.test.ts:199:    test("a worded seat's padding 8px, the folded seat and a rail's touch region 44, each with its reason", () => {
+tests/frontend/unit/r13/shell.test.ts:203:        // The folded dock's one seat at 44 on touch only (LF-51); a fine pointer keeps the
+tests/frontend/unit/r13/shell.test.ts:210:            /\/\* The owner's 44 rule:[^*]*\*\/\n\.rail \{\n {4}--slider-touch-target: var\(--touch-target\);\n\}/
+tests/frontend/unit/r13/shell.test.ts:220:            expect(css).not.toMatch(/--dock-trigger-(min-height|padding-block|padding-inline)\s*:/);
+tests/frontend/unit/r13/shell.test.ts:224:    test("the rail's negative margin is gone: no two 44 regions overlap", () => {
+tests/frontend/unit/r13/u6_fix.test.ts:12:// browser rounds to whole pixels, is drawn a pixel past 44 on each side, so a knob standing at a
+tests/frontend/unit/r13/u6_fix.test.ts:13:// fraction of a pixel still holds 44 (the sweep at 430: Upstairs' knobs missed at the foot). And
+tests/frontend/unit/r15/sched_ink.test.ts:5:// 2.44:1 in light; the rig reads the same discs as rendered (`r15/sched_reads.ts`, 4.88 and 3.2).
+tests/frontend/unit/thermo/hits_verdict.test.ts:2:// lane passes; each seeded fault fails with its sentence: a stepper under 44 across, the dock's empty box
+tests/frontend/unit/thermo/hits_verdict.test.ts:30:                control("Lower Upstairs heat to", 44, 44),
+tests/frontend/unit/thermo/hits_verdict.test.ts:31:                control("Raise Upstairs heat to", 44, 44),
+tests/frontend/unit/thermo/hits_verdict.test.ts:54:                    modes: [600, 652, 704, 756].map((y) => ({ box: { x: 0, y, w: 138, h: 44 } }))
+tests/frontend/unit/thermo/hits_verdict.test.ts:59:        home: { "Upstairs Hall": { targets: [control("Raise Upstairs cool to", 44, 44)] } }
+tests/frontend/unit/thermo/hits_verdict.test.ts:70:            "a stepper under 44 across",
+tests/frontend/unit/thermo/hits_verdict.test.ts:75:                    44
+tests/frontend/unit/thermo/hits_verdict.test.ts:78:            /Raise Upstairs cool to" takes a finger over 39 x 44/
+tests/frontend/unit/thermo/hits_verdict.test.ts:114:                    { mode: "heat_cool", box: { x: 0, y: 600, w: 135, h: 44 } },
+tests/frontend/unit/thermo/hits_verdict.test.ts:115:                    { mode: "heat", box: { x: 143, y: 600, w: 120, h: 44 } },
+tests/frontend/unit/thermo/hits_verdict.test.ts:116:                    { mode: "cool", box: { x: 271, y: 600, w: 120, h: 44 } },
+tests/frontend/unit/thermo/hits_verdict.test.ts:117:                    { mode: "off", box: { x: 0, y: 652, w: 120, h: 44 } }
+tests/frontend/unit/thermo/hits_verdict.test.ts:127:                        .map((x) => ({ box: { x, y: 600, w: 90, h: 44 } }))
+tests/frontend/unit/thermo/hits_verdict.test.ts:128:                        .concat([{ box: { x: 0, y: 652, w: 90, h: 44 } }])
+tests/frontend/unit/thermo/hits_verdict.test.ts:297:            box: { x: 10 + modesX, y: 40 + i * 48, w: 128, h: 44 }
+tests/frontend/unit/tiles/sheet_phone.test.ts:54:        expect(plate()?.getAttribute("data-slot")).toBe("sheet-content");
+tests/frontend/unit/tiles/sheet_phone.test.ts:61:        const region = plate()?.querySelector(":scope > [data-slot=sheet-content-region]");
+tests/frontend/unit/tiles/sheet_phone.test.ts:95:        expect(plate()?.getAttribute("data-slot")).toBe("dialog-content");
+tests/frontend/unit/tiles/sheet_shell.test.ts:61:        expect(plate()?.getAttribute("data-slot")).toBe("dialog-content");
+tests/frontend/unit/tiles/u4_rows.test.ts:221:            ({ left, right, top: 0, bottom: 44, width: right - left, height: 44 }) as DOMRect;
+tests/frontend/unit/tiles/u8_closing.test.ts:16:// 3. Every pressable part 44 on touch (M20): a thermostat card's name, the button that opens its
+tests/frontend/unit/tiles/u8_closing.test.ts:17://    sheet, was its words' 24 inside its head's 44; it now takes the head's whole height. A dial's
+tests/frontend/unit/tiles/u8_closing.test.ts:18://    knob near the ring's top lost the inner side of its 44 to the centre's readout (31 on a 360
+tests/gates/live/fixtures/scenes_before_r6w.yaml:132:      supported_features: 44
+tests/integration/engine/fixtures/scene_nighttime.yaml:134:      supported_features: 44
+tools/gates/s0/cites.toml:166:    ["LAB/package.json:19", "3.5.44"],
+
+=== slides npig 3cec2cb 11-09 13:04, 28 test files
+-- tokens
+-- looks
+tests/e2e/complex-graphs.spec.ts:20:   never starves to a hairline (the height-floor-only gap the old min-height-only
+tests/e2e/complex-graphs.spec.ts:58:   The floor is the same 80px min-height the L gate used; the aspect ceiling is the
+
+=== wedding notes-1223 64bd5ea 12-24 01:02, 29 test files
+-- tokens
+-- looks
+test/messages.test.ts:111:        expect(cleanPhone("+44 20 7946 0958")).toBe("+442079460958");
+
+=== wedding refine 4ca0f81 12-23 18:02, 28 test files
+-- tokens
+-- looks
+test/messages.test.ts:111:        expect(cleanPhone("+44 20 7946 0958")).toBe("+442079460958");
+
+=== speedtest glass-10.1 4af04ba0 11-15 17:17, 117 test files
+-- tokens
+tests/components/survey/SurveyResultDock.test.ts:118:        // `--type-micro` rung to a 13px mono-caps tabular "N / M" ledger (the
+-- looks
+tests/components/dashboard/ResultsTable.contextMenu.test.ts:97:    return [...document.body.querySelectorAll('[role="menuitem"]')].map(
+tests/e2e/charts-smoke.spec.ts:13://      `x-vue-echarts{height:100%;min-height:0}` collapsed the host to 0 px
+tests/e2e/charts-smoke.spec.ts:14://      inside a min-height-only container; a canvas-height > 0 check missed
+tests/e2e/dial-cls.spec.ts:77:            minHeight: getComputedStyle(el).minHeight,
+tests/e2e/dial-cls.spec.ts:106:                r.dial!.minHeight,
+tests/views/AdminDataView.append.test.ts:123:                    SelectTrigger: { template: "<button><slot /></button>" },
+
+=== parkway npig/v3 cc8e18a 11-06 15:35, 24 test files
+-- tokens
+-- looks

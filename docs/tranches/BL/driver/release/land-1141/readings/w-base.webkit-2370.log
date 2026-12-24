@@ -1,0 +1,101 @@
+
+Running 21 tests using 1 worker
+
+  ✓   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.9s)
+  ✓   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.8s)
+  ✓   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.8s)
+  ✓   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.6s)
+  ✓   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.0s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.9s)
+  ✓   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.7s)
+  ✓   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.0s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.0s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.1s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✓  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✓  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.3s)
+  ✓  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.1s)
+  ✓  15 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) (3.1s)
+  ✓  16 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) (3.1s)
+  ✓  17 [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.2s)
+  -  18 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  19 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  20 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.8s)
+  ✘  21 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.3s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  3 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  2 skipped
+  16 passed (56.9s)

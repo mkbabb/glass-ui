@@ -1,0 +1,3 @@
+fix(dock): a rotation centres the current seat where it shares the run's start or end
+
+The rest a run holds through a resize took the first seat of a shared start, or the last of a shared end, even where the current seat shares it. A run opened at 844 with its current seat near an end then stayed at that end at 390, with the current seat off centre and often cut; 11.4.0 centred it. The rest is now the current seat wherever the run rests on it, unless the reader moved the run away: a key that took the run to its start keeps it there, as in 11.4.0. The rest is also read anew when the mark moves, since a move between two seats that share the start travels nowhere. Four cells read these: a shared start, a shared end, the mark moving, and the reader's key.

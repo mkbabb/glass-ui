@@ -1,0 +1,927 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c2.config.ts",
+      "tests-visual/zz-c2.spec.ts",
+      "--project=chromium-headless-new",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/c2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c2.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/critic2/logs/cure.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 57245 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d2/",
+      "url": "http://localhost:57245",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-c2.spec.ts",
+      "file": "zz-c2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "no current, keys to seat 6 at the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 6224,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, keys to seat 6 at the start | 0/1092 seat 6 off -102 whole focus seat-6 => 0/1546 seat 6 off 125 whole focus seat-6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:24.931Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-e0074fa1074bd768d005",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "no current, keys from 12 back to 6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5569,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, keys from 12 back to 6 | 0/1092 seat 6 off -102 whole focus seat-6 => 0/1546 seat 6 off 125 whole focus seat-6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:31.268Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-1591c4410d4d8e85aba3",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "current 20, keys from 12 back to 6",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5566,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | current 20, keys from 12 back to 6 | 0/1188 seat 6 off -102 whole focus seat-6 => 0/1642 seat 6 off 125 whole focus seat-6\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:36.844Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-7177aa5fc39f6e748886",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "no current, keys to seat 33 at the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5565,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, keys to seat 33 at the end | 1092/1092 seat 33 off 102 whole focus seat-33 => 1546/1546 seat 33 off -125 whole focus seat-33\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:42.417Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-33d64f74ec8032535b48",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "current 20, keys to seat 33 at the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5548,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | current 20, keys to seat 33 at the end | 1188/1188 seat 33 off 102 whole focus seat-33 => 1642/1642 seat 33 off -125 whole focus seat-33\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:47.988Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-d776acb95a18608f7990",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "current 5, keys to seat 7 at the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 5916,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | current 5, keys to seat 7 at the start | 42/1188 seat 7 off 0 whole focus seat-7 => 269/1642 seat 7 off 0 whole focus seat-7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:53.541Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-beb39a496002b93c9b7f",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "current 5, End",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3786,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | current 5, End | 1188/1188 seat 39 off 390 whole focus seat-39 => 1642/1642 seat 39 off 163 whole focus seat-39\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:57:59.463Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-b1346532719dbfeab653",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "current 34, End from 34",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3792,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | current 34, End from 34 | 1188/1188 seat 39 off 390 whole focus seat-39 => 1517/1642 seat 39 off 288 CUT focus seat-39\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:03.255Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-bb93aa7ad06c2f71006a",
+          "file": "zz-c2.spec.ts",
+          "line": 33,
+          "column": 5
+        },
+        {
+          "title": "no current, focus 7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2529,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, focus 7 | 0/1092 seat 7 off -54 whole focus seat-7 => 173/1546 seat 7 off 0 whole focus seat-7\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:07.053Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-c70ae10a3f6f2388555a",
+          "file": "zz-c2.spec.ts",
+          "line": 42,
+          "column": 5
+        },
+        {
+          "title": "no current, focus 32",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3028,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, focus 32 | 1092/1092 seat 32 off 54 whole focus seat-32 => 1546/1546 seat 32 off -173 CUT focus seat-32\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:09.588Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-eedd77fb6a9de226f843",
+          "file": "zz-c2.spec.ts",
+          "line": 42,
+          "column": 5
+        },
+        {
+          "title": "no current, opens, seat 0",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1722,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, opens, seat 0 | 0/1092 seat 0 off -390 whole focus none => 0/1546 seat 0 off -163 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:12.621Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-56dea57a5853ffbab607",
+          "file": "zz-c2.spec.ts",
+          "line": 44,
+          "column": 5
+        },
+        {
+          "title": "no current, opens, seat 7",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1714,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, opens, seat 7 | 0/1092 seat 7 off -54 whole focus none => 0/1546 seat 7 off 173 CUT focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:14.348Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-8a5ad7bc65ceb7c39200",
+          "file": "zz-c2.spec.ts",
+          "line": 44,
+          "column": 5
+        },
+        {
+          "title": "no current, opens, seat 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2528,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | no current, opens, seat 20 | 570/1092 seat 20 off 0 whole focus seat-20 => 797/1546 seat 20 off 0 whole focus seat-20\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:16.066Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-eaca5cf82689bc0e07eb",
+          "file": "zz-c2.spec.ts",
+          "line": 44,
+          "column": 5
+        },
+        {
+          "title": "a wheel left at the start, current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2441,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | a wheel left at the start, current 5 | 0/1188 seat 5 off -102 whole focus none => 125/1642 seat 5 off 0 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:18.599Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-87a5239122724d50c4bd",
+          "file": "zz-c2.spec.ts",
+          "line": 45,
+          "column": 1
+        },
+        {
+          "title": "mark removed then a rotation",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2311,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | mark removed then a rotation | 0/1092 seat 5 off -150 whole focus none => 77/1546 seat 5 off 0 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:21.044Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-8a3b88a007ccaecabef2",
+          "file": "zz-c2.spec.ts",
+          "line": 51,
+          "column": 1
+        },
+        {
+          "title": "mark moves during a held press",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3034,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | mark moves during a held press | 0/1188 seat 5 off -102 whole focus seat-2 => 125/1642 seat 5 off 0 whole focus seat-2\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:23.359Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-de2dd8ac2fe2ed96e028",
+          "file": "zz-c2.spec.ts",
+          "line": 56,
+          "column": 1
+        },
+        {
+          "title": "mark moves and the turn follows at once",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1716,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | mark moves and the turn follows at once | 0/1188 seat 5 off -54 whole focus none => 125/1642 seat 5 off 0 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:26.398Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-6af276cc6721c0e4ec7c",
+          "file": "zz-c2.spec.ts",
+          "line": 63,
+          "column": 1
+        },
+        {
+          "title": "mark moves mid glide, then a turn",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3055,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | mark moves mid glide, then a turn | 234/1188 seat 12 off 0 whole focus none => 461/1642 seat 12 off 0 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:28.118Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-9cad4d09274cf4ea2838",
+          "file": "zz-c2.spec.ts",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "steps",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4180,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C2 | steps to 700 | 0/1188 seat 5 off -102 whole focus none => 0/1332 seat 5 off -30 whole focus none\n"
+                    },
+                    {
+                      "text": "C2 | steps to 560 | 0/1332 seat 5 off -30 whole focus none => 40/1472 seat 5 off 0 whole focus none\n"
+                    },
+                    {
+                      "text": "C2 | steps to 430 | 40/1472 seat 5 off 0 whole focus none => 105/1602 seat 5 off 0 whole focus none\n"
+                    },
+                    {
+                      "text": "C2 | steps to 844 | 105/1602 seat 5 off 0 whole focus none => 0/1188 seat 5 off -102 whole focus none\n"
+                    },
+                    {
+                      "text": "C2 | steps to 390 | 0/1188 seat 5 off -102 whole focus none => 125/1642 seat 5 off 0 whole focus none\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:58:31.178Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "79045329aa0d84f8d661-4f3922988e895683a792",
+          "file": "zz-c2.spec.ts",
+          "line": 74,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T06:57:23.257Z",
+    "duration": 72154.43400000001,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

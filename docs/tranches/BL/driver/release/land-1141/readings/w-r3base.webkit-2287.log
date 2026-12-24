@@ -1,0 +1,58 @@
+
+Running 9 tests using 1 worker
+
+  ✓  1 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) (2.2s)
+  ✓  2 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) (2.0s)
+  ✓  3 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) (2.6s)
+  ✓  4 [webkit] › tests-visual/release-10-1-2.spec.ts:845:1 › O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390) (4.0s)
+  ✓  5 [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took to the run's end (844 to 390) (5.4s)
+  ✓  6 [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took to the run's end, away from its current seat (844 to 390) (5.4s)
+  ✓  7 [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat a focus reached with no travel at the run's end (844 to 390) (4.2s)
+  ✘  8 [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start (844 to 390) (5.8s)
+  ✘  9 [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start, away from its current seat (844 to 390) (6.0s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start (844 to 390) 
+
+    Error: the focused seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      891 |         await page.waitForTimeout(600);
+      892 |         const after = await offCentre(page, focused);
+    > 893 |         expect(Math.abs(after.off), "the focused seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      894 |         expect(after.whole, "the focused seat is in view").toBe(true);
+      895 |     });
+      896 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:893:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-7a58c-the-run-s-start-844-to-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start, away from its current seat (844 to 390) 
+
+    Error: the focused seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      891 |         await page.waitForTimeout(600);
+      892 |         const after = await offCentre(page, focused);
+    > 893 |         expect(Math.abs(after.off), "the focused seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      894 |         expect(after.whole, "the focused seat is in view").toBe(true);
+      895 |     });
+      896 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:893:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-2e1ad-ts-current-seat-844-to-390--webkit/error-context.md
+
+  2 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start (844 to 390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:873:5 › O-101 · a rotation centres a focused seat keys took back to the run's start, away from its current seat (844 to 390) 
+  7 passed (39.9s)

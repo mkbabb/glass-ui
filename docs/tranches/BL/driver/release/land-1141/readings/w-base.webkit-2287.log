@@ -1,0 +1,374 @@
+
+Running 21 tests using 1 worker
+
+  ✘   1 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (2.0s)
+  ✘   2 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (2.0s)
+  ✘   3 [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (2.0s)
+  ✘   4 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.8s)
+  ✘   5 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) (2.2s)
+  ✘   6 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (2.2s)
+  ✘   7 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.8s)
+  ✘   8 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) (2.2s)
+  ✘   9 [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (2.2s)
+  ✓  10 [webkit] › tests-visual/release-10-1-2.spec.ts:657:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (2.2s)
+  ✓  11 [webkit] › tests-visual/release-10-1-2.spec.ts:673:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (2.0s)
+  ✘  12 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.2s)
+  ✘  13 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.5s)
+  ✘  14 [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) (3.2s)
+  ✘  15 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) (3.3s)
+  ✘  16 [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) (3.3s)
+  ✘  17 [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.4s)
+  -  18 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock
+  -  19 [webkit] › tests-visual/release-10-1-3.spec.ts:536:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock
+  ✓  20 [webkit] › tests-visual/release-10-1-3.spec.ts:587:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.9s)
+  ✘  21 [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (9.3s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 317
+    Received:    309
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-333d8--run-s-scroll-position-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 316
+    Received:    308
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-63315--run-s-scroll-position-393--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 320
+    Received:    312
+
+      562 |         await frames2();
+      563 |         await page.waitForTimeout(200);
+    > 564 |         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+          |                                                        ^
+      565 |     });
+      566 | }
+      567 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:564:56
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-c-e46f6-run-s-scroll-position-1440--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 10
+    Received: 9
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-67b09-ng-on-its-current-seat-390--webkit/error-context.md
+
+  5) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 597
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-fc3a7-run-resting-on-its-end-390--webkit/error-context.md
+
+  6) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 626
+    Received: 605
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-924e1-s-its-last-seat-widens-390--webkit/error-context.md
+
+  7) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 21
+    Received: 20
+
+      643 |             await page.waitForTimeout(200);
+      644 |             const after = await restOf(page);
+    > 645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+          |                                                                                            ^
+      646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:645:92
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-c48ed-g-on-its-current-seat-1440--webkit/error-context.md
+
+  8) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1464
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-da436-un-resting-on-its-end-1440--webkit/error-context.md
+
+  9) [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1496
+    Received: 1472
+
+      644 |             const after = await restOf(page);
+      645 |             if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+    > 646 |             else expect(after.offset, "after a seat resized").toBe(after.max);
+          |                                                               ^
+      647 |             expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      648 |         });
+      649 |     }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:646:63
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-f39b6--its-last-seat-widens-1440--webkit/error-context.md
+
+  10) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-07e37-here-one-key-glided-it-390--webkit/error-context.md
+
+  11) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-dc8eb-ere-two-keys-glided-it-390--webkit/error-context.md
+
+  12) [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 7
+    Received: 6
+
+      721 |         await page.waitForTimeout(200);
+      722 |         const after = await restOf(page);
+    > 723 |         expect(after.centred, "after a seat resized").toBe(to);
+          |                                                       ^
+      724 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      725 |     });
+      726 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:723:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-8953b-here-a-press-glided-it-390--webkit/error-context.md
+
+  13) [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      751 |         await page.waitForTimeout(200);
+      752 |         const after = await restOf(page);
+    > 753 |         expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                       ^
+      754 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      755 |     });
+      756 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:753:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-ade87-a-held-press-let-it-go-390--webkit/error-context.md
+
+  14) [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      751 |         await page.waitForTimeout(200);
+      752 |         const after = await restOf(page);
+    > 753 |         expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                       ^
+      754 |         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      755 |     });
+      756 | }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:753:55
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-15796-a-held-press-let-it-go-393--webkit/error-context.md
+
+  15) [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 12
+    Received: 11
+
+      791 |     await page.waitForTimeout(200);
+      792 |     const after = await restOf(page);
+    > 793 |     expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                   ^
+      794 |     expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+      795 | });
+      796 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:793:51
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-adff8-a-glide-s-tail-left-it-390--webkit/error-context.md
+
+  16) [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+
+    Error: the hover expanded the dock
+
+    expect(locator).toHaveClass(expected) failed
+
+    Locator: locator('.glass-dock')
+    Expected pattern: /expanded/
+    Received string:  "glass-dock horizontal shape-pill collapsed fit-content"
+    Timeout: 5000ms
+
+    Call log:
+      - the hover expanded the dock with timeout 5000ms
+      - waiting for locator('.glass-dock')
+        14 × locator resolved to <div data-run-fits="" data-persistent="" data-summary="filled" data-backdrop-mode="live" data-backdrop-sample-source="canvas" data-backdrop-sample-state="unavailable" data-backdrop-sample-reason="source-unavailable" class="glass-dock horizontal shape-pill collapsed fit-content">…</div>
+           - unexpected value "glass-dock horizontal shape-pill collapsed fit-content"
+
+
+      649 |         await page.mouse.move(h.x, h.y, { steps: 3 });
+      650 |         expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+    > 651 |         await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+          |                                                           ^
+      652 |         expect(
+      653 |             await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+      654 |             "the open moved no focus into the run",
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-3.spec.ts:651:59
+
+    Error Context: tests-visual/test-results/release-10-1-3-10-1-3-·-39-178ef-ays-open-and-moves-no-focus-webkit/error-context.md
+
+  16 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:542:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its current seat (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:633:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where one key glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where two keys glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:693:5 › O-101 · a resize keeps a run resting where a press glided it (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:736:5 › O-101 · a resize keeps a run resting where a held press let it go (393) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:758:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+    [webkit] › tests-visual/release-10-1-3.spec.ts:614:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus 
+  2 skipped
+  3 passed (1.1m)

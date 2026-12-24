@@ -1,0 +1,1916 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/.glass-release-1141/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=chromium-desktop",
+      "--workers=1",
+      "-g",
+      "standing · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/readings/x-chromium-desktop-3.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 64943",
+      "cwd": "/Users/mkbabb/Programming/.glass-release-1141/",
+      "url": "http://localhost:64943",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "standing · Select by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:47:58.024Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzksMV0sWzE3LDFdLFsyMiwxXSxbMzAsMV0sWzM3LDAuOTc4XSxbNDYsMC45NV0sWzU1LDAuOTEzXSxbNjQsMC44NzhdLFs2OCwwLjg2XSxbNzYsMC44MjRdLFs4NCwwLjc4OV0sWzkwLDAuNzU3XSxbOTUsMC43MzNdLFsxMDIsMC43XSxbMTA5LDAuNjY3XSxbMTE4LDAuNjJdLFsxMjYsMC41NzhdLFsxMzUsMC41MzRdLFsxNDQsMC40ODldLFsxNTIsMC40NDVdLFsxNjAsMC40MDZdLFsxNjYsMC4zNzJdLFsxNzQsMC4zMzVdLFsxODIsMC4yOTVdLFsxOTAsMC4yNTVdLFsxOTUsMC4yMjldLFsyMDMsMC4xOTRdLFsyMTEsMC4xNTldLFsyMTksMC4xMjNdLFsyMjcsMC4wODldLFsyMzIsMC4wNjldLFsyNDEsMC4wMzhdLFsyNDgsMC4wMTJdLFsyNTcsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-173f0414c500cf4efb33",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:01.339Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOSwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzEyLDFdLFsyMCwwLjk3NV0sWzI4LDAuOTQ4XSxbMzMsMC45MjhdLFs0MCwwLjldLFs0OCwwLjg2NF0sWzU3LDAuODI5XSxbNjQsMC43OTNdLFs3NCwwLjc0OV0sWzc3LDAuNzMzXSxbODUsMC42OTJdLFs5NCwwLjY0N10sWzEwMiwwLjYxMV0sWzExMCwwLjU2N10sWzEyMCwwLjUxNl0sWzEyOCwwLjQ3NF0sWzEzNCwwLjQ0NV0sWzE0MSwwLjQwOF0sWzE1MCwwLjM2NF0sWzE1NywwLjMyNl0sWzE2NiwwLjI4NV0sWzE3MSwwLjI1OF0sWzE4MCwwLjIxN10sWzE4NiwwLjE4Nl0sWzE5NSwwLjE1XSxbMjAwLDAuMTI2XSxbMjA5LDAuMDldLFsyMTUsMC4wNjRdLFsyMjMsMC4wMzVdLFsyMzIsMC4wMDhdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ff8ab4e316fa7e85c6ba",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3015,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:04.327Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzksMV0sWzE4LDAuOTcxXSxbMjIsMC45NTZdLFszMSwwLjkyNV0sWzM4LDAuODk2XSxbNDUsMC44NjddLFs1MywwLjgzXSxbNTgsMC44MDZdLFs2NiwwLjc3M10sWzc2LDAuNzI0XSxbODQsMC42ODRdLFs4OSwwLjY2MV0sWzk2LDAuNjI2XSxbMTAzLDAuNTldLFsxMDksMC41NTddLFsxMTcsMC41MTZdLFsxMjQsMC40ODJdLFsxMzEsMC40NDRdLFsxMzksMC40MDNdLFsxNDcsMC4zNjFdLFsxNTYsMC4zMThdLFsxNjAsMC4yOTZdLFsxNjksMC4yNTNdLFsxNzcsMC4yMTZdLFsxODUsMC4xNzhdLFsxOTEsMC4xNTNdLFsxOTgsMC4xMl0sWzIwNiwwLjA4OF0sWzIxNSwwLjA1Nl0sWzIyMywwLjAyNl0sWzIyOCwwLjAwOV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8ff9836c8bb8e8e100e3",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3009,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:07.348Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMiwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTgsMV0sWzksMV0sWzE3LDFdLFsyNSwxXSxbMjksMC45ODhdLFszNywwLjk2Ml0sWzQ1LDAuOTMxXSxbNTIsMC45MDJdLFs2MSwwLjg2NV0sWzcxLDAuODIzXSxbNzEsMC44MjFdLFs3OCwwLjc4OV0sWzg4LDAuNzQzXSxbOTcsMC42OTldLFsxMDIsMC42NzFdLFsxMDksMC42NF0sWzExOSwwLjU4OV0sWzEyNywwLjU0OV0sWzEzNSwwLjUwNV0sWzE0MCwwLjQ3OF0sWzE0OCwwLjQzOV0sWzE1NSwwLjQwNV0sWzE2NCwwLjM1N10sWzE3MCwwLjMyOF0sWzE3NywwLjI5MV0sWzE4NSwwLjI1M10sWzE5MiwwLjIxOV0sWzIwMiwwLjE3Nl0sWzIwNywwLjE1Ml0sWzIxNSwwLjExOF0sWzIyMSwwLjA5Ml0sWzIzMSwwLjA1NF0sWzIzNiwwLjAzNl0sWzI0NCwwLjAxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-bdc47322472b2e96d60f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3021,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:10.363Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMiwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTgsMV0sWzUsMV0sWzEyLDFdLFsyMiwxXSxbMzAsMC45NzNdLFszNCwwLjk1OV0sWzQyLDAuOTMxXSxbNTAsMC44OThdLFs1OCwwLjg2M10sWzYzLDAuODQzXSxbNzAsMC44MTJdLFs3OCwwLjc3NF0sWzg4LDAuNzI4XSxbOTYsMC42ODddLFsxMDEsMC42NjFdLFsxMTAsMC42MTVdLFsxMTcsMC41NzhdLFsxMjUsMC41MzddLFsxMzAsMC41MTFdLFsxMzgsMC40NzJdLFsxNDcsMC40MjddLFsxNTMsMC4zOTVdLFsxNjMsMC4zNDVdLFsxNzAsMC4zMV0sWzE3OSwwLjI2Nl0sWzE4NCwwLjIzOV0sWzE5MSwwLjIwOV0sWzIwMSwwLjE2NV0sWzIwNSwwLjE0NV0sWzIxNCwwLjEwOF0sWzIyMCwwLjA4MV0sWzIyOSwwLjA1XSxbMjM2LDAuMDIzXSxbMjQyLDAuMDA1XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1b6e09fa96496b31f140",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:13.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzEyLDFdLFsyMSwwLjk3M10sWzI5LDAuOTQzXSxbMzMsMC45MjddLFs0MSwwLjg5NF0sWzQ5LDAuODYzXSxbNTcsMC44MjVdLFs2MiwwLjgwNV0sWzcwLDAuNzY3XSxbNzcsMC43MzFdLFs4NiwwLjY4OV0sWzk1LDAuNjQ0XSxbMTAzLDAuNjAxXSxbMTA4LDAuNTc1XSxbMTE4LDAuNTI1XSxbMTI1LDAuNDkxXSxbMTMwLDAuNDYzXSxbMTM5LDAuNDE4XSxbMTQ0LDAuMzkxXSxbMTUyLDAuMzUyXSxbMTYyLDAuMzAzXSxbMTcwLDAuMjY1XSxbMTc4LDAuMjI2XSxbMTgzLDAuMl0sWzE5MCwwLjE3XSxbMTk5LDAuMTI5XSxbMjA0LDAuMTA5XSxbMjEyLDAuMDc4XSxbMjIwLDAuMDQ4XSxbMjI4LDAuMDJdLFsyMzUsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2cbaa2cbf15c4f440b0c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:16.372Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzEyLDFdLFsxOSwwLjk3OF0sWzI0LDAuOTU5XSxbMzIsMC45M10sWzM5LDAuOTA1XSxbNDcsMC44NjhdLFs1NiwwLjgyOV0sWzY1LDAuNzkxXSxbNjYsMC43ODNdLFs3NiwwLjczOV0sWzg0LDAuNjk3XSxbOTMsMC42NTFdLFs5OCwwLjYyN10sWzEwNSwwLjU5XSxbMTE1LDAuNTQxXSxbMTIzLDAuNTAxXSxbMTMxLDAuNDU3XSxbMTQwLDAuNDE0XSxbMTQ4LDAuMzcyXSxbMTU1LDAuMzM2XSxbMTY1LDAuMjg4XSxbMTcwLDAuMjYyXSxbMTc5LDAuMjIxXSxbMTg1LDAuMTk0XSxbMTk0LDAuMTVdLFsxOTksMC4xMjldLFsyMDYsMC4wOTldLFsyMTUsMC4wNjZdLFsyMjIsMC4wMzhdLFsyMzAsMC4wMTNdLFsyMzcsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2cc811d8bd0eeaa9a62c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2994,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:19.346Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMiwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTcsMV0sWzExLDFdLFsyMCwxXSxbMjUsMV0sWzM0LDAuOTcyXSxbNDEsMC45NDddLFs0OSwwLjkxNV0sWzUzLDAuODk4XSxbNjEsMC44NjNdLFs2OSwwLjgzMV0sWzc3LDAuNzk1XSxbODYsMC43NDldLFs5NCwwLjcxMV0sWzEwMSwwLjY3OV0sWzEwOSwwLjYzNl0sWzExNiwwLjYwMV0sWzEyMiwwLjU3NF0sWzEzMCwwLjUzMV0sWzEzNywwLjQ5NF0sWzE0NCwwLjQ1OF0sWzE1MywwLjQxMl0sWzE1OCwwLjM4NF0sWzE2NywwLjM0MV0sWzE3MywwLjMwOV0sWzE4MiwwLjI2N10sWzE5MCwwLjIzXSxbMTk1LDAuMjA0XSxbMjAzLDAuMTY5XSxbMjEwLDAuMTM5XSxbMjE5LDAuMV0sWzIyNywwLjA2OF0sWzIzMiwwLjA1XSxbMjQwLDAuMDIzXSxbMjQ4LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4e42f470dc0e7082c257",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3011,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:22.345Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMSwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTcsMV0sWzEyLDFdLFsyMCwxXSxbMjgsMV0sWzM3LDAuOTczXSxbNDUsMC45NDRdLFs0OSwwLjkyOF0sWzU3LDAuODk3XSxbNjUsMC44NjNdLFs3MywwLjgyNl0sWzc4LDAuODA2XSxbODUsMC43NzFdLFs5MiwwLjczN10sWzEwMiwwLjY4OV0sWzEwOSwwLjY1Nl0sWzExOSwwLjYwNl0sWzEyNCwwLjU3OV0sWzEzMiwwLjUzOF0sWzE0MCwwLjQ5N10sWzE0NSwwLjQ2OV0sWzE1MywwLjQzXSxbMTYxLDAuMzg5XSxbMTY5LDAuMzQ5XSxbMTc3LDAuMzA4XSxbMTg1LDAuMjddLFsxOTEsMC4yNDJdLFsxOTgsMC4yMDZdLFsyMDYsMC4xNzFdLFsyMTQsMC4xMzZdLFsyMjUsMC4wOV0sWzIzNCwwLjA1NF0sWzI0MywwLjAyMl0sWzI1MiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-69ab33d49c069beb7617",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2996,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:25.362Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOSwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzEwLDFdLFsxOCwwLjk3N10sWzIzLDAuOTU5XSxbMzEsMC45MjldLFszOCwwLjldLFs0NywwLjg2NF0sWzUxLDAuODQ3XSxbNTgsMC44MTNdLFs2NywwLjc3Ml0sWzc0LDAuNzM2XSxbODUsMC42ODZdLFs5MywwLjY0NV0sWzEwNCwwLjU4N10sWzExNCwwLjUzN10sWzEyMiwwLjQ5OF0sWzEyOSwwLjQ2MV0sWzEzOCwwLjQxNV0sWzE0NCwwLjM4MV0sWzE1MiwwLjM0MV0sWzE1NywwLjMxOF0sWzE2NywwLjI3XSxbMTcyLDAuMjQ1XSxbMTgxLDAuMjAyXSxbMTg2LDAuMTgxXSxbMTk1LDAuMTQxXSxbMjAyLDAuMTExXSxbMjEwLDAuMDc5XSxbMjE4LDAuMDQ5XSxbMjIzLDAuMDI5XSxbMjMxLDAuMDA0XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ad3a89f15474dedb42c6",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:28.362Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOSwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzgsMV0sWzE2LDAuOTc1XSxbMjEsMC45Nl0sWzI5LDAuOTI5XSxbMzYsMC45MDFdLFs0NCwwLjg2OF0sWzUyLDAuODMxXSxbNjIsMC43ODZdLFs3MSwwLjc0NV0sWzc5LDAuNzAzXSxbODksMC42NTVdLFs5NSwwLjYyNl0sWzEwMiwwLjU4OF0sWzExMSwwLjU0M10sWzExOSwwLjUwMV0sWzEyNywwLjQ1OF0sWzEzNiwwLjQxNV0sWzE0NCwwLjM3Ml0sWzE1MiwwLjMzNF0sWzE2MSwwLjI4OV0sWzE2NiwwLjI2Ml0sWzE3MywwLjIzMl0sWzE4MiwwLjE4N10sWzE5MCwwLjE1Ml0sWzE5OCwwLjExOF0sWzIwNCwwLjA5NF0sWzIxMiwwLjA2NF0sWzIxOSwwLjAzNV0sWzIyNywwLjAxMl0sWzIzMywwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ca52c5446bd7fea5c91c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2973,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:31.376Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzExLDFdLFsxOSwwLjk3Nl0sWzI2LDAuOTUxXSxbMzYsMC45MTNdLFs0NCwwLjg3OF0sWzUzLDAuODQzXSxbNjEsMC44MDVdLFs2NSwwLjc4Nl0sWzczLDAuNzQ3XSxbODAsMC43MTRdLFs4OSwwLjY2OF0sWzk3LDAuNjI4XSxbMTA2LDAuNTgzXSxbMTExLDAuNTU2XSxbMTIwLDAuNTE1XSxbMTI3LDAuNDc4XSxbMTM2LDAuNDMxXSxbMTQxLDAuNDA2XSxbMTUwLDAuMzYxXSxbMTU2LDAuMzMxXSxbMTY1LDAuMjg0XSxbMTcwLDAuMjYyXSxbMTc4LDAuMjJdLFsxODQsMC4xOTNdLFsxOTQsMC4xNTFdLFsyMDEsMC4xMTddLFsyMDksMC4wODVdLFsyMTUsMC4wNjJdLFsyMjMsMC4wMzRdLFsyMjgsMC4wMTZdLFsyMzcsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-cf3f845d36212175b106",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2961,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:34.353Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzEyLDFdLFsxOSwwLjk3OF0sWzI5LDAuOTQ0XSxbMzMsMC45M10sWzQxLDAuODk2XSxbNDgsMC44NjVdLFs1NywwLjgyN10sWzY1LDAuNzg4XSxbNzAsMC43NjhdLFs3OCwwLjcyOF0sWzg0LDAuNjk4XSxbOTQsMC42NDddLFsxMDIsMC42MV0sWzExMSwwLjU2Ml0sWzExNywwLjUzNF0sWzEyNSwwLjQ4OV0sWzEzMSwwLjQ1OF0sWzEzOSwwLjQxN10sWzE0NSwwLjM4N10sWzE1NCwwLjM0NV0sWzE2MSwwLjMwN10sWzE2NiwwLjI4Ml0sWzE3NSwwLjIzOF0sWzE4MiwwLjIwN10sWzE5MCwwLjE3Ml0sWzE5OCwwLjEzNF0sWzIwNiwwLjEwMV0sWzIxMSwwLjA4XSxbMjE5LDAuMDQ5XSxbMjI2LDAuMDI3XSxbMjM1LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e1b277ed46c04e883433",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2966,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:37.317Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMiwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzYsMV0sWzE3LDFdLFsyMywxXSxbMzMsMC45NjddLFszNiwwLjk1OF0sWzQ1LDAuOTI1XSxbNTIsMC44OTRdLFs2MCwwLjg2MV0sWzY0LDAuODQ2XSxbNzIsMC44MV0sWzgyLDAuNzYyXSxbOTAsMC43MjFdLFs5NSwwLjY5OV0sWzEwMywwLjY1OV0sWzEwOCwwLjYzMl0sWzExNywwLjU4OV0sWzEyMywwLjU1Nl0sWzEzMCwwLjUyXSxbMTM3LDAuNDgzXSxbMTQ1LDAuNDQxXSxbMTU0LDAuMzk5XSxbMTU5LDAuMzcxXSxbMTY3LDAuMzMzXSxbMTc1LDAuMjkzXSxbMTgyLDAuMjZdLFsxOTIsMC4yMTFdLFsxOTYsMC4xOTFdLFsyMDUsMC4xNTJdLFsyMTIsMC4xMjFdLFsyMjEsMC4wODZdLFsyMjcsMC4wNjNdLFsyMzQsMC4wMzZdLFsyNDIsMC4wMDldXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-9131597ca3e12e8480f0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by focus: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:40.288Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzExLDFdLFsxOSwwLjk3NV0sWzI4LDAuOTQ1XSxbMzYsMC45MTNdLFs0MywwLjg4NV0sWzUzLDAuODQxXSxbNjEsMC44MDZdLFs2OSwwLjc2Nl0sWzc3LDAuNzI4XSxbODIsMC43MDVdLFs5MCwwLjY2NF0sWzk2LDAuNjM3XSxbMTAzLDAuNTk4XSxbMTExLDAuNTU3XSxbMTE5LDAuNTE3XSxbMTI1LDAuNDg2XSxbMTMzLDAuNDQ3XSxbMTQxLDAuNDA2XSxbMTQ5LDAuMzY0XSxbMTU0LDAuMzM3XSxbMTYyLDAuMjk5XSxbMTcwLDAuMjYxXSxbMTc4LDAuMjIxXSxbMTg2LDAuMTgzXSxbMTkyLDAuMTU4XSxbMjAwLDAuMTI0XSxbMjA4LDAuMDkyXSxbMjE0LDAuMDY1XSxbMjIxLDAuMDRdLFsyMjgsMC4wMTZdLFsyMzYsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-323ca464c35d2ca43f92",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2943,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:43.249Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxNCwic2hhcmUiOjAuMTksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMywxXSxbOSwxXSxbMjAsMC45MTldLFsyNiwwLjg2Ml0sWzM2LDAuNzU4XSxbMzgsMC43MzRdLFs0NywwLjYzOF0sWzU2LDAuNTQzXSxbNjMsMC40NTVdLFs2NywwLjQxMV0sWzc2LDAuMzExXSxbODQsMC4yMjNdLFs5MywwLjEzM10sWzEwMiwwLjA1NV0sWzEwOCwwLjAxMl0sWzExNiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-846c59a6cb5c5a934666",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by away: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:46.196Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxNCwic2hhcmUiOjAuMTg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzEzLDFdLFsyMSwwLjk0XSxbMjksMC44NjRdLFszNywwLjc4Ml0sWzQxLDAuNzQ1XSxbNDksMC42NTVdLFs1OCwwLjU2XSxbNjUsMC40OF0sWzc0LDAuMzcxXSxbNzcsMC4zMzVdLFs4NiwwLjI0NF0sWzk0LDAuMTU5XSxbMTAzLDAuMDc2XSxbMTExLDAuMDEzXSxbMTE3LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f1d6fcb3455f8463a919",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:49.172Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxNiwic2hhcmUiOjAuMTg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzEwLDFdLFsxOSwxXSxbMjgsMV0sWzM2LDAuOTM5XSxbNDAsMC45MDNdLFs0OSwwLjgyNF0sWzU2LDAuNzQ3XSxbNjUsMC42NTJdLFs2OSwwLjYwNF0sWzc3LDAuNTEyXSxbODUsMC40MjRdLFs5NCwwLjMyNl0sWzEwMiwwLjIzM10sWzEwOCwwLjE3M10sWzExNywwLjA5MV0sWzEyMywwLjAzOV0sWzEzMSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b376e0e84cfb2d1cd43a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · brief Toast by timeout: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:52.154Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxMjksInNoYXJlIjowLjE0OSwidHJhdmVsIjowLCJ0cmF2ZWxTaGFyZSI6bnVsbCwiZ29uZSI6dHJ1ZSwiZnJhbWVzIjpbWy0xLDFdLFs3LDFdLFsxNSwxXSxbMjEsMV0sWzI4LDFdLFszNiwxXSxbNDQsMV0sWzUwLDFdLFs1NywxXSxbNjUsMV0sWzczLDFdLFs4MSwxXSxbODcsMV0sWzk1LDFdLFsxMDMsMV0sWzExMCwxXSxbMTE3LDFdLFsxMjQsMV0sWzEzMiwxXSxbMTQwLDFdLFsxNDgsMV0sWzE1NCwxXSxbMTYyLDFdLFsxNjksMV0sWzE3OCwxXSxbMTgzLDFdLFsxOTEsMV0sWzE5OSwxXSxbMjA3LDFdLFsyMTUsMV0sWzIyMSwxXSxbMjI4LDFdLFsyMzYsMV0sWzI0MywxXSxbMjQ5LDFdLFsyNTYsMV0sWzI2NSwxXSxbMjcyLDFdLFsyODIsMV0sWzI4NywxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-f0a24d0bb7262821759b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2999,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:55.132Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOCwic2hhcmUiOjAuMTIzLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzMsMV0sWzEyLDFdLFsxNiwxXSxbMjQsMV0sWzMyLDAuOTcxXSxbNDEsMC45MzddLFs0OSwwLjg5NV0sWzUzLDAuODVdLFs2MiwwLjgyN10sWzY5LDAuNzc5XSxbNzgsMC43MzVdLFs4MiwwLjY4M10sWzkxLDAuNjU4XSxbOTYsMC42MDRdLFsxMDQsMC41NzJdLFsxMTIsMC41MjFdLFsxMTksMC40NjZdLFsxMjYsMC40MjNdLFsxMzQsMC4zNzhdLFsxNDIsMC4zMzNdLFsxNTAsMC4yODRdLFsxNTYsMC4yMzZdLFsxNjMsMC4yMDNdLFsxNzEsMC4xNl0sWzE3OCwwLjExOF0sWzE4NiwwLjA4Ml0sWzE5NCwwLjA0NV0sWzIwMCwwLjAxM10sWzIwOSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-eed394fdb24c9c7dc503",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2953,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:48:58.136Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMTMzLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzUsMV0sWzEzLDAuOTg3XSxbMjEsMC45NTRdLFszMSwwLjkxN10sWzM0LDAuODY1XSxbNDMsMC44NTFdLFs1MCwwLjgwMl0sWzU5LDAuNzU4XSxbNjgsMC43MDVdLFs3NiwwLjY1Ml0sWzg1LDAuNTk5XSxbMTAwLDAuNTQ1XSxbMTEyLDAuNDVdLFsxMjEsMC4zNzRdLFsxMjksMC4zMTZdLFsxMzMsMC4yNzFdLFsxNDEsMC4yNDNdLFsxNDgsMC4xOThdLFsxNTUsMC4xNThdLFsxNjEsMC4xMjNdLFsxNjcsMC4wOTNdLFsxNzUsMC4wNjFdLFsxODUsMC4wMjZdLFsxOTIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-7ff7f595232429d24e3e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2971,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:01.094Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNSwic2hhcmUiOjAuMTIxLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzUsMV0sWzE0LDAuOTg3XSxbMTgsMC45NTFdLFsyNywwLjkzXSxbMzQsMC44ODldLFs0MywwLjg1MV0sWzQ3LDAuODAyXSxbNTQsMC43NzddLFs2MywwLjczNl0sWzcxLDAuNjgxXSxbODAsMC42M10sWzg0LDAuNTc0XSxbOTIsMC41NDhdLFs5OCwwLjUwMl0sWzEwNSwwLjQ2M10sWzExNSwwLjQxOF0sWzExOSwwLjM1N10sWzEyNywwLjMyN10sWzEzNSwwLjI4XSxbMTQzLDAuMjMzXSxbMTUxLDAuMTg1XSxbMTU3LDAuMTQyXSxbMTY1LDAuMTA5XSxbMTczLDAuMDc0XSxbMTgxLDAuMDM1XSxbMTg3LDAuMDAyXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-89f6e79e3f1d40bd4ef2",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2977,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:04.068Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDkzLCJ0cmF2ZWwiOjM4MiwidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTksMV0sWzcsMV0sWzE1LDFdLFsxOSwxXSxbMjcsMV0sWzM1LDAuOTc5XSxbNDMsMC45NTFdLFs0OCwwLjkxOV0sWzU2LDAuOTAxXSxbNjQsMC44NjhdLFs3MiwwLjgzNF0sWzgxLDAuNzk0XSxbODUsMC43NTRdLFs5MiwwLjczMl0sWzEwMCwwLjY5OF0sWzEwNywwLjY2MV0sWzExNSwwLjYyNF0sWzEyMCwwLjU4M10sWzEyOCwwLjU1N10sWzEzNiwwLjUxN10sWzE0MywwLjQ3Nl0sWzE1MiwwLjQ0XSxbMTU4LDAuMzkzXSxbMTY2LDAuMzYxXSxbMTc0LDAuMzI0XSxbMTgyLDAuMjg1XSxbMTg4LDAuMjQ1XSxbMTk1LDAuMjE4XSxbMjAzLDAuMTgzXSxbMjExLDAuMTQ5XSxbMjIwLDAuMTE0XSxbMjI1LDAuMDc4XSxbMjMzLDAuMDU5XSxbMjQxLDAuMDNdLFsyNDksMC4wMDRdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-dc072dae7dfcc440ec62",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2981,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:07.051Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMSwic2hhcmUiOjAuMDk4LCJ0cmF2ZWwiOjM4NCwidHJhdmVsU2hhcmUiOjAuMDk4LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEwLDFdLFs5LDFdLFsxOCwwLjk4Nl0sWzIyLDAuOTU0XSxbMjksMC45MzldLFszNywwLjkxMl0sWzQ2LDAuODc5XSxbNTUsMC44MzldLFs1OSwwLjgwMV0sWzY3LDAuNzhdLFs3NSwwLjc0Ml0sWzg0LDAuNzA0XSxbOTEsMC42NjFdLFs5NSwwLjYyMl0sWzEwMiwwLjYwMl0sWzEwOSwwLjU2N10sWzExOCwwLjUzMV0sWzEyMywwLjQ4NV0sWzEzMSwwLjQ2XSxbMTM5LDAuNDIxXSxbMTQ2LDAuMzhdLFsxNTUsMC4zNDRdLFsxNjEsMC4yOTldLFsxNjksMC4yNjddLFsxNzcsMC4yMzJdLFsxODUsMC4xOTRdLFsxOTAsMC4xNThdLFsxOTgsMC4xMzNdLFsyMDYsMC4xMDFdLFsyMTQsMC4wN10sWzIyMywwLjAzOV0sWzIyOCwwLjAxMV0sWzIzNiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-608fbadeda191fe81efe",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:10.042Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMSwidHJhdmVsIjozODQsInRyYXZlbFNoYXJlIjowLjEsImdvbmUiOnRydWUsImZyYW1lcyI6W1stOCwxXSxbMTAsMV0sWzE4LDAuOTc0XSxbMjcsMC45NDZdLFszMSwwLjkxNF0sWzM5LDAuODk3XSxbNDYsMC44NjJdLFs1MywwLjgzXSxbNjMsMC43OThdLFs2NiwwLjc1MV0sWzc1LDAuNzM2XSxbODIsMC42OTVdLFs5MiwwLjY1OV0sWzEwMSwwLjYwN10sWzEwNywwLjU2NF0sWzExNCwwLjUzM10sWzEyMywwLjQ5Nl0sWzEyOCwwLjQ1MV0sWzEzNiwwLjQyNV0sWzE0MiwwLjM4MV0sWzE1MCwwLjM1Ml0sWzE1OSwwLjMxM10sWzE2NywwLjI2N10sWzE3MywwLjIyOF0sWzE4MSwwLjIwMl0sWzE4OCwwLjE2M10sWzE5NCwwLjEzMl0sWzIwMSwwLjEwOV0sWzIwOSwwLjA3OV0sWzIxNywwLjA0OV0sWzIyNSwwLjAyM10sWzIzMywwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-cd5980dff1cb9484317f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2993,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:13.007Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDkyLCJ0cmF2ZWwiOjExNiwidHJhdmVsU2hhcmUiOjAuMDkzLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEwLDFdLFs0LDFdLFsxMywxXSxbMTcsMV0sWzI0LDFdLFszMywwLjk4Nl0sWzQxLDAuOTU1XSxbNDYsMC45MjRdLFs1NCwwLjkwNl0sWzYxLDAuODczXSxbNzEsMC44NDRdLFs3OSwwLjc5OF0sWzg0LDAuNzU5XSxbOTEsMC43MzddLFs5NywwLjcwMV0sWzEwNSwwLjY3M10sWzExMywwLjYyOV0sWzExOCwwLjU4OV0sWzEyNiwwLjU2M10sWzEzNCwwLjUyNF0sWzE0MiwwLjQ4Ml0sWzE1MSwwLjQzOV0sWzE1NiwwLjM5NV0sWzE2NCwwLjM2OF0sWzE3MiwwLjMyOV0sWzE3OSwwLjI5XSxbMTg2LDAuMjU0XSxbMTkzLDAuMjIzXSxbMjAxLDAuMTg4XSxbMjEwLDAuMTU2XSxbMjE4LDAuMTE3XSxbMjIzLDAuMDgzXSxbMjMxLDAuMDYyXSxbMjM4LDAuMDM0XSxbMjQ3LDAuMDFdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e082e9843ac59794f3d9",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2959,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:16.007Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDkzLCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDkzLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTcsMV0sWzEyLDFdLFsyMCwwLjk2OV0sWzI3LDAuOTQxXSxbMzcsMC45MTNdLFs0MSwwLjg3Ml0sWzQ5LDAuODU2XSxbNTYsMC44MThdLFs2NSwwLjc4NV0sWzY5LDAuNzQzXSxbNzcsMC43MjNdLFs4NSwwLjY4N10sWzkzLDAuNjQzXSxbMTAzLDAuNjAyXSxbMTExLDAuNTU1XSxbMTE3LDAuNTEyXSxbMTI2LDAuNDgyXSxbMTMyLDAuNDM3XSxbMTM3LDAuNDAyXSxbMTQ2LDAuMzc4XSxbMTUzLDAuMzMzXSxbMTYxLDAuMjk4XSxbMTY5LDAuMjZdLFsxNzcsMC4yMjRdLFsxODMsMC4xODNdLFsxOTAsMC4xNTldLFsxOTgsMC4xMjZdLFsyMDQsMC4wOTRdLFsyMTIsMC4wNzFdLFsyMTksMC4wNF0sWzIyNywwLjAxNl0sWzIzNSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a85b3f844a3033ec700b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2957,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:18.972Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMTA1LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMTA2LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzExLDFdLFsxOSwwLjk3Ml0sWzIzLDAuOTQzXSxbMzEsMC45MjddLFszOCwwLjg5NF0sWzQ4LDAuODY2XSxbNTYsMC44MjRdLFs2MCwwLjc4Nl0sWzY5LDAuNzY4XSxbNzUsMC43MjVdLFs4NCwwLjY5M10sWzg3LDAuNjQ5XSxbOTcsMC42MzFdLFsxMDUsMC41ODVdLFsxMTMsMC41NDJdLFsxMjEsMC40OThdLFsxMjcsMC40NTddLFsxMzUsMC40MjhdLFsxNDMsMC4zODldLFsxNTAsMC4zNDldLFsxNTUsMC4zMV0sWzE2NCwwLjI4OF0sWzE3MSwwLjI0NV0sWzE4MCwwLjIwOV0sWzE4NywwLjE3MV0sWzE5MywwLjEzOF0sWzIwMSwwLjExM10sWzIwOSwwLjA4M10sWzIxNiwwLjA1XSxbMjIyLDAuMDI1XSxbMjMwLDAuMDA3XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-283dc12f6021bfdec7cf",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2976,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:21.934Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDkzLCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzEyLDFdLFsyMCwxXSxbMjgsMV0sWzMyLDAuOTk4XSxbNDEsMC45ODVdLFs0NywwLjk1Nl0sWzU2LDAuOTMzXSxbNjUsMC44OTddLFs2NiwwLjg1OF0sWzc0LDAuODU2XSxbODMsMC44Ml0sWzkyLDAuNzc5XSxbMTAxLDAuNzMzXSxbMTA3LDAuNjg4XSxbMTE0LDAuNjZdLFsxMjMsMC42MjJdLFsxMzAsMC41ODFdLFsxMzYsMC41NDNdLFsxNDQsMC41MTFdLFsxNTEsMC40NzJdLFsxNjAsMC40MzddLFsxNjgsMC4zODhdLFsxNzMsMC4zNDldLFsxODEsMC4zMjFdLFsxODksMC4yODRdLFsxOTYsMC4yNDddLFsyMDIsMC4yMTFdLFsyMTAsMC4xODRdLFsyMTgsMC4xNV0sWzIyNiwwLjExNl0sWzIzNCwwLjA4M10sWzI0MCwwLjA1MV0sWzI0NywwLjAzMV0sWzI1NSwwLjAwNl1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3c3eebb51a9c23fa3f56",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2955,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:24.916Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDk1LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk1LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzExLDFdLFsyMSwwLjk3Ml0sWzI5LDAuOTM4XSxbMzcsMC45MDZdLFs0NSwwLjg3Ml0sWzUwLDAuODM1XSxbNTgsMC44MTddLFs2NSwwLjc3OF0sWzc0LDAuNzQzXSxbNzgsMC43MDFdLFs4NiwwLjY3OV0sWzk0LDAuNjM5XSxbMTAyLDAuNjAxXSxbMTEwLDAuNTU3XSxbMTE3LDAuNTE1XSxbMTI1LDAuNDgxXSxbMTMyLDAuNDRdLFsxNDAsMC40MDRdLFsxNDYsMC4zNjJdLFsxNTQsMC4zMzRdLFsxNjEsMC4yOTNdLFsxNjksMC4yNjJdLFsxNzgsMC4yMjRdLFsxODYsMC4xODJdLFsxOTEsMC4xNDZdLFsxOTgsMC4xMjJdLFsyMDcsMC4wOTVdLFsyMTUsMC4wNl0sWzIyMCwwLjAzMl0sWzIyOCwwLjAxM10sWzIzNSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8660d802757dce8f6864",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2965,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:27.877Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMTA2LCJ0cmF2ZWwiOjExNiwidHJhdmVsU2hhcmUiOjAuMTA3LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTksMV0sWzUsMV0sWzEzLDAuOTkyXSxbMjMsMC45NjRdLFsyNiwwLjkyN10sWzM1LDAuOTE3XSxbNDIsMC44ODFdLFs0OSwwLjg0OV0sWzU0LDAuODE3XSxbNjMsMC43OTRdLFs3MSwwLjc1NF0sWzgxLDAuNzE0XSxbODksMC42NjZdLFs5NCwwLjYyNF0sWzEwMiwwLjYwMV0sWzEwNywwLjU1OV0sWzExNSwwLjUzM10sWzExOSwwLjQ5MV0sWzEyNywwLjQ3XSxbMTM1LDAuNDMyXSxbMTQzLDAuMzg4XSxbMTUzLDAuMzQ5XSxbMTU4LDAuM10sWzE2NSwwLjI3NV0sWzE3MywwLjIzOF0sWzE4MCwwLjJdLFsxODksMC4xNjldLFsxOTksMC4xM10sWzIwNywwLjA4OV0sWzIxNiwwLjA1OV0sWzIyMSwwLjAyN10sWzIyOSwwLjAwOV1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-558b43da7ab7ef56810a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2966,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:30.847Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDk2LCJ0cmF2ZWwiOjM4MywidHJhdmVsU2hhcmUiOjAuMDk3LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTYsMV0sWzQsMV0sWzEzLDFdLFsyMSwxXSxbMzAsMC45OTddLFszMywwLjk3XSxbNDIsMC45NTddLFs0OCwwLjkyNF0sWzU4LDAuOTAxXSxbNjYsMC44NTddLFs3MSwwLjgyMV0sWzc4LDAuODAxXSxbODYsMC43NjhdLFs5NSwwLjcyN10sWzEwMywwLjY4NF0sWzEwOSwwLjY0NF0sWzExNiwwLjYxNl0sWzEyNCwwLjU4MV0sWzEzMiwwLjUzN10sWzE0MCwwLjQ5Nl0sWzE0NiwwLjQ1Nl0sWzE1MywwLjQyNl0sWzE2MCwwLjM4N10sWzE2OSwwLjM1Ml0sWzE3NSwwLjMxXSxbMTgyLDAuMjc5XSxbMTkwLDAuMjQzXSxbMTk5LDAuMjA2XSxbMjA3LDAuMTY4XSxbMjEyLDAuMTMyXSxbMjE5LDAuMTA5XSxbMjI4LDAuMDgyXSxbMjM2LDAuMDQ4XSxbMjQxLDAuMDIxXSxbMjQ5LDAuMDAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-d4a1d644f853f2b8094e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2972,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:33.818Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDk0LCJ0cmF2ZWwiOjM4NCwidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzEwLDFdLFsxOCwwLjk3NV0sWzI3LDAuOTQ3XSxbMzUsMC45MTRdLFszOSwwLjg4Ml0sWzQ4LDAuODYyXSxbNTQsMC44MjZdLFs2NCwwLjc5N10sWzcyLDAuNzUxXSxbNzYsMC43MV0sWzg0LDAuNjg5XSxbOTIsMC42NTFdLFsxMDAsMC42MV0sWzEwOCwwLjU2OV0sWzExNCwwLjUyN10sWzEyMiwwLjQ5N10sWzEzMCwwLjQ1N10sWzEzOCwwLjQxNl0sWzE0NSwwLjM3NF0sWzE1MiwwLjM0MV0sWzE1OCwwLjMwNF0sWzE2NywwLjI3M10sWzE3NSwwLjIzXSxbMTgyLDAuMTkyXSxbMTg5LDAuMTYyXSxbMTk3LDAuMTNdLFsyMDUsMC4xXSxbMjExLDAuMDY5XSxbMjE4LDAuMDQ0XSxbMjI2LDAuMDE5XSxbMjM0LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-58c76f48445dfffda587",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2987,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:36.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMCwic2hhcmUiOjAuMDkzLCJ0cmF2ZWwiOjM4MiwidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzQsMV0sWzEzLDAuOTk3XSxbMTcsMC45NjhdLFsyNCwwLjk1NF0sWzMyLDAuOTI1XSxbNDAsMC44OTJdLFs0OCwwLjg2MV0sWzU3LDAuODIzXSxbNTksMC43ODZdLFs2NywwLjc3NF0sWzc3LDAuNzM3XSxbODYsMC42ODVdLFs5MSwwLjY0M10sWzk5LDAuNjE2XSxbMTA2LDAuNTczXSxbMTE2LDAuNTRdLFsxMjQsMC40OV0sWzEzMiwwLjQ0OV0sWzE0MCwwLjQwOF0sWzE0OSwwLjM2NV0sWzE1NywwLjMyXSxbMTYzLDAuMjc5XSxbMTcxLDAuMjUxXSxbMTc5LDAuMjEyXSxbMTg0LDAuMTc3XSxbMTkzLDAuMTUzXSxbMjAwLDAuMTE2XSxbMjA4LDAuMDg4XSxbMjE2LDAuMDU4XSxbMjIzLDAuMDI5XSxbMjMwLDAuMDA2XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b68a7556fb831fbca7f2",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · detented Sheet by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2951,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:39.789Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjo0NSwic2hhcmUiOjAuMDk4LCJ0cmF2ZWwiOjQ0NiwidHJhdmVsU2hhcmUiOjAuMDk4LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzksMC45ODJdLFsxNiwwLjk1OV0sWzI1LDAuOTI2XSxbMzIsMC44OTNdLFs0MiwwLjg0MV0sWzQ1LDAuODI2XSxbNTIsMC43ODZdLFs2MSwwLjczXSxbNzAsMC42ODFdLFs3NywwLjYzOF0sWzgyLDAuNjExXSxbOTAsMC41NjJdLFs5OSwwLjUxNl0sWzEwNSwwLjQ4NV0sWzExMiwwLjQ0OF0sWzEyMSwwLjQwNl0sWzEyOCwwLjM3MV0sWzEzNCwwLjM0OF0sWzE0MywwLjMxM10sWzE0OSwwLjI4OF0sWzE1OCwwLjI1OV0sWzE2NSwwLjIzNF0sWzE3NCwwLjIwOV0sWzE3OSwwLjE5M10sWzE4NywwLjE3M10sWzE5NSwwLjE1NV0sWzIwMCwwLjE0Ml0sWzIwOSwwLjEyNV0sWzIxNiwwLjExM10sWzIyNCwwLjA5OV0sWzIzMiwwLjA4N10sWzI0MCwwLjA3Nl0sWzI0NiwwLjA2OV0sWzI1MiwwLjA2Ml0sWzI2MSwwLjA1Ml0sWzI2OSwwLjA0Nl0sWzI3NywwLjAzOV0sWzI4MiwwLjAzNl0sWzI5MSwwLjAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e8b877490e9dd99f43d4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · detented Sheet by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2970,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:42.745Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjo0NSwic2hhcmUiOjAuMDk4LCJ0cmF2ZWwiOjQ0NiwidHJhdmVsU2hhcmUiOjAuMDk5LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzEwLDAuOTc4XSxbMTgsMC45NTNdLFsyNSwwLjkyNF0sWzM1LDAuODc4XSxbMzgsMC44NjJdLFs0NiwwLjgxOF0sWzUzLDAuNzc3XSxbNjQsMC43MTZdLFs3MSwwLjY3MV0sWzc3LDAuNjQxXSxbODQsMC41OTddLFs5MiwwLjU1M10sWzk4LDAuNTIyXSxbMTA2LDAuNDc4XSxbMTEzLDAuNDQzXSxbMTIwLDAuNDFdLFsxMjksMC4zNjhdLFsxMzcsMC4zMzZdLFsxNDMsMC4zMTFdLFsxNTAsMC4yODRdLFsxNTgsMC4yNTddLFsxNjUsMC4yMzRdLFsxNzIsMC4yMTRdLFsxNzksMC4xOTRdLFsxODYsMC4xNzZdLFsxOTYsMC4xNTJdLFsyMDQsMC4xMzZdLFsyMDksMC4xMjVdLFsyMTcsMC4xMTFdLFsyMjUsMC4wOThdLFsyMzMsMC4wODZdLFsyMzcsMC4wOF0sWzI0NiwwLjA2OV0sWzI1NCwwLjA2XSxbMjYyLDAuMDUyXSxbMjY5LDAuMDQ2XSxbMjc2LDAuMDRdLFsyODMsMC4wMzVdLFsyOTAsMC4wM11dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-ee15c102bef8ea434ef7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Toast by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2979,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:45.720Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNSwic2hhcmUiOjAuMTQ5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzMsMV0sWzExLDFdLFsxOCwxXSxbMjcsMC45MzldLFszMywwLjkwMV0sWzQwLDAuODQxXSxbNDgsMC43NzRdLFs1NiwwLjcwMl0sWzY0LDAuNjI4XSxbNjksMC41ODVdLFs3OCwwLjUwOV0sWzg1LDAuNDUxXSxbOTIsMC4zOTJdLFsxMDAsMC4zNF0sWzEwNiwwLjMwM10sWzExMywwLjI4Ml0sWzEyMywwLjI1XSxbMTI5LDAuMjI4XSxbMTM3LDAuMl0sWzE0NCwwLjE3Ml0sWzE1MiwwLjE0XSxbMTYwLDAuMTExXSxbMTY2LDAuMDg2XSxbMTcyLDAuMDY0XSxbMTgyLDAuMDMyXSxbMTg5LDAuMDA5XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-22ca7bf0766d8682dc7e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Collapsible by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3014,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:48.704Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOCwic2hhcmUiOjAuMTgxLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzgsMV0sWzE2LDFdLFsyMCwxXSxbMjksMC45NzZdLFszNiwwLjkyN10sWzQ0LDAuODVdLFs1MywwLjc0Nl0sWzYxLDAuNjU3XSxbNjYsMC42MTJdLFs3NCwwLjUzNV0sWzgwLDAuNDgyXSxbOTAsMC40MV0sWzkzLDAuMzg1XSxbMTAwLDAuMzM5XSxbMTA4LDAuMjk1XSxbMTE2LDAuMjUxXSxbMTI0LDAuMjEyXSxbMTMwLDAuMTg5XSxbMTM3LDAuMTU5XSxbMTQ1LDAuMTMxXSxbMTU0LDAuMTA2XSxbMTU5LDAuMDkyXSxbMTY1LDAuMDc2XSxbMTc0LDAuMDU5XSxbMTgyLDAuMDQyXSxbMTkyLDAuMDI4XSxbMTk3LDAuMDIxXSxbMjA1LDAuMDEyXSxbMjExLDAuMDA2XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-7f4b49e62d54683da4e0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Accordion by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3010,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:51.723Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyOCwic2hhcmUiOjAuMTc5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzksMV0sWzE3LDFdLFsyMCwxXSxbMjgsMC45ODFdLFszNywwLjkyNF0sWzQ1LDAuODQxXSxbNTAsMC43OTNdLFs1OCwwLjcwNF0sWzY1LDAuNjI1XSxbNzQsMC41NDVdLFs4MiwwLjQ3XSxbODQsMC40Nl0sWzkxLDAuNDA5XSxbOTgsMC4zNTddLFsxMDIsMC4zMzNdLFsxMTEsMC4yODNdLFsxMTgsMC4yNDJdLFsxMjMsMC4yMl0sWzEzMiwwLjE4M10sWzE0MCwwLjE1NF0sWzE0OSwwLjEyMl0sWzE1NCwwLjEwN10sWzE2MSwwLjA4OV0sWzE2OSwwLjA2OV0sWzE3OSwwLjA0OV0sWzE4OCwwLjAzNF0sWzE5NSwwLjAyNF0sWzIwMiwwLjAxNl0sWzIxMiwwLjAwNl1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-943371dc41405647e9b3",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · ExpandableContainer by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2983,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:54.737Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxOCwic2hhcmUiOjAuMTY5LCJ0cmF2ZWwiOjk4LCJ0cmF2ZWxTaGFyZSI6MC4xNTMsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMywxXSxbMTEsMV0sWzE5LDFdLFsyMywxXSxbMzIsMC45MjhdLFszOSwwLjg2MV0sWzQ4LDAuNzc1XSxbNTYsMC42OTNdLFs2NSwwLjYwMV0sWzczLDAuNTE3XSxbODIsMC40MzhdLFs5MCwwLjM2M10sWzk1LDAuMzE5XSxbMTA1LDAuMjQ0XSxbMTExLDAuMTk2XSxbMTE5LDAuMTQzXSxbMTI1LDAuMTExXSxbMTMyLDAuMDY5XSxbMTQwLDAuMDM0XSxbMTQ3LDAuMDA5XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5207e362806aee6d7fa4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · ExpandableContainer by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2950,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:49:57.724Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxNywic2hhcmUiOjAuMTY5LCJ0cmF2ZWwiOjk3LCJ0cmF2ZWxTaGFyZSI6MC4xNTQsImdvbmUiOnRydWUsImZyYW1lcyI6W1stNywxXSxbNywxXSxbMTUsMC45MzJdLFsxOSwwLjg5Ml0sWzI4LDAuODEyXSxbMzUsMC43NDFdLFs0MiwwLjY2OF0sWzUxLDAuNTcxXSxbNjEsMC40OF0sWzY4LDAuNDExXSxbNzgsMC4zMjddLFs4NiwwLjI2Ml0sWzkxLDAuMjIxXSxbMTAwLDAuMTU5XSxbMTA3LDAuMTE4XSxbMTE0LDAuMDc4XSxbMTIxLDAuMDQ4XSxbMTI5LDAuMDEzXSxbMTM1LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b71107fc64ff3de54f1c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3878,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:50:00.676Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNywic2hhcmUiOjAuMTA5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzMsMV0sWzExLDFdLFsxOSwxXSxbMjYsMC45OTldLFszMywwLjk3Ml0sWzQwLDAuOTQxXSxbNDgsMC45MDVdLFs1NiwwLjg2NV0sWzY1LDAuODIxXSxbNzAsMC43NzRdLFs3OCwwLjc0XSxbODYsMC42OTRdLFs5MywwLjY0Nl0sWzEwMCwwLjYwMV0sWzEwNywwLjU1OF0sWzExNSwwLjUxMl0sWzEyMywwLjQ2Ml0sWzEzMCwwLjQxMV0sWzEzNywwLjM2Nl0sWzE0NSwwLjMyMl0sWzE1MywwLjI3OF0sWzE1OSwwLjIzXSxbMTY3LDAuMTk0XSxbMTc0LDAuMTUxXSxbMTgyLDAuMTE0XSxbMTkwLDAuMDc0XSxbMTk4LDAuMDM3XSxbMjA0LDAuMDAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6b64d56e1c063339fcd8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3608,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:50:04.558Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNSwic2hhcmUiOjAuMTE0LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzYsMV0sWzExLDAuOTg5XSxbMjAsMC45NjldLFsyNywwLjkyN10sWzM2LDAuODkzXSxbNDEsMC44NDldLFs0OSwwLjgxN10sWzU2LDAuNzczXSxbNjUsMC43MzRdLFs3MywwLjY3NV0sWzc4LDAuNjI2XSxbODYsMC41OTRdLFs5MywwLjU0N10sWzEwMSwwLjUwM10sWzEwNywwLjQ1MV0sWzExNSwwLjQxMV0sWzEyMiwwLjM2NF0sWzEzMSwwLjMyXSxbMTM5LDAuMjY2XSxbMTQ0LDAuMjE5XSxbMTUyLDAuMTg2XSxbMTYwLDAuMTQ0XSxbMTY4LDAuMTAzXSxbMTc0LDAuMDY0XSxbMTgxLDAuMDM4XSxbMTg5LDAuMDA3XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c286e63567e12529848c",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-desktop",
+              "projectName": "chromium-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3585,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:50:08.171Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNSwic2hhcmUiOjAuMTE3LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzUsMV0sWzE1LDAuOTldLFsyMywwLjk0OV0sWzI5LDAuOTEyXSxbMzUsMC44ODNdLFs0NCwwLjg0N10sWzUyLDAuNzk3XSxbNTgsMC43NTNdLFs2NSwwLjcxN10sWzcyLDAuNjcxXSxbODIsMC42MjldLFs4OCwwLjU2OV0sWzk2LDAuNTI4XSxbMTAzLDAuNDgxXSxbMTExLDAuNDM2XSxbMTE5LDAuMzg1XSxbMTI0LDAuMzM1XSxbMTMyLDAuM10sWzE0MCwwLjI1NV0sWzE0NywwLjIwOV0sWzE1NiwwLjE2OF0sWzE2MiwwLjEyXSxbMTcwLDAuMDldLFsxNzcsMC4wNTRdLFsxODUsMC4wMl0sWzE5MSwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-1cbcfa6297723851289d",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T06:47:56.314Z",
+    "duration": 135465.718,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,608 @@
+
+=== atlas u/o95-r12-atlas be90b8da 12-22 03:27
+-- SelectTrigger (7)
+src/filter/ui/VizOptionsBand.vue:82:                    <SelectTrigger
+src/filter/ui/components/YearScrubber.vue:229:                    <SelectTrigger
+src/filter/ui/components/YearScrubber.vue:246:                    <SelectTrigger
+src/filter/ui/components/YearScrubber.vue:269:            <SelectTrigger
+src/platform/provenance/DataViewerRoute.vue:232:                <SelectTrigger class="data-viewer__dataset-trigger" aria-label="Dataset">
+src/platform/provenance/DataViewerRoute.vue:306:                            <SelectTrigger class="data-viewer__period" :aria-label="periodLabel" data-testid="data-viewer-period">
+tests/browser/filter/ui/FilterPanel.drawer.browser.spec.ts:78:                            h(SelectTrigger, { "data-testid": "filter-body-select", "aria-label": "Window" }, { default: () => h(SelectValue, { placeholder: "All window
+-- reads a token in JS (2)
+src/platform/chrome/dock/composables/useRailPosture.ts:54:    if (!region?.style.getPropertyValue("--dock-region-shift")) return expand;
+tests/browser/platform/chrome/dock/Dock.paper.browser.spec.ts:129:                expect(cs.getPropertyValue("--dock-plate-bg").trim(), "--dock-plate-bg on the root").toBe("");
+-- bleeds by a space rung (4)
+src/editorial/StoryCard.vue:356:    margin-block-start: calc(var(--space-family) - var(--space-body));
+src/filter/ui/FilterPanel.vue:641:    margin-inline-end: calc(-1 * var(--space-family));
+src/filter/ui/FilterPanel.vue:659:    margin-inline-end: calc(-1 * var(--space-family));
+tests/component/filter/ui/o1123-16-filter-scroll-bar.spec.ts:22:        expect(body).toContain("margin-inline-end: calc(-1 * var(--space-family));");
+-- display 1 (4)
+src/design/recipes/recipes.css:42:    font-size: var(--type-display-1);
+src/design/recipes/recipes.css:105:    font-size: var(--type-display-1);
+src/design/tokens/type.css:78:    --type-heading-section: var(--type-display-1);
+src/editorial/DashboardEssay.vue:669:    font-size: var(--type-display-1);
+-- direction (2)
+src/editorial/AnimatedRule.vue:165:[dir="rtl"] .animated-rule__seam {
+src/motion/variant-registers.ts:35:    rtl: { origin: "last", axis: "x", sign: 1 },
+-- sortable, timeline, expandable (9)
+src/charts/composables/useEChart.ts:952:    // glass-ui 3.11's <ExpandableContainer> renders its slot ONCE and Teleports that one surface
+src/charts/frame/ChartFrame.css:342:/* THE EXPAND TRIGGER — SUPPRESSED (OF-25). The `<ExpandableContainer>` corner expand trigger is
+src/charts/frame/ChartFrame.vue:22:// `.plate`/title-rung contract; C3.4 mounts the glass-ui <ExpandableContainer> ON it:
+src/charts/frame/ChartFrame.vue:23://   • the chart body is wrapped in <ExpandableContainer> (the glass-ui primitive, CONSUMED
+src/charts/frame/ChartFrame.vue:339:// the installed <ExpandableContainer> emits NO `settle` event (`emits:["update:open"]` only) and
+src/charts/frame/ChartFrame.vue:551:                 <ExpandableContainer> wraps it (CONSUMED, never hand-rolled): the quiet corner
+src/charts/frame/ChartFrame.vue:561:                <ExpandableContainer
+src/charts/scene/expand-settle.ts:3:// glass-ui 3.11's <ExpandableContainer> is a SINGLE-SURFACE re-parent: it renders the default
+src/charts/scene/expand-settle.ts:14:// ChartFrame owns the <ExpandableContainer> and its `settle(fullscreen)` emit; useEChart owns
+
+=== sci-report u/school-grades-sci 6944eca90 12-22 04:15
+-- scale lines (10)
+dashboards/vite/critical-css.mjs:225: * G7 (R-303) — glass's coarse-pointer token block (`@media (pointer:coarse){:root{--ui-scale:…;
+tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+tests/unit/u-b7-critical-css.spec.ts:16:    "@layer theme{:root,:host{--spacing:.25rem}}" +
+tests/unit/u-b7-critical-css.spec.ts:33:        expect(slice).toContain("@layer atlas.recipes{@layer theme{:root,:host{--spacing:.25rem}}");
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:115:        const plain = slice.indexOf(":root{--ui-scale:1;--control-floor:0px");
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+-- SelectTrigger (24)
+dashboards/ecf/features/filter/EcfFilter.vue:195:                    <SelectTrigger :aria-label="windowDim.label" class="min-h-[44px] w-full" :data-testid="windowDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:230:                    <SelectTrigger :aria-label="windowStatusDim.label" class="min-h-[44px] w-full" :data-testid="windowStatusDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:254:                    <SelectTrigger :aria-label="statusDim.label" class="min-h-[44px] w-full" :data-testid="statusDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:310:                                    <SelectTrigger :aria-label="dim.label" class="min-h-[44px] w-full" :data-testid="dim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:339:                    <SelectTrigger :aria-label="dim.label" class="min-h-[44px] w-full" :data-testid="dim.testid">
+dashboards/eddiediff/tool/map/EddMap.vue:455:                <SelectTrigger :aria-label="MAP.shade" class="edd-door edd-door--small edd-map__shade" data-testid="edd-shade"
+dashboards/eddiediff/tool/map/FigureFace.vue:170:                    <SelectTrigger :aria-label="MAP.grainLabel" class="edd-door" data-testid="edd-grain"><SelectValue>{{ MAP.grainFace(grainLabel) }}</SelectValue></SelectTrigger>
+dashboards/eddiediff/tool/records/RecordsSection.vue:200:                    <SelectTrigger :aria-label="RECORDS.sort" class="edd-door" data-testid="edd-sort"
+dashboards/school-grades/all/figures/FigureYear.vue:84:            <SelectTrigger :aria-label="`${STEPPER.label.text}, ${chosen?.label ?? ''}`" class="grades-figyear__select w-auto">
+dashboards/school-grades/year/docks/GrainSeat.vue:30:        <SelectTrigger :aria-label="`${BAND.grain} ${BAND.grains[grain].toLowerCase()}`" class="grades-seat grades-grain__select w-auto" data-testid="grades-grain"><SelectValue 
+dashboards/school-grades/year/docks/GroupPicker.vue:32:        <SelectTrigger :aria-label="face" :title="why || undefined" class="grades-seat grades-group__trigger w-auto" :data-on="y.group.value === ALL ? undefined : ''" data-tes
+dashboards/school-grades/year/map/MapLegend.vue:89:            <SelectTrigger :aria-label="`${MAP.color} ${face}`" class="grades-map-legend__choice w-auto" data-testid="grades-map-colorby"
+dashboards/school-grades/year/table/ListDial.vue:129:                <SelectTrigger :aria-label="TABLE.growth" class="grades-seat grades-listdial__select w-auto" :data-on="growthKey ? '' : undefined" data-testid="grades-list-growt
+dashboards/school-grades/year/table/ListDial.vue:137:                <SelectTrigger :aria-label="TABLE.show" class="grades-seat grades-listdial__select w-auto" :data-on="show === 'all' ? undefined : ''" data-testid="grades-table-s
+dashboards/school-grades/year/table/ListDial.vue:147:                <SelectTrigger :aria-label="TABLE.measure" class="grades-seat grades-listdial__select w-auto" data-testid="grades-table-measure"
+dashboards/speedtest/features/survey/SurveyChapter.vue:119:                <SelectTrigger
+dashboards/svf/tool/aside/map/ToolMap.vue:806:                        <SelectTrigger :aria-label="MAP_DOCK.shade" class="svf-map__shade w-auto" data-testid="svf-map-shade">
+dashboards/svf/tool/docks/TableDock.vue:70:                <SelectTrigger :aria-label="COPY.seat.columns" class="svf-tabledock__select w-auto" data-testid="svf-cols">
+dashboards/svf/tool/docks/TableDock.vue:81:                <SelectTrigger :aria-label="COPY.seat.measure" class="svf-tabledock__select w-auto" data-testid="svf-measure">
+dashboards/svf/tool/docks/ToolDocks.vue:305:                                <SelectTrigger :aria-label="COPY.movedBasis.label" class="svf-docks__select w-auto" data-testid="svf-basis">
+dashboards/svf/tool/overrides/OverridesView.vue:163:                            <SelectTrigger aria-label="Group" class="svf-over__select w-auto" data-testid="svf-over-group">
+dashboards/svf/tool/overrides/OverridesView.vue:176:                            <SelectTrigger aria-label="Action" class="svf-over__select w-auto" data-testid="svf-over-action">
+tests/unit/svf/tool-select-fit.spec.ts:17:/** Each `<SelectTrigger …>` opening tag, whole. */
+tests/unit/svf/tool-select-fit.spec.ts:19:    return [...text.matchAll(/<SelectTrigger\b[^>]*>/gu)].map((m) => m[0]);
+-- reads a token in JS (2)
+tests/browser/n30-scroll-10-ecf-window-values.browser.spec.ts:58:                title: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--type-title")) * 16,
+tests/browser/svf/tool-layout.browser.spec.ts:16:                    const step = getComputedStyle(document.documentElement).getPropertyValue("--space-section").trim();
+-- bleeds by a space rung (1)
+dashboards/sci/update/parts/UpdateFrontMatter.vue:158:    margin: 0 0 calc(var(--space-family, 0.75rem) - var(--space-body, 1rem));
+-- sets a pad (2)
+tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and (min-width:768px){:root{--spa
+-- display 1 (1)
+dashboards/svf/tool/ToolBody.vue:617:    font-size: max(28px, var(--type-display-1, 2.618rem));
+-- direction (2)
+dashboards/ecf/features/charters/PackedBars.vue:219::dir(rtl) .packed-bars__bar {
+dashboards/styles.css:15:[dir="rtl"] [data-entrance-bar] {
+
+=== sci-report u/o95-r12-sci 0e29a45c0 12-22 03:04
+-- scale lines (10)
+dashboards/vite/critical-css.mjs:225: * G7 (R-303) — glass's coarse-pointer token block (`@media (pointer:coarse){:root{--ui-scale:…;
+tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+tests/unit/u-b7-critical-css.spec.ts:16:    "@layer theme{:root,:host{--spacing:.25rem}}" +
+tests/unit/u-b7-critical-css.spec.ts:33:        expect(slice).toContain("@layer atlas.recipes{@layer theme{:root,:host{--spacing:.25rem}}");
+tests/unit/u-b7-critical-css.spec.ts:108:        ":root{--ui-scale:1;--control-floor:0px;--touch-target:2.75rem}" +
+tests/unit/u-b7-critical-css.spec.ts:109:        "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}" +
+tests/unit/u-b7-critical-css.spec.ts:115:        const plain = slice.indexOf(":root{--ui-scale:1;--control-floor:0px");
+tests/unit/u-b7-critical-css.spec.ts:116:        const coarse = slice.indexOf("@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--control-floor:var(--touch-target,2.75rem)}}");
+-- SelectTrigger (27)
+dashboards/ecf/features/filter/EcfFilter.vue:195:                    <SelectTrigger :aria-label="windowDim.label" class="min-h-[44px] w-full" :data-testid="windowDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:230:                    <SelectTrigger :aria-label="windowStatusDim.label" class="min-h-[44px] w-full" :data-testid="windowStatusDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:254:                    <SelectTrigger :aria-label="statusDim.label" class="min-h-[44px] w-full" :data-testid="statusDim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:310:                                    <SelectTrigger :aria-label="dim.label" class="min-h-[44px] w-full" :data-testid="dim.testid">
+dashboards/ecf/features/filter/EcfFilter.vue:339:                    <SelectTrigger :aria-label="dim.label" class="min-h-[44px] w-full" :data-testid="dim.testid">
+dashboards/eddiediff/tool/map/EddMap.vue:455:                <SelectTrigger :aria-label="MAP.shade" class="edd-door edd-door--small edd-map__shade" data-testid="edd-shade"
+dashboards/eddiediff/tool/map/FigureFace.vue:170:                    <SelectTrigger :aria-label="MAP.grainLabel" class="edd-door" data-testid="edd-grain"><SelectValue>{{ MAP.grainFace(grainLabel) }}</SelectValue></SelectTrigger>
+dashboards/eddiediff/tool/records/RecordsSection.vue:200:                    <SelectTrigger :aria-label="RECORDS.sort" class="edd-door" data-testid="edd-sort"
+dashboards/school-grades/all/figures/FigureYear.vue:84:            <SelectTrigger :aria-label="`${STEPPER.label.text}, ${chosen?.label ?? ''}`" class="grades-figyear__select w-auto">
+dashboards/school-grades/parts/shell/TabSeat.vue:61:            <SelectTrigger :aria-label="seatName" class="grades-bar__tab w-auto" data-testid="grades-tab-seat">
+dashboards/school-grades/year/docks/FilterColumn.vue:443:                    <SelectTrigger :aria-label="FILTERS.addDistrict" class="grades-filters__add" data-testid="grades-filters-add-psu"
+dashboards/school-grades/year/docks/FilterColumn.vue:477:                    <SelectTrigger :aria-label="FILTERS.addCounty" class="grades-filters__add" data-testid="grades-filters-add-county"
+dashboards/school-grades/year/docks/GrainSeat.vue:31:        <SelectTrigger :aria-label="BAND.grain" class="grades-seat grades-grain__select w-auto" data-testid="grades-grain"><SelectValue :placeholder="BAND.grains[grain]" /></Sel
+dashboards/school-grades/year/docks/GroupPicker.vue:31:        <SelectTrigger :aria-label="TABLE.students" :title="why || undefined" class="grades-seat grades-group__trigger w-auto" :data-on="y.group.value === ALL ? undefined : ''
+dashboards/school-grades/year/map/MapDial.vue:56:            <SelectTrigger :aria-label="MAP.colorBy" class="grades-seat grades-mapdial__select w-auto" data-testid="grades-map-colorby"
+dashboards/school-grades/year/table/ListDial.vue:116:                <SelectTrigger :aria-label="TABLE.growth" class="grades-seat grades-listdial__select w-auto" :data-on="growthKey ? '' : undefined" data-testid="grades-list-growt
+dashboards/school-grades/year/table/ListDial.vue:124:                <SelectTrigger :aria-label="TABLE.show" class="grades-seat grades-listdial__select w-auto" :data-on="show === 'all' ? undefined : ''" data-testid="grades-table-s
+dashboards/school-grades/year/table/ListDial.vue:134:                <SelectTrigger :aria-label="TABLE.measure" class="grades-seat grades-listdial__select w-auto" data-testid="grades-table-measure"
+dashboards/speedtest/features/survey/SurveyChapter.vue:119:                <SelectTrigger
+dashboards/svf/tool/aside/map/ToolMap.vue:806:                        <SelectTrigger :aria-label="MAP_DOCK.shade" class="svf-map__shade w-auto" data-testid="svf-map-shade">
+dashboards/svf/tool/docks/TableDock.vue:70:                <SelectTrigger :aria-label="COPY.seat.columns" class="svf-tabledock__select w-auto" data-testid="svf-cols">
+dashboards/svf/tool/docks/TableDock.vue:81:                <SelectTrigger :aria-label="COPY.seat.measure" class="svf-tabledock__select w-auto" data-testid="svf-measure">
+dashboards/svf/tool/docks/ToolDocks.vue:305:                                <SelectTrigger :aria-label="COPY.movedBasis.label" class="svf-docks__select w-auto" data-testid="svf-basis">
+dashboards/svf/tool/overrides/OverridesView.vue:163:                            <SelectTrigger aria-label="Group" class="svf-over__select w-auto" data-testid="svf-over-group">
+dashboards/svf/tool/overrides/OverridesView.vue:176:                            <SelectTrigger aria-label="Action" class="svf-over__select w-auto" data-testid="svf-over-action">
+tests/unit/svf/tool-select-fit.spec.ts:17:/** Each `<SelectTrigger …>` opening tag, whole. */
+tests/unit/svf/tool-select-fit.spec.ts:19:    return [...text.matchAll(/<SelectTrigger\b[^>]*>/gu)].map((m) => m[0]);
+-- reads a token in JS (2)
+tests/browser/n30-scroll-10-ecf-window-values.browser.spec.ts:58:                title: parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--type-title")) * 16,
+tests/browser/svf/tool-layout.browser.spec.ts:16:                    const step = getComputedStyle(document.documentElement).getPropertyValue("--space-section").trim();
+-- bleeds by a space rung (1)
+dashboards/sci/update/parts/UpdateFrontMatter.vue:158:    margin: 0 0 calc(var(--space-family, 0.75rem) - var(--space-body, 1rem));
+-- sets a pad (2)
+tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and (min-width:768px){:root{--spa
+-- display 1 (1)
+dashboards/svf/tool/ToolBody.vue:617:    font-size: max(28px, var(--type-display-1, 2.618rem));
+-- direction (2)
+dashboards/ecf/features/charters/PackedBars.vue:219::dir(rtl) .packed-bars__bar {
+dashboards/styles.css:15:[dir="rtl"] [data-entrance-bar] {
+
+=== value.js origin/master b447e4304 11-29 19:10
+-- root size (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+e2e/smoke/oracles/o21-gradient-rail.spec.ts:402:            document.documentElement.style.fontSize = size;
+e2e/smoke/oracles/o21-gradient-rail.spec.ts:419:        document.documentElement.style.fontSize = "";
+-- scale lines (6)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+e2e/smoke/a11y-select-title.spec.ts:55: * measured. The lift arm drives `--ui-scale` / `--control-floor` to the values the
+e2e/smoke/a11y-select-title.spec.ts:57: * `@media (pointer: coarse) { :root { --ui-scale: var(--ui-coarse-scale, 1.5);
+e2e/smoke/a11y-select-title.spec.ts:206:                style.textContent = `:root{--ui-scale:${override.uiScale} !important;--control-floor:${override.controlFloor} !important;}`;
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:122:            uiScale: getComputedStyle(document.documentElement).getPropertyValue("--ui-scale").trim(),
+-- SelectTrigger (10)
+demo/scenes/atmosphere/AuroraPane.vue:188:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-harmony`">
+demo/scenes/atmosphere/AuroraPane.vue:208:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-arrangement`">
+demo/scenes/atmosphere/AuroraPane.vue:222:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-medium`">
+demo/scenes/atmosphere/AuroraPane.vue:236:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-motion`">
+demo/shared/ui/ColorSpaceSelector.vue:37:        <SelectTrigger
+demo/shared/ui/InterpolationFields.vue:79:                <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/shared/ui/InterpolationFields.vue:105:                <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/generate/GenerateControls.vue:347:                    <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/generate/GenerateControls.vue:380:                    <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/mix/MixConfigBar.vue:111:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+-- hit attribute (2)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+-- reads a token in JS (1)
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:122:            uiScale: getComputedStyle(document.documentElement).getPropertyValue("--ui-scale").trim(),
+-- sets a pad (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/picker/ColorPicker.vue:37:                class="picker-header font-display m-0 pb-0 [--card-pad:0.75rem] z-10 w-full px-[clamp(0.75rem,4cqi,1.5rem)] min-w-0 overflow-visible flex flex-col items-start"
+demo/shared/ui/PaneHeader.vue:17:        class="pane-header px-4 sm:px-6 pb-0 [--card-pad:1rem] sticky top-0 z-header"
+-- display 1 (11)
+bench/corpus/large-prefix-2026-09-25/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(-
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/picker/header.css:76: * `--type-display-2` (at-rest, BR-4 must-STAY, untouched) → `--type-display-1`.
+demo/picker/header.css:78: * `--type-display-1` floors at 1.618rem, above the BR-11 legibility floor. */
+demo/picker/header.css:87:    font-size: var(--type-display-1);
+demo/shared/ui/ColorSpaceSelector.vue:355:     * (down two, `--type-display-1` = 41.89px @1440) rides the roster —
+demo/shared/ui/EmptyState.vue:134: * that the pane title's `--type-display-1` clamp floors at on phones, so the
+demo/shared/ui/PaneHeader.vue:143:    --pane-title-size: max(var(--type-title), var(--type-display-1));
+e2e/smoke/oracles/o10-type-locks.spec.ts:104:        const display1 = await resolveTokenPx(page, "--type-display-1");
+e2e/smoke/oracles/o10-type-locks.spec.ts:177:        const display1 = await resolveTokenPx(page, "--type-display-1");
+-- direction (8)
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/app/index.html:6:     `dir` seam so `dir="rtl"` flips the whole document and the grid/flex layout
+demo/picker/controls/SpectrumCanvas/SpectrumCanvas.vue:444:   start would sit it on the right edge under dir="rtl" and the transform would
+e2e/smoke/a11y-web-modality.spec.ts:11: *           (was absent — `lang` present, `dir` not) and `dir="rtl"` flips the
+e2e/visual/capture.ts:775: * Apply `dir="rtl"` POST-load.
+e2e/visual/modality.visual.spec.ts:42: * The other four are REAL in this cell: `reducedMotion` and `dir="rtl"` are the
+e2e/visual/modality.visual.spec.ts:145:        note: 'dir="rtl" applied POST-load (MT-F022) — witnesses R54/R-21 physical-inset pins',
+e2e/visual/modality.visual.spec.ts:154:        note: 'dir="rtl" at mobile width — the second half of R-21\'s NO-WAVE-OWNER witness',
+-- a button's children by place (1)
+demo/shared/ui/ColorSpaceSelector.vue:41:                'space-trigger inline-flex w-fit h-fit align-baseline font-display italic tracking-tight select-none [&>span]:overflow-visible [&>span]:line-clamp-none [&>span]:block [&_svg
+
+=== value.js val-431 8d68b2a4f 12-04 21:34
+-- root size (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+e2e/smoke/oracles/o21-gradient-rail.spec.ts:402:            document.documentElement.style.fontSize = size;
+e2e/smoke/oracles/o21-gradient-rail.spec.ts:419:        document.documentElement.style.fontSize = "";
+-- scale lines (6)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+e2e/smoke/a11y-select-title.spec.ts:55: * measured. The lift arm drives `--ui-scale` / `--control-floor` to the values the
+e2e/smoke/a11y-select-title.spec.ts:57: * `@media (pointer: coarse) { :root { --ui-scale: var(--ui-coarse-scale, 1.5);
+e2e/smoke/a11y-select-title.spec.ts:206:                style.textContent = `:root{--ui-scale:${override.uiScale} !important;--control-floor:${override.controlFloor} !important;}`;
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:122:            uiScale: getComputedStyle(document.documentElement).getPropertyValue("--ui-scale").trim(),
+-- SelectTrigger (10)
+demo/scenes/atmosphere/AuroraPane.vue:188:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-harmony`">
+demo/scenes/atmosphere/AuroraPane.vue:208:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-arrangement`">
+demo/scenes/atmosphere/AuroraPane.vue:222:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-medium`">
+demo/scenes/atmosphere/AuroraPane.vue:236:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="`${labelId}-motion`">
+demo/shared/ui/ColorSpaceSelector.vue:37:        <SelectTrigger
+demo/shared/ui/InterpolationFields.vue:79:                <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/shared/ui/InterpolationFields.vue:105:                <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/generate/GenerateControls.vue:347:                    <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/generate/GenerateControls.vue:380:                    <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+demo/workbenches/mix/MixConfigBar.vue:111:                        <SelectTrigger class="h-(--control-h-sm)" :aria-labelledby="labelledBy">
+-- hit attribute (2)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+-- reads a token in JS (1)
+e2e/smoke/admin/ss8-b18-admin-panels.spec.ts:122:            uiScale: getComputedStyle(document.documentElement).getPropertyValue("--ui-scale").trim(),
+-- sets a pad (4)
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/picker/ColorPicker.vue:37:                class="picker-header font-display m-0 pb-0 [--card-pad:0.75rem] z-10 w-full px-[clamp(0.75rem,4cqi,1.5rem)] min-w-0 overflow-visible flex flex-col items-start"
+demo/shared/ui/PaneHeader.vue:17:        class="pane-header px-4 sm:px-6 pb-0 [--card-pad:1rem] sticky top-0 z-header"
+-- display 1 (11)
+bench/corpus/large-prefix-2026-09-25/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(-
+bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-logo-2-CAWHh5aE.svg);background-size:cove
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/picker/header.css:76: * `--type-display-2` (at-rest, BR-4 must-STAY, untouched) → `--type-display-1`.
+demo/picker/header.css:78: * `--type-display-1` floors at 1.618rem, above the BR-11 legibility floor. */
+demo/picker/header.css:87:    font-size: var(--type-display-1);
+demo/shared/ui/ColorSpaceSelector.vue:355:     * (down two, `--type-display-1` = 41.89px @1440) rides the roster —
+demo/shared/ui/EmptyState.vue:134: * that the pane title's `--type-display-1` clamp floors at on phones, so the
+demo/shared/ui/PaneHeader.vue:143:    --pane-title-size: max(var(--type-title), var(--type-display-1));
+e2e/smoke/oracles/o10-type-locks.spec.ts:104:        const display1 = await resolveTokenPx(page, "--type-display-1");
+e2e/smoke/oracles/o10-type-locks.spec.ts:177:        const display1 = await resolveTokenPx(page, "--type-display-1");
+-- direction (8)
+bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-standard);font-size:var(--type-display-2);
+demo/app/index.html:6:     `dir` seam so `dir="rtl"` flips the whole document and the grid/flex layout
+demo/picker/controls/SpectrumCanvas/SpectrumCanvas.vue:444:   start would sit it on the right edge under dir="rtl" and the transform would
+e2e/smoke/a11y-web-modality.spec.ts:11: *           (was absent — `lang` present, `dir` not) and `dir="rtl"` flips the
+e2e/visual/capture.ts:775: * Apply `dir="rtl"` POST-load.
+e2e/visual/modality.visual.spec.ts:42: * The other four are REAL in this cell: `reducedMotion` and `dir="rtl"` are the
+e2e/visual/modality.visual.spec.ts:145:        note: 'dir="rtl" applied POST-load (MT-F022) — witnesses R54/R-21 physical-inset pins',
+e2e/visual/modality.visual.spec.ts:154:        note: 'dir="rtl" at mobile width — the second half of R-21\'s NO-WAVE-OWNER witness',
+-- a button's children by place (1)
+demo/shared/ui/ColorSpaceSelector.vue:41:                'space-trigger inline-flex w-fit h-fit align-baseline font-display italic tracking-tight select-none [&>span]:overflow-visible [&>span]:line-clamp-none [&>span]:block [&_svg
+
+=== keyframes.js origin/master fae4b7c4 12-04 12:34
+-- scale lines (3)
+demo/styles/design-idioms.css:450:   coarse `--ui-scale`) and wide enough for the pane's longest label
+demo/styles/playback-idiom.css:45:       fine / 60px coarse via `--ui-scale`), which EXCEEDS 2rem in every mode,
+demo/styles/style.css:291:       `--type-small × --ui-scale`, and `--ui-scale` is 1.5 on a coarse pointer, so
+-- SelectTrigger (3)
+demo/components/instrument/pane/ControlsPaneWrapper.vue:286:                    <SelectTrigger aria-label="Channel to edit" class="min-w-0 flex-1">
+demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:103:                <SelectTrigger
+demo/components/instrument/pane/channel-controls/LayerConfigPanel.vue:48:            <SelectTrigger
+-- hit attribute (1)
+demo/components/CopyButton/CopyButton.vue:6:         (`[data-control-target]`, emitted under `icon-only`) all come from the
+-- bleeds by a space rung (1)
+demo/components/instrument/pane/ControlsPaneWrapper.css:86:            calc(var(--page-gutter) - var(--space-family) - 1rem)
+-- a button's children by place (5)
+demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:99:                     every direct `span` child (`[&>span]:line-clamp-1`, a
+demo/styles/design-idioms.css:641:    :is([data-highlighted], button:hover) svg[data-glyph-motion="lean-end"] > * {
+demo/styles/design-idioms.css:644:    :is([data-highlighted], button:hover) svg[data-glyph-motion="lean-start"] > * {
+demo/styles/design-idioms.css:671:    :is([data-highlighted], button:hover) svg[data-glyph-motion="turn"] > * {
+test/demo/instrument/channel-options-w13x.test.ts:622:    // whose `[&>span]:line-clamp-1` makes it a -webkit-box — the glyph stood
+
+=== keyframes.js kf662 d1265c38 12-04 21:23
+-- scale lines (3)
+demo/styles/design-idioms.css:450:   coarse `--ui-scale`) and wide enough for the pane's longest label
+demo/styles/playback-idiom.css:45:       fine / 60px coarse via `--ui-scale`), which EXCEEDS 2rem in every mode,
+demo/styles/style.css:291:       `--type-small × --ui-scale`, and `--ui-scale` is 1.5 on a coarse pointer, so
+-- SelectTrigger (3)
+demo/components/instrument/pane/ControlsPaneWrapper.vue:286:                    <SelectTrigger aria-label="Channel to edit" class="min-w-0 flex-1">
+demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:103:                <SelectTrigger
+demo/components/instrument/pane/channel-controls/LayerConfigPanel.vue:48:            <SelectTrigger
+-- hit attribute (1)
+demo/components/CopyButton/CopyButton.vue:6:         (`[data-control-target]`, emitted under `icon-only`) all come from the
+-- bleeds by a space rung (1)
+demo/components/instrument/pane/ControlsPaneWrapper.css:86:            calc(var(--page-gutter) - var(--space-family) - 1rem)
+-- a button's children by place (5)
+demo/components/instrument/pane/channel-controls/ChannelOptionsForm.vue:99:                     every direct `span` child (`[&>span]:line-clamp-1`, a
+demo/styles/design-idioms.css:641:    :is([data-highlighted], button:hover) svg[data-glyph-motion="lean-end"] > * {
+demo/styles/design-idioms.css:644:    :is([data-highlighted], button:hover) svg[data-glyph-motion="lean-start"] > * {
+demo/styles/design-idioms.css:671:    :is([data-highlighted], button:hover) svg[data-glyph-motion="turn"] > * {
+test/demo/instrument/channel-options-w13x.test.ts:622:    // whose `[&>span]:line-clamp-1` makes it a -webkit-box — the glyph stood
+
+=== fourier-analysis f62g fdee343 12-04 12:27
+-- root size (1)
+web/src/style.css:136:   `html{font-size:1.125rem}` under 768px GOES: the 12.5% inflation compounds
+-- scale lines (12)
+web/e2e/coarse-pointer.spec.ts:14: * PaperSidebar's `--ui-scale: 1.5` / `--control-floor: 2.75rem` pair, `FV-11`'s
+web/e2e/coarse-pointer.spec.ts:36:// `:root{--ui-scale: var(--ui-coarse-scale,1.5)}`; the site sets
+web/e2e/coarse-pointer.spec.ts:67:        // `FR-USB-16`'s matrix half, and the `--ui-scale: 1.5` /
+web/e2e/coarse-pointer.spec.ts:69:        // ships `@media (pointer: coarse){:root{--ui-scale: var(
+web/e2e/coarse-pointer.spec.ts:91:                uiScale: root.getPropertyValue("--ui-scale").trim(),
+web/playwright.config.ts:177:            // `@coarse` tests assert coarse-pointer truths (`--ui-scale: 1.5`,
+web/playwright.config.ts:204:         * `--ui-scale`/`--control-floor` pair, `FV-11`'s 44-vs-60px
+web/src/components/morph/HarmonicLevelGrid.vue:261:   cells are not. There is no overflow to cure; the `--ui-scale` coarse-growth
+web/src/components/morph/MorphPhaseConfig.vue:222:    --control-h-md: var(--control-h-xs);
+web/src/components/paper/search/PaperSearchInput.vue:81:             which is `--control-h-md` = `max(2.5rem * --ui-scale,
+web/src/components/paper/search/PaperSearchInput.vue:87:             down with it. `xs` is `--control-h-xs` = `max(1.75rem * --ui-scale,
+web/src/style.css:137:   with `--ui-scale` (67.5px against the token author's 60px); F.W1's
+-- SelectTrigger (7)
+web/src/components/admin/AdminUserToolbar.vue:88:            <SelectTrigger class="min-w-0 flex-1 sm:w-auto sm:flex-none" aria-label="Sort users">
+web/src/components/gallery/GallerySearchBar.vue:79:             `button-name` CRITICAL. Both `<SelectTrigger>`s fall to their
+web/src/components/gallery/GallerySearchBar.vue:147:                                    <SelectTrigger class="w-full" aria-label="Filter by tier">
+web/src/components/gallery/GallerySearchBar.vue:161:                                    <SelectTrigger class="w-full" aria-label="Sort order">
+web/src/components/morph/MorphPhaseConfig.vue:81:                <SelectTrigger class="config-select" :aria-labelledby="`${easingLabelId} ${titleId}`">
+web/src/components/shared/Pager.vue:64:            <SelectTrigger class="ml-2 w-auto shrink-0" aria-label="Rows per page">
+web/src/components/visualization/ContourSettings.vue:279:                <SelectTrigger aria-label="Contour extraction strategy" class="w-full">
+-- horizontal field (6)
+web/src/components/visualization/ExportModal.vue:107:                <LabeledSwitch v-if="hasEpicycles" v-model="options.withEpicycles" label="Epicycles" layout="horizontal" />
+web/src/components/visualization/ExportModal.vue:108:                <LabeledSwitch v-model="options.withTrail" label="Trace path" layout="horizontal" />
+web/src/components/visualization/ExportModal.vue:109:                <LabeledSwitch v-model="options.withReference" label="Reference contour" layout="horizontal" />
+web/src/components/visualization/ExportModal.vue:110:                <LabeledSwitch v-model="options.withGrid" label="Grid lines" layout="horizontal" />
+web/src/components/visualization/ExportModal.vue:111:                <LabeledSwitch v-model="options.withLabels" label="Labels" layout="horizontal" />
+web/src/components/visualization/ExportModal.vue:112:                <LabeledSwitch v-model="options.withBackground" label="Opaque background" layout="horizontal" />
+-- hit attribute (2)
+web/src/components/gallery/GalleryCardModal.vue:263:   (`[data-control-target]` → `--touch-target`), so on touch the Like measured
+web/src/components/shared/NotFoundCard.vue:114:   `--touch-target` by glass's `[data-control-target]` rule; the line is `1lh`
+-- reads a token in JS (3)
+web/e2e/coarse-pointer.spec.ts:91:                uiScale: root.getPropertyValue("--ui-scale").trim(),
+web/e2e/coarse-pointer.spec.ts:93:                touchTargetToken: root.getPropertyValue("--touch-target").trim(),
+web/src/components/equation/ConvergencePlot.vue:619:    const ground = getComputedStyle(containerRef.value ?? canvas).getPropertyValue("--card").trim();
+-- bleeds by a space rung (4)
+web/src/components/morph/FourierMorphDemo.vue:419:        margin-block: calc(-1 * var(--space-body)) calc(var(--space-body) - 1px);
+web/src/components/ui/SliderControl.vue:236:    margin-top: calc(-1 * var(--space-atom) / 2);
+web/src/components/visualization/EquationPanel.vue:156:        max-width: calc(100% - 1rem - var(--stage-dock-inline, 0px) - var(--space-atom));
+web/src/styles/workspace.css:115:        padding-block: calc(var(--workspace-gutter) - var(--space-body))
+-- sets a pad (1)
+web/src/components/shared/NotFoundCard.vue:88:    --card-pad: var(--space-family);
+-- display 1 (5)
+web/src/components/morph/FourierMorphDemo.vue:278:   (`--type-display-1`, fluid; `--type-body` for the lede). Below them every
+web/src/components/morph/FourierMorphDemo.vue:284:    font-size: var(--type-display-1);
+web/src/components/paper/PaperView.vue:629:        font-size: var(--type-display-1);
+web/src/components/shared/NotFoundCard.vue:94:    font-size: var(--type-display-1);
+web/src/components/visualization/VisualizationView.vue:1174:    font-size: var(--type-display-1);
+-- a button's children by place (1)
+web/src/components/admin/BatchActionBar.vue:116:        <div class="flex min-w-0 flex-1 flex-wrap items-center gap-2 [&>*]:shrink-0">
+
+=== daraksha origin/master 33b37e7 12-14 15:04
+-- root size (2)
+occasion/dress.css:316:    :root[data-occasion="on"] .o-names { font-size: var(--phi-3); }
+occasion/dress.css:374::root[data-occasion="on"] .o-leaf .o-words { color: inherit; font-size: inherit; }
+-- reads a token in JS (1)
+src/shell/SiteDock.vue:100:    const m = parseFloat(el.style.getPropertyValue("--dock-morph-t"));
+-- bleeds by a space rung (1)
+src/pages/PortraitsPage.vue:896:    gap: calc(max(var(--phi-space-n2), 24px) - var(--space-atom, 0.5rem));
+-- direction (25)
+occasion/manuscript.css:220:    direction: rtl;
+src/pages/NamePage.vue:45:        <h1 class="sr-only" :lang="name.lang" dir="rtl">{{ name.ar }}</h1>
+src/pages/ScripturePage.vue:1538:                                    dir="rtl"
+src/pages/ScripturePage.vue:1546:                                <p class="focus-marker" dir="rtl" lang="ar" aria-hidden="true">{{ marker(focusA) }}</p>
+src/pages/ScripturePage.vue:1583:                                        <p v-if="openingTokens && f.i === 0" class="basmala leaf" dir="rtl" lang="ar" data-testid="basmala">
+src/pages/ScripturePage.vue:1592:                                        <p v-if="u[0] === 'page'" class="folio-text page leaf" dir="rtl" lang="ar">
+src/pages/ScripturePage.vue:1605:                                                <div class="row-ar leaf" dir="rtl" lang="ar">
+src/pages/ScripturePage.vue:2055:        direction: rtl;
+src/scripture/Contents.vue:67:                <span class="ar" lang="ar" dir="rtl" :style="{ fontFamily: FACE[state.style] }">{{ SURAH_INDEX[jump.s - 1]!.ar }}</span>
+src/scripture/Contents.vue:72:                <span class="ar" lang="ar" dir="rtl" :style="{ fontFamily: FACE[state.style] }">{{ s.ar }}</span>
+src/scripture/Folio.vue:169:                            <span v-if="next" class="turn-name" :data-on="goNext.name ? '' : undefined" aria-hidden="true"><span><span lang="ar" dir="rtl" data-testid="folio-next-name">{{ next.ar }}</sp
+src/scripture/Folio.vue:173:                        <span class="folio-number" lang="ar" dir="rtl" data-testid="folio-number">{{ folioNumber(p) }}</span>
+src/scripture/Folio.vue:177:                            <span v-if="prev" class="turn-name" :data-on="goPrev.name ? '' : undefined" aria-hidden="true"><span><span lang="ar" dir="rtl" data-testid="folio-prev-name">{{ prev.ar }}</sp
+src/scripture/HeadDock.vue:111:                        <span class="surah-name leaf" dir="rtl" lang="ar" data-testid="surah-name" :style="{ fontFamily: FACE[state.style] }"><span class="ink">{{ name.ar }}</span></span>
+src/scripture/PhraseTray.vue:229:                            <p v-else-if="from === 'en'" class="tray-ar" dir="rtl" lang="ar" data-testid="phrase-translation">
+
+=== gaggle site-r-w6 fde26852 12-21 13:39
+-- SelectTrigger (1)
+dashboard/src/parts/Ledger.vue:186:                    <SelectTrigger class="ledger__sort" aria-label="Order"><SelectValue /></SelectTrigger>
+-- reads a token in JS (4)
+dashboard/scripts/capture/rw13-r1.mjs:156:    const mt = parseFloat(d.style.getPropertyValue("--dock-morph-t"));
+dashboard/scripts/capture/rw13-r1.mjs:157:    const et = parseFloat(getComputedStyle(d).getPropertyValue("--dock-expand-t"));
+dashboard/scripts/capture/rw2e.mjs:214:            const keep = root.style.getPropertyValue("--dock-control-radius");
+dashboard/scripts/capture/rw6-fold.mjs:56:        return { t: Math.round(performance.now()), open: d.classList.contains("expanded"), morph: d.hasAttribute("data-morphing"), mt: d.style.getPropertyValue("--dock-morph-t") || null, w
+-- display 1 (10)
+dashboard/proto/M/App.vue:864:                <template #skeleton><Skeleton :lines="[{ size: 'var(--type-display-1)', width: '62%' }, { size: 'var(--type-subheading)', width: '70%' }, { size: 'var(--type-small)', width: '36%' }]" 
+dashboard/proto/M/style.css:44:    --h1: calc(var(--type-display-1) * 1.05);
+dashboard/proto/M/style.css:143:    font-size: var(--type-display-1);
+dashboard/proto/R/kit/Failed.vue:40:    font-size: var(--type-display-2, var(--type-display-1));
+dashboard/proto/kit/Failed.vue:41:    font-size: var(--type-display-2, var(--type-display-1));
+dashboard/proto/kit/Specimen.vue:662:    font-size: var(--type-display-1);
+dashboard/scripts/test/report/rw4fix2.test.ts:110:        expect(head).toMatch(/@media \(max-width: 1023px\) \{[^@]*?\.r-head__title \{\s*font-size: var\(--type-display-1\);/);
+dashboard/src/report/kit/Failed.vue:43:    font-size: var(--type-display-2, var(--type-display-1));
+dashboard/src/report/page/Head.vue:123:        font-size: var(--type-display-1);
+dashboard/src/report/styles/data.css:368:    font-size: var(--type-display-1);
+-- direction (1)
+dashboard/src/report/data/Strip.vue:178:    direction: rtl;
+-- sortable, timeline, expandable (1)
+dashboard/proto/F3/App.vue:445:                                    <Timeline :segments="segmentsFor(slipAt(r))" :label="`${slipAt(r).head}: stations`" />
+
+=== gaggle tranche-c 3890dbe9 12-21 21:46
+
+=== hassio-config master b99314b1e 12-23 19:01
+-- root size (3)
+tests/frontend/component/core/scale.component.ts:42:    document.documentElement.style.fontSize = "14px";
+tests/frontend/component/core/scale.component.ts:48:    document.documentElement.style.fontSize = "";
+tests/frontend/component/features/glyphs.component.ts:61:            document.documentElement.style.fontSize = rem;
+-- scale lines (9)
+frontend/src/styles/scale.css:24:    --control-h-xs: max(calc(28px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:25:    --control-h-sm: max(calc(36px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:26:    --control-h-md: max(calc(40px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:27:    --control-h-lg: max(calc(44px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:28:    --control-text: calc(var(--type-small) * var(--ui-scale));
+frontend/src/styles/scale.css:31:    --ui-glyph: calc(16px * var(--ui-scale));
+frontend/src/styles/scale.css:32:    --ui-glyph-sm: calc(14px * var(--ui-scale));
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:249:        ".sheet { --control-h-md: 44px; --control-h-lg: 44px; --control-text: 15px;" +
+tests/frontend/unit/tiles/glyph_sizes.test.ts:62:        expect(scale).toMatch(/--ui-glyph: calc\(16px \* var\(--ui-scale\)\);/);
+-- reads a token in JS (2)
+tests/frontend/component/core/render_truth.component.ts:82:        expect(getComputedStyle(inner).getPropertyValue("--type-leading-body").trim()).not.toBe("");
+tests/frontend/e2e/witness/r12/u7_reads.ts:160:        const pad = Number.parseFloat(style.getPropertyValue("--card-pad"));
+-- bleeds by a space rung (6)
+frontend/src/tiles/css/plants.css:87:    margin-inline: calc(-1 * var(--space-body));
+frontend/src/tiles/css/plate.css:255:    margin-block-end: calc(var(--space-family) - var(--space-body));
+frontend/src/tiles/css/room.css:334:        calc(var(--focus-ring-width) + 2px - var(--space-family))
+frontend/src/tiles/css/rooms.css:303:    inset-block-start: calc(0px - var(--space-atom));
+frontend/src/tiles/css/sheet.css:92:    margin-inline: calc(0px - var(--space-family));
+frontend/src/tiles/css/sheet.css:93:    margin-block-end: calc(0px - var(--space-family));
+-- sets a pad (9)
+frontend/src/styles/scale.css:43:    --space-atom: 8px;
+frontend/src/styles/scale.css:44:    --space-body: 12px;
+frontend/src/styles/scale.css:45:    --space-family: 20px;
+frontend/src/styles/scale.css:77:        --space-family: 12px;
+frontend/src/styles/scale.css:78:        --space-body: 8px;
+frontend/src/styles/scale.css:79:        --space-atom: 4px;
+frontend/src/tiles/css/plate.css:19:    --card-pad: var(--space-family);
+tests/frontend/unit/r13/library_parts.test.ts:94:            /--radius-card: var\(--radius-3xl\);\n {4}--card-pad: var\(--space-family\);/
+tests/frontend/unit/thermo/target.test.ts:334:        const gaps = [...SCALE.matchAll(/--space-body: (\d+)px;/g)].map((m) => Number(m[1]));
+-- display 1 (1)
+frontend/src/styles/scale.css:117:    --type-display-1: clamp(25.888px, 19.2px + 1.6vw, 41.888px);
+-- direction (1)
+frontend/src/features/glass-meter/GlassMeter.ts:103:                        class: "fill-[var(--meter-ink,var(--l-color-primary))] [transform-box:fill-box] ltr:origin-left rtl:origin-right"
+
+=== hassio-config apx/core-w1b 2de4f020e 12-22 02:12
+-- root size (3)
+tests/frontend/component/core/scale.component.ts:42:    document.documentElement.style.fontSize = "14px";
+tests/frontend/component/core/scale.component.ts:48:    document.documentElement.style.fontSize = "";
+tests/frontend/component/features/glyphs.component.ts:61:            document.documentElement.style.fontSize = rem;
+-- scale lines (9)
+frontend/src/styles/scale.css:24:    --control-h-xs: max(calc(28px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:25:    --control-h-sm: max(calc(36px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:26:    --control-h-md: max(calc(40px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:27:    --control-h-lg: max(calc(44px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:28:    --control-text: calc(var(--type-small) * var(--ui-scale));
+frontend/src/styles/scale.css:31:    --ui-glyph: calc(16px * var(--ui-scale));
+frontend/src/styles/scale.css:32:    --ui-glyph-sm: calc(14px * var(--ui-scale));
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:249:        ".sheet { --control-h-md: 44px; --control-h-lg: 44px; --control-text: 15px;" +
+tests/frontend/unit/tiles/glyph_sizes.test.ts:62:        expect(scale).toMatch(/--ui-glyph: calc\(16px \* var\(--ui-scale\)\);/);
+-- reads a token in JS (2)
+tests/frontend/component/core/render_truth.component.ts:82:        expect(getComputedStyle(inner).getPropertyValue("--type-leading-body").trim()).not.toBe("");
+tests/frontend/e2e/witness/r12/u7_reads.ts:160:        const pad = Number.parseFloat(style.getPropertyValue("--card-pad"));
+-- bleeds by a space rung (6)
+frontend/src/tiles/css/plants.css:87:    margin-inline: calc(-1 * var(--space-body));
+frontend/src/tiles/css/plate.css:255:    margin-block-end: calc(var(--space-family) - var(--space-body));
+frontend/src/tiles/css/room.css:339:        calc(var(--focus-ring-width) + 2px - var(--space-family))
+frontend/src/tiles/css/rooms.css:309:    inset-block-start: calc(0px - var(--space-atom));
+frontend/src/tiles/css/sheet.css:79:    margin-inline: calc(0px - var(--space-family));
+frontend/src/tiles/css/sheet.css:80:    margin-block-end: calc(0px - var(--space-family));
+-- sets a pad (9)
+frontend/src/styles/scale.css:43:    --space-atom: 8px;
+frontend/src/styles/scale.css:44:    --space-body: 12px;
+frontend/src/styles/scale.css:45:    --space-family: 20px;
+frontend/src/styles/scale.css:77:        --space-family: 12px;
+frontend/src/styles/scale.css:78:        --space-body: 8px;
+frontend/src/styles/scale.css:79:        --space-atom: 4px;
+frontend/src/tiles/css/plate.css:19:    --card-pad: var(--space-family);
+tests/frontend/unit/r13/library_parts.test.ts:94:            /--radius-card: var\(--radius-3xl\);\n {4}--card-pad: var\(--space-family\);/
+tests/frontend/unit/thermo/target.test.ts:334:        const gaps = [...SCALE.matchAll(/--space-body: (\d+)px;/g)].map((m) => Number(m[1]));
+-- display 1 (1)
+frontend/src/styles/scale.css:117:    --type-display-1: clamp(25.888px, 19.2px + 1.6vw, 41.888px);
+-- direction (1)
+frontend/src/features/glass-meter/GlassMeter.ts:103:                        class: "fill-[var(--meter-ink,var(--l-color-primary))] [transform-box:fill-box] ltr:origin-left rtl:origin-right"
+
+=== hassio-config apx/home-w7 2717108ff 12-23 22:39
+-- root size (3)
+tests/frontend/component/core/scale.component.ts:42:    document.documentElement.style.fontSize = "14px";
+tests/frontend/component/core/scale.component.ts:48:    document.documentElement.style.fontSize = "";
+tests/frontend/component/features/glyphs.component.ts:61:            document.documentElement.style.fontSize = rem;
+-- scale lines (9)
+frontend/src/styles/scale.css:24:    --control-h-xs: max(calc(28px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:25:    --control-h-sm: max(calc(36px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:26:    --control-h-md: max(calc(40px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:27:    --control-h-lg: max(calc(44px * var(--ui-scale)), var(--control-floor));
+frontend/src/styles/scale.css:28:    --control-text: calc(var(--type-small) * var(--ui-scale));
+frontend/src/styles/scale.css:31:    --ui-glyph: calc(16px * var(--ui-scale));
+frontend/src/styles/scale.css:32:    --ui-glyph-sm: calc(14px * var(--ui-scale));
+tests/frontend/e2e/witness/r11/u7/rails_probe.ts:249:        ".sheet { --control-h-md: 44px; --control-h-lg: 44px; --control-text: 15px;" +
+tests/frontend/unit/tiles/glyph_sizes.test.ts:62:        expect(scale).toMatch(/--ui-glyph: calc\(16px \* var\(--ui-scale\)\);/);
+-- reads a token in JS (2)
+tests/frontend/component/core/render_truth.component.ts:82:        expect(getComputedStyle(inner).getPropertyValue("--type-leading-body").trim()).not.toBe("");
+tests/frontend/e2e/witness/r12/u7_reads.ts:160:        const pad = Number.parseFloat(style.getPropertyValue("--card-pad"));
+-- bleeds by a space rung (6)
+frontend/src/tiles/css/plants.css:87:    margin-inline: calc(-1 * var(--space-body));
+frontend/src/tiles/css/plate.css:255:    margin-block-end: calc(var(--space-family) - var(--space-body));
+frontend/src/tiles/css/room.css:334:        calc(var(--focus-ring-width) + 2px - var(--space-family))
+frontend/src/tiles/css/rooms.css:303:    inset-block-start: calc(0px - var(--space-atom));
+frontend/src/tiles/css/sheet.css:92:    margin-inline: calc(0px - var(--space-family));
+frontend/src/tiles/css/sheet.css:93:    margin-block-end: calc(0px - var(--space-family));
+-- sets a pad (9)
+frontend/src/styles/scale.css:43:    --space-atom: 8px;
+frontend/src/styles/scale.css:44:    --space-body: 12px;
+frontend/src/styles/scale.css:45:    --space-family: 20px;
+frontend/src/styles/scale.css:77:        --space-family: 12px;
+frontend/src/styles/scale.css:78:        --space-body: 8px;
+frontend/src/styles/scale.css:79:        --space-atom: 4px;
+frontend/src/tiles/css/plate.css:19:    --card-pad: var(--space-family);
+tests/frontend/unit/r13/library_parts.test.ts:94:            /--radius-card: var\(--radius-3xl\);\n {4}--card-pad: var\(--space-family\);/
+tests/frontend/unit/thermo/target.test.ts:334:        const gaps = [...SCALE.matchAll(/--space-body: (\d+)px;/g)].map((m) => Number(m[1]));
+-- display 1 (1)
+frontend/src/styles/scale.css:117:    --type-display-1: clamp(25.888px, 19.2px + 1.6vw, 41.888px);
+-- direction (1)
+frontend/src/features/glass-meter/GlassMeter.ts:103:                        class: "fill-[var(--meter-ink,var(--l-color-primary))] [transform-box:fill-box] ltr:origin-left rtl:origin-right"
+
+=== slides npig 3cec2cb 11-09 13:04
+
+=== wedding refine 4ca0f81 12-23 18:02
+-- scale lines (1)
+src/styles.css:2545:    --ui-scale: 1;
+-- reads a token in JS (1)
+design/tools/capsule-rc5.mjs:113:                expandT: r ? getComputedStyle(r).getPropertyValue("--dock-expand-t").trim() : null,
+-- sets a pad (2)
+admin/parts/MessageCard.vue:216:    --card-pad: clamp(1rem, 2.6vw, 1.375rem);
+admin/parts/ReplyCard.vue:105:    --card-pad: clamp(1.125rem, 2.6vw, 1.5rem);
+-- direction (12)
+design/mock/index.html:155:            <h1 class="sr-only"><span lang="ur" dir="rtl">درخشاں</span> and <span lang="hi" dir="ltr">माइक</span></h1>
+scripts/check-public.mjs:280:if (!/<span lang="ur" dir="rtl">درخشاں<\/span>/.test(html)) fail("index.html: her name without lang/dir");
+src/newspaper/paper.css:138:.tp-sheet .t-arabic { font-family: "Paper Amiri", serif; direction: rtl; text-align: center; text-wrap: balance; }
+src/newspaper/paper.css:163:.tp-sheet .t-dish .t-ar { font-family: "Paper Ruqaa", serif; direction: rtl; color: var(--tp-plum); white-space: nowrap; }
+src/newspaper/paper.ts:64:        .replace(RUN_AR, (m) => (ar ? `<bdi lang="ar" dir="rtl" class="t-arw">${m}</bdi>` : `<bdi lang="ur" dir="rtl" class="t-ur">${m}</bdi>`))
+src/newspaper/paper.ts:135:        .map((s) => `<p class="t-course">${html(s.head)}</p>` + s.dishes.map((d) => `<div class="t-dish"><span class="t-en">${html(d.name)}</span><span class="t-ar${d.lang === "ur" ? " t-ur" : ""}" lang=
+src/newspaper/paper.ts:158:  <div class="t-ear">${html(earR![0]!)}<span class="t-ar" lang="ar" dir="rtl">${esc(earR![1]!)}</span></div>
+src/pages/Menu.vue:170:                                dir="rtl"
+src/pages/Menu.vue:202:                                        dir="rtl"
+src/pages/Menu.vue:220:                            <b>Halal</b> (<span class="menu-word-ar" lang="ar" dir="rtl">{{ WORD.halal }}</span>, “permitted”). Food a Muslim may eat. For meat it
+src/pages/Menu.vue:251:                <span class="menu-note-ar" :lang="lang(shown.ar)" dir="rtl">{{ shown.ar }}</span>
+src/parts/Card.vue:78:                Written as <span lang="ur" dir="rtl">{{ EVENT.her.ur }}</span> and <span lang="hi" dir="ltr">{{ EVENT.him.hi }}</span>.
+
+=== wedding notes-1223 7b61aea 12-23 23:02
+-- scale lines (1)
+src/styles.css:2598:    --ui-scale: 1;
+-- reads a token in JS (1)
+design/tools/capsule-rc5.mjs:113:                expandT: r ? getComputedStyle(r).getPropertyValue("--dock-expand-t").trim() : null,
+-- sets a pad (2)
+admin/parts/MessageCard.vue:216:    --card-pad: clamp(1rem, 2.6vw, 1.375rem);
+admin/parts/ReplyCard.vue:105:    --card-pad: clamp(1.125rem, 2.6vw, 1.5rem);
+-- direction (12)
+design/mock/index.html:155:            <h1 class="sr-only"><span lang="ur" dir="rtl">درخشاں</span> and <span lang="hi" dir="ltr">माइक</span></h1>
+scripts/check-public.mjs:280:if (!/<span lang="ur" dir="rtl">درخشاں<\/span>/.test(html)) fail("index.html: her name without lang/dir");
+src/newspaper/paper.css:141:.tp-sheet .t-arabic { font-family: "Paper Amiri", serif; direction: rtl; text-align: center; text-wrap: balance; }
+src/newspaper/paper.css:166:.tp-sheet .t-dish .t-ar { font-family: "Paper Ruqaa", serif; direction: rtl; color: var(--tp-plum); white-space: nowrap; }
+src/newspaper/paper.ts:64:        .replace(RUN_AR, (m) => (ar ? `<bdi lang="ar" dir="rtl" class="t-arw">${m}</bdi>` : `<bdi lang="ur" dir="rtl" class="t-ur">${m}</bdi>`))
+src/newspaper/paper.ts:135:        .map((s) => `<p class="t-course">${html(s.head)}</p>` + s.dishes.map((d) => `<div class="t-dish"><span class="t-en">${html(d.name)}</span><span class="t-ar${d.lang === "ur" ? " t-ur" : ""}" lang=
+src/newspaper/paper.ts:158:  <div class="t-ear">${html(earR![0]!)}<span class="t-ar" lang="ar" dir="rtl">${esc(earR![1]!)}</span></div>
+src/pages/Menu.vue:173:                                dir="rtl"
+src/pages/Menu.vue:205:                                        dir="rtl"
+src/pages/Menu.vue:223:                            <b>Halal</b> (<span class="menu-word-ar" lang="ar" dir="rtl">{{ WORD.halal }}</span>, “permitted”). Food a Muslim may eat. For meat it
+src/pages/Menu.vue:254:                <span class="menu-note-ar" :lang="lang(shown.ar)" dir="rtl">{{ shown.ar }}</span>
+src/parts/Card.vue:78:                Written as <span lang="ur" dir="rtl">{{ EVENT.her.ur }}</span> and <span lang="hi" dir="ltr">{{ EVENT.him.hi }}</span>.
+
+=== speedtest glass-10.1 4af04ba0 11-15 17:17
+-- root size (3)
+tests/utils/utils.test.ts:23:        originalFontSize = document.documentElement.style.fontSize;
+tests/utils/utils.test.ts:24:        document.documentElement.style.fontSize = "16px";
+tests/utils/utils.test.ts:28:        document.documentElement.style.fontSize = originalFontSize;
+-- scale lines (9)
+audit/w22-2-witness-probe.mjs:79:                uiScale: read("--ui-scale") || "(unset→1)",
+src/components/Dock.vue:481:   library threads on TOP of the global `--ui-scale` comfort axis
+src/components/Dock.vue:482:   (`--dock-scale = --ui-scale × --dock-local-scale`, glass-ui/tokens.css):
+src/components/Dock.vue:496:   because it moves `--ui-scale` at `:root` (where the calc lives), not
+src/components/Dock.vue:516:   re-homed scalar re-evaluates to `--ui-scale × --dock-mobile-scale`
+src/components/Dock.vue:545:   - coarse pointer — `--ui-scale (1.5) × --dock-mobile-scale (1.1)` = 1.65
+src/components/Dock.vue:558:       WHY: at 1.1 the coarse-pointer effective scale was `--ui-scale (1.5)
+src/components/Dock.vue:576:    --dock-scale: calc(var(--ui-scale, 1) * var(--dock-local-scale, 1));
+src/components/Dock.vue:589:   to `--ui-scale × --dock-mobile-scale`. `--dock-control-floor` is pinned to the
+-- SelectTrigger (5)
+src/components/dashboard/ResultsFilters.vue:59:                    <SelectTrigger class="mt-0.5">
+src/components/dashboard/ResultsFilters.vue:115:                    <SelectTrigger class="mt-0.5">
+src/components/dashboard/SubnetAddDialog.vue:44:                            <SelectTrigger><SelectValue placeholder="Select type" /></SelectTrigger>
+src/components/dashboard/SubnetAddDialog.vue:57:                            <SelectTrigger><SelectValue /></SelectTrigger>
+src/components/survey/SurveyField.vue:65:                <SelectTrigger :id="field.id">
+-- reads a token in JS (4)
+scripts/dial-cls-dock-probe.mjs:35:            dockH: cs.getPropertyValue("--dock-h").trim(),
+scripts/dial-cls-dock-probe.mjs:36:            dockLayerH: cs.getPropertyValue("--dock-layer-height").trim(),
+scripts/dial-cls-dock-probe.mjs:37:            cardEdge: cs.getPropertyValue("--card-edge-inset").trim(),
+scripts/dial-cls-geometry.mjs:42:        dockFooter: cs.getPropertyValue("--dock-footer-space").trim(),
+-- sortable, timeline, expandable (6)
+src/features/speedtest/ui/PhaseTimeline.vue:2:    <!-- The glass-ui `<Timeline>` rail at the chassis floor. The prior
+src/features/speedtest/ui/PhaseTimeline.vue:36:            <Timeline
+src/views/ChartsView.vue:5:         `<ExpandableContainer>` so the chart grows to fill the route's
+src/views/ChartsView.vue:49:                <ExpandableContainer class="flex-1 min-h-0">
+src/views/ChartsView.vue:83:                <ExpandableContainer button-position="left" class="flex-1 min-h-0">
+src/views/MapView.vue:8:    <ExpandableContainer button-position="left" class="h-full">
+
+=== parkway npig/v3 cc8e18a 11-06 15:35
+-- SelectTrigger (1)
+src/components/board/PlacesPane.vue:133:                    <SelectTrigger class="places__sort" aria-label="Order the list">
+-- bleeds by a space rung (1)
+src/components/board/InsightPane.vue:310:    margin: 0 calc(-1 * var(--space-body, 0.75rem));

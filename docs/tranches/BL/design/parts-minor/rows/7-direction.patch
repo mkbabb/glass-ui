@@ -1,0 +1,1184 @@
+diff --git a/src/components/accordion/Accordion.vue b/src/components/accordion/Accordion.vue
+index 0e52794..2bf90c5 100644
+--- a/src/components/accordion/Accordion.vue
++++ b/src/components/accordion/Accordion.vue
+@@ -1,7 +1,9 @@
+ <script setup lang="ts" generic="TMode extends SelectionMode">
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import { AccordionRoot as RekaAccordionRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
++import type { Direction } from "../_shared/primitive";
+ import type { SelectionMode } from "../_shared/selection";
+ 
+ export type AccordionValue<TMode extends SelectionMode = SelectionMode> =
+@@ -36,6 +38,9 @@ const emit = defineEmits<AccordionEmits<TMode>>();
+ defineSlots<{ default?: (props: AccordionSlotProps<TMode>) => unknown }>();
+ 
+ const attrs = useAttrs();
++const direction = useDirection();
++// A `dir` the site passes wins over the page's.
++const passedDir = computed(() => attrs.dir as Direction | undefined);
+ const forwardedAttrs = computed(() => {
+     const {
+         as: _as,
+@@ -47,7 +52,9 @@ const forwardedAttrs = computed(() => {
+         "unmount-on-hide": _unmountOnHideKebab,
+         ...forwarded
+     } = attrs;
+-    return forwarded;
++    // Reka's root takes `dir` as a prop and writes no attribute, so it is written here (`^`
++    // is Vue's mark for an attribute).
++    return { ...forwarded, "^dir": passedDir.value };
+ });
+ 
+ function inputValue(value: unknown, name: "modelValue" | "defaultValue") {
+@@ -94,6 +101,7 @@ function updateModelValue(value: unknown): void {
+         data-slot="accordion"
+         data-disclosure="accordion"
+         orientation="vertical"
++        :dir="passedDir ?? direction"
+         :type="type"
+         :model-value="inputValue(modelValue, 'modelValue')"
+         :default-value="inputValue(defaultValue, 'defaultValue')"
+diff --git a/src/components/card/scroll.css b/src/components/card/scroll.css
+index b08150f..f04a409 100644
+--- a/src/components/card/scroll.css
++++ b/src/components/card/scroll.css
+@@ -97,6 +97,10 @@
+         transform-origin: 0 50%;
+     }
+ 
++    .card-header--shrink > [data-slot="card-title"]:dir(rtl) {
++        transform-origin: 100% 50%;
++    }
++
+     .card-header--shrink[data-condensed="true"] {
+         padding-block-start: var(--card-gap);
+     }
+diff --git a/src/components/carousel/CarouselPager.vue b/src/components/carousel/CarouselPager.vue
+index 9142a33..7bcf821 100644
+--- a/src/components/carousel/CarouselPager.vue
++++ b/src/components/carousel/CarouselPager.vue
+@@ -54,7 +54,11 @@ const NextIcon = computed(() =>
+             data-slot="carousel-pager-prev"
+             @click="deck.prev()"
+         >
+-            <component :is="PrevIcon" class="size-4" aria-hidden="true" />
++            <component
++                :is="PrevIcon"
++                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
++                aria-hidden="true"
++            />
+         </Button>
+ 
+         <!-- The counter announces. It shares the rail's glass pill chassis and adds
+@@ -79,7 +83,11 @@ const NextIcon = computed(() =>
+             data-slot="carousel-pager-next"
+             @click="deck.next()"
+         >
+-            <component :is="NextIcon" class="size-4" aria-hidden="true" />
++            <component
++                :is="NextIcon"
++                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
++                aria-hidden="true"
++            />
+         </Button>
+     </div>
+ </template>
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 0f55c70..a1a5c40 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -19,8 +19,8 @@
+         display: flex;
+         gap: var(--carousel-gutter);
+         overflow: auto;
+-        overscroll-behavior-x: contain;
+-        scroll-snap-type: x mandatory;
++        overscroll-behavior-inline: contain;
++        scroll-snap-type: inline mandatory;
+         scrollbar-width: none;
+     }
+     .carousel-strip::-webkit-scrollbar {
+@@ -28,9 +28,9 @@
+     }
+     .carousel-strip[data-orientation="vertical"] {
+         flex-direction: column;
+-        overscroll-behavior-x: auto;
+-        overscroll-behavior-y: contain;
+-        scroll-snap-type: y mandatory;
++        overscroll-behavior: auto;
++        overscroll-behavior-block: contain;
++        scroll-snap-type: block mandatory;
+     }
+ 
+     .carousel-item {
+diff --git a/src/components/command/Command.vue b/src/components/command/Command.vue
+index 606e89f..69d3ebc 100644
+--- a/src/components/command/Command.vue
++++ b/src/components/command/Command.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { computed, useAttrs } from "vue";
+ import { ComboboxRoot as RekaComboboxRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import type { ComboboxValue } from "../_shared/selection";
+ import { isSelectionValue } from "../_shared/selection";
+@@ -39,6 +40,7 @@ const props = withDefaults(defineProps<CommandProps>(), {
+     surface: "glass",
+ });
+ const emit = defineEmits<CommandEmits>();
++const direction = useDirection();
+ const attrs = useAttrs();
+ 
+ /* A host that passes `ignore-filter` filters for itself; otherwise the palette filters
+@@ -94,6 +96,7 @@ function updateModelValue(value: unknown): void {
+        The host owns the material now; a standalone `<Command>` composes a rung
+        itself (`class="glass-floating"`), which is one word and one owner. -->
+     <RekaComboboxRoot
++        :dir="direction"
+         v-bind="rootProps"
+         data-slot="command"
+         :data-surface="props.surface"
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index c6328b2..b3d6d2f 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -138,7 +138,7 @@ const showActions = computed(
+                     // focus-ring under the full four-state contract. The press
+                     // springs on the same register every band atom uses.
+                     'group w-full py-2',
+-                    'tap-squish transition-control text-left focus-ring',
++                    'tap-squish transition-control text-start focus-ring',
+                 )
+             "
+             :aria-expanded="open"
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 600dbbe..419012b 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -331,7 +331,7 @@
+ 
+     .data-table [data-align="right"] {
+         justify-content: flex-end;
+-        text-align: right;
++        text-align: end;
+     }
+ 
+     .data-table-row-interactive {
+diff --git a/src/components/deck/composables/useDeckKeyboard.ts b/src/components/deck/composables/useDeckKeyboard.ts
+index c5e8c37..bd65ba7 100644
+--- a/src/components/deck/composables/useDeckKeyboard.ts
++++ b/src/components/deck/composables/useDeckKeyboard.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import {
+     onBeforeUnmount,
+     onMounted,
+@@ -67,8 +68,10 @@ export function handleDeckKey(
+     if (isControl(e.target)) return false;
+ 
+     const vertical = (toValue(opts.axis) ?? "horizontal") === "vertical";
+-    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+-    const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
++    const heard = e.currentTarget instanceof Element ? e.currentTarget : e.target;
++    const rtl = heard instanceof Element && isRtl(heard);
++    const nextKey = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prevKey = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+ 
+     switch (e.key) {
+         case nextKey:
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index 10af755..2dea5b2 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -1,5 +1,6 @@
+ import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
+ import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
++import { useDirection } from "../../../composables/dom/useDirection";
+ import type { DeckCore } from "./useDeck";
+ 
+ /* useDeckSnap — the substrate's INERTIAL TRAVEL arm, on the platform's own snap.
+@@ -70,6 +71,17 @@ interface SnapChangeEvent extends Event {
+ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     const { strip, deck } = options;
+     const feedContinuous = options.continuous !== false;
++    /** Where the strip scrolls from the right, `scrollLeft` runs from 0 down and a member's
++        start is its right edge. Every offset below is the distance from the strip's own
++        start, so the rest of this arm reads one axis in both directions. */
++    const direction = useDirection(() => strip.value);
++    const rtl = (): boolean => direction.value === "rtl" && deck.axis.value !== "vertical";
++    const lead = (el: HTMLElement): number =>
++        deck.axis.value === "vertical"
++            ? el.offsetTop
++            : rtl()
++              ? -(el.offsetLeft + el.offsetWidth)
++              : el.offsetLeft;
+ 
+     /** The member pitch along the axis, in px, for the continuous channel only. */
+     let extent = 0;
+@@ -157,9 +169,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const vertical = deck.axis.value === "vertical";
+         const second = kids[1];
+         if (second) {
+-            extent = vertical
+-                ? second.offsetTop - first.offsetTop
+-                : second.offsetLeft - first.offsetLeft;
++            extent = lead(second) - lead(first);
+         }
+         if (!extent) {
+             const box = first.getBoundingClientRect();
+@@ -170,7 +180,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     function offset(): number {
+         const el = strip.value;
+         if (!el) return 0;
+-        return deck.axis.value === "vertical" ? el.scrollTop : el.scrollLeft;
++        if (deck.axis.value === "vertical") return el.scrollTop;
++        return rtl() ? -el.scrollLeft : el.scrollLeft;
+     }
+ 
+     /** The offset that seats member `index` at the strip's start, from the members'
+@@ -182,9 +193,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const kid = kids[index];
+         if (!el || !first || !kid) return 0;
+         const vertical = deck.axis.value === "vertical";
+-        const to = vertical ? kid.offsetTop - first.offsetTop : kid.offsetLeft - first.offsetLeft;
+         const max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+-        return Math.min(to, max);
++        return Math.min(lead(kid) - lead(first), max);
+     }
+ 
+     /** The member whose snap position the strip rests on; where the strip's end
+@@ -415,7 +425,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         programmatic += 1;
+         moving.value = true;
+         el.scrollTo(
+-            deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
++            deck.axis.value === "vertical" ? { top: to, behavior } : { left: rtl() ? -to : to, behavior },
+         );
+         // Release the hold once, on the platform's `scrollend` or on the floor for an
+         // engine that never fires one, whichever comes first. A second release would drop
+@@ -451,6 +461,11 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         () => deck.index.value,
+         (i) => i !== heading && scrollTo(i),
+     );
++    // The strip turned: the same member, from the other side.
++    watch(direction, () => {
++        measure();
++        scrollTo(deck.index.value, "instant");
++    });
+     watch(() => deck.total.value, () => {
+         measure();
+         observe();
+diff --git a/src/components/deck/composables/useDeckSwipe.ts b/src/components/deck/composables/useDeckSwipe.ts
+index 39f051a..18ad5b3 100644
+--- a/src/components/deck/composables/useDeckSwipe.ts
++++ b/src/components/deck/composables/useDeckSwipe.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import { onBeforeUnmount, onMounted, toValue, type Ref } from "vue";
+ import type { DeckMoves } from "./useDeckKeyboard";
+ import type { DeckAxis } from "../types";
+@@ -53,7 +54,8 @@ export function useDeckSwipe(
+         const across = vertical ? dx : dy;
+         if (Math.abs(along) < threshold) return;
+         if (Math.abs(along) <= Math.abs(across)) return; // axis dominance
+-        if (along < 0) deck.next();
++        const forward = vertical || !isRtl(host.value) ? along < 0 : along > 0;
++        if (forward) deck.next();
+         else deck.prev();
+     }
+ 
+diff --git a/src/components/deck/composables/useEdgeZones.ts b/src/components/deck/composables/useEdgeZones.ts
+index 2326b17..a957d53 100644
+--- a/src/components/deck/composables/useEdgeZones.ts
++++ b/src/components/deck/composables/useEdgeZones.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import { onBeforeUnmount, onMounted, ref, type Ref } from "vue";
+ 
+ /* useEdgeZones — arm the stage's edge affordances for a FINE pointer only.
+@@ -47,7 +48,7 @@ export function useEdgeZones(
+         const box = el.getBoundingClientRect();
+         const width = Math.max(1, Math.min(box.width * band, box.width / 2));
+         const zone = Math.max(width, Math.min(minBand, box.width / 2));
+-        const x = e.clientX - box.left;
++        const x = isRtl(el) ? box.right - e.clientX : e.clientX - box.left;
+         atStart.value = x >= 0 && x <= zone;
+         atEnd.value = x >= box.width - zone && x <= box.width;
+     }
+diff --git a/src/components/deck/styles/stage.css b/src/components/deck/styles/stage.css
+index fb6b449..ef9eaa3 100644
+--- a/src/components/deck/styles/stage.css
++++ b/src/components/deck/styles/stage.css
+@@ -102,12 +102,12 @@
+         display: flex;
+         overflow: auto;
+         overscroll-behavior: contain;
+-        scroll-snap-type: x mandatory;
++        scroll-snap-type: inline mandatory;
+         scrollbar-width: none;
+     }
+     .deck-stage[data-register="snap"][data-axis="vertical"] .deck-strip {
+         flex-direction: column;
+-        scroll-snap-type: y mandatory;
++        scroll-snap-type: block mandatory;
+     }
+     .deck-stage[data-register="snap"] .deck-strip::-webkit-scrollbar {
+         display: none;
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 7f29e3c..5a115bd 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -91,8 +91,9 @@
+         pointer-events: none;
+         transform-style: preserve-3d;
+         /* ONE composite transform on the spring clock. */
+-        transform: translate3d(var(--turn-x, 0), 0, 0) scale(var(--turn-s, 1))
+-            rotateY(var(--turn-r, 0deg));
++        --_turn-sign: 1;
++        transform: translate3d(calc(var(--turn-x, 0px) * var(--_turn-sign)), 0, 0)
++            scale(var(--turn-s, 1)) rotateY(calc(var(--turn-r, 0deg) * var(--_turn-sign)));
+         transform-origin: var(--turn-origin, 0% 50%);
+         transition:
+             opacity var(--turn-fade) var(--ease-standard),
+@@ -101,6 +102,12 @@
+         will-change: opacity, transform;
+     }
+ 
++    /* A page read from the right turns the other way, about its right edge. */
++    .deck-stage[data-register="turn"] .deck-slide:dir(rtl) {
++        --_turn-sign: -1;
++        transform-origin: var(--turn-origin, 100% 50%);
++    }
++
+     /* PREV — pushed off the leading edge, dipped under. */
+     .deck-stage[data-register="turn"] .deck-slide[data-state="prev"] {
+         --turn-x: calc(var(--turn-travel) * -1);
+diff --git a/src/components/menu/ContextMenu.vue b/src/components/menu/ContextMenu.vue
+index fe893ae..4e6c526 100644
+--- a/src/components/menu/ContextMenu.vue
++++ b/src/components/menu/ContextMenu.vue
+@@ -18,6 +18,7 @@ export interface ContextMenuEmits {
+ 
+ <script setup lang="ts">
+ import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { provideMenuFamily } from "./context";
+ import { CONTEXT_MENU_FAMILY } from "./family-context";
+ 
+@@ -29,6 +30,7 @@ withDefaults(defineProps<ContextMenuProps>(), {
+ });
+ const emit = defineEmits<ContextMenuEmits>();
+ defineSlots<{ default?: () => unknown }>();
++const direction = useDirection();
+ 
+ /* A region-anchored menu: it opens from a right click, a long press or the keyboard
+    context key on the `DropdownMenuTrigger` region, never from caller-owned open state.
+@@ -41,7 +43,7 @@ provideMenuFamily(CONTEXT_MENU_FAMILY);
+     <RekaContextMenuRoot
+         data-slot="menu"
+         data-menu-trigger="context"
+-        :dir="dir"
++        :dir="dir ?? direction"
+         :modal="modal"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/menu/DropdownMenu.vue b/src/components/menu/DropdownMenu.vue
+index 1f4abef..1c0999b 100644
+--- a/src/components/menu/DropdownMenu.vue
++++ b/src/components/menu/DropdownMenu.vue
+@@ -22,6 +22,7 @@ export interface DropdownMenuEmits {
+ 
+ <script setup lang="ts">
+ import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { provideMenuFamily } from "./context";
+ import { CLICK_MENU_FAMILY } from "./family-click";
+ 
+@@ -41,6 +42,7 @@ withDefaults(defineProps<DropdownMenuProps>(), {
+ });
+ const emit = defineEmits<DropdownMenuEmits>();
+ defineSlots<{ default?: () => unknown }>();
++const direction = useDirection();
+ 
+ /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
+    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
+@@ -53,7 +55,7 @@ provideMenuFamily(CLICK_MENU_FAMILY);
+         data-menu-trigger="click"
+         :open="open"
+         :default-open="defaultOpen ?? false"
+-        :dir="dir"
++        :dir="dir ?? direction"
+         :modal="modal"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index d2cad5c..621a700 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import type { FunctionalComponent, HTMLAttributes } from "vue";
+ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
++import { isRtl } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+@@ -375,8 +376,9 @@ function isEditable(target: EventTarget | null): boolean {
+ function onKeydown(e: KeyboardEvent): void {
+     if (isEditable(e.target)) return;
+     const from = activeIndex.value;
+-    const nextKey = vertical.value ? "ArrowDown" : "ArrowRight";
+-    const prevKey = vertical.value ? "ArrowUp" : "ArrowLeft";
++    const rtl = isRtl(rootEl.value);
++    const nextKey = vertical.value ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prevKey = vertical.value ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+     let handled = true;
+     switch (e.key) {
+         case nextKey:
+diff --git a/src/components/pager-dots/worm.ts b/src/components/pager-dots/worm.ts
+index 9b6e0d3..9fcc648 100644
+--- a/src/components/pager-dots/worm.ts
++++ b/src/components/pager-dots/worm.ts
+@@ -27,6 +27,7 @@ import {
+     type LeadTrailEdges,
+ } from "../../composables/motion/morph/useLeadTrail";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { useResizeObserver } from "../../composables/dom/useResizeObserver";
+ 
+ /** Fallback pip diameter (px) when the rail has not laid out yet. */
+@@ -75,7 +76,7 @@ export interface UsePagerWormRefs {
+ interface RailGeometry {
+     /** The on-axis centre of the FIRST shown cell, relative to the worm layer. */
+     origin: number;
+-    /** The distance between adjacent cell centres. */
++    /** From one cell's centre to the next one's: negative where the row runs from the right. */
+     pitch: number;
+     /** The pip diameter — the worm body's D. */
+     dot: number;
+@@ -124,8 +125,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+ 
+         geometry.origin = centreOf(first);
+ 
+-        const second = list.length > 1 ? bedDotEls.get(list[1]!) : undefined;
+-        if (second) geometry.pitch = centreOf(second) - geometry.origin;
++        // Over the whole row: `offsetLeft` rounds, and one cell's rounding taken `n` times
++        // set the worm off its dot.
++        const last = list.length > 1 ? bedDotEls.get(list[list.length - 1]!) : undefined;
++        if (last) geometry.pitch = (centreOf(last) - geometry.origin) / (list.length - 1);
+         if (!geometry.pitch) geometry.pitch = DEFAULT_PITCH_PX;
+ 
+         // The pip diameter is measured in px off a worm body's own box, which
+@@ -173,7 +176,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+     /** The live elongation ceiling — the band, off the hop actually in flight. */
+     let span = 0;
+     function ceil(): number {
+-        return elongationCeil(span, geometry.pitch);
++        return elongationCeil(span, Math.abs(geometry.pitch));
+     }
+ 
+     // ENGAGE-ONLY COMPOSITOR HINT. A permanent `will-change` is a permanent layer
+@@ -201,7 +204,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+         const cA = edges.lo;
+         const cB = edges.hi;
+ 
+-        liquidSquish.squish(geometry.pitch > 0 ? gap / geometry.pitch : 0);
++        liquidSquish.squish(gap / Math.abs(geometry.pitch));
+         layer.style.setProperty("--stretch", liquidSquish.stretch.value.toFixed(4));
+ 
+         bodyA.style.translate = translatePx(cA, vert);
+@@ -261,6 +264,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+             driveActive();
+         });
+     });
++    // A rail that turns keeps its size, so no resize says its cells changed places.
++    watch(useDirection(() => rootEl.value), () => {
++        void nextTick(seatActive);
++    });
+     useResizeObserver(rootEl, () => {
+         void nextTick(seatActive);
+     });
+diff --git a/src/components/radio-group/RadioGroup.vue b/src/components/radio-group/RadioGroup.vue
+index 52a28e0..3392d3b 100644
+--- a/src/components/radio-group/RadioGroup.vue
++++ b/src/components/radio-group/RadioGroup.vue
+@@ -25,6 +25,7 @@ export interface RadioGroupEmits {
+ <script setup lang="ts">
+ import { computed } from "vue";
+ import { RadioGroupRoot, useForwardProps } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { controlStateAttrs } from "../_shared/control";
+ 
+@@ -32,6 +33,7 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
+     orientation: "vertical",
+ });
+ const emit = defineEmits<RadioGroupEmits>();
++const direction = useDirection();
+ 
+ const delegatedProps = computed(() => {
+     const { class: _class, invalid: _invalid, ...delegated } = props;
+@@ -72,6 +74,7 @@ function updateModelValue(value: unknown): void {
+     <RadioGroupRoot
+         data-slot="radio-group"
+         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
++        :dir="props.dir ?? direction"
+         :class="cn('radio-group', props.class)"
+         @update:model-value="updateModelValue"
+     >
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+index 0f0df65..847a232 100644
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -76,7 +76,7 @@ const spectrum = computed(() => (props.stops?.length ? props.stops : DEFAULT_STO
+ // The spectrum is a LINEAR gradient along the fill axis (never an angular conic):
+ // as the pill grows it reveals more of the band — the liquid-volume read of law 12.
+ const spectrumGradient = computed(() => {
+-    const axis = props.orientation === "vertical" ? "to top" : "to right";
++    const axis = props.orientation === "vertical" ? "to top" : "var(--_rim-axis)";
+     const stops = spectrum.value;
+     if (stops.length === 1) {
+         return `linear-gradient(${axis}, ${stops[0]}, ${stops[0]})`;
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+index 473d174..09445c0 100644
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -74,6 +74,15 @@
+         inline-size: var(--scroll-progress-rim-width);
+     }
+ 
++    /* The way the spectrum runs. */
++    .scroll-progress-rim {
++        --_rim-axis: to right;
++    }
++
++    .scroll-progress-rim:dir(rtl) {
++        --_rim-axis: to left;
++    }
++
+     /* What the clip cuts off along the axis: the part past the value, less the lag a
+        running glide draws behind it (below). */
+     .scroll-progress-rim__stroke,
+diff --git a/src/components/select/Select.vue b/src/components/select/Select.vue
+index b602ea7..e067334 100644
+--- a/src/components/select/Select.vue
++++ b/src/components/select/Select.vue
+@@ -21,6 +21,7 @@ export interface SelectEmits {
+ 
+ <script setup lang="ts">
+ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { isSelectionValue } from "../_shared/selection";
+ import { provideSelectOpenInput } from "./openInput";
+ 
+@@ -29,6 +30,7 @@ defineOptions({ name: "Select", inheritAttrs: false });
+ const props = defineProps<SelectProps>();
+ const emit = defineEmits<SelectEmits>();
+ const forwarded = useForwardProps(props);
++const direction = useDirection();
+ provideSelectOpenInput();
+ 
+ function updateModelValue(value: unknown): void {
+@@ -43,6 +45,7 @@ function updateModelValue(value: unknown): void {
+     <RekaSelectRoot
+         data-slot="select"
+         v-bind="forwarded"
++        :dir="props.dir ?? direction"
+         @update:model-value="updateModelValue"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 732bd10..1b04fe0 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -7,6 +7,7 @@ import {
+     DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
++import { isRtl } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+@@ -362,11 +363,12 @@ function onGripKeydown(event: KeyboardEvent) {
+     const rungs = ladder.value;
+     const last = rungs.length - 1;
+     let index = rungIndex.value;
++    const rtl = event.currentTarget instanceof Element && isRtl(event.currentTarget);
+     if (event.key === "Home") index = 0;
+     else if (event.key === "End") index = last;
+-    else if (event.key === "ArrowUp" || event.key === "ArrowRight")
++    else if (event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight"))
+         index = Math.min(last, index + 1);
+-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft")
++    else if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft"))
+         index = Math.max(0, index - 1);
+     else return;
+     event.preventDefault();
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3242aa3..0b87b06 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -41,6 +41,7 @@ import {
+     SliderTrack,
+     useForwardPropsEmits,
+ } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+@@ -96,6 +97,7 @@ const delegatedProps = computed(() => {
+ });
+ 
+ const forwarded = useForwardPropsEmits(delegatedProps);
++const direction = useDirection();
+ 
+ /* ── THE HAND AND THE MODEL ────────────────────────────────────────────────────────
+    reka's root is driven by `own`, the value the slider paints, never by the prop
+@@ -1738,6 +1740,7 @@ try {
+         :data-touch="touched || undefined"
+         :style="hostStyle"
+         v-bind="forwarded"
++        :dir="props.dir ?? direction"
+         :model-value="own"
+         @update:model-value="onRekaUpdate"
+         @value-commit="onRekaCommit"
+diff --git a/src/components/sortable-list/drag.ts b/src/components/sortable-list/drag.ts
+index df503ad..b1a13d8 100644
+--- a/src/components/sortable-list/drag.ts
++++ b/src/components/sortable-list/drag.ts
+@@ -20,6 +20,7 @@
+  * and clearing a transform animates home instead of snapping.
+  */
+ 
++import { isRtl } from "../../composables/dom/useDirection";
+ import { createGhost, type Ghost } from "./ghost";
+ import {
+     ACTIVATION_HOLD_MS,
+@@ -633,8 +634,9 @@ export function createDragController(deps: DragControllerDeps): DragController {
+ 
+         const current = proposal?.index ?? findIndex(id);
+         let next = current;
+-        if (key === "ArrowUp" || key === "ArrowLeft") next -= 1;
+-        else if (key === "ArrowDown" || key === "ArrowRight") next += 1;
++        const rtl = event.target instanceof Element && isRtl(event.target);
++        if (key === "ArrowUp" || key === (rtl ? "ArrowRight" : "ArrowLeft")) next -= 1;
++        else if (key === "ArrowDown" || key === (rtl ? "ArrowLeft" : "ArrowRight")) next += 1;
+         else if (key === "Home") next = 0;
+         else if (key === "End") next = deps.getItems().length - 1;
+         else return;
+diff --git a/src/components/table/TableCell.vue b/src/components/table/TableCell.vue
+index 05da080..88f32c5 100644
+--- a/src/components/table/TableCell.vue
++++ b/src/components/table/TableCell.vue
+@@ -8,7 +8,7 @@ const props = defineProps<{
+ </script>
+ 
+ <template>
+-    <td :class="cn('table-cell align-middle [&:has([role=checkbox])]:pr-0', props.class)">
++    <td :class="cn('table-cell align-middle [&:has([role=checkbox])]:pe-0', props.class)">
+         <slot />
+     </td>
+ </template>
+diff --git a/src/components/table/TableHead.vue b/src/components/table/TableHead.vue
+index f3ddada..3c13565 100644
+--- a/src/components/table/TableHead.vue
++++ b/src/components/table/TableHead.vue
+@@ -11,7 +11,7 @@ const props = defineProps<{
+     <th
+         :class="
+             cn(
+-                'table-head text-left data-[align=center]:text-center data-[align=right]:text-right align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
++                'table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pe-0',
+                 props.class,
+             )
+         "
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index b465cc7..229ee2a 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -4,6 +4,7 @@ import { springPreset } from "../../composables/motion/spring/springPresets";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useSpring } from "../../composables/motion/spring/useSpring";
++import { isRtl } from "../../composables/dom/useDirection";
+ import { HitArea } from "../_shared/hit/HitArea";
+ import { accentFor, aggregate, fillFor, layout } from "./geometry";
+ import type { TimelineProps, TimelineSegment } from "./types";
+@@ -218,8 +219,11 @@ function focusMark(i: number): void {
+ }
+ 
+ function onMarkKeydown(event: KeyboardEvent, i: number): void {
+-    if (event.key === "ArrowRight" || event.key === "ArrowDown") focusMark(i + 1);
+-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") focusMark(i - 1);
++    const [ahead, behind] = isRtl(rootRef.value)
++        ? ["ArrowLeft", "ArrowRight"]
++        : ["ArrowRight", "ArrowLeft"];
++    if (event.key === ahead || event.key === "ArrowDown") focusMark(i + 1);
++    else if (event.key === behind || event.key === "ArrowUp") focusMark(i - 1);
+     else if (event.key === "Home") focusMark(0);
+     else if (event.key === "End") focusMark(list.value.length - 1);
+     else return;
+@@ -417,6 +421,12 @@ defineExpose({ value });
+            past each end. The plate reserves it on the inline axis as the marks row
+            reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
+         padding-inline: 0.75rem;
++        /* The axis runs the way the page reads: what travels along it takes this sign. */
++        --_tl-sign: 1;
++    }
++
++    .tl:dir(rtl) {
++        --_tl-sign: -1;
+     }
+ 
+     .tl__track,
+@@ -453,8 +463,8 @@ defineExpose({ value });
+     .tl__mark-seat {
+         position: absolute;
+         top: 50%;
+-        left: calc(var(--tl-at) * 100%);
+-        translate: -50% -50%;
++        inset-inline-start: calc(var(--tl-at) * 100%);
++        translate: calc(-50% * var(--_tl-sign)) -50%;
+         display: flex;
+         line-height: 0;
+         pointer-events: none;
+@@ -472,7 +482,7 @@ defineExpose({ value });
+     .tl__span {
+         position: absolute;
+         inset-block: 0;
+-        left: calc(var(--tl-l) * 100%);
++        inset-inline-start: calc(var(--tl-l) * 100%);
+         width: calc(var(--tl-w) * 100%);
+         overflow: hidden;
+     }
+@@ -485,7 +495,7 @@ defineExpose({ value });
+         position: absolute;
+         inset: 0;
+         background: var(--tl-accent);
+-        transform: translateX(calc((var(--tl-f) - 1) * 100%));
++        transform: translateX(calc((var(--tl-f) - 1) * 100% * var(--_tl-sign)));
+     }
+ 
+     .tl__track[data-advancing] .tl__fill {
+@@ -499,7 +509,7 @@ defineExpose({ value });
+     .tl__cap {
+         position: absolute;
+         inset-block: 0;
+-        right: 0;
++        inset-inline-end: 0;
+         inline-size: var(--timeline-track-h);
+         border-radius: var(--radius-pill);
+         background: var(--tl-accent);
+@@ -708,7 +718,7 @@ defineExpose({ value });
+ @keyframes tl-detail {
+     from {
+         opacity: 0;
+-        translate: calc(var(--tl-dir) * var(--space-atom)) 0;
++        translate: calc(var(--tl-dir) * var(--_tl-sign) * var(--space-atom)) 0;
+     }
+     to {
+         opacity: 1;
+diff --git a/src/composables/dom/useDirection.ts b/src/composables/dom/useDirection.ts
+new file mode 100644
+index 0000000..7934256
+--- /dev/null
++++ b/src/composables/dom/useDirection.ts
+@@ -0,0 +1,72 @@
++import {
++    getCurrentInstance,
++    onMounted,
++    onScopeDispose,
++    readonly,
++    shallowRef,
++    type Ref,
++} from "vue";
++import type { Direction } from "../../components/_shared/primitive";
++
++/** Whether `el` lays out from the right now, by a `dir` attribute or a CSS `direction`. */
++export function isRtl(el: Element | null | undefined): boolean {
++    return el ? getComputedStyle(el).direction === "rtl" : false;
++}
++
++// One observer of `dir` per tree (a document or a shadow root), shared by every part in it.
++const trees = new WeakMap<Node, { observer: MutationObserver; readers: Set<() => void> }>();
++
++function watchTree(root: Node, read: () => void): () => void {
++    let tree = trees.get(root);
++    if (!tree) {
++        const readers = new Set<() => void>();
++        const observer = new MutationObserver(() => {
++            for (const reader of [...readers]) reader();
++        });
++        tree = { observer, readers };
++        trees.set(root, tree);
++        observer.observe(root, { attributes: true, attributeFilter: ["dir"], subtree: true });
++    }
++    tree.readers.add(read);
++    return () => {
++        tree.readers.delete(read);
++        if (tree.readers.size > 0) return;
++        tree.observer.disconnect();
++        trees.delete(root);
++    };
++}
++
++/**
++ * The direction of the place this component is mounted in: its parent element's, since a
++ * part that writes its own `dir` would otherwise read its own answer back. `ltr` until it
++ * mounts, then the page's, and again whenever a `dir` attribute changes in its tree or in a
++ * tree that hosts it. `target` reads that element instead, for a part whose own box writes
++ * no `dir`, so a `dir` a site puts on the part itself is heard too.
++ */
++export function useDirection(
++    target?: () => Element | null | undefined,
++): Readonly<Ref<Direction>> {
++    const direction = shallowRef<Direction>("ltr");
++    const instance = getCurrentInstance();
++    const stops: (() => void)[] = [];
++
++    onMounted(() => {
++        const node = (target ? target() : instance?.subTree.el) as Node | null | undefined;
++        if (!node) return;
++        const read = (): void => {
++            const parent = target ? node : node.parentNode;
++            const place = parent instanceof ShadowRoot ? parent.host : parent;
++            if (place instanceof Element) direction.value = isRtl(place) ? "rtl" : "ltr";
++        };
++        read();
++        for (let root = node.getRootNode(); ; root = (root as ShadowRoot).host.getRootNode()) {
++            stops.push(watchTree(root, read));
++            if (!(root instanceof ShadowRoot)) break;
++        }
++    });
++    onScopeDispose(() => {
++        for (const stop of stops) stop();
++    });
++
++    return readonly(direction);
++}
+diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
+index 689b2c0..1ed2085 100644
+--- a/src/composables/motion/morph/useSelectionIndicator.ts
++++ b/src/composables/motion/morph/useSelectionIndicator.ts
+@@ -12,6 +12,7 @@ import {
+ // alternative was a second spelling of `string | number` living here, which the
+ // grammar law forbids outright.
+ import type { SelectionValue } from "../../../components/_shared/selection";
++import { useDirection } from "../../dom/useDirection";
+ 
+ /**
+  * useSelectionIndicator is the library's single traveling-indicator writer. The dock
+@@ -242,6 +243,12 @@ export function useSelectionIndicator<O extends SelectionOption>(
+         () => nextTick(updateSliders),
+     );
+ 
++    // The strip turned: the item is on the other side, and the indicator is there with it.
++    watch(useDirection(() => containerRef.value), () => {
++        placed = false;
++        nextTick(updateSliders);
++    });
++
+     // ── Lifecycle ──
+     //
+     // The `ResizeObserver` + the initial measure attach ALWAYS (the ONE writer,
+diff --git a/src/composables/motion/route/useRouteTransition.ts b/src/composables/motion/route/useRouteTransition.ts
+index 521263c..0ca3697 100644
+--- a/src/composables/motion/route/useRouteTransition.ts
++++ b/src/composables/motion/route/useRouteTransition.ts
+@@ -26,6 +26,7 @@
+ // mutation is a callback, the destination is resolved by a callback, so this ships on the
+ // engine-free `motion-core` subpath beside the substrate it wraps.
+ 
++import { isRtl } from "../../dom/useDirection";
+ import { startViewTransition } from "../core/useViewTransition";
+ import type { RouteNavClass } from "./routeGrammar";
+ 
+@@ -126,7 +127,7 @@ export function routeTransition(options: RouteTransitionOptions): {
+         named.push(...nameElement(labelOf(source), ROUTE_LABEL_NAME));
+     }
+     if (root && direction !== undefined) {
+-        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
++        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction) * (isRtl(root) ? -1 : 1)));
+     }
+ 
+     const update = async (): Promise<void> => {
+diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
+index 5084011..05b4e36 100644
+--- a/src/styles/glass/dissolve.css
++++ b/src/styles/glass/dissolve.css
+@@ -188,6 +188,20 @@
+         transform-origin: right bottom;
+     }
+ 
++    /* The mark sits by the inline axis, so the bloom's origin crosses with it. */
++    .glass-corner-host[data-corner="top-right"]:dir(rtl) {
++        transform-origin: left top;
++    }
++    .glass-corner-host[data-corner="top-left"]:dir(rtl) {
++        transform-origin: right top;
++    }
++    .glass-corner-host[data-corner="bottom-right"]:dir(rtl) {
++        transform-origin: left bottom;
++    }
++    .glass-corner-host[data-corner="bottom-left"]:dir(rtl) {
++        transform-origin: right bottom;
++    }
++
+     .glass-corner-affordance {
+         position: absolute;
+         z-index: 1;
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 0b6a246..73a70fa 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -375,6 +375,10 @@
+         letter-spacing: var(--type-tracking-caps);
+     }
+ 
++    .menu__sub-chevron:dir(rtl) {
++        scale: -1 1;
++    }
++
+     .menu__sub-chevron {
+         width: 1rem;
+         height: 1rem;
+diff --git a/src/styles/glass/track-flow.css b/src/styles/glass/track-flow.css
+index 9ffa0c1..2e9e927 100644
+--- a/src/styles/glass/track-flow.css
++++ b/src/styles/glass/track-flow.css
+@@ -53,6 +53,11 @@
+         animation: track-flow var(--duration-shimmer-fast) linear infinite;
+     }
+ 
++    /* The band runs the way the bar fills. */
++    .track-flow:dir(rtl):not([data-orientation="vertical"])::after {
++        animation-direction: reverse;
++    }
++
+     /* Vertical hosts sweep the block axis; the same band, transposed. */
+     .track-flow[data-orientation="vertical"]::after {
+         background-image: linear-gradient(
+diff --git a/src/styles/scroll-driven.css b/src/styles/scroll-driven.css
+index be83e57..2efdb27 100644
+--- a/src/styles/scroll-driven.css
++++ b/src/styles/scroll-driven.css
+@@ -66,6 +66,10 @@
+         transform-origin: 0 50%;
+         transform: scaleX(0);
+     }
++
++    .scroll-progress:dir(rtl) {
++        transform-origin: 100% 50%;
++    }
+ }
+ @media (prefers-reduced-motion: no-preference) {
+     @supports (animation-timeline: scroll()) {
+diff --git a/src/styles/transitions.css b/src/styles/transitions.css
+index 3885580..1049394 100644
+--- a/src/styles/transitions.css
++++ b/src/styles/transitions.css
+@@ -62,6 +62,12 @@
+         opacity: 0;
+         transform: translateX(-0.75rem);
+     }
++    .pane-swap-enter-from:dir(rtl) {
++        transform: translateX(-0.75rem);
++    }
++    .pane-swap-leave-to:dir(rtl) {
++        transform: translateX(0.75rem);
++    }
+ 
+     /* ── Metric swap (compact number/value crossfade) ── */
+     .metric-swap-enter-active {
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index c013b4a..f8c9aa4 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -50,11 +50,13 @@
+        mask reads the two customs; at rest both are 0px so the gradient is a flat
+        opaque pass-through (no feather). */
+     .fading-scroll {
++        /* The start is the edge the row reads from. */
++        --_fade-to: to right;
+         /* The base mask is axis-specialized by the modifier classes below. The
+            default-x case uses the inline ramp; the y case the block ramp. */
+         mask-image:
+             linear-gradient(
+-                to right,
++                var(--_fade-to),
+                 transparent 0,
+                 black var(--fade-start),
+                 black calc(100% - var(--fade-end)),
+@@ -65,11 +67,14 @@
+             linear-gradient(black, black),
+             linear-gradient(black, black);
+     }
++    .fading-scroll:dir(rtl) {
++        --_fade-to: to left;
++    }
+     .fading-scroll--x {
+         overflow-x: auto;
+         mask-image:
+             linear-gradient(
+-                to right,
++                var(--_fade-to),
+                 transparent 0,
+                 black var(--fade-start),
+                 black calc(100% - var(--fade-end)),
+diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+index 72e18b3..f45eab6 100644
+--- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
++++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+@@ -151,6 +151,12 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
+     });
+ 
++    it("gives the stroke and the fill the one cut their clips read", () => {
++        const rule = STYLES.match(/([^{}]*)\{\s*--_scroll-progress-rim-cut:/)?.[1] ?? "";
++        expect(rule).toContain(".scroll-progress-rim__stroke,");
++        expect(rule).toContain(".scroll-progress-rim__fill");
++    });
++
+     it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
+         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+diff --git a/tests/composables/directionKeys.test.ts b/tests/composables/directionKeys.test.ts
+new file mode 100644
+index 0000000..b876ae9
+--- /dev/null
++++ b/tests/composables/directionKeys.test.ts
+@@ -0,0 +1,48 @@
++// Arrows follow the page's reading: in a page read from the right, the left arrow goes on.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { handleDeckKey } from "@glass/components/deck/composables/useDeckKeyboard";
++import { PagerDots } from "@glass/components/pager-dots";
++import { Timeline } from "@glass/components/timeline";
++
++function place(dir: "ltr" | "rtl"): HTMLElement {
++    const el = document.createElement("div");
++    el.style.direction = dir;
++    document.body.append(el);
++    return el;
++}
++afterEach(() => (document.body.innerHTML = ""));
++
++describe.each([
++    ["ltr", "ArrowRight", "ArrowLeft"],
++    ["rtl", "ArrowLeft", "ArrowRight"],
++] as const)("%s", (dir, ahead, behind) => {
++    it("the deck", () => {
++        const deck = { next: vi.fn(), prev: vi.fn(), first: vi.fn(), last: vi.fn(), go: vi.fn() };
++        const el = place(dir);
++        el.addEventListener("keydown", (e) => handleDeckKey(e, deck as never));
++        el.dispatchEvent(new KeyboardEvent("keydown", { key: ahead }));
++        expect([deck.next.mock.calls.length, deck.prev.mock.calls.length]).toEqual([1, 0]);
++        el.dispatchEvent(new KeyboardEvent("keydown", { key: behind }));
++        expect(deck.prev).toHaveBeenCalledTimes(1);
++    });
++
++    it("PagerDots", async () => {
++        const wrapper = mount(PagerDots, { props: { active: 1, count: 4, ariaLabel: "Pages" }, attachTo: place(dir) });
++        (wrapper.element as HTMLElement).style.direction = dir;
++        await wrapper.trigger("keydown", { key: ahead });
++        expect(wrapper.emitted("select")).toEqual([[2]]);
++        wrapper.unmount();
++    });
++
++    it("Timeline", async () => {
++        const segments = [0.3, 0.6, 1].map((at, i) => ({ key: `k${i}`, label: `S${i}`, at, state: "pending" as const }));
++        const wrapper = mount(Timeline, { props: { segments, label: "Steps" }, attachTo: place(dir) });
++        (wrapper.element as HTMLElement).style.direction = dir;
++        await wrapper.findAll("button")[0]!.trigger("keydown", { key: ahead });
++        await nextTick();
++        expect(wrapper.findAll("button")[1]!.attributes("tabindex")).toBe("0");
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/composables/useDirection.test.ts b/tests/composables/useDirection.test.ts
+new file mode 100644
+index 0000000..daec599
+--- /dev/null
++++ b/tests/composables/useDirection.test.ts
+@@ -0,0 +1,76 @@
++// A part takes the direction of the place it is mounted in, and follows it when it turns.
++import { afterEach, describe, expect, it } from "vitest";
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick } from "vue";
++import { useDirection } from "@glass/composables/dom/useDirection";
++import { Accordion } from "@glass/components/accordion";
++import { RadioGroup, RadioGroupItem } from "@glass/components/radio-group";
++
++const tick = async () => {
++    await new Promise((r) => setTimeout(r, 0));
++    await nextTick();
++};
++const Part = defineComponent({
++    setup() {
++        const direction = useDirection();
++        // It writes its own `dir`, as reka's roots do, and must not read that back.
++        return () => h("p", { dir: direction.value }, direction.value);
++    },
++});
++
++afterEach(() => {
++    document.documentElement.removeAttribute("dir");
++    document.body.innerHTML = "";
++});
++
++function island(dir: string): HTMLElement {
++    const el = document.createElement("div");
++    el.setAttribute("dir", dir);
++    el.style.direction = dir; // happy-dom maps no `dir` attribute onto `direction`
++    document.body.append(el);
++    return el;
++}
++
++describe("useDirection", () => {
++    it("reads the place it is mounted in, once it is mounted", async () => {
++        const wrapper = mount(Part, { attachTo: island("rtl") });
++        await nextTick();
++        expect(wrapper.text()).toBe("rtl");
++        wrapper.unmount();
++    });
++
++    it("turns when a `dir` above it changes", async () => {
++        const at = island("ltr");
++        const wrapper = mount(Part, { attachTo: at });
++        await nextTick();
++        expect(wrapper.text()).toBe("ltr");
++        at.style.direction = "rtl";
++        at.setAttribute("dir", "rtl");
++        await tick();
++        expect(wrapper.text()).toBe("rtl");
++        wrapper.unmount();
++    });
++
++    it("gives way to the `dir` a site passes", async () => {
++        const slots = { default: () => h(RadioGroupItem, { value: "a" }) };
++        const at = island("rtl");
++        const own = mount(RadioGroup, { props: { dir: "ltr" }, slots, attachTo: at });
++        const page = mount(RadioGroup, { slots, attachTo: at });
++        await nextTick();
++        expect(own.attributes("dir")).toBe("ltr");
++        expect(page.attributes("dir")).toBe("rtl");
++        own.unmount();
++        page.unmount();
++    });
++
++    it("gives way to it on an Accordion too, which takes it as an attribute", async () => {
++        const own = mount(Accordion, { props: { type: "single" }, attrs: { dir: "rtl" }, attachTo: island("ltr") });
++        const page = mount(Accordion, { props: { type: "single" }, attachTo: island("rtl") });
++        // With none passed it writes none, and lays out as the page does.
++        await nextTick();
++        expect(own.attributes("dir")).toBe("rtl");
++        expect(page.attributes("dir")).toBeUndefined();
++        own.unmount();
++        page.unmount();
++    });
++});

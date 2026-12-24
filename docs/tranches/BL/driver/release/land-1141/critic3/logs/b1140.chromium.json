@@ -1,0 +1,489 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c3.config.ts",
+      "tests-visual/zz-c3.spec.ts",
+      "--project=chromium-headless-new",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/c3.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/critic3/logs/b1140.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 49751 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/",
+      "url": "http://localhost:49751",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-c3.spec.ts",
+      "file": "zz-c3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "c3 plain",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 47263,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 plain | mid, centre 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 plain | mid, centre 20, press 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 plain | current 20, focus 23 in view | 618/1188 off 192 => 845/1642 off 192 CUT ; 618/1188 off 192 ; 740/1432 off 192\n"
+                    },
+                    {
+                      "text": "C3 plain | current 5, centre 20, focus 23 | 666/1188 off 144 => 125/1642 off 912 CUT ; 0/1188 off 810 CUT ; 20/1432 off 912 CUT\n"
+                    },
+                    {
+                      "text": "C3 plain | current 5, keys to 20 | 666/1188 off 0 => 893/1642 off 0 ; 666/1188 off 0 ; 788/1432 off 0\n"
+                    },
+                    {
+                      "text": "C3 plain | keys to 33 | 1092/1092 off 102 => 1421/1546 off 0 ; 1092/1092 off 102 ; 1316/1336 off 0\n"
+                    },
+                    {
+                      "text": "C3 plain | keys back to 6 | 0/1092 off -102 => 0/1546 off 125 ; 0/1092 off -102 ; 0/1336 off 20\n"
+                    },
+                    {
+                      "text": "C3 plain | current 5, keys to 33 | 1188/1188 off 102 => 1517/1642 off 0 ; 1188/1188 off 102 ; 1412/1432 off 0\n"
+                    },
+                    {
+                      "text": "C3 plain | current 34, focus 36 | 1188/1188 off 246 => 1517/1642 off 144 ; 1188/1188 off 246 ; 1412/1432 off 144\n"
+                    },
+                    {
+                      "text": "C3 plain | press 34 at the end | 1092/1092 off 150 => 1325/1546 off 144 ; 1092/1092 off 150 ; 1220/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 plain | press 34 then focus 36 | 1092/1092 off 246 => 1546/1546 off 19 ; 1092/1092 off 246 ; 1336/1336 off 124\n"
+                    },
+                    {
+                      "text": "C3 plain | focus 6 at open | 0/1092 off -102 => 125/1546 off 0 ; 0/1092 off -102 ; 20/1336 off 0\n"
+                    },
+                    {
+                      "text": "C3 plain | mark moves to 20, focus on 6 | 618/1188 off -720 CUT => 845/1642 off -720 CUT ; 618/1188 off -720 CUT ; 740/1432 off -720 CUT\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:29:17.917Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-0fd134de31389d6a40ca",
+          "file": "zz-c3.spec.ts",
+          "line": 36,
+          "column": 5
+        },
+        {
+          "title": "c3 rtl",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46815,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 rtl | mid, centre 20, focus 23 in view | -570/1092 off -144 => -797/1546 off -144 ; -570/1092 off -144 ; -692/1336 off -144\n"
+                    },
+                    {
+                      "text": "C3 rtl | mid, centre 20, press 23 in view | -570/1092 off -144 => -797/1546 off -144 ; -570/1092 off -144 ; -692/1336 off -144\n"
+                    },
+                    {
+                      "text": "C3 rtl | current 20, focus 23 in view | -618/1188 off -192 => -845/1642 off -192 CUT ; -618/1188 off -192 ; -740/1432 off -192\n"
+                    },
+                    {
+                      "text": "C3 rtl | current 5, centre 20, focus 23 | -666/1188 off -144 => -125/1642 off -912 CUT ; 0/1188 off -810 CUT ; -20/1432 off -912 CUT\n"
+                    },
+                    {
+                      "text": "C3 rtl | current 5, keys to 20 | -666/1188 off 0 => -893/1642 off 0 ; -666/1188 off 0 ; -788/1432 off 0\n"
+                    },
+                    {
+                      "text": "C3 rtl | keys to 33 | -1092/1092 off -102 => -1421/1546 off 0 ; -1092/1092 off -102 ; -1316/1336 off 0\n"
+                    },
+                    {
+                      "text": "C3 rtl | keys back to 6 | 0/1092 off 102 => 0/1546 off -125 ; 0/1092 off 102 ; 0/1336 off -20\n"
+                    },
+                    {
+                      "text": "C3 rtl | current 5, keys to 33 | -1188/1188 off -102 => -1517/1642 off 0 ; -1188/1188 off -102 ; -1412/1432 off 0\n"
+                    },
+                    {
+                      "text": "C3 rtl | current 34, focus 36 | -1188/1188 off -246 => -1517/1642 off -144 ; -1188/1188 off -246 ; -1412/1432 off -144\n"
+                    },
+                    {
+                      "text": "C3 rtl | press 34 at the end | -1092/1092 off -150 => -1325/1546 off -144 ; -1092/1092 off -150 ; -1220/1336 off -144\n"
+                    },
+                    {
+                      "text": "C3 rtl | press 34 then focus 36 | -1092/1092 off -246 => -1546/1546 off -19 ; -1092/1092 off -246 ; -1336/1336 off -124\n"
+                    },
+                    {
+                      "text": "C3 rtl | focus 6 at open | 0/1092 off 102 => -125/1546 off 0 ; 0/1092 off 102 ; -20/1336 off 0\n"
+                    },
+                    {
+                      "text": "C3 rtl | mark moves to 20, focus on 6 | -618/1188 off 720 CUT => -845/1642 off 720 CUT ; -618/1188 off 720 CUT ; -740/1432 off 720 CUT\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:30:05.301Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-737f36fd9f0dfd33da97",
+          "file": "zz-c3.spec.ts",
+          "line": 36,
+          "column": 5
+        },
+        {
+          "title": "c3 vertical",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46675,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 vertical | mid, centre 20, focus 23 in view | 654/1261 off 144 => 836/1624 off 144 CUT ; 654/1261 off 144 ; 752/1456 off 144\n"
+                    },
+                    {
+                      "text": "C3 vertical | mid, centre 20, press 23 in view | 654/1261 off 144 => 836/1624 off 144 CUT ; 654/1261 off 144 ; 752/1456 off 144\n"
+                    },
+                    {
+                      "text": "C3 vertical | current 20, focus 23 in view | 678/1309 off 168 => 860/1672 off 168 CUT ; 678/1309 off 168 ; 776/1504 off 168\n"
+                    },
+                    {
+                      "text": "C3 vertical | current 5, centre 20, focus 23 | 702/1309 off 144 => 140/1672 off 888 CUT ; 0/1309 off 846 CUT ; 56/1504 off 888 CUT\n"
+                    },
+                    {
+                      "text": "C3 vertical | current 5, keys to 20 | 702/1309 off 0 => 884/1672 off 0 ; 702/1309 off 0 ; 800/1504 off 0\n"
+                    },
+                    {
+                      "text": "C3 vertical | keys to 33 | 1261/1261 off 17 => 1460/1624 off 0 ; 1261/1261 off 17 ; 1376/1456 off 0\n"
+                    },
+                    {
+                      "text": "C3 vertical | keys back to 6 | 0/1261 off -18 => 164/1624 off 0 ; 0/1261 off -18 ; 80/1456 off 0\n"
+                    },
+                    {
+                      "text": "C3 vertical | current 5, keys to 33 | 1309/1309 off 17 => 1508/1672 off 0 ; 1309/1309 off 17 ; 1424/1504 off 0\n"
+                    },
+                    {
+                      "text": "C3 vertical | current 34, focus 36 | 1309/1309 off 161 => 1532/1672 off 120 ; 1309/1309 off 161 ; 1448/1504 off 120\n"
+                    },
+                    {
+                      "text": "C3 vertical | press 34 at the end | 1261/1261 off 65 => 1460/1624 off 48 ; 1261/1261 off 65 ; 1376/1456 off 48\n"
+                    },
+                    {
+                      "text": "C3 vertical | press 34 then focus 36 | 1261/1261 off 161 => 1604/1624 off 0 ; 1261/1261 off 161 ; 1456/1456 off 64\n"
+                    },
+                    {
+                      "text": "C3 vertical | focus 6 at open | 0/1261 off -18 => 164/1624 off 0 ; 0/1261 off -18 ; 80/1456 off 0\n"
+                    },
+                    {
+                      "text": "C3 vertical | mark moves to 20, focus on 6 | 678/1309 off -696 CUT => 860/1672 off -696 CUT ; 678/1309 off -696 CUT ; 776/1504 off -696 CUT\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:30:52.122Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-776c0e99cff199203c75",
+          "file": "zz-c3.spec.ts",
+          "line": 36,
+          "column": 5
+        },
+        {
+          "title": "c3 wrap",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 46880,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 wrap | mid, centre 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 wrap | mid, centre 20, press 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 wrap | current 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 wrap | current 5, centre 20, focus 23 | 570/1092 off 144 => 77/1546 off 864 CUT ; 0/1092 off 714 CUT ; 0/1336 off 836 CUT\n"
+                    },
+                    {
+                      "text": "C3 wrap | current 5, keys to 20 | 522/1092 off 48 => 749/1546 off 48 ; 522/1092 off 48 ; 644/1336 off 48\n"
+                    },
+                    {
+                      "text": "C3 wrap | keys to 33 | 1092/1092 off 102 => 1325/1546 off 96 ; 1092/1092 off 102 ; 1220/1336 off 96\n"
+                    },
+                    {
+                      "text": "C3 wrap | keys back to 6 | 0/1092 off -102 => 0/1546 off 125 ; 0/1092 off -102 ; 0/1336 off 20\n"
+                    },
+                    {
+                      "text": "C3 wrap | current 5, keys to 33 | 1092/1092 off 102 => 77/1546 off 1344 CUT ; 0/1092 off 1194 CUT ; 0/1336 off 1316 CUT\n"
+                    },
+                    {
+                      "text": "C3 wrap | current 34, focus 36 | 1092/1092 off 246 => 1469/1546 off 96 ; 1092/1092 off 246 ; 1336/1336 off 124\n"
+                    },
+                    {
+                      "text": "C3 wrap | press 34 at the end | 1092/1092 off 150 => 1325/1546 off 144 ; 1092/1092 off 150 ; 1220/1336 off 144\n"
+                    },
+                    {
+                      "text": "C3 wrap | press 34 then focus 36 | 1092/1092 off 246 => 1546/1546 off 19 ; 1092/1092 off 246 ; 1336/1336 off 124\n"
+                    },
+                    {
+                      "text": "C3 wrap | focus 6 at open | 0/1092 off -102 => 125/1546 off 0 ; 0/1092 off -102 ; 20/1336 off 0\n"
+                    },
+                    {
+                      "text": "C3 wrap | mark moves to 20, focus on 6 | 570/1092 off -672 CUT => 797/1546 off -672 CUT ; 570/1092 off -672 CUT ; 692/1336 off -672 CUT\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:31:38.802Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-d21970e16bf1ce998506",
+          "file": "zz-c3.spec.ts",
+          "line": 36,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T09:29:16.230Z",
+    "duration": 189523.18,
+    "expected": 4,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

@@ -1,0 +1,3 @@
+fix(slider): one reader of the popover state, which asks only an element that can be a popover
+
+The Slider asked its body matches(":popover-open") at five places. jsdom has no popover, and jsdom 26's selector engine throws on a pseudo-class it does not know, so a site's unit test that removed a mounted Slider failed there: value.js's rail-drag-frame test passes on 11.3.1 and fails on 11.4.0. Each place now goes through one reader, which asks only an element with showPopover. An element without it is never an open popover, so nothing is hidden, and an engine that has popovers answers as before. no-popover.test.ts refuses the selector as jsdom 26 does and reads the hover, the move, the press, the leave and the removal.

@@ -1,0 +1,3 @@
+test(dock): the swipe-then-focus cells swipe a long run, which refuses a vertical pan
+
+Since 11.1.2 a run whose seats all show lets a vertical swipe through to the page, so the cells' swipe on the five-seat scene became the engine's own pan and ended in pointercancel before the clause it sets up. The harness's edge-anchor scene now takes ?seats=N, the cells add four seats so the run is long, and they assert that it computes touch-action: pan-x before the swipe. Every other clause is as it was.

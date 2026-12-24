@@ -1,0 +1,127 @@
+upkeep-minor/cure.patch Dec 24 02:56:40 2026 clean conflicts: none
+material-minor/cure.patch Dec 24 00:57:59 2026 3way conflicts: none
+a11y-minor/cure.patch Dec 24 01:46:08 2026 clean conflicts: none
+defaults-minor/cure-on-lanes.patch Dec 23 22:23:21 2026 3way conflicts: none
+Auto-merging README.md
+Auto-merging demo/vite.demo-dist.config.ts
+Auto-merging src/components/dialog/DialogContent.vue
+Auto-merging src/components/toast/ToastAction.vue
+Auto-merging src/styles/tokens/sizing.css
+[on-lanes 36e7092] 1-base-size
+ Date: Wed Dec 23 22:34:25 2026 -0500
+ 16 files changed, 148 insertions(+), 10 deletions(-)
+ create mode 100644 src/components/_shared/shape/baseSize.ts
+ create mode 100644 tests/styles/base-size.test.ts
+ create mode 100644 vite.base-size.ts
+Auto-merging README.md
+Auto-merging src/components/_shared/menu/menu.css
+Auto-merging src/components/card/styles.css
+Auto-merging src/components/dialog/DialogContent.vue
+Auto-merging src/components/dialog/styles.css
+Auto-merging src/components/sheet/SheetContent.vue
+Auto-merging src/components/sheet/styles.css
+Auto-merging src/components/toast/Toast.vue
+Auto-merging src/styles/glass/overlay-plate.css
+Auto-merging src/styles/tokens/light-dark.css
+CONFLICT (content): Merge conflict in src/styles/tokens/light-dark.css
+Auto-merging src/styles/tokens/sizing.css
+CONFLICT (content): Merge conflict in src/styles/tokens/sizing.css
+Auto-merging src/styles/typography/scale.css
+Auto-merging tests/components/a11y/coarse-target.test.ts
+Auto-merging tests/styles/radius-role-canon.test.ts
+error: could not apply 41eb0dd... 2-density
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Resolved 'src/styles/tokens/light-dark.css' using previous resolution.
+Resolved 'src/styles/tokens/sizing.css' using previous resolution.
+row 2-density: src/styles/tokens/light-dark.css src/styles/tokens/sizing.css 
+[on-lanes 7b3e0bd] 2-density
+ Date: Wed Dec 23 22:36:09 2026 -0500
+ 20 files changed, 103 insertions(+), 67 deletions(-)
+Auto-merging README.md
+Auto-merging src/components/button/Button.vue
+Auto-merging src/components/expandable-container/ExpandableContainer.vue
+Auto-merging src/components/select/SelectTrigger.vue
+Auto-merging src/components/sortable-list/SortableHandle.vue
+Auto-merging src/components/sortable-list/styles.css
+Auto-merging src/components/timeline/Timeline.vue
+[on-lanes fe7f1b3] 3-hit-area
+ Date: Wed Dec 23 22:36:49 2026 -0500
+ 13 files changed, 484 insertions(+), 73 deletions(-)
+ create mode 100644 src/components/_shared/hit/HitArea.ts
+ create mode 100644 src/components/_shared/hit/crowd.ts
+ create mode 100644 tests/components/_shared/crowd.test.ts
+Auto-merging src/components/labeled-field/LabeledField.vue
+[on-lanes ee2d116] 4-labeled-field
+ Date: Wed Dec 23 22:37:37 2026 -0500
+ 2 files changed, 17 insertions(+), 11 deletions(-)
+Auto-merging src/components/select/SelectTrigger.vue
+CONFLICT (content): Merge conflict in src/components/select/SelectTrigger.vue
+Auto-merging src/components/tabs/SegmentedTabs.vue
+Auto-merging src/styles/glass/control-surfaces.css
+CONFLICT (content): Merge conflict in src/styles/glass/control-surfaces.css
+error: could not apply ba36dfb... 5-select-trigger
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Resolved 'src/components/select/SelectTrigger.vue' using previous resolution.
+Resolved 'src/styles/glass/control-surfaces.css' using previous resolution.
+row 5-select-trigger: src/components/select/SelectTrigger.vue src/styles/glass/control-surfaces.css 
+[on-lanes 0a7e939] 5-select-trigger
+ Date: Wed Dec 23 22:37:37 2026 -0500
+ 6 files changed, 14 insertions(+), 15 deletions(-)
+Auto-merging src/components/chip/chipVariants.ts
+[on-lanes ca5c737] 6-type
+ Date: Wed Dec 23 22:37:45 2026 -0500
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+Auto-merging src/components/accordion/Accordion.vue
+Auto-merging src/components/carousel/CarouselPager.vue
+Auto-merging src/components/command/Command.vue
+CONFLICT (content): Merge conflict in src/components/command/Command.vue
+Auto-merging src/components/configurator/ConfiguratorLayer.vue
+Auto-merging src/components/data-table/styles.css
+Auto-merging src/components/menu/ContextMenu.vue
+Auto-merging src/components/menu/DropdownMenu.vue
+Auto-merging src/components/pager-dots/PagerDots.vue
+Auto-merging src/components/radio-group/RadioGroup.vue
+CONFLICT (content): Merge conflict in src/components/radio-group/RadioGroup.vue
+Auto-merging src/components/select/Select.vue
+CONFLICT (content): Merge conflict in src/components/select/Select.vue
+Auto-merging src/components/sheet/SheetContent.vue
+Auto-merging src/components/slider/Slider.vue
+CONFLICT (content): Merge conflict in src/components/slider/Slider.vue
+Auto-merging src/components/table/TableHead.vue
+CONFLICT (content): Merge conflict in src/components/table/TableHead.vue
+Auto-merging src/components/timeline/Timeline.vue
+Auto-merging src/composables/motion/route/useRouteTransition.ts
+Auto-merging src/styles/glass/overlay-plate.css
+Auto-merging src/styles/transitions.css
+error: could not apply 5c3c990... 7-direction
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config set advice.mergeConflict false"
+Resolved 'src/components/command/Command.vue' using previous resolution.
+Resolved 'src/components/radio-group/RadioGroup.vue' using previous resolution.
+Resolved 'src/components/select/Select.vue' using previous resolution.
+Resolved 'src/components/slider/Slider.vue' using previous resolution.
+Resolved 'src/components/table/TableHead.vue' using previous resolution.
+row 7-direction: src/components/command/Command.vue src/components/radio-group/RadioGroup.vue src/components/select/Select.vue src/components/slider/Slider.vue src/components/table/TableHead.vue 
+[on-lanes e0ab1b8] 7-direction
+ Date: Wed Dec 23 22:40:40 2026 -0500
+ 39 files changed, 396 insertions(+), 52 deletions(-)
+ create mode 100644 src/composables/dom/useDirection.ts
+ create mode 100644 tests/composables/directionKeys.test.ts
+ create mode 100644 tests/composables/useDirection.test.ts

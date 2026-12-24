@@ -1,0 +1,3 @@
+fix(dock): the open owns the folded face's focus drop, so a hover after Escape keeps the dock open and moves no focus
+
+Escape folds a dock and leaves focus on its folded face. A hover that then opened the dock made that face inert, the engine dropped the focus to the page, and the dock read its own drop as focus leaving it. Where the main pointer can't hover it folded again 0.4 s later. A focusout from the folded face with no related target while the dock opens no longer starts the leave. The open moves no focus, so no seat draws a ring or opens its tooltip.

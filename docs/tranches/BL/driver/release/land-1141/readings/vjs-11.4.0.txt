@@ -1,0 +1,55 @@
+== 11.4.0, glass 11.4.0, value.js b447e4304c6cae766a6bf112dde768d744b7d869 2026-12-23 21:50:10
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v3.2.6 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/vjs
+
+(node:67816) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+stderr | demo/test/gradient/rail-drag-frame.test.ts > o1105 U4 — the editors read the stops once the drag settles > mid-drag the code well and the inspector hold; the ramp and the tile move; release and settle land them
+[Vue warn]: injection "Symbol(palette.library)" not found. 
+  at <GradientVisualizer ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+stderr | demo/test/gradient/rail-drag-frame.test.ts > o1105 U4 — the editors read the stops once the drag settles > mid-drag the code well and the inspector hold; the ramp and the tile move; release and settle land them
+[Vue warn]: Unhandled error during execution of beforeUnmount hook 
+  at <Slider class="angle-slider" aria-label="Gradient direction" size="lg"  ... > 
+  at <GradientVisualizer ref="VTU_COMPONENT" > 
+  at <VTUROOT>
+
+ ❯ demo/test/gradient/rail-drag-frame.test.ts (4 tests | 1 failed) 300ms
+   ✓ o1105 U4 — the rail writes a stop's position once per frame > five moves in one frame emit one write, the latest 52ms
+   ✓ o1105 U4 — the rail writes a stop's position once per frame > release lands the pending write without waiting a frame 6ms
+   ✓ o1105 U4 — the rail writes a stop's position once per frame > a cancelled drag commits nothing pending 5ms
+   × o1105 U4 — the editors read the stops once the drag settles > mid-drag the code well and the inspector hold; the ramp and the tile move; release and settle land them 236ms
+     → unknown pseudo-class selector ':popover-open'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  demo/test/gradient/rail-drag-frame.test.ts > o1105 U4 — the editors read the stops once the drag settles > mid-drag the code well and the inspector hold; the ramp and the tile move; release and settle land them
+SyntaxError: unknown pseudo-class selector ':popover-open'
+ ❯ emit ../../../../../../../../../value.js/.worktrees/val431/node_modules/nwsapi/src/nwsapi.js:670:17
+ ❯ compileSelector ../../../../../../../../../value.js/.worktrees/val431/node_modules/nwsapi/src/nwsapi.js:1486:17
+ ❯ compile ../../../../../../../../../value.js/.worktrees/val431/node_modules/nwsapi/src/nwsapi.js:878:16
+ ❯ match_collect ../../../../../../../../../value.js/.worktrees/val431/node_modules/nwsapi/src/nwsapi.js:1562:16
+ ❯ Object._matches [as match] ../../../../../../../../../value.js/.worktrees/val431/node_modules/nwsapi/src/nwsapi.js:1627:35
+ ❯ HTMLSpanElementImpl.ElementImpl.matches ../../../../../../../../../value.js/.worktrees/val431/node_modules/jsdom/lib/jsdom/living/nodes/Element-impl.js:596:18
+ ❯ HTMLSpanElement.matches ../../../../../../../../../value.js/.worktrees/val431/node_modules/jsdom/lib/jsdom/living/generated/Element.js:655:34
+ ❯ jt node_modules/@mkbabb/glass-ui/dist/slider-BqfYFMuF.js:648:63
+    646|   function jt() {
+    647|    let e = q.value;
+    648|    kt(!1), Y = [], R()?.removeAttribute("data-reach-off"), e?.matches(…
+       |                                                               ^
+    649|    for (let t of St) e?.style.removeProperty(`mask-${t}`);
+    650|    e?.removeAttribute("data-masked"), X = 0;
+ ❯ node_modules/@mkbabb/glass-ui/dist/slider-BqfYFMuF.js:710:261
+ ❯ ../../../../../../../../../value.js/.worktrees/val431/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:3073:40
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 3 passed (4)
+   Start at  21:50:10
+   Duration  2.69s (transform 941ms, setup 40ms, collect 1.96s, tests 300ms, environment 201ms, prepare 37ms)
+
+rc=1

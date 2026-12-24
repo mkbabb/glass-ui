@@ -1,0 +1,773 @@
+diff --git a/README.md b/README.md
+index fbc2705..2efd2df 100644
+--- a/README.md
++++ b/README.md
+@@ -286,7 +286,18 @@ every `--control-h-xs|sm|md|lg` rung is a `max()` against it, so no `--ui-scale`
+ below 1 can drop a control under the floor. `[data-control-target]` is the
+ attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
+ both axes of any element wearing it under coarse pointer, and you can put it on
+-your own interactive faces. `.control-bit` is the binary-control register
++your own interactive faces. Glass's own controls (Button, the Select trigger,
++Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
++as a hit area around them instead. On touch each keeps the size its own tokens or your
++`height` give it, a finger lands on it up to 22px from its centre, and the area adds
++nothing to a scroller's width. Beside another control the area stops at that control's
++edge, so a press on what a control paints is always that control's; leave 44px between
++centres where each should have its full target. A scroller or an
++`overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
++on the control itself. A Button is never shorter than its `size`,
++on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:
++take a smaller `size`, or set `min-h-8` with it. A Button drawn `as-child` holds nothing but your element,
++so it keeps the attribute's floor. `.control-bit` is the binary-control register
+ (checkbox · switch · radio): the host itself is the ≥44 seat, in flow, and the
+ paint sits on the smaller `.control-bit__face` child — so the rect the pointer
+ hits is the rect `getBoundingClientRect` reads, and the paint stays small.
+diff --git a/src/components/_shared/hit/HitArea.ts b/src/components/_shared/hit/HitArea.ts
+new file mode 100644
+index 0000000..5a360c9
+--- /dev/null
++++ b/src/components/_shared/hit/HitArea.ts
+@@ -0,0 +1,25 @@
++import { defineComponent, h, onBeforeUnmount, onMounted, shallowRef } from "vue";
++import { joinCrowd } from "./crowd";
++
++/**
++ * A control's 44px touch target, as an area around the control and not its size
++ * (`styles/utilities/responsive.css`). It goes inside the control, after its content, and is
++ * not drawn except on a coarse pointer.
++ *
++ * It is an element because the area must not count as content: `contain: layout` on it keeps
++ * what hangs past the control out of every scroller's `scrollWidth`, and the same line on the
++ * control itself would take the control's baseline away. Its own tag, so a site's
++ * `.my-button > span` finds the site's spans and not this.
++ *
++ * The area stops at the edge of a neighbour it would lie over (`crowd.ts`).
++ */
++export const HitArea = defineComponent({
++    name: "HitArea",
++    setup() {
++        const area = shallowRef<HTMLElement | null>(null);
++        let leave: (() => void) | undefined;
++        onMounted(() => (leave = area.value ? joinCrowd(area.value) : undefined));
++        onBeforeUnmount(() => leave?.());
++        return () => h("glass-hit", { ref: area, "aria-hidden": "true" });
++    },
++});
+diff --git a/src/components/_shared/hit/crowd.ts b/src/components/_shared/hit/crowd.ts
+new file mode 100644
+index 0000000..eefbf5d
+--- /dev/null
++++ b/src/components/_shared/hit/crowd.ts
+@@ -0,0 +1,246 @@
++/**
++ * Where a touch target ends beside a neighbour. Two compact controls 4px apart have 44px
++ * areas that lie over each other, and the browser gives the overlap to whichever is later in
++ * the page, the other's own paint included. No stacking order cures that, since an area
++ * stacks with its control, so each area is measured against what stands near it and stops at
++ * a neighbour's edge. The open space between two controls stays shared.
++ *
++ * It runs on a coarse pointer alone, where the areas are drawn, and reads only what a finger
++ * can use. The areas on the screen are read once an area has come into view or left, or a
++ * control or the box it stands in has changed size. As a finger goes down, which is before the
++ * click is given to an element, only the areas within its reach are read again, so the cost of
++ * a touch doesn't grow with the page.
++ */
++const PRESSABLE =
++    "a[href], button, input, select, textarea, summary, label, [role], [tabindex], [data-control-target]";
++/** The roles a finger presses; the rest of `[role]` names regions, lists and text. */
++const PRESSABLE_ROLE =
++    /^(button|link|checkbox|radio|switch|slider|combobox|option|tab|textbox|spinbutton|(menu|tree)item\w*)$/;
++const SIDES = ["top", "right", "bottom", "left"] as const;
++
++/** How far from a finger an area can take its press: the widest half target, and a fingertip. */
++const REACH = 64;
++
++const areas = new Set<HTMLElement>();
++const shown = new Set<HTMLElement>();
++/** What has changed since the last reading. */
++const stale = new Set<HTMLElement>();
++let sizes: ResizeObserver | undefined;
++let views: IntersectionObserver | undefined;
++let query: MediaQueryList | undefined;
++let timer: ReturnType<typeof setTimeout> | undefined;
++
++const pointer = () =>
++    typeof matchMedia === "function" &&
++    typeof ResizeObserver === "function" &&
++    typeof IntersectionObserver === "function"
++        ? matchMedia("(pointer: coarse)")
++        : undefined;
++
++function isPressable(el: Element): boolean {
++    const role = el.getAttribute("role");
++    return !role || PRESSABLE_ROLE.test(role) || el.matches("button, input, select, textarea, a[href]");
++}
++
++const toward = (from: number, to: number) => from + Math.max(-2, Math.min(2, to - from));
++
++/** Whether `other` is what a finger finds at a point, with every touch area looked through. */
++function isOnTop(other: Element, x: number, y: number): boolean {
++    const root = other.getRootNode() as Document | ShadowRoot;
++    const at = root.elementsFromPoint(x, y).find((el) => el.localName !== "glass-hit");
++    // Nothing is found outside the window: a neighbour there counts. So does one that lets the
++    // pointer through to the box it stands in, as a disabled control does. One that a scroller
++    // has cut off also leaves that box to be found, and doesn't count.
++    return !at || other.contains(at) || (at.contains(other) && getComputedStyle(other).pointerEvents === "none");
++}
++
++/**
++ * The nearest box that can be drawn over the page around it or cuts what is in it. Two controls
++ * in one such box stand beside each other, and need no hit test: each of those makes the
++ * browser walk every positioned box on the page.
++ */
++function layerOf(el: Element, known: Map<Element, Element | null>): Element | null {
++    const met: Element[] = [];
++    let layer: Element | null = null;
++    for (let at: Element | null = el; at; at = at.parentElement) {
++        const found = known.get(at);
++        if (found !== undefined) {
++            layer = found;
++            break;
++        }
++        const { overflowX, position, zIndex } = getComputedStyle(at);
++        const isCut = overflowX !== "visible";
++        // A control's own overflow, as every field has, cuts what is in the control and not the
++        // control, so its answer isn't kept for what is in it.
++        if (at !== el || !isCut) met.push(at);
++        const cuts = at !== el && isCut;
++        if (cuts || zIndex !== "auto" || /^(absolute|fixed|sticky)$/.test(position)) {
++            layer = at;
++            break;
++        }
++    }
++    for (const one of met) known.set(one, layer);
++    return layer;
++}
++
++function measure(some: Iterable<HTMLElement>): void {
++    const read = [...some];
++    if (!read.length) return;
++    // Everything is read, and then only the limits that differ are written, so a touch where
++    // nothing has moved writes nothing and costs the page no new style or layout.
++    const near = new Map<Node, { el: Element; box: DOMRect }[]>();
++    // Only what stands round the areas being read can limit one, on a page of any length.
++    const boxes = read.map((area) => area.parentElement?.getBoundingClientRect()).filter((box) => box?.width);
++    const west = Math.min(...boxes.map((box) => box!.left)) - REACH;
++    const east = Math.max(...boxes.map((box) => box!.right)) + REACH;
++    const north = Math.min(...boxes.map((box) => box!.top)) - REACH;
++    const south = Math.max(...boxes.map((box) => box!.bottom)) + REACH;
++    const isRound = (b: DOMRect) => b.right > west && b.left < east && b.bottom > north && b.top < south;
++    const layers = new Map<Element, Element | null>();
++    const limits: [HTMLElement, number[]][] = [];
++    for (const area of read) {
++        const control = area.parentElement;
++        if (!control || !area.isConnected) continue;
++        const box = control.getBoundingClientRect();
++        if (!box.width || !box.height) continue;
++        // A page drawn at a scale (a slide) has its own px inside it.
++        const scale = control.offsetWidth ? box.width / control.offsetWidth : 1;
++        const target = parseFloat(getComputedStyle(area).scrollMarginTop) * scale || 0;
++        const wide = Math.max(0, (target - box.width) / 2);
++        const tall = Math.max(0, (target - box.height) / 2);
++        const limit = [Infinity, Infinity, Infinity, Infinity];
++        limits.push([area, limit]);
++        if (!wide && !tall) continue;
++
++        const root = control.getRootNode();
++        let others = near.get(root);
++        if (!others) {
++            others = [...(root as Document | ShadowRoot).querySelectorAll(PRESSABLE)]
++                .map((el) => ({ el, box: el.getBoundingClientRect() }))
++                .filter(({ el, box: b }) => isRound(b) && isPressable(el));
++            near.set(root, others);
++        }
++        for (const { el, box: b } of others) {
++            const l = Math.max(b.left, box.left - wide);
++            const r = Math.min(b.right, box.right + wide);
++            const t = Math.max(b.top, box.top - tall);
++            const d = Math.min(b.bottom, box.bottom + tall);
++            if (l >= r || t >= d || control.contains(el) || el.contains(control)) continue;
++            // A control standing on this one, or one this stands on, is not beside it.
++            const under = b.left <= box.left && b.right >= box.right && b.top <= box.top && b.bottom >= box.bottom;
++            const within = b.left >= box.left && b.right <= box.right && b.top >= box.top && b.bottom <= box.bottom;
++            if (under || within) continue;
++            // Asked 2px into the neighbour, since a strip under a pixel is not hit reliably.
++            const x = toward((l + r) / 2, b.left + b.width / 2);
++            const y = toward((t + d) / 2, b.top + b.height / 2);
++            if (layerOf(el, layers) !== layerOf(control, layers) && !isOnTop(el, x, y)) continue;
++            // Cut the one side on which the two stand furthest apart.
++            const gaps = [box.top - b.bottom, b.left - box.right, b.top - box.bottom, box.left - b.right];
++            const side = gaps.indexOf(Math.max(...gaps));
++            // Less a pixel, which the engine may round to either side of the edge.
++            limit[side] = Math.min(limit[side]!, Math.max(0, gaps[side]! - 1) / scale);
++        }
++    }
++    for (const [area, limit] of limits)
++        SIDES.forEach((side, i) => {
++            const name = `--_hit-${side}`;
++            const value = Number.isFinite(limit[i]) ? `${-limit[i]!}px` : "";
++            if (area.style.getPropertyValue(name) !== value) area.style.setProperty(name, value);
++        });
++}
++
++/** Once a run of changes (an opening panel, a scroll) has settled, and not on each of its frames. */
++function soon(changed: Iterable<HTMLElement>): void {
++    for (const area of changed) stale.add(area);
++    clearTimeout(timer);
++    timer = setTimeout(() => {
++        measure([...stale].filter((area) => shown.has(area)));
++        stale.clear();
++    }, 80);
++}
++
++function onView(entries: IntersectionObserverEntry[]): void {
++    const come: HTMLElement[] = [];
++    for (const { target, isIntersecting } of entries) {
++        const area = target.querySelector<HTMLElement>(":scope > glass-hit");
++        if (!area) continue;
++        if (!isIntersecting) shown.delete(area);
++        else if (!shown.has(area)) {
++            shown.add(area);
++            come.push(area);
++        }
++    }
++    if (come.length) soon(come);
++}
++
++function onTouch(event: TouchEvent): void {
++    const fingers = [...(event.changedTouches ?? [])];
++    measure(
++        [...shown].filter((area) => {
++            const control = area.parentElement;
++            if (!control) return false;
++            const box = control.getBoundingClientRect();
++            const reach = REACH * Math.max(1, control.offsetWidth ? box.width / control.offsetWidth : 1);
++            return fingers.some(
++                ({ clientX: x, clientY: y }) =>
++                    x > box.left - reach && x < box.right + reach && y > box.top - reach && y < box.bottom + reach,
++            );
++        }),
++    );
++}
++
++function watch(area: HTMLElement): void {
++    const control = area.parentElement;
++    if (!sizes || !views || !control) return;
++    views.observe(control);
++    sizes.observe(control);
++    if (control.parentElement) sizes.observe(control.parentElement);
++}
++
++function start(): void {
++    if (sizes || !areas.size || !pointer()?.matches) return;
++    // A control that has changed size may stand nearer to any of the others on the screen.
++    sizes = new ResizeObserver(() => soon(shown));
++    views = new IntersectionObserver(onView);
++    for (const area of areas) watch(area);
++    addEventListener("touchstart", onTouch, { capture: true, passive: true });
++}
++
++function stop(): void {
++    sizes?.disconnect();
++    views?.disconnect();
++    sizes = views = undefined;
++    shown.clear();
++    stale.clear();
++    clearTimeout(timer);
++    removeEventListener("touchstart", onTouch, { capture: true });
++}
++
++function onPointer(): void {
++    if (query?.matches) start();
++    else stop();
++}
++
++/** Keeps `area` off its neighbours until the returned function is called. */
++export function joinCrowd(area: HTMLElement): () => void {
++    areas.add(area);
++    // One listener for the page's life: a mouse can be put down for a finger at any time.
++    if (!query && (query = pointer())) query.addEventListener?.("change", onPointer);
++    const control = area.parentElement;
++    if (sizes) watch(area);
++    else start();
++    return () => {
++        areas.delete(area);
++        shown.delete(area);
++        stale.delete(area);
++        if (control) {
++            views?.unobserve(control);
++            sizes?.unobserve(control);
++        }
++        if (areas.size) {
++            if (sizes) soon(shown);
++            return;
++        }
++        stop();
++    };
++}
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index d74a281..a1b2475 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -29,6 +29,7 @@ import { Primitive } from "reka-ui";
+ import type { Size, Tone } from "../_shared/axes";
+ import { cn } from "../_shared/class-names";
+ import type { PrimitiveProps } from "../_shared/primitive";
++import { HitArea } from "../_shared/hit/HitArea";
+ import DotRing from "../_shared/feedback/DotRing.vue";
+ import { asElement } from "../../composables/motion/core/asElement";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+@@ -213,5 +214,6 @@ function guardDisabledActivation(event: MouseEvent): void {
+             <span v-show="loading" class="button-mark"><DotRing /></span>
+         </Transition>
+         <slot />
++        <HitArea v-if="!asChild" />
+     </Primitive>
+ </template>
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index a48899a..7672e4f 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -38,6 +38,7 @@
+                             @click="expand"
+                         >
+                             <Maximize2 class="expandable-container__icon" aria-hidden="true" />
++                            <HitArea />
+                         </button>
+                     </slot>
+                 </div>
+@@ -60,6 +61,7 @@
+                                 @click="collapse"
+                             >
+                                 <Minimize2 class="expandable-container__icon" aria-hidden="true" />
++                                <HitArea />
+                             </button>
+                         </slot>
+                     </div>
+@@ -72,6 +74,7 @@
+ 
+ <script setup lang="ts">
+ import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { Maximize2, Minimize2 } from "@lucide/vue";
+ import { FocusScope } from "reka-ui";
+ import { registerShortcut } from "../../composables/keyboard";
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index f740374..44e9604 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -129,8 +129,7 @@
+         place-items: center;
+         border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+         /* A glyph target on a floating plate reads the control role, as an icon-only
+-         * Button does. The box is already ≥44px under a coarse pointer via the shared
+-         * `[data-control-target]` floor (`utilities/responsive.css`). */
++         * Button does. On touch the size token rises to 44px. */
+         border-radius: var(--radius-control);
+         background: color-mix(in srgb, var(--card) 70%, transparent);
+         color: var(--muted-foreground);
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 613c25e..9aeb7eb 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -16,6 +16,7 @@ import {
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+@@ -48,10 +49,9 @@ const forwardedAttrs = computed(() => {
+        a flat cream pill lacks).
+        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
+        are `cursor-default`, the thing you click to open them is not. -->
+-    <!-- `data-control-target` is the shared coarse-pointer 44px floor
+-       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
+-       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+-       target on a phone. -->
++    <!-- `data-control-target` and `HitArea` are the shared coarse-pointer 44px target
++       (utilities/responsive.css), an area around the trigger: one a host sets lower (a
++       compact `h-8`) keeps that height on a phone and still takes a finger's press. -->
+     <RekaSelectTrigger
+         data-slot="select-trigger"
+         data-control-target
+@@ -89,5 +89,6 @@ const forwardedAttrs = computed(() => {
+                 class="transition-disclosure data-[turned]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+             />
+         </RekaSelectIcon>
++        <HitArea />
+     </RekaSelectTrigger>
+ </template>
+diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
+index 577463a..b896b8f 100644
+--- a/src/components/sortable-list/SortableHandle.vue
++++ b/src/components/sortable-list/SortableHandle.vue
+@@ -3,6 +3,7 @@ import "./styles.css";
+ import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
+ import { GripVertical } from "@lucide/vue";
+ 
++import { HitArea } from "../_shared/hit/HitArea";
+ import { useSortableItemContext } from "./context";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -33,5 +34,6 @@ const accessibleLabel = computed(
+     >
+         <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
+         <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
++        <HitArea />
+     </button>
+ </template>
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index d156450..6064f8a 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -80,6 +80,17 @@
+             oklch(from var(--foreground) l c h / var(--ink-seam));
+     }
+ 
++    /* On touch a row is the target's height and the list's inset holds the target's
++       overhang past the grip, so each grip's 44px area stays inside its own row: rows
++       stand edge to edge, and the plate clips what runs past it. */
++    .sortable-list {
++        padding-inline: max(var(--space-body), (var(--control-floor) - 1.5rem) / 2);
++    }
++
++    .sortable-item__content {
++        min-block-size: max(0px, var(--control-floor) - 2 * var(--space-body));
++    }
++
+     /* Two poles when there are two things to distribute, one left-packed child when
+        there is one. `justify-content` buys the whole F13 horizontal cure for one
+        declaration and zero API — the 7.0.0 row left 74.9% of its box empty at 1440 and
+@@ -171,8 +182,7 @@
+ 
+     /* ── the grip ───────────────────────────────────────────────────────────────
+        32 = the glyph plus its own padding on both sides, on the control role, as an
+-       icon-only Button. The coarse floor arrives through the existing
+-       `[data-control-target]` responsive block (44), which is why no 44 appears here. */
++       icon-only Button. On touch its 44px target is an area around it (`HitArea`). */
+     .sortable-handle {
+         --sortable-grip-glyph: var(--icon-md);
+         display: inline-flex;
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index d21fed5..b465cc7 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -4,6 +4,7 @@ import { springPreset } from "../../composables/motion/spring/springPresets";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useSpring } from "../../composables/motion/spring/useSpring";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { accentFor, aggregate, fillFor, layout } from "./geometry";
+ import type { TimelineProps, TimelineSegment } from "./types";
+ 
+@@ -373,6 +374,7 @@ defineExpose({ value });
+                             <path d="M5 13l4 4L19 7" />
+                         </svg>
+                     </span>
++                    <HitArea />
+                 </button>
+             </li>
+         </ul>
+@@ -413,9 +415,7 @@ defineExpose({ value });
+         position: relative;
+         /* The end marks sit centred on the track's ends, so half a mark's target lies
+            past each end. The plate reserves it on the inline axis as the marks row
+-           reserves it on the block axis below: a target never overhangs the plate.
+-           Half the fine target (`.tl__mark`, 1.5rem); the coarse arm below takes half
+-           of `--touch-target`. */
++           reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
+         padding-inline: 0.75rem;
+     }
+ 
+@@ -446,10 +446,7 @@ defineExpose({ value });
+         padding: 0;
+         list-style: none;
+         pointer-events: none;
+-        /* The axis reserves the tallest REAL target, not a decorative floor: WCAG
+-           2.5.8's 24px at fine. The 44px coarse reservation is one rule below, in
+-           this component's own `(pointer: coarse)` arm — an unconditional 44 would
+-           bank 20px of dead vertical on every desktop. */
++        /* The axis reserves the mark's own height, WCAG 2.5.8's 24px. */
+         min-block-size: 1.5rem;
+     }
+ 
+@@ -549,15 +546,9 @@ defineExpose({ value });
+     }
+ 
+     /* ── MARKS ─────────────────────────────────────────────────────────────────────
+-       The hit box inflates and the paint never does: the `<button>` carries the
+-       target, an inner `<span>` carries the disc. `[data-control-target]` DECLARES
+-       the mark a coarse-floor member — it is the census marker every interactive
+-       face in the library carries — but it cannot deliver the floor here: the shared
+-       rule in `utilities/responsive.css` is a bare attribute selector (0,1,0) and
+-       Vue suffixes every scoped selector with `[data-v-*]`, so this rule ships as
+-       (0,2,0) and out-specifies it on the very two properties it sets. The floor is
+-       therefore re-declared at this component's own specificity, off the SAME
+-       `--touch-target` token — see the `(pointer: coarse)` arm below. */
++       The `<button>` is the 24px mark and an inner `<span>` carries the disc. On a coarse
++       pointer its 44px target is an area around it (`HitArea`,
++       `utilities/responsive.css`), so the row and its reserves are the same on touch. */
+     .tl__mark {
+         display: grid;
+         place-items: center;
+@@ -575,25 +566,6 @@ defineExpose({ value });
+         transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+-    /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
+-       token at two declaration sites — never a second number typed beside it. The
+-       row reserves the inflated box too, or a 44px mark overhangs a 24px list by
+-       10px on both edges. */
+-    @media (pointer: coarse) {
+-        .tl {
+-            padding-inline: calc(var(--touch-target) / 2);
+-        }
+-
+-        .tl__marks {
+-            min-block-size: var(--touch-target);
+-        }
+-
+-        .tl__mark {
+-            min-inline-size: var(--touch-target);
+-            min-block-size: var(--touch-target);
+-        }
+-    }
+-
+     .tl__mark:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+diff --git a/src/styles/utilities/responsive.css b/src/styles/utilities/responsive.css
+index bf08057..9af0a2c 100644
+--- a/src/styles/utilities/responsive.css
++++ b/src/styles/utilities/responsive.css
+@@ -1,10 +1,41 @@
+-/* Interactive faces opt into the shared coarse-pointer floor. Their fine-pointer
+-   geometry remains component-owned and byte-for-byte unchanged. */
++/* The coarse-pointer floor. An element that wears `data-control-target` is at least the
++   touch target on both axes. A glass control wears it too, and carries its target as an area
++   around it instead (`_shared/hit/HitArea.ts`): the control keeps the size its own tokens
++   give it, and a centred box of at least the target takes the touch. Beside a neighbour the
++   area stops at the neighbour's edge (`--_hit-*`, `_shared/hit/crowd.ts`). Fine-pointer
++   geometry is the component's own. */
+ @layer components {
++    glass-hit {
++        display: none;
++    }
++
+     @media (pointer: coarse) {
+-        [data-control-target] {
++        [data-control-target]:not(:has(> glass-hit)) {
+             min-block-size: var(--touch-target, 2.75rem);
+             min-inline-size: var(--touch-target, 2.75rem);
+         }
++
++        :where([data-control-target]:has(> glass-hit)) {
++            position: relative;
++        }
++
++        glass-hit {
++            display: block;
++            position: absolute;
++            inset: 0;
++            contain: layout;
++            /* Holds the target as a length `crowd.ts` can read, in a shadow root too. */
++            scroll-margin: var(--touch-target, 2.75rem);
++        }
++
++        glass-hit::after {
++            content: "";
++            position: absolute;
++            --_past: min(0px, (100% - var(--touch-target, 2.75rem)) / 2);
++            top: max(var(--_past), var(--_hit-top, -100vmax));
++            right: max(var(--_past), var(--_hit-right, -100vmax));
++            bottom: max(var(--_past), var(--_hit-bottom, -100vmax));
++            left: max(var(--_past), var(--_hit-left, -100vmax));
++        }
+     }
+ }
+diff --git a/tests/components/_shared/crowd.test.ts b/tests/components/_shared/crowd.test.ts
+new file mode 100644
+index 0000000..80b13a6
+--- /dev/null
++++ b/tests/components/_shared/crowd.test.ts
+@@ -0,0 +1,124 @@
++// A touch area stops at the edge of the control beside it, so a press on what a control paints
++// is always that control's. The boxes are given, since the test page lays nothing out.
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { joinCrowd } from "@glass/components/_shared/hit/crowd";
++
++type Box = [x: number, y: number, w: number, h: number];
++let leaves: (() => void)[] = [];
++let views: ((isIntersecting: boolean) => void)[] = [];
++
++function control([x, y, w, h]: Box, tag = "button"): HTMLElement {
++    const el = document.createElement(tag);
++    el.getBoundingClientRect = () => new DOMRect(x, y, w, h);
++    Object.defineProperty(el, "offsetWidth", { value: w });
++    const area = document.createElement("glass-hit");
++    el.append(area);
++    document.body.append(el);
++    leaves.push(joinCrowd(area));
++    return el;
++}
++const limits = (el: HTMLElement) =>
++    ["top", "right", "bottom", "left"].map((side) =>
++        (el.querySelector("glass-hit") as HTMLElement).style.getPropertyValue(`--_hit-${side}`),
++    );
++const settle = () => vi.advanceTimersByTime(100);
++
++beforeEach(() => {
++    vi.useFakeTimers();
++    vi.stubGlobal("ResizeObserver", class { constructor(private run: () => void) {} observe() { this.run(); } unobserve() {} disconnect() {} });
++    views = [];
++    vi.stubGlobal("IntersectionObserver", class {
++        constructor(private run: (e: { target: Element; isIntersecting: boolean }[]) => void) {}
++        observe(target: Element) { this.run([{ target, isIntersecting: target.getBoundingClientRect().top < 800 }]); views.push((isIntersecting) => this.run([{ target, isIntersecting }])); }
++        unobserve() {} disconnect() {}
++    });
++    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
++    document.elementsFromPoint = () => [];
++    const real = getComputedStyle;
++    // The shared rule carries a 44px target; every other box is static and cuts nothing.
++    vi.stubGlobal("getComputedStyle", (el: Element) => {
++        const { position, overflowX, pointerEvents } = real(el);
++        return { scrollMarginTop: "44px", zIndex: "auto", position, pointerEvents, overflowX: overflowX || "visible" };
++    });
++});
++afterEach(() => {
++    leaves.forEach((leave) => leave());
++    leaves = [];
++    document.body.innerHTML = "";
++    vi.useRealTimers();
++    vi.unstubAllGlobals();
++});
++
++describe("a touch area beside a neighbour", () => {
++    it("stops a pixel short of the next control in a row, and in a column", () => {
++        const [one, two] = [control([0, 0, 28, 50]), control([32, 0, 28, 50])];
++        const [up, down] = [control([200, 0, 80, 32]), control([200, 36, 80, 32])];
++        settle();
++        expect(limits(one)).toEqual(["", "-3px", "", ""]);
++        expect(limits(two)).toEqual(["", "", "", "-3px"]);
++        expect(limits(up)).toEqual(["", "", "-3px", ""]);
++        expect(limits(down)).toEqual(["-3px", "", "", ""]);
++    });
++
++    it("keeps its whole reach where nothing stands in it, over a field it stands on, and past text", () => {
++        const alone = control([0, 0, 28, 28]);
++        const field = document.createElement("input");
++        field.getBoundingClientRect = () => new DOMRect(100, 0, 300, 40);
++        const text = document.createElement("p");
++        text.getBoundingClientRect = () => new DOMRect(30, 0, 60, 28);
++        document.body.append(field, text);
++        const clear = control([360, 6, 28, 28]);
++        settle();
++        expect(limits(alone)).toEqual(["", "", "", ""]);
++        expect(limits(clear)).toEqual(["", "", "", ""]);
++    });
++
++    it("gives the reach back when the neighbour leaves", () => {
++        const one = control([0, 0, 28, 28]);
++        const two = control([32, 0, 28, 28]);
++        settle();
++        expect(limits(one)[1]).toBe("-3px");
++        two.remove();
++        leaves.pop()!();
++        settle();
++        expect(limits(one)[1]).toBe("");
++    });
++
++    it("reads what is on the screen, and the rest once it comes into view", () => {
++        const [one] = [control([0, 2000, 28, 28]), control([32, 2000, 28, 28])];
++        settle();
++        expect(limits(one!)[1]).toBe("");
++        views.forEach((view) => view(true));
++        settle();
++        expect(limits(one!)[1]).toBe("-3px");
++    });
++
++    it("reads the areas a finger can reach as it goes down, and no others", () => {
++        const [near, far] = [control([0, 0, 28, 28]), control([0, 400, 28, 28])];
++        settle();
++        for (const y of [0, 400]) {
++            const late = document.createElement("a");
++            late.setAttribute("href", "#");
++            late.getBoundingClientRect = () => new DOMRect(32, y, 28, 28);
++            document.body.append(late);
++        }
++        const down = new Event("touchstart");
++        Object.defineProperty(down, "changedTouches", { value: [{ clientX: 30, clientY: 14 }] });
++        window.dispatchEvent(down);
++        expect(limits(near)[1]).toBe("-3px");
++        expect(limits(far)[1]).toBe("");
++    });
++
++    it("isn't stopped by a row its own scroller has cut off", () => {
++        const foot = control([0, 40, 28, 28]);
++        const list = document.createElement("div");
++        list.style.overflowX = "auto";
++        const row = document.createElement("button");
++        row.getBoundingClientRect = () => new DOMRect(0, 4, 28, 32);
++        list.append(row);
++        document.body.append(list);
++        document.elementsFromPoint = () => [document.body];
++        settle();
++        expect(limits(foot)[0]).toBe("");
++    });
++});
+diff --git a/tests/components/custom/timeline/timeline.contract.test.ts b/tests/components/custom/timeline/timeline.contract.test.ts
+index a5f7d1a..7555ba7 100644
+--- a/tests/components/custom/timeline/timeline.contract.test.ts
++++ b/tests/components/custom/timeline/timeline.contract.test.ts
+@@ -251,38 +251,23 @@ describe("T-A11Y-1 — one roving tab stop over the mark list", () => {
+     });
+ });
+ 
+-describe("T-TARGET-1 — the coarse floor actually reaches the mark", () => {
+-    it("the shared `[data-control-target]` rule is OUT-SPECIFIED by the scoped mark", () => {
+-        // The shared rule is a bare attribute selector — (0,1,0). Vue suffixes
+-        // every scoped selector with `[data-v-*]`, so `.tl__mark` ships as
+-        // (0,2,0) and wins on the very two properties the shared rule sets. The
+-        // attribute alone therefore cannot lift this mark to 44px, whatever the
+-        // markup says.
+-        const shared = readFileSync(RESPONSIVE, "utf8");
+-        expect(shared).toMatch(
+-            /@media\s*\(pointer:\s*coarse\)[\s\S]*?\[data-control-target\]\s*\{/,
+-        );
+-        expect(shared).not.toMatch(/[.#][\w-]+\[data-control-target\]/);
+-
++describe("T-TARGET-1 — a mark's 44px touch target is an area around it", () => {
++    it("the mark keeps its 24px box on every pointer", () => {
+         const mark = live.match(/\.tl__mark\s*\{([\s\S]*?)\}/);
+         expect(mark, `${SFC} declares a .tl__mark rule`).not.toBeNull();
+         expect(mark![1]).toMatch(/min-inline-size:\s*1\.5rem/);
+         expect(mark![1]).toMatch(/min-block-size:\s*1\.5rem/);
++        expect(live).not.toMatch(/pointer:\s*coarse/);
+     });
+ 
+-    it("so the SFC re-declares the floor at its own specificity, off `--touch-target`", () => {
+-        // MUTATION THAT REDS THIS: delete the coarse arm and lean on the shared
+-        // attribute rule — which never bit. WCAG 2.5.5's 44px is the intent the
+-        // markup's `data-control-target` declares; this is where it lands.
+-        const coarse = atRuleBody(live, "@media (pointer: coarse)");
+-        expect(coarse, `${SFC} declares a (pointer: coarse) arm`).not.toBeNull();
+-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-inline-size:\s*var\(--touch-target/);
+-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
+-        // The row reserves the inflated box, or a 44px mark overhangs a 24px
+-        // list by 10px on both edges.
+-        expect(coarse!).toMatch(/\.tl__marks\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
+-        // One value, two declaration sites — never a re-typed 2.75rem.
+-        expect(coarse!).not.toMatch(/2\.75rem/);
++    it("each mark carries the hit area the shared coarse rule sizes", () => {
++        const wrapper = mount(Timeline, { props: { segments, label: "Install" } });
++        for (const mark of wrapper.findAll(".tl__mark")) {
++            expect(mark.attributes("data-control-target")).toBe("");
++            expect(mark.find("glass-hit").exists()).toBe(true);
++        }
++        const shared = readFileSync(RESPONSIVE, "utf8");
++        expect(shared).toMatch(/glass-hit::after\s*\{[^}]*var\(--touch-target/);
+     });
+ });
+ 

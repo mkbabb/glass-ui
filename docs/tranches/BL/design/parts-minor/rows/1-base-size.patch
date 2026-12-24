@@ -1,0 +1,381 @@
+diff --git a/.published-roster b/.published-roster
+index 5e9b36a..dc773a2 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -172,6 +172,7 @@ theme --shadow-glass-overlay
+ theme --shadow-glass-quiet
+ theme --shadow-glass-resting
+ theme --shadow-glass-wash
++theme --spacing
+ theme --spacing-atom
+ theme --spacing-body
+ theme --spacing-chart-margin
+diff --git a/README.md b/README.md
+index fee8bd9..d5a7a6b 100644
+--- a/README.md
++++ b/README.md
+@@ -261,6 +261,16 @@ Every other `--shadow-*` name in the stylesheets is internal and may change in a
+ 
+ **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
+ 
++**The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
++
++```css
++:root {
++    --ui-base-size: 16px;
++}
++```
++
++Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that loads the sheet; on an element below that it reaches the parts' own rules and not the tokens. `14px` draws glass as a 14px root would. Write it as one `px` or `rem` length. Your own Tailwind spacing utilities follow it too, since they and glass's parts read one `--spacing` step: under a 14px root and a 16px base your `p-4` goes from 14px to 16. Leave `--spacing` alone, or glass's parts leave the base with yours; a length of your own that should stay on the root is written out, `p-[1rem]`. Three things don't follow it: a `@media` or `@container` width, the 44px touch target, which never goes under 44px, and what glass states in `px` (hairlines, and the 4, 6 and 12px corners). A base in `px` no longer follows the reader's text-size setting, so prefer `rem` wherever your root allows it.
++
+ ## Typography
+ 
+ Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. The `@theme` block in `theme.css` maps these to Tailwind's `--font-size-*` tokens, so `text-sm` / `text-lg` adopt the golden-ratio scale.
+diff --git a/demo/vite.demo-dist.config.ts b/demo/vite.demo-dist.config.ts
+index b6401af..e38458a 100644
+--- a/demo/vite.demo-dist.config.ts
++++ b/demo/vite.demo-dist.config.ts
+@@ -4,6 +4,7 @@ import { resolve } from "node:path";
+ import tailwindcss from "@tailwindcss/vite";
+ import vue from "@vitejs/plugin-vue";
+ import { defineConfig, type Plugin } from "vite";
++import { baseSize } from "../vite.base-size";
+ import { darkModeStamp } from "../vite.dark-stamp";
+ import { glassCssTarget } from "../vite.targets";
+ import { normalizeBackdropFilterPairs } from "../vite.style-fold";
+@@ -122,6 +123,7 @@ export default defineConfig({
+         pagesHeaders(),
+         pagesAssetMiss(),
+     ],
++    css: { postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         // A dedicated output dir — NEVER the library `dist/` (which the
+diff --git a/src/components/_shared/shape/baseSize.ts b/src/components/_shared/shape/baseSize.ts
+new file mode 100644
+index 0000000..91b0f7a
+--- /dev/null
++++ b/src/components/_shared/shape/baseSize.ts
+@@ -0,0 +1,11 @@
++/**
++ * The base size at `el`, in px: `--ui-base-size` as a page sets it (`14px`, `1.1rem`), else
++ * the root's font size. Every `rem` in glass's sheets reads the same value
++ * (`vite.base-size.ts`), so a length script compares against one is read here.
++ */
++export function baseSizePx(el: HTMLElement, style: CSSStyleDeclaration = getComputedStyle(el)): number {
++    const set = /^([\d.]+)(px|rem)$/.exec(style.getPropertyValue("--ui-base-size").trim());
++    if (set?.[2] === "px") return Number(set[1]);
++    const root = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
++    return set ? Number(set[1]) * root : root;
++}
+diff --git a/src/components/_shared/shape/useBarShape.ts b/src/components/_shared/shape/useBarShape.ts
+index 5a482e1..2382e83 100644
+--- a/src/components/_shared/shape/useBarShape.ts
++++ b/src/components/_shared/shape/useBarShape.ts
+@@ -1,4 +1,5 @@
+ import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
++import { baseSizePx } from "./baseSize";
+ 
+ /* THE BAR SHAPE (U/B7 G1-7). A control on its rung is a stadium. Past its rung it
+  * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
+@@ -11,15 +12,14 @@ import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+  * it live, so a label that wraps at a narrow viewport and unwraps at a wide one
+  * changes shape with it, and takes the first reading too. */
+ 
+-/** The inline size past which a control reads as a bar, in rem. */
+-const BAR_INLINE_REM = 20;
++/** The inline size past which a control reads as a bar, in base sizes (20rem). */
++const BAR_INLINE = 20;
+ 
+ /** Whether `el` is past its rung. */
+ function isPastRung(el: HTMLElement): boolean {
+     const style = getComputedStyle(el);
+     const rect = el.getBoundingClientRect();
+-    const rem = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
+-    if (rect.width > BAR_INLINE_REM * rem + 0.5) return true;
++    if (rect.width > BAR_INLINE * baseSizePx(el, style) + 0.5) return true;
+     const rung = parseFloat(style.minBlockSize);
+     return Number.isFinite(rung) && rung > 0 && rect.height > rung + 0.5;
+ }
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 4308400..ccaf491 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -465,7 +465,7 @@ const contentClass = computed(() =>
+     cn(
+         "fixed z-modal",
+         surfaceClass("floating"),
+-        props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
++        props.scroll ? "max-h-[calc(100dvh_-_--spacing(8))] overflow-y-auto" : "",
+         props.class,
+     ),
+ );
+diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
+index 5ec8595..5a39a78 100644
+--- a/src/components/toast/ToastAction.vue
++++ b/src/components/toast/ToastAction.vue
+@@ -19,7 +19,7 @@ const props = defineProps<ToastActionProps>();
+                 // The 32px toast-action height rides the ONE `--ui-scale`
+                 // comfort axis inline (a single-consumer rung, scaled without minting a
+                 // dedicated token per the no-overfit discipline).
+-                'focus-ring inline-flex h-[calc(2rem*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
++                'focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
+                 props.class,
+             )
+         "
+diff --git a/src/styles/theme/literals.css b/src/styles/theme/literals.css
+index b2d6835..9775f82 100644
+--- a/src/styles/theme/literals.css
++++ b/src/styles/theme/literals.css
+@@ -12,6 +12,12 @@
+    theme/dark.css. */
+ 
+ @theme {
++    /* The spacing step, Tailwind's own `0.25rem`, restated so the utilities glass's parts
++       wear multiply `--ui-base-size` with the rest of the geometry (vite.base-size.ts). A
++       site's own spacing utilities read the same step, so they follow a base the page sets.
++       Restating `--spacing` in a site's `@theme` takes glass's parts off the base too. */
++    --spacing: 0.25rem;
++
+     /* ═══════════════════════════════════════════════
+        Animation → animate-* utilities
+        ═══════════════════════════════════════════════ */
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index eb4e402..17eac20 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -2,6 +2,11 @@
+    @import-ed by tokens.css immediately AFTER offsets.css; adjacent same-selector
+    :root blocks resolve identically, so the dist is byte-isomorphic. */
+ :root {
++    /* THE BASE SIZE. Every `rem` in glass's sheets ships as a multiple of
++       `--ui-base-size` (`vite.base-size.ts`), so a page whose own root is not 16px sets
++       one line, `--ui-base-size: 16px`, and glass keeps its size. It is not declared
++       here: unset it reads `1rem`, and a page's declaration wins from any layer. It sets
++       the size everything starts from; `--ui-scale` then grows the controls. */
+     /* `--ui-scale` is the MASTER comfortable-sizing scalar — one unitless knob
+        (registered @property <number>, inherits:true, identity 1) every
+        interactive-control magnitude derives through `calc(<base> * var(--ui-scale))`,
+@@ -297,14 +302,14 @@
+     /* WCAG 2.5.5 floor for the NON-dock coarse-pointer surfaces, read by the
+        `@media (pointer: coarse)` block in utilities.css. Numerically equal to
+        `--dock-touch-target`, kept distinct so the two floors retune independently. */
+-    --touch-target: 2.75rem; /* 44px */
++    --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
+ 
+     /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
+        slider's box is this long on its short axis, and each end of a range takes a
+        target this wide inside it (`slider/styles.css`). That file `max()`es it against
+        the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
+        shrink one. */
+-    --slider-touch-target: 2.75rem; /* 44px */
++    --slider-touch-target: max(2.75rem, 44px); /* 44px */
+ 
+     /* The Slider's size rungs per `data-size`. The track height is the band's one
+        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's
+diff --git a/tests/styles/base-size.test.ts b/tests/styles/base-size.test.ts
+new file mode 100644
+index 0000000..24936ca
+--- /dev/null
++++ b/tests/styles/base-size.test.ts
+@@ -0,0 +1,33 @@
++// `--ui-base-size` is the one length glass is drawn from: the build turns each `rem` a rule
++// states into a multiple of it, and leaves alone what is not a length glass draws.
++import { describe, expect, it } from "vitest";
++import postcss from "postcss";
++import { baseSize, onBaseSize } from "../../vite.base-size";
++
++const run = (css: string): string => postcss([baseSize()]).process(css, { from: undefined }).css;
++
++describe("the base size", () => {
++    it("multiplies a declaration's rem by the base, 1rem where a host sets none", () => {
++        expect(onBaseSize("2.75rem")).toBe("calc(2.75*var(--ui-base-size,1rem))");
++        expect(onBaseSize("clamp(1rem, 2vw, 1.5rem)")).toBe(
++            "clamp(var(--ui-base-size,1rem), 2vw, calc(1.5*var(--ui-base-size,1rem)))",
++        );
++    });
++
++    it("reaches a token's value and a rule's alike, and is stable on a second pass", () => {
++        const once = run(":root { --a: 0.5rem } .b { padding: 1rem var(--a) }");
++        expect(once).not.toMatch(/[\d.]+rem(?!\))/);
++        expect(run(once)).toBe(once);
++    });
++
++    it("leaves strings, urls, px, em and the conditions of a rule as they are", () => {
++        for (const css of [
++            '.a { content: "2rem" }',
++            ".a { background: url(x-2rem.png) }",
++            ".a { border-radius: 6px; margin: 1em }",
++            '@property --x { syntax: "<length>"; inherits: true; initial-value: 0px }',
++        ])
++            expect(run(css)).toBe(css);
++        expect(run("@media (min-width: 40rem) { .a { gap: 1px } }")).toContain("(min-width: 40rem)");
++    });
++});
+diff --git a/vite.base-size.ts b/vite.base-size.ts
+new file mode 100644
+index 0000000..2980177
+--- /dev/null
++++ b/vite.base-size.ts
+@@ -0,0 +1,50 @@
++import postcss, { type Plugin } from "postcss";
++
++/**
++ * vite.base-size — every `rem` glass writes is a multiple of `--ui-base-size`.
++ *
++ * A page that sets `--ui-base-size: 14px` draws glass as a 14px root would, whatever its
++ * own root font size is. Unset, the base is `1rem`, so a page that sets nothing draws as
++ * it always has and follows the reader's own text size.
++ *
++ * The sources keep writing `rem`, and the build turns each one into
++ * `calc(<n> * var(--ui-base-size, 1rem))`: a new rule is covered the day it is written,
++ * and no sheet can forget the base. The property is never declared, so a page's own
++ * declaration wins from any layer and any import order. Set it where glass's tokens
++ * resolve: `:root`, or `:host` in a shadow root that loads the sheet.
++ *
++ * Two places keep their `rem`, because CSS reads no custom property there: the condition of
++ * an at-rule (`@media`, `@container`) and an `@property` initial value.
++ */
++const REM =
++    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^)]*\)|var\(\s*--ui-base-size\s*,\s*1rem\s*\)|(?<![\w.#-])([+-]?(?:\d+\.?\d*|\.\d+))rem\b/g;
++
++export function onBaseSize(value: string): string {
++    return value.replace(REM, (match, count: string | undefined) => {
++        if (count === undefined) return match;
++        const times = Number(count);
++        if (times === 0) return match;
++        return times === 1 ? "var(--ui-base-size,1rem)" : `calc(${times}*var(--ui-base-size,1rem))`;
++    });
++}
++
++/** The pass over one stylesheet. A second run changes nothing. */
++export function baseSize(): Plugin {
++    return {
++        postcssPlugin: "glass-ui:base-size",
++        OnceExit(root) {
++            root.walkDecls((decl) => {
++                if (!decl.value.includes("rem")) return;
++                const parent = decl.parent;
++                if (parent?.type === "atrule" && "name" in parent && parent.name === "property") return;
++                decl.value = onBaseSize(decl.value);
++            });
++        },
++    };
++}
++baseSize.postcss = true as const;
++
++/** The same pass over text, for the sheets the build copies rather than compiles. */
++export function baseSizeCss(css: string): string {
++    return css.includes("rem") ? postcss([baseSize()]).process(css, { from: undefined }).css : css;
++}
+diff --git a/vite.config.ts b/vite.config.ts
+index b14e24f..16f3b77 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -2,6 +2,7 @@ import { resolve } from "node:path";
+ import tailwindcss from "@tailwindcss/vite";
+ import vue from "@vitejs/plugin-vue";
+ import { defineConfig } from "vite";
++import { baseSize } from "./vite.base-size";
+ import { darkModeStamp } from "./vite.dark-stamp";
+ import {
+     libraryEntries,
+@@ -60,7 +61,8 @@ export default defineConfig({
+     // `dist/` resolves inside `node_modules`, no widening needed.
+     // The SFC sheets are lowered to `glassCssTarget` by lightningcss, which must never lower
+     // `light-dark()` (vite.targets.ts, U/B8 N-1).
+-    css: { lightningcss: glassLightningcss },
++    // Every `rem` reads the base size a page may set (vite.base-size.ts).
++    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         copyPublicDir: false,
+diff --git a/vite.iter.config.ts b/vite.iter.config.ts
+index f413d34..fe90338 100644
+--- a/vite.iter.config.ts
++++ b/vite.iter.config.ts
+@@ -8,6 +8,7 @@ import {
+ } from "./vite.library";
+ import { publishStyleAssets } from "./vite.style-assets";
+ import { componentSheets } from "./vite.component-sheets";
++import { baseSize } from "./vite.base-size";
+ import { glassCssTarget, glassLightningcss } from "./vite.targets";
+ 
+ export default defineConfig({
+@@ -17,7 +18,7 @@ export default defineConfig({
+         componentSheets(),
+         publishStyleAssets(),
+     ],
+-    css: { lightningcss: glassLightningcss },
++    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`
+diff --git a/vite.style-assets.ts b/vite.style-assets.ts
+index 6365cb8..e9c534b 100644
+--- a/vite.style-assets.ts
++++ b/vite.style-assets.ts
+@@ -19,6 +19,7 @@ import {
+     inlineFonts,
+     linkFonts,
+     normalizeShippedBackdropPairs,
++    baseSizeStyleAssets,
+     minifyStyleAssets,
+     collectStyleClosure,
+     type StyleClosure,
+@@ -74,6 +75,7 @@ function addWatchInputs(plugin: { addWatchFile: (path: string) => void }, root:
+         "scripts/verify-export-types.mjs",
+         "vite.config.ts",
+         "vite.iter.config.ts",
++        "vite.base-size.ts",
+     ];
+     for (const path of fixed) plugin.addWatchFile(resolve(root, path));
+     for (const path of closure.sources) plugin.addWatchFile(path);
+@@ -178,6 +180,7 @@ export function publishStyleAssets(): Plugin {
+                     distComponents,
+                     ...chunkSheets(outputRoot),
+                 );
++                baseSizeStyleAssets(distStyles, distComponents, ...chunkSheets(outputRoot));
+                 minifyStyleAssets(distStyles, distComponents);
+                 stageTypesAndRelays(outputRoot);
+                 generateComponentStyles(outputRoot, closure.orderedCssSources);
+diff --git a/vite.style-fold.ts b/vite.style-fold.ts
+index 55cc7d2..1ab8689 100644
+--- a/vite.style-fold.ts
++++ b/vite.style-fold.ts
+@@ -1,3 +1,4 @@
++import { baseSizeCss } from "./vite.base-size";
+ import {
+     cpSync,
+     existsSync,
+@@ -568,6 +569,15 @@ export function normalizeShippedBackdropPairs(...paths: string[]): void {
+     }
+ }
+ 
++/** Every shipped sheet's `rem` on `--ui-base-size` (vite.base-size.ts), in place. */
++export function baseSizeStyleAssets(...cssRoots: string[]): void {
++    for (const path of cssFilesUnder(...cssRoots)) {
++        const src = readFileSync(path, "utf-8");
++        const out = baseSizeCss(src);
++        if (out !== src) writeFileSync(path, out, "utf-8");
++    }
++}
++
+ /**
+  * minifyStyleAssets — BG.W-CSS-MINIFY (F8.4): minify EVERY published `.css`
+  * partial under the `dist/styles` subtree (strip comments + collapse whitespace
+diff --git a/vite.utility-emit.ts b/vite.utility-emit.ts
+index ba4bded..b867994 100644
+--- a/vite.utility-emit.ts
++++ b/vite.utility-emit.ts
+@@ -234,6 +234,10 @@ export async function emitComponentUtilities(
+         });
+     }
+ 
++    // glass sets the spacing step in its theme, for the base size (theme/literals.css), and a
++    // page that takes the emitted sheet without that theme still needs the step.
++    glassDefined.delete("--spacing");
++
+     const referenced = new Set<string>();
+     const keptStr = kept.toString();
+     const varRe = /var\(\s*(--[a-zA-Z0-9_-]+)/g;

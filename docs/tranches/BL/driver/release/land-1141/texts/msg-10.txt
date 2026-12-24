@@ -1,0 +1,3 @@
+test(dock): the wheel cell reads the glide's tail, or a landed run under Reduce Motion
+
+The cell waited for the glide to hold the snap at its target. Under Reduce Motion the glide lasts 150 ms, and in WebKit it lands in the frame that reaches the target, so there the wait ran out before the cell read anything. It now waits for the target alone, asserts that the glide held the run wherever motion isn't reduced, and reads the resize as before.

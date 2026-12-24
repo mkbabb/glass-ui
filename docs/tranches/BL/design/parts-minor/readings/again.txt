@@ -1,0 +1,32 @@
+upkeep-minor/cure.patch Dec 24 02:56:40 2026 clean conflicts: none
+material-minor/cure.patch Dec 24 00:57:59 2026 3way conflicts: none
+a11y-minor/cure.patch Dec 24 01:46:08 2026 clean conflicts: none
+defaults-minor/cure-on-lanes.patch Dec 23 22:23:21 2026 3way conflicts: none
+row 2-density: src/styles/tokens/light-dark.css src/styles/tokens/sizing.css 
+row 5-select-trigger: src/components/select/SelectTrigger.vue src/styles/glass/control-surfaces.css 
+row 7-direction: src/components/command/Command.vue src/components/radio-group/RadioGroup.vue src/components/select/Select.vue src/components/slider/Slider.vue src/components/table/TableHead.vue 
+types on-lanes exit 0 03:17:09
+    |              ^
+209 |          color: var(--foreground);
+210 |          background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+built on-lanes all 03:17:29
+types cure exit 0 03:17:54
+    |              ^
+209 |          color: var(--foreground);
+210 |          background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+built cure all 03:18:11
+witness on-lanes 03:18:17
+witness cure 03:18:23
+rows add up to cure.patch
+cure.patch applies to v11.4.0
+cure-on-lanes.patch applies to the lanes ahead
+Dec 24 03:18:24 2026 147173 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/cure-on-lanes.patch
+Dec 24 03:18:24 2026 146842 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/cure.patch
+Dec 24 03:18:23 2026 19568 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/1-base-size.patch
+Dec 24 03:18:23 2026 32996 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/2-density.patch
+Dec 24 03:18:23 2026 37688 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/3-hit-area.patch
+Dec 24 03:18:23 2026 2685 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/4-labeled-field.patch
+Dec 24 03:18:24 2026 4810 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/5-select-trigger.patch
+Dec 24 03:18:24 2026 726 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/6-type.patch
+Dec 24 03:18:24 2026 51373 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/parts-minor/rows/7-direction.patch
+done

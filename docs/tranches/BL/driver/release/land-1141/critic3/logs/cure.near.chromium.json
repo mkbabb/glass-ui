@@ -1,0 +1,588 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c3.config.ts",
+      "tests-visual/zz-c3.spec.ts",
+      "--project=chromium-headless-new",
+      "-g",
+      "near",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/c3.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c3.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/critic3/logs/cure.near.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 50766 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/d3/",
+      "url": "http://localhost:50766",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-c3.spec.ts",
+      "file": "zz-c3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "near 844>390",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 75890,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 near 844>390 | current null focus 8 (focus seat-8) | 0/1092 off -6 => 221/1546 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 9 (focus seat-9) | 0/1092 off 42 => 0/1546 off 269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 11 (focus seat-11) | 0/1092 off 138 => 0/1546 off 365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 13 (focus seat-13) | 0/1092 off 234 => 0/1546 off 461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 26 (focus seat-26) | 1092/1092 off -234 => 1546/1546 off -461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 28 (focus seat-28) | 1092/1092 off -138 => 1546/1546 off -365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 30 (focus seat-30) | 1092/1092 off -42 => 1546/1546 off -269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null focus 31 (focus seat-31) | 1092/1092 off 6 => 1325/1546 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 8 (focus seat-8) | 0/1092 off -6 => 221/1546 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 9 (focus seat-9) | 0/1092 off 42 => 0/1546 off 269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 11 (focus seat-11) | 0/1092 off 138 => 0/1546 off 365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 13 (focus seat-13) | 0/1092 off 234 => 0/1546 off 461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 26 (focus seat-26) | 1092/1092 off -234 => 1546/1546 off -461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 28 (focus seat-28) | 1092/1092 off -138 => 1546/1546 off -365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 30 (focus seat-30) | 1092/1092 off -42 => 1546/1546 off -269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current null press 31 (focus seat-31) | 1092/1092 off 6 => 1325/1546 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 8 (focus seat-8) | 0/1188 off -6 => 221/1642 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 9 (focus seat-9) | 0/1188 off 42 => 0/1642 off 269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 11 (focus seat-11) | 0/1188 off 138 => 0/1642 off 365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 13 (focus seat-13) | 0/1188 off 234 => 0/1642 off 461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 26 (focus seat-26) | 1188/1188 off -234 => 1642/1642 off -461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 28 (focus seat-28) | 1188/1188 off -138 => 1642/1642 off -365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 30 (focus seat-30) | 1188/1188 off -42 => 1642/1642 off -269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 focus 31 (focus seat-31) | 1188/1188 off 6 => 1421/1642 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 8 (focus seat-8) | 0/1188 off -6 => 221/1642 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 9 (focus seat-9) | 0/1188 off 42 => 0/1642 off 269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 11 (focus seat-11) | 0/1188 off 138 => 0/1642 off 365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 13 (focus seat-13) | 0/1188 off 234 => 0/1642 off 461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 26 (focus seat-26) | 1188/1188 off -234 => 1642/1642 off -461 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 28 (focus seat-28) | 1188/1188 off -138 => 1642/1642 off -365 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 30 (focus seat-30) | 1188/1188 off -42 => 1642/1642 off -269 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 844>390 | current 20 press 31 (focus seat-31) | 1188/1188 off 6 => 1421/1642 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:32:57.691Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-cc95fb9ebc6034fd6aa5",
+          "file": "zz-c3.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "near 932>430",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 75411,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 near 932>430 | current null focus 8 (focus seat-8) | 0/1004 off -50 => 201/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 9 (focus seat-9) | 0/1004 off -2 => 249/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 11 (focus seat-11) | 0/1004 off 94 => 0/1506 off 345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 13 (focus seat-13) | 0/1004 off 190 => 0/1506 off 441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 26 (focus seat-26) | 1004/1004 off -190 => 1506/1506 off -441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 28 (focus seat-28) | 1004/1004 off -94 => 1506/1506 off -345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 30 (focus seat-30) | 1004/1004 off 2 => 1257/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null focus 31 (focus seat-31) | 1004/1004 off 50 => 1305/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 8 (focus seat-8) | 0/1004 off -50 => 201/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 9 (focus seat-9) | 0/1004 off -2 => 249/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 11 (focus seat-11) | 0/1004 off 94 => 0/1506 off 345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 13 (focus seat-13) | 0/1004 off 190 => 0/1506 off 441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 26 (focus seat-26) | 1004/1004 off -190 => 1506/1506 off -441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 28 (focus seat-28) | 1004/1004 off -94 => 1506/1506 off -345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 30 (focus seat-30) | 1004/1004 off 2 => 1257/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current null press 31 (focus seat-31) | 1004/1004 off 50 => 1305/1506 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 8 (focus seat-8) | 0/1100 off -50 => 201/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 9 (focus seat-9) | 0/1100 off -2 => 249/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 11 (focus seat-11) | 0/1100 off 94 => 0/1602 off 345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 13 (focus seat-13) | 0/1100 off 190 => 0/1602 off 441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 26 (focus seat-26) | 1100/1100 off -190 => 1602/1602 off -441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 28 (focus seat-28) | 1100/1100 off -94 => 1602/1602 off -345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 30 (focus seat-30) | 1100/1100 off 2 => 1353/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 focus 31 (focus seat-31) | 1100/1100 off 50 => 1401/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 8 (focus seat-8) | 0/1100 off -50 => 201/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 9 (focus seat-9) | 0/1100 off -2 => 249/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 11 (focus seat-11) | 0/1100 off 94 => 0/1602 off 345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 13 (focus seat-13) | 0/1100 off 190 => 0/1602 off 441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 26 (focus seat-26) | 1100/1100 off -190 => 1602/1602 off -441 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 28 (focus seat-28) | 1100/1100 off -94 => 1602/1602 off -345 CUT\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 30 (focus seat-30) | 1100/1100 off 2 => 1353/1602 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 932>430 | current 20 press 31 (focus seat-31) | 1100/1100 off 50 => 1401/1602 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:34:13.719Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-fcb2398687e0d393f3ba",
+          "file": "zz-c3.spec.ts",
+          "line": 56,
+          "column": 5
+        },
+        {
+          "title": "near 1024>768",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 400000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 75237,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C3 near 1024>768 | current null focus 8 (focus seat-8) | 0/912 off -96 => 32/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 9 (focus seat-9) | 0/912 off -48 => 80/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 11 (focus seat-11) | 0/912 off 48 => 0/1168 off 176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 13 (focus seat-13) | 0/912 off 144 => 0/1168 off 272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 26 (focus seat-26) | 912/912 off -144 => 1168/1168 off -272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 28 (focus seat-28) | 912/912 off -48 => 1168/1168 off -176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 30 (focus seat-30) | 912/912 off 48 => 1088/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null focus 31 (focus seat-31) | 912/912 off 96 => 1136/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 8 (focus seat-8) | 0/912 off -96 => 32/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 9 (focus seat-9) | 0/912 off -48 => 80/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 11 (focus seat-11) | 0/912 off 48 => 0/1168 off 176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 13 (focus seat-13) | 0/912 off 144 => 0/1168 off 272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 26 (focus seat-26) | 912/912 off -144 => 1168/1168 off -272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 28 (focus seat-28) | 912/912 off -48 => 1168/1168 off -176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 30 (focus seat-30) | 912/912 off 48 => 1088/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current null press 31 (focus seat-31) | 912/912 off 96 => 1136/1168 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 8 (focus seat-8) | 0/1008 off -96 => 32/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 9 (focus seat-9) | 0/1008 off -48 => 80/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 11 (focus seat-11) | 0/1008 off 48 => 0/1264 off 176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 13 (focus seat-13) | 0/1008 off 144 => 0/1264 off 272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 26 (focus seat-26) | 1008/1008 off -144 => 1264/1264 off -272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 28 (focus seat-28) | 1008/1008 off -48 => 1264/1264 off -176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 30 (focus seat-30) | 1008/1008 off 48 => 1184/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 focus 31 (focus seat-31) | 1008/1008 off 96 => 1232/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 8 (focus seat-8) | 0/1008 off -96 => 32/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 9 (focus seat-9) | 0/1008 off -48 => 80/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 11 (focus seat-11) | 0/1008 off 48 => 0/1264 off 176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 13 (focus seat-13) | 0/1008 off 144 => 0/1264 off 272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 26 (focus seat-26) | 1008/1008 off -144 => 1264/1264 off -272\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 28 (focus seat-28) | 1008/1008 off -48 => 1264/1264 off -176\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 30 (focus seat-30) | 1008/1008 off 48 => 1184/1264 off 0\n"
+                    },
+                    {
+                      "text": "C3 near 1024>768 | current 20 press 31 (focus seat-31) | 1008/1008 off 96 => 1232/1264 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T09:35:29.135Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "358f1f0def6c3b775bca-4051f9a7d0fc61a19cbb",
+          "file": "zz-c3.spec.ts",
+          "line": 56,
+          "column": 5
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T09:32:55.820Z",
+    "duration": 228651.97,
+    "expected": 3,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

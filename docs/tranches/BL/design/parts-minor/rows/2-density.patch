@@ -1,0 +1,549 @@
+diff --git a/README.md b/README.md
+index d5a7a6b..fbc2705 100644
+--- a/README.md
++++ b/README.md
+@@ -261,6 +261,8 @@ Every other `--shadow-*` name in the stylesheets is internal and may change in a
+ 
+ **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
+ 
++**The plate pads.** A plate's padding belongs to its role and is the same at every width: `--pad-room` (20px) in a Dialog, a Sheet and a room Card, `--pad-plate` (12px) in a Card, a menu, a popover and a toast, `--pad-plate-sm` (8px) in a small Card and a hint. Both of the larger two follow `--radius-surface` once it passes them. The `--space-*` rungs are the gaps, and they step down under 768px, so content that bleeds to a plate's edge pulls out by the pad, `margin-inline: calc(-1 * var(--pad-room))`.
++
+ **The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
+ 
+ ```css
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index adaa3e6..b2e08a5 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -16,7 +16,11 @@
+             border-color var(--duration-control) var(--ease-standard),
+             box-shadow var(--duration-control) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        min-block-size: max(2rem, var(--touch-target, 2.75rem));
++        /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
++           rows stand edge to edge, so a hit area around a shorter one would lie over its
++           neighbours and take their presses. */
++        min-block-size: max(2rem, var(--control-floor));
++        line-height: var(--type-leading-small);
+         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
+            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
+            the same `@layer components` at the same 0-1-0 specificity as
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 6cdea36..eb0fb77 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -16,8 +16,8 @@
+ 
+ @layer components {
+     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
+-       ONE pad, inline == block. `r : pad = 16 : 12` — the pairing law, residue
+-       exactly one rung (4). Two gaps and only two: INTRA-group (title ↔
++       ONE pad, inline == block, the role's (`--pad-plate`, tokens/sizing.css) and the same
++       at every width. The gaps step down on a phone. Two gaps and only two: INTRA-group (title ↔
+        description, footer member ↔ member) and GROUP ↔ GROUP (header ↔ content ↔
+        footer).
+ 
+@@ -37,7 +37,7 @@
+        `::after` and a nested surface that derives its corner from `--radius-ctx` follow
+        this card's corner, never one inherited from a Dialog or a Sheet around it. */
+     .card {
+-        --card-pad: var(--space-body); /* 12 */
++        --card-pad: var(--pad-plate); /* 12, at every width */
+         --card-gap: var(--space-atom); /* 8 — intra-group */
+         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
+         --radius-ctx: var(--radius-card); /* the surface role, 10 */
+@@ -49,18 +49,18 @@
+     /* The room keeps its pad and draws the card's corner, the surface role that
+        Dialog and Sheet read too. */
+     .card[data-corner="room"] {
+-        --card-pad: var(--space-family); /* 20 */
++        --card-pad: var(--pad-room); /* 20 */
+     }
+ 
+     .card[data-size="sm"] {
+-        --card-pad: var(--space-atom); /* 8 */
++        --card-pad: var(--pad-plate-sm); /* 8 */
+         --card-gap: var(--space-residue); /* 4 */
+         --card-group-gap: var(--space-atom); /* 8 */
+     }
+ 
+     /* A small room card is one rung down, as a small card is. */
+     .card[data-corner="room"][data-size="sm"] {
+-        --card-pad: var(--space-body); /* 12 */
++        --card-pad: var(--pad-plate); /* 12 */
+     }
+ 
+     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index ccaf491..772e088 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -447,7 +447,7 @@ const exitPress = useExitPress(
+ const contentStyle = computed<CSSProperties>(() => ({
+     "--glass-veil-tier": "var(--glass-veil-dialog)",
+     "--radius-ctx": "var(--radius-surface)",
+-    "--radius-inset": "var(--space-family)",
++    "--radius-inset": "var(--pad-room)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 5bebe8c..46bfda3 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -5,10 +5,10 @@
+  * field-control override, a radius doc-row, base.css's focus-ring); the SFC ships no
+  * <style> block and this partial is the single place the plate's geometry is authored.
+  *
+- * EVERY SPACE VALUE IS A NAMED RUNG. `tokens/sizing.css` §1.1 is the ONE mobile
+- * transposition in the library: at ≤768px every rung steps down exactly one. So
+- * `--space-family` is 20 → 12, `--space-body` 12 → 8, `--space-atom` 8 → 4 and the
+- * whole plate transposes for free — no width query is authored here, and none may be.
++ * EVERY SPACE VALUE IS A NAMED RUNG. The plate's padding is its role's, `--pad-room`, 20
++ * at every width; the gaps are the space rungs, which step down one at ≤768px
++ * (`tokens/sizing.css` §1.1): `--space-body` 12 → 8, `--space-atom` 8 → 4. No width query
++ * is authored here, and none may be.
+  */
+ 
+ /* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
+@@ -26,8 +26,8 @@
+         grid-template-columns: minmax(0, 1fr);
+         gap: var(--space-body);
+         inline-size: min(100% - 2 * var(--space-section), 32rem);
+-        padding-inline: var(--space-family);
+-        padding-block: var(--space-family);
++        padding-inline: var(--pad-room);
++        padding-block: var(--pad-room);
+         /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+            not move the page behind it. Under a modal dialog the root lock holds the page
+            as well; a `modal={false}` dialog can leave the page live, and then this is the
+@@ -63,7 +63,7 @@
+     }
+ 
+     /* THE ✕ GUTTER. The close button is absolutely positioned at `inset-inline-end:
+-     * --space-family`, which is exactly the plate's own inline pad — so it occupies the last
++     * --pad-room`, which is exactly the plate's own inline pad — so it occupies the last
+      * `--touch-target` of the CONTENT box, on top of whatever the header flows there. At the
+      * shipped 16px ✕ that was a 16px collision zone; the 44px target this wave owes A6
+      * TRIPLES it, and a long title measurably ran under the glyph. The header therefore
+@@ -195,8 +195,8 @@
+      * every state into the same wash. */
+     :where([data-slot="dialog-close"]) {
+         position: absolute;
+-        inset-block-start: var(--space-family);
+-        inset-inline-end: var(--space-family);
++        inset-block-start: var(--pad-room);
++        inset-inline-end: var(--pad-room);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index d68368c..732bd10 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -535,7 +535,7 @@ const CONGEAL_TIER =
+ const contentStyle = computed<CSSProperties>(() => ({
+     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
+     "--radius-ctx": "var(--radius-surface)",
+-    "--radius-inset": "var(--space-family)",
++    "--radius-inset": "var(--pad-room)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 8974b31..1e7cb7e 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -169,7 +169,7 @@
+     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
+         min-block-size: 0;
+         max-block-size: calc(
+-            100dvh - var(--space-family) - var(--_sheet-pad-end)
++            100dvh - var(--pad-room) - var(--_sheet-pad-end)
+         );
+         overflow-y: auto;
+         /* A wheel or a swipe that reaches the end of the scrolled region stops there and
+@@ -452,7 +452,7 @@
+         inset-block-start: 0;
+         inset-inline: 0;
+         min-block-size: 0;
+-        block-size: var(--space-family);
++        block-size: var(--pad-room);
+     }
+ 
+     /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
+@@ -707,8 +707,8 @@
+         overflow-x: hidden;
+         overflow-y: auto;
+         overscroll-behavior: contain;
+-        margin: calc(-1 * var(--space-family));
+-        padding: var(--space-family);
++        margin: calc(-1 * var(--pad-room));
++        padding: var(--pad-room);
+     }
+ 
+     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
+@@ -790,7 +790,7 @@
+         --_sheet-floor: calc(
+             /* the plate: its own padding (a flush bottom plate's foot holds the home
+                bar's too), and the one inner edge it draws */
+-                var(--space-family) + var(--_sheet-pad-end) +
++                var(--pad-room) + var(--_sheet-pad-end) +
+                 var(--sheet-seam-width) +
+                 /* the grip's operable row, or the ✕'s row a header shares */
+                 var(--touch-target) +
+@@ -828,14 +828,14 @@
+         height: 100%;
+     }
+ 
+-    /* The sheet plate's own proportion — the space rungs, so the mobile transposition
+-     * (tokens/sizing.css §1.1) steps every one of them down for free — and the ROOM corner
++    /* The sheet plate's own proportion — the room pad, 20 at every width (tokens/sizing.css);
++     * the gaps inside it are the space rungs, which step down on a phone — and the ROOM corner
+      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
+      * name; the anchored edges are flush with the viewport and take no corner). */
+     :where([data-slot="sheet-content"]) {
+-        --_sheet-pad-end: var(--space-family);
+-        padding-inline: var(--space-family);
+-        padding-block: var(--space-family) var(--_sheet-pad-end);
++        --_sheet-pad-end: var(--pad-room);
++        padding-inline: var(--pad-room);
++        padding-block: var(--pad-room) var(--_sheet-pad-end);
+     }
+ 
+     :where([data-slot="sheet-content"][data-side="top"]) {
+@@ -869,7 +869,7 @@
+         /* The home bar: the last row clears the bottom safe-area inset (0 where there is
+            none). A sheet set in above the edge already clears it. The detented floor and
+            the scrolled region's bound read the same foot, so a low rung keeps its head. */
+-        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
++        --_sheet-pad-end: calc(var(--pad-room) + env(safe-area-inset-bottom, 0px));
+     }
+     [data-slot="sheet-content"][data-flush][data-side="left"] {
+         border-start-start-radius: 0;
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 3fcdb9f..4ebd059 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -364,8 +364,11 @@
+         padding: 0.25rem 0.625rem;
+         /* The touch floor: `--control-floor` is 0 on a fine pointer and the 44px target
+            under a coarse one (tokens/light-dark.css), so a tab, and the strip with it,
+-           grows to a target a finger can hold. */
+-        min-block-size: var(--control-floor);
++           grows to a target a finger can hold. A narrow window takes the same floor
++           whatever its pointer (below). The tab grows its box, not a hit area: the strip
++           is a scroller, which cuts whatever stands past it. */
++        --_tab-floor: var(--control-floor);
++        min-block-size: var(--_tab-floor);
+         /* The button silhouette reads the SAME orientation-aware seam the indicator does
+            (`--bouncy-slider-radius`): horizontal → `--radius-tab` (the control stadium),
+            vertical → the parent's `--radius-strip` rebind (the bounded column-stack corner).
+@@ -373,7 +376,8 @@
+            indicator — one role decision, not a second raw radius. */
+         border-radius: var(--bouncy-slider-radius);
+         font: inherit;
+-        font-size: var(--type-caption);
++        /* The control rung, as the Button beside it. */
++        font-size: var(--control-text);
+         /* THE WATERMARK, not a dimmed white. An unselected label is a cream-WARM
+            shift of the resting ink, never a grey knocked back with opacity: hue is
+            what carries "this is the same family, asleep", and opacity carries only
+@@ -394,10 +398,24 @@
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
++    /* The floor on the inline axis, for a tab with a one-letter label: a strut with no
++       height, so the tab keeps its own minimum, its label, wherever that is wider. */
++    .segmented-tab::after {
++        content: "";
++        display: block;
++        block-size: 0;
++        inline-size: max(0px, var(--_tab-floor) - 1.25rem);
++    }
++
++    @media (max-width: 639.98px) {
++        .segmented-tab {
++            --_tab-floor: var(--touch-target);
++        }
++    }
++
+     @media (min-width: 640px) {
+         .segmented-tab {
+             padding: 0.3125rem 0.75rem;
+-            font-size: var(--type-small);
+         }
+     }
+ 
+diff --git a/src/components/toast/Toast.vue b/src/components/toast/Toast.vue
+index 72211bc..4399396 100644
+--- a/src/components/toast/Toast.vue
++++ b/src/components/toast/Toast.vue
+@@ -123,10 +123,10 @@ const leave = useLeaveFinished({
+                 // dismissal is `.glass-vaporize`'s (below). The swipe-drag gesture keeps its
+                 // reka-driven `translate-x` (with `transition-none` during the active move);
+                 // the reveal's own `translate` leg springs the cancel/settle back.
+-                // The overlay-band golden padding ladder (inline anchor --spacing(6),
+-                // block axis sqrt-phi *1.272) is the ONLY inline padding: the close mark
+-                // straddles the corner rather than sitting inside the box, so the
+-                // right-hand clearance an inset × needed is struck with it (below).
++                // The padding is the presented plate's (`--pad-plate`, 12), the same on every
++                // side and at every width, as a menu's and a popover's is. The close mark
++                // straddles the corner rather than sitting inside the box, so it needs no
++                // clearance of its own.
+                 // Toast wears the card corner (`--radius-card`, the surface role). A toast
+                 // is a presented plate floating above the card band, so it is never less
+                 // rounded than the card it floats over; the two move together.
+@@ -145,7 +145,7 @@ const leave = useLeaveFinished({
+                 // measured against the border box and an absolute child resolves against
+                 // the padding box, so the host states its border or the mark sits a pixel
+                 // too far in on both axes.
+-                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:--spacing(6)] [--overlay-pad-block:calc(var(--overlay-pad-inline)*1.272)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
++                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:var(--pad-plate)] [--overlay-pad-block:var(--pad-plate)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
+                 // The body text stays --foreground (legibility); the tinted-glass wash + the
+                 // tone-keyed rim + the full-chroma glyph carry the semantic. Toggling on the
+                 // tone register only for a NON-neutral tone keeps `neutral` the un-toned
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35..0b6a246 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -279,7 +279,7 @@
+         /* The icon slot: a bare icon component beside its label (tokens/sizing.css
+            `--icon-label-gap`, the dock trigger's own rung). */
+         gap: var(--icon-label-gap);
+-        padding-block: 0.375rem;
++        padding-block: 0.25rem;
+         padding-inline: 0.5rem;
+         cursor: default;
+         outline: none;
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 28d1479..7e4d484 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -35,6 +35,7 @@
+         --control-text: max(var(--type-small), 1rem);
+         --type-caption-floor: 0.875rem;
+         --control-text-sm: var(--type-caption);
++        --type-micro-floor: 0.75rem;
+         --field-text-floor: 1rem;
+     }
+ }
+@@ -43,8 +44,8 @@
+    below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
+    and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
+    A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
+-   (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
+-   its 11px. The touch floor stays inside the coarse block so that a page which inlines that
++   (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it paints
++   11px, and 12px on touch. The touch floor stays inside the coarse block so that a page which inlines that
+    block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
+ @media (width < 768px) {
+     :root {
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 71e60e7..2fee460 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -86,13 +86,13 @@
+        sub-pixel theatre nobody could name. The listbox VIEWPORT's inner 4 is a
+        different measure (the list's corner less it bounds an option's corner:
+        10 less 4 is 6, the control corner) and is stated at its own element. */
+-    --overlay-pad: 12px;
++    --overlay-pad: var(--pad-plate);
+     /* THE HINT'S PAD, declared ONCE. A hint is an annotation, not a body: it
+        takes the tight rung, and it takes it from the register rather than from
+        an inline `[--overlay-pad-inline:--spacing(2)]` mint on the component. 8 is
+        on the same space series as the 12 above; the two are the only two plate
+        pads in the family. */
+-    --overlay-pad-hint: 8px;
++    --overlay-pad-hint: var(--pad-plate-sm);
+     /* The tooltip type rung. Read as font-size by the tooltip arm of
+        glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
+        the house caption rung and never falls under 14 px, on any pointer and at any
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index 17eac20..d62884d 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -57,6 +57,9 @@
+        lifts it to 14px on touch (its coarse block) and below 768px (its width block).
+        Declared here, ahead of those arms, so their value is the one those screens read. */
+     --type-caption-floor: 0.75rem;
++    /* THE MICRO FLOOR, declared here for the same reason: 0 under a mouse, where the micro
++       step paints its 11px, and 12px on touch (light-dark.css's coarse block). */
++    --type-micro-floor: 0px;
+     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
+        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
+        `:not([class*=size-])` host-sized-icon escape intact. */
+@@ -118,23 +121,18 @@
+        changes. A px name could not survive that transposition, and `--space-3` would
+        collide with Tailwind's own scale where `p-3` already means 12px.
+ 
++       A plate's own padding is not a rung: it is `--pad-*`, below. The padding roles here
++       are the insets inside one.
++
+        | rung    | px | padding role                                    | gap role                                     |
+        |---------|----|-------------------------------------------------|----------------------------------------------|
+        | residue |  4 | concentric residue · inline-mark block inset    | intra-atom — dot ↔ caption                   |
+        | atom    |  8 | atom ↔ glyph · pager pill · tooltip plate       | control ↔ glyph · term ↔ value               |
+-       | body    | 12 | list plate + row · field inset ·                | peer ↔ peer, same rank; row ↔ row            |
+-       |         |    | THE PRESENTED PLATE — card/popover/menu/toast   |                                              |
+-       | family  | 20 | THE ROOM PLATE — dialog/sheet/drawer ·          | item ↔ item; THE SEPARATOR CHANNEL           |
+-       |         |    | showcase frame                                  |                                              |
++       | body    | 12 | list row · field inset                          | peer ↔ peer, same rank; row ↔ row            |
++       | family  | 20 | showcase frame                                  | item ↔ item; THE SEPARATOR CHANNEL           |
+        | section | 32 | section frame · page gutter                     | at this distance NO rule is ever drawn       |
+        | page    | 52 | page-section break (block axis only)            | page-section                                 |
+ 
+-       THE PAIRING LAW: `pad(role) = r(role) − 4`. Room 24−20=4 · card 16−12=4 ·
+-       control 10−8=2→floor · stadium control (h/2)−4 = 10/14/16/18. Every radius
+-       rung paired with the padding rung one below it yields the 4px floor exactly,
+-       and it is the pairing law — not the plate labels — that is the arithmetic
+-       ground.
+-
+        THE GAP RATIO: section : family : body = 32 : 20 : 12 = 8 : 5 : 3.
+ 
+        THIS IS THE LIBRARY REGISTER, and component lanes write against it with zero
+@@ -148,6 +146,17 @@
+     --space-section: 2rem;    /* 32px */
+     --space-page:    3.25rem; /* 52px */
+ 
++    /* THE PLATE PADS. A plate's padding belongs to its role and holds at every width; the
++       rungs above step down at 768px and carry the gaps. Each pad is set from the plate's
++       corner: the corner less 4px, so what sits against the padding rounds by 4, and never
++       under the role's own floor, which the 10px surface corner is under. A theme that
++       rounds its surfaces past the floor (`--radius-surface: 1.5rem`) deepens the pads
++       with them, up to a bound. Content that bleeds to a plate's edge pulls out by the
++       same name (`margin-inline: calc(-1 * var(--pad-room))`). */
++    --pad-plate-sm: 0.5rem; /* 8 — a small card, a hint */
++    --pad-plate: clamp(0.75rem, var(--radius-surface) - 4px, 2rem); /* 12 — a card, a menu, a popover, a toast */
++    --pad-room: clamp(1.25rem, var(--radius-surface) - 4px, 3.25rem); /* 20 — a dialog, a sheet, a room card */
++
+     /* φ² and φ³ — a DERIVED pair off the series on purpose: they name the audacious
+        chassis' own φ-continuation, not a rank, so they neither extend the six rungs
+        nor participate in the mobile transposition below. */
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index fdea39a..7080748 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -83,7 +83,7 @@
+        references `"Fira Code"` first then the fallback chain. */
+ 
+     /* Scale tokens */
+-    --type-micro: 0.6875rem; /* 11px — fixed sub-control micro (NOT fluid) */
++    --type-micro: max(0.6875rem, var(--type-micro-floor)); /* 11px, 12px on touch — sub-control micro (NOT fluid) */
+     /* BODY/CONTROL register (the desktop-fluid half of corpus #4):
+        a GENTLE clamp() viewport base so the control/body register grows ~1-2 steps
+        on a wide display (the 27" "font too small" the user flagged) WITHOUT a
+@@ -121,7 +121,8 @@
+     --type-title: 2.058rem; /* 32.9px — φ^(3/2) */
+     /* A Card's title: √φ above the body, off the one fluid value (23.67px at 1440). */
+     --type-card-title: calc(var(--type-body) * 1.272);
+-    --type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
++    /* Its floor is the title's rung, so a display line stands over a heading at every width. */
++    --type-display-1: clamp(2.058rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
+     --type-display-2: clamp(2.058rem, 1.5rem + 2.2vw, 3.33rem); /* φ^(5/2) */
+     /* A paired editorial interval. The kicker is derived from the headline's
+        ONE fluid value, so 1/√φ holds at the clamp floor, throughout its
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index 8519599..7a17d7b 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -111,7 +111,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         // still override it from any ancestor scope. The fallback stays only as long
+         // as it agrees with the declaration — a divergent pair is the masking class.
+         const declared = readFileSync(SIZING, "utf8").match(
+-            /--slider-touch-target:\s*([\d.]+)rem/,
++            /--slider-touch-target:\s*max\(([\d.]+)rem, 44px\)/,
+         );
+         expect(declared, `${SIZING} declares --slider-touch-target`).not.toBeNull();
+         expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+index fd82277..ac2906f 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-corner.test.ts
+@@ -35,8 +35,8 @@ describe("Card corner", () => {
+         expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
+     });
+ 
+-    it("pads the room one rung wider than the card, and a small room one rung down", () => {
+-        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+-        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
++    it("pads the room with the room pad, and a small room with the card", () => {
++        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--pad-room)");
++        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
+     });
+ });
+diff --git a/tests/components/dialog/dialog-room.test.ts b/tests/components/dialog/dialog-room.test.ts
+index acd7834..b00241c 100644
+--- a/tests/components/dialog/dialog-room.test.ts
++++ b/tests/components/dialog/dialog-room.test.ts
+@@ -68,8 +68,8 @@ describe("G-DLG-ROOM · the plate is a room", () => {
+     });
+ 
+     it("pads block === inline on ONE named rung, with no minted multiplier", () => {
+-        expect(declOf(plate(), "padding-inline")).toBe("var(--space-family)");
+-        expect(declOf(plate(), "padding-block")).toBe("var(--space-family)");
++        expect(declOf(plate(), "padding-inline")).toBe("var(--pad-room)");
++        expect(declOf(plate(), "padding-block")).toBe("var(--pad-room)");
+         // The `--overlay-pad-*` ladder and its sqrt-phi block lift are gone. 30.528 is on
+         // no series, and a block axis that disagrees with the inline one is not a pad.
+         // (√φ survives one rung further down as the TYPE interval, which is its job.)
+@@ -188,7 +188,7 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+     });
+ 
+     it("reserves its own gutter on the header, and only where a ✕ renders", () => {
+-        // The ✕ sits at `inset-inline-end: --space-family` — the plate's own inline pad —
++        // The ✕ sits at `inset-inline-end: --pad-room` — the plate's own inline pad —
+         // so it occupies the last `--touch-target` of the content box, over the header.
+         // 16px of collision became 44px when the target grew to meet A6.
+         const gutter = blockOf(
+diff --git a/tests/components/select/picker-lane.test.ts b/tests/components/select/picker-lane.test.ts
+index a20464b..9398263 100644
+--- a/tests/components/select/picker-lane.test.ts
++++ b/tests/components/select/picker-lane.test.ts
+@@ -231,7 +231,7 @@ describe("W-PICKER lane battery", () => {
+         expect(read("src/styles/tokens/offsets.css")).toContain(
+             "--overlay-max-block: min(24rem, 60dvh)",
+         );
+-        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: 12px");
++        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: var(--pad-plate)");
+     });
+ 
+     it("G4 — the option radius is the list row's rule, not a literal", () => {
+diff --git a/tests/components/sheet/sheet-reach.test.ts b/tests/components/sheet/sheet-reach.test.ts
+index 99c686c..1b26ca7 100644
+--- a/tests/components/sheet/sheet-reach.test.ts
++++ b/tests/components/sheet/sheet-reach.test.ts
+@@ -278,7 +278,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the
+             "var(--touch-target)",
+         );
+         expect(floor, "the region's gutters").toContain("var(--space-body)");
+-        expect(floor, "the plate's own padding").toContain("var(--space-family)");
++        expect(floor, "the plate's own padding").toContain("var(--pad-room)");
+         expect(floor, "the seams it draws").toContain("var(--sheet-seam-width)");
+         expect(floor, "the body's last line").toContain("1lh");
+         expect(
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index 899ee28..7214878 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -561,16 +561,16 @@ describe("7. this wave's role bindings", () => {
+         expect(close![1]).not.toMatch(/--radius-(?:xs|sm)\b/);
+     });
+ 
+-    it("Dialog plate wears the surface role, and pads on the family rung", () => {
++    it("Dialog plate wears the surface role, and pads on the room pad", () => {
+         // The dialog and the sheet read the surface role (10), the card's corner, and pad
+-        // on `--space-family` (20); a card inside reads the relay's floor.
++        // on `--pad-room` (20); a card inside reads the relay's floor.
+         const plate = strip(read("src/components/dialog/styles.css")).match(
+             /:where\(\[data-slot="dialog-content"\]\)\s*\{([^}]*)\}/,
+         );
+         expect(plate, "the plate rule exists").not.toBeNull();
+         expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-surface\);/);
+-        expect(plate![1]).toMatch(/padding-inline:\s*var\(--space-family\);/);
+-        expect(plate![1]).toMatch(/padding-block:\s*var\(--space-family\);/);
++        expect(plate![1]).toMatch(/padding-inline:\s*var\(--pad-room\);/);
++        expect(plate![1]).toMatch(/padding-block:\s*var\(--pad-room\);/);
+         expect(px(resolveAlias(RADIUS_DECLS, "--radius-surface"))).toBe(ROLE_PX.surface);
+     });
+ 

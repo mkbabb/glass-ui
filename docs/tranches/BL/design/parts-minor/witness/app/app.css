@@ -1,0 +1,11 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@mkbabb/glass-ui/styles";
+@source "@glassdist";
+@custom-variant dark (&:where(.dark, .dark *));
+/* The page writes px alone, so nothing of its own follows a root or a base. */
+*, *::before { box-sizing: border-box; }
+body { margin: 0; font: 17px/24px var(--font-text, sans-serif); background: var(--background); color: var(--foreground); }
+main { display: grid; gap: 24px; padding: 24px 16px 200px; justify-items: start; }
+main > * { max-width: 100%; min-width: 0; }
+p { margin: 0; }

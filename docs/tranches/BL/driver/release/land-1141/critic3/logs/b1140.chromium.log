@@ -1,0 +1,61 @@
+
+Running 4 tests using 1 worker
+
+C3 plain | mid, centre 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144
+C3 plain | mid, centre 20, press 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144
+C3 plain | current 20, focus 23 in view | 618/1188 off 192 => 845/1642 off 192 CUT ; 618/1188 off 192 ; 740/1432 off 192
+C3 plain | current 5, centre 20, focus 23 | 666/1188 off 144 => 125/1642 off 912 CUT ; 0/1188 off 810 CUT ; 20/1432 off 912 CUT
+C3 plain | current 5, keys to 20 | 666/1188 off 0 => 893/1642 off 0 ; 666/1188 off 0 ; 788/1432 off 0
+C3 plain | keys to 33 | 1092/1092 off 102 => 1421/1546 off 0 ; 1092/1092 off 102 ; 1316/1336 off 0
+C3 plain | keys back to 6 | 0/1092 off -102 => 0/1546 off 125 ; 0/1092 off -102 ; 0/1336 off 20
+C3 plain | current 5, keys to 33 | 1188/1188 off 102 => 1517/1642 off 0 ; 1188/1188 off 102 ; 1412/1432 off 0
+C3 plain | current 34, focus 36 | 1188/1188 off 246 => 1517/1642 off 144 ; 1188/1188 off 246 ; 1412/1432 off 144
+C3 plain | press 34 at the end | 1092/1092 off 150 => 1325/1546 off 144 ; 1092/1092 off 150 ; 1220/1336 off 144
+C3 plain | press 34 then focus 36 | 1092/1092 off 246 => 1546/1546 off 19 ; 1092/1092 off 246 ; 1336/1336 off 124
+C3 plain | focus 6 at open | 0/1092 off -102 => 125/1546 off 0 ; 0/1092 off -102 ; 20/1336 off 0
+C3 plain | mark moves to 20, focus on 6 | 618/1188 off -720 CUT => 845/1642 off -720 CUT ; 618/1188 off -720 CUT ; 740/1432 off -720 CUT
+  ✓  1 [chromium-headless-new] › tests-visual/zz-c3.spec.ts:36:5 › c3 plain (47.3s)
+C3 rtl | mid, centre 20, focus 23 in view | -570/1092 off -144 => -797/1546 off -144 ; -570/1092 off -144 ; -692/1336 off -144
+C3 rtl | mid, centre 20, press 23 in view | -570/1092 off -144 => -797/1546 off -144 ; -570/1092 off -144 ; -692/1336 off -144
+C3 rtl | current 20, focus 23 in view | -618/1188 off -192 => -845/1642 off -192 CUT ; -618/1188 off -192 ; -740/1432 off -192
+C3 rtl | current 5, centre 20, focus 23 | -666/1188 off -144 => -125/1642 off -912 CUT ; 0/1188 off -810 CUT ; -20/1432 off -912 CUT
+C3 rtl | current 5, keys to 20 | -666/1188 off 0 => -893/1642 off 0 ; -666/1188 off 0 ; -788/1432 off 0
+C3 rtl | keys to 33 | -1092/1092 off -102 => -1421/1546 off 0 ; -1092/1092 off -102 ; -1316/1336 off 0
+C3 rtl | keys back to 6 | 0/1092 off 102 => 0/1546 off -125 ; 0/1092 off 102 ; 0/1336 off -20
+C3 rtl | current 5, keys to 33 | -1188/1188 off -102 => -1517/1642 off 0 ; -1188/1188 off -102 ; -1412/1432 off 0
+C3 rtl | current 34, focus 36 | -1188/1188 off -246 => -1517/1642 off -144 ; -1188/1188 off -246 ; -1412/1432 off -144
+C3 rtl | press 34 at the end | -1092/1092 off -150 => -1325/1546 off -144 ; -1092/1092 off -150 ; -1220/1336 off -144
+C3 rtl | press 34 then focus 36 | -1092/1092 off -246 => -1546/1546 off -19 ; -1092/1092 off -246 ; -1336/1336 off -124
+C3 rtl | focus 6 at open | 0/1092 off 102 => -125/1546 off 0 ; 0/1092 off 102 ; -20/1336 off 0
+C3 rtl | mark moves to 20, focus on 6 | -618/1188 off 720 CUT => -845/1642 off 720 CUT ; -618/1188 off 720 CUT ; -740/1432 off 720 CUT
+  ✓  2 [chromium-headless-new] › tests-visual/zz-c3.spec.ts:36:5 › c3 rtl (46.8s)
+C3 vertical | mid, centre 20, focus 23 in view | 654/1261 off 144 => 836/1624 off 144 CUT ; 654/1261 off 144 ; 752/1456 off 144
+C3 vertical | mid, centre 20, press 23 in view | 654/1261 off 144 => 836/1624 off 144 CUT ; 654/1261 off 144 ; 752/1456 off 144
+C3 vertical | current 20, focus 23 in view | 678/1309 off 168 => 860/1672 off 168 CUT ; 678/1309 off 168 ; 776/1504 off 168
+C3 vertical | current 5, centre 20, focus 23 | 702/1309 off 144 => 140/1672 off 888 CUT ; 0/1309 off 846 CUT ; 56/1504 off 888 CUT
+C3 vertical | current 5, keys to 20 | 702/1309 off 0 => 884/1672 off 0 ; 702/1309 off 0 ; 800/1504 off 0
+C3 vertical | keys to 33 | 1261/1261 off 17 => 1460/1624 off 0 ; 1261/1261 off 17 ; 1376/1456 off 0
+C3 vertical | keys back to 6 | 0/1261 off -18 => 164/1624 off 0 ; 0/1261 off -18 ; 80/1456 off 0
+C3 vertical | current 5, keys to 33 | 1309/1309 off 17 => 1508/1672 off 0 ; 1309/1309 off 17 ; 1424/1504 off 0
+C3 vertical | current 34, focus 36 | 1309/1309 off 161 => 1532/1672 off 120 ; 1309/1309 off 161 ; 1448/1504 off 120
+C3 vertical | press 34 at the end | 1261/1261 off 65 => 1460/1624 off 48 ; 1261/1261 off 65 ; 1376/1456 off 48
+C3 vertical | press 34 then focus 36 | 1261/1261 off 161 => 1604/1624 off 0 ; 1261/1261 off 161 ; 1456/1456 off 64
+C3 vertical | focus 6 at open | 0/1261 off -18 => 164/1624 off 0 ; 0/1261 off -18 ; 80/1456 off 0
+C3 vertical | mark moves to 20, focus on 6 | 678/1309 off -696 CUT => 860/1672 off -696 CUT ; 678/1309 off -696 CUT ; 776/1504 off -696 CUT
+  ✓  3 [chromium-headless-new] › tests-visual/zz-c3.spec.ts:36:5 › c3 vertical (46.7s)
+C3 wrap | mid, centre 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144
+C3 wrap | mid, centre 20, press 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144
+C3 wrap | current 20, focus 23 in view | 570/1092 off 144 => 797/1546 off 144 ; 570/1092 off 144 ; 692/1336 off 144
+C3 wrap | current 5, centre 20, focus 23 | 570/1092 off 144 => 77/1546 off 864 CUT ; 0/1092 off 714 CUT ; 0/1336 off 836 CUT
+C3 wrap | current 5, keys to 20 | 522/1092 off 48 => 749/1546 off 48 ; 522/1092 off 48 ; 644/1336 off 48
+C3 wrap | keys to 33 | 1092/1092 off 102 => 1325/1546 off 96 ; 1092/1092 off 102 ; 1220/1336 off 96
+C3 wrap | keys back to 6 | 0/1092 off -102 => 0/1546 off 125 ; 0/1092 off -102 ; 0/1336 off 20
+C3 wrap | current 5, keys to 33 | 1092/1092 off 102 => 77/1546 off 1344 CUT ; 0/1092 off 1194 CUT ; 0/1336 off 1316 CUT
+C3 wrap | current 34, focus 36 | 1092/1092 off 246 => 1469/1546 off 96 ; 1092/1092 off 246 ; 1336/1336 off 124
+C3 wrap | press 34 at the end | 1092/1092 off 150 => 1325/1546 off 144 ; 1092/1092 off 150 ; 1220/1336 off 144
+C3 wrap | press 34 then focus 36 | 1092/1092 off 246 => 1546/1546 off 19 ; 1092/1092 off 246 ; 1336/1336 off 124
+C3 wrap | focus 6 at open | 0/1092 off -102 => 125/1546 off 0 ; 0/1092 off -102 ; 20/1336 off 0
+C3 wrap | mark moves to 20, focus on 6 | 570/1092 off -672 CUT => 797/1546 off -672 CUT ; 570/1092 off -672 CUT ; 692/1336 off -672 CUT
+  ✓  4 [chromium-headless-new] › tests-visual/zz-c3.spec.ts:36:5 › c3 wrap (46.9s)
+
+  4 passed (3.2m)

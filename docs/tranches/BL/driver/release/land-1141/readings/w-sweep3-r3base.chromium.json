@@ -1,0 +1,1156 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/w.config.ts",
+      "tests-visual/zz-r3.spec.ts",
+      "-g",
+      "focus sweep",
+      "--project=chromium-headless-new",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/w.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/readings/w-sweep3-r3base.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 54228 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/",
+      "url": "http://localhost:54228",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-r3.spec.ts",
+      "file": "zz-r3.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "focus sweep 844>390 current none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53426,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 cur none seat 3 focus: 0/1092 off -246 => 0/1546 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 3 keys: 0/1092 off -246 => 125/1546 off -144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 3 press: 0/1092 off -246 => 0/1546 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 3 left: 0/1092 off -246 => 0/1546 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 3 wheel: 0/1092 off -246 => 0/1546 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 3 grow: 0/1092 off -246 => 0/1132 off -206\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 focus: 0/1092 off -102 => 125/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 keys: 0/1092 off -102 => 0/1546 off 125\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 press: 0/1092 off -102 => 0/1546 off 125\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 left: 0/1092 off -102 => 125/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 wheel: 0/1092 off -102 => 125/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 6 grow: 0/1092 off -102 => 0/1132 off -62\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 focus: 1092/1092 off 102 => 1421/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 keys: 1092/1092 off 102 => 1421/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 press: 1092/1092 off 102 => 1325/1546 off 96\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 left: 1092/1092 off 102 => 1421/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 wheel: 1092/1092 off 102 => 1421/1546 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 33 grow: 1092/1092 off 102 => 1132/1132 off 62\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 focus: 1092/1092 off 246 => 1546/1546 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 keys: 1092/1092 off 246 => 1421/1546 off 144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 press: 1092/1092 off 246 => 1325/1546 off 240 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 left: 1092/1092 off 246 => 1546/1546 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 wheel: 1092/1092 off 246 => 1546/1546 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur none seat 36 grow: 1092/1092 off 246 => 1132/1132 off 206\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:30:05.108Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-023b931a88f08633e045",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 844>390 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53342,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 focus: 0/1188 off -246 => 125/1642 off -144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 keys: 0/1188 off -246 => 125/1642 off -144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 press: 0/1188 off -246 => 125/1642 off -144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 left: 0/1188 off -246 => 125/1642 off -144\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 wheel: 0/1188 off -246 => 0/1642 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 3 grow: 0/1188 off -246 => 0/1228 off -206\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 focus: 0/1188 off -6 => 125/1642 off 96\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 keys: 0/1188 off -6 => 221/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 press: 0/1188 off -6 => 125/1642 off 96\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 left: 0/1188 off -6 => 125/1642 off 96\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 wheel: 0/1188 off -6 => 221/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 6 grow: 0/1188 off -6 => 34/1228 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 focus: 1188/1188 off 102 => 125/1642 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 keys: 1188/1188 off 102 => 1517/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 press: 1188/1188 off 102 => 125/1642 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 left: 1188/1188 off 102 => 125/1642 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 wheel: 1188/1188 off 102 => 1517/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 33 grow: 1188/1188 off 102 => 1228/1228 off 62\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 focus: 1188/1188 off 246 => 125/1642 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 keys: 1188/1188 off 246 => 125/1642 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 press: 1188/1188 off 246 => 125/1642 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 left: 1188/1188 off 246 => 125/1642 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 wheel: 1188/1188 off 246 => 1642/1642 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 5 seat 36 grow: 1188/1188 off 246 => 1228/1228 off 206\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:30:58.644Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-9e0d8154c11a26612c58",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 844>390 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 53327,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 focus: 0/1188 off -246 => 845/1642 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 keys: 0/1188 off -246 => 845/1642 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 press: 0/1188 off -246 => 845/1642 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 left: 0/1188 off -246 => 845/1642 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 wheel: 0/1188 off -246 => 0/1642 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 3 grow: 0/1188 off -246 => 0/1228 off -206\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 focus: 0/1188 off -102 => 845/1642 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 keys: 0/1188 off -102 => 125/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 press: 0/1188 off -102 => 845/1642 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 left: 0/1188 off -102 => 845/1642 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 wheel: 0/1188 off -102 => 125/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 6 grow: 0/1188 off -102 => 0/1228 off -62\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 focus: 1188/1188 off 102 => 845/1642 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 keys: 1188/1188 off 102 => 1517/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 press: 1188/1188 off 102 => 845/1642 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 left: 1188/1188 off 102 => 845/1642 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 wheel: 1188/1188 off 102 => 1517/1642 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 33 grow: 1188/1188 off 102 => 1228/1228 off 62\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 focus: 1188/1188 off 246 => 845/1642 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 keys: 1188/1188 off 246 => 845/1642 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 press: 1188/1188 off 246 => 845/1642 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 left: 1188/1188 off 246 => 845/1642 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 wheel: 1188/1188 off 246 => 1642/1642 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 cur 20 seat 36 grow: 1188/1188 off 246 => 1228/1228 off 206\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:31:51.991Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-dc195f19aea0f924025b",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 932>430 current none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52763,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 cur none seat 3 focus: 0/1004 off -290 => 0/1506 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 3 keys: 0/1004 off -290 => 105/1506 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 3 press: 0/1004 off -290 => 0/1506 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 3 left: 0/1004 off -290 => 0/1506 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 3 wheel: 0/1004 off -290 => 0/1506 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 3 grow: 0/1004 off -290 => 0/1044 off -250\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 focus: 0/1004 off -146 => 105/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 keys: 0/1004 off -146 => 249/1506 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 press: 0/1004 off -146 => 0/1506 off 105\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 left: 0/1004 off -146 => 105/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 wheel: 0/1004 off -146 => 105/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 6 grow: 0/1004 off -146 => 0/1044 off -106\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 focus: 1004/1004 off 146 => 1401/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 keys: 1004/1004 off 146 => 1257/1506 off 144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 press: 1004/1004 off 146 => 1257/1506 off 144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 left: 1004/1004 off 146 => 1401/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 wheel: 1004/1004 off 146 => 1401/1506 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 33 grow: 1004/1004 off 146 => 1044/1044 off 106\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 focus: 1004/1004 off 290 => 1506/1506 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 keys: 1004/1004 off 290 => 1401/1506 off 144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 press: 1004/1004 off 290 => 1257/1506 off 288 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 left: 1004/1004 off 290 => 1506/1506 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 wheel: 1004/1004 off 290 => 1506/1506 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur none seat 36 grow: 1004/1004 off 290 => 1044/1044 off 250\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:32:45.326Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-b5d776c82696d518b5bd",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 932>430 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52801,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 focus: 0/1100 off -290 => 105/1602 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 keys: 0/1100 off -290 => 105/1602 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 press: 0/1100 off -290 => 105/1602 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 left: 0/1100 off -290 => 105/1602 off -144\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 wheel: 0/1100 off -290 => 0/1602 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 3 grow: 0/1100 off -290 => 0/1140 off -250\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 focus: 0/1100 off -50 => 105/1602 off 96\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 keys: 0/1100 off -50 => 201/1602 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 press: 0/1100 off -50 => 105/1602 off 96\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 left: 0/1100 off -50 => 105/1602 off 96\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 wheel: 0/1100 off -50 => 201/1602 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 6 grow: 0/1100 off -50 => 0/1140 off -10\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 focus: 1100/1100 off 146 => 105/1602 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 keys: 1100/1100 off 146 => 105/1602 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 press: 1100/1100 off 146 => 105/1602 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 left: 1100/1100 off 146 => 105/1602 off 1392 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 wheel: 1100/1100 off 146 => 1497/1602 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 33 grow: 1100/1100 off 146 => 1140/1140 off 106\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 focus: 1100/1100 off 290 => 105/1602 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 keys: 1100/1100 off 290 => 105/1602 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 press: 1100/1100 off 290 => 105/1602 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 left: 1100/1100 off 290 => 105/1602 off 1536 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 wheel: 1100/1100 off 290 => 1602/1602 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 5 seat 36 grow: 1100/1100 off 290 => 1140/1140 off 250\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:33:38.094Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-bd6247f9698e215dff00",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 932>430 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52837,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 focus: 0/1100 off -290 => 825/1602 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 keys: 0/1100 off -290 => 825/1602 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 press: 0/1100 off -290 => 825/1602 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 left: 0/1100 off -290 => 825/1602 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 wheel: 0/1100 off -290 => 0/1602 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 3 grow: 0/1100 off -290 => 0/1140 off -250\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 focus: 0/1100 off -146 => 825/1602 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 keys: 0/1100 off -146 => 825/1602 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 press: 0/1100 off -146 => 825/1602 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 left: 0/1100 off -146 => 825/1602 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 wheel: 0/1100 off -146 => 105/1602 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 6 grow: 0/1100 off -146 => 0/1140 off -106\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 focus: 1100/1100 off 146 => 825/1602 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 keys: 1100/1100 off 146 => 825/1602 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 press: 1100/1100 off 146 => 825/1602 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 left: 1100/1100 off 146 => 825/1602 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 wheel: 1100/1100 off 146 => 1497/1602 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 33 grow: 1100/1100 off 146 => 1140/1140 off 106\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 focus: 1100/1100 off 290 => 825/1602 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 keys: 1100/1100 off 290 => 825/1602 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 press: 1100/1100 off 290 => 825/1602 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 left: 1100/1100 off 290 => 825/1602 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 wheel: 1100/1100 off 290 => 1602/1602 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 cur 20 seat 36 grow: 1100/1100 off 290 => 1140/1140 off 250\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:34:30.899Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-79286741d122d0feb2f7",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 390>844 current none",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52467,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 cur none seat 3 focus: 0/1546 off -19 => 0/1092 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 3 keys: 0/1546 off -19 => 0/1092 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 3 press: 0/1546 off -19 => 0/1092 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 3 left: 0/1546 off -19 => 0/1092 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 3 wheel: 0/1546 off -19 => 0/1092 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 3 grow: 0/1546 off -19 => 21/1586 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 focus: 0/1546 off 125 => 0/1092 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 keys: 125/1546 off 0 => 0/1092 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 press: 0/1546 off 125 => 0/1092 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 left: 0/1546 off 125 => 0/1092 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 wheel: 0/1546 off 125 => 0/1092 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 6 grow: 0/1546 off 125 => 0/1586 off 165\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 focus: 1421/1546 off 0 => 1092/1092 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 keys: 1421/1546 off 0 => 1092/1092 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 press: 1421/1546 off 0 => 1092/1092 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 left: 1421/1546 off 0 => 1092/1092 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 wheel: 1546/1546 off -125 => 1092/1092 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 33 grow: 1421/1546 off 0 => 1421/1586 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 focus: 1546/1546 off 19 => 1092/1092 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 keys: 1546/1546 off 19 => 1092/1092 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 press: 1546/1546 off 19 => 1092/1092 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 left: 1546/1546 off 19 => 1092/1092 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 wheel: 1546/1546 off 19 => 1092/1092 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur none seat 36 grow: 1546/1546 off 19 => 1565/1586 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:35:23.740Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-1b2285e4b0acbedfcd81",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 390>844 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52679,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 focus: 125/1642 off -144 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 keys: 0/1642 off -19 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 press: 125/1642 off -144 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 left: 125/1642 off -144 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 wheel: 0/1642 off -19 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 3 grow: 125/1642 off -144 => 165/1682 off -144\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 focus: 125/1642 off 96 => 0/1188 off -6\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 keys: 221/1642 off 0 => 0/1188 off -6\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 press: 125/1642 off 96 => 0/1188 off -6\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 left: 125/1642 off 96 => 0/1188 off -6\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 wheel: 0/1642 off 221 CUT => 0/1188 off -6\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 6 grow: 125/1642 off 96 => 165/1682 off 96\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 focus: 1517/1642 off 0 => 0/1188 off 1290 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 keys: 1517/1642 off 0 => 1188/1188 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 press: 1517/1642 off 0 => 0/1188 off 1290 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 left: 1517/1642 off 0 => 0/1188 off 1290 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 wheel: 1642/1642 off -125 => 1188/1188 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 33 grow: 1517/1642 off 0 => 1517/1682 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 focus: 1642/1642 off 19 => 0/1188 off 1434 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 keys: 1642/1642 off 19 => 1188/1188 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 press: 1642/1642 off 19 => 0/1188 off 1434 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 left: 1642/1642 off 19 => 0/1188 off 1434 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 wheel: 1642/1642 off 19 => 1188/1188 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 5 seat 36 grow: 1642/1642 off 19 => 1661/1682 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:36:16.215Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-8b027a7de3e481e01878",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        },
+        {
+          "title": "focus sweep 390>844 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 240000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 52848,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 focus: 0/1642 off -19 => 618/1188 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 keys: 0/1642 off -19 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 press: 0/1642 off -19 => 618/1188 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 left: 0/1642 off -19 => 618/1188 off -864 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 wheel: 0/1642 off -19 => 0/1188 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 3 grow: 0/1642 off -19 => 21/1682 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 focus: 125/1642 off 0 => 618/1188 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 keys: 125/1642 off 0 => 0/1188 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 press: 125/1642 off 0 => 618/1188 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 left: 125/1642 off 0 => 618/1188 off -720 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 wheel: 0/1642 off 125 => 0/1188 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 6 grow: 125/1642 off 0 => 165/1682 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 focus: 1517/1642 off 0 => 618/1188 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 keys: 1517/1642 off 0 => 1188/1188 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 press: 1517/1642 off 0 => 618/1188 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 left: 1517/1642 off 0 => 618/1188 off 672 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 wheel: 1642/1642 off -125 => 1188/1188 off 102\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 33 grow: 1517/1642 off 0 => 1517/1682 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 focus: 1642/1642 off 19 => 618/1188 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 keys: 1642/1642 off 19 => 1188/1188 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 press: 1642/1642 off 19 => 618/1188 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 left: 1642/1642 off 19 => 618/1188 off 816 CUT\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 wheel: 1642/1642 off 19 => 1188/1188 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 cur 20 seat 36 grow: 1642/1642 off 19 => 1661/1682 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T08:37:08.900Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "e0a643e24a6e0c5cc1f2-907380745835dbc73909",
+          "file": "zz-r3.spec.ts",
+          "line": 8,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T08:30:03.386Z",
+    "duration": 478422.749,
+    "expected": 9,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

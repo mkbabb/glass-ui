@@ -1,0 +1,22 @@
+diff --git a/src/components/dock/composables/useDockRun.ts b/src/components/dock/composables/useDockRun.ts
+index 49654be..92c2b85 100644
+--- a/src/components/dock/composables/useDockRun.ts
++++ b/src/components/dock/composables/useDockRun.ts
+@@ -531,6 +531,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         const rests = (seat: HTMLElement | null): seat is HTMLElement =>
+             seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
+         let seat = homeSeatOf(run);
++        const focused = deepActive();
++        if (!rests(seat)) seat = (focused && seatHolding(run, focused)) ?? null;
+         if (!rests(seat)) seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
+         if (!rests(seat)) return;
+         resting = seat;
+@@ -929,6 +931,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
+         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
+         const seat = seatHolding(run, event.target as Node);
+         if (seat) reach(seat, ring);
++        // A focus that needs no travel can still change which seat of a shared position is kept.
++        if (event.type === "focusin") readRestSoon();
+     }
+ 
+     /**

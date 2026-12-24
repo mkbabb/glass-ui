@@ -1,0 +1,3003 @@
+diff --git a/.published-roster b/.published-roster
+index 5e9b36a..dc773a2 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -172,6 +172,7 @@ theme --shadow-glass-overlay
+ theme --shadow-glass-quiet
+ theme --shadow-glass-resting
+ theme --shadow-glass-wash
++theme --spacing
+ theme --spacing-atom
+ theme --spacing-body
+ theme --spacing-chart-margin
+diff --git a/README.md b/README.md
+index c51b27d..8eec3df 100644
+--- a/README.md
++++ b/README.md
+@@ -267,6 +267,18 @@ Every other `--shadow-*` name in the stylesheets is internal and may change in a
+ 
+ **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
+ 
++**The plate pads.** A plate's padding belongs to its role and is the same at every width: `--pad-room` (20px) in a Dialog, a Sheet and a room Card, `--pad-plate` (12px) in a Card, a menu, a popover and a toast, `--pad-plate-sm` (8px) in a small Card and a hint. Both of the larger two follow `--radius-surface` once it passes them. The `--space-*` rungs are the gaps, and they step down under 768px, so content that bleeds to a plate's edge pulls out by the pad, `margin-inline: calc(-1 * var(--pad-room))`.
++
++**The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
++
++```css
++:root {
++    --ui-base-size: 16px;
++}
++```
++
++Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that loads the sheet; on an element below that it reaches the parts' own rules and not the tokens. `14px` draws glass as a 14px root would. Write it as one `px` or `rem` length. Your own Tailwind spacing utilities follow it too, since they and glass's parts read one `--spacing` step: under a 14px root and a 16px base your `p-4` goes from 14px to 16. Leave `--spacing` alone, or glass's parts leave the base with yours; a length of your own that should stay on the root is written out, `p-[1rem]`. Three things don't follow it: a `@media` or `@container` width, the 44px touch target, which never goes under 44px, and what glass states in `px` (hairlines, and the 4, 6 and 12px corners). A base in `px` no longer follows the reader's text-size setting, so prefer `rem` wherever your root allows it.
++
+ ## Typography
+ 
+ Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. The `@theme` block in `theme.css` maps these to Tailwind's `--font-size-*` tokens, so `text-sm` / `text-lg` adopt the golden-ratio scale.
+@@ -280,7 +292,18 @@ every `--control-h-xs|sm|md|lg` rung is a `max()` against it, so no `--ui-scale`
+ below 1 can drop a control under the floor. `[data-control-target]` is the
+ attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
+ both axes of any element wearing it under coarse pointer, and you can put it on
+-your own interactive faces. `.control-bit` is the binary-control register
++your own interactive faces. Glass's own controls (Button, the Select trigger,
++Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
++as a hit area around them instead. On touch each keeps the size its own tokens or your
++`height` give it, a finger lands on it up to 22px from its centre, and the area adds
++nothing to a scroller's width. Beside another control the area stops at that control's
++edge, so a press on what a control paints is always that control's; leave 44px between
++centres where each should have its full target. A scroller or an
++`overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
++on the control itself. A Button is never shorter than its `size`,
++on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:
++take a smaller `size`, or set `min-h-8` with it. A Button drawn `as-child` holds nothing but your element,
++so it keeps the attribute's floor. `.control-bit` is the binary-control register
+ (checkbox · switch · radio): the host itself is the ≥44 seat, in flow, and the
+ paint sits on the smaller `.control-bit__face` child — so the rect the pointer
+ hits is the rect `getBoundingClientRect` reads, and the paint stays small.
+diff --git a/demo/stories/containers/configurator.vue b/demo/stories/containers/configurator.vue
+index 7c77452..1da690f 100644
+--- a/demo/stories/containers/configurator.vue
++++ b/demo/stories/containers/configurator.vue
+@@ -84,7 +84,7 @@ const detached = ref(false);
+                         </template>
+                         <StoryEditorRow label="Medium" for="cfg-medium">
+                             <Select v-model="cfg.config.medium">
+-                                <SelectTrigger id="cfg-medium">
++                                <SelectTrigger id="cfg-medium" class="w-full">
+                                     <SelectValue />
+                                 </SelectTrigger>
+                                 <SelectContent>
+diff --git a/demo/stories/forms/select.stage.vue b/demo/stories/forms/select.stage.vue
+index 78f5159..8ce902f 100644
+--- a/demo/stories/forms/select.stage.vue
++++ b/demo/stories/forms/select.stage.vue
+@@ -34,7 +34,7 @@ const value = ref<Record<"short" | "long", string>>({ short: "Medium", long: "Po
+     <div class="select-stage">
+         <Label for="select-stage-trigger">{{ field.label }}</Label>
+         <Select v-model="value[props.list]">
+-            <SelectTrigger id="select-stage-trigger">
++            <SelectTrigger id="select-stage-trigger" class="w-full">
+                 <SelectValue />
+             </SelectTrigger>
+             <SelectContent>
+diff --git a/demo/stories/substrates/shared/SelectRow.vue b/demo/stories/substrates/shared/SelectRow.vue
+index 7daac96..84169c5 100644
+--- a/demo/stories/substrates/shared/SelectRow.vue
++++ b/demo/stories/substrates/shared/SelectRow.vue
+@@ -22,7 +22,7 @@ const id = useId();
+ <template>
+     <StoryEditorRow :label="label" :for="id">
+         <Select v-model="model">
+-            <SelectTrigger :id="id">
++            <SelectTrigger :id="id" class="w-full">
+                 <SelectValue />
+             </SelectTrigger>
+             <SelectContent>
+diff --git a/demo/vite.demo-dist.config.ts b/demo/vite.demo-dist.config.ts
+index bbc48aa..52c1445 100644
+--- a/demo/vite.demo-dist.config.ts
++++ b/demo/vite.demo-dist.config.ts
+@@ -4,6 +4,7 @@ import { resolve } from "node:path";
+ import tailwindcss from "@tailwindcss/vite";
+ import vue from "@vitejs/plugin-vue";
+ import { defineConfig, type Plugin } from "vite";
++import { baseSize } from "../vite.base-size";
+ import { darkModeStamp } from "../vite.dark-stamp";
+ import { glassCssTarget } from "../vite.targets";
+ import { normalizeBackdropFilterPairs } from "../vite.style-fold";
+@@ -146,6 +147,7 @@ export default defineConfig({
+         pagesHeaders(),
+         pagesAssetMiss(),
+     ],
++    css: { postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         // A dedicated output dir — NEVER the library `dist/` (which the
+diff --git a/src/components/_shared/hit/HitArea.ts b/src/components/_shared/hit/HitArea.ts
+new file mode 100644
+index 0000000..5a360c9
+--- /dev/null
++++ b/src/components/_shared/hit/HitArea.ts
+@@ -0,0 +1,25 @@
++import { defineComponent, h, onBeforeUnmount, onMounted, shallowRef } from "vue";
++import { joinCrowd } from "./crowd";
++
++/**
++ * A control's 44px touch target, as an area around the control and not its size
++ * (`styles/utilities/responsive.css`). It goes inside the control, after its content, and is
++ * not drawn except on a coarse pointer.
++ *
++ * It is an element because the area must not count as content: `contain: layout` on it keeps
++ * what hangs past the control out of every scroller's `scrollWidth`, and the same line on the
++ * control itself would take the control's baseline away. Its own tag, so a site's
++ * `.my-button > span` finds the site's spans and not this.
++ *
++ * The area stops at the edge of a neighbour it would lie over (`crowd.ts`).
++ */
++export const HitArea = defineComponent({
++    name: "HitArea",
++    setup() {
++        const area = shallowRef<HTMLElement | null>(null);
++        let leave: (() => void) | undefined;
++        onMounted(() => (leave = area.value ? joinCrowd(area.value) : undefined));
++        onBeforeUnmount(() => leave?.());
++        return () => h("glass-hit", { ref: area, "aria-hidden": "true" });
++    },
++});
+diff --git a/src/components/_shared/hit/crowd.ts b/src/components/_shared/hit/crowd.ts
+new file mode 100644
+index 0000000..eefbf5d
+--- /dev/null
++++ b/src/components/_shared/hit/crowd.ts
+@@ -0,0 +1,246 @@
++/**
++ * Where a touch target ends beside a neighbour. Two compact controls 4px apart have 44px
++ * areas that lie over each other, and the browser gives the overlap to whichever is later in
++ * the page, the other's own paint included. No stacking order cures that, since an area
++ * stacks with its control, so each area is measured against what stands near it and stops at
++ * a neighbour's edge. The open space between two controls stays shared.
++ *
++ * It runs on a coarse pointer alone, where the areas are drawn, and reads only what a finger
++ * can use. The areas on the screen are read once an area has come into view or left, or a
++ * control or the box it stands in has changed size. As a finger goes down, which is before the
++ * click is given to an element, only the areas within its reach are read again, so the cost of
++ * a touch doesn't grow with the page.
++ */
++const PRESSABLE =
++    "a[href], button, input, select, textarea, summary, label, [role], [tabindex], [data-control-target]";
++/** The roles a finger presses; the rest of `[role]` names regions, lists and text. */
++const PRESSABLE_ROLE =
++    /^(button|link|checkbox|radio|switch|slider|combobox|option|tab|textbox|spinbutton|(menu|tree)item\w*)$/;
++const SIDES = ["top", "right", "bottom", "left"] as const;
++
++/** How far from a finger an area can take its press: the widest half target, and a fingertip. */
++const REACH = 64;
++
++const areas = new Set<HTMLElement>();
++const shown = new Set<HTMLElement>();
++/** What has changed since the last reading. */
++const stale = new Set<HTMLElement>();
++let sizes: ResizeObserver | undefined;
++let views: IntersectionObserver | undefined;
++let query: MediaQueryList | undefined;
++let timer: ReturnType<typeof setTimeout> | undefined;
++
++const pointer = () =>
++    typeof matchMedia === "function" &&
++    typeof ResizeObserver === "function" &&
++    typeof IntersectionObserver === "function"
++        ? matchMedia("(pointer: coarse)")
++        : undefined;
++
++function isPressable(el: Element): boolean {
++    const role = el.getAttribute("role");
++    return !role || PRESSABLE_ROLE.test(role) || el.matches("button, input, select, textarea, a[href]");
++}
++
++const toward = (from: number, to: number) => from + Math.max(-2, Math.min(2, to - from));
++
++/** Whether `other` is what a finger finds at a point, with every touch area looked through. */
++function isOnTop(other: Element, x: number, y: number): boolean {
++    const root = other.getRootNode() as Document | ShadowRoot;
++    const at = root.elementsFromPoint(x, y).find((el) => el.localName !== "glass-hit");
++    // Nothing is found outside the window: a neighbour there counts. So does one that lets the
++    // pointer through to the box it stands in, as a disabled control does. One that a scroller
++    // has cut off also leaves that box to be found, and doesn't count.
++    return !at || other.contains(at) || (at.contains(other) && getComputedStyle(other).pointerEvents === "none");
++}
++
++/**
++ * The nearest box that can be drawn over the page around it or cuts what is in it. Two controls
++ * in one such box stand beside each other, and need no hit test: each of those makes the
++ * browser walk every positioned box on the page.
++ */
++function layerOf(el: Element, known: Map<Element, Element | null>): Element | null {
++    const met: Element[] = [];
++    let layer: Element | null = null;
++    for (let at: Element | null = el; at; at = at.parentElement) {
++        const found = known.get(at);
++        if (found !== undefined) {
++            layer = found;
++            break;
++        }
++        const { overflowX, position, zIndex } = getComputedStyle(at);
++        const isCut = overflowX !== "visible";
++        // A control's own overflow, as every field has, cuts what is in the control and not the
++        // control, so its answer isn't kept for what is in it.
++        if (at !== el || !isCut) met.push(at);
++        const cuts = at !== el && isCut;
++        if (cuts || zIndex !== "auto" || /^(absolute|fixed|sticky)$/.test(position)) {
++            layer = at;
++            break;
++        }
++    }
++    for (const one of met) known.set(one, layer);
++    return layer;
++}
++
++function measure(some: Iterable<HTMLElement>): void {
++    const read = [...some];
++    if (!read.length) return;
++    // Everything is read, and then only the limits that differ are written, so a touch where
++    // nothing has moved writes nothing and costs the page no new style or layout.
++    const near = new Map<Node, { el: Element; box: DOMRect }[]>();
++    // Only what stands round the areas being read can limit one, on a page of any length.
++    const boxes = read.map((area) => area.parentElement?.getBoundingClientRect()).filter((box) => box?.width);
++    const west = Math.min(...boxes.map((box) => box!.left)) - REACH;
++    const east = Math.max(...boxes.map((box) => box!.right)) + REACH;
++    const north = Math.min(...boxes.map((box) => box!.top)) - REACH;
++    const south = Math.max(...boxes.map((box) => box!.bottom)) + REACH;
++    const isRound = (b: DOMRect) => b.right > west && b.left < east && b.bottom > north && b.top < south;
++    const layers = new Map<Element, Element | null>();
++    const limits: [HTMLElement, number[]][] = [];
++    for (const area of read) {
++        const control = area.parentElement;
++        if (!control || !area.isConnected) continue;
++        const box = control.getBoundingClientRect();
++        if (!box.width || !box.height) continue;
++        // A page drawn at a scale (a slide) has its own px inside it.
++        const scale = control.offsetWidth ? box.width / control.offsetWidth : 1;
++        const target = parseFloat(getComputedStyle(area).scrollMarginTop) * scale || 0;
++        const wide = Math.max(0, (target - box.width) / 2);
++        const tall = Math.max(0, (target - box.height) / 2);
++        const limit = [Infinity, Infinity, Infinity, Infinity];
++        limits.push([area, limit]);
++        if (!wide && !tall) continue;
++
++        const root = control.getRootNode();
++        let others = near.get(root);
++        if (!others) {
++            others = [...(root as Document | ShadowRoot).querySelectorAll(PRESSABLE)]
++                .map((el) => ({ el, box: el.getBoundingClientRect() }))
++                .filter(({ el, box: b }) => isRound(b) && isPressable(el));
++            near.set(root, others);
++        }
++        for (const { el, box: b } of others) {
++            const l = Math.max(b.left, box.left - wide);
++            const r = Math.min(b.right, box.right + wide);
++            const t = Math.max(b.top, box.top - tall);
++            const d = Math.min(b.bottom, box.bottom + tall);
++            if (l >= r || t >= d || control.contains(el) || el.contains(control)) continue;
++            // A control standing on this one, or one this stands on, is not beside it.
++            const under = b.left <= box.left && b.right >= box.right && b.top <= box.top && b.bottom >= box.bottom;
++            const within = b.left >= box.left && b.right <= box.right && b.top >= box.top && b.bottom <= box.bottom;
++            if (under || within) continue;
++            // Asked 2px into the neighbour, since a strip under a pixel is not hit reliably.
++            const x = toward((l + r) / 2, b.left + b.width / 2);
++            const y = toward((t + d) / 2, b.top + b.height / 2);
++            if (layerOf(el, layers) !== layerOf(control, layers) && !isOnTop(el, x, y)) continue;
++            // Cut the one side on which the two stand furthest apart.
++            const gaps = [box.top - b.bottom, b.left - box.right, b.top - box.bottom, box.left - b.right];
++            const side = gaps.indexOf(Math.max(...gaps));
++            // Less a pixel, which the engine may round to either side of the edge.
++            limit[side] = Math.min(limit[side]!, Math.max(0, gaps[side]! - 1) / scale);
++        }
++    }
++    for (const [area, limit] of limits)
++        SIDES.forEach((side, i) => {
++            const name = `--_hit-${side}`;
++            const value = Number.isFinite(limit[i]) ? `${-limit[i]!}px` : "";
++            if (area.style.getPropertyValue(name) !== value) area.style.setProperty(name, value);
++        });
++}
++
++/** Once a run of changes (an opening panel, a scroll) has settled, and not on each of its frames. */
++function soon(changed: Iterable<HTMLElement>): void {
++    for (const area of changed) stale.add(area);
++    clearTimeout(timer);
++    timer = setTimeout(() => {
++        measure([...stale].filter((area) => shown.has(area)));
++        stale.clear();
++    }, 80);
++}
++
++function onView(entries: IntersectionObserverEntry[]): void {
++    const come: HTMLElement[] = [];
++    for (const { target, isIntersecting } of entries) {
++        const area = target.querySelector<HTMLElement>(":scope > glass-hit");
++        if (!area) continue;
++        if (!isIntersecting) shown.delete(area);
++        else if (!shown.has(area)) {
++            shown.add(area);
++            come.push(area);
++        }
++    }
++    if (come.length) soon(come);
++}
++
++function onTouch(event: TouchEvent): void {
++    const fingers = [...(event.changedTouches ?? [])];
++    measure(
++        [...shown].filter((area) => {
++            const control = area.parentElement;
++            if (!control) return false;
++            const box = control.getBoundingClientRect();
++            const reach = REACH * Math.max(1, control.offsetWidth ? box.width / control.offsetWidth : 1);
++            return fingers.some(
++                ({ clientX: x, clientY: y }) =>
++                    x > box.left - reach && x < box.right + reach && y > box.top - reach && y < box.bottom + reach,
++            );
++        }),
++    );
++}
++
++function watch(area: HTMLElement): void {
++    const control = area.parentElement;
++    if (!sizes || !views || !control) return;
++    views.observe(control);
++    sizes.observe(control);
++    if (control.parentElement) sizes.observe(control.parentElement);
++}
++
++function start(): void {
++    if (sizes || !areas.size || !pointer()?.matches) return;
++    // A control that has changed size may stand nearer to any of the others on the screen.
++    sizes = new ResizeObserver(() => soon(shown));
++    views = new IntersectionObserver(onView);
++    for (const area of areas) watch(area);
++    addEventListener("touchstart", onTouch, { capture: true, passive: true });
++}
++
++function stop(): void {
++    sizes?.disconnect();
++    views?.disconnect();
++    sizes = views = undefined;
++    shown.clear();
++    stale.clear();
++    clearTimeout(timer);
++    removeEventListener("touchstart", onTouch, { capture: true });
++}
++
++function onPointer(): void {
++    if (query?.matches) start();
++    else stop();
++}
++
++/** Keeps `area` off its neighbours until the returned function is called. */
++export function joinCrowd(area: HTMLElement): () => void {
++    areas.add(area);
++    // One listener for the page's life: a mouse can be put down for a finger at any time.
++    if (!query && (query = pointer())) query.addEventListener?.("change", onPointer);
++    const control = area.parentElement;
++    if (sizes) watch(area);
++    else start();
++    return () => {
++        areas.delete(area);
++        shown.delete(area);
++        stale.delete(area);
++        if (control) {
++            views?.unobserve(control);
++            sizes?.unobserve(control);
++        }
++        if (areas.size) {
++            if (sizes) soon(shown);
++            return;
++        }
++        stop();
++    };
++}
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index a0d69e8..73040e5 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -33,7 +33,11 @@
+             border-color var(--duration-control) var(--ease-standard),
+             box-shadow var(--duration-control) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        min-block-size: max(2rem, var(--touch-target, 2.75rem));
++        /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
++           rows stand edge to edge, so a hit area around a shorter one would lie over its
++           neighbours and take their presses. */
++        min-block-size: max(2rem, var(--control-floor));
++        line-height: var(--type-leading-small);
+         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
+            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
+            the same `@layer components` at the same 0-1-0 specificity as
+diff --git a/src/components/_shared/shape/baseSize.ts b/src/components/_shared/shape/baseSize.ts
+new file mode 100644
+index 0000000..91b0f7a
+--- /dev/null
++++ b/src/components/_shared/shape/baseSize.ts
+@@ -0,0 +1,11 @@
++/**
++ * The base size at `el`, in px: `--ui-base-size` as a page sets it (`14px`, `1.1rem`), else
++ * the root's font size. Every `rem` in glass's sheets reads the same value
++ * (`vite.base-size.ts`), so a length script compares against one is read here.
++ */
++export function baseSizePx(el: HTMLElement, style: CSSStyleDeclaration = getComputedStyle(el)): number {
++    const set = /^([\d.]+)(px|rem)$/.exec(style.getPropertyValue("--ui-base-size").trim());
++    if (set?.[2] === "px") return Number(set[1]);
++    const root = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
++    return set ? Number(set[1]) * root : root;
++}
+diff --git a/src/components/_shared/shape/useBarShape.ts b/src/components/_shared/shape/useBarShape.ts
+index 5a482e1..2382e83 100644
+--- a/src/components/_shared/shape/useBarShape.ts
++++ b/src/components/_shared/shape/useBarShape.ts
+@@ -1,4 +1,5 @@
+ import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
++import { baseSizePx } from "./baseSize";
+ 
+ /* THE BAR SHAPE (U/B7 G1-7). A control on its rung is a stadium. Past its rung it
+  * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
+@@ -11,15 +12,14 @@ import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+  * it live, so a label that wraps at a narrow viewport and unwraps at a wide one
+  * changes shape with it, and takes the first reading too. */
+ 
+-/** The inline size past which a control reads as a bar, in rem. */
+-const BAR_INLINE_REM = 20;
++/** The inline size past which a control reads as a bar, in base sizes (20rem). */
++const BAR_INLINE = 20;
+ 
+ /** Whether `el` is past its rung. */
+ function isPastRung(el: HTMLElement): boolean {
+     const style = getComputedStyle(el);
+     const rect = el.getBoundingClientRect();
+-    const rem = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
+-    if (rect.width > BAR_INLINE_REM * rem + 0.5) return true;
++    if (rect.width > BAR_INLINE * baseSizePx(el, style) + 0.5) return true;
+     const rung = parseFloat(style.minBlockSize);
+     return Number.isFinite(rung) && rung > 0 && rect.height > rung + 0.5;
+ }
+diff --git a/src/components/accordion/Accordion.vue b/src/components/accordion/Accordion.vue
+index a628d99..25265c1 100644
+--- a/src/components/accordion/Accordion.vue
++++ b/src/components/accordion/Accordion.vue
+@@ -1,7 +1,9 @@
+ <script setup lang="ts" generic="TMode extends SelectionMode">
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import { AccordionRoot as RekaAccordionRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
++import type { Direction } from "../_shared/primitive";
+ import type { SelectionMode } from "../_shared/selection";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+@@ -42,6 +44,9 @@ const emit = defineEmits<AccordionEmits<TMode>>();
+ defineSlots<{ default?: (props: AccordionSlotProps<TMode>) => unknown }>();
+ 
+ const attrs = useAttrs();
++const direction = useDirection();
++// A `dir` the site passes wins over the page's.
++const passedDir = computed(() => attrs.dir as Direction | undefined);
+ const forwardedAttrs = computed(() => {
+     const {
+         as: _as,
+@@ -51,7 +56,9 @@ const forwardedAttrs = computed(() => {
+         orientation: _orientation,
+         ...forwarded
+     } = attrs;
+-    return forwarded;
++    // Reka's root takes `dir` as a prop and writes no attribute, so it is written here (`^`
++    // is Vue's mark for an attribute).
++    return { ...forwarded, "^dir": passedDir.value };
+ });
+ 
+ function inputValue(value: unknown, name: "modelValue" | "defaultValue") {
+@@ -100,6 +107,7 @@ installPress();
+         data-slot="accordion"
+         data-disclosure="accordion"
+         orientation="vertical"
++        :dir="passedDir ?? direction"
+         :type="type"
+         :model-value="inputValue(modelValue, 'modelValue')"
+         :default-value="inputValue(defaultValue, 'defaultValue')"
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index 062ed9f..ff69e77 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -29,6 +29,7 @@ import { Primitive } from "reka-ui";
+ import type { Size, Tone } from "../_shared/axes";
+ import { cn } from "../_shared/class-names";
+ import type { PrimitiveProps } from "../_shared/primitive";
++import { HitArea } from "../_shared/hit/HitArea";
+ import DotRing from "../_shared/feedback/DotRing.vue";
+ import { asElement } from "../../composables/motion/core/asElement";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+@@ -217,5 +218,6 @@ installPress();
+             <span v-show="loading" class="button-mark"><DotRing /></span>
+         </Transition>
+         <slot />
++        <HitArea v-if="!asChild" />
+     </Primitive>
+ </template>
+diff --git a/src/components/card/scroll.css b/src/components/card/scroll.css
+index b08150f..f04a409 100644
+--- a/src/components/card/scroll.css
++++ b/src/components/card/scroll.css
+@@ -97,6 +97,10 @@
+         transform-origin: 0 50%;
+     }
+ 
++    .card-header--shrink > [data-slot="card-title"]:dir(rtl) {
++        transform-origin: 100% 50%;
++    }
++
+     .card-header--shrink[data-condensed="true"] {
+         padding-block-start: var(--card-gap);
+     }
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index ea10dd8..fbca053 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -16,8 +16,8 @@
+ 
+ @layer components {
+     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
+-       ONE pad, inline == block. `r : pad = 16 : 12` — the pairing law, residue
+-       exactly one rung (4). Two gaps and only two: INTRA-group (title ↔
++       ONE pad, inline == block, the role's (`--pad-plate`, tokens/sizing.css) and the same
++       at every width. The gaps step down on a phone. Two gaps and only two: INTRA-group (title ↔
+        description, footer member ↔ member) and GROUP ↔ GROUP (header ↔ content ↔
+        footer).
+ 
+@@ -37,7 +37,7 @@
+        `::after` and a nested surface that derives its corner from `--radius-ctx` follow
+        this card's corner, never one inherited from a Dialog or a Sheet around it. */
+     .card {
+-        --card-pad: var(--space-body); /* 12 */
++        --card-pad: var(--pad-plate); /* 12, at every width */
+         --card-gap: var(--space-atom); /* 8 — intra-group */
+         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
+         --radius-ctx: var(--radius-card); /* the surface role, 10 */
+@@ -49,18 +49,18 @@
+     /* The room keeps its pad and draws the card's corner, the surface role that
+        Dialog and Sheet read too. */
+     .card[data-corner="room"] {
+-        --card-pad: var(--space-family); /* 20 */
++        --card-pad: var(--pad-room); /* 20 */
+     }
+ 
+     .card[data-size="sm"] {
+-        --card-pad: var(--space-atom); /* 8 */
++        --card-pad: var(--pad-plate-sm); /* 8 */
+         --card-gap: var(--space-residue); /* 4 */
+         --card-group-gap: var(--space-atom); /* 8 */
+     }
+ 
+     /* A small room card is one rung down, as a small card is. */
+     .card[data-corner="room"][data-size="sm"] {
+-        --card-pad: var(--space-body); /* 12 */
++        --card-pad: var(--pad-plate); /* 12 */
+     }
+ 
+     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
+diff --git a/src/components/carousel/CarouselPager.vue b/src/components/carousel/CarouselPager.vue
+index 9efb3ce..55bb72e 100644
+--- a/src/components/carousel/CarouselPager.vue
++++ b/src/components/carousel/CarouselPager.vue
+@@ -59,7 +59,11 @@ const NextIcon = computed(() =>
+             data-slot="carousel-pager-prev"
+             @click="deck.prev()"
+         >
+-            <component :is="PrevIcon" class="size-4" aria-hidden="true" />
++            <component
++                :is="PrevIcon"
++                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
++                aria-hidden="true"
++            />
+         </Button>
+ 
+         <!-- The counter announces, unless another part of the carousel does. It shares the
+@@ -84,7 +88,11 @@ const NextIcon = computed(() =>
+             data-slot="carousel-pager-next"
+             @click="deck.next()"
+         >
+-            <component :is="NextIcon" class="size-4" aria-hidden="true" />
++            <component
++                :is="NextIcon"
++                :class="cn('size-4', orientation !== 'vertical' && 'rtl:-scale-x-100')"
++                aria-hidden="true"
++            />
+         </Button>
+     </div>
+ </template>
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 0f55c70..a1a5c40 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -19,8 +19,8 @@
+         display: flex;
+         gap: var(--carousel-gutter);
+         overflow: auto;
+-        overscroll-behavior-x: contain;
+-        scroll-snap-type: x mandatory;
++        overscroll-behavior-inline: contain;
++        scroll-snap-type: inline mandatory;
+         scrollbar-width: none;
+     }
+     .carousel-strip::-webkit-scrollbar {
+@@ -28,9 +28,9 @@
+     }
+     .carousel-strip[data-orientation="vertical"] {
+         flex-direction: column;
+-        overscroll-behavior-x: auto;
+-        overscroll-behavior-y: contain;
+-        scroll-snap-type: y mandatory;
++        overscroll-behavior: auto;
++        overscroll-behavior-block: contain;
++        scroll-snap-type: block mandatory;
+     }
+ 
+     .carousel-item {
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 5b995d5..6839f4d 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -8,7 +8,7 @@ const SIZE = {
+     xs: "gap-0.5 px-1 py-0.5 text-micro",
+     sm: "gap-1 px-2.5 py-1 text-caption",
+     md: "gap-1.5 px-3.5 py-1.5 text-small",
+-    lg: "gap-2 px-5 py-2 text-base",
++    lg: "gap-2 px-5 py-2 text-body",
+ } as const;
+ const SHAPE = {
+     rounded: "",
+@@ -22,7 +22,7 @@ const ICON_SIZE = {
+     xs: "size-6 text-micro",
+     sm: "size-8 text-caption",
+     md: "size-10 text-small",
+-    lg: "size-12 text-base",
++    lg: "size-12 text-body",
+ } as const;
+ 
+ export interface ChipVariants {
+diff --git a/src/components/command/Command.vue b/src/components/command/Command.vue
+index 33ba3a9..6d87542 100644
+--- a/src/components/command/Command.vue
++++ b/src/components/command/Command.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { computed, useAttrs } from "vue";
+ import { ComboboxRoot as RekaComboboxRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import type { ComboboxValue } from "../_shared/selection";
+ import { isSelectionValue } from "../_shared/selection";
+@@ -40,6 +41,7 @@ const props = withDefaults(defineProps<CommandProps>(), {
+     surface: "glass",
+ });
+ const emit = defineEmits<CommandEmits>();
++const direction = useDirection();
+ const attrs = useAttrs();
+ 
+ /* A host that passes `ignore-filter` filters for itself; otherwise the palette filters
+@@ -98,6 +100,7 @@ installPress();
+        itself (`class="glass-floating"`), which is one word and one owner. -->
+     <RekaComboboxRoot
+         data-engagement="field"
++        :dir="direction"
+         v-bind="rootProps"
+         data-slot="command"
+         :data-surface="props.surface"
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index d19c495..fec6af9 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -181,7 +181,7 @@ installPress();
+                     // focus-ring under the full four-state contract. The press
+                     // springs on the same register every band atom uses.
+                     'group w-full py-2',
+-                    'tap-squish transition-control text-left focus-ring',
++                    'tap-squish transition-control text-start focus-ring',
+                 )
+             "
+             :aria-expanded="open"
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 9db1041..af883bc 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -331,7 +331,7 @@
+ 
+     .data-table [data-align="right"] {
+         justify-content: flex-end;
+-        text-align: right;
++        text-align: end;
+     }
+ 
+     .data-table-row-interactive {
+diff --git a/src/components/deck/composables/useDeckKeyboard.ts b/src/components/deck/composables/useDeckKeyboard.ts
+index c5e8c37..bd65ba7 100644
+--- a/src/components/deck/composables/useDeckKeyboard.ts
++++ b/src/components/deck/composables/useDeckKeyboard.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import {
+     onBeforeUnmount,
+     onMounted,
+@@ -67,8 +68,10 @@ export function handleDeckKey(
+     if (isControl(e.target)) return false;
+ 
+     const vertical = (toValue(opts.axis) ?? "horizontal") === "vertical";
+-    const nextKey = vertical ? "ArrowDown" : "ArrowRight";
+-    const prevKey = vertical ? "ArrowUp" : "ArrowLeft";
++    const heard = e.currentTarget instanceof Element ? e.currentTarget : e.target;
++    const rtl = heard instanceof Element && isRtl(heard);
++    const nextKey = vertical ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prevKey = vertical ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+ 
+     switch (e.key) {
+         case nextKey:
+diff --git a/src/components/deck/composables/useDeckSnap.ts b/src/components/deck/composables/useDeckSnap.ts
+index 10af755..2dea5b2 100644
+--- a/src/components/deck/composables/useDeckSnap.ts
++++ b/src/components/deck/composables/useDeckSnap.ts
+@@ -1,5 +1,6 @@
+ import { onBeforeUnmount, onMounted, ref, watch, type Ref } from "vue";
+ import { useReducedMotion } from "../../../composables/motion/core/useReducedMotion";
++import { useDirection } from "../../../composables/dom/useDirection";
+ import type { DeckCore } from "./useDeck";
+ 
+ /* useDeckSnap — the substrate's INERTIAL TRAVEL arm, on the platform's own snap.
+@@ -70,6 +71,17 @@ interface SnapChangeEvent extends Event {
+ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     const { strip, deck } = options;
+     const feedContinuous = options.continuous !== false;
++    /** Where the strip scrolls from the right, `scrollLeft` runs from 0 down and a member's
++        start is its right edge. Every offset below is the distance from the strip's own
++        start, so the rest of this arm reads one axis in both directions. */
++    const direction = useDirection(() => strip.value);
++    const rtl = (): boolean => direction.value === "rtl" && deck.axis.value !== "vertical";
++    const lead = (el: HTMLElement): number =>
++        deck.axis.value === "vertical"
++            ? el.offsetTop
++            : rtl()
++              ? -(el.offsetLeft + el.offsetWidth)
++              : el.offsetLeft;
+ 
+     /** The member pitch along the axis, in px, for the continuous channel only. */
+     let extent = 0;
+@@ -157,9 +169,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const vertical = deck.axis.value === "vertical";
+         const second = kids[1];
+         if (second) {
+-            extent = vertical
+-                ? second.offsetTop - first.offsetTop
+-                : second.offsetLeft - first.offsetLeft;
++            extent = lead(second) - lead(first);
+         }
+         if (!extent) {
+             const box = first.getBoundingClientRect();
+@@ -170,7 +180,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+     function offset(): number {
+         const el = strip.value;
+         if (!el) return 0;
+-        return deck.axis.value === "vertical" ? el.scrollTop : el.scrollLeft;
++        if (deck.axis.value === "vertical") return el.scrollTop;
++        return rtl() ? -el.scrollLeft : el.scrollLeft;
+     }
+ 
+     /** The offset that seats member `index` at the strip's start, from the members'
+@@ -182,9 +193,8 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         const kid = kids[index];
+         if (!el || !first || !kid) return 0;
+         const vertical = deck.axis.value === "vertical";
+-        const to = vertical ? kid.offsetTop - first.offsetTop : kid.offsetLeft - first.offsetLeft;
+         const max = vertical ? el.scrollHeight - el.clientHeight : el.scrollWidth - el.clientWidth;
+-        return Math.min(to, max);
++        return Math.min(lead(kid) - lead(first), max);
+     }
+ 
+     /** The member whose snap position the strip rests on; where the strip's end
+@@ -415,7 +425,7 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         programmatic += 1;
+         moving.value = true;
+         el.scrollTo(
+-            deck.axis.value === "vertical" ? { top: to, behavior } : { left: to, behavior },
++            deck.axis.value === "vertical" ? { top: to, behavior } : { left: rtl() ? -to : to, behavior },
+         );
+         // Release the hold once, on the platform's `scrollend` or on the floor for an
+         // engine that never fires one, whichever comes first. A second release would drop
+@@ -451,6 +461,11 @@ export function useDeckSnap(options: UseDeckSnapOptions): UseDeckSnap {
+         () => deck.index.value,
+         (i) => i !== heading && scrollTo(i),
+     );
++    // The strip turned: the same member, from the other side.
++    watch(direction, () => {
++        measure();
++        scrollTo(deck.index.value, "instant");
++    });
+     watch(() => deck.total.value, () => {
+         measure();
+         observe();
+diff --git a/src/components/deck/composables/useDeckSwipe.ts b/src/components/deck/composables/useDeckSwipe.ts
+index 39f051a..18ad5b3 100644
+--- a/src/components/deck/composables/useDeckSwipe.ts
++++ b/src/components/deck/composables/useDeckSwipe.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import { onBeforeUnmount, onMounted, toValue, type Ref } from "vue";
+ import type { DeckMoves } from "./useDeckKeyboard";
+ import type { DeckAxis } from "../types";
+@@ -53,7 +54,8 @@ export function useDeckSwipe(
+         const across = vertical ? dx : dy;
+         if (Math.abs(along) < threshold) return;
+         if (Math.abs(along) <= Math.abs(across)) return; // axis dominance
+-        if (along < 0) deck.next();
++        const forward = vertical || !isRtl(host.value) ? along < 0 : along > 0;
++        if (forward) deck.next();
+         else deck.prev();
+     }
+ 
+diff --git a/src/components/deck/composables/useEdgeZones.ts b/src/components/deck/composables/useEdgeZones.ts
+index 2326b17..a957d53 100644
+--- a/src/components/deck/composables/useEdgeZones.ts
++++ b/src/components/deck/composables/useEdgeZones.ts
+@@ -1,3 +1,4 @@
++import { isRtl } from "../../../composables/dom/useDirection";
+ import { onBeforeUnmount, onMounted, ref, type Ref } from "vue";
+ 
+ /* useEdgeZones — arm the stage's edge affordances for a FINE pointer only.
+@@ -47,7 +48,7 @@ export function useEdgeZones(
+         const box = el.getBoundingClientRect();
+         const width = Math.max(1, Math.min(box.width * band, box.width / 2));
+         const zone = Math.max(width, Math.min(minBand, box.width / 2));
+-        const x = e.clientX - box.left;
++        const x = isRtl(el) ? box.right - e.clientX : e.clientX - box.left;
+         atStart.value = x >= 0 && x <= zone;
+         atEnd.value = x >= box.width - zone && x <= box.width;
+     }
+diff --git a/src/components/deck/styles/stage.css b/src/components/deck/styles/stage.css
+index fb6b449..ef9eaa3 100644
+--- a/src/components/deck/styles/stage.css
++++ b/src/components/deck/styles/stage.css
+@@ -102,12 +102,12 @@
+         display: flex;
+         overflow: auto;
+         overscroll-behavior: contain;
+-        scroll-snap-type: x mandatory;
++        scroll-snap-type: inline mandatory;
+         scrollbar-width: none;
+     }
+     .deck-stage[data-register="snap"][data-axis="vertical"] .deck-strip {
+         flex-direction: column;
+-        scroll-snap-type: y mandatory;
++        scroll-snap-type: block mandatory;
+     }
+     .deck-stage[data-register="snap"] .deck-strip::-webkit-scrollbar {
+         display: none;
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 7f29e3c..5a115bd 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -91,8 +91,9 @@
+         pointer-events: none;
+         transform-style: preserve-3d;
+         /* ONE composite transform on the spring clock. */
+-        transform: translate3d(var(--turn-x, 0), 0, 0) scale(var(--turn-s, 1))
+-            rotateY(var(--turn-r, 0deg));
++        --_turn-sign: 1;
++        transform: translate3d(calc(var(--turn-x, 0px) * var(--_turn-sign)), 0, 0)
++            scale(var(--turn-s, 1)) rotateY(calc(var(--turn-r, 0deg) * var(--_turn-sign)));
+         transform-origin: var(--turn-origin, 0% 50%);
+         transition:
+             opacity var(--turn-fade) var(--ease-standard),
+@@ -101,6 +102,12 @@
+         will-change: opacity, transform;
+     }
+ 
++    /* A page read from the right turns the other way, about its right edge. */
++    .deck-stage[data-register="turn"] .deck-slide:dir(rtl) {
++        --_turn-sign: -1;
++        transform-origin: var(--turn-origin, 100% 50%);
++    }
++
+     /* PREV — pushed off the leading edge, dipped under. */
+     .deck-stage[data-register="turn"] .deck-slide[data-state="prev"] {
+         --turn-x: calc(var(--turn-travel) * -1);
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 17f1818..8d061fb 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -449,7 +449,7 @@ const exitPress = useExitPress(
+ const contentStyle = computed<CSSProperties>(() => ({
+     "--glass-veil-tier": "var(--glass-veil-dialog)",
+     "--radius-ctx": "var(--radius-surface)",
+-    "--radius-inset": "var(--space-family)",
++    "--radius-inset": "var(--pad-room)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+@@ -467,7 +467,7 @@ const contentClass = computed(() =>
+     cn(
+         "fixed z-modal",
+         surfaceClass("floating"),
+-        props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
++        props.scroll ? "max-h-[calc(100dvh_-_--spacing(8))] overflow-y-auto" : "",
+         props.class,
+     ),
+ );
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 516263d..cfa6f12 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -5,10 +5,10 @@
+  * field-control override, a radius doc-row, base.css's focus-ring); the SFC ships no
+  * <style> block and this partial is the single place the plate's geometry is authored.
+  *
+- * EVERY SPACE VALUE IS A NAMED RUNG. `tokens/sizing.css` §1.1 is the ONE mobile
+- * transposition in the library: at ≤768px every rung steps down exactly one. So
+- * `--space-family` is 20 → 12, `--space-body` 12 → 8, `--space-atom` 8 → 4 and the
+- * whole plate transposes for free — no width query is authored here, and none may be.
++ * EVERY SPACE VALUE IS A NAMED RUNG. The plate's padding is its role's, `--pad-room`, 20
++ * at every width; the gaps are the space rungs, which step down one at ≤768px
++ * (`tokens/sizing.css` §1.1): `--space-body` 12 → 8, `--space-atom` 8 → 4. No width query
++ * is authored here, and none may be.
+  */
+ 
+ /* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
+@@ -26,8 +26,8 @@
+         grid-template-columns: minmax(0, 1fr);
+         gap: var(--space-body);
+         inline-size: min(100% - 2 * var(--space-section), 32rem);
+-        padding-inline: var(--space-family);
+-        padding-block: var(--space-family);
++        padding-inline: var(--pad-room);
++        padding-block: var(--pad-room);
+         /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+            not move the page behind it. Under a modal dialog the root lock holds the page
+            as well; a `modal={false}` dialog can leave the page live, and then this is the
+@@ -63,7 +63,7 @@
+     }
+ 
+     /* THE ✕ GUTTER. The close button is absolutely positioned at `inset-inline-end:
+-     * --space-family`, which is exactly the plate's own inline pad — so it occupies the last
++     * --pad-room`, which is exactly the plate's own inline pad — so it occupies the last
+      * `--touch-target` of the CONTENT box, on top of whatever the header flows there. At the
+      * shipped 16px ✕ that was a 16px collision zone; the 44px target this wave owes A6
+      * TRIPLES it, and a long title measurably ran under the glyph. The header therefore
+@@ -195,8 +195,8 @@
+      * every state into the same wash. */
+     :where([data-slot="dialog-close"]) {
+         position: absolute;
+-        inset-block-start: var(--space-family);
+-        inset-inline-end: var(--space-family);
++        inset-block-start: var(--pad-room);
++        inset-inline-end: var(--pad-room);
+         display: inline-flex;
+         align-items: center;
+         justify-content: center;
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index 590f789..c357494 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -40,6 +40,7 @@
+                             @click="expand"
+                         >
+                             <Maximize2 class="expandable-container__icon" aria-hidden="true" />
++                            <HitArea />
+                         </button>
+                     </slot>
+                 </div>
+@@ -63,6 +64,7 @@
+                                 @click="collapse"
+                             >
+                                 <Minimize2 class="expandable-container__icon" aria-hidden="true" />
++                                <HitArea />
+                             </button>
+                         </slot>
+                     </div>
+@@ -75,6 +77,7 @@
+ 
+ <script setup lang="ts">
+ import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { Maximize2, Minimize2 } from "@lucide/vue";
+ import { FocusScope } from "reka-ui";
+ import { registerShortcut } from "../../composables/keyboard";
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index f740374..44e9604 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -129,8 +129,7 @@
+         place-items: center;
+         border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
+         /* A glyph target on a floating plate reads the control role, as an icon-only
+-         * Button does. The box is already ≥44px under a coarse pointer via the shared
+-         * `[data-control-target]` floor (`utilities/responsive.css`). */
++         * Button does. On touch the size token rises to 44px. */
+         border-radius: var(--radius-control);
+         background: color-mix(in srgb, var(--card) 70%, transparent);
+         color: var(--muted-foreground);
+diff --git a/src/components/labeled-field/LabeledField.vue b/src/components/labeled-field/LabeledField.vue
+index 22fc40d..5003873 100644
+--- a/src/components/labeled-field/LabeledField.vue
++++ b/src/components/labeled-field/LabeledField.vue
+@@ -137,18 +137,24 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
+        above the stacked gap because a horizontal seam needs more air than a vertical one,
+        and a rung below `--space-family`, which is what separates sibling FIELDS. */
+     .labeled-field[data-layout="horizontal"] {
+-        grid-template-columns: minmax(8rem, 0.382fr) minmax(0, 1fr);
+-        gap: var(--space-body);
++        display: flex;
++        flex-wrap: wrap;
++        gap: var(--space-atom) var(--space-body);
+         align-items: start;
+     }
+ 
+-    @media (max-width: 36rem) {
+-        .labeled-field[data-layout="horizontal"] {
+-            grid-template-columns: minmax(0, 1fr);
+-            /* Collapsed to the stacked layout, it returns to the stacked rung — the same
+-               token the default arm declares, not a second decision about spacing. */
+-            gap: var(--space-atom);
+-        }
++    /* The field stacks by its own width, wherever it sits: under 36rem each column asks for
++       more than a line and takes one, and from 36rem up neither asks for any and the two
++       share the line. A container query would do the same and cost the field its content
++       width, so a popover sized to its fields would close on them. */
++    .labeled-field[data-layout="horizontal"] > * {
++        flex: 1 1 calc((36rem - 100%) * 999);
++        max-inline-size: 100%;
++    }
++
++    .labeled-field[data-layout="horizontal"] > .labeled-field-copy {
++        flex-grow: 0.382;
++        min-inline-size: 8rem;
+     }
+ }
+ </style>
+diff --git a/src/components/labeled-field/README.md b/src/components/labeled-field/README.md
+index 71db2af..39a3c01 100644
+--- a/src/components/labeled-field/README.md
++++ b/src/components/labeled-field/README.md
+@@ -24,8 +24,8 @@ without styling the control.
+ </LabeledField>
+ ```
+ 
+-`layout="horizontal"` places label copy beside the control and returns to document-order stacking
+-on narrow viewports. The default layout is stacked. No mode adds a divider, control paint, hidden
++`layout="horizontal"` places label copy beside the control, and stacks them in document order when
++the field itself is narrower than 36rem, in a wide window as in a narrow one. The default layout is stacked. No mode adds a divider, control paint, hidden
+ label, tooltip trigger, or trailing action.
+ 
+ `LabeledInput`, `LabeledSlider`, and `LabeledSwitch` are thin typed adapters for their respective
+diff --git a/src/components/menu/ContextMenu.vue b/src/components/menu/ContextMenu.vue
+index 7f3d763..194fc96 100644
+--- a/src/components/menu/ContextMenu.vue
++++ b/src/components/menu/ContextMenu.vue
+@@ -18,6 +18,7 @@ export interface ContextMenuEmits {
+ 
+ <script setup lang="ts">
+ import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { provideMenuFamily } from "./context";
+ import { CONTEXT_MENU_FAMILY } from "./family-context";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -30,6 +31,7 @@ withDefaults(defineProps<ContextMenuProps>(), {
+ });
+ const emit = defineEmits<ContextMenuEmits>();
+ defineSlots<{ default?: () => unknown }>();
++const direction = useDirection();
+ 
+ /* A region-anchored menu: it opens from a right click, a long press or the keyboard
+    context key on the `DropdownMenuTrigger` region, never from caller-owned open state.
+@@ -44,7 +46,7 @@ installPress();
+     <RekaContextMenuRoot
+         data-slot="menu"
+         data-menu-trigger="context"
+-        :dir="dir"
++        :dir="dir ?? direction"
+         :modal="modal"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/menu/DropdownMenu.vue b/src/components/menu/DropdownMenu.vue
+index 3155c3e..5333d37 100644
+--- a/src/components/menu/DropdownMenu.vue
++++ b/src/components/menu/DropdownMenu.vue
+@@ -22,6 +22,7 @@ export interface DropdownMenuEmits {
+ 
+ <script setup lang="ts">
+ import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { provideMenuFamily } from "./context";
+ import { CLICK_MENU_FAMILY } from "./family-click";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -42,6 +43,7 @@ withDefaults(defineProps<DropdownMenuProps>(), {
+ });
+ const emit = defineEmits<DropdownMenuEmits>();
+ defineSlots<{ default?: () => unknown }>();
++const direction = useDirection();
+ 
+ /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
+    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
+@@ -56,7 +58,7 @@ installPress();
+         data-menu-trigger="click"
+         :open="open"
+         :default-open="defaultOpen ?? false"
+-        :dir="dir"
++        :dir="dir ?? direction"
+         :modal="modal"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index 7ca5478..a4dc830 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import type { FunctionalComponent, HTMLAttributes } from "vue";
+ import { computed, nextTick, onBeforeUnmount, ref, watch } from "vue";
++import { isRtl } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+@@ -374,8 +375,9 @@ function isEditable(target: EventTarget | null): boolean {
+ function onKeydown(e: KeyboardEvent): void {
+     if (isEditable(e.target)) return;
+     const from = activeIndex.value;
+-    const nextKey = vertical.value ? "ArrowDown" : "ArrowRight";
+-    const prevKey = vertical.value ? "ArrowUp" : "ArrowLeft";
++    const rtl = isRtl(rootEl.value);
++    const nextKey = vertical.value ? "ArrowDown" : rtl ? "ArrowLeft" : "ArrowRight";
++    const prevKey = vertical.value ? "ArrowUp" : rtl ? "ArrowRight" : "ArrowLeft";
+     let handled = true;
+     switch (e.key) {
+         case nextKey:
+diff --git a/src/components/pager-dots/worm.ts b/src/components/pager-dots/worm.ts
+index 9b6e0d3..9fcc648 100644
+--- a/src/components/pager-dots/worm.ts
++++ b/src/components/pager-dots/worm.ts
+@@ -27,6 +27,7 @@ import {
+     type LeadTrailEdges,
+ } from "../../composables/motion/morph/useLeadTrail";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { useResizeObserver } from "../../composables/dom/useResizeObserver";
+ 
+ /** Fallback pip diameter (px) when the rail has not laid out yet. */
+@@ -75,7 +76,7 @@ export interface UsePagerWormRefs {
+ interface RailGeometry {
+     /** The on-axis centre of the FIRST shown cell, relative to the worm layer. */
+     origin: number;
+-    /** The distance between adjacent cell centres. */
++    /** From one cell's centre to the next one's: negative where the row runs from the right. */
+     pitch: number;
+     /** The pip diameter — the worm body's D. */
+     dot: number;
+@@ -124,8 +125,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+ 
+         geometry.origin = centreOf(first);
+ 
+-        const second = list.length > 1 ? bedDotEls.get(list[1]!) : undefined;
+-        if (second) geometry.pitch = centreOf(second) - geometry.origin;
++        // Over the whole row: `offsetLeft` rounds, and one cell's rounding taken `n` times
++        // set the worm off its dot.
++        const last = list.length > 1 ? bedDotEls.get(list[list.length - 1]!) : undefined;
++        if (last) geometry.pitch = (centreOf(last) - geometry.origin) / (list.length - 1);
+         if (!geometry.pitch) geometry.pitch = DEFAULT_PITCH_PX;
+ 
+         // The pip diameter is measured in px off a worm body's own box, which
+@@ -173,7 +176,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+     /** The live elongation ceiling — the band, off the hop actually in flight. */
+     let span = 0;
+     function ceil(): number {
+-        return elongationCeil(span, geometry.pitch);
++        return elongationCeil(span, Math.abs(geometry.pitch));
+     }
+ 
+     // ENGAGE-ONLY COMPOSITOR HINT. A permanent `will-change` is a permanent layer
+@@ -201,7 +204,7 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+         const cA = edges.lo;
+         const cB = edges.hi;
+ 
+-        liquidSquish.squish(geometry.pitch > 0 ? gap / geometry.pitch : 0);
++        liquidSquish.squish(gap / Math.abs(geometry.pitch));
+         layer.style.setProperty("--stretch", liquidSquish.stretch.value.toFixed(4));
+ 
+         bodyA.style.translate = translatePx(cA, vert);
+@@ -261,6 +264,10 @@ export function usePagerWorm(refs: UsePagerWormRefs): void {
+             driveActive();
+         });
+     });
++    // A rail that turns keeps its size, so no resize says its cells changed places.
++    watch(useDirection(() => rootEl.value), () => {
++        void nextTick(seatActive);
++    });
+     useResizeObserver(rootEl, () => {
+         void nextTick(seatActive);
+     });
+diff --git a/src/components/radio-group/RadioGroup.vue b/src/components/radio-group/RadioGroup.vue
+index d4ea307..302e778 100644
+--- a/src/components/radio-group/RadioGroup.vue
++++ b/src/components/radio-group/RadioGroup.vue
+@@ -25,6 +25,7 @@ export interface RadioGroupEmits {
+ <script setup lang="ts">
+ import { computed, ref } from "vue";
+ import { RadioGroupRoot, useForwardProps } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { controlStateAttrs } from "../_shared/control";
+ import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+@@ -34,6 +35,7 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
+     orientation: "vertical",
+ });
+ const emit = defineEmits<RadioGroupEmits>();
++const direction = useDirection();
+ 
+ const delegatedProps = computed(() => {
+     const {
+@@ -101,6 +103,7 @@ installPress();
+         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
+         :model-value="value"
+         :disabled="props.disabled || fieldsetDisabled"
++        :dir="props.dir ?? direction"
+         :class="cn('radio-group', props.class)"
+         @update:model-value="updateModelValue"
+     >
+diff --git a/src/components/scroll-progress-rim/ScrollProgressRim.vue b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+index 0f0df65..847a232 100644
+--- a/src/components/scroll-progress-rim/ScrollProgressRim.vue
++++ b/src/components/scroll-progress-rim/ScrollProgressRim.vue
+@@ -76,7 +76,7 @@ const spectrum = computed(() => (props.stops?.length ? props.stops : DEFAULT_STO
+ // The spectrum is a LINEAR gradient along the fill axis (never an angular conic):
+ // as the pill grows it reveals more of the band — the liquid-volume read of law 12.
+ const spectrumGradient = computed(() => {
+-    const axis = props.orientation === "vertical" ? "to top" : "to right";
++    const axis = props.orientation === "vertical" ? "to top" : "var(--_rim-axis)";
+     const stops = spectrum.value;
+     if (stops.length === 1) {
+         return `linear-gradient(${axis}, ${stops[0]}, ${stops[0]})`;
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+index 473d174..09445c0 100644
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -74,6 +74,15 @@
+         inline-size: var(--scroll-progress-rim-width);
+     }
+ 
++    /* The way the spectrum runs. */
++    .scroll-progress-rim {
++        --_rim-axis: to right;
++    }
++
++    .scroll-progress-rim:dir(rtl) {
++        --_rim-axis: to left;
++    }
++
+     /* What the clip cuts off along the axis: the part past the value, less the lag a
+        running glide draws behind it (below). */
+     .scroll-progress-rim__stroke,
+diff --git a/src/components/select/Select.vue b/src/components/select/Select.vue
+index 3571d31..3b9b77f 100644
+--- a/src/components/select/Select.vue
++++ b/src/components/select/Select.vue
+@@ -23,6 +23,7 @@ export interface SelectEmits {
+ import { computed, watch } from "vue";
+ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
+ import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { isSelectionValue } from "../_shared/selection";
+ import { provideSelectOpenInput } from "./openInput";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -54,6 +55,7 @@ const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
+     reset: (next) => set(next as SelectionValue),
+ });
+ watch(invalid, (next) => (field.invalid.value = next));
++const direction = useDirection();
+ 
+ function updateModelValue(value: unknown): void {
+     if (!isSelectionValue(value)) {
+@@ -71,6 +73,7 @@ installPress();
+         v-bind="forwarded"
+         :model-value="chosen"
+         :disabled="props.disabled || fieldsetDisabled"
++        :dir="props.dir ?? direction"
+         @update:model-value="updateModelValue"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 6187b2e..eae7169 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -17,6 +17,7 @@ import {
+ import { cn } from "../_shared/class-names";
+ import { partElement } from "../_shared/field/participation";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+@@ -57,10 +58,9 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
+        a flat cream pill lacks).
+        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
+        are `cursor-default`, the thing you click to open them is not. -->
+-    <!-- `data-control-target` is the shared coarse-pointer 44px floor
+-       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
+-       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+-       target on a phone. -->
++    <!-- `data-control-target` and `HitArea` are the shared coarse-pointer 44px target
++       (utilities/responsive.css), an area around the trigger: one a host sets lower (a
++       compact `h-8`) keeps that height on a phone and still takes a finger's press. -->
+     <RekaSelectTrigger
+         ref="triggerRef"
+         data-engagement="disclosed"
+@@ -79,7 +79,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
+                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
+                 // outline (base.css), which coexists with the rim rather than
+                 // replacing it the way a box-shadow ring did.
+-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
++                'tap-squish focus-ring flex cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                 VALUE_LINES,
+                 props.class,
+             )
+@@ -101,5 +101,6 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
+                 class="transition-disclosure data-[turned]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
+             />
+         </RekaSelectIcon>
++        <HitArea />
+     </RekaSelectTrigger>
+ </template>
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 636138f..3115678 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -7,6 +7,7 @@ import {
+     DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
++import { isRtl } from "../../composables/dom/useDirection";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+ import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
+@@ -364,11 +365,12 @@ function onGripKeydown(event: KeyboardEvent) {
+     const rungs = ladder.value;
+     const last = rungs.length - 1;
+     let index = rungIndex.value;
++    const rtl = event.currentTarget instanceof Element && isRtl(event.currentTarget);
+     if (event.key === "Home") index = 0;
+     else if (event.key === "End") index = last;
+-    else if (event.key === "ArrowUp" || event.key === "ArrowRight")
++    else if (event.key === "ArrowUp" || event.key === (rtl ? "ArrowLeft" : "ArrowRight"))
+         index = Math.min(last, index + 1);
+-    else if (event.key === "ArrowDown" || event.key === "ArrowLeft")
++    else if (event.key === "ArrowDown" || event.key === (rtl ? "ArrowRight" : "ArrowLeft"))
+         index = Math.max(0, index - 1);
+     else return;
+     event.preventDefault();
+@@ -537,7 +539,7 @@ const CONGEAL_TIER =
+ const contentStyle = computed<CSSProperties>(() => ({
+     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
+     "--radius-ctx": "var(--radius-surface)",
+-    "--radius-inset": "var(--space-family)",
++    "--radius-inset": "var(--pad-room)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index fd1f9f7..a0721fb 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -169,7 +169,7 @@
+     :where([data-slot="sheet-content"][data-scroll] > [data-slot="sheet-content-region"]) {
+         min-block-size: 0;
+         max-block-size: calc(
+-            100dvh - var(--space-family) - var(--_sheet-pad-end)
++            100dvh - var(--pad-room) - var(--_sheet-pad-end)
+         );
+         overflow-y: auto;
+         /* A wheel or a swipe that reaches the end of the scrolled region stops there and
+@@ -448,7 +448,7 @@
+         inset-block-start: 0;
+         inset-inline: 0;
+         min-block-size: 0;
+-        block-size: var(--space-family);
++        block-size: var(--pad-room);
+     }
+ 
+     /* The ✕'s gutter, as above: touch-target-derived and series-exempt. */
+@@ -709,8 +709,8 @@
+         overflow-x: hidden;
+         overflow-y: auto;
+         overscroll-behavior: contain;
+-        margin: calc(-1 * var(--space-family));
+-        padding: var(--space-family);
++        margin: calc(-1 * var(--pad-room));
++        padding: var(--pad-room);
+     }
+ 
+     /* Left/right sheets span the full height, 3/4 width, capped at the sm bound. */
+@@ -792,7 +792,7 @@
+         --_sheet-floor: calc(
+             /* the plate: its own padding (a flush bottom plate's foot holds the home
+                bar's too), and the one inner edge it draws */
+-                var(--space-family) + var(--_sheet-pad-end) +
++                var(--pad-room) + var(--_sheet-pad-end) +
+                 var(--sheet-seam-width) +
+                 /* the grip's operable row, or the ✕'s row a header shares */
+                 var(--touch-target) +
+@@ -830,14 +830,14 @@
+         height: 100%;
+     }
+ 
+-    /* The sheet plate's own proportion — the space rungs, so the mobile transposition
+-     * (tokens/sizing.css §1.1) steps every one of them down for free — and the ROOM corner
++    /* The sheet plate's own proportion — the room pad, 20 at every width (tokens/sizing.css);
++     * the gaps inside it are the space rungs, which step down on a phone — and the ROOM corner
+      * on the two INNER edges only (PROPORTION:233 binds room to "dialog, sheet, drawer" by
+      * name; the anchored edges are flush with the viewport and take no corner). */
+     :where([data-slot="sheet-content"]) {
+-        --_sheet-pad-end: var(--space-family);
+-        padding-inline: var(--space-family);
+-        padding-block: var(--space-family) var(--_sheet-pad-end);
++        --_sheet-pad-end: var(--pad-room);
++        padding-inline: var(--pad-room);
++        padding-block: var(--pad-room) var(--_sheet-pad-end);
+     }
+ 
+     :where([data-slot="sheet-content"][data-side="top"]) {
+@@ -871,7 +871,7 @@
+         /* The home bar: the last row clears the bottom safe-area inset (0 where there is
+            none). A sheet set in above the edge already clears it. The detented floor and
+            the scrolled region's bound read the same foot, so a low rung keeps its head. */
+-        --_sheet-pad-end: calc(var(--space-family) + env(safe-area-inset-bottom, 0px));
++        --_sheet-pad-end: calc(var(--pad-room) + env(safe-area-inset-bottom, 0px));
+     }
+     [data-slot="sheet-content"][data-flush][data-side="left"] {
+         border-start-start-radius: 0;
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 8e6d59f..ad1bdb4 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -42,6 +42,7 @@ import {
+     SliderTrack,
+     useForwardPropsEmits,
+ } from "reka-ui";
++import { useDirection } from "../../composables/dom/useDirection";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import { heldMark } from "../../composables/motion/engage/engageMarks";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+@@ -103,6 +104,7 @@ const delegatedProps = computed(() => {
+ });
+ 
+ const forwarded = useForwardPropsEmits(delegatedProps);
++const direction = useDirection();
+ 
+ /* THE GROUP'S NAME IS THE THUMB'S. The attributes that name or describe the slider go to
+    the element with the role (the thumb binds them below). On the root, a `span` with no
+@@ -1785,6 +1787,7 @@ try {
+         :style="hostStyle"
+         v-bind="mergeProps(forwarded, rootAttrs)"
+         :disabled="isDisabled"
++        :dir="props.dir ?? direction"
+         :model-value="own"
+         @update:model-value="onRekaUpdate"
+         @value-commit="onRekaCommit"
+diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
+index b769200..5167d52 100644
+--- a/src/components/sortable-list/SortableHandle.vue
++++ b/src/components/sortable-list/SortableHandle.vue
+@@ -3,6 +3,7 @@ import "./styles.css";
+ import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
+ import { GripVertical } from "@lucide/vue";
+ 
++import { HitArea } from "../_shared/hit/HitArea";
+ import { useSortableItemContext } from "./context";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -34,5 +35,6 @@ const accessibleLabel = computed(
+     >
+         <!-- A bare handle shows the grip; a slotted glyph takes its place. -->
+         <slot><GripVertical class="sortable-handle__grip" aria-hidden="true" /></slot>
++        <HitArea />
+     </button>
+ </template>
+diff --git a/src/components/sortable-list/drag.ts b/src/components/sortable-list/drag.ts
+index df503ad..b1a13d8 100644
+--- a/src/components/sortable-list/drag.ts
++++ b/src/components/sortable-list/drag.ts
+@@ -20,6 +20,7 @@
+  * and clearing a transform animates home instead of snapping.
+  */
+ 
++import { isRtl } from "../../composables/dom/useDirection";
+ import { createGhost, type Ghost } from "./ghost";
+ import {
+     ACTIVATION_HOLD_MS,
+@@ -633,8 +634,9 @@ export function createDragController(deps: DragControllerDeps): DragController {
+ 
+         const current = proposal?.index ?? findIndex(id);
+         let next = current;
+-        if (key === "ArrowUp" || key === "ArrowLeft") next -= 1;
+-        else if (key === "ArrowDown" || key === "ArrowRight") next += 1;
++        const rtl = event.target instanceof Element && isRtl(event.target);
++        if (key === "ArrowUp" || key === (rtl ? "ArrowRight" : "ArrowLeft")) next -= 1;
++        else if (key === "ArrowDown" || key === (rtl ? "ArrowLeft" : "ArrowRight")) next += 1;
+         else if (key === "Home") next = 0;
+         else if (key === "End") next = deps.getItems().length - 1;
+         else return;
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index d7f66fd..00c90a0 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -87,6 +87,17 @@
+             oklch(from var(--foreground) l c h / var(--ink-seam));
+     }
+ 
++    /* On touch a row is the target's height and the list's inset holds the target's
++       overhang past the grip, so each grip's 44px area stays inside its own row: rows
++       stand edge to edge, and the plate clips what runs past it. */
++    .sortable-list {
++        padding-inline: max(var(--space-body), (var(--control-floor) - 1.5rem) / 2);
++    }
++
++    .sortable-item__content {
++        min-block-size: max(0px, var(--control-floor) - 2 * var(--space-body));
++    }
++
+     /* Two poles when there are two things to distribute, one left-packed child when
+        there is one. `justify-content` buys the whole F13 horizontal cure for one
+        declaration and zero API — the 7.0.0 row left 74.9% of its box empty at 1440 and
+@@ -178,8 +189,7 @@
+ 
+     /* ── the grip ───────────────────────────────────────────────────────────────
+        32 = the glyph plus its own padding on both sides, on the control role, as an
+-       icon-only Button. The coarse floor arrives through the existing
+-       `[data-control-target]` responsive block (44), which is why no 44 appears here. */
++       icon-only Button. On touch its 44px target is an area around it (`HitArea`). */
+     .sortable-handle {
+         --sortable-grip-glyph: var(--icon-md);
+         display: inline-flex;
+diff --git a/src/components/table/TableCell.vue b/src/components/table/TableCell.vue
+index 05da080..88f32c5 100644
+--- a/src/components/table/TableCell.vue
++++ b/src/components/table/TableCell.vue
+@@ -8,7 +8,7 @@ const props = defineProps<{
+ </script>
+ 
+ <template>
+-    <td :class="cn('table-cell align-middle [&:has([role=checkbox])]:pr-0', props.class)">
++    <td :class="cn('table-cell align-middle [&:has([role=checkbox])]:pe-0', props.class)">
+         <slot />
+     </td>
+ </template>
+diff --git a/src/components/table/TableHead.vue b/src/components/table/TableHead.vue
+index d518f57..e477cf2 100644
+--- a/src/components/table/TableHead.vue
++++ b/src/components/table/TableHead.vue
+@@ -11,7 +11,7 @@ const props = defineProps<{
+     <th
+         :class="
+             cn(
+-                'table-head text-left data-[align=center]:text-center data-[align=right]:text-right align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pr-0',
++                'table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pe-0',
+                 props.class,
+             )
+         "
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 59d5e0e..2629dd6 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -177,7 +177,7 @@ installPress();
+                 data-control-target
+                 :class="
+                     cn(
+-                        'segmented-tabs__trigger text-small w-auto min-w-input-sm',
++                        'segmented-tabs__trigger text-small min-w-input-sm',
+                         responsiveCfg?.triggerClass,
+                     )
+                 "
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 3fcdb9f..4ebd059 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -364,8 +364,11 @@
+         padding: 0.25rem 0.625rem;
+         /* The touch floor: `--control-floor` is 0 on a fine pointer and the 44px target
+            under a coarse one (tokens/light-dark.css), so a tab, and the strip with it,
+-           grows to a target a finger can hold. */
+-        min-block-size: var(--control-floor);
++           grows to a target a finger can hold. A narrow window takes the same floor
++           whatever its pointer (below). The tab grows its box, not a hit area: the strip
++           is a scroller, which cuts whatever stands past it. */
++        --_tab-floor: var(--control-floor);
++        min-block-size: var(--_tab-floor);
+         /* The button silhouette reads the SAME orientation-aware seam the indicator does
+            (`--bouncy-slider-radius`): horizontal → `--radius-tab` (the control stadium),
+            vertical → the parent's `--radius-strip` rebind (the bounded column-stack corner).
+@@ -373,7 +376,8 @@
+            indicator — one role decision, not a second raw radius. */
+         border-radius: var(--bouncy-slider-radius);
+         font: inherit;
+-        font-size: var(--type-caption);
++        /* The control rung, as the Button beside it. */
++        font-size: var(--control-text);
+         /* THE WATERMARK, not a dimmed white. An unselected label is a cream-WARM
+            shift of the resting ink, never a grey knocked back with opacity: hue is
+            what carries "this is the same family, asleep", and opacity carries only
+@@ -394,10 +398,24 @@
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
++    /* The floor on the inline axis, for a tab with a one-letter label: a strut with no
++       height, so the tab keeps its own minimum, its label, wherever that is wider. */
++    .segmented-tab::after {
++        content: "";
++        display: block;
++        block-size: 0;
++        inline-size: max(0px, var(--_tab-floor) - 1.25rem);
++    }
++
++    @media (max-width: 639.98px) {
++        .segmented-tab {
++            --_tab-floor: var(--touch-target);
++        }
++    }
++
+     @media (min-width: 640px) {
+         .segmented-tab {
+             padding: 0.3125rem 0.75rem;
+-            font-size: var(--type-small);
+         }
+     }
+ 
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index 36bac28..0cbbcbd 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -5,6 +5,8 @@ import { springPreset } from "../../composables/motion/spring/springPresets";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useSpring } from "../../composables/motion/spring/useSpring";
++import { isRtl } from "../../composables/dom/useDirection";
++import { HitArea } from "../_shared/hit/HitArea";
+ import { accentFor, aggregate, fillFor, layout } from "./geometry";
+ import type { TimelineProps, TimelineSegment } from "./types";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+@@ -221,8 +223,11 @@ function focusMark(i: number): void {
+ }
+ 
+ function onMarkKeydown(event: KeyboardEvent, i: number): void {
+-    if (event.key === "ArrowRight" || event.key === "ArrowDown") focusMark(i + 1);
+-    else if (event.key === "ArrowLeft" || event.key === "ArrowUp") focusMark(i - 1);
++    const [ahead, behind] = isRtl(rootRef.value)
++        ? ["ArrowLeft", "ArrowRight"]
++        : ["ArrowRight", "ArrowLeft"];
++    if (event.key === ahead || event.key === "ArrowDown") focusMark(i + 1);
++    else if (event.key === behind || event.key === "ArrowUp") focusMark(i - 1);
+     else if (event.key === "Home") focusMark(0);
+     else if (event.key === "End") focusMark(list.value.length - 1);
+     else return;
+@@ -380,6 +385,7 @@ installPress();
+                             <path d="M5 13l4 4L19 7" />
+                         </svg>
+                     </span>
++                    <HitArea />
+                 </button>
+             </li>
+         </ul>
+@@ -420,10 +426,14 @@ installPress();
+         position: relative;
+         /* The end marks sit centred on the track's ends, so half a mark's target lies
+            past each end. The plate reserves it on the inline axis as the marks row
+-           reserves it on the block axis below: a target never overhangs the plate.
+-           Half the fine target (`.tl__mark`, 1.5rem); the coarse arm below takes half
+-           of `--touch-target`. */
++           reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
+         padding-inline: 0.75rem;
++        /* The axis runs the way the page reads: what travels along it takes this sign. */
++        --_tl-sign: 1;
++    }
++
++    .tl:dir(rtl) {
++        --_tl-sign: -1;
+     }
+ 
+     .tl__track,
+@@ -453,18 +463,15 @@ installPress();
+         padding: 0;
+         list-style: none;
+         pointer-events: none;
+-        /* The axis reserves the tallest REAL target, not a decorative floor: WCAG
+-           2.5.8's 24px at fine. The 44px coarse reservation is one rule below, in
+-           this component's own `(pointer: coarse)` arm — an unconditional 44 would
+-           bank 20px of dead vertical on every desktop. */
++        /* The axis reserves the mark's own height, WCAG 2.5.8's 24px. */
+         min-block-size: 1.5rem;
+     }
+ 
+     .tl__mark-seat {
+         position: absolute;
+         top: 50%;
+-        left: calc(var(--tl-at) * 100%);
+-        translate: -50% -50%;
++        inset-inline-start: calc(var(--tl-at) * 100%);
++        translate: calc(-50% * var(--_tl-sign)) -50%;
+         display: flex;
+         line-height: 0;
+         pointer-events: none;
+@@ -482,7 +489,7 @@ installPress();
+     .tl__span {
+         position: absolute;
+         inset-block: 0;
+-        left: calc(var(--tl-l) * 100%);
++        inset-inline-start: calc(var(--tl-l) * 100%);
+         width: calc(var(--tl-w) * 100%);
+         overflow: hidden;
+     }
+@@ -495,7 +502,7 @@ installPress();
+         position: absolute;
+         inset: 0;
+         background: var(--tl-accent);
+-        transform: translateX(calc((var(--tl-f) - 1) * 100%));
++        transform: translateX(calc((var(--tl-f) - 1) * 100% * var(--_tl-sign)));
+     }
+ 
+     .tl__track[data-advancing] .tl__fill {
+@@ -509,7 +516,7 @@ installPress();
+     .tl__cap {
+         position: absolute;
+         inset-block: 0;
+-        right: 0;
++        inset-inline-end: 0;
+         inline-size: var(--timeline-track-h);
+         border-radius: var(--radius-pill);
+         background: var(--tl-accent);
+@@ -556,15 +563,9 @@ installPress();
+     }
+ 
+     /* ── MARKS ─────────────────────────────────────────────────────────────────────
+-       The hit box inflates and the paint never does: the `<button>` carries the
+-       target, an inner `<span>` carries the disc. `[data-control-target]` DECLARES
+-       the mark a coarse-floor member — it is the census marker every interactive
+-       face in the library carries — but it cannot deliver the floor here: the shared
+-       rule in `utilities/responsive.css` is a bare attribute selector (0,1,0) and
+-       Vue suffixes every scoped selector with `[data-v-*]`, so this rule ships as
+-       (0,2,0) and out-specifies it on the very two properties it sets. The floor is
+-       therefore re-declared at this component's own specificity, off the SAME
+-       `--touch-target` token — see the `(pointer: coarse)` arm below. */
++       The `<button>` is the 24px mark and an inner `<span>` carries the disc. On a coarse
++       pointer its 44px target is an area around it (`HitArea`,
++       `utilities/responsive.css`), so the row and its reserves are the same on touch. */
+     .tl__mark {
+         display: grid;
+         place-items: center;
+@@ -582,25 +583,6 @@ installPress();
+         transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+-    /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
+-       token at two declaration sites — never a second number typed beside it. The
+-       row reserves the inflated box too, or a 44px mark overhangs a 24px list by
+-       10px on both edges. */
+-    @media (pointer: coarse) {
+-        .tl {
+-            padding-inline: calc(var(--touch-target) / 2);
+-        }
+-
+-        .tl__marks {
+-            min-block-size: var(--touch-target);
+-        }
+-
+-        .tl__mark {
+-            min-inline-size: var(--touch-target);
+-            min-block-size: var(--touch-target);
+-        }
+-    }
+-
+     .tl__mark:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: 2px;
+@@ -743,7 +725,7 @@ installPress();
+ @keyframes tl-detail {
+     from {
+         opacity: 0;
+-        translate: calc(var(--tl-dir) * var(--space-atom)) 0;
++        translate: calc(var(--tl-dir) * var(--_tl-sign) * var(--space-atom)) 0;
+     }
+     to {
+         opacity: 1;
+diff --git a/src/components/toast/Toast.vue b/src/components/toast/Toast.vue
+index a39b129..f691243 100644
+--- a/src/components/toast/Toast.vue
++++ b/src/components/toast/Toast.vue
+@@ -124,10 +124,10 @@ const leave = useLeaveFinished({
+                 // dismissal is `.glass-vaporize`'s (below). The swipe-drag gesture keeps its
+                 // reka-driven `translate-x` (with `transition-none` during the active move);
+                 // the reveal's own `translate` leg springs the cancel/settle back.
+-                // The overlay-band golden padding ladder (inline anchor --spacing(6),
+-                // block axis sqrt-phi *1.272) is the ONLY inline padding: the close mark
+-                // straddles the corner rather than sitting inside the box, so the
+-                // right-hand clearance an inset × needed is struck with it (below).
++                // The padding is the presented plate's (`--pad-plate`, 12), the same on every
++                // side and at every width, as a menu's and a popover's is. The close mark
++                // straddles the corner rather than sitting inside the box, so it needs no
++                // clearance of its own.
+                 // Toast wears the card corner (`--radius-card`, the surface role). A toast
+                 // is a presented plate floating above the card band, so it is never less
+                 // rounded than the card it floats over; the two move together.
+@@ -146,7 +146,7 @@ const leave = useLeaveFinished({
+                 // measured against the border box and an absolute child resolves against
+                 // the padding box, so the host states its border or the mark sits a pixel
+                 // too far in on both axes.
+-                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:--spacing(6)] [--overlay-pad-block:calc(var(--overlay-pad-inline)*1.272)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
++                'glass-reveal glass-vaporize glass-corner-host [--corner-affordance-host-border:1px] [--overlay-pad-inline:var(--pad-plate)] [--overlay-pad-block:var(--pad-plate)] group pointer-events-auto relative flex w-full items-center justify-between space-x-4 rounded-card px-(--overlay-pad-inline) py-(--overlay-pad-block) data-[swipe=cancel]:translate-x-0 data-[swipe=end]:translate-x-(--reka-toast-swipe-end-x) data-[swipe=move]:translate-x-(--reka-toast-swipe-move-x) data-[swipe=move]:transition-none',
+                 // The body text stays --foreground (legibility); the tinted-glass wash + the
+                 // tone-keyed rim + the full-chroma glyph carry the semantic. Toggling on the
+                 // tone register only for a NON-neutral tone keeps `neutral` the un-toned
+diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
+index 631b94c..c25da90 100644
+--- a/src/components/toast/ToastAction.vue
++++ b/src/components/toast/ToastAction.vue
+@@ -20,7 +20,7 @@ const props = defineProps<ToastActionProps>();
+                 // The 32px toast-action height rides the ONE `--ui-scale`
+                 // comfort axis inline (a single-consumer rung, scaled without minting a
+                 // dedicated token per the no-overfit discipline).
+-                'focus-ring inline-flex h-[calc(2rem*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
++                'focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
+                 props.class,
+             )
+         "
+diff --git a/src/composables/dom/useDirection.ts b/src/composables/dom/useDirection.ts
+new file mode 100644
+index 0000000..7934256
+--- /dev/null
++++ b/src/composables/dom/useDirection.ts
+@@ -0,0 +1,72 @@
++import {
++    getCurrentInstance,
++    onMounted,
++    onScopeDispose,
++    readonly,
++    shallowRef,
++    type Ref,
++} from "vue";
++import type { Direction } from "../../components/_shared/primitive";
++
++/** Whether `el` lays out from the right now, by a `dir` attribute or a CSS `direction`. */
++export function isRtl(el: Element | null | undefined): boolean {
++    return el ? getComputedStyle(el).direction === "rtl" : false;
++}
++
++// One observer of `dir` per tree (a document or a shadow root), shared by every part in it.
++const trees = new WeakMap<Node, { observer: MutationObserver; readers: Set<() => void> }>();
++
++function watchTree(root: Node, read: () => void): () => void {
++    let tree = trees.get(root);
++    if (!tree) {
++        const readers = new Set<() => void>();
++        const observer = new MutationObserver(() => {
++            for (const reader of [...readers]) reader();
++        });
++        tree = { observer, readers };
++        trees.set(root, tree);
++        observer.observe(root, { attributes: true, attributeFilter: ["dir"], subtree: true });
++    }
++    tree.readers.add(read);
++    return () => {
++        tree.readers.delete(read);
++        if (tree.readers.size > 0) return;
++        tree.observer.disconnect();
++        trees.delete(root);
++    };
++}
++
++/**
++ * The direction of the place this component is mounted in: its parent element's, since a
++ * part that writes its own `dir` would otherwise read its own answer back. `ltr` until it
++ * mounts, then the page's, and again whenever a `dir` attribute changes in its tree or in a
++ * tree that hosts it. `target` reads that element instead, for a part whose own box writes
++ * no `dir`, so a `dir` a site puts on the part itself is heard too.
++ */
++export function useDirection(
++    target?: () => Element | null | undefined,
++): Readonly<Ref<Direction>> {
++    const direction = shallowRef<Direction>("ltr");
++    const instance = getCurrentInstance();
++    const stops: (() => void)[] = [];
++
++    onMounted(() => {
++        const node = (target ? target() : instance?.subTree.el) as Node | null | undefined;
++        if (!node) return;
++        const read = (): void => {
++            const parent = target ? node : node.parentNode;
++            const place = parent instanceof ShadowRoot ? parent.host : parent;
++            if (place instanceof Element) direction.value = isRtl(place) ? "rtl" : "ltr";
++        };
++        read();
++        for (let root = node.getRootNode(); ; root = (root as ShadowRoot).host.getRootNode()) {
++            stops.push(watchTree(root, read));
++            if (!(root instanceof ShadowRoot)) break;
++        }
++    });
++    onScopeDispose(() => {
++        for (const stop of stops) stop();
++    });
++
++    return readonly(direction);
++}
+diff --git a/src/composables/motion/morph/useSelectionIndicator.ts b/src/composables/motion/morph/useSelectionIndicator.ts
+index 689b2c0..1ed2085 100644
+--- a/src/composables/motion/morph/useSelectionIndicator.ts
++++ b/src/composables/motion/morph/useSelectionIndicator.ts
+@@ -12,6 +12,7 @@ import {
+ // alternative was a second spelling of `string | number` living here, which the
+ // grammar law forbids outright.
+ import type { SelectionValue } from "../../../components/_shared/selection";
++import { useDirection } from "../../dom/useDirection";
+ 
+ /**
+  * useSelectionIndicator is the library's single traveling-indicator writer. The dock
+@@ -242,6 +243,12 @@ export function useSelectionIndicator<O extends SelectionOption>(
+         () => nextTick(updateSliders),
+     );
+ 
++    // The strip turned: the item is on the other side, and the indicator is there with it.
++    watch(useDirection(() => containerRef.value), () => {
++        placed = false;
++        nextTick(updateSliders);
++    });
++
+     // ── Lifecycle ──
+     //
+     // The `ResizeObserver` + the initial measure attach ALWAYS (the ONE writer,
+diff --git a/src/composables/motion/route/useRouteTransition.ts b/src/composables/motion/route/useRouteTransition.ts
+index a3c229b..f720aa1 100644
+--- a/src/composables/motion/route/useRouteTransition.ts
++++ b/src/composables/motion/route/useRouteTransition.ts
+@@ -30,6 +30,7 @@
+ // mutation is a callback, the destination is resolved by a callback, so this ships on the
+ // engine-free `motion-core` subpath beside the substrate it wraps.
+ 
++import { isRtl } from "../../dom/useDirection";
+ import { startViewTransition } from "../core/useViewTransition";
+ import type { RouteNavClass } from "./routeGrammar";
+ 
+@@ -171,7 +172,7 @@ export function routeTransition(options: RouteTransitionOptions): {
+         named.push(...nameElement(labelOf(source), ROUTE_LABEL_NAME));
+     }
+     if (root && direction !== undefined) {
+-        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
++        root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction) * (isRtl(root) ? -1 : 1)));
+     }
+ 
+     const lateral = nav === "lateral" && !prefersReducedMotion();
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 3b2e68d..1e6d967 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -255,16 +255,15 @@
+         block-size: var(--control-h-md);
+         min-block-size: fit-content;
+         padding-block: clamp(0px, 1lh - 30px, 0.25rem);
++
++        /* As wide as the value it shows, and never wider than its container, where the
++           value ends in an ellipsis. `w-full` fills a container. */
++        inline-size: fit-content;
++        max-inline-size: 100%;
+     }
+-    /* On touch the padding also makes one line the touch target's height, so the floor
+-       above holds the target and still follows the words. */
+-    @media (pointer: coarse) {
+-        [data-slot="select-trigger"][data-control-target] {
+-            min-block-size: fit-content;
+-            padding-block: max(
+-                clamp(0px, 1lh - 30px, 0.25rem),
+-                (var(--touch-target, 2.75rem) - 1lh - 2px) / 2
+-            );
+-        }
++
++    /* A field's controls share one edge, so there it fills, as the Input does. */
++    .labeled-field-control [data-slot="select-trigger"] {
++        inline-size: 100%;
+     }
+ }
+diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
+index 5084011..05b4e36 100644
+--- a/src/styles/glass/dissolve.css
++++ b/src/styles/glass/dissolve.css
+@@ -188,6 +188,20 @@
+         transform-origin: right bottom;
+     }
+ 
++    /* The mark sits by the inline axis, so the bloom's origin crosses with it. */
++    .glass-corner-host[data-corner="top-right"]:dir(rtl) {
++        transform-origin: left top;
++    }
++    .glass-corner-host[data-corner="top-left"]:dir(rtl) {
++        transform-origin: right top;
++    }
++    .glass-corner-host[data-corner="bottom-right"]:dir(rtl) {
++        transform-origin: left bottom;
++    }
++    .glass-corner-host[data-corner="bottom-left"]:dir(rtl) {
++        transform-origin: right bottom;
++    }
++
+     .glass-corner-affordance {
+         position: absolute;
+         z-index: 1;
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 37de91f..7324bda 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -311,7 +311,7 @@
+         /* The icon slot: a bare icon component beside its label (tokens/sizing.css
+            `--icon-label-gap`, the dock trigger's own rung). */
+         gap: var(--icon-label-gap);
+-        padding-block: 0.375rem;
++        padding-block: 0.25rem;
+         padding-inline: 0.5rem;
+         cursor: default;
+         outline: none;
+@@ -407,6 +407,10 @@
+         letter-spacing: var(--type-tracking-caps);
+     }
+ 
++    .menu__sub-chevron:dir(rtl) {
++        scale: -1 1;
++    }
++
+     .menu__sub-chevron {
+         width: 1rem;
+         height: 1rem;
+diff --git a/src/styles/glass/track-flow.css b/src/styles/glass/track-flow.css
+index 9ffa0c1..2e9e927 100644
+--- a/src/styles/glass/track-flow.css
++++ b/src/styles/glass/track-flow.css
+@@ -53,6 +53,11 @@
+         animation: track-flow var(--duration-shimmer-fast) linear infinite;
+     }
+ 
++    /* The band runs the way the bar fills. */
++    .track-flow:dir(rtl):not([data-orientation="vertical"])::after {
++        animation-direction: reverse;
++    }
++
+     /* Vertical hosts sweep the block axis; the same band, transposed. */
+     .track-flow[data-orientation="vertical"]::after {
+         background-image: linear-gradient(
+diff --git a/src/styles/scroll-driven.css b/src/styles/scroll-driven.css
+index be83e57..2efdb27 100644
+--- a/src/styles/scroll-driven.css
++++ b/src/styles/scroll-driven.css
+@@ -66,6 +66,10 @@
+         transform-origin: 0 50%;
+         transform: scaleX(0);
+     }
++
++    .scroll-progress:dir(rtl) {
++        transform-origin: 100% 50%;
++    }
+ }
+ @media (prefers-reduced-motion: no-preference) {
+     @supports (animation-timeline: scroll()) {
+diff --git a/src/styles/theme/literals.css b/src/styles/theme/literals.css
+index b2d6835..9775f82 100644
+--- a/src/styles/theme/literals.css
++++ b/src/styles/theme/literals.css
+@@ -12,6 +12,12 @@
+    theme/dark.css. */
+ 
+ @theme {
++    /* The spacing step, Tailwind's own `0.25rem`, restated so the utilities glass's parts
++       wear multiply `--ui-base-size` with the rest of the geometry (vite.base-size.ts). A
++       site's own spacing utilities read the same step, so they follow a base the page sets.
++       Restating `--spacing` in a site's `@theme` takes glass's parts off the base too. */
++    --spacing: 0.25rem;
++
+     /* ═══════════════════════════════════════════════
+        Animation → animate-* utilities
+        ═══════════════════════════════════════════════ */
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index d23bc87..73b8fcb 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -35,6 +35,7 @@
+         --control-text: max(var(--type-small), 1rem);
+         --type-caption-floor: 0.875rem;
+         --control-text-sm: var(--type-caption);
++        --type-micro-floor: 0.75rem;
+         --field-text-floor: 1rem;
+     }
+ }
+@@ -43,7 +44,8 @@
+    (the coarse block above) and here for a narrow window, whatever the pointer: a site may
+    lower the base for its wide mouse windows, and nothing readable goes under 14px on a
+    phone. The `-sm` rung is the caption step (times `--ui-scale`, 1 under a mouse), so it
+-   floors with it; the micro step under it keeps its 11px. */
++   floors with it; the micro step under it paints 11px, and 12px
++   on touch. */
+ @media (width < 768px) {
+     :root {
+         --type-caption-floor: 0.875rem;
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 71e60e7..2fee460 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -86,13 +86,13 @@
+        sub-pixel theatre nobody could name. The listbox VIEWPORT's inner 4 is a
+        different measure (the list's corner less it bounds an option's corner:
+        10 less 4 is 6, the control corner) and is stated at its own element. */
+-    --overlay-pad: 12px;
++    --overlay-pad: var(--pad-plate);
+     /* THE HINT'S PAD, declared ONCE. A hint is an annotation, not a body: it
+        takes the tight rung, and it takes it from the register rather than from
+        an inline `[--overlay-pad-inline:--spacing(2)]` mint on the component. 8 is
+        on the same space series as the 12 above; the two are the only two plate
+        pads in the family. */
+-    --overlay-pad-hint: 8px;
++    --overlay-pad-hint: var(--pad-plate-sm);
+     /* The tooltip type rung. Read as font-size by the tooltip arm of
+        glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
+        the house caption rung and never falls under 14 px, on any pointer and at any
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index 6b617fb..9ef6c50 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -2,6 +2,11 @@
+    @import-ed by tokens.css immediately AFTER offsets.css; adjacent same-selector
+    :root blocks resolve identically, so the dist is byte-isomorphic. */
+ :root {
++    /* THE BASE SIZE. Every `rem` in glass's sheets ships as a multiple of
++       `--ui-base-size` (`vite.base-size.ts`), so a page whose own root is not 16px sets
++       one line, `--ui-base-size: 16px`, and glass keeps its size. It is not declared
++       here: unset it reads `1rem`, and a page's declaration wins from any layer. It sets
++       the size everything starts from; `--ui-scale` then grows the controls. */
+     /* `--ui-scale` is the MASTER comfortable-sizing scalar — one unitless knob
+        (registered @property <number>, inherits:true, identity 1) every
+        interactive-control magnitude derives through `calc(<base> * var(--ui-scale))`,
+@@ -53,6 +58,9 @@
+        states it again for touch and for windows under 768px, so a site that lowers this one
+        for its wide mouse windows keeps 14px on a phone. */
+     --type-caption-floor: 0.875rem;
++    /* THE MICRO FLOOR, declared here for the same reason: 0 under a mouse, where the micro
++       step paints its 11px, and 12px on touch (light-dark.css's coarse block). */
++    --type-micro-floor: 0px;
+     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
+        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
+        `:not([class*=size-])` host-sized-icon escape intact. */
+@@ -114,23 +122,18 @@
+        changes. A px name could not survive that transposition, and `--space-3` would
+        collide with Tailwind's own scale where `p-3` already means 12px.
+ 
++       A plate's own padding is not a rung: it is `--pad-*`, below. The padding roles here
++       are the insets inside one.
++
+        | rung    | px | padding role                                    | gap role                                     |
+        |---------|----|-------------------------------------------------|----------------------------------------------|
+        | residue |  4 | concentric residue · inline-mark block inset    | intra-atom — dot ↔ caption                   |
+        | atom    |  8 | atom ↔ glyph · pager pill · tooltip plate       | control ↔ glyph · term ↔ value               |
+-       | body    | 12 | list plate + row · field inset ·                | peer ↔ peer, same rank; row ↔ row            |
+-       |         |    | THE PRESENTED PLATE — card/popover/menu/toast   |                                              |
+-       | family  | 20 | THE ROOM PLATE — dialog/sheet/drawer ·          | item ↔ item; THE SEPARATOR CHANNEL           |
+-       |         |    | showcase frame                                  |                                              |
++       | body    | 12 | list row · field inset                          | peer ↔ peer, same rank; row ↔ row            |
++       | family  | 20 | showcase frame                                  | item ↔ item; THE SEPARATOR CHANNEL           |
+        | section | 32 | section frame · page gutter                     | at this distance NO rule is ever drawn       |
+        | page    | 52 | page-section break (block axis only)            | page-section                                 |
+ 
+-       THE PAIRING LAW: `pad(role) = r(role) − 4`. Room 24−20=4 · card 16−12=4 ·
+-       control 10−8=2→floor · stadium control (h/2)−4 = 10/14/16/18. Every radius
+-       rung paired with the padding rung one below it yields the 4px floor exactly,
+-       and it is the pairing law — not the plate labels — that is the arithmetic
+-       ground.
+-
+        THE GAP RATIO: section : family : body = 32 : 20 : 12 = 8 : 5 : 3.
+ 
+        THIS IS THE LIBRARY REGISTER, and component lanes write against it with zero
+@@ -144,6 +147,17 @@
+     --space-section: 2rem;    /* 32px */
+     --space-page:    3.25rem; /* 52px */
+ 
++    /* THE PLATE PADS. A plate's padding belongs to its role and holds at every width; the
++       rungs above step down at 768px and carry the gaps. Each pad is set from the plate's
++       corner: the corner less 4px, so what sits against the padding rounds by 4, and never
++       under the role's own floor, which the 10px surface corner is under. A theme that
++       rounds its surfaces past the floor (`--radius-surface: 1.5rem`) deepens the pads
++       with them, up to a bound. Content that bleeds to a plate's edge pulls out by the
++       same name (`margin-inline: calc(-1 * var(--pad-room))`). */
++    --pad-plate-sm: 0.5rem; /* 8 — a small card, a hint */
++    --pad-plate: clamp(0.75rem, var(--radius-surface) - 4px, 2rem); /* 12 — a card, a menu, a popover, a toast */
++    --pad-room: clamp(1.25rem, var(--radius-surface) - 4px, 3.25rem); /* 20 — a dialog, a sheet, a room card */
++
+     /* φ² and φ³ — a DERIVED pair off the series on purpose: they name the audacious
+        chassis' own φ-continuation, not a rank, so they neither extend the six rungs
+        nor participate in the mobile transposition below. */
+@@ -295,14 +309,14 @@
+     /* WCAG 2.5.5 floor for the NON-dock coarse-pointer surfaces, read by the
+        `@media (pointer: coarse)` block in utilities.css. Numerically equal to
+        `--dock-touch-target`, kept distinct so the two floors retune independently. */
+-    --touch-target: 2.75rem; /* 44px */
++    --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
+ 
+     /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
+        slider's box is this long on its short axis, and each end of a range takes a
+        target this wide inside it (`slider/styles.css`). That file `max()`es it against
+        the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
+        shrink one. */
+-    --slider-touch-target: 2.75rem; /* 44px */
++    --slider-touch-target: max(2.75rem, 44px); /* 44px */
+ 
+     /* The Slider's size rungs per `data-size`. The track height is the band's one
+        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's
+diff --git a/src/styles/transitions.css b/src/styles/transitions.css
+index c1cd332..86f6d35 100644
+--- a/src/styles/transitions.css
++++ b/src/styles/transitions.css
+@@ -62,6 +62,12 @@
+         opacity: 0;
+         transform: translateX(-0.75rem);
+     }
++    .pane-swap-enter-from:dir(rtl) {
++        transform: translateX(-0.75rem);
++    }
++    .pane-swap-leave-to:dir(rtl) {
++        transform: translateX(0.75rem);
++    }
+ 
+     /* ── Metric swap (compact number/value crossfade) ── */
+     .metric-swap-enter-active {
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index 4a189ff..70ac86c 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -83,7 +83,7 @@
+        references `"Fira Code"` first then the fallback chain. */
+ 
+     /* Scale tokens */
+-    --type-micro: 0.6875rem; /* 11px — fixed sub-control micro (NOT fluid) */
++    --type-micro: max(0.6875rem, var(--type-micro-floor)); /* 11px, 12px on touch — sub-control micro (NOT fluid) */
+     /* BODY/CONTROL register (the desktop-fluid half of corpus #4):
+        a GENTLE clamp() viewport base so the control/body register grows ~1-2 steps
+        on a wide display (the 27" "font too small" the user flagged) WITHOUT a
+@@ -121,7 +121,8 @@
+     --type-title: 2.058rem; /* 32.9px — φ^(3/2) */
+     /* A Card's title: √φ above the body, off the one fluid value (23.67px at 1440). */
+     --type-card-title: calc(var(--type-body) * 1.272);
+-    --type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
++    /* Its floor is the title's rung, so a display line stands over a heading at every width. */
++    --type-display-1: clamp(2.058rem, 1.2rem + 1.6vw, 2.618rem); /* φ^2 */
+     --type-display-2: clamp(2.058rem, 1.5rem + 2.2vw, 3.33rem); /* φ^(5/2) */
+     /* A paired editorial interval. The kicker is derived from the headline's
+        ONE fluid value, so 1/√φ holds at the clamp floor, throughout its
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index c013b4a..f8c9aa4 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -50,11 +50,13 @@
+        mask reads the two customs; at rest both are 0px so the gradient is a flat
+        opaque pass-through (no feather). */
+     .fading-scroll {
++        /* The start is the edge the row reads from. */
++        --_fade-to: to right;
+         /* The base mask is axis-specialized by the modifier classes below. The
+            default-x case uses the inline ramp; the y case the block ramp. */
+         mask-image:
+             linear-gradient(
+-                to right,
++                var(--_fade-to),
+                 transparent 0,
+                 black var(--fade-start),
+                 black calc(100% - var(--fade-end)),
+@@ -65,11 +67,14 @@
+             linear-gradient(black, black),
+             linear-gradient(black, black);
+     }
++    .fading-scroll:dir(rtl) {
++        --_fade-to: to left;
++    }
+     .fading-scroll--x {
+         overflow-x: auto;
+         mask-image:
+             linear-gradient(
+-                to right,
++                var(--_fade-to),
+                 transparent 0,
+                 black var(--fade-start),
+                 black calc(100% - var(--fade-end)),
+diff --git a/src/styles/utilities/responsive.css b/src/styles/utilities/responsive.css
+index bf08057..9af0a2c 100644
+--- a/src/styles/utilities/responsive.css
++++ b/src/styles/utilities/responsive.css
+@@ -1,10 +1,41 @@
+-/* Interactive faces opt into the shared coarse-pointer floor. Their fine-pointer
+-   geometry remains component-owned and byte-for-byte unchanged. */
++/* The coarse-pointer floor. An element that wears `data-control-target` is at least the
++   touch target on both axes. A glass control wears it too, and carries its target as an area
++   around it instead (`_shared/hit/HitArea.ts`): the control keeps the size its own tokens
++   give it, and a centred box of at least the target takes the touch. Beside a neighbour the
++   area stops at the neighbour's edge (`--_hit-*`, `_shared/hit/crowd.ts`). Fine-pointer
++   geometry is the component's own. */
+ @layer components {
++    glass-hit {
++        display: none;
++    }
++
+     @media (pointer: coarse) {
+-        [data-control-target] {
++        [data-control-target]:not(:has(> glass-hit)) {
+             min-block-size: var(--touch-target, 2.75rem);
+             min-inline-size: var(--touch-target, 2.75rem);
+         }
++
++        :where([data-control-target]:has(> glass-hit)) {
++            position: relative;
++        }
++
++        glass-hit {
++            display: block;
++            position: absolute;
++            inset: 0;
++            contain: layout;
++            /* Holds the target as a length `crowd.ts` can read, in a shadow root too. */
++            scroll-margin: var(--touch-target, 2.75rem);
++        }
++
++        glass-hit::after {
++            content: "";
++            position: absolute;
++            --_past: min(0px, (100% - var(--touch-target, 2.75rem)) / 2);
++            top: max(var(--_past), var(--_hit-top, -100vmax));
++            right: max(var(--_past), var(--_hit-right, -100vmax));
++            bottom: max(var(--_past), var(--_hit-bottom, -100vmax));
++            left: max(var(--_past), var(--_hit-left, -100vmax));
++        }
+     }
+ }
+diff --git a/tests/components/_shared/crowd.test.ts b/tests/components/_shared/crowd.test.ts
+new file mode 100644
+index 0000000..80b13a6
+--- /dev/null
++++ b/tests/components/_shared/crowd.test.ts
+@@ -0,0 +1,124 @@
++// A touch area stops at the edge of the control beside it, so a press on what a control paints
++// is always that control's. The boxes are given, since the test page lays nothing out.
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { joinCrowd } from "@glass/components/_shared/hit/crowd";
++
++type Box = [x: number, y: number, w: number, h: number];
++let leaves: (() => void)[] = [];
++let views: ((isIntersecting: boolean) => void)[] = [];
++
++function control([x, y, w, h]: Box, tag = "button"): HTMLElement {
++    const el = document.createElement(tag);
++    el.getBoundingClientRect = () => new DOMRect(x, y, w, h);
++    Object.defineProperty(el, "offsetWidth", { value: w });
++    const area = document.createElement("glass-hit");
++    el.append(area);
++    document.body.append(el);
++    leaves.push(joinCrowd(area));
++    return el;
++}
++const limits = (el: HTMLElement) =>
++    ["top", "right", "bottom", "left"].map((side) =>
++        (el.querySelector("glass-hit") as HTMLElement).style.getPropertyValue(`--_hit-${side}`),
++    );
++const settle = () => vi.advanceTimersByTime(100);
++
++beforeEach(() => {
++    vi.useFakeTimers();
++    vi.stubGlobal("ResizeObserver", class { constructor(private run: () => void) {} observe() { this.run(); } unobserve() {} disconnect() {} });
++    views = [];
++    vi.stubGlobal("IntersectionObserver", class {
++        constructor(private run: (e: { target: Element; isIntersecting: boolean }[]) => void) {}
++        observe(target: Element) { this.run([{ target, isIntersecting: target.getBoundingClientRect().top < 800 }]); views.push((isIntersecting) => this.run([{ target, isIntersecting }])); }
++        unobserve() {} disconnect() {}
++    });
++    vi.stubGlobal("matchMedia", () => ({ matches: true, addEventListener() {}, removeEventListener() {} }));
++    document.elementsFromPoint = () => [];
++    const real = getComputedStyle;
++    // The shared rule carries a 44px target; every other box is static and cuts nothing.
++    vi.stubGlobal("getComputedStyle", (el: Element) => {
++        const { position, overflowX, pointerEvents } = real(el);
++        return { scrollMarginTop: "44px", zIndex: "auto", position, pointerEvents, overflowX: overflowX || "visible" };
++    });
++});
++afterEach(() => {
++    leaves.forEach((leave) => leave());
++    leaves = [];
++    document.body.innerHTML = "";
++    vi.useRealTimers();
++    vi.unstubAllGlobals();
++});
++
++describe("a touch area beside a neighbour", () => {
++    it("stops a pixel short of the next control in a row, and in a column", () => {
++        const [one, two] = [control([0, 0, 28, 50]), control([32, 0, 28, 50])];
++        const [up, down] = [control([200, 0, 80, 32]), control([200, 36, 80, 32])];
++        settle();
++        expect(limits(one)).toEqual(["", "-3px", "", ""]);
++        expect(limits(two)).toEqual(["", "", "", "-3px"]);
++        expect(limits(up)).toEqual(["", "", "-3px", ""]);
++        expect(limits(down)).toEqual(["-3px", "", "", ""]);
++    });
++
++    it("keeps its whole reach where nothing stands in it, over a field it stands on, and past text", () => {
++        const alone = control([0, 0, 28, 28]);
++        const field = document.createElement("input");
++        field.getBoundingClientRect = () => new DOMRect(100, 0, 300, 40);
++        const text = document.createElement("p");
++        text.getBoundingClientRect = () => new DOMRect(30, 0, 60, 28);
++        document.body.append(field, text);
++        const clear = control([360, 6, 28, 28]);
++        settle();
++        expect(limits(alone)).toEqual(["", "", "", ""]);
++        expect(limits(clear)).toEqual(["", "", "", ""]);
++    });
++
++    it("gives the reach back when the neighbour leaves", () => {
++        const one = control([0, 0, 28, 28]);
++        const two = control([32, 0, 28, 28]);
++        settle();
++        expect(limits(one)[1]).toBe("-3px");
++        two.remove();
++        leaves.pop()!();
++        settle();
++        expect(limits(one)[1]).toBe("");
++    });
++
++    it("reads what is on the screen, and the rest once it comes into view", () => {
++        const [one] = [control([0, 2000, 28, 28]), control([32, 2000, 28, 28])];
++        settle();
++        expect(limits(one!)[1]).toBe("");
++        views.forEach((view) => view(true));
++        settle();
++        expect(limits(one!)[1]).toBe("-3px");
++    });
++
++    it("reads the areas a finger can reach as it goes down, and no others", () => {
++        const [near, far] = [control([0, 0, 28, 28]), control([0, 400, 28, 28])];
++        settle();
++        for (const y of [0, 400]) {
++            const late = document.createElement("a");
++            late.setAttribute("href", "#");
++            late.getBoundingClientRect = () => new DOMRect(32, y, 28, 28);
++            document.body.append(late);
++        }
++        const down = new Event("touchstart");
++        Object.defineProperty(down, "changedTouches", { value: [{ clientX: 30, clientY: 14 }] });
++        window.dispatchEvent(down);
++        expect(limits(near)[1]).toBe("-3px");
++        expect(limits(far)[1]).toBe("");
++    });
++
++    it("isn't stopped by a row its own scroller has cut off", () => {
++        const foot = control([0, 40, 28, 28]);
++        const list = document.createElement("div");
++        list.style.overflowX = "auto";
++        const row = document.createElement("button");
++        row.getBoundingClientRect = () => new DOMRect(0, 4, 28, 32);
++        list.append(row);
++        document.body.append(list);
++        document.elementsFromPoint = () => [document.body];
++        settle();
++        expect(limits(foot)[0]).toBe("");
++    });
++});
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index 99f0daf..b51c896 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -111,7 +111,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         // still override it from any ancestor scope. The fallback stays only as long
+         // as it agrees with the declaration — a divergent pair is the masking class.
+         const declared = readFileSync(SIZING, "utf8").match(
+-            /--slider-touch-target:\s*([\d.]+)rem/,
++            /--slider-touch-target:\s*max\(([\d.]+)rem, 44px\)/,
+         );
+         expect(declared, `${SIZING} declares --slider-touch-target`).not.toBeNull();
+         expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-corner.test.ts
+index fd82277..ac2906f 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-corner.test.ts
+@@ -35,8 +35,8 @@ describe("Card corner", () => {
+         expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
+     });
+ 
+-    it("pads the room one rung wider than the card, and a small room one rung down", () => {
+-        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+-        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
++    it("pads the room with the room pad, and a small room with the card", () => {
++        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--pad-room)");
++        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
+     });
+ });
+diff --git a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+index 72e18b3..f45eab6 100644
+--- a/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
++++ b/tests/components/custom/scroll-progress-rim/ScrollProgressRim.test.ts
+@@ -151,6 +151,12 @@ describe("ScrollProgressRim edge=\"border\"", () => {
+         expect(wrapper.find(".scroll-progress-rim__track").exists()).toBe(true);
+     });
+ 
++    it("gives the stroke and the fill the one cut their clips read", () => {
++        const rule = STYLES.match(/([^{}]*)\{\s*--_scroll-progress-rim-cut:/)?.[1] ?? "";
++        expect(rule).toContain(".scroll-progress-rim__stroke,");
++        expect(rule).toContain(".scroll-progress-rim__fill");
++    });
++
+     it("is a border-width stroke at the host radius, clipped along the axis, with no transition", () => {
+         const stroke = STYLES.match(/\.scroll-progress-rim__stroke\s*\{([^}]*)\}/)?.[1] ?? "";
+         expect(stroke).toMatch(/border:\s*var\(--scroll-progress-rim-stroke, 1px\) solid\s+var\(--scroll-progress-rim-ink, var\(--rainbow-violet\)\)/);
+diff --git a/tests/components/custom/timeline/timeline.contract.test.ts b/tests/components/custom/timeline/timeline.contract.test.ts
+index a5f7d1a..7555ba7 100644
+--- a/tests/components/custom/timeline/timeline.contract.test.ts
++++ b/tests/components/custom/timeline/timeline.contract.test.ts
+@@ -251,38 +251,23 @@ describe("T-A11Y-1 — one roving tab stop over the mark list", () => {
+     });
+ });
+ 
+-describe("T-TARGET-1 — the coarse floor actually reaches the mark", () => {
+-    it("the shared `[data-control-target]` rule is OUT-SPECIFIED by the scoped mark", () => {
+-        // The shared rule is a bare attribute selector — (0,1,0). Vue suffixes
+-        // every scoped selector with `[data-v-*]`, so `.tl__mark` ships as
+-        // (0,2,0) and wins on the very two properties the shared rule sets. The
+-        // attribute alone therefore cannot lift this mark to 44px, whatever the
+-        // markup says.
+-        const shared = readFileSync(RESPONSIVE, "utf8");
+-        expect(shared).toMatch(
+-            /@media\s*\(pointer:\s*coarse\)[\s\S]*?\[data-control-target\]\s*\{/,
+-        );
+-        expect(shared).not.toMatch(/[.#][\w-]+\[data-control-target\]/);
+-
++describe("T-TARGET-1 — a mark's 44px touch target is an area around it", () => {
++    it("the mark keeps its 24px box on every pointer", () => {
+         const mark = live.match(/\.tl__mark\s*\{([\s\S]*?)\}/);
+         expect(mark, `${SFC} declares a .tl__mark rule`).not.toBeNull();
+         expect(mark![1]).toMatch(/min-inline-size:\s*1\.5rem/);
+         expect(mark![1]).toMatch(/min-block-size:\s*1\.5rem/);
++        expect(live).not.toMatch(/pointer:\s*coarse/);
+     });
+ 
+-    it("so the SFC re-declares the floor at its own specificity, off `--touch-target`", () => {
+-        // MUTATION THAT REDS THIS: delete the coarse arm and lean on the shared
+-        // attribute rule — which never bit. WCAG 2.5.5's 44px is the intent the
+-        // markup's `data-control-target` declares; this is where it lands.
+-        const coarse = atRuleBody(live, "@media (pointer: coarse)");
+-        expect(coarse, `${SFC} declares a (pointer: coarse) arm`).not.toBeNull();
+-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-inline-size:\s*var\(--touch-target/);
+-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
+-        // The row reserves the inflated box, or a 44px mark overhangs a 24px
+-        // list by 10px on both edges.
+-        expect(coarse!).toMatch(/\.tl__marks\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
+-        // One value, two declaration sites — never a re-typed 2.75rem.
+-        expect(coarse!).not.toMatch(/2\.75rem/);
++    it("each mark carries the hit area the shared coarse rule sizes", () => {
++        const wrapper = mount(Timeline, { props: { segments, label: "Install" } });
++        for (const mark of wrapper.findAll(".tl__mark")) {
++            expect(mark.attributes("data-control-target")).toBe("");
++            expect(mark.find("glass-hit").exists()).toBe(true);
++        }
++        const shared = readFileSync(RESPONSIVE, "utf8");
++        expect(shared).toMatch(/glass-hit::after\s*\{[^}]*var\(--touch-target/);
+     });
+ });
+ 
+diff --git a/tests/components/dialog/dialog-room.test.ts b/tests/components/dialog/dialog-room.test.ts
+index acd7834..b00241c 100644
+--- a/tests/components/dialog/dialog-room.test.ts
++++ b/tests/components/dialog/dialog-room.test.ts
+@@ -68,8 +68,8 @@ describe("G-DLG-ROOM · the plate is a room", () => {
+     });
+ 
+     it("pads block === inline on ONE named rung, with no minted multiplier", () => {
+-        expect(declOf(plate(), "padding-inline")).toBe("var(--space-family)");
+-        expect(declOf(plate(), "padding-block")).toBe("var(--space-family)");
++        expect(declOf(plate(), "padding-inline")).toBe("var(--pad-room)");
++        expect(declOf(plate(), "padding-block")).toBe("var(--pad-room)");
+         // The `--overlay-pad-*` ladder and its sqrt-phi block lift are gone. 30.528 is on
+         // no series, and a block axis that disagrees with the inline one is not a pad.
+         // (√φ survives one rung further down as the TYPE interval, which is its job.)
+@@ -188,7 +188,7 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
+     });
+ 
+     it("reserves its own gutter on the header, and only where a ✕ renders", () => {
+-        // The ✕ sits at `inset-inline-end: --space-family` — the plate's own inline pad —
++        // The ✕ sits at `inset-inline-end: --pad-room` — the plate's own inline pad —
+         // so it occupies the last `--touch-target` of the content box, over the header.
+         // 16px of collision became 44px when the target grew to meet A6.
+         const gutter = blockOf(
+diff --git a/tests/components/select/picker-lane.test.ts b/tests/components/select/picker-lane.test.ts
+index a20464b..9398263 100644
+--- a/tests/components/select/picker-lane.test.ts
++++ b/tests/components/select/picker-lane.test.ts
+@@ -231,7 +231,7 @@ describe("W-PICKER lane battery", () => {
+         expect(read("src/styles/tokens/offsets.css")).toContain(
+             "--overlay-max-block: min(24rem, 60dvh)",
+         );
+-        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: 12px");
++        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: var(--pad-plate)");
+     });
+ 
+     it("G4 — the option radius is the list row's rule, not a literal", () => {
+diff --git a/tests/components/sheet/sheet-reach.test.ts b/tests/components/sheet/sheet-reach.test.ts
+index 99c686c..1b26ca7 100644
+--- a/tests/components/sheet/sheet-reach.test.ts
++++ b/tests/components/sheet/sheet-reach.test.ts
+@@ -278,7 +278,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the
+             "var(--touch-target)",
+         );
+         expect(floor, "the region's gutters").toContain("var(--space-body)");
+-        expect(floor, "the plate's own padding").toContain("var(--space-family)");
++        expect(floor, "the plate's own padding").toContain("var(--pad-room)");
+         expect(floor, "the seams it draws").toContain("var(--sheet-seam-width)");
+         expect(floor, "the body's last line").toContain("1lh");
+         expect(
+diff --git a/tests/composables/directionKeys.test.ts b/tests/composables/directionKeys.test.ts
+new file mode 100644
+index 0000000..b876ae9
+--- /dev/null
++++ b/tests/composables/directionKeys.test.ts
+@@ -0,0 +1,48 @@
++// Arrows follow the page's reading: in a page read from the right, the left arrow goes on.
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { mount } from "@vue/test-utils";
++import { nextTick } from "vue";
++import { handleDeckKey } from "@glass/components/deck/composables/useDeckKeyboard";
++import { PagerDots } from "@glass/components/pager-dots";
++import { Timeline } from "@glass/components/timeline";
++
++function place(dir: "ltr" | "rtl"): HTMLElement {
++    const el = document.createElement("div");
++    el.style.direction = dir;
++    document.body.append(el);
++    return el;
++}
++afterEach(() => (document.body.innerHTML = ""));
++
++describe.each([
++    ["ltr", "ArrowRight", "ArrowLeft"],
++    ["rtl", "ArrowLeft", "ArrowRight"],
++] as const)("%s", (dir, ahead, behind) => {
++    it("the deck", () => {
++        const deck = { next: vi.fn(), prev: vi.fn(), first: vi.fn(), last: vi.fn(), go: vi.fn() };
++        const el = place(dir);
++        el.addEventListener("keydown", (e) => handleDeckKey(e, deck as never));
++        el.dispatchEvent(new KeyboardEvent("keydown", { key: ahead }));
++        expect([deck.next.mock.calls.length, deck.prev.mock.calls.length]).toEqual([1, 0]);
++        el.dispatchEvent(new KeyboardEvent("keydown", { key: behind }));
++        expect(deck.prev).toHaveBeenCalledTimes(1);
++    });
++
++    it("PagerDots", async () => {
++        const wrapper = mount(PagerDots, { props: { active: 1, count: 4, ariaLabel: "Pages" }, attachTo: place(dir) });
++        (wrapper.element as HTMLElement).style.direction = dir;
++        await wrapper.trigger("keydown", { key: ahead });
++        expect(wrapper.emitted("select")).toEqual([[2]]);
++        wrapper.unmount();
++    });
++
++    it("Timeline", async () => {
++        const segments = [0.3, 0.6, 1].map((at, i) => ({ key: `k${i}`, label: `S${i}`, at, state: "pending" as const }));
++        const wrapper = mount(Timeline, { props: { segments, label: "Steps" }, attachTo: place(dir) });
++        (wrapper.element as HTMLElement).style.direction = dir;
++        await wrapper.findAll("button")[0]!.trigger("keydown", { key: ahead });
++        await nextTick();
++        expect(wrapper.findAll("button")[1]!.attributes("tabindex")).toBe("0");
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/composables/useDirection.test.ts b/tests/composables/useDirection.test.ts
+new file mode 100644
+index 0000000..daec599
+--- /dev/null
++++ b/tests/composables/useDirection.test.ts
+@@ -0,0 +1,76 @@
++// A part takes the direction of the place it is mounted in, and follows it when it turns.
++import { afterEach, describe, expect, it } from "vitest";
++import { mount } from "@vue/test-utils";
++import { defineComponent, h, nextTick } from "vue";
++import { useDirection } from "@glass/composables/dom/useDirection";
++import { Accordion } from "@glass/components/accordion";
++import { RadioGroup, RadioGroupItem } from "@glass/components/radio-group";
++
++const tick = async () => {
++    await new Promise((r) => setTimeout(r, 0));
++    await nextTick();
++};
++const Part = defineComponent({
++    setup() {
++        const direction = useDirection();
++        // It writes its own `dir`, as reka's roots do, and must not read that back.
++        return () => h("p", { dir: direction.value }, direction.value);
++    },
++});
++
++afterEach(() => {
++    document.documentElement.removeAttribute("dir");
++    document.body.innerHTML = "";
++});
++
++function island(dir: string): HTMLElement {
++    const el = document.createElement("div");
++    el.setAttribute("dir", dir);
++    el.style.direction = dir; // happy-dom maps no `dir` attribute onto `direction`
++    document.body.append(el);
++    return el;
++}
++
++describe("useDirection", () => {
++    it("reads the place it is mounted in, once it is mounted", async () => {
++        const wrapper = mount(Part, { attachTo: island("rtl") });
++        await nextTick();
++        expect(wrapper.text()).toBe("rtl");
++        wrapper.unmount();
++    });
++
++    it("turns when a `dir` above it changes", async () => {
++        const at = island("ltr");
++        const wrapper = mount(Part, { attachTo: at });
++        await nextTick();
++        expect(wrapper.text()).toBe("ltr");
++        at.style.direction = "rtl";
++        at.setAttribute("dir", "rtl");
++        await tick();
++        expect(wrapper.text()).toBe("rtl");
++        wrapper.unmount();
++    });
++
++    it("gives way to the `dir` a site passes", async () => {
++        const slots = { default: () => h(RadioGroupItem, { value: "a" }) };
++        const at = island("rtl");
++        const own = mount(RadioGroup, { props: { dir: "ltr" }, slots, attachTo: at });
++        const page = mount(RadioGroup, { slots, attachTo: at });
++        await nextTick();
++        expect(own.attributes("dir")).toBe("ltr");
++        expect(page.attributes("dir")).toBe("rtl");
++        own.unmount();
++        page.unmount();
++    });
++
++    it("gives way to it on an Accordion too, which takes it as an attribute", async () => {
++        const own = mount(Accordion, { props: { type: "single" }, attrs: { dir: "rtl" }, attachTo: island("ltr") });
++        const page = mount(Accordion, { props: { type: "single" }, attachTo: island("rtl") });
++        // With none passed it writes none, and lays out as the page does.
++        await nextTick();
++        expect(own.attributes("dir")).toBe("rtl");
++        expect(page.attributes("dir")).toBeUndefined();
++        own.unmount();
++        page.unmount();
++    });
++});
+diff --git a/tests/styles/base-size.test.ts b/tests/styles/base-size.test.ts
+new file mode 100644
+index 0000000..24936ca
+--- /dev/null
++++ b/tests/styles/base-size.test.ts
+@@ -0,0 +1,33 @@
++// `--ui-base-size` is the one length glass is drawn from: the build turns each `rem` a rule
++// states into a multiple of it, and leaves alone what is not a length glass draws.
++import { describe, expect, it } from "vitest";
++import postcss from "postcss";
++import { baseSize, onBaseSize } from "../../vite.base-size";
++
++const run = (css: string): string => postcss([baseSize()]).process(css, { from: undefined }).css;
++
++describe("the base size", () => {
++    it("multiplies a declaration's rem by the base, 1rem where a host sets none", () => {
++        expect(onBaseSize("2.75rem")).toBe("calc(2.75*var(--ui-base-size,1rem))");
++        expect(onBaseSize("clamp(1rem, 2vw, 1.5rem)")).toBe(
++            "clamp(var(--ui-base-size,1rem), 2vw, calc(1.5*var(--ui-base-size,1rem)))",
++        );
++    });
++
++    it("reaches a token's value and a rule's alike, and is stable on a second pass", () => {
++        const once = run(":root { --a: 0.5rem } .b { padding: 1rem var(--a) }");
++        expect(once).not.toMatch(/[\d.]+rem(?!\))/);
++        expect(run(once)).toBe(once);
++    });
++
++    it("leaves strings, urls, px, em and the conditions of a rule as they are", () => {
++        for (const css of [
++            '.a { content: "2rem" }',
++            ".a { background: url(x-2rem.png) }",
++            ".a { border-radius: 6px; margin: 1em }",
++            '@property --x { syntax: "<length>"; inherits: true; initial-value: 0px }',
++        ])
++            expect(run(css)).toBe(css);
++        expect(run("@media (min-width: 40rem) { .a { gap: 1px } }")).toContain("(min-width: 40rem)");
++    });
++});
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index 1b8a26f..ae0baf9 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -561,16 +561,16 @@ describe("7. this wave's role bindings", () => {
+         expect(close![1]).not.toMatch(/--radius-(?:xs|sm)\b/);
+     });
+ 
+-    it("Dialog plate wears the surface role, and pads on the family rung", () => {
++    it("Dialog plate wears the surface role, and pads on the room pad", () => {
+         // The dialog and the sheet read the surface role (10), the card's corner, and pad
+-        // on `--space-family` (20); a card inside reads the relay's floor.
++        // on `--pad-room` (20); a card inside reads the relay's floor.
+         const plate = strip(read("src/components/dialog/styles.css")).match(
+             /:where\(\[data-slot="dialog-content"\]\)\s*\{([^}]*)\}/,
+         );
+         expect(plate, "the plate rule exists").not.toBeNull();
+         expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-surface\);/);
+-        expect(plate![1]).toMatch(/padding-inline:\s*var\(--space-family\);/);
+-        expect(plate![1]).toMatch(/padding-block:\s*var\(--space-family\);/);
++        expect(plate![1]).toMatch(/padding-inline:\s*var\(--pad-room\);/);
++        expect(plate![1]).toMatch(/padding-block:\s*var\(--pad-room\);/);
+         expect(px(resolveAlias(RADIUS_DECLS, "--radius-surface"))).toBe(ROLE_PX.surface);
+     });
+ 
+diff --git a/vite.base-size.ts b/vite.base-size.ts
+new file mode 100644
+index 0000000..2980177
+--- /dev/null
++++ b/vite.base-size.ts
+@@ -0,0 +1,50 @@
++import postcss, { type Plugin } from "postcss";
++
++/**
++ * vite.base-size — every `rem` glass writes is a multiple of `--ui-base-size`.
++ *
++ * A page that sets `--ui-base-size: 14px` draws glass as a 14px root would, whatever its
++ * own root font size is. Unset, the base is `1rem`, so a page that sets nothing draws as
++ * it always has and follows the reader's own text size.
++ *
++ * The sources keep writing `rem`, and the build turns each one into
++ * `calc(<n> * var(--ui-base-size, 1rem))`: a new rule is covered the day it is written,
++ * and no sheet can forget the base. The property is never declared, so a page's own
++ * declaration wins from any layer and any import order. Set it where glass's tokens
++ * resolve: `:root`, or `:host` in a shadow root that loads the sheet.
++ *
++ * Two places keep their `rem`, because CSS reads no custom property there: the condition of
++ * an at-rule (`@media`, `@container`) and an `@property` initial value.
++ */
++const REM =
++    /"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|url\([^)]*\)|var\(\s*--ui-base-size\s*,\s*1rem\s*\)|(?<![\w.#-])([+-]?(?:\d+\.?\d*|\.\d+))rem\b/g;
++
++export function onBaseSize(value: string): string {
++    return value.replace(REM, (match, count: string | undefined) => {
++        if (count === undefined) return match;
++        const times = Number(count);
++        if (times === 0) return match;
++        return times === 1 ? "var(--ui-base-size,1rem)" : `calc(${times}*var(--ui-base-size,1rem))`;
++    });
++}
++
++/** The pass over one stylesheet. A second run changes nothing. */
++export function baseSize(): Plugin {
++    return {
++        postcssPlugin: "glass-ui:base-size",
++        OnceExit(root) {
++            root.walkDecls((decl) => {
++                if (!decl.value.includes("rem")) return;
++                const parent = decl.parent;
++                if (parent?.type === "atrule" && "name" in parent && parent.name === "property") return;
++                decl.value = onBaseSize(decl.value);
++            });
++        },
++    };
++}
++baseSize.postcss = true as const;
++
++/** The same pass over text, for the sheets the build copies rather than compiles. */
++export function baseSizeCss(css: string): string {
++    return css.includes("rem") ? postcss([baseSize()]).process(css, { from: undefined }).css : css;
++}
+diff --git a/vite.config.ts b/vite.config.ts
+index b14e24f..16f3b77 100644
+--- a/vite.config.ts
++++ b/vite.config.ts
+@@ -2,6 +2,7 @@ import { resolve } from "node:path";
+ import tailwindcss from "@tailwindcss/vite";
+ import vue from "@vitejs/plugin-vue";
+ import { defineConfig } from "vite";
++import { baseSize } from "./vite.base-size";
+ import { darkModeStamp } from "./vite.dark-stamp";
+ import {
+     libraryEntries,
+@@ -60,7 +61,8 @@ export default defineConfig({
+     // `dist/` resolves inside `node_modules`, no widening needed.
+     // The SFC sheets are lowered to `glassCssTarget` by lightningcss, which must never lower
+     // `light-dark()` (vite.targets.ts, U/B8 N-1).
+-    css: { lightningcss: glassLightningcss },
++    // Every `rem` reads the base size a page may set (vite.base-size.ts).
++    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         copyPublicDir: false,
+diff --git a/vite.iter.config.ts b/vite.iter.config.ts
+index f413d34..fe90338 100644
+--- a/vite.iter.config.ts
++++ b/vite.iter.config.ts
+@@ -8,6 +8,7 @@ import {
+ } from "./vite.library";
+ import { publishStyleAssets } from "./vite.style-assets";
+ import { componentSheets } from "./vite.component-sheets";
++import { baseSize } from "./vite.base-size";
+ import { glassCssTarget, glassLightningcss } from "./vite.targets";
+ 
+ export default defineConfig({
+@@ -17,7 +18,7 @@ export default defineConfig({
+         componentSheets(),
+         publishStyleAssets(),
+     ],
+-    css: { lightningcss: glassLightningcss },
++    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
+     build: {
+         cssTarget: glassCssTarget,
+         // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`
+diff --git a/vite.style-assets.ts b/vite.style-assets.ts
+index 6365cb8..e9c534b 100644
+--- a/vite.style-assets.ts
++++ b/vite.style-assets.ts
+@@ -19,6 +19,7 @@ import {
+     inlineFonts,
+     linkFonts,
+     normalizeShippedBackdropPairs,
++    baseSizeStyleAssets,
+     minifyStyleAssets,
+     collectStyleClosure,
+     type StyleClosure,
+@@ -74,6 +75,7 @@ function addWatchInputs(plugin: { addWatchFile: (path: string) => void }, root:
+         "scripts/verify-export-types.mjs",
+         "vite.config.ts",
+         "vite.iter.config.ts",
++        "vite.base-size.ts",
+     ];
+     for (const path of fixed) plugin.addWatchFile(resolve(root, path));
+     for (const path of closure.sources) plugin.addWatchFile(path);
+@@ -178,6 +180,7 @@ export function publishStyleAssets(): Plugin {
+                     distComponents,
+                     ...chunkSheets(outputRoot),
+                 );
++                baseSizeStyleAssets(distStyles, distComponents, ...chunkSheets(outputRoot));
+                 minifyStyleAssets(distStyles, distComponents);
+                 stageTypesAndRelays(outputRoot);
+                 generateComponentStyles(outputRoot, closure.orderedCssSources);
+diff --git a/vite.style-fold.ts b/vite.style-fold.ts
+index 55cc7d2..1ab8689 100644
+--- a/vite.style-fold.ts
++++ b/vite.style-fold.ts
+@@ -1,3 +1,4 @@
++import { baseSizeCss } from "./vite.base-size";
+ import {
+     cpSync,
+     existsSync,
+@@ -568,6 +569,15 @@ export function normalizeShippedBackdropPairs(...paths: string[]): void {
+     }
+ }
+ 
++/** Every shipped sheet's `rem` on `--ui-base-size` (vite.base-size.ts), in place. */
++export function baseSizeStyleAssets(...cssRoots: string[]): void {
++    for (const path of cssFilesUnder(...cssRoots)) {
++        const src = readFileSync(path, "utf-8");
++        const out = baseSizeCss(src);
++        if (out !== src) writeFileSync(path, out, "utf-8");
++    }
++}
++
+ /**
+  * minifyStyleAssets — BG.W-CSS-MINIFY (F8.4): minify EVERY published `.css`
+  * partial under the `dist/styles` subtree (strip comments + collapse whitespace
+diff --git a/vite.utility-emit.ts b/vite.utility-emit.ts
+index ba4bded..b867994 100644
+--- a/vite.utility-emit.ts
++++ b/vite.utility-emit.ts
+@@ -234,6 +234,10 @@ export async function emitComponentUtilities(
+         });
+     }
+ 
++    // glass sets the spacing step in its theme, for the base size (theme/literals.css), and a
++    // page that takes the emitted sheet without that theme still needs the step.
++    glassDefined.delete("--spacing");
++
+     const referenced = new Set<string>();
+     const keptStr = kept.toString();
+     const varRe = /var\(\s*(--[a-zA-Z0-9_-]+)/g;

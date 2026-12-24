@@ -1,0 +1,1693 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/.glass-release-1141/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/w.config.ts",
+      "tests-visual/zz-r2.spec.ts",
+      "-g",
+      "sweep",
+      "--project=chromium-headless-new",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/w.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/readings/w-sweep-head.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 62521 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/.glass-release-1141/",
+      "url": "http://localhost:62521",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-r2.spec.ts",
+      "file": "zz-r2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "sweep 844>390 current 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10988,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 2 opens: 0/1188 seat 2 off -246 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 2 mark: 0/1188 seat 2 off -246 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 2 home: 0/1188 seat 2 off -246 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 844>390 2 wheel: 234/1188 seat 2 off -480 => 461/1642 seat 2 off -480\n"
+                    },
+                    {
+                      "text": "SW 844>390 2 back: 0/1188 seat 2 off -246 => 0/1642 seat 2 off -19 back 0/1188 seat 2 off -246\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:56:09.450Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-8ad0c2e5366ecd59b990",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 844>390 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10709,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 5 opens: 0/1188 seat 5 off -102 => 125/1642 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 5 mark: 0/1188 seat 5 off -102 => 125/1642 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 5 home: 0/1188 seat 5 off -102 => 0/1642 seat 5 off 125\n"
+                    },
+                    {
+                      "text": "SW 844>390 5 wheel: 234/1188 seat 5 off -336 => 461/1642 seat 5 off -336\n"
+                    },
+                    {
+                      "text": "SW 844>390 5 back: 0/1188 seat 5 off -102 => 125/1642 seat 5 off 0 back 0/1188 seat 5 off -102\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:56:20.547Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-8a0ad444c2962a404eb2",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 844>390 current 9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10733,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 9 opens: 90/1188 seat 9 off 0 => 317/1642 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 9 mark: 90/1188 seat 9 off 0 => 317/1642 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 9 home: 0/1188 seat 9 off 90 => 0/1642 seat 9 off 317\n"
+                    },
+                    {
+                      "text": "SW 844>390 9 wheel: 330/1188 seat 9 off -240 => 557/1642 seat 9 off -240\n"
+                    },
+                    {
+                      "text": "SW 844>390 9 back: 90/1188 seat 9 off 0 => 317/1642 seat 9 off 0 back 90/1188 seat 9 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:56:31.266Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-5b20192d0ae570b9b8df",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 844>390 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10803,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 20 opens: 618/1188 seat 20 off 0 => 845/1642 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 20 mark: 618/1188 seat 20 off 0 => 845/1642 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 20 home: 0/1188 seat 20 off 618 => 0/1642 seat 20 off 845\n"
+                    },
+                    {
+                      "text": "SW 844>390 20 wheel: 858/1188 seat 20 off -240 => 1085/1642 seat 20 off -240\n"
+                    },
+                    {
+                      "text": "SW 844>390 20 back: 618/1188 seat 20 off 0 => 845/1642 seat 20 off 0 back 618/1188 seat 20 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:56:42.005Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-ae84cb0ff255d80883b8",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 844>390 current 33",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10774,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 33 opens: 1188/1188 seat 33 off 54 => 1469/1642 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 33 mark: 1188/1188 seat 33 off 54 => 1469/1642 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 33 home: 0/1188 seat 33 off 1242 => 0/1642 seat 33 off 1469\n"
+                    },
+                    {
+                      "text": "SW 844>390 33 wheel: 1188/1188 seat 33 off 54 => 1469/1642 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 844>390 33 back: 1188/1188 seat 33 off 54 => 1469/1642 seat 33 off 0 back 1188/1188 seat 33 off 54\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:56:52.817Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-9c3a19aab4d3f0eec392",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 844>390 current 37",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10706,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 844>390 37 opens: 1188/1188 seat 37 off 246 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 37 mark: 1188/1188 seat 37 off 246 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 37 home: 0/1188 seat 37 off 1434 => 0/1642 seat 37 off 1661\n"
+                    },
+                    {
+                      "text": "SW 844>390 37 wheel: 1188/1188 seat 37 off 246 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 844>390 37 back: 1188/1188 seat 37 off 246 => 1642/1642 seat 37 off 19 back 1188/1188 seat 37 off 246\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:03.597Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-90cbf1d88b70f125e3f3",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10743,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 2 opens: 0/1100 seat 2 off -290 => 0/1602 seat 2 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 2 mark: 0/1100 seat 2 off -290 => 0/1602 seat 2 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 2 home: 0/1100 seat 2 off -290 => 0/1602 seat 2 off -39\n"
+                    },
+                    {
+                      "text": "SW 932>430 2 wheel: 238/1100 seat 2 off -528 => 489/1602 seat 2 off -528\n"
+                    },
+                    {
+                      "text": "SW 932>430 2 back: 0/1100 seat 2 off -290 => 0/1602 seat 2 off -39 back 0/1100 seat 2 off -290\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:14.309Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-e5060a66fb683e0dc756",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10702,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 5 opens: 0/1100 seat 5 off -146 => 105/1602 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 5 mark: 0/1100 seat 5 off -146 => 105/1602 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 5 home: 0/1100 seat 5 off -146 => 105/1602 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 5 wheel: 238/1100 seat 5 off -384 => 489/1602 seat 5 off -384\n"
+                    },
+                    {
+                      "text": "SW 932>430 5 back: 0/1100 seat 5 off -146 => 105/1602 seat 5 off 0 back 0/1100 seat 5 off -146\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:25.058Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-7f39b655cd748b5dd221",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10624,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 9 opens: 46/1100 seat 9 off 0 => 297/1602 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 9 mark: 46/1100 seat 9 off 0 => 297/1602 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 9 home: 0/1100 seat 9 off 46 => 0/1602 seat 9 off 297\n"
+                    },
+                    {
+                      "text": "SW 932>430 9 wheel: 286/1100 seat 9 off -240 => 537/1602 seat 9 off -240\n"
+                    },
+                    {
+                      "text": "SW 932>430 9 back: 46/1100 seat 9 off 0 => 297/1602 seat 9 off 0 back 46/1100 seat 9 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:35.764Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-ba3891c6e8e351222a6d",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10685,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 20 opens: 574/1100 seat 20 off 0 => 825/1602 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 20 mark: 574/1100 seat 20 off 0 => 825/1602 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 20 home: 0/1100 seat 20 off 574 => 0/1602 seat 20 off 825\n"
+                    },
+                    {
+                      "text": "SW 932>430 20 wheel: 814/1100 seat 20 off -240 => 1065/1602 seat 20 off -240\n"
+                    },
+                    {
+                      "text": "SW 932>430 20 back: 574/1100 seat 20 off 0 => 825/1602 seat 20 off 0 back 574/1100 seat 20 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:46.392Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-aba57c05eb2b8594602b",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 33",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10708,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 33 opens: 1100/1100 seat 33 off 98 => 1449/1602 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 33 mark: 1100/1100 seat 33 off 98 => 1449/1602 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 33 home: 0/1100 seat 33 off 1198 => 0/1602 seat 33 off 1449\n"
+                    },
+                    {
+                      "text": "SW 932>430 33 wheel: 1100/1100 seat 33 off 98 => 1449/1602 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 932>430 33 back: 1100/1100 seat 33 off 98 => 1449/1602 seat 33 off 0 back 1100/1100 seat 33 off 98\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:57:57.083Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-12a94d536e95031b12a5",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 932>430 current 37",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10654,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 932>430 37 opens: 1100/1100 seat 37 off 290 => 1602/1602 seat 37 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 37 mark: 1100/1100 seat 37 off 290 => 1602/1602 seat 37 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 37 home: 0/1100 seat 37 off 1390 => 0/1602 seat 37 off 1641\n"
+                    },
+                    {
+                      "text": "SW 932>430 37 wheel: 1100/1100 seat 37 off 290 => 1602/1602 seat 37 off 39\n"
+                    },
+                    {
+                      "text": "SW 932>430 37 back: 1100/1100 seat 37 off 290 => 1602/1602 seat 37 off 39 back 1100/1100 seat 37 off 290\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:58:07.795Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-efea9eb2c2e411534d8d",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10727,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 2 opens: 0/1642 seat 2 off -19 => 0/1188 seat 2 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 2 mark: 0/1642 seat 2 off -19 => 0/1188 seat 2 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 2 home: 0/1642 seat 2 off -19 => 0/1188 seat 2 off -246\n"
+                    },
+                    {
+                      "text": "SW 390>844 2 wheel: 269/1642 seat 2 off -288 => 42/1188 seat 2 off -288\n"
+                    },
+                    {
+                      "text": "SW 390>844 2 back: 0/1642 seat 2 off -19 => 0/1188 seat 2 off -246 back 0/1642 seat 2 off -19\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:58:18.454Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-effcbc68ca9092f9bd52",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10687,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 5 opens: 125/1642 seat 5 off 0 => 0/1188 seat 5 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 5 mark: 125/1642 seat 5 off 0 => 0/1188 seat 5 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 5 home: 0/1642 seat 5 off 125 => 0/1188 seat 5 off -102\n"
+                    },
+                    {
+                      "text": "SW 390>844 5 wheel: 365/1642 seat 5 off -240 => 138/1188 seat 5 off -240\n"
+                    },
+                    {
+                      "text": "SW 390>844 5 back: 125/1642 seat 5 off 0 => 0/1188 seat 5 off -102 back 125/1642 seat 5 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:58:29.188Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-27bd161274dca9995e17",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10726,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 9 opens: 317/1642 seat 9 off 0 => 90/1188 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 9 mark: 317/1642 seat 9 off 0 => 90/1188 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 9 home: 0/1642 seat 9 off 317 => 0/1188 seat 9 off 90\n"
+                    },
+                    {
+                      "text": "SW 390>844 9 wheel: 557/1642 seat 9 off -240 => 330/1188 seat 9 off -240\n"
+                    },
+                    {
+                      "text": "SW 390>844 9 back: 317/1642 seat 9 off 0 => 90/1188 seat 9 off 0 back 317/1642 seat 9 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:58:39.879Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-d2d3ee9e076e4e9a8acc",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10787,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 20 opens: 845/1642 seat 20 off 0 => 618/1188 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 20 mark: 845/1642 seat 20 off 0 => 618/1188 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 390>844 20 home: 0/1642 seat 20 off 845 => 0/1188 seat 20 off 618\n"
+                    },
+                    {
+                      "text": "SW 390>844 20 wheel: 1085/1642 seat 20 off -240 => 858/1188 seat 20 off -240\n"
+                    },
+                    {
+                      "text": "SW 390>844 20 back: 845/1642 seat 20 off 0 => 618/1188 seat 20 off 0 back 845/1642 seat 20 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:58:50.611Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-bacda508577791999fbd",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 33",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10728,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 33 opens: 1469/1642 seat 33 off 0 => 1188/1188 seat 33 off 54\n"
+                    },
+                    {
+                      "text": "SW 390>844 33 mark: 1469/1642 seat 33 off 0 => 1188/1188 seat 33 off 54\n"
+                    },
+                    {
+                      "text": "SW 390>844 33 home: 0/1642 seat 33 off 1469 => 0/1188 seat 33 off 1242\n"
+                    },
+                    {
+                      "text": "SW 390>844 33 wheel: 1642/1642 seat 33 off -173 => 1188/1188 seat 33 off 54\n"
+                    },
+                    {
+                      "text": "SW 390>844 33 back: 1469/1642 seat 33 off 0 => 1188/1188 seat 33 off 54 back 1469/1642 seat 33 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:01.403Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-aed30d6637b7cab4e500",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 390>844 current 37",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10637,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 390>844 37 opens: 1642/1642 seat 37 off 19 => 1188/1188 seat 37 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 37 mark: 1642/1642 seat 37 off 19 => 1188/1188 seat 37 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 37 home: 0/1642 seat 37 off 1661 => 0/1188 seat 37 off 1434\n"
+                    },
+                    {
+                      "text": "SW 390>844 37 wheel: 1642/1642 seat 37 off 19 => 1188/1188 seat 37 off 246\n"
+                    },
+                    {
+                      "text": "SW 390>844 37 back: 1642/1642 seat 37 off 19 => 1188/1188 seat 37 off 246 back 1642/1642 seat 37 off 19\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:12.137Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-c5fb4ea3eb60adeb8b80",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10626,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 2 opens: 0/1008 seat 2 off -336 => 0/1432 seat 2 off -124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 2 mark: 0/1008 seat 2 off -336 => 0/1432 seat 2 off -124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 2 home: 0/1008 seat 2 off -336 => 0/1432 seat 2 off -124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 2 wheel: 240/1008 seat 2 off -576 => 452/1432 seat 2 off -576\n"
+                    },
+                    {
+                      "text": "SW 1024>600 2 back: 0/1008 seat 2 off -336 => 0/1432 seat 2 off -124 back 0/1008 seat 2 off -336\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:22.780Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-8e1ff86ee1e4194a8227",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10660,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 5 opens: 0/1008 seat 5 off -192 => 20/1432 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 5 mark: 0/1008 seat 5 off -192 => 20/1432 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 5 home: 0/1008 seat 5 off -192 => 20/1432 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 5 wheel: 240/1008 seat 5 off -432 => 452/1432 seat 5 off -432\n"
+                    },
+                    {
+                      "text": "SW 1024>600 5 back: 0/1008 seat 5 off -192 => 20/1432 seat 5 off 0 back 0/1008 seat 5 off -192\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:33.411Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-4dd37910addffe66b5ed",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10690,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 9 opens: 0/1008 seat 9 off 0 => 212/1432 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 9 mark: 0/1008 seat 9 off 0 => 212/1432 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 9 home: 0/1008 seat 9 off 0 => 212/1432 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 9 wheel: 240/1008 seat 9 off -240 => 452/1432 seat 9 off -240\n"
+                    },
+                    {
+                      "text": "SW 1024>600 9 back: 0/1008 seat 9 off 0 => 212/1432 seat 9 off 0 back 0/1008 seat 9 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:44.076Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-2fbdf4998f3013aa1bc3",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10701,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 20 opens: 528/1008 seat 20 off 0 => 740/1432 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 20 mark: 528/1008 seat 20 off 0 => 740/1432 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 20 home: 0/1008 seat 20 off 528 => 0/1432 seat 20 off 740\n"
+                    },
+                    {
+                      "text": "SW 1024>600 20 wheel: 768/1008 seat 20 off -240 => 980/1432 seat 20 off -240\n"
+                    },
+                    {
+                      "text": "SW 1024>600 20 back: 528/1008 seat 20 off 0 => 740/1432 seat 20 off 0 back 528/1008 seat 20 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T05:59:54.771Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-e79b269d7e2718bf53a1",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 33",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10665,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 33 opens: 1008/1008 seat 33 off 144 => 1364/1432 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 33 mark: 1008/1008 seat 33 off 144 => 1364/1432 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 33 home: 0/1008 seat 33 off 1152 => 0/1432 seat 33 off 1364\n"
+                    },
+                    {
+                      "text": "SW 1024>600 33 wheel: 1008/1008 seat 33 off 144 => 1364/1432 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 1024>600 33 back: 1008/1008 seat 33 off 144 => 1364/1432 seat 33 off 0 back 1008/1008 seat 33 off 144\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:05.479Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-1838a40ec96ceb31a8fa",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 1024>600 current 37",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10680,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 1024>600 37 opens: 1008/1008 seat 37 off 336 => 1432/1432 seat 37 off 124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 37 mark: 1008/1008 seat 37 off 336 => 1432/1432 seat 37 off 124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 37 home: 0/1008 seat 37 off 1344 => 0/1432 seat 37 off 1556\n"
+                    },
+                    {
+                      "text": "SW 1024>600 37 wheel: 1008/1008 seat 37 off 336 => 1432/1432 seat 37 off 124\n"
+                    },
+                    {
+                      "text": "SW 1024>600 37 back: 1008/1008 seat 37 off 336 => 1432/1432 seat 37 off 124 back 1008/1008 seat 37 off 336\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:16.149Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-04d547f0c9fed8c80671",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 2",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10647,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 2 opens: 0/1602 seat 2 off -39 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 430>390 2 mark: 0/1602 seat 2 off -39 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 430>390 2 home: 0/1602 seat 2 off -39 => 0/1642 seat 2 off -19\n"
+                    },
+                    {
+                      "text": "SW 430>390 2 wheel: 249/1602 seat 2 off -288 => 269/1642 seat 2 off -288\n"
+                    },
+                    {
+                      "text": "SW 430>390 2 back: 0/1602 seat 2 off -39 => 0/1642 seat 2 off -19 back 0/1602 seat 2 off -39\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:26.833Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-c126cf9120a69721aea2",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 5",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10664,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 5 opens: 105/1602 seat 5 off 0 => 125/1642 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 5 mark: 105/1602 seat 5 off 0 => 125/1642 seat 5 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 5 home: 0/1602 seat 5 off 105 => 0/1642 seat 5 off 125\n"
+                    },
+                    {
+                      "text": "SW 430>390 5 wheel: 345/1602 seat 5 off -240 => 365/1642 seat 5 off -240\n"
+                    },
+                    {
+                      "text": "SW 430>390 5 back: 105/1602 seat 5 off 0 => 125/1642 seat 5 off 0 back 105/1602 seat 5 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:37.485Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-d0ac67551a66e00207c2",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 9",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10796,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 9 opens: 297/1602 seat 9 off 0 => 317/1642 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 9 mark: 297/1602 seat 9 off 0 => 317/1642 seat 9 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 9 home: 0/1602 seat 9 off 297 => 0/1642 seat 9 off 317\n"
+                    },
+                    {
+                      "text": "SW 430>390 9 wheel: 537/1602 seat 9 off -240 => 557/1642 seat 9 off -240\n"
+                    },
+                    {
+                      "text": "SW 430>390 9 back: 297/1602 seat 9 off 0 => 317/1642 seat 9 off 0 back 297/1602 seat 9 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:48.155Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-27d5ab88e44a20a20592",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 20",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 11304,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 20 opens: 825/1602 seat 20 off 0 => 845/1642 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 20 mark: 825/1602 seat 20 off 0 => 845/1642 seat 20 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 20 home: 0/1602 seat 20 off 825 => 0/1642 seat 20 off 845\n"
+                    },
+                    {
+                      "text": "SW 430>390 20 wheel: 1065/1602 seat 20 off -240 => 1085/1642 seat 20 off -240\n"
+                    },
+                    {
+                      "text": "SW 430>390 20 back: 825/1602 seat 20 off 0 => 845/1642 seat 20 off 0 back 825/1602 seat 20 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:00:58.957Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-e8999b332ce5d818fd07",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 33",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10700,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 33 opens: 1449/1602 seat 33 off 0 => 1469/1642 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 33 mark: 1449/1602 seat 33 off 0 => 1469/1642 seat 33 off 0\n"
+                    },
+                    {
+                      "text": "SW 430>390 33 home: 0/1602 seat 33 off 1449 => 0/1642 seat 33 off 1469\n"
+                    },
+                    {
+                      "text": "SW 430>390 33 wheel: 1602/1602 seat 33 off -153 => 1642/1642 seat 33 off -173\n"
+                    },
+                    {
+                      "text": "SW 430>390 33 back: 1449/1602 seat 33 off 0 => 1469/1642 seat 33 off 0 back 1449/1602 seat 33 off 0\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:01:10.267Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-3c323c11a04f3a77334c",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        },
+        {
+          "title": "sweep 430>390 current 37",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 10663,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "SW 430>390 37 opens: 1602/1602 seat 37 off 39 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 430>390 37 mark: 1602/1602 seat 37 off 39 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 430>390 37 home: 0/1602 seat 37 off 1641 => 0/1642 seat 37 off 1661\n"
+                    },
+                    {
+                      "text": "SW 430>390 37 wheel: 1602/1602 seat 37 off 39 => 1642/1642 seat 37 off 19\n"
+                    },
+                    {
+                      "text": "SW 430>390 37 back: 1602/1602 seat 37 off 39 => 1642/1642 seat 37 off 19 back 1602/1602 seat 37 off 39\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T06:01:20.971Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b8ba4ad5ef6081ea6168-6fb777652813cd4edcc5",
+          "file": "zz-r2.spec.ts",
+          "line": 7,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T05:56:07.701Z",
+    "duration": 324002.957,
+    "expected": 30,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

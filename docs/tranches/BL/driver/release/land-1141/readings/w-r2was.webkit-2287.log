@@ -1,0 +1,74 @@
+
+Running 4 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) (2.5s)
+  ✘  2 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) (2.3s)
+  ✘  3 [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) (2.9s)
+  ✓  4 [webkit] › tests-visual/release-10-1-2.spec.ts:845:1 › O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390) (4.3s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-75465-the-run-s-start-844-to-390--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-6b59a-s-the-run-s-end-844-to-390--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+
+    Error: the current seat's distance from the centre
+
+    expect(received).toBeLessThanOrEqual(expected)
+
+    Expected: <= 1
+    Received:    125
+
+      835 |         await page.waitForTimeout(600);
+      836 |         const after = await offCentre(page, current);
+    > 837 |         expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+          |                                                                                    ^
+      838 |     });
+      839 | }
+      840 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/base/tests-visual/release-10-1-2.spec.ts:837:84
+
+    Error Context: tests-visual/test-results/release-10-1-2-O-101-·-a-r-acd47-ark-moves-to-it-844-to-390--webkit/error-context.md
+
+  3 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) 
+    [webkit] › tests-visual/release-10-1-2.spec.ts:825:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) 
+  1 passed (17.8s)

@@ -1,0 +1,1916 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/.glass-release-1141/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      ".rel-exits.config.ts",
+      "--project=webkit-desktop",
+      "--workers=1",
+      "-g",
+      "standing · "
+    ],
+    "configFile": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/.rel-exits.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-phone",
+        "name": "chromium-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-desktop",
+        "name": "chromium-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-phone",
+        "name": "webkit-phone",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-desktop",
+        "name": "webkit-desktop",
+        "testDir": "/Users/mkbabb/Programming/.glass-release-1141/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-1-1.spec.ts",
+          "release-11-1-1-controls.spec.ts",
+          "release-11-1-1-reduce.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/readings/x-webkit-desktop-3.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 61504",
+      "cwd": "/Users/mkbabb/Programming/.glass-release-1141/",
+      "url": "http://localhost:61504",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-1-1.spec.ts",
+      "file": "release-11-1-1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "standing · Select by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3424,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:01:59.319Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbMTAsMV0sWzIwLDFdLFsyMSwxXSxbMjMsMV0sWzM3LDFdLFs0NSwwLjk3MV0sWzUxLDAuOTUzXSxbNjEsMC45MTJdLFs3MSwwLjg3XSxbODEsMC44MzFdLFs5MywwLjc3MV0sWzEwMiwwLjczMl0sWzExMiwwLjY3OF0sWzEyMiwwLjYyOF0sWzEzMiwwLjU3N10sWzE0MiwwLjUyNl0sWzE1MywwLjQ3NF0sWzE2MywwLjQyM10sWzE3MSwwLjM3N10sWzE4NCwwLjMxN10sWzE5MywwLjI3M10sWzIwNSwwLjIxMV0sWzIxNCwwLjE2OV0sWzIyNCwwLjEyNl0sWzIzNCwwLjA4NF0sWzI0NCwwLjA0N10sWzI1NiwwLjAwNl1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-379ba938546375ad379e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:02.896Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMSwxXSxbMTAsMV0sWzIwLDAuOTY0XSxbMzAsMC45MjddLFs0MCwwLjg4N10sWzUwLDAuODQ0XSxbNjAsMC43OTldLFs3MiwwLjc0Ml0sWzgxLDAuNjk4XSxbOTEsMC42NDhdLFsxMDEsMC41OThdLFsxMTEsMC41NTFdLFsxMjMsMC40ODVdLFsxMzIsMC40MzhdLFsxNDIsMC4zODddLFsxNTMsMC4zMzddLFsxNjMsMC4yODddLFsxNzMsMC4yMzRdLFsxODMsMC4xODddLFsxOTMsMC4xNDNdLFsyMDQsMC4xMDFdLFsyMTQsMC4wNjFdLFsyMjQsMC4wMjZdLFsyMzQsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0bb376d547ef16750e84",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3229,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:06.131Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzEwLDFdLFsxOCwwLjk3NF0sWzI4LDAuOTM5XSxbMzgsMC44OTVdLFs0NywwLjg1N10sWzU2LDAuODE3XSxbNjcsMC43NzFdLFs3OSwwLjcxM10sWzg5LDAuNjU4XSxbOTcsMC42MThdLFsxMDksMC41NTddLFsxMTgsMC41MTVdLFsxMzAsMC40NDldLFsxNDAsMC4zOTddLFsxNTAsMC4zNDddLFsxNjEsMC4yOTddLFsxNzEsMC4yNDhdLFsxODEsMC4xOTddLFsxOTEsMC4xNTJdLFsyMDEsMC4xMTNdLFsyMTEsMC4wNjldLFsyMjIsMC4wMzJdLFsyMzAsMC4wMDNdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6d0674035c93febd3659",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Select by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3255,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:09.365Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMSwxXSxbOCwxXSxbMTksMV0sWzIwLDFdLFsyMywxXSxbMzMsMV0sWzM4LDAuOTg0XSxbNTAsMC45MzldLFs2MCwwLjkwM10sWzcwLDAuODYyXSxbODAsMC44MTNdLFs5MCwwLjc2Nl0sWzEwMCwwLjcyM10sWzExMSwwLjY2OF0sWzEyMSwwLjYxM10sWzEzMCwwLjU3Ml0sWzE0MSwwLjUxNV0sWzE1MiwwLjQ1NF0sWzE2MiwwLjQwMl0sWzE3MiwwLjM1Ml0sWzE4MiwwLjMwMl0sWzE5MywwLjI1M10sWzIwMywwLjIwNl0sWzIxMywwLjE2XSxbMjIzLDAuMTEzXSxbMjMzLDAuMDczXSxbMjQzLDAuMDM5XSxbMjU1LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c98888bb2fa41910b1bd",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3274,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:12.624Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNSwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMywxXSxbMTIsMV0sWzIyLDFdLFsyNSwxXSxbMzYsMV0sWzQzLDAuOTc0XSxbNTMsMC45MzldLFs2MywwLjg5OV0sWzcyLDAuODYyXSxbODQsMC44MDhdLFs5MywwLjc3MV0sWzEwMiwwLjcyM10sWzExNCwwLjY2OF0sWzEyNiwwLjYwOF0sWzEzNSwwLjU2Ml0sWzE0NSwwLjUwNV0sWzE1NCwwLjQ2NF0sWzE2NiwwLjM5N10sWzE3NiwwLjM0N10sWzE4NiwwLjMwMl0sWzE5NiwwLjI0OF0sWzIwNiwwLjIwMV0sWzIxNSwwLjE2XSxbMjI3LDAuMTEzXSxbMjM3LDAuMDY5XSxbMjQ3LDAuMDMyXSxbMjU2LDAuMDAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3c8f1a4c02476238dd6e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3184,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:15.903Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbNiwxXSxbMTgsMC45NTddLFsyOCwwLjkxOV0sWzM4LDAuODc5XSxbNDksMC44MzVdLFs1NywwLjc5NF0sWzY5LDAuNzQyXSxbNzgsMC42OThdLFs4OSwwLjYzOF0sWzEwMCwwLjU4N10sWzEwOSwwLjU0MV0sWzEyMSwwLjQ3NF0sWzEzMCwwLjQyOF0sWzE0MCwwLjM3N10sWzE1MSwwLjMyN10sWzE2MSwwLjI3N10sWzE3MSwwLjIyOV0sWzE4MSwwLjE3OF0sWzE5MSwwLjEzNF0sWzIwMSwwLjA5N10sWzIxMywwLjA1XSxbMjIyLDAuMDE2XSxbMjMyLDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a689d0563990a4b5db17",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3235,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:19.093Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzEwLDFdLFsyMiwwLjk1N10sWzMyLDAuOTIzXSxbNDAsMC44ODddLFs1MiwwLjgzNV0sWzYyLDAuNzg5XSxbNzMsMC43NDJdLFs4MywwLjY5M10sWzkyLDAuNjQ4XSxbMTAyLDAuNTk4XSxbMTE0LDAuNTM2XSxbMTI0LDAuNDg1XSxbMTM0LDAuNDMzXSxbMTQ0LDAuMzgyXSxbMTU0LDAuMzI3XSxbMTY0LDAuMjgyXSxbMTc1LDAuMjI5XSxbMTg1LDAuMTgzXSxbMTk1LDAuMTM4XSxbMjA1LDAuMDkyXSxbMjE0LDAuMDU4XSxbMjI0LDAuMDI2XSxbMjM1LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e288126a7e831b754ec4",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · DropdownMenu by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3250,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:22.336Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMSwxXSxbMTEsMV0sWzIxLDFdLFsyMiwxXSxbMjQsMV0sWzMyLDFdLFs0MiwwLjk2OF0sWzUxLDAuOTMxXSxbNjIsMC44ODddLFs3MiwwLjg0NF0sWzgzLDAuNzk5XSxbOTMsMC43NTJdLFsxMDEsMC43MDhdLFsxMTMsMC42NDhdLFsxMjMsMC41OThdLFsxMzQsMC41NDZdLFsxNDQsMC40OTVdLFsxNTQsMC40MzhdLFsxNjMsMC4zOTddLFsxNzUsMC4zMzddLFsxODUsMC4yODddLFsxOTUsMC4yMzldLFsyMDUsMC4xODddLFsyMTUsMC4xNDNdLFsyMjYsMC4xMDFdLFsyMzYsMC4wNjFdLFsyNDYsMC4wMjJdLFsyNTYsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-308a76de3fb01fb5f912",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3227,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:25.592Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNywic2hhcmUiOjAuMDg3LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzE5LDFdLFsyMCwxXSxbMjIsMV0sWzM3LDFdLFs0MSwwLjk4NF0sWzUwLDAuOTUzXSxbNjAsMC45MTZdLFs3MCwwLjg3NF0sWzgwLDAuODMxXSxbOTEsMC43OF0sWzEwMSwwLjczMl0sWzExMCwwLjY4OF0sWzEyMSwwLjYzM10sWzEzMiwwLjU4Ml0sWzE0MSwwLjUzMV0sWzE1NCwwLjQ2OV0sWzE2MiwwLjQyM10sWzE3MywwLjM3Ml0sWzE4MywwLjMyMl0sWzE5MywwLjI2OF0sWzIwMywwLjIyXSxbMjEzLDAuMTc0XSxbMjIzLDAuMTNdLFsyMzQsMC4wODhdLFsyNDQsMC4wNDddLFsyNTQsMC4wMTJdLFsyNjQsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-bd68489246770d5e4d21",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3193,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:28.824Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbOSwxXSxbMTksMC45NjRdLFsyOSwwLjkyN10sWzQxLDAuODc5XSxbNDgsMC44NTNdLFs2MCwwLjc5NF0sWzcwLDAuNzQ3XSxbODAsMC42OThdLFs5MCwwLjY0OF0sWzEwMSwwLjU5OF0sWzExMCwwLjU1MV0sWzEyMiwwLjQ5XSxbMTMxLDAuNDM4XSxbMTQxLDAuMzg3XSxbMTUxLDAuMzM3XSxbMTYzLDAuMjc3XSxbMTcyLDAuMjM0XSxbMTgxLDAuMTkyXSxbMTkzLDAuMTM4XSxbMjAzLDAuMDk3XSxbMjEzLDAuMDYxXSxbMjI0LDAuMDIyXSxbMjMzLDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5197cc6d5eee19a639f7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · plain Select by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3214,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:32.023Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbMTMsMV0sWzIzLDAuOTY0XSxbMzMsMC45MjddLFs0MywwLjg4N10sWzU0LDAuODQ0XSxbNjQsMC43OTldLFs3NCwwLjc1Ml0sWzg0LDAuNjk4XSxbOTQsMC42NDhdLFsxMDMsMC42MDhdLFsxMTUsMC41NDZdLFsxMjUsMC40OV0sWzEzNSwwLjQzOF0sWzE0NSwwLjM4N10sWzE1NiwwLjMzN10sWzE2NiwwLjI4Ml0sWzE3NiwwLjIzNF0sWzE4NiwwLjE4N10sWzE5NSwwLjE0N10sWzIwNywwLjEwMV0sWzIxNiwwLjA2MV0sWzIyNywwLjAyNl0sWzIzNywwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-fe2fd6683085bcda583d",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3316,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:35.242Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzE1LDFdLFsyNSwwLjk2OF0sWzMzLDAuOTM1XSxbNDQsMC44OTFdLFs1NSwwLjg0NF0sWzY1LDAuNzk5XSxbNzYsMC43NTJdLFs4NiwwLjcwM10sWzk2LDAuNjQ4XSxbMTA1LDAuNjAzXSxbMTE3LDAuNTQ2XSxbMTI3LDAuNDk1XSxbMTM3LDAuNDQzXSxbMTQ2LDAuMzk3XSxbMTU4LDAuMzMyXSxbMTY4LDAuMjg3XSxbMTc3LDAuMjQ0XSxbMTg4LDAuMTg3XSxbMTk4LDAuMTQzXSxbMjA4LDAuMTAxXSxbMjE5LDAuMDYxXSxbMjI5LDAuMDI2XSxbMjM5LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c336a7afb22f1deff177",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3208,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:38.562Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzgsMV0sWzE5LDAuOTYxXSxbMjksMC45MjddLFszOSwwLjg4N10sWzQ5LDAuODRdLFs1OSwwLjc5NF0sWzY5LDAuNzUyXSxbODEsMC42ODhdLFs5MCwwLjY0OF0sWzEwMCwwLjU5Ml0sWzEwOSwwLjU0Nl0sWzExOSwwLjVdLFsxMzEsMC40MzNdLFsxNDEsMC4zODddLFsxNTAsMC4zMzddLFsxNjEsMC4yODJdLFsxNzIsMC4yMzRdLFsxODEsMC4xODddLFsxOTQsMC4xMzRdLFsyMDIsMC4wOTddLFsyMTIsMC4wNThdLFsyMjMsMC4wMjJdLFsyMzIsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0367d760e7fd47b30b7b",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3266,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:41.775Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDg2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzE0LDFdLFsyNSwxXSxbMjYsMV0sWzMwLDFdLFszNiwxXSxbNDUsMC45NjhdLFs1NSwwLjkzMV0sWzY2LDAuODkxXSxbNzYsMC44NDhdLFs4OCwwLjc5NF0sWzk2LDAuNzUyXSxbMTA3LDAuNzAzXSxbMTE3LDAuNjUzXSxbMTI3LDAuNjAzXSxbMTM2LDAuNTU3XSxbMTQ3LDAuNV0sWzE1OSwwLjQzOF0sWzE2OCwwLjM5Ml0sWzE3NywwLjM0N10sWzE4OCwwLjI5Ml0sWzE5OCwwLjIzOV0sWzIwOCwwLjE5Ml0sWzIyMCwwLjEzOF0sWzIyOCwwLjEwOV0sWzIzOSwwLjA2MV0sWzI1MywwLjAxNl0sWzI2MCwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-a337c320dd9dc6727b6f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Popover by focus: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3244,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:45.046Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDksInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stNSwxXSxbNywxXSxbMTMsMC45NzhdLFsyMywwLjk0Nl0sWzM0LDAuODk5XSxbNDYsMC44NDhdLFs1NCwwLjgxM10sWzY0LDAuNzY2XSxbNzQsMC43MThdLFs4NCwwLjY3M10sWzk2LDAuNjA4XSxbMTA2LDAuNTYyXSxbMTE1LDAuNTFdLFsxMjUsMC40NTldLFsxMzUsMC40MTNdLFsxNDcsMC4zNDddLFsxNTYsMC4zMDJdLFsxNjUsMC4yNThdLFsxNzUsMC4yMTFdLFsxODcsMC4xNTZdLFsxOTcsMC4xMTddLFsyMDcsMC4wNzNdLFsyMTcsMC4wMzldLFsyMjgsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-b8b58701535d07fbbf99",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3309,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:48.294Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxMCwic2hhcmUiOjAuMTk0LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzksMV0sWzIxLDAuOTA1XSxbMzEsMC44MDldLFs0MSwwLjY5Ml0sWzUxLDAuNTkxXSxbNjIsMC40NjZdLFs3MiwwLjM1M10sWzgyLDAuMjMzXSxbOTIsMC4xMzJdLFsxMDIsMC4wNDRdLFsxMTMsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-5f6f9a9f75c24a7b1dd3",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by away: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3186,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:51.606Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxMCwic2hhcmUiOjAuMTk2LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzUsMV0sWzE1LDAuOTE0XSxbMjcsMC43OThdLFszNSwwLjcyNV0sWzQ2LDAuNTkxXSxbNTYsMC40NzddLFs2NSwwLjM3NV0sWzc3LDAuMjQzXSxbODYsMC4xNjFdLFs5OCwwLjA0NF0sWzEwNiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-48105e809ba3d2d59338",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3298,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:54.797Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxMywic2hhcmUiOjAuMTg5LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzcsMV0sWzE5LDFdLFsyMCwxXSxbMjgsMV0sWzM4LDAuOTIzXSxbNDgsMC44MjldLFs1OCwwLjcxNF0sWzY4LDAuNjAyXSxbNzksMC40ODldLFs4OSwwLjM3NV0sWzk5LDAuMjY1XSxbMTA5LDAuMTUxXSxbMTE5LDAuMDZdLFsxMzAsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-7c184c47e70c2610a1a7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · brief Toast by timeout: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3223,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:02:58.100Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjo5Miwic2hhcmUiOjAuMTU3LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzgsMV0sWzE5LDFdLFszMCwxXSxbMzksMV0sWzQ5LDFdLFs2MCwxXSxbNzAsMV0sWzc4LDFdLFs5MCwxXSxbMTAwLDFdLFsxMTEsMV0sWzEyMSwxXSxbMTMxLDFdLFsxNDEsMV0sWzE1MSwxXSxbMTYyLDFdLFsxNzIsMV0sWzE4MCwxXSxbMTkyLDFdLFsyMDIsMV0sWzIxMywxXSxbMjIzLDFdLFsyMzMsMV0sWzI0MywxXSxbMjUzLDFdLFsyNjQsMV0sWzI3NCwxXSxbMjgyLDFdLFsyOTQsMV0sWzMwNCwxXSxbMzE1LDFdLFszMjUsMV0sWzMzNSwxXSxbMzQ0LDFdLFszNTYsMV0sWzM2NiwxXSxbMzc2LDFdLFszODYsMV0sWzM5NiwxXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0d6b5d2e2fae61fb6388",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3386,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:01.328Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMSwic2hhcmUiOjAuMTE1LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTUsMV0sWzQsMV0sWzEyLDFdLFsyNCwxXSxbNDAsMV0sWzQ0LDFdLFs1NCwxXSxbNjIsMV0sWzY3LDFdLFs3MywxXSxbNzgsMV0sWzk3LDFdLFsxMDYsMV0sWzExNSwxXSxbMTI4LDFdLFsxMzYsMC45NTldLFsxNDQsMC45MjNdLFsxNTQsMC44ODNdLFsxNjQsMC44MjldLFsxNzQsMC43NzJdLFsxODMsMC43MTJdLFsxOTUsMC42NTddLFsyMDUsMC41ODJdLFsyMTUsMC41MTldLFsyMjYsMC40NTZdLFsyMzYsMC4zODZdLFsyNDcsMC4zMjRdLFsyNTUsMC4yNThdLFsyNjcsMC4yMTFdLFsyNzcsMC4xNDRdLFsyODYsMC4wOTJdLFsyOTcsMC4wNDldLFszMDcsMC4wMDRdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8cd64d0c84ef048d0e0e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3270,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:04.719Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxOCwic2hhcmUiOjAuMTIzLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzE5LDAuOTc2XSxbMzAsMC45MzJdLFszOSwwLjg3N10sWzUxLDAuODI5XSxbNjAsMC43Nl0sWzY5LDAuNzA2XSxbODEsMC42NTFdLFs5MCwwLjU3Nl0sWzEwMSwwLjUxOV0sWzExMSwwLjQ0OV0sWzExOSwwLjM4Nl0sWzEzMSwwLjMzNl0sWzE0MiwwLjI2M10sWzE1MiwwLjE5OV0sWzE2MSwwLjE0NF0sWzE3MywwLjA5N10sWzE4MywwLjA0MV0sWzE5MywwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6736314248835597dbb7",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Dialog by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3290,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:07.993Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxOCwic2hhcmUiOjAuMTEsInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbMTAsMV0sWzIyLDAuOTY0XSxbMzEsMC45MDhdLFs0MSwwLjg2Ml0sWzUxLDAuODA2XSxbNjIsMC43NDhdLFs3MiwwLjY4Ml0sWzgyLDAuNjJdLFs5MSwwLjU1N10sWzEwMiwwLjVdLFsxMTMsMC40M10sWzEyMywwLjM2MV0sWzEzMywwLjNdLFsxNDMsMC4yNF0sWzE1MiwwLjE4Ml0sWzE2NCwwLjEzM10sWzE3NCwwLjA3M10sWzE4NCwwLjAyOF0sWzE5NCwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c9881da7581ac0ccc348",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3298,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:11.288Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDk3LCJ0cmF2ZWwiOjM4NCwidHJhdmVsU2hhcmUiOjAuMDk3LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzcsMV0sWzE5LDFdLFsyMiwxXSxbMzAsMV0sWzM3LDAuOTkxXSxbNDksMC45NjhdLFs1OSwwLjkyM10sWzcwLDAuODgzXSxbODAsMC44MzVdLFs5MCwwLjc4OV0sWzEwMiwwLjc0Ml0sWzExMCwwLjY4M10sWzExOSwwLjY0M10sWzEzMSwwLjU5OF0sWzE0MCwwLjUzNl0sWzE1MiwwLjQ5XSxbMTYyLDAuNDI4XSxbMTcyLDAuMzc3XSxbMTgyLDAuMzI3XSxbMTkxLDAuMjc3XSxbMjAyLDAuMjM0XSxbMjEzLDAuMTgzXSxbMjIzLDAuMTM0XSxbMjMzLDAuMDkyXSxbMjQzLDAuMDU0XSxbMjUzLDAuMDE5XSxbMjY0LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c6109afa68a6eca7330f",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3234,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:14.590Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDk0LCJ0cmF2ZWwiOjM4NCwidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzExLDFdLFsyMSwwLjk3MV0sWzMwLDAuOTM1XSxbNDIsMC44OTldLFs1MiwwLjg0OF0sWzYyLDAuODAzXSxbNzMsMC43NTZdLFs4MSwwLjcwM10sWzkxLDAuNjYzXSxbMTAyLDAuNjEzXSxbMTEyLDAuNTU3XSxbMTI0LDAuNTA1XSxbMTM0LDAuNDQzXSxbMTQ0LDAuMzkyXSxbMTU0LDAuMzQyXSxbMTY0LDAuMjkyXSxbMTc1LDAuMjQ0XSxbMTg1LDAuMTkyXSxbMTk1LDAuMTQ3XSxbMjA2LDAuMTA1XSxbMjE0LDAuMDYxXSxbMjI2LDAuMDMyXSxbMjM2LDBdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-db441ed8d473180c7087",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet right by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3222,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:17.828Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDk5LCJ0cmF2ZWwiOjM4NCwidHJhdmVsU2hhcmUiOjAuMDk5LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzE5LDAuOTc4XSxbMzAsMC45NDJdLFs0MSwwLjg5OV0sWzUwLDAuODUzXSxbNjAsMC44MTNdLFs3MCwwLjc2Nl0sWzgxLDAuNzE4XSxbOTEsMC42NjNdLFsxMDEsMC42MTNdLFsxMTEsMC41NjJdLFsxMjEsMC41MV0sWzEzMywwLjQ1OV0sWzE0MiwwLjM5N10sWzE1MSwwLjM1Ml0sWzE2MywwLjMwN10sWzE3MywwLjI0OF0sWzE4MywwLjIwMV0sWzE5MywwLjE1Nl0sWzIwMywwLjExM10sWzIxMywwLjA3M10sWzIyNCwwLjAzNl0sWzIzNCwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-82021eaf27a5df43aae1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3231,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:21.054Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDkzLCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzIxLDFdLFsyNCwxXSxbMzYsMV0sWzQzLDAuOTg4XSxbNTEsMC45NjRdLFs2MSwwLjkzNV0sWzcxLDAuODk2XSxbODEsMC44NTNdLFs5MiwwLjgwOV0sWzEwMiwwLjc1N10sWzExMiwwLjcwOV0sWzEyNCwwLjY1OV0sWzEzMywwLjU5OV0sWzE0MywwLjU1M10sWzE1MywwLjUwMl0sWzE2MywwLjQ1XSxbMTczLDAuMzk5XSxbMTg0LDAuMzQ5XSxbMTk0LDAuMjk0XSxbMjA0LDAuMjQ2XSxbMjE0LDAuMTk5XSxbMjI0LDAuMTU0XSxbMjM1LDAuMTEyXSxbMjQ1LDAuMDY4XSxbMjU1LDAuMDMyXSxbMjY1LDAuMDAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-c554dfbdd4a5dc4572bb",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3166,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:24.289Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDk2LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk3LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzEwLDFdLFsyMCwwLjk3OF0sWzMwLDAuOTQzXSxbNDAsMC45MDRdLFs1MCwwLjg2Ml0sWzYxLDAuODE4XSxbNzEsMC43NjddLFs4MSwwLjcxOV0sWzkzLDAuNjY5XSxbMTAwLDAuNjA5XSxbMTEyLDAuNTczXSxbMTIyLDAuNTEyXSxbMTMyLDAuNDYxXSxbMTQxLDAuNDA5XSxbMTUyLDAuMzY0XSxbMTYzLDAuMzA5XSxbMTcxLDAuMjU2XSxbMTgzLDAuMjE4XSxbMTkzLDAuMTYzXSxbMjA0LDAuMTJdLFsyMTQsMC4wNzZdLFsyMjQsMC4wMzldLFsyMzQsMC4wMDZdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-2990d77c7be7dfd3bee8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet bottom by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3174,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:27.460Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMDk1LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk1LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzAsMV0sWzEwLDFdLFsyMSwwLjk3NV0sWzMxLDAuOTM1XSxbNDIsMC44OTZdLFs1MSwwLjg0OV0sWzYxLDAuODA5XSxbNzIsMC43NjJdLFs4MiwwLjcwOV0sWzkwLDAuNjU5XSxbMTAyLDAuNjE5XSxbMTEyLDAuNTU4XSxbMTIzLDAuNTA3XSxbMTMzLDAuNDVdLFsxNDIsMC4zOTldLFsxNTQsMC4zNTRdLFsxNjMsMC4yOTRdLFsxNzQsMC4yNTFdLFsxODQsMC4xOTldLFsxOTQsMC4xNTRdLFsyMDMsMC4xMTJdLFsyMTQsMC4wNzZdLFsyMjUsMC4wMzVdLFsyMzUsMC4wMDNdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-40b7229ec83e308b9ff8",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3215,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:30.638Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNywic2hhcmUiOjAuMTA0LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMTA0LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzIsMV0sWzE0LDFdLFsyNCwxXSxbMjYsMV0sWzM0LDFdLFs0MiwwLjk4OF0sWzU0LDAuOTYxXSxbNjYsMC45MTZdLFs3MywwLjg2Nl0sWzg0LDAuODM2XSxbOTMsMC43ODVdLFsxMDQsMC43NDNdLFsxMTUsMC42ODldLFsxMjcsMC42MzRdLFsxMzQsMC41NzNdLFsxNDYsMC41MzhdLFsxNTYsMC40NzZdLFsxNjgsMC40MjVdLFsxNzcsMC4zNjRdLFsxODUsMC4zMTldLFsxOTcsMC4yOF0sWzIwNiwwLjIyMl0sWzIxOCwwLjE4MV0sWzIyNiwwLjEyOF0sWzIzOCwwLjA5NV0sWzI0OCwwLjA1XSxbMjU3LDAuMDE2XSxbMjY5LDAuMDAzXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-92759edf70cc5c5a38d5",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3218,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:33.857Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMDk5LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMSwiZ29uZSI6dHJ1ZSwiZnJhbWVzIjpbWy0yLDFdLFs2LDFdLFsxMywwLjk5MV0sWzI0LDAuOTY4XSxbMzMsMC45MjddLFs0NiwwLjg5Ml0sWzU0LDAuODM2XSxbNjMsMC43OTldLFs3NSwwLjc1N10sWzg0LDAuNjk5XSxbOTYsMC42NTRdLFsxMDUsMC41OTRdLFsxMTUsMC41NDhdLFsxMjcsMC40OTZdLFsxMzYsMC40MzVdLFsxNDUsMC4zODldLFsxNTYsMC4zNDRdLFsxNjYsMC4yODldLFsxNzcsMC4yNDFdLFsxODcsMC4xOV0sWzE5NiwwLjE0Nl0sWzIwNywwLjEwOF0sWzIxOCwwLjA2NF0sWzIyOCwwLjAyNV0sWzIzOCwwLjAwM11dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-8836b1fb7f42790f12dc",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet top by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3199,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:37.079Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMDk0LCJ0cmF2ZWwiOjExNywidHJhdmVsU2hhcmUiOjAuMDk1LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzcsMV0sWzE1LDAuOTg0XSxbMjUsMC45NTddLFszNiwwLjkyXSxbNDQsMC44NzVdLFs1NiwwLjg0XSxbNjYsMC43ODVdLFs3NiwwLjczOF0sWzg2LDAuNjg5XSxbOTgsMC42MzldLFsxMDYsMC41NzhdLFsxMTYsMC41MzhdLFsxMjgsMC40ODZdLFsxMzgsMC40MjVdLFsxNDgsMC4zNzRdLFsxNTgsMC4zMjRdLFsxNjgsMC4yNzVdLFsxNzgsMC4yMjddLFsxOTAsMC4xODFdLFsxOTgsMC4xMjhdLFsyMDksMC4wOTVdLFsyMTksMC4wNTNdLFsyMjksMC4wMTldLFsyMzksMC4wMDNdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6c40a6b0ef2d1eab260d",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3269,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:40.282Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyNiwic2hhcmUiOjAuMDksInRyYXZlbCI6Mzg0LCJ0cmF2ZWxTaGFyZSI6MC4wOSwiZ29uZSI6dHJ1ZSwiZnJhbWVzIjpbWy0xLDFdLFs5LDFdLFsyMCwxXSxbMjMsMV0sWzMzLDFdLFs0MSwwLjk4OF0sWzUxLDAuOTYxXSxbNjEsMC45MjNdLFs3MywwLjg4M10sWzgyLDAuODMxXSxbOTIsMC43ODldLFsxMDIsMC43NDJdLFsxMTMsMC42OTNdLFsxMjMsMC42MzhdLFsxMzMsMC41ODddLFsxNDMsMC41MzZdLFsxNTMsMC40ODVdLFsxNjIsMC40MzNdLFsxNzQsMC4zODddLFsxODIsMC4zMjddLFsxOTQsMC4yODddLFsyMDQsMC4yMjldLFsyMTYsMC4xODNdLFsyMjUsMC4xM10sWzIzNSwwLjA5Ml0sWzI0NSwwLjA1NF0sWzI1NywwLjAxOV0sWzI2NiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-6ece824f7a6a96955d83",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:43.555Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMTAzLCJ0cmF2ZWwiOjM4MiwidHJhdmVsU2hhcmUiOjAuMTAzLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzEwLDFdLFsxOSwwLjk3OF0sWzMwLDAuOTQ2XSxbNDAsMC45MDNdLFs1MCwwLjg2Ml0sWzYxLDAuODE3XSxbNzEsMC43NjZdLFs4MSwwLjcxOF0sWzk0LDAuNjY4XSxbMTAxLDAuNjAzXSxbMTEwLDAuNTY3XSxbMTIyLDAuNTIxXSxbMTM0LDAuNDU5XSxbMTQyLDAuMzk3XSxbMTUzLDAuMzU3XSxbMTY0LDAuMzAyXSxbMTcxLDAuMjQ4XSxbMTg2LDAuMjE1XSxbMTkyLDAuMTQ3XSxbMjA0LDAuMTIxXSxbMjEzLDAuMDczXSxbMjIzLDAuMDM5XSxbMjM0LDAuMDA2XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-279587da90a0178f72b9",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Sheet left by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3181,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:46.805Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMDk0LCJ0cmF2ZWwiOjM4MiwidHJhdmVsU2hhcmUiOjAuMDk1LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzcsMV0sWzE4LDAuOTg0XSxbMjgsMC45NDZdLFszOCwwLjkwOF0sWzQ4LDAuODY2XSxbNTgsMC44MjJdLFs2OSwwLjc3NV0sWzc5LDAuNzIzXSxbODksMC42NzNdLFs5OCwwLjYyM10sWzExMCwwLjU3N10sWzEyMCwwLjUxNV0sWzEzMCwwLjQ2NF0sWzE0MCwwLjQxM10sWzE1MCwwLjM2Ml0sWzE2MCwwLjMxMl0sWzE2OSwwLjI2M10sWzE4MSwwLjIyXSxbMTkxLDAuMTY1XSxbMjAxLDAuMTIxXSxbMjExLDAuMDgxXSxbMjIyLDAuMDQzXSxbMjMyLDAuMDA2XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-3a16cc03c86d79862c30",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · detented Sheet by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3159,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:49.990Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDk4LCJ0cmF2ZWwiOjQ0NiwidHJhdmVsU2hhcmUiOjAuMDk5LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMC45ODddLFsxOSwwLjk2Ml0sWzMwLDAuOTE4XSxbNDAsMC44NjldLFs1MCwwLjgxNV0sWzYwLDAuNzU3XSxbNzAsMC42OTldLFs4MiwwLjYyOF0sWzkxLDAuNTc3XSxbMTAxLDAuNTIyXSxbMTExLDAuNDddLFsxMjIsMC40MTZdLFsxMzIsMC4zNzFdLFsxNDIsMC4zMjldLFsxNTIsMC4yOV0sWzE2MiwwLjI1Ml0sWzE3MywwLjIyXSxbMTgzLDAuMTkyXSxbMTkzLDAuMTY3XSxbMjAzLDAuMTQ0XSxbMjEzLDAuMTI0XSxbMjI0LDAuMTA0XSxbMjMyLDAuMDkyXSxbMjQ0LDAuMDc1XSxbMjU0LDAuMDY0XSxbMjY0LDAuMDUzXSxbMjc3LDAuMDQyXSxbMjg1LDAuMDM2XSxbMjk1LDAuMDI5XSxbMzA1LDAuMDI0XSxbMzE1LDAuMDE5XSxbMzI3LDAuMDE1XSxbMzM2LDAuMDEyXSxbMzQ2LDAuMDA5XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-03017a8c9bf26e477eef",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · detented Sheet by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3170,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:53.153Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjozMywic2hhcmUiOjAuMDk4LCJ0cmF2ZWwiOjQ0NiwidHJhdmVsU2hhcmUiOjAuMDk5LCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTQsMV0sWzEwLDAuOTc3XSxbMTksMC45NTFdLFsyNSwwLjkyN10sWzM1LDAuODc5XSxbNDUsMC44MjZdLFs1NCwwLjc3NV0sWzY2LDAuNzA0XSxbNzYsMC42NDZdLFs4NiwwLjU4OF0sWzk2LDAuNTMzXSxbMTA2LDAuNDhdLFsxMTcsMC40MjFdLFsxMjcsMC4zOF0sWzEzNywwLjMzN10sWzE0NywwLjI5OF0sWzE1OCwwLjI1OV0sWzE2NywwLjIzXSxbMTc5LDAuMTk1XSxbMTg4LDAuMTcxXSxbMTk4LDAuMTQ4XSxbMjA5LDAuMTI2XSxbMjE5LDAuMTA4XSxbMjI5LDAuMDkyXSxbMjM4LDAuMDc5XSxbMjQ5LDAuMDY1XSxbMjYwLDAuMDU0XSxbMjcwLDAuMDQ1XSxbMjc4LDAuMDM5XSxbMjkwLDAuMDMxXSxbMjk5LDAuMDI2XSxbMzExLDAuMDJdLFszMjEsMC4wMTZdLFszMzEsMC4wMTJdLFszNDEsMC4wMDldXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e5417fed755c3bc702bb",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Toast by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3196,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:56.326Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMSwic2hhcmUiOjAuMTUzLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzE5LDFdLFsyMCwxXSxbMjMsMV0sWzMwLDFdLFs0MCwwLjkzOF0sWzUyLDAuODQ2XSxbNjAsMC43N10sWzcwLDAuNjgxXSxbODEsMC41OTFdLFs5MiwwLjQ4Nl0sWzEwMSwwLjQxMl0sWzExMSwwLjM0XSxbMTIxLDAuMjkyXSxbMTMyLDAuMjYzXSxbMTQyLDAuMjI4XSxbMTUyLDAuMTldLFsxNjMsMC4xNDddLFsxNzMsMC4xMDRdLFsxODMsMC4wNjZdLFsxOTMsMC4wMzJdLFsyMDMsMC4wMDZdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-47506454d3c286f89549",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Collapsible by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3191,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:03:59.524Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMiwic2hhcmUiOjAuMTgsInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMSwxXSxbNywxXSxbMTcsMV0sWzE5LDFdLFsyNywxXSxbMzcsMC45NzFdLFs0OCwwLjg4MV0sWzU4LDAuNzczXSxbNjgsMC42NjVdLFs3OCwwLjU2Nl0sWzg4LDAuNDc4XSxbOTksMC4zOTVdLFsxMDksMC4zM10sWzExOSwwLjI3M10sWzEyOSwwLjIyM10sWzEzOSwwLjE4MV0sWzE1MCwwLjE0MV0sWzE2MCwwLjEwOV0sWzE3MCwwLjA4M10sWzE4MCwwLjA2XSxbMTkwLDAuMDQyXSxbMjAxLDAuMDI1XSxbMjExLDAuMDEzXSxbMjIxLDAuMDA0XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-310a339e3e319637a4c1",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · Accordion by trigger: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3225,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:02.720Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMTgsInRyYXZlbCI6MCwidHJhdmVsU2hhcmUiOm51bGwsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMywxXSxbMCwxXSxbMTAsMV0sWzIwLDFdLFsyMywxXSxbMzAsMV0sWzQzLDAuOTUxXSxbNTEsMC44ODFdLFs2MSwwLjc3M10sWzcxLDAuNjY1XSxbODEsMC41NjZdLFs5NCwwLjQ1NF0sWzEwMiwwLjM5NV0sWzExMiwwLjMzXSxbMTIyLDAuMjczXSxbMTMyLDAuMjIzXSxbMTQzLDAuMTc3XSxbMTUzLDAuMTQxXSxbMTYzLDAuMTA5XSxbMTczLDAuMDgzXSxbMTgzLDAuMDZdLFsxOTQsMC4wNF0sWzIwNCwwLjAyNV0sWzIxNCwwLjAxM10sWzIyNiwwLjAwM11dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-4690947f9c7689e504ec",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · ExpandableContainer by close: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3180,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:05.948Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxNiwic2hhcmUiOjAuMTY4LCJ0cmF2ZWwiOjk1LCJ0cmF2ZWxTaGFyZSI6MC4xNjUsImdvbmUiOnRydWUsImZyYW1lcyI6W1stNCwxXSxbNSwxXSxbMTUsMV0sWzE4LDFdLFsyOSwxXSxbMzUsMC45NDJdLFs0NSwwLjg0OV0sWzU2LDAuNzQ5XSxbNjYsMC42NDhdLFs3NiwwLjU0N10sWzg2LDAuNDUxXSxbOTYsMC4zNTJdLFsxMDcsMC4yN10sWzExNywwLjE5Nl0sWzEyNywwLjEzMV0sWzEzNywwLjA3NV0sWzE0NywwLjAyNV0sWzE1OCwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-cd4648093e2a0b99360a",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · ExpandableContainer by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3154,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:09.132Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxMywic2hhcmUiOjAuMTc3LCJ0cmF2ZWwiOjk0LCJ0cmF2ZWxTaGFyZSI6MC4xNjYsImdvbmUiOnRydWUsImZyYW1lcyI6W1stMiwxXSxbNSwxXSxbMTEsMC45NTFdLFsyMSwwLjg1OV0sWzMzLDAuNzM5XSxbNDEsMC42NThdLFs1MiwwLjUzN10sWzYyLDAuNDUxXSxbNzIsMC4zNjFdLFs4MiwwLjI3XSxbOTMsMC4xOTZdLFsxMDMsMC4xMzFdLFsxMTIsMC4wOF0sWzEyMywwLjAyOV0sWzEzMiwwXV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-0489b0458cbd44da4a4e",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by pick: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4095,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:12.290Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoyMywic2hhcmUiOjAuMTExLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTMsMV0sWzEwLDFdLFsyMCwxXSxbMjEsMV0sWzI0LDFdLFszNiwxXSxbNDQsMC45NzZdLFs1MCwwLjk0MV0sWzYwLDAuOTEzXSxbNzEsMC44NjJdLFs4MSwwLjgwMV0sWzkxLDAuNzQyXSxbMTAxLDAuNjgyXSxbMTEyLDAuNjJdLFsxMjIsMC41NTFdLFsxMzIsMC40ODddLFsxNDIsMC40MjRdLFsxNTMsMC4zNjFdLFsxNjMsMC4yOTRdLFsxNzMsMC4yMzRdLFsxODMsMC4xNzddLFsxOTMsMC4xMjNdLFsyMDQsMC4wNzNdLFsyMTQsMC4wMjRdLFsyMjQsMF1dfQ=="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-e2c1d5d940daee9676fb",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3873,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:16.390Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxOCwic2hhcmUiOjAuMTE3LCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTEsMV0sWzksMV0sWzE5LDAuOTc2XSxbMjksMC45MzJdLFs0MCwwLjg4M10sWzUwLDAuODIzXSxbNjAsMC43NjZdLFs3MCwwLjcwNl0sWzgwLDAuNjQ1XSxbOTEsMC41ODJdLFsxMDAsMC41MTNdLFsxMDksMC40NTZdLFsxMjEsMC4zOTldLFsxMzEsMC4zMjRdLFsxNDIsMC4yNjNdLFsxNTIsMC4xOTldLFsxNjIsMC4xNDRdLFsxNzQsMC4wOTJdLFsxODIsMC4wMzZdLFsxOTMsMC4wMDRdXX0="
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-d00eb7d34f8f745f10f0",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        },
+        {
+          "title": "standing · CommandDialog by escape: no exit in under two frames, no frame over a fifth",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "webkit-desktop",
+              "projectName": "webkit-desktop",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3898,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:04:20.267Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "standing",
+                      "contentType": "application/json",
+                      "body": "eyJwYWludGVkIjoxOCwic2hhcmUiOjAuMTExLCJ0cmF2ZWwiOjAsInRyYXZlbFNoYXJlIjpudWxsLCJnb25lIjp0cnVlLCJmcmFtZXMiOltbLTIsMV0sWzgsMV0sWzIwLDAuOTc2XSxbMjksMC45MjNdLFszOSwwLjg3N10sWzQ5LDAuODIzXSxbNjAsMC43NjZdLFs3MCwwLjddLFs4MCwwLjYzOV0sWzkwLDAuNTc2XSxbOTksMC41MTNdLFsxMTEsMC40NTZdLFsxMTksMC4zOF0sWzEzMSwwLjMzXSxbMTQxLDAuMjU4XSxbMTUzLDAuMTk5XSxbMTYyLDAuMTMzXSxbMTcyLDAuMDg3XSxbMTgxLDAuMDQxXSxbMTkxLDAuMDA0XV19"
+                    }
+                  ]
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1d3d840c24fb11c10aa1-7f71517c3ca093ed4cb2",
+          "file": "release-11-1-1.spec.ts",
+          "line": 2044,
+          "column": 9
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T04:01:57.719Z",
+    "duration": 146489.651,
+    "expected": 44,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}

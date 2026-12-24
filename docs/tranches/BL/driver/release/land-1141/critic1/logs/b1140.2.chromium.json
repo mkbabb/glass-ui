@@ -1,0 +1,1260 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/node_modules/.bin/playwright",
+      "test",
+      "-c",
+      "tests-visual/c1.config.ts",
+      "tests-visual/zz-c1.spec.ts",
+      "--project=chromium-headless-new",
+      "--project=chromium-headless-new-dark-reduce",
+      "-g",
+      "rotation|widens",
+      "--workers=1"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/c1.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c1.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new-dark-reduce",
+        "name": "chromium-headless-new-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch-dark-reduce",
+        "name": "coarse-touch-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual/test-results",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-dark-reduce",
+        "name": "webkit-dark-reduce",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts",
+          "zz-c1.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/critic1/logs/b1140.2.chromium.json"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npx vite --config .rel-vite.config.ts --host localhost --port 57894 --strictPort",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1141/trees/c1/",
+      "url": "http://localhost:57894",
+      "reuseExistingServer": false,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "zz-c1.spec.ts",
+      "file": "zz-c1.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "rotation 844 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2562,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 844>390 start | offset 42 of 1188, seat 8 off centre 0.0 whole | => | offset 269 of 1642, seat 8 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:20.335Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-13412112eaf2f88947a4",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 844 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2143,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 844>390 end | offset 1146 of 1188, seat 31 off centre 0.0 whole | => | offset 1373 of 1642, seat 31 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:23.040Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-305f19e33816b8099ed7",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 932 to 430, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2162,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 932>430 start | offset 46 of 1100, seat 9 off centre 0.0 whole | => | offset 297 of 1602, seat 9 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:25.189Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-8c2b4a8be71ccef2b1c4",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 932 to 430, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2178,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 932>430 end | offset 1054 of 1100, seat 30 off centre 0.0 whole | => | offset 1305 of 1602, seat 30 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:27.357Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-00ccca9d72ce5101b7ad",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 1024 to 768, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2123,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 1024>768 start | offset 48 of 1008, seat 10 off centre 0.0 whole | => | offset 176 of 1264, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:29.541Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-8b23954ac7939835c4fd",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 1024 to 768, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2122,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 1024>768 end | offset 960 of 1008, seat 29 off centre 0.0 whole | => | offset 1088 of 1264, seat 29 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:31.669Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-e449ada4d392e248ea8e",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 430 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2151,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 430>390 start | offset 0 of 1602, seat 2 off centre -39.0 whole | => | offset 0 of 1642, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:33.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-e6d1250d0ca6a2104914",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 430 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2162,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 430>390 end | offset 1602 of 1602, seat 37 off centre 39.0 whole | => | offset 1642 of 1642, seat 37 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:35.952Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-be76847d3ba1bc5d7eff",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 320 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2158,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 320>390 start | offset 16 of 1712, seat 2 off centre 0.0 whole | => | offset 0 of 1642, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:38.119Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-18e23a010d46655211f8",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 320 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2108,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 320>390 end | offset 1696 of 1712, seat 37 off centre 0.0 whole | => | offset 1642 of 1642, seat 37 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:40.282Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-ca4dbe8408dd43dc5473",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "the current seat itself widens near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1800,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | current widens start | offset 0 of 682, seat 2 off centre -19.0 whole | => | offset 0 of 682, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:42.395Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-484cf684a3725d67b3b7",
+          "file": "zz-c1.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "the current seat itself widens near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1820,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | current widens end | offset 682 of 682, seat 17 off centre 19.0 whole | => | offset 682 of 682, seat 17 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:44.200Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-4ae085e894dea50bba66",
+          "file": "zz-c1.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "seat 2 widens while a press is held, then lifts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3049,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | grow under a held press | offset 317 of 586, seat 10 off centre 0.0 whole | => held | offset 357 of 626, seat 10 off centre -0.0 whole | => lifted | offset 357 of 626, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:46.027Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-0dbb3f66dd33e6d45ece",
+          "file": "zz-c1.spec.ts",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "rtl: a run at rest, seat 2 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2224,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rtl grow | offset -317 of 586, seat 10 off centre 0.0 whole | => | offset -357 of 626, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:49.082Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-65a602cb0c15d386c1fd",
+          "file": "zz-c1.spec.ts",
+          "line": 65,
+          "column": 1
+        },
+        {
+          "title": "rotation 844 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2165,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 844>390 start | offset 42 of 1188, seat 8 off centre 0.0 whole | => | offset 269 of 1642, seat 8 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:51.692Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-379ed4a9777c01b9b32c",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 844 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2128,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 844>390 end | offset 1146 of 1188, seat 31 off centre 0.0 whole | => | offset 1373 of 1642, seat 31 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:53.961Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-15fe9dad884fe655c2e8",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 932 to 430, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2108,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 932>430 start | offset 46 of 1100, seat 9 off centre 0.0 whole | => | offset 297 of 1602, seat 9 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:56.095Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-0705a3850f852def1269",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 932 to 430, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2136,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 932>430 end | offset 1054 of 1100, seat 30 off centre 0.0 whole | => | offset 1305 of 1602, seat 30 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:58:58.208Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-912930266d8d6ee220c9",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 1024 to 768, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2151,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 1024>768 start | offset 48 of 1008, seat 10 off centre 0.0 whole | => | offset 176 of 1264, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:00.351Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-90f893f27753aa025e4b",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 1024 to 768, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2143,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 1024>768 end | offset 960 of 1008, seat 29 off centre 0.0 whole | => | offset 1088 of 1264, seat 29 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:02.508Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-c7d83fcd316c57ac81dc",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 430 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2135,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 430>390 start | offset 0 of 1602, seat 2 off centre -39.0 whole | => | offset 0 of 1642, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:04.657Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-11aa657bf68ef0b4425b",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 430 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2150,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 430>390 end | offset 1602 of 1602, seat 37 off centre 39.0 whole | => | offset 1642 of 1642, seat 37 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:06.796Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-6cbd350066bdfeb29c8c",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 320 to 390, the current seat near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2146,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 320>390 start | offset 16 of 1712, seat 2 off centre 0.0 whole | => | offset 0 of 1642, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:08.951Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-e6c206dd1385912e55be",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "rotation 320 to 390, the current seat near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2160,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rotation 320>390 end | offset 1696 of 1712, seat 37 off centre 0.0 whole | => | offset 1642 of 1642, seat 37 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:11.103Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-4ed6e976fa5188f93714",
+          "file": "zz-c1.spec.ts",
+          "line": 26,
+          "column": 9
+        },
+        {
+          "title": "the current seat itself widens near the start",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1820,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | current widens start | offset 0 of 682, seat 2 off centre -19.0 whole | => | offset 0 of 682, seat 2 off centre -19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:13.268Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-a1bc305e39b07d5c9c9a",
+          "file": "zz-c1.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "the current seat itself widens near the end",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1830,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | current widens end | offset 682 of 682, seat 17 off centre 19.0 whole | => | offset 682 of 682, seat 17 off centre 19.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:15.093Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-199dd6a00bce8c68071a",
+          "file": "zz-c1.spec.ts",
+          "line": 39,
+          "column": 5
+        },
+        {
+          "title": "seat 2 widens while a press is held, then lifts",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3053,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | grow under a held press | offset 317 of 586, seat 10 off centre 0.0 whole | => held | offset 357 of 626, seat 10 off centre 0.0 whole | => lifted | offset 357 of 626, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:16.930Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-524d181c7688efdd8aa0",
+          "file": "zz-c1.spec.ts",
+          "line": 48,
+          "column": 1
+        },
+        {
+          "title": "rtl: a run at rest, seat 2 widens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new-dark-reduce",
+              "projectName": "chromium-headless-new-dark-reduce",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2233,
+                  "errors": [],
+                  "stdout": [
+                    {
+                      "text": "C1 | rtl grow | offset -317 of 586, seat 10 off centre 0.0 whole | => | offset -357 of 626, seat 10 off centre 0.0 whole\n"
+                    }
+                  ],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-24T04:59:19.989Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "315cfcb0fe682f0974b6-4f1022589a1937e5d437",
+          "file": "zz-c1.spec.ts",
+          "line": 65,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-24T04:58:18.641Z",
+    "duration": 63637.9,
+    "expected": 28,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
