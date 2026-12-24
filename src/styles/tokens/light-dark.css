@@ -39,13 +39,11 @@
     }
 }
 
-/* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
-   below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
-   and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
-   A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
-   (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
-   its 11px. The touch floor stays inside the coarse block so that a page which inlines that
-   block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
+/* THE CAPTION STEP FLOORS AT 14PX everywhere (tokens/sizing.css). It is said again for touch
+   (the coarse block above) and here for a narrow window, whatever the pointer: a site may
+   lower the base for its wide mouse windows, and nothing readable goes under 14px on a
+   phone. The `-sm` rung is the caption step (times `--ui-scale`, 1 under a mouse), so it
+   floors with it; the micro step under it keeps its 11px. */
 @media (width < 768px) {
     :root {
         --type-caption-floor: 0.875rem;

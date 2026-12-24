@@ -2,6 +2,7 @@
 // 14 px: the rung's own floor is 12 px on a fine pointer, and a reader reads the label to
 // find a row. The class carries the floor; the browser's reading of the size at 1440,
 // 1024, 768 and 390 px is the landing's.
+import { readFileSync } from "node:fs";
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick } from "vue";
@@ -28,7 +29,9 @@ describe("a Select's group label", () => {
         for (let i = 0; i < 3; i++) await nextTick();
         const label = [...document.querySelectorAll<HTMLElement>("[data-slot='select-content'] div")].find((el) => el.textContent === "Fruit");
         expect(label).toBeDefined();
-        expect(label!.className.split(/\s+/)).toContain("text-[length:max(14px,var(--dropdown-text-secondary))]");
+        expect(label!.className.split(/\s+/)).toContain("text-[length:var(--dropdown-text-secondary)]");
+        // The rung holds the floor for the whole family.
+        expect(readFileSync("src/styles/tokens/sizing.css", "utf8")).toMatch(/--dropdown-text-secondary:\s*max\(0\.875rem,/);
         expect(label!.className).not.toMatch(/(^|\s)text-dropdown-secondary(\s|$)/);
     });
 });
