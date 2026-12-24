@@ -99,6 +99,27 @@ describe("EasingPicker product contract", () => {
         wrapper.unmount();
     });
 
+    it("answers its four props: initial, playback, label and surface", () => {
+        const wrapper = mount(EasingPicker, {
+            props: {
+                initial: { points: [0.3, 0.2, 0.4, 0.9] },
+                playback: false,
+                label: "Entrance curve",
+                surface: "bare",
+            },
+        });
+        expect(wrapper.get("code").text()).toBe("cubic-bezier(0.3, 0.2, 0.4, 0.9)");
+        expect(wrapper.html()).toContain("Entrance curve");
+        expect(wrapper.attributes("data-surface")).toBe("bare");
+        expect(wrapper.classes()).not.toContain("glass-resting");
+        expect(wrapper.text()).not.toContain("Preview");
+        const plain = mount(EasingPicker);
+        expect(plain.classes()).toContain("glass-resting");
+        expect(plain.text()).toContain("Preview");
+        wrapper.unmount();
+        plain.unmount();
+    });
+
     it("normalizes externally supplied authoring bounds before writing them back", () => {
         const updates: EasingPickerValue[] = [];
         const wrapper = mount(EasingPicker, {
