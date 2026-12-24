@@ -523,9 +523,13 @@ test.describe("10.1.3 · 390 · reduced motion", () => {
 // `touch-action` is `pan-x`, dispatches `pointerdown` and `pointerup` and nothing else:
 // no click, no cancel. Escape then collapses the dock without a click anywhere, and a
 // keyboard focus or a mouse hover must still expand it. RED on the round-1 cure (the
-// touch press held until some later click), GREEN on 10.1.2 and here. The swipe is a
-// CDP touch sequence, so this cell is Chromium's; the next one witnesses WebKit. The dock
-// opens by a tap on its summary: a tap on the persistent seat no longer expands it (O-194).
+// touch press held until some later click), GREEN on 10.1.2 and here. From 11.1.2 a run
+// whose seats all show takes `touch-action: pan-x pan-y` (run.css), so a vertical swipe
+// across it is a pan and ends in a `pointercancel`. This scene's five seats fit at 390,
+// so the cell adds four (`?seats=4`): a long run keeps `pan-x` and refuses the swipe.
+// The swipe is a CDP touch sequence, so this cell is Chromium's; the next one witnesses
+// WebKit. The dock opens by a tap on its summary: a tap on the persistent seat no longer
+// expands it (O-194).
 for (const after of ["focus", "hover"] as const) {
     test.describe(`10.1.3 · 390 · touch · run swipe, Escape, then ${after}`, () => {
         test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -534,12 +538,16 @@ for (const after of ["focus", "hover"] as const) {
             browserName,
         }) => {
             test.skip(browserName !== "chromium", "a CDP touch swipe");
-            await open(page, "right");
+            await open(page, "right", "anchored", "&seats=4");
             const dock = page.locator(".glass-dock");
             const { x, y } = mid(await rect(page, '[data-witness="summary"]'));
             await page.touchscreen.tap(x, y);
             await page.waitForTimeout(1300);
             await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
+            expect(
+                await dock.locator(".dock-run.is-active").evaluate((el) => getComputedStyle(el).touchAction),
+                "the long run refuses a vertical pan",
+            ).toBe("pan-x");
             await listen(page);
             const cdp = await page.context().newCDPSession(page);
             const q = mid(await rect(page, '[data-witness="Equation"]'));
