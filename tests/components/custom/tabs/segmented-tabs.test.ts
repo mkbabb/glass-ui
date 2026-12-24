@@ -50,7 +50,7 @@ describe("SegmentedTabs v-model (segmented default)", () => {
             targetIndex: 1,
             container: rect(10.25, 20.5, 300.75, 40.25),
             target: rect(90.875, 23.5, 72.375, 34.25),
-            translate: "80.625px 3px",
+            box: { left: "-0.25px", top: "0.5px", width: "72px", height: "34px", translate: "81px 3px" },
         },
         {
             label: "vertical",
@@ -60,7 +60,7 @@ describe("SegmentedTabs v-model (segmented default)", () => {
             targetIndex: 1,
             container: rect(10, 20, 120, 180),
             target: rect(14, 70, 83.125, 32.25),
-            translate: "4px 50px",
+            box: { left: "0px", top: "0px", width: "83px", height: "32px", translate: "4px 50px" },
         },
         {
             label: "horizontal RTL",
@@ -70,10 +70,10 @@ describe("SegmentedTabs v-model (segmented default)", () => {
             targetIndex: 2,
             container: rect(100, 20, 240, 40),
             target: rect(104, 24, 72.25, 32),
-            translate: "4px 4px",
+            box: { left: "0px", top: "0px", width: "72px", height: "32px", translate: "4px 4px" },
         },
     ])(
-        "measures the exact active button rect in $label",
+        "places the mark on the active button's nearest whole pixels in $label",
         async ({
             orientation,
             dir,
@@ -81,7 +81,7 @@ describe("SegmentedTabs v-model (segmented default)", () => {
             targetIndex,
             container,
             target,
-            translate,
+            box,
         }) => {
             const wrapper = mount(SegmentedTabs, {
                 attrs: { dir },
@@ -105,16 +105,9 @@ describe("SegmentedTabs v-model (segmented default)", () => {
                     singleSliderStyle: Record<string, string>;
                 }
             ).singleSliderStyle;
-            expect(state).toMatchObject({
-                left: "0px",
-                top: "0px",
-                width: `${target.width}px`,
-                height: `${target.height}px`,
-                translate,
-                opacity: "1",
-            });
-            expect(indicator.attributes("style")).toContain("left: 0px");
-            expect(indicator.attributes("style")).toContain("top: 0px");
+            expect(state).toMatchObject({ ...box, opacity: "1" });
+            expect(indicator.attributes("style")).toContain(`left: ${box.left}`);
+            expect(indicator.attributes("style")).toContain(`top: ${box.top}`);
         },
     );
 

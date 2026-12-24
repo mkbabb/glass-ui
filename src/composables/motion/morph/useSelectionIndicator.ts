@@ -170,22 +170,24 @@ export function useSelectionIndicator<O extends SelectionOption>(
         // transform.
         const kx = paintedScale(containerRect.width, container.offsetWidth);
         const ky = paintedScale(containerRect.height, container.offsetHeight);
-        const x =
-            (btnRect.left - containerRect.left) / kx -
-            container.clientLeft +
-            container.scrollLeft;
-        const y =
-            (btnRect.top - containerRect.top) / ky -
-            container.clientTop +
-            container.scrollTop;
-        const w = btnRect.width / kx;
-        const h = btnRect.height / ky;
+        const x = onDevicePixels(
+            containerRect.left + (container.clientLeft - container.scrollLeft) * kx,
+            btnRect.left,
+            btnRect.width,
+            kx,
+        );
+        const y = onDevicePixels(
+            containerRect.top + (container.clientTop - container.scrollTop) * ky,
+            btnRect.top,
+            btnRect.height,
+            ky,
+        );
         const next: Record<string, string> = {
-            left: "0px",
-            top: "0px",
-            width: `${w}px`,
-            height: `${h}px`,
-            translate: `${x}px ${y}px`,
+            left: `${x.origin}px`,
+            top: `${y.origin}px`,
+            width: `${x.length}px`,
+            height: `${y.length}px`,
+            translate: `${x.offset}px ${y.offset}px`,
             opacity: "1",
         };
         if (!placed || !inView || landing) {
@@ -286,6 +288,18 @@ export function useSelectionIndicator<O extends SelectionOption>(
     });
 
     return { singleSliderStyle };
+}
+
+/** The mark's place on one axis: `origin` takes its box from the strip's inner edge to a whole
+ *  device pixel, `offset` from there to its tab. Its two sides land on device pixels, at most
+ *  half a one from the tab's: a 1px edge on a fraction is painted over two pixels at half its
+ *  ink, which at a device scale of 1 takes the edge under 3:1. A strip measured through a
+ *  transform keeps its fractions, since it paints elsewhere once the transform ends. */
+function onDevicePixels(strip: number, start: number, length: number, k: number) {
+    if (k !== 1) return { origin: 0, offset: (start - strip) / k, length: length / k };
+    const dpr = window.devicePixelRatio || 1;
+    const snap = (v: number): number => Math.round(v * dpr) / dpr;
+    return { origin: snap(strip) - strip, offset: snap(start) - snap(strip), length: snap(start + length) - snap(start) };
 }
 
 /** The painted/layout ratio on one axis; 1 unless an ancestor transform scales it. */
