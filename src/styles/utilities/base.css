@@ -150,7 +150,7 @@
        for sites that read it. */
     .focus-ring:focus-visible {
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
-        outline-offset: 2px;
+        outline-offset: var(--focus-ring-offset);
     }
 
     /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
@@ -169,7 +169,7 @@
     }
     .focus-ring {
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
-        outline-offset: 2px;
+        outline-offset: var(--focus-ring-offset);
     }
     :where(.focus-ring) {
         transition: outline-color var(--duration-instant) var(--ease-standard);
