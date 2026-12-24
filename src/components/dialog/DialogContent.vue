@@ -467,7 +467,7 @@ const contentClass = computed(() =>
     cn(
         "fixed z-modal",
         surfaceClass("floating"),
-        props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
+        props.scroll ? "max-h-[calc(100dvh_-_--spacing(8))] overflow-y-auto" : "",
         props.class,
     ),
 );

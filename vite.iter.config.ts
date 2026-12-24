@@ -8,6 +8,7 @@ import {
 } from "./vite.library";
 import { publishStyleAssets } from "./vite.style-assets";
 import { componentSheets } from "./vite.component-sheets";
+import { baseSize } from "./vite.base-size";
 import { glassCssTarget, glassLightningcss } from "./vite.targets";
 
 export default defineConfig({
@@ -17,7 +18,7 @@ export default defineConfig({
         componentSheets(),
         publishStyleAssets(),
     ],
-    css: { lightningcss: glassLightningcss },
+    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
     build: {
         cssTarget: glassCssTarget,
         // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`

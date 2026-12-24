@@ -12,6 +12,12 @@
    theme/dark.css. */
 
 @theme {
+    /* The spacing step, Tailwind's own `0.25rem`, restated so the utilities glass's parts
+       wear multiply `--ui-base-size` with the rest of the geometry (vite.base-size.ts). A
+       site's own spacing utilities read the same step, so they follow a base the page sets.
+       Restating `--spacing` in a site's `@theme` takes glass's parts off the base too. */
+    --spacing: 0.25rem;
+
     /* ═══════════════════════════════════════════════
        Animation → animate-* utilities
        ═══════════════════════════════════════════════ */

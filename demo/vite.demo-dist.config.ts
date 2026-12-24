@@ -4,6 +4,7 @@ import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig, type Plugin } from "vite";
+import { baseSize } from "../vite.base-size";
 import { darkModeStamp } from "../vite.dark-stamp";
 import { glassCssTarget } from "../vite.targets";
 import { normalizeBackdropFilterPairs } from "../vite.style-fold";
@@ -146,6 +147,7 @@ export default defineConfig({
         pagesHeaders(),
         pagesAssetMiss(),
     ],
+    css: { postcss: { plugins: [baseSize()] } },
     build: {
         cssTarget: glassCssTarget,
         // A dedicated output dir — NEVER the library `dist/` (which the

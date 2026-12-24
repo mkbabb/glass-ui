@@ -2,6 +2,11 @@
    @import-ed by tokens.css immediately AFTER offsets.css; adjacent same-selector
    :root blocks resolve identically, so the dist is byte-isomorphic. */
 :root {
+    /* THE BASE SIZE. Every `rem` in glass's sheets ships as a multiple of
+       `--ui-base-size` (`vite.base-size.ts`), so a page whose own root is not 16px sets
+       one line, `--ui-base-size: 16px`, and glass keeps its size. It is not declared
+       here: unset it reads `1rem`, and a page's declaration wins from any layer. It sets
+       the size everything starts from; `--ui-scale` then grows the controls. */
     /* `--ui-scale` is the MASTER comfortable-sizing scalar — one unitless knob
        (registered @property <number>, inherits:true, identity 1) every
        interactive-control magnitude derives through `calc(<base> * var(--ui-scale))`,
@@ -295,14 +300,14 @@
     /* WCAG 2.5.5 floor for the NON-dock coarse-pointer surfaces, read by the
        `@media (pointer: coarse)` block in utilities.css. Numerically equal to
        `--dock-touch-target`, kept distinct so the two floors retune independently. */
-    --touch-target: 2.75rem; /* 44px */
+    --touch-target: max(2.75rem, 44px); /* never under 44px, whatever the base size */
 
     /* The Slider's coarse floor, the 44px of the floor above: on a coarse pointer a
        slider's box is this long on its short axis, and each end of a range takes a
        target this wide inside it (`slider/styles.css`). That file `max()`es it against
        the rung's own `--slider-track-height`, so this knob can only RAISE a rung, never
        shrink one. */
-    --slider-touch-target: 2.75rem; /* 44px */
+    --slider-touch-target: max(2.75rem, 44px); /* 44px */
 
     /* The Slider's size rungs per `data-size`. The track height is the band's one
        height: the track, the fill and the thumb (the scrubber's disc and the spectrum's

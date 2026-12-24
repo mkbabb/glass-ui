@@ -267,6 +267,16 @@ Every other `--shadow-*` name in the stylesheets is internal and may change in a
 
 **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
 
+**The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
+
+```css
+:root {
+    --ui-base-size: 16px;
+}
+```
+
+Set it where the tokens resolve, on `:root`, or on `:host` in a shadow root that loads the sheet; on an element below that it reaches the parts' own rules and not the tokens. `14px` draws glass as a 14px root would. Write it as one `px` or `rem` length. Your own Tailwind spacing utilities follow it too, since they and glass's parts read one `--spacing` step: under a 14px root and a 16px base your `p-4` goes from 14px to 16. Leave `--spacing` alone, or glass's parts leave the base with yours; a length of your own that should stay on the root is written out, `p-[1rem]`. Three things don't follow it: a `@media` or `@container` width, the 44px touch target, which never goes under 44px, and what glass states in `px` (hairlines, and the 4, 6 and 12px corners). A base in `px` no longer follows the reader's text-size setting, so prefer `rem` wherever your root allows it.
+
 ## Typography
 
 Type scale based on √φ ≈ 1.272 (modulated golden ratio); each step is φ^(n/2) of the base. Semantic classes run `.text-micro` → `.text-body` → `.text-heading` → `.text-title` → the audacious `.text-display-*` ladder. The `@theme` block in `theme.css` maps these to Tailwind's `--font-size-*` tokens, so `text-sm` / `text-lg` adopt the golden-ratio scale.

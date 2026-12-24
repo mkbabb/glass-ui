@@ -2,6 +2,7 @@ import { resolve } from "node:path";
 import tailwindcss from "@tailwindcss/vite";
 import vue from "@vitejs/plugin-vue";
 import { defineConfig } from "vite";
+import { baseSize } from "./vite.base-size";
 import { darkModeStamp } from "./vite.dark-stamp";
 import {
     libraryEntries,
@@ -60,7 +61,8 @@ export default defineConfig({
     // `dist/` resolves inside `node_modules`, no widening needed.
     // The SFC sheets are lowered to `glassCssTarget` by lightningcss, which must never lower
     // `light-dark()` (vite.targets.ts, U/B8 N-1).
-    css: { lightningcss: glassLightningcss },
+    // Every `rem` reads the base size a page may set (vite.base-size.ts).
+    css: { lightningcss: glassLightningcss, postcss: { plugins: [baseSize()] } },
     build: {
         cssTarget: glassCssTarget,
         copyPublicDir: false,

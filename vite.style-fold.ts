@@ -1,3 +1,4 @@
+import { baseSizeCss } from "./vite.base-size";
 import {
     cpSync,
     existsSync,
@@ -564,6 +565,15 @@ export function normalizeShippedBackdropPairs(...paths: string[]): void {
     for (const path of cssFilesUnder(...paths)) {
         const src = readFileSync(path, "utf-8");
         const out = normalizeBackdropFilterPairs(src);
+        if (out !== src) writeFileSync(path, out, "utf-8");
+    }
+}
+
+/** Every shipped sheet's `rem` on `--ui-base-size` (vite.base-size.ts), in place. */
+export function baseSizeStyleAssets(...cssRoots: string[]): void {
+    for (const path of cssFilesUnder(...cssRoots)) {
+        const src = readFileSync(path, "utf-8");
+        const out = baseSizeCss(src);
         if (out !== src) writeFileSync(path, out, "utf-8");
     }
 }
