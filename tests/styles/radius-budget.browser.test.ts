@@ -16,6 +16,8 @@ const BUDGET = 3;
 const OVER = [
     "/containers/command",
     "/containers/configurator",
+    // Its menu is open in the page's own `<main>`, so a checked row's round dot counts.
+    "/containers/dropdown-menu",
     "/data/timeline",
     "/dock/nav",
     "/forms/chip",
