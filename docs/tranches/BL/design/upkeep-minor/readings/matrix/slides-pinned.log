@@ -1,0 +1,45 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+> slides@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v7.3.5 building client environment for production...
+(node:89452) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+transforming...
+node_modules/@vueuse/core/dist/index.js (3362:0): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+node_modules/@vueuse/core/dist/index.js (5780:22): A comment
+
+"/* #__PURE__ */"
+
+in "node_modules/@vueuse/core/dist/index.js" contains an annotation that Rollup cannot interpret due to the position of the comment. The comment will be removed to avoid issues.
+✓ 2733 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                                1.34 kB │ gzip:   0.61 kB
+dist/assets/NotFound-DjWwpp9t.css                              0.13 kB │ gzip:   0.12 kB
+dist/assets/Fig-BWvQd8is.css                                   4.07 kB │ gzip:   1.36 kB
+dist/assets/HomeView-BkgGl98z.css                              4.47 kB │ gzip:   1.56 kB
+dist/assets/DeckPage-DhcmL0NS.css                             10.11 kB │ gzip:   2.57 kB
+dist/assets/deck-CK7mEZt7.css                                 46.52 kB │ gzip:  10.00 kB
+dist/assets/deck-j-2DNkrh.css                                 49.16 kB │ gzip:   8.97 kB
+dist/assets/index-DE3_pbV4.css                               399.28 kB │ gzip:  67.02 kB
+dist/assets/_plugin-vue_export-helper-DlAUqK2U.js              0.09 kB │ gzip:   0.10 kB
+dist/assets/slideContext-Bk6AUwpj.js                           0.33 kB │ gzip:   0.25 kB
+dist/assets/NotFound-Bbu8b73a.js                               0.52 kB │ gzip:   0.38 kB
+dist/assets/deckSpring-DpF4wHFK.js                             1.02 kB │ gzip:   0.61 kB
+dist/assets/registry-B67N8WzH.js                               1.85 kB │ gzip:   0.97 kB
+dist/assets/HomeView-C3LZS8ax.js                               2.35 kB │ gzip:   1.17 kB
+dist/assets/index-l1R8FKpv.js                                  2.43 kB │ gzip:   1.25 kB
+dist/assets/Fig.vue_vue_type_style_index_0_lang-DsiesRzo.js    4.31 kB │ gzip:   2.01 kB
+dist/assets/DeckPage-B9ZgR9X3.js                              18.43 kB │ gzip:   7.00 kB
+dist/assets/deck-M7cJ8Hf9.js                                  45.06 kB │ gzip:  14.18 kB
+dist/assets/deck-Bedmagl6.js                                  88.48 kB │ gzip:  30.99 kB
+dist/assets/glass-ui-Br9deaSW.js                             121.49 kB │ gzip:  43.58 kB
+dist/assets/keyframes-uXJsRl19.js                            155.75 kB │ gzip:  49.64 kB
+dist/assets/vendor-C7Xni0nW.js                               469.73 kB │ gzip: 128.20 kB
+✓ built in 3.36s

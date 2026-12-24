@@ -1,0 +1,36 @@
+import { createApp, createSSRApp, defineAsyncComponent, defineComponent, h, KeepAlive, nextTick, ref, Suspense, Teleport, TransitionGroup } from "vue";
+import { renderToString } from "vue/server-renderer";
+import { expect, it, vi } from "vitest";
+import { useHydrating } from "@glass/composables/dom/useHydrating";
+const wait = (ms=5) => new Promise(r => setTimeout(r, ms));
+function rig() {
+  const seen: string[] = [];
+  const Part = defineComponent(() => { seen.push(String(useHydrating().value)); return () => h("i"); });
+  return { seen, Part };
+}
+it("kept vnode under an awaited setup, plain page", async () => {
+  const { seen, Part } = rig(); const on = ref(true); const kept = h(Part);
+  const Awaited = defineComponent({ async setup() { await Promise.resolve(); return () => h("b", [on.value ? kept : null]); } });
+  const app = createApp(() => h(Suspense, null, { default: () => h(Awaited) }));
+  app.mount(document.createElement("div")); await wait();
+  on.value = false; await nextTick(); on.value = true; await nextTick(); await wait();
+  app.unmount(); console.log("awaited", seen); expect(seen).toEqual(["false", "false"]);
+});
+it("kept vnode in slot of lazy part", async () => {
+  const { seen, Part } = rig(); const on = ref(true); const kept = h(Part);
+  const Lazy = defineAsyncComponent(async () => defineComponent((_, { slots }) => () => h("b", slots.default?.())));
+  const app = createApp(() => h(Lazy, null, { default: () => on.value ? [kept] : [] }));
+  app.mount(document.createElement("div")); await wait();
+  on.value = false; await nextTick(); on.value = true; await nextTick();
+  app.unmount(); console.log("lazy", seen); expect(seen).toEqual(["false", "false"]);
+});
+it("hydrated page with teleport and later kept", async () => {
+  const { seen, Part } = rig(); const on = ref(true); const kept = h(Part);
+  const Awaited = defineComponent({ async setup() { await Promise.resolve(); return () => h("b", [on.value ? h(Part) : null]); } });
+  const tree = { render: () => h("div", [h(Suspense, null, { default: () => h(Awaited) })]) };
+  const html = await renderToString(createSSRApp(tree)); seen.length = 0;
+  const host = document.createElement("div"); host.innerHTML = html;
+  const app = createSSRApp(tree); app.mount(host); await wait();
+  on.value = false; await nextTick(); on.value = true; await nextTick();
+  app.unmount(); console.log("hydr then toggled", seen); expect(seen).toEqual(["true", "false"]);
+});

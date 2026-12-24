@@ -1,0 +1,2640 @@
+diff --git a/.bundle-ratchet b/.bundle-ratchet
+deleted file mode 100644
+index d6e35fa..0000000
+--- a/.bundle-ratchet
++++ /dev/null
+@@ -1 +0,0 @@
+-3427117
+diff --git a/.github/workflows/ci.yml b/.github/workflows/ci.yml
+index 179f5b4..bb7682d 100644
+--- a/.github/workflows/ci.yml
++++ b/.github/workflows/ci.yml
+@@ -78,4 +78,6 @@ jobs:
+             # build FIRST: the dist byte gates (public-surface, backdrop-prefix arm (b))
+             # are fail-loud and load-bearing — a test run without dist is not a pass.
+             - run: npm run build
++            # What a site loads by each entry it can import, against scripts/data/payload.json.
++            - run: npm run payload
+             - run: npm test
+diff --git a/.github/workflows/release.yml b/.github/workflows/release.yml
+index e964794..040c614 100644
+--- a/.github/workflows/release.yml
++++ b/.github/workflows/release.yml
+@@ -62,6 +62,8 @@ jobs:
+               run: npm run typecheck
+             - name: build
+               run: npm run build
++            - name: what a site loads, by entry
++              run: npm run payload
+             - name: verify packed package
+               run: npm run verify:package
+             # gate:boot-graph's BUILD arm measures a freshly built dist-demo/; the build
+diff --git a/CONTRIBUTING.md b/CONTRIBUTING.md
+index 99784ce..d2140a6 100644
+--- a/CONTRIBUTING.md
++++ b/CONTRIBUTING.md
+@@ -26,10 +26,10 @@ Before opening a PR, the structural gates must pass:
+ 
+ ```bash
+ npm run verify:package         # subpath dts publication probe
+-npm run profile:bundle         # bundle-budget gate (hard mode: `-- --enforce`; run locally — CI does not run it)
++npm run payload                # what a site loads, by entry (after a build; CI runs it)
+ ```
+ 
+-CI runs `typecheck` + `demo:dist:build` + `build` + `test` on every PR + push to
++CI runs `typecheck` + `demo:dist:build` + `build` + `payload` + `test` on every PR + push to
+ `master` (`.github/workflows/ci.yml`), with no browser. The browser gates run locally:
+ `npm run test:browser` (the unit tests that need a real engine) and the visual
+ pixel floor both run in `scripts/release.sh` before a tag.
+diff --git a/docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json b/docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json
+index a32f85e..7364255 100644
+--- a/docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json
++++ b/docs/tranches/BK/execution/2026-08-03-row9-register/SEAT-BINDING.json
+@@ -56,12 +56,9 @@
+             "family": "RELEASE",
+             "seat": "G-BUNDLE-RATCHET",
+             "gId": "G-BUNDLE-RATCHET",
+-            "binding": "seat-detector",
+-            "paths": [
+-                "tests/public-surface.spec.ts",
+-                "scripts/verify-export-types.mjs"
+-            ],
+-            "note": ""
++            "binding": "none",
++            "paths": [],
++            "note": "Retired: CI holds what each entry loads (scripts/payload.mjs, scripts/data/payload.json)."
+         },
+         {
+             "family": "RELEASE",
+diff --git a/package.json b/package.json
+index fac38d3..37bb4c1 100644
+--- a/package.json
++++ b/package.json
+@@ -528,7 +528,7 @@
+         "iter-test-watch": "vitest --watch",
+         "prepare": "npm run build",
+         "prepublishOnly": "npm run typecheck && npm run build && npm test",
+-        "profile:bundle": "node scripts/profile-bundle.mjs",
++        "payload": "node scripts/payload.mjs",
+         "release": "bash scripts/release.sh",
+         "test": "vitest run",
+         "test:browser": "vitest run --config vitest.browser.config.ts",
+diff --git a/scripts/data/payload.json b/scripts/data/payload.json
+new file mode 100644
+index 0000000..5e27199
+--- /dev/null
++++ b/scripts/data/payload.json
+@@ -0,0 +1,76 @@
++{
++    "@mkbabb/glass-ui": 123136,
++    "@mkbabb/glass-ui/tokens": 1024,
++    "@mkbabb/glass-ui/dark": 2048,
++    "@mkbabb/glass-ui/keyboard": 2304,
++    "@mkbabb/glass-ui/carousel": 20480,
++    "@mkbabb/glass-ui/motion": 15104,
++    "@mkbabb/glass-ui/motion-core": 22272,
++    "@mkbabb/glass-ui/sidebar": 4608,
++    "@mkbabb/glass-ui/infinite-scroll": 1792,
++    "@mkbabb/glass-ui/axes": 512,
++    "@mkbabb/glass-ui/blob-config": 1024,
++    "@mkbabb/glass-ui/dock-trigger": 6400,
++    "@mkbabb/glass-ui/color": 2560,
++    "@mkbabb/glass-ui/dom": 5376,
++    "@mkbabb/glass-ui/reactive": 512,
++    "@mkbabb/glass-ui/fourier-math": 1280,
++    "@mkbabb/glass-ui/accordion": 5888,
++    "@mkbabb/glass-ui/alert": 4096,
++    "@mkbabb/glass-ui/aurora": 27136,
++    "@mkbabb/glass-ui/badge": 4096,
++    "@mkbabb/glass-ui/blob": 58112,
++    "@mkbabb/glass-ui/button": 9216,
++    "@mkbabb/glass-ui/card": 5632,
++    "@mkbabb/glass-ui/checkbox": 1280,
++    "@mkbabb/glass-ui/chip": 5632,
++    "@mkbabb/glass-ui/collapsible": 5632,
++    "@mkbabb/glass-ui/command": 28416,
++    "@mkbabb/glass-ui/configurator": 18688,
++    "@mkbabb/glass-ui/constellation": 20224,
++    "@mkbabb/glass-ui/dark-mode-toggle": 9216,
++    "@mkbabb/glass-ui/data-table": 17664,
++    "@mkbabb/glass-ui/deck": 11520,
++    "@mkbabb/glass-ui/dialog": 17664,
++    "@mkbabb/glass-ui/dock": 53504,
++    "@mkbabb/glass-ui/dot-ring": 768,
++    "@mkbabb/glass-ui/easing": 50176,
++    "@mkbabb/glass-ui/expandable-container": 7936,
++    "@mkbabb/glass-ui/fading-scroll": 2304,
++    "@mkbabb/glass-ui/fourier-field": 29952,
++    "@mkbabb/glass-ui/handmark": 6912,
++    "@mkbabb/glass-ui/input": 5376,
++    "@mkbabb/glass-ui/label": 4352,
++    "@mkbabb/glass-ui/labeled-field": 24320,
++    "@mkbabb/glass-ui/menu": 14592,
++    "@mkbabb/glass-ui/metric": 5632,
++    "@mkbabb/glass-ui/music-staff": 12544,
++    "@mkbabb/glass-ui/number-field": 12032,
++    "@mkbabb/glass-ui/pager-dots": 23040,
++    "@mkbabb/glass-ui/popover": 13056,
++    "@mkbabb/glass-ui/progress": 2560,
++    "@mkbabb/glass-ui/radio-group": 4352,
++    "@mkbabb/glass-ui/scroll-progress-rim": 2304,
++    "@mkbabb/glass-ui/select": 13056,
++    "@mkbabb/glass-ui/separator": 4608,
++    "@mkbabb/glass-ui/sheet": 23296,
++    "@mkbabb/glass-ui/skeleton": 4864,
++    "@mkbabb/glass-ui/slider": 16896,
++    "@mkbabb/glass-ui/sortable-list": 8960,
++    "@mkbabb/glass-ui/status-dot": 4352,
++    "@mkbabb/glass-ui/surface": 3840,
++    "@mkbabb/glass-ui/switch": 4352,
++    "@mkbabb/glass-ui/tabs": 25856,
++    "@mkbabb/glass-ui/text-mark": 3072,
++    "@mkbabb/glass-ui/textarea": 5376,
++    "@mkbabb/glass-ui/timeline": 9984,
++    "@mkbabb/glass-ui/toast": 6144,
++    "@mkbabb/glass-ui/toggle-group": 8192,
++    "@mkbabb/glass-ui/tooltip": 7424,
++    "@mkbabb/glass-ui/typewriter": 7168,
++    "@mkbabb/glass-ui/styles": 60160,
++    "@mkbabb/glass-ui/styles/fonts": 110592,
++    "@mkbabb/glass-ui/styles/font-files": 512,
++    "@mkbabb/glass-ui/styles/theme": 2560,
++    "@mkbabb/glass-ui/styles.css": 1024
++}
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+new file mode 100644
+index 0000000..218d431
+--- /dev/null
++++ b/scripts/data/surface.json
+@@ -0,0 +1,772 @@
++{
++    "@mkbabb/glass-ui": [
++        "Accordion",
++        "AccordionContent",
++        "AccordionItem",
++        "AccordionTrigger",
++        "Alert",
++        "AlertDescription",
++        "AlertTitle",
++        "Avatar",
++        "AvatarFallback",
++        "AvatarImage",
++        "Badge",
++        "Button",
++        "CONFIGURATOR_SIZE_KEY",
++        "Card",
++        "CardContent",
++        "CardDescription",
++        "CardFooter",
++        "CardHeader",
++        "CardTitle",
++        "Checkbox",
++        "Collapsible",
++        "CollapsibleContent",
++        "CollapsibleTrigger",
++        "Command",
++        "CommandDialog",
++        "CommandEmpty",
++        "CommandGroup",
++        "CommandInput",
++        "CommandItem",
++        "CommandList",
++        "CommandSeparator",
++        "CommandShortcut",
++        "Configurator",
++        "ConfiguratorLayer",
++        "ConfiguratorRow",
++        "ContextMenu",
++        "DataTable",
++        "Dialog",
++        "DialogClose",
++        "DialogContent",
++        "DialogDescription",
++        "DialogFooter",
++        "DialogHeader",
++        "DialogTitle",
++        "DialogTrigger",
++        "DotRing",
++        "DropdownMenu",
++        "DropdownMenuCheckboxItem",
++        "DropdownMenuContent",
++        "DropdownMenuGroup",
++        "DropdownMenuItem",
++        "DropdownMenuLabel",
++        "DropdownMenuRadioGroup",
++        "DropdownMenuRadioItem",
++        "DropdownMenuSeparator",
++        "DropdownMenuShortcut",
++        "DropdownMenuSub",
++        "DropdownMenuSubContent",
++        "DropdownMenuSubTrigger",
++        "DropdownMenuTrigger",
++        "Label",
++        "NumberField",
++        "NumberFieldInput",
++        "NumberFieldStep",
++        "Popover",
++        "PopoverContent",
++        "PopoverTrigger",
++        "Progress",
++        "RadioGroup",
++        "RadioGroupItem",
++        "STATUS_DOT_STATES",
++        "Select",
++        "SelectContent",
++        "SelectGroup",
++        "SelectItem",
++        "SelectLabel",
++        "SelectScrollButton",
++        "SelectSeparator",
++        "SelectTrigger",
++        "SelectValue",
++        "Separator",
++        "SheetContent",
++        "Skeleton",
++        "Slider",
++        "StatusDot",
++        "Switch",
++        "Table",
++        "TableBody",
++        "TableCaption",
++        "TableCell",
++        "TableEmpty",
++        "TableHead",
++        "TableHeader",
++        "TableRow",
++        "Toast",
++        "ToastAction",
++        "ToastClose",
++        "ToastDescription",
++        "ToastTitle",
++        "Toaster",
++        "ToggleGroup",
++        "ToggleGroupItem",
++        "Tooltip",
++        "TooltipContent",
++        "TooltipProvider",
++        "TooltipTrigger",
++        "alertVariants",
++        "auroraCursorMapping",
++        "badgeVariants",
++        "blobPullMapping",
++        "cn",
++        "constellationWellMapping",
++        "createSpecularWriter",
++        "createTokenColorCache",
++        "fuzzyMatch",
++        "provideConfiguratorSize",
++        "resolveCanvasColor",
++        "resolveTokenColor",
++        "snapshotField",
++        "startViewTransition",
++        "supportsScrollTimeline",
++        "supportsViewTimeline",
++        "supportsViewTransitions",
++        "toast",
++        "useBreakpoint",
++        "useCanvas2D",
++        "useClipboard",
++        "useConfiguratorState",
++        "useDragVelocity",
++        "useIdleReady",
++        "useInterval",
++        "useLiquidFlex",
++        "useOptionalConfiguratorSize",
++        "usePointerVelocityField",
++        "useResizeObserver",
++        "useRootScrollLock",
++        "useRoutePointer",
++        "useSpecularTracking",
++        "useTimer",
++        "useToast",
++        "useTokenColor",
++        "useTouchGate",
++        "useUserInvalidAria",
++        "useViewportReady",
++        "vReveal",
++        "vSpecular",
++        "writeClipboard"
++    ],
++    "@mkbabb/glass-ui/tokens": [
++        "chartColors",
++        "chartHeights",
++        "chartMargin",
++        "minWidthInputSm",
++        "motionStagger",
++        "semanticTokens",
++        "tokenDomains"
++    ],
++    "@mkbabb/glass-ui/dark": [
++        "DARK_MODE_STORAGE_KEY",
++        "darkModeSyncScript",
++        "installDarkModeSync",
++        "useGlobalDark"
++    ],
++    "@mkbabb/glass-ui/keyboard": [
++        "formatCombo",
++        "formatComboLabel",
++        "formatComboParts",
++        "isMac",
++        "registerShortcut",
++        "suspendShortcuts",
++        "useRegisteredShortcuts"
++    ],
++    "@mkbabb/glass-ui/carousel": [
++        "Carousel",
++        "CarouselContent",
++        "CarouselItem",
++        "CarouselPager",
++        "MEMBER_LAG_CEIL",
++        "MEMBER_LAG_TAU_S",
++        "MEMBER_SCALE_DROP",
++        "memberDistance",
++        "memberLag",
++        "memberScale",
++        "useCarousel",
++        "useProvideCarousel"
++    ],
++    "@mkbabb/glass-ui/motion": [
++        "ACKNOWLEDGE_WINDOW_MS",
++        "CHANNEL_BUDGET",
++        "DAMPING",
++        "DOCK_CTA_RECEIVE_BANDS",
++        "ENGAGE_ATTACK_CLASS",
++        "ENGAGE_ENVELOPES",
++        "ENGAGE_LADDER",
++        "FRAME_MS",
++        "HOVER_GEOMETRY_BUDGET",
++        "LADDER_EXIT_LAW",
++        "SNAP_THRESHOLD",
++        "SPRING_PRESETS",
++        "asElement",
++        "engageAttackT90Ms",
++        "engageEnvelope",
++        "engageRung",
++        "lockSpatialTransition",
++        "playSpring",
++        "prefersReducedMotion",
++        "rungsForEnvelope",
++        "springPreset",
++        "useAnimatedNumber",
++        "useAnimatedNumberMap",
++        "useDockCtaReceive",
++        "useDragMorph",
++        "useElementMorph",
++        "useLiquidPress",
++        "useLiquidReveal",
++        "useSpring",
++        "useSpringMount"
++    ],
++    "@mkbabb/glass-ui/motion-core": [
++        "AURORA_CURSOR_RADIUS",
++        "BLOB_LEAD_K",
++        "BLOB_STRETCH_GAIN",
++        "BLOB_STRETCH_MAX",
++        "CORNER_AFFORDANCE",
++        "DAMPING",
++        "DISSOLVE_DIALECTS",
++        "FRAME_MS",
++        "MOTION_WEIGHT_REST",
++        "ROUTE_CONSTANTS",
++        "ROUTE_DIRECTION_PROP",
++        "ROUTE_GRAMMAR",
++        "ROUTE_LABEL_ATTR",
++        "ROUTE_LABEL_NAME",
++        "ROUTE_WINDOW_ATTR",
++        "ROUTE_WINDOW_NAME",
++        "SNAP_THRESHOLD",
++        "STAGGER_DEFAULT_MS",
++        "VAPORIZE_CONSTANTS",
++        "VIZ_ENTRANCE",
++        "auroraCursorMapping",
++        "backdropOutlivesPanel",
++        "blobPullMapping",
++        "capAtWeight",
++        "cascadeStaggerMs",
++        "channelFraction",
++        "constellationWellMapping",
++        "cornerAffordanceOffset",
++        "dissolveDialect",
++        "effectiveCap",
++        "foregroundClockToken",
++        "foregroundCurveToken",
++        "inkBlurFraction",
++        "motionWeightOf",
++        "readReducedMotion",
++        "routeNav",
++        "routeTransition",
++        "snapshotField",
++        "startViewTransition",
++        "supportsViewTransitions",
++        "useIntersectionPause",
++        "useLiquidFlex",
++        "usePointerVelocityField",
++        "useRAFLoop",
++        "useReducedMotion",
++        "useRoutePointer",
++        "useScrollChrome",
++        "useScrollLatch",
++        "useScrollProgress",
++        "useScrollTrigger",
++        "useSelectionGroup",
++        "useSelectionIndicator",
++        "useStagger",
++        "useStripOverflow",
++        "useYieldToMain",
++        "vLatch",
++        "vReveal",
++        "worldClockToken",
++        "writeVelocityWeight",
++        "yieldToMain"
++    ],
++    "@mkbabb/glass-ui/sidebar": [
++        "buildTreeIndex",
++        "isActive",
++        "isInActiveChain",
++        "useClickDelegate",
++        "useLazyLoader",
++        "useScrollTo",
++        "useScrollTracker",
++        "useSidebarFollow",
++        "useSidebarState",
++        "useTreeIndex"
++    ],
++    "@mkbabb/glass-ui/infinite-scroll": [
++        "InfiniteScroll",
++        "useInfiniteScroll"
++    ],
++    "@mkbabb/glass-ui/axes": [
++        "BACKDROPS",
++        "BACKDROP_MODES",
++        "MOTIONS",
++        "ORIENTATIONS",
++        "PLACEMENTS",
++        "SIZES",
++        "SURFACES",
++        "SURFACE_TIERS",
++        "TONES",
++        "TRIGGERS"
++    ],
++    "@mkbabb/glass-ui/blob-config": [
++        "BLOB_CONFIG_DEFAULTS",
++        "BLOB_CONFIG_KEY",
++        "BLOB_HERO",
++        "LIGHTNESS_FLOOR_BRACKET",
++        "LIGHTNESS_FLOOR_DEFAULT",
++        "clampLightnessFloor"
++    ],
++    "@mkbabb/glass-ui/dock-trigger": [
++        "DockTrigger"
++    ],
++    "@mkbabb/glass-ui/color": [
++        "cssToOklch",
++        "deriveBlobPalette",
++        "deriveHue",
++        "gamutMapStop",
++        "oklchStopToHex",
++        "oklchToGammaRgb",
++        "oklchToLinear",
++        "useAccentTone",
++        "warmCatchLight"
++    ],
++    "@mkbabb/glass-ui/dom": [
++        "createTokenColorCache",
++        "resolveTokenColor",
++        "useBreakpoint",
++        "useClipboard",
++        "useDragVelocity",
++        "useIdleReady",
++        "useResizeObserver",
++        "useRootScrollLock",
++        "useTokenColor",
++        "useTouchGate",
++        "useUserInvalidAria",
++        "useViewportReady",
++        "writeClipboard"
++    ],
++    "@mkbabb/glass-ui/reactive": [
++        "useInterval",
++        "useTimer"
++    ],
++    "@mkbabb/glass-ui/fourier-math": [
++        "FOURIER_FIGURES",
++        "FOURIER_FIGURE_KEYS",
++        "comp",
++        "dftFromPoints",
++        "makeEllipticSpectrum",
++        "makeHarmonicFigure",
++        "partialSumAt",
++        "positionsAt"
++    ],
++    "@mkbabb/glass-ui/accordion": [
++        "Accordion",
++        "AccordionContent",
++        "AccordionItem",
++        "AccordionTrigger"
++    ],
++    "@mkbabb/glass-ui/alert": [
++        "Alert",
++        "AlertDescription",
++        "AlertTitle",
++        "alertVariants"
++    ],
++    "@mkbabb/glass-ui/aurora": [
++        "AURORA_SETTLE_MS",
++        "Aurora",
++        "DEFAULT_ATOMS",
++        "DEFAULT_AURORA_CONFIG",
++        "DEFAULT_VIVIDNESS",
++        "IMAGE_BLUR_MAX_DEFAULT",
++        "IMAGE_BLUR_MIN_DEFAULT",
++        "MAX_NUCLEI",
++        "MAX_STOPS",
++        "PAPER_WASH_GROUND",
++        "STILL_FIELD",
++        "VIVID_TARGET",
++        "auroraFallbackGround",
++        "auroraGroundKey",
++        "configToAtoms",
++        "createAurora",
++        "cssToOklch",
++        "deriveAurora",
++        "flattenPalette",
++        "hexToOklchStop",
++        "isSoftwareWebGLRenderer",
++        "nucleiFieldStatic",
++        "nucleiPrior",
++        "oklchStopToHex",
++        "oklchToLinear",
++        "paletteToCssGradient",
++        "relativeLuminance",
++        "resolveAtoms",
++        "resolveRenderMode",
++        "sampleAuroraField",
++        "useAurora",
++        "useCursorInteraction"
++    ],
++    "@mkbabb/glass-ui/badge": [
++        "BADGE_AXIS_DEFAULTS",
++        "Badge",
++        "badgeVariants"
++    ],
++    "@mkbabb/glass-ui/blob": [
++        "BLOB_CONFIG_DEFAULTS",
++        "BLOB_CONFIG_KEY",
++        "BLOB_HERO",
++        "Blob",
++        "LIGHTNESS_FLOOR_BRACKET",
++        "LIGHTNESS_FLOOR_DEFAULT",
++        "clampLightnessFloor",
++        "useBlobMood",
++        "useBlobPointer",
++        "useBlobSatellites"
++    ],
++    "@mkbabb/glass-ui/button": [
++        "Button"
++    ],
++    "@mkbabb/glass-ui/card": [
++        "Card",
++        "CardContent",
++        "CardDescription",
++        "CardFooter",
++        "CardHeader",
++        "CardTitle"
++    ],
++    "@mkbabb/glass-ui/checkbox": [
++        "Checkbox"
++    ],
++    "@mkbabb/glass-ui/chip": [
++        "Chip",
++        "chipVariants"
++    ],
++    "@mkbabb/glass-ui/collapsible": [
++        "Collapsible",
++        "CollapsibleContent",
++        "CollapsibleTrigger"
++    ],
++    "@mkbabb/glass-ui/command": [
++        "Command",
++        "CommandDialog",
++        "CommandEmpty",
++        "CommandGroup",
++        "CommandInput",
++        "CommandItem",
++        "CommandList",
++        "CommandSeparator",
++        "CommandShortcut",
++        "fuzzyMatch"
++    ],
++    "@mkbabb/glass-ui/configurator": [
++        "CONFIGURATOR_SIZE_KEY",
++        "Configurator",
++        "ConfiguratorLayer",
++        "ConfiguratorRow",
++        "provideConfiguratorSize",
++        "useConfiguratorState",
++        "useOptionalConfiguratorSize"
++    ],
++    "@mkbabb/glass-ui/constellation": [
++        "BASE_WIDTH",
++        "BURST_FIRE_THRESHOLD",
++        "Constellation",
++        "DEFAULT_K_FLOOR",
++        "DEFAULT_PALETTE",
++        "DEFAULT_PARALLAX",
++        "DEFAULT_PINNED_DRIFT_DUR",
++        "DEFAULT_PINNED_DRIFT_FRAC",
++        "DEFAULT_PINNED_DRIFT_IDLE",
++        "DEFAULT_PINNED_DRIFT_JITTER",
++        "DEFAULT_WANDER_IDLE",
++        "DEFAULT_WANDER_JITTER",
++        "DEFAULT_WELL_CONFIG",
++        "E_MAX",
++        "MAX_DEGREE",
++        "MAX_NODES",
++        "StillConstellation",
++        "WARP_RESPONSE",
++        "WARP_ZETA",
++        "appendPointerWeb",
++        "buildEdges",
++        "fireBurst",
++        "kVisOf",
++        "makePinnedDrift",
++        "nearestNode",
++        "parallaxNodePos",
++        "pickWanderTarget",
++        "readInteractionConfig",
++        "readPalette",
++        "refitField",
++        "seedField",
++        "setWarpTarget",
++        "stepField",
++        "stepPinnedDrift",
++        "stepWell",
++        "warpSettled",
++        "warpStep",
++        "warpTo"
++    ],
++    "@mkbabb/glass-ui/dark-mode-toggle": [
++        "DarkModeToggle"
++    ],
++    "@mkbabb/glass-ui/data-table": [
++        "DataTable"
++    ],
++    "@mkbabb/glass-ui/deck": [
++        "CONTROL_SELECTOR",
++        "DECK_SETTLED_ATTR",
++        "DECK_SWIPE_THRESHOLD_PX",
++        "DeckSlide",
++        "DeckStage",
++        "deckCaptureMode",
++        "handleDeckKey",
++        "provideDeck",
++        "provideSlideContext",
++        "sequenceWindow",
++        "useDeck",
++        "useDeckCapture",
++        "useDeckHashSync",
++        "useDeckKeyboard",
++        "useDeckSnap",
++        "useDeckStage",
++        "useDeckSwipe",
++        "useEdgeZones",
++        "useSlideContext"
++    ],
++    "@mkbabb/glass-ui/dialog": [
++        "Dialog",
++        "DialogClose",
++        "DialogContent",
++        "DialogDescription",
++        "DialogFooter",
++        "DialogHeader",
++        "DialogTitle",
++        "DialogTrigger"
++    ],
++    "@mkbabb/glass-ui/dock": [
++        "DOCK_CONTEXT_KEY",
++        "DockBackgroundToggle",
++        "DockControl",
++        "DockCrossfade",
++        "DockLayer",
++        "DockLayerGroup",
++        "DockSeparator",
++        "GlassDock",
++        "provideDockContext",
++        "useDockContext",
++        "useDockCtaReceive",
++        "useDockSearch",
++        "useOptionalDockContext"
++    ],
++    "@mkbabb/glass-ui/dot-ring": [
++        "DotRing"
++    ],
++    "@mkbabb/glass-ui/easing": [
++        "EasingCurve",
++        "EasingPicker",
++        "useEasingPicker"
++    ],
++    "@mkbabb/glass-ui/expandable-container": [
++        "ExpandableContainer"
++    ],
++    "@mkbabb/glass-ui/fading-scroll": [
++        "FadingScroll",
++        "useFadingScroll"
++    ],
++    "@mkbabb/glass-ui/fourier-field": [
++        "DEFAULT_FOURIER_CONFIG",
++        "FOURIER_FIGURES",
++        "FOURIER_FIGURE_KEYS",
++        "FourierField",
++        "dftFromPoints",
++        "makeEllipticSpectrum",
++        "makeHarmonicFigure",
++        "mintSpectrum",
++        "partialSumAt",
++        "positionsAt"
++    ],
++    "@mkbabb/glass-ui/handmark": [
++        "HandMark",
++        "SHAPES",
++        "handBand",
++        "handLine",
++        "handRing",
++        "markDuration",
++        "minJerk",
++        "serialize",
++        "strokeRibbon"
++    ],
++    "@mkbabb/glass-ui/input": [
++        "Input"
++    ],
++    "@mkbabb/glass-ui/label": [
++        "Label"
++    ],
++    "@mkbabb/glass-ui/labeled-field": [
++        "LabeledField",
++        "LabeledInput",
++        "LabeledSlider",
++        "LabeledSwitch"
++    ],
++    "@mkbabb/glass-ui/menu": [
++        "ContextMenu",
++        "DropdownMenu",
++        "DropdownMenuCheckboxItem",
++        "DropdownMenuContent",
++        "DropdownMenuGroup",
++        "DropdownMenuItem",
++        "DropdownMenuLabel",
++        "DropdownMenuRadioGroup",
++        "DropdownMenuRadioItem",
++        "DropdownMenuSeparator",
++        "DropdownMenuShortcut",
++        "DropdownMenuSub",
++        "DropdownMenuSubContent",
++        "DropdownMenuSubTrigger",
++        "DropdownMenuTrigger"
++    ],
++    "@mkbabb/glass-ui/metric": [
++        "Metric",
++        "MetricRow",
++        "MetricStack",
++        "coalesceMetric",
++        "metricPolarity"
++    ],
++    "@mkbabb/glass-ui/music-staff": [
++        "MusicStaff",
++        "engraveMusicStaff",
++        "musicPitchName",
++        "noteEventsFromParsedMidi"
++    ],
++    "@mkbabb/glass-ui/number-field": [
++        "NumberField",
++        "NumberFieldInput",
++        "NumberFieldStep"
++    ],
++    "@mkbabb/glass-ui/pager-dots": [
++        "DEFAULT_DOT_PX",
++        "DEFAULT_MAX_STRETCH",
++        "DEFAULT_PITCH_PX",
++        "PagerDots",
++        "elongationCeil"
++    ],
++    "@mkbabb/glass-ui/popover": [
++        "Popover",
++        "PopoverContent",
++        "PopoverTrigger"
++    ],
++    "@mkbabb/glass-ui/progress": [
++        "Progress"
++    ],
++    "@mkbabb/glass-ui/radio-group": [
++        "RadioGroup",
++        "RadioGroupItem"
++    ],
++    "@mkbabb/glass-ui/scroll-progress-rim": [
++        "ScrollProgressRim"
++    ],
++    "@mkbabb/glass-ui/select": [
++        "Select",
++        "SelectContent",
++        "SelectGroup",
++        "SelectItem",
++        "SelectLabel",
++        "SelectScrollButton",
++        "SelectSeparator",
++        "SelectTrigger",
++        "SelectValue"
++    ],
++    "@mkbabb/glass-ui/separator": [
++        "Separator"
++    ],
++    "@mkbabb/glass-ui/sheet": [
++        "SheetContent",
++        "nearestRung",
++        "projectRest",
++        "resolveRelease",
++        "scrimDetentOpacity",
++        "scrimOpacity",
++        "settleHorizon",
++        "sheetSlideTransform",
++        "springOmega",
++        "throwDistance",
++        "useSheetDetents"
++    ],
++    "@mkbabb/glass-ui/skeleton": [
++        "Skeleton"
++    ],
++    "@mkbabb/glass-ui/slider": [
++        "Slider"
++    ],
++    "@mkbabb/glass-ui/sortable-list": [
++        "SortableHandle",
++        "SortableItem",
++        "SortableList"
++    ],
++    "@mkbabb/glass-ui/status-dot": [
++        "STATUS_DOT_STATES",
++        "StatusDot"
++    ],
++    "@mkbabb/glass-ui/surface": [
++        "Surface"
++    ],
++    "@mkbabb/glass-ui/switch": [
++        "Switch"
++    ],
++    "@mkbabb/glass-ui/tabs": [
++        "SegmentedTabs"
++    ],
++    "@mkbabb/glass-ui/text-mark": [
++        "TextMark"
++    ],
++    "@mkbabb/glass-ui/textarea": [
++        "Textarea"
++    ],
++    "@mkbabb/glass-ui/timeline": [
++        "HUE_OFFSET",
++        "HUE_STOPS",
++        "HUE_STRIDE",
++        "Timeline",
++        "accentFor"
++    ],
++    "@mkbabb/glass-ui/toast": [
++        "Toast",
++        "ToastAction",
++        "ToastClose",
++        "ToastDescription",
++        "ToastTitle",
++        "Toaster",
++        "toast",
++        "useToast"
++    ],
++    "@mkbabb/glass-ui/toggle-group": [
++        "ToggleGroup",
++        "ToggleGroupItem"
++    ],
++    "@mkbabb/glass-ui/tooltip": [
++        "Tooltip",
++        "TooltipContent",
++        "TooltipProvider",
++        "TooltipTrigger"
++    ],
++    "@mkbabb/glass-ui/typewriter": [
++        "DEFAULTS",
++        "DEFAULT_TYPO_CONFIG",
++        "PAUSE_PATTERNS",
++        "QWERTY_MAP",
++        "TypewriterText",
++        "backspaceDelay",
++        "calculateKeyDelay",
++        "createCancellationToken",
++        "createTypoContext",
++        "getAdjacentKeys",
++        "getPauseDelay",
++        "nextTypoAction",
++        "pickNgramSize",
++        "pickTypoChar",
++        "randomInRange",
++        "sleep",
++        "stochasticDelay",
++        "useTypewriter"
++    ]
++}
+diff --git a/scripts/gate-register.mjs b/scripts/gate-register.mjs
+index be05f66..7433dc7 100644
+--- a/scripts/gate-register.mjs
++++ b/scripts/gate-register.mjs
+@@ -53,14 +53,14 @@
+ // C20. Suppression in neither direction; an allowlist only suppresses one way.
+ //
+ // ON `unbound`. [2026-08-08 · BK #65 — the figures are re-measured at the binding cut;
+-// the prose stands, ~~51~~ **45** of 60 doc seats carry no executable of that name
++// the prose stands, ~~51~~ ~~45~~ **46** of 60 doc seats carry no executable of that name
+ // (13 bound + 2 arm-only + 45 = 60), and #65's five cursor-named binds are what moved it
+ // from 50.] That is a REPORTED FIGURE, not a failure: driving it to zero would mean
+ // minting gate names into code, which is precisely the gates-abrogation mandate's
+ // forbidden class. #65 RULED the strike-or-name question by MEASUREMENT rather than
+ // argument: `nameIsLive` over `git ls-files tests scripts` finds a live-name executable
+ // for 19 of the 50 that were unbound at HEAD, of which one (`AURORA`, a one-word seat
+-// name matching `scripts/profile-bundle.mjs`) is a demonstrated false positive. Five were
++// name a script's prose matched) is a demonstrated false positive. Five were
+ // bound here on a cursor route; the rest await a per-seat live-title read, and NONE is
+ // bound on the scan alone.
+ // What this script DOES fail on is a binding that was CLAIMED and is not there — a seat
+diff --git a/scripts/payload.mjs b/scripts/payload.mjs
+new file mode 100644
+index 0000000..436fea8
+--- /dev/null
++++ b/scripts/payload.mjs
+@@ -0,0 +1,171 @@
++// What a site loads, by the entry it imports, and the one gate on it.
++//
++//   npm run payload                      every entry against its bound; exits 1 past one
++//   node scripts/payload.mjs --print     the same table, exits 0
++//   node scripts/payload.mjs --bounds    scripts/data/payload.json as this build would set it
++//
++// It builds nothing: it reads `dist/`. A script entry's reading is its file, every chunk
++// it imports statically and every sheet those import; a stylesheet's is the sheet with
++// each `@import` resolved, each file once. Both are gzip bytes. A chunk behind `import()`
++// loads later or never, so it is printed beside the entry and not gated.
++//
++// `scripts/data/payload.json` holds one bound for each entry of the package's `exports`:
++// the reading when it was set, a tenth more, up to the next 256 B. An entry under its
++// bound needs no edit, so a release moves none. A reading past its bound, or so far under
++// it that the bound says nothing, fails until the file is edited by hand, in a commit
++// that gives both figures and what the bytes are.
++import { existsSync, readFileSync, realpathSync } from "node:fs";
++import { dirname, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import { gzipSync } from "node:zlib";
++
++export const HEADROOM = 1.1;
++/** A bound says nothing when the reading is under three quarters of it and 1 KiB below. */
++export const LOOSE = 0.75;
++const STEP = 256;
++
++const STATIC_IMPORT = /(?:^|[;}\s])(?:import|export)\s*(?:[^"'`;()]*?\s*from\s*)?["']([^"']+)["']/g;
++const DYNAMIC_IMPORT = /\bimport\(\s*["'`]([^"'`]+)["'`]\s*\)/g;
++const CSS_IMPORT = /@import\s+(?:url\(\s*)?["']([^"']+)["']\s*\)?[^;]*;/g;
++/** The three value.js entries the build keeps external; any other would be inlined. */
++const VALUE_ENTRIES = ["color", "css", "easing"].map((name) => `@mkbabb/value.js/${name}`);
++
++const gzip = (text) => (text ? gzipSync(text, { level: 9 }).length : 0);
++const packageOf = (id) => id.split("/").slice(0, id.startsWith("@") ? 2 : 1).join("/");
++
++/** One sheet with every `@import` resolved in place, each file once. */
++function sheetText(file, seen, problems) {
++    if (seen.has(file)) return "";
++    seen.add(file);
++    return readFileSync(file, "utf8").replace(CSS_IMPORT, (whole, ref) => {
++        if (/^(?:https?:)?\/\//.test(ref)) return whole;
++        const target = resolve(dirname(file), ref);
++        if (existsSync(target)) return sheetText(target, seen, problems);
++        problems.push(`${file}: @import "${ref}" does not resolve`);
++        return whole;
++    });
++}
++
++/** The static closure of one script entry: its text, its sheets, its packages, its lazy chunks. */
++function scriptClosure(entry, problems) {
++    const seen = new Set();
++    const sheets = new Set();
++    const packages = new Set();
++    const lazy = new Set();
++    let text = "";
++    const visit = (file) => {
++        if (seen.has(file)) return;
++        seen.add(file);
++        const source = readFileSync(file, "utf8");
++        text += source;
++        for (const [, id] of source.matchAll(DYNAMIC_IMPORT)) {
++            if (id.startsWith(".")) lazy.add(resolve(dirname(file), id));
++        }
++        for (const [, id] of source.matchAll(STATIC_IMPORT)) {
++            if (!id.startsWith(".")) {
++                packages.add(id);
++                continue;
++            }
++            const target = resolve(dirname(file), id);
++            if (!existsSync(target)) problems.push(`${file}: import "${id}" does not resolve`);
++            else if (target.endsWith(".css")) sheets.add(target);
++            else visit(target);
++        }
++    };
++    visit(entry);
++    for (const file of seen) lazy.delete(file);
++    return { text, sheets, packages, lazy, files: seen.size };
++}
++
++/** Every entry a site can import, read off one built package folder. */
++export function readPayload(root) {
++    const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
++    const problems = [];
++    const entries = {};
++    const declared = new Set([
++        ...Object.keys(pkg.dependencies ?? {}),
++        ...Object.keys(pkg.peerDependencies ?? {}),
++    ]);
++    for (const [subpath, value] of Object.entries(pkg.exports ?? {})) {
++        if (subpath.includes("*")) continue;
++        const name = `${pkg.name}${subpath.slice(1)}`;
++        const target = typeof value === "string" ? value : (value.import ?? value.default ?? value.style);
++        const file = resolve(root, target);
++        if (!existsSync(file)) {
++            problems.push(`${name}: ${target} is not built`);
++            continue;
++        }
++        if (file.endsWith(".css")) {
++            const seen = new Set();
++            const css = gzip(sheetText(file, seen, problems));
++            entries[name] = { gzip: css, script: 0, sheet: css, files: seen.size, lazy: 0 };
++            continue;
++        }
++        const closure = scriptClosure(file, problems);
++        const seen = new Set();
++        const sheet = gzip([...closure.sheets].map((path) => sheetText(path, seen, problems)).join("\n"));
++        const script = gzip(closure.text);
++        const lazy = [...closure.lazy].filter(existsSync);
++        entries[name] = {
++            gzip: script + sheet,
++            script,
++            sheet,
++            files: closure.files + seen.size,
++            lazy: gzip(lazy.map((path) => readFileSync(path, "utf8")).join("\n")),
++        };
++        for (const id of closure.packages) {
++            const owner = packageOf(id);
++            if (!declared.has(owner)) problems.push(`${name} reaches ${id}, which package.json does not declare`);
++            if (owner === "@mkbabb/value.js" && !VALUE_ENTRIES.includes(id)) {
++                problems.push(`${name} reaches ${id}; glass reads value.js by ${VALUE_ENTRIES.join(", ")}`);
++            }
++        }
++        if (/\bcreateLucideIcon\s*=/.test(closure.text)) {
++            problems.push(`${name} carries @lucide/vue's own code; the peer must stay external`);
++        }
++    }
++    return { entries, problems: [...new Set(problems)] };
++}
++
++export const boundFor = (reading) => Math.ceil((reading * HEADROOM) / STEP) * STEP;
++
++/** One line for each entry past its bound, far under it, or on one side only. */
++export function judge(entries, bounds) {
++    const failures = [];
++    for (const [name, { gzip: reading }] of Object.entries(entries)) {
++        const bound = bounds[name];
++        if (bound === undefined) failures.push(`${name} has no bound; this build would set ${boundFor(reading)}`);
++        else if (reading > bound) failures.push(`${name} is ${reading} B, ${reading - bound} B past its bound of ${bound}`);
++        else if (reading < bound * LOOSE && bound - reading > 1024) {
++            failures.push(`${name} is ${reading} B, under three quarters of its bound of ${bound}; set it to ${boundFor(reading)}`);
++        }
++    }
++    for (const name of Object.keys(bounds)) {
++        if (!(name in entries)) failures.push(`${name} has a bound and no entry`);
++    }
++    return failures;
++}
++
++function main(argv) {
++    const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++    const { entries, problems } = readPayload(root);
++    if (argv.includes("--bounds")) {
++        const bounds = Object.fromEntries(Object.entries(entries).map(([name, { gzip: b }]) => [name, boundFor(b)]));
++        console.log(JSON.stringify(bounds, null, 4));
++        return problems.length ? 1 : 0;
++    }
++    const bounds = JSON.parse(readFileSync(resolve(root, "scripts/data/payload.json"), "utf8"));
++    const wide = Math.max(...Object.keys(entries).map((name) => name.length));
++    console.log(`${"entry".padEnd(wide)}  ${["gzip", "bound", "script", "sheet", "files", "lazy"].map((h) => h.padStart(7)).join(" ")}`);
++    for (const [name, e] of Object.entries(entries).sort((a, b) => b[1].gzip - a[1].gzip)) {
++        console.log(`${name.padEnd(wide)}  ${[e.gzip, bounds[name] ?? "none", e.script, e.sheet, e.files, e.lazy].map((v) => String(v).padStart(7)).join(" ")}`);
++    }
++    const failures = [...problems.map((line) => line.replaceAll(`${root}/`, "")), ...judge(entries, bounds)];
++    for (const line of failures) console.error(`payload: ${line}`);
++    if (!failures.length) console.log(`payload: ${Object.keys(entries).length} entries inside their bounds`);
++    return failures.length && !argv.includes("--print") ? 1 : 0;
++}
++
++if (process.argv[1] && fileURLToPath(import.meta.url) === realpathSync(process.argv[1])) {
++    process.exitCode = main(process.argv.slice(2));
++}
+diff --git a/scripts/profile-bundle.mjs b/scripts/profile-bundle.mjs
+deleted file mode 100644
+index 79aa000..0000000
+--- a/scripts/profile-bundle.mjs
++++ /dev/null
+@@ -1,939 +0,0 @@
+-import { execFileSync } from "node:child_process";
+-import {
+-    existsSync,
+-    mkdirSync,
+-    readFileSync,
+-    readdirSync,
+-    statSync,
+-    writeFileSync,
+-} from "node:fs";
+-import { gzipSync } from "node:zlib";
+-import { dirname, extname, join, resolve } from "node:path";
+-import { fileURLToPath } from "node:url";
+-
+-const root = process.env.GLASS_UI_PROFILE_ROOT
+-    ? resolve(process.env.GLASS_UI_PROFILE_ROOT)
+-    : resolve(dirname(fileURLToPath(import.meta.url)), "..");
+-const profileCacheDir = resolve(root, ".cache/profiles");
+-const isProfileSnapshot = process.env.GLASS_UI_PROFILE_SNAPSHOT === "1";
+-
+-function profileArtifactPath(envVar, cacheName) {
+-    const override = envVar ? process.env[envVar] : undefined;
+-    return override
+-        ? resolve(root, override)
+-        : resolve(profileCacheDir, `${cacheName}.json`);
+-}
+-
+-function profileStamp() {
+-    return isProfileSnapshot ? new Date().toISOString() : undefined;
+-}
+-
+-function writeProfileArtifact(path, data, { volatile = [] } = {}) {
+-    const omitted = new Set(["generatedAt", ...volatile]);
+-    const payload = isProfileSnapshot
+-        ? data
+-        : Object.fromEntries(Object.entries(data).filter(([key]) => !omitted.has(key)));
+-    mkdirSync(dirname(path), { recursive: true });
+-    writeFileSync(path, `${JSON.stringify(payload, null, 2)}\n`);
+-}
+-// Pure-output artefact (AS.W2 inv-θ): the per-run profile JSON routes to the
+-// byte-stable `.cache/profiles/W4-bundle-profile.json` by default; the existing
+-// GLASS_UI_BUNDLE_ARTIFACT env still overrides to a committed snapshot path.
+-// The run timestamp + timing fields (buildDurationMs/durationMs) are volatile —
+-// dropped from the cache artefact so a run leaves git status clean; only the
+-// gzip/raw byte measurements (the budget gate's POINT) persist, and those move
+-// only when the bundle actually changes.
+-const artifactPath = profileArtifactPath(
+-    "GLASS_UI_BUNDLE_ARTIFACT",
+-    "W4-bundle-profile",
+-);
+-// The companion markdown table is likewise pure output — route it beside the
+-// JSON in the cache by default (its own env override for a deliberate snapshot),
+-// so neither artefact re-dirties the committed K/audit tree per run.
+-const subpathMarkdownPath = resolve(
+-    process.env.GLASS_UI_SUBPATH_TABLE ??
+-        resolve(dirname(artifactPath), "W4-subpath-sizes.md"),
+-);
+-// D5 drift baseline — a COMMITTED, reviewed reference distinct from the
+-// ephemeral per-run profile (`artifactPath`). The gate READS this file; only
+-// a deliberate `--rebaseline` flag (or a `GLASS_UI_BUNDLE_BASELINE` override)
+-// WRITES it. Splitting read-baseline from write-profile is what makes drift a
+-// real measurement against the last reviewed point — the prior code read and
+-// wrote the same `artifactPath`, so every run gated against numbers it had
+-// just written (self-erasing baseline, drift structurally ~0%).
+-const baselinePath = resolve(
+-    process.env.GLASS_UI_BUNDLE_BASELINE ??
+-        resolve(root, "docs/tranches/AP/W4-bundle-profile.baseline.json"),
+-);
+-const startedAt = Date.now();
+-
+-// Bundle budget — enforced via `npm run profile:bundle -- --enforce`.
+-// `npm run profile:bundle` keeps its measurement-only contract and prints the
+-// same report without exiting non-zero on FAIL.
+-//
+-// The JS key gates the root barrel `dist/glass-ui.js`; the CSS key gates the
+-// fully-resolved `dist/styles/index.css` consumer draw (the cascade @imports
+-// inlined — see combinedStylesDraw below), which is the real artifact a
+-// consumer's bundler resolves through `@import "@mkbabb/glass-ui/styles"`.
+-//
+-// CSS ceiling — re-based ONCE at AO.W4 (D4) against the measured
+-// post-consolidation resolved draw of dist/styles/index.css (gzip 74928 /
+-// raw 308645) plus ~10% tranche-close headroom (74928 × 1.10 ≈ 82421 →
+-// 82500). This retires the SFC-only 8650 ceiling that gated the wrong (tiny)
+-// dist/glass-ui.css fragment, and the N.W0→P.W0→P.W3→Q.W4 bump-at-every-close
+-// cadence that chased it: the gate now measures the real consumer artifact, so
+-// the ceiling is set against reality, not bumped per tranche.
+-//
+-// CSS ceiling re-based AGAIN at AQ.W7 (the sanctioned AQ-close rebase). The AQ
+-// tranche legitimately grew the CSS substrate against the platform-native
+-// modern-web swaps — W2 (color-scheme/light-dark mirror collapse/color-mix
+-// alpha), W3 (:has() selectors/.deferred-section/tokenized scrollbars), W4
+-// (form vocabulary), W5 (scroll-driven animations/@starting-style top-layer/
+-// View-Transitions grammar). Measured AQ-final resolved draw of
+-// dist/styles/index.css: gzip 87928 / raw 349789. Re-based at × 1.10 close
+-// headroom (87928 × 1.10 ≈ 96721 → 96800; 349789 × 1.10 ≈ 384768 → 385000),
+-// per the same set-against-reality methodology AO.W4 used — re-based ONCE at
+-// close, not bumped per wave.
+-// CSS ceiling re-based at AS.W5 (P9 — the build-independent component-utility
+-// ship). P9 emits glass-ui's own component-utility rules (rounded-panel,
+-// text-muted-foreground, h-full, the CVA variants, …) into the published
+-// dist/styles bundle so a consumer paints correctly with no `@source` glob (the
+-// constellation-wide silent-styling repair). components.css adds raw ≈ 57 KB /
+-// gzip ≈ 9 KB to the resolved draw → measured dist/styles/index.css gzip 97749 /
+-// raw 412097. Re-based with modest headroom (gzip 100000, raw 420000) — this is
+-// a ONE-TIME structural correctness addition, not per-wave creep.
+-// CSS ceiling re-based at AT.W6-dock-c (the dock VT/FLIP timing-parity slice).
+-// Minting `--dock-resize-spring` (the single source curve both engine paths of
+-// the dock layer-swap morph now consume) + its lean rationale in the three CSS
+-// rungs (tokens/dock/view-transition) lifts the measured resolved draw of
+-// dist/styles/index.css to gzip 99958 / raw 419727 — within the AS.W5 ceiling
+-// but with knife's-edge headroom (42 gzip bytes), too tight to survive a zlib
+-// drift across runners. Re-based against the measured reality with the same
+-// modest ~3% close headroom the prior re-bases used (gzip 99958 → 103000;
+-// raw 419727 → 432000) — a one-time conscious lift for a real feature landing,
+-// not per-wave creep.
+-//
+-// AU.W8/W8b landing (the dock-motion overhaul): the 50-stop --spring-dock
+-// linear() token + the W8b native arms (@supports interpolate-size width
+-// morph; @starting-style + allow-discrete discrete-transition arm) + the
+-// dock-controls.css carve preamble + the transition-control/transition-collapse
+-// @utility recipes lift the measured draw to raw 441623 / gzip 106614.
+-// Re-based with the SAME ~3% close headroom (raw 441623 → 455000; gzip
+-// 106614 → 110000) — the second one-time conscious lift, for the dock-motion
+-// feature landing (the 3.3.0 headline), not per-wave creep. The dock.js
+-// drift re-baseline (+SpringProgress LIGHT driver) rides the same commit.
+-//
+-// AV.W15/W16 landing (the iOS-26 Liquid Glass token surface + the modern-v4
+-// idiom cohesion): the W15 token evolution (--glass-edge-light rim, the moving
+-// specular @property regs + glass-specular-track.css rung, the oklch ramp
+-// light-dark() pairs) + the W16 container-query rules (dock/chassis/typography
+-// @container contexts) lift the measured draw to raw 459897 / gzip 114456.
+-// Re-based with the SAME ~3% close headroom (raw 459897 → 474000; gzip
+-// 114456 → 118000) — the third one-time conscious lift, for the iOS-26 +
+-// idiom feature landing, not per-wave creep.
+-//
+-// AW re-base (the 3.5.0 cut): the dock clip-reveal aperture grammar, the
+-// GlassPanel five-rung per-tier CSS and the
+-// at-rest affordance pass lift the measured draw to gzip ~118315 / raw ~472108
+-// (the raw is still under, the gzip tipped 0.3% over). Lifted to gzip 124000 /
+-// raw 486000 — the FOURTH one-time conscious lift, sized to carry the rest of
+-// the AW band CSS (glass-atoms material/card, the big-dock card-radius grammar,
+-// band-G) so this is not re-based per sub-cut. The lib's material identity
+-// evolving with the AW feature landing, not per-wave creep.
+-// AW re-base (the 3.6.0 cut): the dock W3 big-dock card/grid grammar + the
+-// unified .glass-material mixin + the four Baseline-2025 SOTA folds
+-// (glass-refract/specular-track) lift the draw to gzip ~124.9k / raw ~495.9k.
+-// Lifted to gzip 130000 / raw 504000 — the FIFTH conscious lift, sized to carry
+-// the rest of the AW band CSS (glass-atoms W24-W26, band-G), not per-wave creep.
+-// AW re-base (the 3.7.0 cut — batch-1 integration): glass-atoms W25/W26
+-// (primitive press-spring + form-radius + switch/checkbox glass + overlay glass
+-// band + semantic tones) + band-G W28 (demo dock-nav SidebarDock/BottomDock +
+-// dock-nav.css) + W31 (the press-token fold) lift the raw to ~504.8k (gzip
+-// 126.7k stays well under). Lifted to gzip 134000 / raw 516000 — the SIXTH
+-// conscious lift, sized to carry the remaining band-G (W29/W30 restyles, W32)
+-// + W33 close, not per-wave creep.
+-//
+-// AW.W4.0 governor preamble (the load-bearing budget fix): aurora ships as
+-// `dist/aurora.js` — the `/aurora` subpath chunk, NOT root-barrel cherry-picked —
+-// so its shader growth NEVER entered the BUDGETS walk and every prior "stays inside
+-// enforced bundle profile for shader payload was a no-op. This entry closes that hole: the
+-// aurora-chunk ceiling is the genuine cost gate the W4 painterly folds (structure
+-// tensor + impasto height→normal→relight + the vangogh medium + the oil-pastel
+-// rework) and the W7 WGSL+compute twins answer to. HEAD is raw ≈60.9k / gzip
+-// ≈20.3k; the ceiling is a ONE-TIME conscious lift sized to carry the whole AW
+-// aurora band (the painterly GLSL growth + the bundled WGSL aurora/painterly/wake
+-// twins), NOT open-ended per-wave creep. An overrun HALTS the wave and triggers the
+-// W4 §3a field-bake-hoist triumvirate (a structural transposition, not a tap-count
+-// tweak). This bounds emitted chunk size; runtime behavior is inspected in the
+-// native product surface rather than a second browser-driver workflow.
+-// AX re-base (the 3.8.0 cut): the dock content-driven wrap recipe + card-tier
+-// shadow/radius morph (W04), the van-Gogh/oil-pastel medium ground + profile fields
+-// (W13), the /deck-progress rail + carousel dot rail (W23/W24), and the font-register
+-// reconciliation (W22) lift the measured /styles draw to gzip ~134.6k / raw ~526.9k.
+-// Lifted to gzip 140000 / raw 548000 — the SEVENTH conscious lift, sized to carry the
+-// AX convergence CSS (the dock showcase section, the idiomatic configurator restyle,
+-// the uniform dropdown type-scale) net of the convergence trims (blob-page
+-// consolidation, chassis retire), NOT per-wave creep.
+-// AY re-base (the 3.10.0 cut, W-CLOSE1): the AY aurora band — the painterly rebuild
+-// (W-AUR-PAINTERLY), the van-Gogh rebuild (W-AUR-VANGOGH-REBUILD), the aurora-config
+-// + studio chrome (W-AUR-CONFIG/W-AUR-STUDIO), and the T5 medium fold — grows the
+-// shader+chrome draw of `dist/aurora.js` to gzip ≈38.6k (raw ≈114.5k, well under its
+-// 130k cap). The prior AX-era 38000 gzip ceiling is 599 bytes short. Lifted to gzip
+-// 40000 — the EIGHTH conscious lift, sized to carry the AY aurora band with a thin
+-// headroom, NOT open-ended per-wave creep (an overrun still HALTS per the W4 §3a
+-// field-bake-hoist triumvirate). The raw 130000 stays (88% utilized). The /styles +
+-// glass-ui.js caps are UNCHANGED — the AY squircle/glass-level deltas land inside them.
+-// BB.W-PAYLOAD-DEFER (W2) — the four WebGL entry chunks each carry a recorded gzip
+-// ceiling so a renderer ballooning (a shader payload growth) OR a renderer landing
+-// on the root path (glass-ui.js climbing past its cap — the W1 lock catches the
+-// EDGE, the budget catches the BYTE) REDS. The aurora ceiling pre-existed (the
+-// AW.W4.0 governor preamble above); goo-blob / constellation / fourier-field are
+-// added here, sized at the HEAD measure + ~10% tranche-close headroom (the same
+-// convention the aurora/CSS rebases use):
+-//   goo-blob       gzip 20_769 → 22_900   raw 56_940 → 62_700
+-//   constellation  gzip  6_043 →  6_700   raw 17_281 → 19_000
+-//   fourier-field  gzip  2_856 →  3_200   raw  7_690 →  8_500
+-// An overrun is a real payload regression — it HALTS the budget gate (the same
+-// fail-closed shape the aurora ceiling has), not a silent re-base.
+-// BB re-base (the 4.1.0 cut): the BB aurora band — the structure-tensor field
+-// (aurora-tensor-field), the impasto height→normal→relight, the van-Gogh +
+-// oil-pastel mediums (aurora-vangogh-preset / aurora-oilpastel-medium), the
+-// stroke-composite, and the software-raster luminance-faithful fallback ground
+-// (aurora-swraster) — grows the shader+chrome draw of `dist/aurora.js` to gzip
+-// ≈40.4k (raw ≈120.0k, 92% of its 130k cap). The AY-era 40000 gzip ceiling is
+-// 351 bytes short. Lifted to gzip 42000 — the NINTH conscious lift, sized to
+-// carry the BB aurora band with a thin headroom, NOT open-ended per-wave creep
+-// (an overrun still HALTS per the W4 §3a field-bake-hoist triumvirate). The raw
+-// 130000 stays (92% utilized). A future Batch-V WebGPU aurora migration /
+-// kuwahara medium that re-grows the chunk bumps this again at its own landing.
+-// BB.W-GOOBLOB-WGPU re-base: the goo-blob WGSL primary (metaball.wgsl.ts, the WebGPU-first
+-// SDF metaball, ~483 lines) ships in dist/goo-blob.js beside the WebGL2 metaball.frag fallback
+-// (the dual-backend cost the migration is, not bloat). Measured raw ~79.0k / gzip ~26.4k; lifted
+-// to raw 85_000 / gzip 28_000 (the aurora-WGSL-primary bump pattern; an overrun still HALTS).
+-// BC.W-VIZ-AURORA (T4) re-base — THE 10TH LIFT (the named successor the line above
+-// anticipated: "A future … kuwahara medium that re-grows the chunk bumps this again at its
+-// own landing"). The painterly mediums port to the WGSL primary (aurora-mediums.wgsl.ts: the
+-// sampleBase/structureTensorField/flowField/brokenColorJitter twins + the cheap peers
+-// pastel/watercolor/crayon + the KEYSTONE anisotropic-Kuwahara) so Safari 26 (WebGPU) paints
+-// the FULL painterly register, never a silent smooth degrade — the user's "NO FALLBACKS"
+-// mandate. Measured raw ~158.7k / gzip ~52.3k; lifted to raw 162_000 / gzip 54_000 (a thin
+-// headroom for the WGSL medium bodies, NOT open-ended creep; an overrun still HALTS).
+-// BG.W-AUR-METAL-FINISH re-base — THE 11TH LIFT. The two mutually-exclusive metal mediums
+-// (uMedium 8/9) DUAL-PORT: the GLSL bodies (metal-medium.glsl.ts, spliced into the
+-// aurora.frag mediums) + the WGSL twins (aurora-mediums.wgsl.ts) — a two-term anisotropic
+-// BRDF (streak × crest over the structure-tensor gradient-normal, cursor-synth raked, warm
+-// catch) + the gradient re-plumb. A frag-only metal would be invisible on the WGSL primary,
+-// so the dual-port is the correct cost, not bloat. Measured raw ~173.9k / gzip ~57.5k;
+-// lifted to raw 176_000 / gzip 58_500 (a thin headroom for the two metal bodies + the pack
+-// helpers, NOT open-ended creep; an overrun still HALTS).
+-// BG.W-AUR-IMAGE-SOURCE re-base — THE 12TH LIFT. The image-source axis dual-ports: the
+-// SEPARATE compiled image programs (aurora-image.frag.ts WebGL2 + aurora-image.wgsl.ts
+-// WebGPU — each a self-contained field foundation + the 24-tap zone blur, a construction-
+-// time permutation, NOT a runtime branch) + the shared texture-upload primitive + the image
+-// WGPU uniform bridge + the runtime/wgpuSetup image-pipeline wiring. A frag-only image would
+-// be invisible on the WGSL primary, so the dual-port is the correct cost. Measured raw
+-// ~197.8k / gzip ~62.7k; lifted to raw 208_000 / gzip 66_000 (a thin headroom for the two
+-// image programs + the upload/bridge leaves, NOT open-ended creep; an overrun still HALTS).
+-// BI.W-BUDGET-REBASELINE re-base — THE 13TH LIFT + the goo-blob→blob chunk-key rename.
+-// BI.W-BLOB-RENAME-LAND renamed the metaball subpath goo-blob→blob (clean break, no
+-// alias), so the emitted entry chunk is now `dist/blob.js`; the prior `dist/goo-blob.js`
+-// key points at a vanished chunk (MISSING → fail-closed). The key is re-pointed. The
+-// ceiling is LIFTED because the blob chunk carries the DUAL-BACKEND metaball capability
+-// (metaball.wgsl.ts the WebGPU-first WGSL primary + metaball.frag the WebGL2 fallback +
+-// the noise/palette WGSL + sdf-body/watercolor-edges/oklch GLSL chunks — 1622 shader
+-// lines) plus the BG blob-config/BLOB-SEAMS growth, all SINGLE-SOURCED in blob.js (the
+-// `smoothK`/metaball body appears in NO other chunk) with value.js + keyframes staying
+-// EXTERNAL peers (0 bundled) — a shipped capability, NOT a leak. Measured raw ~103_906 /
+-// gzip ~36_095; lifted to raw 115_000 / gzip 40_000 (the same ~10% close headroom the
+-// aurora/CSS rebases use; an overrun still HALTS per the W4 §3a field-bake-hoist
+-// triumvirate). INTERIM PIN — this ceiling + the D5 drift baseline are pinned against the
+-// B0-adjacent tree (post-blob-rename, PRE-B5-viz-deletion, PRE-B3-dock-drain). The B5
+-// D-VIZ deletions (concentric/dot-flow-field/dot-matrix chunk drops) + the B3 dock drains +
+-// the BLOB package.json `./blob` export completion (which re-classes blob.js shared→entry)
+-// land LATER, so the FINAL pin is a B10 re-run against the settled tree — see
+-// docs/tranches/BI/audit/W-BUDGET-REBASELINE-NOTE.md.
+-const BUDGETS = {
+-    "dist/glass-ui.js": { raw: 190_000, gzip: 33_700 },
+-    "dist/styles/index.css": { raw: 548_000, gzip: 140_000 },
+-    "dist/aurora.js": { raw: 208_000, gzip: 66_000 },
+-    "dist/blob.js": { raw: 115_000, gzip: 40_000 },
+-    // BC.W-VIZ-CONSTELLATION / W-VIZ-FOURIER re-base — the WebGPU-first re-home
+-    // (the per-viz Band-4 waves) moved both viz OFF Canvas2D onto createGpuSubstrate:
+-    // they now carry the WGSL compute/render primaries + the typed uniformBridgeWGPU
+-    // + the WebGL2/Canvas2D fallback (the dual-substrate cost — the same conscious
+-    // shader-growth lift aurora.js took for the kuwahara medium). constellation
+-    // gzip 6_700 → 13_500 (actual 12_527) raw 19_000 → 42_000; fourier-field gzip
+-    // 3_200 → 11_000 (actual 10_206) raw 8_500 → 33_500. A one-time conscious lift
+-    // sized to the WebGPU re-home, NOT per-wave creep.
+-    "dist/constellation.js": { raw: 42_000, gzip: 13_500 },
+-    // BD greenfield (P5 viz) re-base — the fourier-field RE-INVENT register (the warm/
+-    // no-teal field-consuming rebuild on the shared substrate) grew the chunk to raw
+-    // ~40_961 / gzip ~12_950. A one-time conscious lift to raw 45_000 / gzip 14_000
+-    // (thin headroom over the measured), NOT open-ended creep — an overrun still HALTS.
+-    // BI.W-FOURIER-RIBBON (B45) — the fullscreen per-pixel SDF retired for the ribbon
+-    // geometry pass on BOTH backends; the gzip cap lifts 14_000 → 14_200 for the ribbon
+-    // vertex machinery (actual 14_055 at the re-land; raw comfortably inside 45_000).
+-    "dist/fourier-field.js": { raw: 45_000, gzip: 14_200 },
+-};
+-
+-// AO.W2 (inv α) — the real consumer-draw CSS artifact.
+-// `@import "@mkbabb/glass-ui/styles"` resolves to dist/styles/index.css, which
+-// @imports the sibling cascade rungs (./tokens.css …). The SFC sheets ride their
+-// chunks since U/B7b X3 and are not in this draw. Resolve ALL of them and gzip the
+-// concatenation — that is glass-ui's published /styles draw. A byte added to
+-// any cascade rung moves this number (the cascade arm is INSIDE the gate).
+-function combinedStylesDraw(distRoot) {
+-    const stylesDir = resolve(distRoot, "styles");
+-    const indexPath = resolve(stylesDir, "index.css");
+-    if (!existsSync(indexPath)) return null;
+-    let css = readFileSync(indexPath, "utf-8");
+-    // One-level resolve: the ./*.css siblings resolve under stylesDir.
+-    css = css.replace(/@import\s+["']([^"']+\.css)["'];?/g, (m, ref) => {
+-        const target = resolve(stylesDir, ref);
+-        return existsSync(target) ? `\n${readFileSync(target, "utf-8")}\n` : m;
+-    });
+-    return { raw: Buffer.byteLength(css), gzip: gzipSync(css).length };
+-}
+-
+-// The source census accepts only Glass's three Value 4 capabilities. Rollup uses
+-// the same exact literals; unknown entries are reported, never externalized by prefix.
+-const VALUE_JS_CAPABILITIES = new Set([
+-    "@mkbabb/value.js/color",
+-    "@mkbabb/value.js/css",
+-    "@mkbabb/value.js/easing",
+-]);
+-const VALUE_JS_PACKAGE = "@mkbabb/value.js";
+-const IMPORT_SPECIFIER_RE =
+-    /(?:import|export)\s+[^"';]*?from\s*["']([^"']+)["']|import\(\s*["']([^"']+)["']\s*\)|import\s+["']([^"']+)["']/g;
+-
+-function evaluateValueCapabilities() {
+-    const accepted = Object.fromEntries(
+-        [...VALUE_JS_CAPABILITIES].map((specifier) => [specifier, 0]),
+-    );
+-    const rejected = [];
+-    const sourceRoot = resolve(root, "src");
+-    const sourceFiles = walk(sourceRoot).filter((file) =>
+-        /\.(?:[cm]?[jt]sx?|vue)$/.test(file),
+-    );
+-
+-    for (const file of sourceFiles) {
+-        const source = readFileSync(file, "utf8");
+-        for (const match of source.matchAll(IMPORT_SPECIFIER_RE)) {
+-            const specifier = match[1] ?? match[2] ?? match[3];
+-            if (!specifier) continue;
+-            if (VALUE_JS_CAPABILITIES.has(specifier)) {
+-                accepted[specifier]++;
+-                continue;
+-            }
+-            // The namespace check only rejects unknown Value entries. Acceptance and
+-            // Rollup externalization remain the three exact literals above.
+-            if (
+-                specifier === VALUE_JS_PACKAGE
+-                || specifier.startsWith(`${VALUE_JS_PACKAGE}/`)
+-            ) {
+-                rejected.push({
+-                    specifier,
+-                    file: file.slice(root.length + 1),
+-                });
+-            }
+-        }
+-    }
+-
+-    return {
+-        facts: { accepted, rejected, scannedFiles: sourceFiles.length },
+-        violations: rejected.map(
+-            ({ specifier, file }) =>
+-                `VALUE CAPABILITY: ${file} imports rejected ${specifier}`,
+-        ),
+-    };
+-}
+-
+-// The built root barrel must not contain eager color-math or renderer payload.
+-const CRIT_DIST_FLOOR_RE =
+-    /oklabToLinearSRGB|interpolateHue|rawOklchToOklab|colorUnit|useWebGLCanvas|useGlassRenderer|FBM_ROT|gl_FragColor/g;
+-
+-function evaluateCriticalPath(distRootDir) {
+-    const facts = {};
+-    const violations = [];
+-
+-    // The built root is the useful eager-payload truth. A source walker cannot
+-    // distinguish an intentional dynamic leaf from an eager edge, so it is not used.
+-    const distGlassUi = resolve(distRootDir, "glass-ui.js");
+-    if (existsSync(distGlassUi)) {
+-        const hits = (
+-            readFileSync(distGlassUi, "utf8").match(CRIT_DIST_FLOOR_RE) ?? []
+-        ).length;
+-        facts.distHits = hits;
+-        if (hits > 0)
+-            violations.push(
+-                `CRITICAL-PATH DIST: dist/glass-ui.js names a value.js-color-math / GL string ${hits}× (the built root barrel must be WebGL-free + value.js-color-free)`,
+-            );
+-    } else {
+-        facts.distHits = "(dist absent — run npm run build)";
+-        violations.push(
+-            "CRITICAL-PATH DIST: dist/glass-ui.js absent — build before profiling",
+-        );
+-    }
+-
+-    // Report whether Aurora's medium code remains in the entry or a lazy chunk.
+-    const distAurora = resolve(distRootDir, "aurora.js");
+-    if (existsSync(distAurora)) {
+-        const src = readFileSync(distAurora, "utf8");
+-        const eagerMedia = (
+-            src.match(/impasto|oil-pastel|vangogh|mediumVangogh|mediumOilPastel/g) ??
+-            []
+-        ).length;
+-        facts.auroraEagerMediumHits = eagerMedia;
+-        const lazyChunk = walk(distRootDir).some((f) =>
+-            /aurora-medium[-.].*\.js$/.test(f),
+-        );
+-        facts.auroraMediumLazyChunk = lazyChunk;
+-        facts.auroraMediumSplit = lazyChunk
+-            ? "split (lazy medium tail chunk present)"
+-            : "eager (compile-time spliced — GL-fence scope-reveal, named-successor split)";
+-    } else {
+-        facts.auroraEagerMediumHits = "(dist absent)";
+-        facts.auroraMediumSplit = "(dist absent)";
+-    }
+-
+-    // Optional declaration-build timings are supplied by the calling workflow.
+-    const dtsCold = process.env.GLASS_UI_DTS_ARM_MS;
+-    const dtsWarm = process.env.GLASS_UI_DTS_ARM_WARM_MS;
+-    facts.dtsArmMs = dtsCold ? Number(dtsCold) : null;
+-    facts.dtsArmWarmMs = dtsWarm ? Number(dtsWarm) : null;
+-
+-    return { facts, violations };
+-}
+-
+-const args = new Set(process.argv.slice(2));
+-const skipBuild =
+-    args.has("--skip-build") || process.env.GLASS_UI_BUDGET_SKIP_BUILD === "1";
+-const budgetMode =
+-    args.has("--enforce") || process.env.GLASS_UI_BUDGET_MODE === "1";
+-// The ONLY path that updates the committed D5 baseline. Without it the
+-// baseline is immutable across runs; with it, a human rebaselines + commits.
+-const rebaseline = args.has("--rebaseline");
+-
+-function walk(dir) {
+-    if (!existsSync(dir)) return [];
+-    return readdirSync(dir, { withFileTypes: true }).flatMap((entry) => {
+-        const full = join(dir, entry.name);
+-        if (entry.isDirectory()) return walk(full);
+-        if (entry.isFile()) return [full];
+-        return [];
+-    });
+-}
+-
+-function runBuild() {
+-    const started = Date.now();
+-    execFileSync("npm", ["run", "iter-build"], {
+-        cwd: root,
+-        stdio: "inherit",
+-        env: { ...process.env, npm_config_audit: "false", npm_config_fund: "false" },
+-    });
+-    return Date.now() - started;
+-}
+-
+-const buildDurationMs = skipBuild ? 0 : runBuild();
+-const distRoot = resolve(root, "dist");
+-const files = walk(distRoot)
+-    .map((file) => {
+-        const contents = readFileSync(file);
+-        return {
+-            file: file.slice(root.length + 1),
+-            ext: extname(file) || "(none)",
+-            bytes: statSync(file).size,
+-            gzipBytes: gzipSync(contents).length,
+-        };
+-    })
+-    .sort((a, b) => b.bytes - a.bytes);
+-
+-const totals = files.reduce(
+-    (acc, file) => {
+-        acc.bytes += file.bytes;
+-        acc.gzipBytes += file.gzipBytes;
+-        acc.byExt[file.ext] ??= { bytes: 0, gzipBytes: 0, files: 0 };
+-        acc.byExt[file.ext].bytes += file.bytes;
+-        acc.byExt[file.ext].gzipBytes += file.gzipBytes;
+-        acc.byExt[file.ext].files += 1;
+-        return acc;
+-    },
+-    { bytes: 0, gzipBytes: 0, byExt: {} },
+-);
+-
+-// Per-subpath gzipped-size disclosure (gap 14). Every `dist/<name>.js` chunk
+-// is classified as a published library ENTRY (a subpath the consumer imports
+-// — `aurora.js`, `dock.js`, the root `glass-ui.js`, …) or a SHARED leaf (a
+-// Rolldown-extracted hashed chunk like `DialogContent-Cr7pJCiA.js` that
+-// several entries reference). The entry set is read authoritatively from the
+-// `package.json` exports' `import` targets — not pattern-matched — so a
+-// hyphenated subpath name (`metric-badge`, `pager-dots`) is never
+-// mistaken for a content-hashed leaf. The split tells a consumer the cost of
+-// an import choice: the standalone weight of the subpath + whatever shared
+-// leaves it drags in. The data was already gzipped above (`:111`); this only
+-// surfaces it as a published table — additive + informational, it does NOT
+-// touch the glass-ui.js / glass-ui.css enforce gate.
+-const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
+-const entryFiles = new Set();
+-for (const cond of Object.values(pkg.exports ?? {})) {
+-    const target = cond && typeof cond === "object" ? cond.import : undefined;
+-    if (typeof target === "string" && target.endsWith(".js")) {
+-        entryFiles.add(target.replace(/^\.\//, ""));
+-    }
+-}
+-const distName = (f) => f.file.replace(/^dist\//, "");
+-const subpathEntries = files
+-    .filter((f) => f.ext === ".js" && f.file.startsWith("dist/"))
+-    .map((f) => ({
+-        name: distName(f),
+-        kind: entryFiles.has(f.file) ? "entry" : "shared",
+-        bytes: f.bytes,
+-        gzipBytes: f.gzipBytes,
+-    }))
+-    .sort((a, b) => b.gzipBytes - a.gzipBytes);
+-
+-const subpathTotals = subpathEntries.reduce(
+-    (acc, e) => {
+-        acc[e.kind].bytes += e.bytes;
+-        acc[e.kind].gzipBytes += e.gzipBytes;
+-        acc[e.kind].files += 1;
+-        return acc;
+-    },
+-    {
+-        entry: { bytes: 0, gzipBytes: 0, files: 0 },
+-        shared: { bytes: 0, gzipBytes: 0, files: 0 },
+-    },
+-);
+-
+-// Budget evaluation — independent of artefact emission. Emits a per-file
+-// PASS/FAIL line and a final summary. Exits non-zero only when --enforce
+-// (or GLASS_UI_BUDGET_MODE=1) is set, so `profile:bundle` keeps its
+-// measurement-only contract.
+-const budgetReport = [];
+-let anyBudgetExceeded = false;
+-
+-for (const [path, budget] of Object.entries(BUDGETS)) {
+-    // AO.W2 (inv α) — the CSS key gates the resolved `dist/styles/index.css`
+-    // draw (cascade @imports inlined), not any single on-disk file. The JS
+-    // entry keeps the per-file `files.find` path. A null (file absent — the
+-    // footgun left no dist) fails closed, the same shape as a MISSING entry.
+-    const measured =
+-        path === "dist/styles/index.css"
+-            ? combinedStylesDraw(distRoot)
+-            : files.find((f) => f.file === path);
+-    const entry = measured
+-        ? { bytes: measured.bytes ?? measured.raw, gzipBytes: measured.gzipBytes ?? measured.gzip }
+-        : null;
+-    if (!entry) {
+-        budgetReport.push({
+-            file: path,
+-            status: "MISSING",
+-            raw: null,
+-            gzip: null,
+-            budgetRaw: budget.raw,
+-            budgetGzip: budget.gzip,
+-        });
+-        anyBudgetExceeded = true;
+-        continue;
+-    }
+-    const rawOk = entry.bytes <= budget.raw;
+-    const gzipOk = entry.gzipBytes <= budget.gzip;
+-    const status = rawOk && gzipOk ? "PASS" : "FAIL";
+-    if (status === "FAIL") anyBudgetExceeded = true;
+-    budgetReport.push({
+-        file: path,
+-        status,
+-        raw: entry.bytes,
+-        gzip: entry.gzipBytes,
+-        budgetRaw: budget.raw,
+-        budgetGzip: budget.gzip,
+-        rawHeadroom: budget.raw - entry.bytes,
+-        gzipHeadroom: budget.gzip - entry.gzipBytes,
+-    });
+-}
+-
+-// D5 (AO.W4; baseline split AP.W4) — per-subpath drift enforcement. Promote
+-// the subpathEntries table from informational to ENFORCED via a drift-%
+-// threshold against the COMMITTED `baselinePath` reference — a reviewed git
+-// object distinct from the ephemeral `artifactPath` profile this run writes.
+-// The gate reads the baseline; only `--rebaseline` updates it (AP.W4 split,
+-// retiring the self-erasing read-and-write-the-same-path no-op). Drift-% (not
+-// absolute per-chunk caps) flags a *regression* — an entry that grew
+-// unexpectedly — while letting legitimate growth re-baseline via a deliberate
+-// `--rebaseline` commit: one reviewed reference, one gate, no constant-per-
+-// chunk maintenance.
+-//
+-// Scope:
+-//   - ENTRY chunks only (kind "entry"). Shared leaves are content-hashed and
+-//     their names rotate per build, so they are not stable enough to drift-gate.
+-//   - MIN_GATED_GZIP floor (1024 = 1 KiB): skip drift on sub-1-KiB re-export
+-//     shim entries (configurator/command/…) so the gate spends enforcement on
+-//     the chunks that move payload (aurora, dock, glass-ui root, typewriter,
+-//     search, timeline) and does not flap on 200-byte shim noise.
+-//   - DRIFT_CEIL = 0.10 (10%, matching the tranche-close headroom convention).
+-//     FAIL a chunk when drift > DRIFT_CEIL.
+-//   - A baseline entry absent from current dist is a MISSING FAIL (a published
+-//     subpath vanished). A current entry absent from baseline is reported but
+-//     NOT failed (a new subpath — re-baseline to adopt it).
+-const DRIFT_CEIL = 0.1;
+-const MIN_GATED_GZIP = 1024;
+-const subpathReport = [];
+-let baselineEntries = new Map();
+-if (existsSync(baselinePath)) {
+-    try {
+-        const baseline = JSON.parse(readFileSync(baselinePath, "utf8"));
+-        for (const e of baseline.subpathTable ?? []) {
+-            if (e.kind === "entry") baselineEntries.set(e.name, e);
+-        }
+-    } catch {
+-        // A malformed/absent baseline leaves baselineEntries empty — D5 simply
+-        // reports every current entry as NEW (un-failed) until a baseline is
+-        // committed. The first canonical run writes the baseline the next run
+-        // drifts against.
+-    }
+-}
+-const currentEntries = new Map(
+-    subpathEntries.filter((e) => e.kind === "entry").map((e) => [e.name, e]),
+-);
+-for (const [name, base] of baselineEntries) {
+-    const cur = currentEntries.get(name);
+-    if (!cur) {
+-        subpathReport.push({
+-            name,
+-            status: "MISSING",
+-            gzip: null,
+-            baselineGzip: base.gzipBytes,
+-            drift: null,
+-        });
+-        anyBudgetExceeded = true;
+-        continue;
+-    }
+-    if (base.gzipBytes < MIN_GATED_GZIP) {
+-        subpathReport.push({
+-            name,
+-            status: "SKIP",
+-            gzip: cur.gzipBytes,
+-            baselineGzip: base.gzipBytes,
+-            drift: (cur.gzipBytes - base.gzipBytes) / base.gzipBytes,
+-        });
+-        continue;
+-    }
+-    const drift = (cur.gzipBytes - base.gzipBytes) / base.gzipBytes;
+-    const status = drift > DRIFT_CEIL ? "FAIL" : "PASS";
+-    if (status === "FAIL") anyBudgetExceeded = true;
+-    subpathReport.push({
+-        name,
+-        status,
+-        gzip: cur.gzipBytes,
+-        baselineGzip: base.gzipBytes,
+-        drift,
+-    });
+-}
+-for (const [name, cur] of currentEntries) {
+-    if (baselineEntries.has(name)) continue;
+-    subpathReport.push({
+-        name,
+-        status: "NEW",
+-        gzip: cur.gzipBytes,
+-        baselineGzip: null,
+-        drift: null,
+-    });
+-}
+-
+-const valueCapabilities = evaluateValueCapabilities();
+-if (valueCapabilities.violations.length > 0) anyBudgetExceeded = true;
+-
+-// Evaluate only built eager payload plus the retained informational renderer/type
+-// facts. Dynamic source imports are deliberately not guessed to be eager.
+-const criticalPath = evaluateCriticalPath(distRoot);
+-if (criticalPath.violations.length > 0) anyBudgetExceeded = true;
+-
+-// ─────────────────────────────────────────────────────────────────────────────
+-// BH.B1-W1 — the BUILD-side externalization mirror.
+-//
+-// The source externalization invariant requires every JS runtime peer the src/
+-// graph imports is in `libraryExternal` (E1) and every entry there is a declared
+-// peer (E2), or `@mkbabb/fourier`, glass's one runtime dependency, external for the
+-// same reason. Its build-side mirror runs in enforced bundle profiling: an
+-// externalized peer must ship as an EXTERNAL `from "<peer>"` import in dist, NEVER
+-// inlined. The @lucide/vue icon peer (39 src imports) was MISSING from
+-// libraryExternal, so Vite BUNDLED it — the `createLucideIcon` factory + every icon
+-// body inlined into a `dist/createLucideIcon-*.js` shared chunk + the vendor chunk
+-// — and every consumer double-loaded lucide bytes the externalized build now
+-// imports from the peer. The drift gate alone is insufficient: a re-bundle is upward
+-// drift a SIMULTANEOUS shrink elsewhere could mask. This is the DISCRETE,
+-// hash-independent, build-output witness the external-payload note promises —
+-// durable across a D5 re-baseline. A bundled peer leaves a content fingerprint (the
+-// `createLucideIcon` factory token) ABSENT from dist when externalized (dist then
+-// carries only the named `import { Menu, X } from "@lucide/vue"` specifiers); the
+-// chunk-name signal (`createLucideIcon-<hash>.js`) is the minify-robust companion.
+-const BUNDLED_PEER_MARKERS = [
+-    {
+-        peer: "@lucide/vue",
+-        // The inlined @lucide/vue factory identifier (absent once externalized).
+-        marker: /createLucideIcon/,
+-        // The Vite-named shared chunk Vite emits for the inlined factory module.
+-        chunkName: /^createLucideIcon[-.]/,
+-    },
+-];
+-function evaluateExternalPayload(jsFiles) {
+-    const facts = { scannedJsChunks: jsFiles.length, bundledPeers: [] };
+-    const violations = [];
+-    const hitsByPeer = new Map(
+-        BUNDLED_PEER_MARKERS.map((m) => [m.peer, new Set()]),
+-    );
+-    for (const f of jsFiles) {
+-        const base = distName(f);
+-        let src = null;
+-        for (const { peer, marker, chunkName } of BUNDLED_PEER_MARKERS) {
+-            if (chunkName.test(base)) {
+-                hitsByPeer.get(peer).add(base);
+-                continue;
+-            }
+-            src ??= readFileSync(resolve(root, f.file), "utf8");
+-            if (marker.test(src)) hitsByPeer.get(peer).add(base);
+-        }
+-    }
+-    for (const { peer } of BUNDLED_PEER_MARKERS) {
+-        const chunks = [...hitsByPeer.get(peer)];
+-        if (chunks.length) {
+-            facts.bundledPeers.push({ peer, chunks });
+-            violations.push(
+-                `${peer} BUNDLED into dist (${chunks.join(", ")}) — add it to libraryExternal so the peer ships external, not inlined.`,
+-            );
+-        }
+-    }
+-    return { facts, violations };
+-}
+-// Self-test bite — proves the detector BITES every run (the born-RED witness: the
+-// real HEAD is GREEN since the @lucide/vue externalization already landed, so the
+-// bite is demonstrated against a synthetic bundled tree). A planted factory token
+-// MUST flag; the externalized named-import form MUST NOT. A contradiction is a
+-// broken detector ⇒ fail closed.
+-function externalPayloadSelfTest() {
+-    const planted = BUNDLED_PEER_MARKERS[0].marker.test(
+-        "const createLucideIcon=(n,node)=>defineComponent({});export{createLucideIcon};",
+-    );
+-    const externalized = BUNDLED_PEER_MARKERS[0].marker.test(
+-        'import{Menu as M,X}from"@lucide/vue";',
+-    );
+-    return planted === true && externalized === false;
+-}
+-const externalPayloadJs = files.filter(
+-    (f) => f.ext === ".js" && f.file.startsWith("dist/"),
+-);
+-const externalPayload = evaluateExternalPayload(externalPayloadJs);
+-if (externalPayload.violations.length > 0) anyBudgetExceeded = true;
+-const externalPayloadSelfTestOk = externalPayloadSelfTest();
+-if (!externalPayloadSelfTestOk) {
+-    anyBudgetExceeded = true;
+-    externalPayload.violations.push(
+-        "SELF-TEST: the bundled-peer detector failed its planted-marker bite (detector is broken).",
+-    );
+-}
+-
+-const profile = {
+-    generatedAt: profileStamp(),
+-    status: anyBudgetExceeded ? "fail" : "pass",
+-    command: budgetMode
+-        ? "npm run profile:bundle -- --enforce"
+-        : "npm run profile:bundle",
+-    buildDurationMs,
+-    durationMs: Date.now() - startedAt,
+-    budgets: BUDGETS,
+-    budgetReport,
+-    subpathReport,
+-    valueCapabilities,
+-    criticalPath: { facts: criticalPath.facts, violations: criticalPath.violations },
+-    externalPayload: {
+-        facts: externalPayload.facts,
+-        violations: externalPayload.violations,
+-        selfTestOk: externalPayloadSelfTestOk,
+-    },
+-    totals,
+-    subpathTotals,
+-    subpathTable: subpathEntries,
+-    files,
+-};
+-
+-// Ephemeral per-run profile — the informational artifact. NOT the baseline
+-// the next run reads (that is `baselinePath`, committed + `--rebaseline`-only).
+-// The profile writer drops `generatedAt` + volatile timing fields unless
+-// GLASS_UI_PROFILE_SNAPSHOT=1, so the default cache artefact is byte-stable and
+-// only the gzip/raw budget measurements move it. The gate's POINT — those raw
+-// + gzip byte counts — stays in the artefact.
+-writeProfileArtifact(artifactPath, profile, {
+-    volatile: ["buildDurationMs", "durationMs"],
+-});
+-
+-// `--rebaseline` — the ONLY path that moves the committed D5 reference. A
+-// reviewed git mutation: a human runs `npm run profile:bundle -- --rebaseline` once
+-// against a canonical `npm run build` dist, then commits the result. The
+-// baseline carries the same shape the read path parses (`subpathTable`); it
+-// keeps a real `generatedAt` (a deliberate, reviewed snapshot regardless of
+-// GLASS_UI_PROFILE_SNAPSHOT) for provenance.
+-if (rebaseline) {
+-    mkdirSync(dirname(baselinePath), { recursive: true });
+-    const baselineProfile = {
+-        ...profile,
+-        generatedAt: new Date().toISOString(),
+-    };
+-    writeFileSync(baselinePath, `${JSON.stringify(baselineProfile, null, 2)}\n`);
+-    console.log(`D5 baseline rebased: ${baselinePath}`);
+-}
+-
+-console.log(`Bundle profile written: ${artifactPath}`);
+-
+-// Per-subpath gzipped-size table — published as a markdown artefact (so a
+-// consumer can read it from the repo / a release asset) AND echoed to stdout.
+-// Sorted largest-gzip first. The `kind` column flags whether the chunk is a
+-// publishable subpath ENTRY or a SHARED leaf pulled in transitively.
+-const fmtKiB = (n) => `${(n / 1024).toFixed(1)} KiB`;
+-const mdRows = subpathEntries.map(
+-    (e) =>
+-        `| \`dist/${e.name}\` | ${e.kind} | ${e.bytes} (${fmtKiB(e.bytes)}) | ${e.gzipBytes} (${fmtKiB(e.gzipBytes)}) |`,
+-);
+-// The `Generated …` provenance line is volatile — included only under
+-// GLASS_UI_PROFILE_SNAPSHOT so the default cache markdown is byte-stable run-to-run (same
+-// inv-θ discipline the JSON artefact follows).
+-const generatedLine = isProfileSnapshot
+-    ? [`Generated ${profileStamp()} by \`scripts/profile-bundle.mjs\`.`]
+-    : ["Generated by `scripts/profile-bundle.mjs`."];
+-mkdirSync(dirname(subpathMarkdownPath), { recursive: true });
+-writeFileSync(
+-    subpathMarkdownPath,
+-    [
+-        "# Per-subpath gzipped-size table",
+-        "",
+-        ...generatedLine,
+-        "Every `dist/*.js` chunk, sorted largest-gzip first. `entry` = a",
+-        "publishable subpath a consumer imports; `shared` = a Rolldown-extracted",
+-        "leaf several entries reference. Informational — not gated.",
+-        "",
+-        "| Chunk | Kind | Raw | Gzip |",
+-        "|---|---|---|---|",
+-        ...mdRows,
+-        "",
+-        `**Entries** — ${subpathTotals.entry.files} files, ${subpathTotals.entry.bytes} raw / ${subpathTotals.entry.gzipBytes} gzip.`,
+-        `**Shared** — ${subpathTotals.shared.files} files, ${subpathTotals.shared.bytes} raw / ${subpathTotals.shared.gzipBytes} gzip.`,
+-        "",
+-    ].join("\n"),
+-);
+-console.log(`Per-subpath size table written: ${subpathMarkdownPath}`);
+-
+-console.log("");
+-console.log("Per-subpath gzipped-size table (largest gzip first):");
+-console.log(
+-    `  ${"chunk".padEnd(38)} ${"kind".padEnd(7)} ${"raw".padStart(10)} ${"gzip".padStart(10)}`,
+-);
+-for (const e of subpathEntries) {
+-    console.log(
+-        `  ${`dist/${e.name}`.padEnd(38)} ${e.kind.padEnd(7)} ${fmtKiB(e.bytes).padStart(10)} ${fmtKiB(e.gzipBytes).padStart(10)}`,
+-    );
+-}
+-console.log(
+-    `  ${"— entries".padEnd(38)} ${String(subpathTotals.entry.files).padEnd(7)} ${fmtKiB(subpathTotals.entry.bytes).padStart(10)} ${fmtKiB(subpathTotals.entry.gzipBytes).padStart(10)}`,
+-);
+-console.log(
+-    `  ${"— shared".padEnd(38)} ${String(subpathTotals.shared.files).padEnd(7)} ${fmtKiB(subpathTotals.shared.bytes).padStart(10)} ${fmtKiB(subpathTotals.shared.gzipBytes).padStart(10)}`,
+-);
+-
+-// Print budget report. Always emitted (including from profile:bundle), but
+-// only `--enforce` exits non-zero on FAIL. Format is
+-// rg-friendly so the CI log filter can pick it up without parsing JSON.
+-console.log("");
+-console.log("Bundle budget report:");
+-for (const row of budgetReport) {
+-    if (row.status === "MISSING") {
+-        console.log(`  [MISSING] ${row.file} — expected entry not in dist/`);
+-        continue;
+-    }
+-    const pct = (n, d) => `${((n / d) * 100).toFixed(1)}%`;
+-    console.log(
+-        `  [${row.status}] ${row.file} — raw ${row.raw} / ${row.budgetRaw} (${pct(row.raw, row.budgetRaw)}); gzip ${row.gzip} / ${row.budgetGzip} (${pct(row.gzip, row.budgetGzip)})`,
+-    );
+-}
+-
+-// Per-subpath drift report (D5). Same rg-friendly format as the budget report.
+-// SKIP rows (sub-1-KiB shim entries) and NEW rows (un-baselined subpaths) are
+-// informational; PASS/FAIL/MISSING are the gated verdicts.
+-console.log("");
+-console.log("Per-subpath drift report (entry chunks ≥ 1 KiB, drift vs baseline):");
+-const driftPct = (d) => `${d >= 0 ? "+" : ""}${(d * 100).toFixed(1)}%`;
+-for (const row of subpathReport) {
+-    if (row.status === "MISSING") {
+-        console.log(
+-            `  [MISSING] dist/${row.name} — gzip <absent> vs baseline ${row.baselineGzip}`,
+-        );
+-        continue;
+-    }
+-    if (row.status === "NEW") {
+-        console.log(
+-            `  [NEW] dist/${row.name} — gzip ${row.gzip} (no baseline — re-baseline to adopt)`,
+-        );
+-        continue;
+-    }
+-    if (row.status === "SKIP") {
+-        console.log(
+-            `  [SKIP] dist/${row.name} — gzip ${row.gzip} vs baseline ${row.baselineGzip} (below ${MIN_GATED_GZIP}-byte floor)`,
+-        );
+-        continue;
+-    }
+-    console.log(
+-        `  [${row.status}] dist/${row.name} — gzip ${row.gzip} vs baseline ${row.baselineGzip} (drift ${driftPct(row.drift)})`,
+-    );
+-}
+-
+-console.log("");
+-console.log("Value capability report:");
+-{
+-    const f = valueCapabilities.facts;
+-    for (const [specifier, count] of Object.entries(f.accepted)) {
+-        console.log(`  [ACCEPT] ${specifier}: ${count} source import${count === 1 ? "" : "s"}`);
+-    }
+-    console.log(
+-        `  [REJECT] removed/private Value entries: ${f.rejected.length === 0 ? "none ✓" : f.rejected.map(({ specifier, file }) => `${specifier} (${file})`).join("; ")}`,
+-    );
+-}
+-
+-// Built critical-path report. Same rg-friendly format.
+-console.log("");
+-console.log("Built critical-path-weight report:");
+-{
+-    const f = criticalPath.facts;
+-    console.log(`  [DIST]   dist/glass-ui.js heavy hits : ${f.distHits}`);
+-    console.log(
+-        `  [W3 AURORA] medium tail                  : ${f.auroraMediumSplit} (${f.auroraEagerMediumHits} eager hits)`,
+-    );
+-    console.log(
+-        `  [W4 DTS]    declaration arm cold / warm  : ${f.dtsArmMs ?? "(not supplied)"}ms / ${f.dtsArmWarmMs ?? "(not supplied)"}ms`,
+-    );
+-    if (criticalPath.violations.length) {
+-        console.log("\n  CRITICAL-PATH VIOLATIONS:");
+-        for (const v of criticalPath.violations) console.log(`    ✗ ${v}`);
+-    }
+-}
+-
+-// BH.B1-W1 — the build-side externalization report. Same rg-friendly format.
+-console.log("");
+-console.log("External-payload report (BH.B1-W1 — build-side mirror):");
+-{
+-    const f = externalPayload.facts;
+-    console.log(`  [E-BUILD] dist .js chunks scanned        : ${f.scannedJsChunks}`);
+-    console.log(
+-        `  [E-BUILD] bundled externalized peers     : ${f.bundledPeers.length === 0 ? "none ✓" : f.bundledPeers.map((b) => `${b.peer} (${b.chunks.join(",")})`).join("; ")}`,
+-    );
+-    console.log(
+-        `  [E-BUILD] self-test (planted-marker bite): ${externalPayloadSelfTestOk ? "ok ✓" : "FAILED ✗"}`,
+-    );
+-    if (externalPayload.violations.length) {
+-        console.log("\n  EXTERNAL-PAYLOAD VIOLATIONS:");
+-        for (const v of externalPayload.violations) console.log(`    ✗ ${v}`);
+-    }
+-}
+-
+-if (budgetMode && anyBudgetExceeded) {
+-    console.error("");
+-    console.error("Bundle budget exceeded — see report above.");
+-    process.exit(1);
+-}
+diff --git a/scripts/regen-spring-tokens.mjs b/scripts/regen-spring-tokens.mjs
+index f2df299..b3a6eef 100644
+--- a/scripts/regen-spring-tokens.mjs
++++ b/scripts/regen-spring-tokens.mjs
+@@ -24,7 +24,7 @@ import { fileURLToPath, pathToFileURL } from "node:url";
+ import { SPRING_PRESETS } from "../src/composables/motion/spring/springPresets.ts";
+ import { springBandSettleSeconds } from "../src/composables/motion/spring/springProjection.ts";
+ 
+-// Resolved from the module's own path as a STRING (the profile-bundle.mjs idiom):
++// Resolved from the module's own path as a STRING:
+ // `fileURLToPath` on a URL OBJECT reads the ambient `URL` constructor, which is the
+ // DOM one under the jsdom test environment — so the mirror gate could not import this
+ // module at all. The string form is runtime-invariant.
+diff --git a/scripts/release.sh b/scripts/release.sh
+index 2e9c7c2..55594a3 100755
+--- a/scripts/release.sh
++++ b/scripts/release.sh
+@@ -35,6 +35,7 @@ fi
+ # before it, as release.yml builds it before its test step.
+ npm run demo:dist:build
+ npm run prepublishOnly
++npm run payload
+ npm run verify:package
+ 
+ # The unit tests that need a real engine (cascade layers happy-dom drops). CI installs
+diff --git a/scripts/surface.mjs b/scripts/surface.mjs
+new file mode 100644
+index 0000000..d984751
+--- /dev/null
++++ b/scripts/surface.mjs
+@@ -0,0 +1,27 @@
++// The runtime names each built script entry exports, as JSON: the shape of
++// `scripts/data/surface.json`, which `tests/entry-surface.spec.ts` holds the build to.
++// A new or removed name is written there by hand, so it is read before it ships.
++//
++//   node scripts/surface.mjs    prints this build's names (`npm run build` first)
++import { readFileSync } from "node:fs";
++import { registerHooks } from "node:module";
++import { dirname, resolve } from "node:path";
++import { fileURLToPath, pathToFileURL } from "node:url";
++
++// A chunk imports its own sheet, which Node has no loader for.
++registerHooks({
++    load: (url, context, next) =>
++        new URL(url).pathname.endsWith(".css")
++            ? { format: "module", source: "", shortCircuit: true }
++            : next(url, context),
++});
++
++const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++const pkg = JSON.parse(readFileSync(resolve(root, "package.json"), "utf8"));
++const surface = {};
++for (const [subpath, value] of Object.entries(pkg.exports)) {
++    if (typeof value !== "object" || !value.import) continue;
++    const entry = await import(pathToFileURL(resolve(root, value.import)).href);
++    surface[`${pkg.name}${subpath.slice(1)}`] = Object.keys(entry).sort();
++}
++console.log(JSON.stringify(surface, null, 4));
+diff --git a/scripts/verify-export-types.mjs b/scripts/verify-export-types.mjs
+index ea50b3d..d462f1d 100644
+--- a/scripts/verify-export-types.mjs
++++ b/scripts/verify-export-types.mjs
+@@ -27,7 +27,6 @@ const require_ = createRequire(import.meta.url);
+ const root = resolve(fileURLToPath(new URL("..", import.meta.url)));
+ 
+ const declarationPattern = /\.d\.(?:ts|mts|cts)$/;
+-const canonicalRatchetPattern = /^(0|[1-9][0-9]*)\n$/;
+ const packageRootFields = [
+     "name",
+     "version",
+@@ -380,9 +379,9 @@ function validateCss({ artifactRoot, files, entries, failures, pkg }) {
+ //
+ // A-4-RIDER and B-3 are the same defect twice: thirteen `@theme` tokens and three
+ // `@utility` classes left the published CSS at 8.0.0 and NOTHING noticed, because the
+-// only artefact that tracks a published name is prose a human remembers to write. The
+-// bundle ratchet pins the package's SIZE; this pins its NAMES. Same idiom, same repo
+-// root, same "every movement is a deliberate rebind" law.
++// only artefact that tracks a published name is prose a human remembers to write. This
++// pins the NAMES a site reaches, and every movement of the datum is a deliberate rebind.
++// What the package WEIGHS is `scripts/payload.mjs`'s, by the entry a site imports.
+ //
+ // The roster is what the library DECLARES on the `./styles` surface, read off the same
+ // closure `validateCss` already walked: `@theme` custom-property names and `@utility`
+@@ -514,10 +513,9 @@ export function rosterDatumLines(raw) {
+  *  silent on the very removals it exists to catch. The removal is fine; the silence is
+  *  the defect.
+  *
+- *  A GROWTH is never excused here. It is the bundle ratchet's posture: a new published
+- *  name is a deliberate act, so the datum moves deliberately with it.
++ *  A GROWTH is never excused here: a new published name is a deliberate act, so the datum moves deliberately with it.
+  *
+- *  A MISSING datum takes that same posture (`ratchetEvidence`): it throws unless the
++ *  A MISSING datum takes that same posture: it throws unless the
+  *  caller says otherwise, because an armless ratchet is indistinguishable from a green
+  *  one at the release path. */
+ export function rosterRatchetFailures(repositoryRoot, roster, { allowMissingRatchet = false } = {}) {
+@@ -976,61 +974,12 @@ function installedEvidence({ consumerRoot, installed, pkg, sourceSurface, codeSp
+     };
+ }
+ 
+-// The ratchet's measured quantity is the UNPACKED CONTENT byte total (the sum of every
+-// packed file's bytes), NOT the gzipped tarball size. Measured at the v8.0.0 tag: on
+-// IDENTICAL content (854 files, per-file sizes equal), the .tgz differed 922,197 B
+-// (macOS, node 26) vs 921,280 B (ubuntu, node 24) — a 917 B gzip-implementation drift —
+-// so a tarball-byte pin can agree with at most one environment and REDs every other.
+-// The unpacked total measured 2,633,353 in BOTH. (The same incident also caught a
+-// working-tree-contaminated local pack at 922,657: parked uncommitted API in
+-// darkModeSyncScript widened its d.ts 990 → 1,907 — the datum must only ever be bound
+-// from a committed-tree build.)
+-export function ratchetEvidence(repoRoot, unpackedBytes, { allowMissingRatchet = false, firstAdoption = false } = {}) {
+-    const path = resolve(repoRoot, ".bundle-ratchet");
+-    if (!existsSync(path)) {
+-        if (firstAdoption || !allowMissingRatchet) throw new Error("G-BUNDLE-RATCHET: .bundle-ratchet is missing; first adoption must bind the immutable unpacked content byte count");
+-        return { path, status: "MISSING", candidateBytes: unpackedBytes };
+-    }
+-    const raw = readFileSync(path, "utf8");
+-    if (!canonicalRatchetPattern.test(raw)) throw new Error("G-BUNDLE-RATCHET: .bundle-ratchet is not canonical unsigned decimal plus one LF");
+-    const datum = BigInt(raw.slice(0, -1));
+-    const candidate = BigInt(unpackedBytes);
+-    if (firstAdoption && candidate !== datum) {
+-        throw new Error(`G-BUNDLE-RATCHET: first-adoption bundle ratchet requires exact equality: ${unpackedBytes} !== ${datum}`);
+-    }
+-    if (!firstAdoption && candidate > datum) throw new Error(`G-BUNDLE-RATCHET: bundle ratchet increase forbidden: ${unpackedBytes} > ${datum}`);
+-    // A SHRINK is as much a rebind as a growth: silent headroom accumulates until
+-    // the ceiling means nothing (the N-4 defect class). Every movement of the datum
+-    // is deliberate and owner-worded, so a smaller candidate FAILS LOUD too.
+-    if (!firstAdoption && candidate < datum) throw new Error(`G-BUNDLE-RATCHET: bundle ratchet shrink — rebind down deliberately: ${unpackedBytes} < ${datum}`);
+-    return {
+-        path,
+-        status: "PRESENT",
+-        mode: firstAdoption ? "first-adoption" : "later-coordinate",
+-        raw,
+-        datum: datum.toString(),
+-        unpackedBytes,
+-        equal: candidate === datum,
+-        increase: false,
+-    };
+-}
+-
+-/** The unpacked content total: every regular file's bytes, concatenated and counted.
+- *  `tar -xOzf` streams file contents only (directories contribute zero), so the count
+- *  is gzip-independent and identical wherever the same content packs. */
+-export function unpackedContentBytes(tarball) {
+-    const result = spawnSync("tar", ["-xOzf", tarball], { maxBuffer: 1024 * 1024 * 256 });
+-    if (result.status !== 0) throw new Error(`unpacked-content inspection failed: ${result.stderr?.toString() || "tar error"}`);
+-    return result.stdout.length;
+-}
+-
+ export function verifyExportTypes({
+     repositoryRoot = root,
+     artifactRoot = resolve(repositoryRoot, "dist"),
+     pack = false,
+     install = false,
+     allowMissingRatchet = false,
+-    firstAdoption = false,
+ } = {}) {
+     const pkg = JSON.parse(
+         readFileSync(
+@@ -1066,7 +1015,6 @@ export function verifyExportTypes({
+ 
+     let packEvidence = null;
+     let installEvidence = null;
+-    let ratchet = null;
+     const temporaryRoots = [];
+     try {
+         if (pack) {
+@@ -1079,7 +1027,6 @@ export function verifyExportTypes({
+             const packedCssFailures = packedCssSetFailures(cssClosure.files, packedFiles);
+             const packedFailures = [...packedClaims.failures, ...packedCssFailures];
+             if (packedFailures.length) throw new Error(`Invalid packed artifact:\n${packedFailures.join("\n")}`);
+-            ratchet = ratchetEvidence(repositoryRoot, unpackedContentBytes(packEvidence.path), { allowMissingRatchet, firstAdoption });
+             if (install) {
+                 installEvidence = installTarball(packEvidence.path, pkg);
+                 temporaryRoots.push(installEvidence.consumerRoot);
+@@ -1106,7 +1053,6 @@ export function verifyExportTypes({
+             roster: { status: roster.status, datum: roster.datum ?? null, emitted: roster.emitted ?? null },
+             pack: packEvidence,
+             install: installEvidence,
+-            ratchet,
+             artifactRoot,
+         };
+     } finally {
+@@ -1116,12 +1062,10 @@ export function verifyExportTypes({
+ 
+ if (process.argv[1] === fileURLToPath(import.meta.url)) {
+     const allowMissingRatchet = process.argv.includes("--allow-missing-ratchet");
+-    const firstAdoption = process.argv.includes("--first-adoption");
+     const evidence = verifyExportTypes({
+         pack: true,
+         install: true,
+         allowMissingRatchet,
+-        firstAdoption,
+     });
+     console.log(JSON.stringify({ schema: "glass-ui-package-verification/v2", terminal: "CLEAN", ...evidence }));
+ }
+diff --git a/tests/entry-surface.spec.ts b/tests/entry-surface.spec.ts
+new file mode 100644
+index 0000000..8e36297
+--- /dev/null
++++ b/tests/entry-surface.spec.ts
+@@ -0,0 +1,27 @@
++import { execFileSync } from "node:child_process";
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++import pkg from "../package.json";
++import record from "../scripts/data/surface.json";
++
++/* Each entry a site imports exports exactly the names on record, so a helper that slips
++   into a barrel fails here and not in a site. The record is edited by hand;
++   `node scripts/surface.mjs` prints what the build exports. */
++describe("the names each entry exports", () => {
++    const names = record as Record<string, string[]>;
++    const entries = Object.entries(pkg.exports as Record<string, unknown>)
++        .filter(([, value]) => typeof value === "object")
++        .map(([subpath]) => `${pkg.name}${subpath.slice(1)}`);
++
++    it("has a record for every script entry and no other", () => {
++        expect(Object.keys(names).sort()).toEqual([...entries].sort());
++    });
++
++    it("matches the build", () => {
++        expect(readFileSync("dist/glass-ui.js").length, "run `npm run build` first").toBeGreaterThan(0);
++        const built = JSON.parse(
++            execFileSync(process.execPath, ["scripts/surface.mjs"], { encoding: "utf8" }),
++        ) as Record<string, string[]>;
++        for (const entry of entries) expect({ [entry]: built[entry] }).toEqual({ [entry]: names[entry] });
++    }, 30_000);
++});
+diff --git a/tests/gates/gate-register.test.ts b/tests/gates/gate-register.test.ts
+index fbcaf28..46127a3 100644
+--- a/tests/gates/gate-register.test.ts
++++ b/tests/gates/gate-register.test.ts
+@@ -170,9 +170,11 @@ describe("the gate register binds (G-GATE-BUDGET)", () => {
+         // `tests/styles/feedback-motion.test.ts:202`, which is a close-battery ARM naming
+         // its seated host — it is deliberately NOT in `paths`, because binding a seat to
+         // the arm that cites it is how a register inflates itself.]
+-        expect(report.seats.bound).toBe(13);
++        // The package's byte total is no longer pinned (`scripts/payload.mjs` holds what an
++        // entry loads), so its seat is unbound: 12 / 46.
++        expect(report.seats.bound).toBe(12);
+         expect(report.seats.armOnly).toBe(2);
+-        expect(report.seats.unbound).toBe(45);
++        expect(report.seats.unbound).toBe(46);
+         expect(report.seats.bound + report.seats.armOnly + report.seats.unbound).toBe(
+             SEAT_BUDGET,
+         );
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index a767c19..e98f4f6 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -759,7 +759,6 @@ describe("Row 8 package falsifiers", () => {
+                     try {
+                         // A synthetic root has no \`.published-roster\` and is not owed
+                         // one — this arm plants a CSS parse defect, not a name removal.
+-                        // Same opt-out the byte ratchet takes for the same reason.
+                         const evidence = verifyExportTypes({ repositoryRoot: root, artifactRoot: root + "/dist", allowMissingRatchet: true });
+                         return { terminal: "CLEAN", css: evidence.css };
+                     } catch (error) {
+@@ -893,49 +892,8 @@ describe("Row 8 package falsifiers", () => {
+         // Subprocess probe — verifier module load flakes vitest's 5s default under the full battery.
+     }, 30_000);
+ 
+-    // Both directions are a REBIND. A growth was always loud; a shrink used to pass
+-    // silently, accumulating headroom until the ceiling meant nothing — so the
+-    // later-coordinate mode now demands the datum move deliberately, in both
+-    // directions, and only exact equality rides through.
+-    it("G-BUNDLE-RATCHET: rejects datum±1 — every movement of the datum is a deliberate rebind", () => {
+-        const fixture = mkdtempSync(resolve(tmpdir(), "glass-ratchet-hostile-"));
+-        try {
+-            writeFileSync(resolve(fixture, ".bundle-ratchet"), "1097643\n");
+-            const verifier = pathToFileURL(resolve("scripts/verify-export-types.mjs")).href;
+-            const probe = `
+-                import { ratchetEvidence } from ${JSON.stringify(verifier)};
+-                const root = process.argv[1];
+-                const results = [];
+-                const attempt = (bytes, options) => {
+-                    try {
+-                        return ratchetEvidence(root, bytes, options);
+-                    } catch (error) {
+-                        return error.message;
+-                    }
+-                };
+-                results.push(attempt(1097642, { firstAdoption: true }));
+-                await import("node:fs").then(({ writeFileSync }) => writeFileSync(root + "/.bundle-ratchet", "1097642\\n"));
+-                results.push(attempt(1097642, { firstAdoption: true }));
+-                results.push(attempt(1097643));
+-                results.push(attempt(1097641));
+-                results.push(attempt(1097642));
+-                console.log(JSON.stringify(results));
+-            `;
+-            const results = JSON.parse(runVerifierProbe(probe, fixture));
+-            expect(results[0]).toMatch(/first-adoption bundle ratchet requires exact equality/);
+-            expect(results[1]).toMatchObject({ mode: "first-adoption", equal: true });
+-            expect(results[2]).toMatch(/bundle ratchet increase forbidden/);
+-            expect(results[3]).toMatch(/bundle ratchet shrink — rebind down deliberately/);
+-            expect(results[4]).toMatchObject({ mode: "later-coordinate", equal: true });
+-        } finally {
+-            rmSync(fixture, { recursive: true, force: true });
+-        }
+-        // Subprocess probe — verifier module load flakes vitest's 5s default under the full battery.
+-    }, 30_000);
+-
+-    // The NAME ratchet, hostile the same way. `.bundle-ratchet` pins the package's
+-    // size; `.published-roster` pins the names it publishes — the `@theme` tokens and
+-    // the `@utility` classes a consumer reaches by name. It exists because thirteen
++    // The NAME ratchet. `.published-roster` pins the names the package publishes — the
++    // `@theme` tokens and the `@utility` classes a consumer reaches by name. It exists because thirteen
+     // tokens and three utilities left at 8.0.0 with no MIGRATION row and nothing
+     // noticed for two majors.
+     //
+@@ -944,8 +902,7 @@ describe("Row 8 package falsifiers", () => {
+     // the name cited in another row's successor cell — the first spelling of this arm
+     // tested the whole file for the substring and would have gone silent on most of the
+     // live roster. The removal is fine; the SILENCE is the defect. A GROWTH is excused
+-    // by nothing, and an ABSENT datum throws — same posture as the byte ratchet, and
+-    // for the same reason.
++    // by nothing, and an ABSENT datum throws: an armless ratchet reads as a green one.
+     it("G-NO-ORPHAN-EXPORT: the published-roster ratchet bites in both directions, and MIGRATION excuses only a shrink", () => {
+         const fixture = mkdtempSync(resolve(tmpdir(), "glass-roster-hostile-"));
+         try {
+@@ -966,8 +923,7 @@ describe("Row 8 package falsifiers", () => {
+                     }
+                 };
+                 // 0 · no datum at all — a synthetic root is not this repo. An absent
+-                //     datum THROWS, the way the byte ratchet's does; the caller has to
+-                //     ask for the armless read.
++                //     datum THROWS; the caller has to ask for the armless read.
+                 results.push(attempt(["theme --kept"]));
+                 results.push(attempt(["theme --kept"], { allowMissingRatchet: true }).status);
+                 bind(datum);
+@@ -1021,7 +977,7 @@ describe("Row 8 package falsifiers", () => {
+     }, 30_000);
+ 
+     // The datum this repo actually ships is bound to the emitted roster, and the
+-    // committed pair agrees — the same equality the byte ratchet asserts, on names.
++    // committed pair agrees.
+     // Driven through the verifier's own staged path (a subprocess, like every probe
+     // here), so what it measures is exactly what `npm run verify:package` measures.
+     it("G-NO-ORPHAN-EXPORT: the committed .published-roster equals the emitted roster", () => {
+diff --git a/tests/scripts/payload.test.ts b/tests/scripts/payload.test.ts
+new file mode 100644
+index 0000000..3d8c9e9
+--- /dev/null
++++ b/tests/scripts/payload.test.ts
+@@ -0,0 +1,98 @@
++import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
++import { tmpdir } from "node:os";
++import { dirname, join } from "node:path";
++import { afterEach, describe, expect, it } from "vitest";
++import { boundFor, judge, readPayload } from "../../scripts/payload.mjs";
++
++const roots: string[] = [];
++function built(files: Record<string, string>, exports: Record<string, unknown>) {
++    const root = mkdtempSync(join(tmpdir(), "glass-payload-"));
++    roots.push(root);
++    const all: Record<string, string> = {
++        ...files,
++        "package.json": JSON.stringify({ name: "g", exports, peerDependencies: { vue: "3", "@mkbabb/value.js": "4" } }),
++    };
++    for (const [name, text] of Object.entries(all)) {
++        mkdirSync(dirname(join(root, name)), { recursive: true });
++        writeFileSync(join(root, name), text);
++    }
++    return readPayload(root);
++}
++const noise = (bytes: number) => {
++    let seed = 7;
++    let text = "";
++    while (text.length < bytes) text += (seed = (seed * 48271) % 2147483647).toString(36);
++    return text;
++};
++
++afterEach(() => {
++    for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
++});
++
++describe("payload: what an entry loads", () => {
++    it("reads the static closure, its sheets with every @import, and leaves a lazy chunk out", () => {
++        const { entries, problems } = built(
++            {
++                "dist/a.js": `import{x}from"./shared.js";import"./a.css";import{ref}from"vue";const l=()=>import("./later.js");export{x,l};`,
++                "dist/shared.js": `export const x="${noise(4000)}";`,
++                "dist/later.js": `export const y="${noise(9000)}";`,
++                "dist/a.css": `@import "./deep/b.css";.a{color:red}`,
++                "dist/deep/b.css": `@import "../c.css";.b{color:red}`,
++                "dist/c.css": `.c::before{content:"${noise(3000)}"}`,
++                "dist/s.css": `@import "./c.css";@import "./c.css";`,
++            },
++            { "./a": { import: "./dist/a.js" }, "./s": "./dist/s.css", "./fonts/*": "./dist/fonts/*" },
++        );
++        expect(problems).toEqual([]);
++        expect(Object.keys(entries)).toEqual(["g/a", "g/s"]);
++        expect(entries["g/a"]!.files).toBe(5);
++        expect(entries["g/a"]!.script).toBeGreaterThan(2000);
++        expect(entries["g/a"]!.script).toBeLessThan(4000);
++        expect(entries["g/a"]!.sheet).toBeGreaterThan(1500);
++        expect(entries["g/a"]!.lazy).toBeGreaterThan(5000);
++        expect(entries["g/s"]!.files).toBe(2);
++    });
++
++    it("names an import that does not resolve, an entry that is not built and a package it should not reach", () => {
++        const { problems } = built(
++            {
++                "dist/a.js": `import"./gone.js";import{q}from"left-pad";import{v}from"@mkbabb/value.js";import{c}from"@mkbabb/value.js/color";`,
++                "dist/s.css": `@import "./gone.css";`,
++            },
++            { "./a": { import: "./dist/a.js" }, "./b": { import: "./dist/b.js" }, "./s": "./dist/s.css" },
++        );
++        expect(problems).toHaveLength(5);
++        expect(problems.join("\n")).toMatch(/gone\.js[^]*left-pad[^]*reaches @mkbabb\/value\.js;[^]*b\.js is not built[^]*gone\.css/);
++    });
++
++    it("carries a peer's own code only as a fault", () => {
++        const { problems } = built({ "dist/a.js": "const createLucideIcon=(n)=>n;" }, { "./a": { import: "./dist/a.js" } });
++        expect(problems.join()).toMatch(/@lucide\/vue's own code/);
++    });
++});
++
++describe("payload: the bound", () => {
++    const at = (gzip: number) => ({ gzip, script: gzip, sheet: 0, files: 1, lazy: 0 });
++
++    it("is a tenth over the reading, up to the next 256 B", () => {
++        expect(boundFor(10_000)).toBe(11_008);
++        expect(boundFor(0)).toBe(0);
++    });
++
++    it("holds at the bound and fails one byte past it", () => {
++        expect(judge({ a: at(11_008) }, { a: 11_008 })).toEqual([]);
++        expect(judge({ a: at(11_009) }, { a: 11_008 })).toEqual(["a is 11009 B, 1 B past its bound of 11008"]);
++    });
++
++    it("fails a bound that has come loose, and leaves a small entry alone", () => {
++        expect(judge({ a: at(8_000) }, { a: 11_008 })[0]).toMatch(/under three quarters/);
++        expect(judge({ a: at(100) }, { a: 256 })).toEqual([]);
++    });
++
++    it("fails an entry with no bound and a bound with no entry", () => {
++        expect(judge({ a: at(10) }, { b: 256 })).toEqual([
++            "a has no bound; this build would set 256",
++            "b has a bound and no entry",
++        ]);
++    });
++});
+diff --git a/tests/scripts/profile-bundle-value-js.test.ts b/tests/scripts/profile-bundle-value-js.test.ts
+deleted file mode 100644
+index 2b940c5..0000000
+--- a/tests/scripts/profile-bundle-value-js.test.ts
++++ /dev/null
+@@ -1,81 +0,0 @@
+-import { mkdtempSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+-import { join } from "node:path";
+-import { tmpdir } from "node:os";
+-import { afterEach, describe, expect, it, vi } from "vitest";
+-
+-const roots: string[] = [];
+-
+-async function profileCapabilities(specifiers: readonly string[]) {
+-    const root = mkdtempSync(join(tmpdir(), "glass-profile-value-"));
+-    roots.push(root);
+-    mkdirSync(join(root, "src"), { recursive: true });
+-    mkdirSync(join(root, "dist"), { recursive: true });
+-    writeFileSync(join(root, "src/index.ts"), `export * from "./leaf";\n`);
+-    writeFileSync(
+-        join(root, "src/leaf.ts"),
+-        specifiers.map((specifier) => `import "${specifier}";`).join("\n"),
+-    );
+-    writeFileSync(join(root, "dist/glass-ui.js"), "export {};\n");
+-    writeFileSync(
+-        join(root, "package.json"),
+-        JSON.stringify({ exports: { ".": { import: "./dist/glass-ui.js" } } }),
+-    );
+-
+-    const artifact = join(root, "profile.json");
+-    process.env.GLASS_UI_BUDGET_SKIP_BUILD = "1";
+-    process.env.GLASS_UI_PROFILE_ROOT = root;
+-    process.env.GLASS_UI_BUNDLE_ARTIFACT = artifact;
+-    process.env.GLASS_UI_SUBPATH_TABLE = join(root, "subpaths.md");
+-    process.env.GLASS_UI_BUNDLE_BASELINE = join(root, "baseline.json");
+-
+-    vi.resetModules();
+-    await import("../../scripts/profile-bundle.mjs");
+-
+-    const profile = JSON.parse(readFileSync(artifact, "utf8"));
+-    return profile.valueCapabilities.facts;
+-}
+-
+-afterEach(() => {
+-    vi.restoreAllMocks();
+-    delete process.env.GLASS_UI_BUDGET_SKIP_BUILD;
+-    delete process.env.GLASS_UI_PROFILE_ROOT;
+-    delete process.env.GLASS_UI_BUNDLE_ARTIFACT;
+-    delete process.env.GLASS_UI_SUBPATH_TABLE;
+-    delete process.env.GLASS_UI_BUNDLE_BASELINE;
+-    for (const root of roots.splice(0)) rmSync(root, { recursive: true, force: true });
+-});
+-
+-describe("profile:bundle value.js capability census", () => {
+-    it("accepts only the three Value capabilities Glass owns", async () => {
+-        vi.spyOn(console, "log").mockImplementation(() => {});
+-        const accepted = [
+-            "@mkbabb/value.js/color",
+-            "@mkbabb/value.js/css",
+-            "@mkbabb/value.js/easing",
+-        ];
+-        const rejected = [
+-            "@mkbabb/value.js",
+-            "@mkbabb/value.js/value",
+-            "@mkbabb/value.js/math",
+-            "@mkbabb/value.js/transform",
+-            "@mkbabb/value.js/parsing",
+-            "@mkbabb/value.js/units",
+-            "@mkbabb/value.js/quantize",
+-            "@mkbabb/value.js/browser",
+-            "@mkbabb/value.js/color/private",
+-            "@mkbabb/value.js/css/private",
+-            "@mkbabb/value.js/easing/private",
+-        ];
+-        const facts = await profileCapabilities([
+-            ...accepted,
+-            ...rejected,
+-            "@mkbabb/value.jsx/color",
+-        ]);
+-
+-        expect(facts.accepted).toEqual(Object.fromEntries(
+-            accepted.map((specifier) => [specifier, 1]),
+-        ));
+-        expect(facts.rejected.map(({ specifier }: { specifier: string }) => specifier))
+-            .toEqual(rejected);
+-    });
+-});
+diff --git a/vite.library.ts b/vite.library.ts
+index 88fac6e..6d5b2a0 100644
+--- a/vite.library.ts
++++ b/vite.library.ts
+@@ -22,7 +22,7 @@ export function libraryFileName(_format: string, entryName: string) {
+ // (abrogated at BB.W-DRAWER-ABROGATE — the house reka substrate owns the snap
+ // math now) externalized packages no longer in the graph — removed (no alias).
+ // Every JS runtime peer the source imports is externalized here, and every entry
+-// here is a declared peer or a subpath of one (E1/E2, scripts/profile-bundle.mjs),
++// here is a declared peer or a subpath of one (scripts/payload.mjs holds it),
+ // or `@mkbabb/fourier`, glass's one runtime dependency, kept external so a page that
+ // imports the package itself loads one copy of it.
+ // The peer set is larger: `tailwindcss` and `tw-animate-css` are CSS-plane peers,
+diff --git a/README.md b/README.md
+index fee8bd9..c1c53ba 100644
+--- a/README.md
++++ b/README.md
+@@ -129,7 +129,7 @@ Of that, only `MIGRATION.md` ships. `package.json` declares `files: ["dist", "MI
+ npm run dev             # storybook demo (multi-page, dock + carousel navigation)
+ npm run build           # library → dist/glass-ui.js + index.d.ts + per-subpath chunks
+ npm run typecheck       # vue-tsc --noEmit
+-npm run profile:bundle  # inspect bundle sizes and exact value.js capability imports
++npm run payload         # what each entry loads, against its bound (after a build)
+ ```
+ 
+ ## Storybook

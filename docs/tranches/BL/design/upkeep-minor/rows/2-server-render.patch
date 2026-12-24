@@ -1,0 +1,646 @@
+diff --git a/demo/chassis/code/code-face.ts b/demo/chassis/code/code-face.ts
+index e0b8a14..c6eef0e 100644
+--- a/demo/chassis/code/code-face.ts
++++ b/demo/chassis/code/code-face.ts
+@@ -4,7 +4,7 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
+  * The code face (Fira Code's Latin subset) loads only where code is set. The router
+  * starts it as a navigation to a page whose first screen sets it starts; the code
+  * disclosure starts it when "Code" is pointed at or focused. Nothing waits for it. One
+- * load a page; a document with no font set (the tests' DOM) has no face to load.
++ * load a page; a server, and a document with no font set (the tests' DOM), has no face to load.
+  *
+  * The face is added from script, not declared in a stylesheet. When a stylesheet holding
+  * `@layer` rules joins the document between two others (a route's lazy stylesheets
+@@ -14,7 +14,7 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
+  * script is kept, and with it the fallback it gave.
+  */
+ const face =
+-    "fonts" in document
++    typeof document !== "undefined" && "fonts" in document
+         ? new FontFace("Fira Code", `url(${faceUrl}) format("woff2")`, {
+               weight: "300 700",
+               display: "optional",
+diff --git a/demo/router.ts b/demo/router.ts
+index 595c209..4e6c4d9 100644
+--- a/demo/router.ts
++++ b/demo/router.ts
+@@ -1,4 +1,4 @@
+-import { createRouter, createWebHistory } from "vue-router";
++import { createMemoryHistory, createRouter, createWebHistory } from "vue-router";
+ import type { RouteRecordRaw } from "vue-router";
+ import {
+     CATEGORIES,
+@@ -83,7 +83,8 @@ function buildRoutes(): RouteRecordRaw[] {
+ }
+ 
+ export const router = createRouter({
+-    history: createWebHistory(),
++    // A server has no address bar: it renders the page it is asked for.
++    history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
+     routes: buildRoutes(),
+     // `<main>` owns route scroll, so a window scroll reset would duplicate the
+     // AppShell `route.path` watch that scrolls `mainEl` to the top. The ONE scroll-reset
+diff --git a/demo/shell/AppShell.vue b/demo/shell/AppShell.vue
+index d00fc97..905c632 100644
+--- a/demo/shell/AppShell.vue
++++ b/demo/shell/AppShell.vue
+@@ -5,6 +5,7 @@ import {
+     nextTick,
+     onMounted,
+     ref,
++    shallowRef,
+     watch,
+ } from "vue";
+ import { useRoute } from "vue-router";
+@@ -28,12 +29,13 @@ import {
+     shellAuroraConfigDark as buildShellAuroraConfigDark,
+ } from "../chassis/hero/aurora-hero";
+ import { useGlobalDark } from "@glass/composables/dark/useGlobalDark";
++import { useHydrating } from "@glass/composables/dom/useHydrating";
+ // The palette-derived ground is the shell field's FRAME-0 surface and, on the
+ // `renderMode:"auto"` -> "css" substrate (low-power / reduced-motion / save-data), its
+ // PERMANENT one. It must not ride the async chunk: an empty `-z-10` plane until that
+ // chunk resolves is a first-paint regression, not a diet. Its deps
+ // (`composables/color`, the type-only `aurora/constants/presets`) are already eager.
+-import { auroraFallbackGround } from "@glass/components/aurora/composables/auroraFallbackGround";
++import { auroraFallbackGround, auroraServerGround } from "@glass/components/aurora/composables/auroraFallbackGround";
+ // The docks stay EAGER: they are the always-visible nav chrome, and their bytes are
+ // small next to the two deferred surfaces below (deferring them trades KB for a
+ // flash of missing navigation on the first frame).
+@@ -142,7 +144,20 @@ const shellAuroraConfig = computed(() =>
+         : buildShellAuroraConfig(fieldHue.value),
+ );
+ 
+-const ground = computed(() => auroraFallbackGround(shellAuroraConfig.value));
++const hydrating = useHydrating();
++const ground = computed(() =>
++    hydrating.value
++        ? auroraServerGround(shellAuroraConfig.value)
++        : auroraFallbackGround(shellAuroraConfig.value),
++);
++
++// Vue throws a lazy part's server markup away if a prop of it changes before its chunk
++// comes. So over that markup the field keeps the config the server drew until it is in.
++const field = ref(null);
++const servedConfig = shallowRef(
++    hydrating.value && shellFieldLive.value ? shellAuroraConfig.value : null,
++);
++watch([field, shellFieldLive], () => (servedConfig.value = null), { once: true });
+ 
+ // The shell field is a recessive enhancement, NEVER a legibility dependency — a GL
+ // init failure leaves the placeholder/cream floor, logged but non-fatal (the M0
+@@ -202,7 +217,8 @@ onMounted(() => {
+     />
+     <Aurora
+         v-if="shellFieldLive"
+-        :config="shellAuroraConfig"
++        ref="field"
++        :config="servedConfig ?? shellAuroraConfig"
+         :opacity-ceiling="0.5"
+         :on-init-error="onShellAuroraError"
+         class="shell-aurora fixed inset-0 -z-10"
+diff --git a/demo/stories/containers/dialog.stage.vue b/demo/stories/containers/dialog.stage.vue
+index dd43f16..b8a03e4 100644
+--- a/demo/stories/containers/dialog.stage.vue
++++ b/demo/stories/containers/dialog.stage.vue
+@@ -3,7 +3,7 @@
+ // asks; the scrim weight sets the page's scrim token while this stage is mounted. The
+ // page opens it on arrival, and a new dismissal or scrim opens it again, so each option
+ // shows; a card mounts it closed.
+-import { computed, onBeforeUnmount, ref, watch, watchEffect } from "vue";
++import { computed, onBeforeUnmount, onMounted, ref, watch } from "vue";
+ import {
+     Dialog,
+     DialogClose,
+@@ -40,11 +40,13 @@ const SCRIM: Record<ScrimWeight, string | null> = {
+ };
+ 
+ // The scrim is portalled to the body, so the token is set there.
+-watchEffect(() => {
++function setScrim(): void {
+     const value = SCRIM[props.scrim];
+     if (value) document.body.style.setProperty("--overlay-scrim", value);
+     else document.body.style.removeProperty("--overlay-scrim");
+-});
++}
++onMounted(setScrim);
++watch(() => props.scrim, setScrim);
+ onBeforeUnmount(() => document.body.style.removeProperty("--overlay-scrim"));
+ 
+ const trigger = computed(
+diff --git a/scripts/server-render.mjs b/scripts/server-render.mjs
+new file mode 100644
+index 0000000..dab78f9
+--- /dev/null
++++ b/scripts/server-render.mjs
+@@ -0,0 +1,42 @@
++// Every page of the demo rendered where there is no DOM, as a site that prerenders
++// (vite-ssg) asks of every part it uses. Prints one JSON line: the pages rendered and each
++// fault. `tests/demo/server-render.test.ts` runs it.
++import { dirname, resolve } from "node:path";
++import { fileURLToPath } from "node:url";
++import vue from "@vitejs/plugin-vue";
++import { createServer } from "vite";
++import { createSSRApp } from "vue";
++import { renderToString } from "vue/server-renderer";
++
++const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
++const server = await createServer({
++    root,
++    configFile: false,
++    appType: "custom",
++    logLevel: "error",
++    plugins: [vue()],
++    resolve: { alias: { "@glass": resolve(root, "src") } },
++    optimizeDeps: { noDiscovery: true },
++    server: { middlewareMode: true, hmr: false, watch: null, ws: false },
++});
++const faults = [];
++let pages = [];
++try {
++    const load = (path) => server.ssrLoadModule(path);
++    const { default: App } = await load("/demo/App.vue");
++    const { router } = await load("/demo/router.ts");
++    const { CATEGORIES } = await load("/demo/stories/manifest.ts");
++    pages = ["/", ...CATEGORIES.flatMap((c) => [`/${c.id}`, ...c.stories.map((s) => `/${c.id}/${s.id}`)])];
++    for (const page of pages) {
++        const app = createSSRApp(App).use(router);
++        app.config.errorHandler = (error) => faults.push(`${page}: ${error?.stack ?? error}`.slice(0, 600));
++        app.config.warnHandler = (message) => faults.push(`${page}: ${message}`);
++        await router.push(page);
++        const html = await renderToString(app);
++        if (!html.includes('id="demo-main"')) faults.push(`${page}: rendered no page`);
++    }
++} finally {
++    await server.close();
++}
++console.log(JSON.stringify({ pages: pages.length, faults }));
++process.exit(faults.length ? 1 : 0);
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index 364d840..e03bfdf 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -1,8 +1,10 @@
+ <script setup lang="ts">
+-import { computed, getCurrentInstance, ref, shallowRef, watch } from "vue";
++import { computed, getCurrentInstance, onMounted, ref, shallowRef, watch } from "vue";
++import { useHydrating } from "../../composables/dom/useHydrating";
+ import { useAurora } from "./composables/useAurora";
+ import {
+     auroraFallbackGround,
++    auroraServerGround,
+     auroraGroundKey,
+     type AuroraFallbackGround,
+ } from "./composables/auroraFallbackGround";
+@@ -184,25 +186,27 @@ const grounds = shallowRef<[AuroraFallbackGround | null, AuroraFallbackGround |
+ const activeGround = ref<0 | 1>(0);
+ // 0 until the first key change; the first ground paints without a fade.
+ const groundGeneration = ref(0);
+-watch(
+-    () => auroraGroundKey(props.config),
+-    () => {
+-        const ground = auroraFallbackGround(props.config);
+-        if (!grounds.value[0]) {
+-            grounds.value = [ground, null];
+-            return;
+-        }
+-        const next = activeGround.value === 0 ? 1 : 0;
+-        const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
+-            ...grounds.value,
+-        ];
+-        layers[next] = ground;
+-        grounds.value = layers;
+-        activeGround.value = next;
+-        groundGeneration.value += 1;
+-    },
+-    { immediate: true },
+-);
++function setGround(draw = auroraFallbackGround): void {
++    const ground = draw(props.config);
++    if (!grounds.value[0]) {
++        grounds.value = [ground, null];
++        return;
++    }
++    const next = activeGround.value === 0 ? 1 : 0;
++    const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
++        ...grounds.value,
++    ];
++    layers[next] = ground;
++    grounds.value = layers;
++    activeGround.value = next;
++    groundGeneration.value += 1;
++}
++// A server draws the ground as gradients, for want of a canvas. The first render over its
++// markup draws the same, and the raster then fades in as any new ground does.
++const served = useHydrating().value;
++setGround(served ? auroraServerGround : undefined);
++watch(() => auroraGroundKey(props.config), () => setGround());
++if (served) onMounted(() => setGround());
+ // One style object per encoded ground. The layers carry `v-memo` on the ground and
+ // its active state, so a re-render for any other prop (a nucleus move) patches
+ // nothing on them: Vue would otherwise re-set both custom properties every render.
+diff --git a/src/components/aurora/composables/auroraFallbackGround.ts b/src/components/aurora/composables/auroraFallbackGround.ts
+index 7a91ff6..9fc4639 100644
+--- a/src/components/aurora/composables/auroraFallbackGround.ts
++++ b/src/components/aurora/composables/auroraFallbackGround.ts
+@@ -240,6 +240,19 @@ function gammaToRelativeLuminance(gamma: Lin): number {
+ export function auroraFallbackGround(
+     config: AuroraConfig,
+     options: AuroraFallbackGroundOptions = {},
++): AuroraFallbackGround {
++    return drawGround(config, options, true);
++}
++
++/** The ground as a server draws it, in gradients: the first render over its markup. */
++export function auroraServerGround(config: AuroraConfig): AuroraFallbackGround {
++    return drawGround(config, {}, false);
++}
++
++function drawGround(
++    config: AuroraConfig,
++    options: AuroraFallbackGroundOptions,
++    raster: boolean,
+ ): AuroraFallbackGround {
+     const grid = Math.max(2, Math.min(16, Math.round(options.grid ?? 8)));
+ 
+@@ -287,7 +300,7 @@ export function auroraFallbackGround(
+     // export ONCE as a data: URI, and let CSS upscale it (bilinear → preserves the
+     // per-quadrant mean luminance). SSR, no-`document` degrades to the layered
+     // radial-gradient stack below (zero canvas, the same samples).
+-    const rasterDataUri = rasterizeField(samples, grid);
++    const rasterDataUri = raster ? rasterizeField(samples, grid) : null;
+     if (rasterDataUri) {
+         return {
+             backgroundImage: `url("${rasterDataUri}")`,
+diff --git a/src/components/fourier-field/FourierField.vue b/src/components/fourier-field/FourierField.vue
+index a87fd3f..9b1c34a 100644
+--- a/src/components/fourier-field/FourierField.vue
++++ b/src/components/fourier-field/FourierField.vue
+@@ -115,6 +115,8 @@ function resolveColorString(css: string): string {
+ const resolvedPalette = shallowRef<OklchStop[]>(cfg.value.palette);
+ function refreshPalette(): void {
+     if (props.getPalette) {
++        // A page's reader may read the document; a server has none, and paints nothing.
++        if (typeof document === "undefined") return;
+         resolvedPalette.value = props.getPalette();
+     } else if (props.color) {
+         void isDark.value; // the dark-flip retint trigger
+diff --git a/src/components/popover/Popover.vue b/src/components/popover/Popover.vue
+index a17dfbe..6fe42a3 100644
+--- a/src/components/popover/Popover.vue
++++ b/src/components/popover/Popover.vue
+@@ -4,6 +4,7 @@ import {
+     HoverCardRoot as RekaHoverCardRoot,
+     PopoverRoot as RekaPopoverRoot,
+ } from "reka-ui";
++import { useHydrating } from "../../composables/dom/useHydrating";
+ import type { Trigger } from "../_shared/axes";
+ import { useDockParticipation } from "../_shared/overlay";
+ import { providePopoverUnion } from "./popoverContext";
+@@ -85,7 +86,10 @@ const isCoarsePointer =
+     typeof window !== "undefined" &&
+     typeof window.matchMedia === "function" &&
+     window.matchMedia("(pointer: coarse)").matches;
+-const usesHoverRoot = computed(() => props.trigger === "hover" && !isCoarsePointer);
++const hydrating = useHydrating();
++const usesHoverRoot = computed(
++    () => props.trigger === "hover" && (hydrating.value || !isCoarsePointer),
++);
+ 
+ providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
+ 
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index d21fed5..26e7726 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -1,5 +1,6 @@
+ <script setup lang="ts">
+ import { computed, ref, watch } from "vue";
++import { useHydrating } from "../../composables/dom/useHydrating";
+ import { springPreset } from "../../composables/motion/spring/springPresets";
+ import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+@@ -148,8 +149,10 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
+ // span holds the larger of that and its new progress, so a falling progress drains with
+ // the front rather than clamping in one frame.
+ let rested: number[] = [];
++const hydrating = useHydrating();
+ const fills = computed<number[]>(() => {
+-    let remaining = travel.value.value * ownedWidth.value;
++    // Under reduced motion the front starts at the value; a server drew it at 0.
++    let remaining = hydrating.value ? 0 : travel.value.value * ownedWidth.value;
+     const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
+     const resting = Math.abs(travel.value.value - value.value) < 1e-4;
+     if (resting) rested = effs;
+diff --git a/src/composables/dark/useGlobalDark.ts b/src/composables/dark/useGlobalDark.ts
+index c098d79..b176bda 100644
+--- a/src/composables/dark/useGlobalDark.ts
++++ b/src/composables/dark/useGlobalDark.ts
+@@ -16,6 +16,7 @@
+ // before first paint — so the seed, the key and the FOUC eliminator agree.
+ import { createGlobalState, useColorMode, useToggle } from "@vueuse/core";
+ import { computed, ref, watch, type Ref, type WritableComputedRef } from "vue";
++import { useHydrating } from "../dom/useHydrating";
+ 
+ /** Stable color-scheme seed accepted by the shared dark-mode controller. */
+ export type GlobalColorSchema = "auto" | "light" | "dark";
+@@ -220,10 +221,11 @@ const createGlobalDark = createGlobalState(() => {
+     // Safari: force style recalculation after.dark class toggle.
+     // WebKit doesn't always invalidate CSS custom properties when an ancestor
+     // class changes. Mirroring color-scheme as an inline style on <html> forces
+-    // a full cascade recalculation.
++    // a full cascade recalculation. A server has no page to write it on.
+     watch(
+         isDark,
+         (dark) => {
++            if (typeof document === "undefined") return;
+             document.documentElement.style.colorScheme = dark ? "dark" : "light";
+         },
+         { immediate: true },
+@@ -279,5 +281,14 @@ export function useGlobalDark(options?: UseGlobalDarkOptions): UseGlobalDarkRetu
+             );
+         }
+     }
+-    return createGlobalDark();
++    const shared = createGlobalDark();
++    const hydrating = useHydrating();
++    if (!hydrating.value) return shared;
++    // What the server drew: the seed, or light where the system decides.
++    const served = seededInitialValue === "dark";
++    const isDark = computed<boolean>({
++        get: () => (hydrating.value ? served : shared.isDark.value),
++        set: (dark) => (shared.isDark.value = dark),
++    });
++    return { ...shared, isDark };
+ }
+diff --git a/src/composables/dom/useBreakpoint.ts b/src/composables/dom/useBreakpoint.ts
+index 0e80cfd..50d59a3 100644
+--- a/src/composables/dom/useBreakpoint.ts
++++ b/src/composables/dom/useBreakpoint.ts
+@@ -1,10 +1,12 @@
+ import {
+     getCurrentScope,
++    onMounted,
+     onScopeDispose,
+     readonly,
+     ref,
+     type Ref,
+ } from "vue";
++import { useHydrating } from "./useHydrating";
+ 
+ export interface UseBreakpointControls {
+     /** Live `matches` state for the given media query. */
+@@ -73,7 +75,9 @@ export function useBreakpoint(query: string): UseBreakpointControls {
+     if (getCurrentScope()) {
+         onScopeDispose(stop);
+     }
+-    start();
++    // Over a server's markup the first render repeats the server's answer, `false`.
++    if (useHydrating().value) onMounted(start);
++    else start();
+ 
+     return {
+         matches: readonly(matches),
+diff --git a/src/composables/dom/useHydrating.ts b/src/composables/dom/useHydrating.ts
+new file mode 100644
+index 0000000..0c7ba35
+--- /dev/null
++++ b/src/composables/dom/useHydrating.ts
+@@ -0,0 +1,50 @@
++import {
++    getCurrentInstance,
++    onMounted,
++    shallowRef,
++    type ComponentInternalInstance,
++    type Ref,
++} from "vue";
++
++const LIVE: Readonly<Ref<boolean>> = shallowRef(false);
++
++/**
++ * Vue sets a vnode's `el` before setup when it hydrates, and so does a vnode kept from an
++ * earlier mount, which Vue clones with its old `el`. Only a server's markup gives every
++ * component above one too, up to the root or to the lazy part whose chunk came in.
++ */
++function overServerMarkup(instance: ComponentInternalInstance): boolean {
++    let at = instance;
++    while (at.vnode.el && !at.isMounted) {
++        if (!at.parent) return true;
++        // What `defineAsyncComponent` returns; it makes a new vnode at each render.
++        if ("__asyncLoader" in (at.parent.type as object)) return true;
++        at = at.parent;
++        // A component whose own setup was awaited hydrates after its parent has mounted.
++        if (at.vnode.el && (at as { asyncDep?: unknown }).asyncDep) return true;
++    }
++    return false;
++}
++
++/**
++ * True while the calling component takes over a server's markup, false once it is mounted;
++ * always false for a component made on the page.
++ *
++ * A server cannot know the visitor's theme, pointer or motion setting, so the first
++ * client render has to repeat what the server drew. Vue does not correct an attribute,
++ * class or style that differs then: it stays wrong until its value next changes. Read the
++ * setting through this and the true value lands as the component mounts.
++ *
++ * A lazy part that is handed such a value as a prop loses its server markup when the value
++ * turns before its chunk comes: Vue draws it anew. Read the value inside the part, or hand
++ * it over once the chunk is in.
++ *
++ * Call it in setup.
++ */
++export function useHydrating(): Readonly<Ref<boolean>> {
++    const instance = getCurrentInstance();
++    if (!instance || !overServerMarkup(instance)) return LIVE;
++    const hydrating = shallowRef(true);
++    onMounted(() => (hydrating.value = false));
++    return hydrating;
++}
+diff --git a/src/composables/motion/core/useReducedMotion.ts b/src/composables/motion/core/useReducedMotion.ts
+index 40f7470..62b201f 100644
+--- a/src/composables/motion/core/useReducedMotion.ts
++++ b/src/composables/motion/core/useReducedMotion.ts
+@@ -1,4 +1,5 @@
+ import {
++    computed,
+     getCurrentScope,
+     onScopeDispose,
+     readonly,
+@@ -6,6 +7,7 @@ import {
+     type EffectScope,
+     type Ref,
+ } from "vue";
++import { useHydrating } from "../../dom/useHydrating";
+ 
+ const QUERY = "(prefers-reduced-motion: reduce)";
+ 
+@@ -54,7 +56,8 @@ export function readReducedMotion(): boolean {
+         : false;
+ }
+ 
+-/** Share one reactive OS preference and one MediaQueryList listener. */
++/** Share one reactive OS preference and one MediaQueryList listener. A component that
++    hydrates reads `false` until it mounts, as the server did. */
+ export function useReducedMotion(): Readonly<Ref<boolean>> {
+     const scope = getCurrentScope();
+     if (!scope) {
+@@ -71,5 +74,6 @@ export function useReducedMotion(): Readonly<Ref<boolean>> {
+     syncListener();
+     reduced.value = media?.matches ?? false;
+ 
+-    return sharedReduced;
++    const hydrating = useHydrating();
++    return hydrating.value ? computed(() => !hydrating.value && reduced.value) : sharedReduced;
+ }
+diff --git a/tests/composables/dom/useHydrating.test.ts b/tests/composables/dom/useHydrating.test.ts
+new file mode 100644
+index 0000000..a025499
+--- /dev/null
++++ b/tests/composables/dom/useHydrating.test.ts
+@@ -0,0 +1,114 @@
++import { createApp, createSSRApp, defineAsyncComponent, defineComponent, h, nextTick, ref, Suspense, type Component } from "vue";
++import { renderToString } from "vue/server-renderer";
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { useBreakpoint } from "@glass/composables/dom/useBreakpoint";
++import { useHydrating } from "@glass/composables/dom/useHydrating";
++import { useReducedMotion } from "@glass/composables/motion/core/useReducedMotion";
++
++/* A visitor whose settings the server could not know: every media query matches. */
++const matching = () => ({
++    matches: true,
++    media: "",
++    addEventListener: () => {},
++    removeEventListener: () => {},
++});
++
++afterEach(() => vi.unstubAllGlobals());
++
++async function hydrated(component: Component) {
++    vi.stubGlobal("matchMedia", undefined);
++    const html = await renderToString(createSSRApp(component));
++    vi.stubGlobal("matchMedia", matching);
++    const host = document.createElement("div");
++    host.innerHTML = html;
++    const warnings: string[] = [];
++    const app = createSSRApp(component);
++    app.config.warnHandler = (message) => warnings.push(message);
++    app.mount(host);
++    await nextTick();
++    return { html, live: host.innerHTML, warnings, done: () => app.unmount() };
++}
++
++describe("a component over a server's markup", () => {
++    it("is hydrating until it mounts, and never on the page alone", async () => {
++        const seen: boolean[] = [];
++        const Part = defineComponent(() => {
++            const hydrating = useHydrating();
++            return () => (seen.push(hydrating.value), h("i"));
++        });
++        const page = await hydrated(Part);
++        expect(seen).toEqual([false, true, false]);
++        page.done();
++        seen.length = 0;
++        mount(Part).unmount();
++        expect(seen).toEqual([false]);
++    });
++
++    it("is false for a part kept from an earlier mount, and for the parts inside it", async () => {
++        const seen: string[] = [];
++        const probe = (name: string, inside?: Component) =>
++            defineComponent(() => {
++                seen.push(`${name} ${useHydrating().value}`);
++                return () => h("i", inside && h(inside));
++            });
++        const kept = h(probe("kept", probe("inner")));
++        const Holder = defineComponent(() => () => h("b", [kept]));
++        const shown = ref(0);
++        const app = createApp(() => h("div", [shown.value === 1 && kept, shown.value === 2 && h(Holder)]));
++        app.mount(document.createElement("div"));
++        for (const step of [1, 0, 1, 0, 2, 0, 2]) {
++            shown.value = step;
++            await nextTick();
++        }
++        app.unmount();
++        expect(seen).toEqual(Array(4).fill(["kept false", "inner false"]).flat());
++    });
++
++    it("is true in a lazy part and under an awaited setup, and their markup stays", async () => {
++        const Part = defineComponent(() => {
++            const hydrating = useHydrating();
++            return () => h("i", { class: hydrating.value ? "served" : "live" });
++        });
++        const Awaited = defineComponent({
++            async setup() {
++                await Promise.resolve();
++                return () => h("b", [h(Part)]);
++            },
++        });
++        for (const tree of [
++            () => h("div", [h(defineAsyncComponent(async () => Part))]),
++            () => h("div", [h(Suspense, null, { default: () => h(Awaited) })]),
++        ]) {
++            const html = await renderToString(createSSRApp({ render: tree }));
++            const host = document.createElement("div");
++            host.innerHTML = html.replace('class="live"', 'class="served"');
++            const node = host.querySelector("i");
++            const said: string[] = [];
++            const app = createSSRApp({ render: tree });
++            app.config.warnHandler = (message) => said.push(message);
++            app.mount(host);
++            await vi.waitFor(() => expect(host.querySelector("i")?.className).toBe("live"));
++            expect(host.querySelector("i")).toBe(node);
++            expect(said.filter((line) => /ydrat/.test(line))).toEqual([]);
++            app.unmount();
++        }
++    });
++
++    for (const [name, use] of [
++        ["useReducedMotion", () => useReducedMotion()],
++        ["useBreakpoint", () => useBreakpoint("(min-width: 1px)").matches],
++    ] as const)
++        it(`${name} repeats the server's answer, then tells the truth`, async () => {
++            const page = await hydrated(
++                defineComponent(() => {
++                    const on = use();
++                    return () => h("i", { class: on.value ? "yes" : "no" });
++                }),
++            );
++            expect(page.html).toContain('class="no"');
++            expect(page.warnings).toEqual([]);
++            expect(page.live).toContain('class="yes"');
++            page.done();
++        });
++});
+diff --git a/tests/demo/server-render.test.ts b/tests/demo/server-render.test.ts
+new file mode 100644
+index 0000000..d2e51d7
+--- /dev/null
++++ b/tests/demo/server-render.test.ts
+@@ -0,0 +1,12 @@
++import { spawnSync } from "node:child_process";
++import { describe, expect, it } from "vitest";
++
++/* The render runs in its own Node process: this one has a DOM. */
++describe("the demo on a server", () => {
++    it("renders every page with no fault", () => {
++        const run = spawnSync(process.execPath, ["scripts/server-render.mjs"], { encoding: "utf8" });
++        const { pages, faults } = JSON.parse(run.stdout.trim().split("\n").at(-1) || '{"pages":0,"faults":["no output"]}');
++        expect(faults, run.stderr).toEqual([]);
++        expect(pages).toBeGreaterThan(70);
++    }, 120_000);
++});
+diff --git a/tests/gates/boot-graph.test.ts b/tests/gates/boot-graph.test.ts
+index 1683fce..0b118cc 100644
+--- a/tests/gates/boot-graph.test.ts
++++ b/tests/gates/boot-graph.test.ts
+@@ -600,7 +600,7 @@ describe("gate:boot-graph — source arm", () => {
+         const source = readFileSync(APP_SHELL, "utf8");
+         expect(scanFrame0Ground(source)).toEqual([]);
+         const mutations = [
+-            source.replace("import { auroraFallbackGround }", "import type { auroraFallbackGround }"),
++            source.replace("import { auroraFallbackGround,", "import type { auroraFallbackGround,"),
+             source.replace("@glass/components/aurora/composables/auroraFallbackGround", "./wrong-ground"),
+             source.replace("backgroundImage: ground.backgroundImage,", "backgroundImage: 'none',"),
+             source.replace("backgroundColor: ground.backgroundColor,", "backgroundColor: 'transparent',"),

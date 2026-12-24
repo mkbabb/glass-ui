@@ -34,3 +34,12 @@ CARRIED FROM THE ACCESSIBILITY LANE (bl-minor-a11y, closed 2026-12-24 03:29 afte
 - A CODE FAULT, its own commit, only with the opt-in: after a region has been closed once, a link to a field inside it lands focus on the trigger. In src/components/_shared/disclosure/found.ts, onBeforematch aborts the closing listener (closing?.abort() where event.target === el), as onInvalid already does; critic4/link-focus.fix is the tried form. Add a cell for a link to a focusable field after an open and a close, for Collapsible, Accordion and ConfiguratorLayer, in both engines, and re-run the lane's rest, find, loops, edges and forms cells on it.
 - The merge: this patch goes on over upkeep and material; defaults needs six files resolved by hand, parts eight, and tile one line in accessibility.css. Re-run each lane's witnesses on the merged tree.
 - gaggle, slides, parkway and gregg were not read for a passed unmountOnHide: read them.
+
+CARRIED FROM THE UPKEEP LANE (bl-minor-upkeep, closed 2026-12-24 04:15 after three rounds; design/upkeep-minor/critique.md, round 3). REQUIRED before the cut:
+- A CODE FAULT, its own commit: useHydrating reads true on a plain page under a component whose setup was awaited (src/composables/dom/useHydrating.ts, overServerMarkup). One condition cures it: also ask that `at` is not mounted, `if (at.vnode.el && !at.isMounted && (at as { asyncDep?: unknown }).asyncDep) return true;`. The case is in readings/critic-3/kept-in-awaited.test.ts.txt; add it to useHydrating.test.ts, and correct the file's comment and LANDING.
+- The base. If release/11.4.1 is the base, apply with --exclude=.bundle-ratchet, then git rm that file, as LANDING's "On 11.4.1" says; the accessibility patch also conflicts there at Slider.vue:1241.
+- The load bounds and the boot ceiling are rebound once each, on the merged candidate, in one commit, with the growth named by lane.
+- The tile lane's --focus-ring-reach is computed on :root from --focus-ring-offset, so an offset set on one part moves the ring and not the reach. Compute it where it is read, or say so in the CHANGELOG.
+- WebKit: ring and top layer on the final build, unread since round 2.
+- LANDING says in one line why the hydration change is a cure for a minor.
+- --shadow-card keeps reading what it reads on 11.4.0. RULED (2026-12-24 04:15): its own value goes to 12.0.0's material lane, since --glass-shadow-resting stops reaching a Card with it.

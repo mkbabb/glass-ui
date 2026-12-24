@@ -1,0 +1,37 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/upkeep-minor/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 85ms
+     × the eager graph stays under the modulepreload and byte ceilings 3ms
+(node:85674) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85706) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:85957) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:86011) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:87573) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 59 modulepreloads + 1 entry = 60 files / 566033 B: expected 566033 to be less than or equal to 564224
+ ❯ tests/gates/boot-graph.test.ts:712:44
+    710|
+    711|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    712|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    713|     });
+    714| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 405 passed (406)
+      Tests  1 failed | 3644 passed | 4 expected fail | 1 skipped (3650)
+   Start at  03:33:17
+   Duration  131.08s (transform 5.06s, setup 13.44s, import 45.47s, tests 99.89s, environment 55.96s)
+

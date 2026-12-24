@@ -1,0 +1,60 @@
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index dff55db..33e4147 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -49,6 +49,7 @@ export const semanticTokens = {
+     ],
+     interaction: [
+         "--touch-target", "--focus-ring-width", "--focus-ring-color",
++        "--focus-ring-offset",
+         "--opacity-disabled", "--scale-hover", "--scale-press",
+         "--glass-specular-intensity-rest", "--glass-specular-intensity-hover",
+         "--glass-specular-intensity-active",
+diff --git a/src/styles/tokens/scale-paper.css b/src/styles/tokens/scale-paper.css
+index 6830866..28e823e 100644
+--- a/src/styles/tokens/scale-paper.css
++++ b/src/styles/tokens/scale-paper.css
+@@ -39,6 +39,8 @@
+        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
+     --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
+         0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
++    /* The clear gap between a control's edge and its ring, read by `.focus-ring`. */
++    --focus-ring-offset: 2px;
+ 
+     /* The destructive twin of --focus-ring-shadow. The
+        aria-invalid ring is ONE register: every form control (Input/Textarea/
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 436a285..2f28665 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -214,7 +214,7 @@
+         .input-pill:focus,
+         .input-pill:focus-visible {
+             outline: 2px solid Highlight;
+-            outline-offset: 2px;
++            outline-offset: var(--focus-ring-offset);
+         }
+ 
+         /* Every other ring takes the same system ink and keeps its own place: several
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index 73f2abc..e93dba0 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -150,7 +150,7 @@
+        for sites that read it. */
+     .focus-ring:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+-        outline-offset: 2px;
++        outline-offset: var(--focus-ring-offset);
+     }
+ 
+     /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
+@@ -169,7 +169,7 @@
+     }
+     .focus-ring {
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+-        outline-offset: 2px;
++        outline-offset: var(--focus-ring-offset);
+     }
+     :where(.focus-ring) {
+         transition: outline-color var(--duration-instant) var(--ease-standard);
