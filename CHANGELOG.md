@@ -1,5 +1,533 @@
 # Changelog
 
+## 11.5.0 — the date is set at the tag
+
+A minor on 11.4.1. Nothing is removed or renamed. It needs no newer dependency than 11.4.0 did.
+MIGRATION.md's 11.5.0 section has each token that moved, with the line that keeps 11.4's.
+
+These defaults change how a page looks or answers without you doing anything, and each has its own
+entry below:
+
+- light glass is the theme's own card, warm paper where it was a grey wash, and a primary Button
+  stands further off the page than a secondary one, light and dark;
+- a Select trigger, an Input and a ToggleGroup item share one field fill, and a highlighted menu row
+  is a warm amber tint;
+- menus, popovers and hints are denser in dark;
+- titles, headings and group labels are regular weight, a Metric speaks in one voice, and captions
+  are 14px or more;
+- a plate's padding is the same at every width, menu rows are 32px under a mouse, and a Select
+  trigger is as wide as its value;
+- on touch a control's 44px target is an area round it, and no longer its size;
+- a mounted surface fades in with one short rise, a `lateral` route crossing always comes in from a
+  side, and a thrown body lands at its rest;
+- a good, waiting or active StatusDot is quiet, a held NumberField grows by 6% on its height, and
+  EasingPicker draws one curve;
+- the words of a quiet Button and of a ToggleGroup item that is off are darker in light;
+- in a right-to-left page glass's parts read right to left;
+- under forced colours a selected part keeps its size.
+
+### Glass and colour
+
+- **Light glass is warm.** A plate in light is the theme's own `--card`, painted at the rung's
+  alpha, where it was a dark ink at 6 to 22%. Over paper a card, a menu or a dock now reads as
+  paper instead of a grey pane. `--glass-veil-ink` goes from `oklch(0.28 0.035 70)` to
+  `var(--card)`, and `--glass-veil-base` from `0.14` to `0.972`. The rungs go from `.06`, `.10`,
+  `.14`, `.18`, `.22` (wash, quiet, resting, floating, overlay) to `.892`, `.932`, `.972`, `.892`,
+  `.932`. The dock goes from `.10` to `.892`, the crown from `.18` to `.892`, the chassis rung
+  (`--glass-veil-chassis`) from `.06` to `.892`, a Sheet from `.22` to `.932`, and a Dialog from
+  `.18` to solid. Blur radii are unchanged, and so are the dark rungs.
+- **A base of your own.** A page that sets only a thin `--glass-veil-base` keeps the five rungs it
+  had. One that raises it to `1` for solid glass has solid menus, popovers, hints and docks too, as
+  before. The rungs are worked out at the page's root, so on one element set the rung it reads
+  (`--glass-veil-resting` on a Card, say) and not the base.
+- **A `.dark` section inside a light page is the dark page's glass**, and so is a `.dark` box in a
+  shadow root. Both took the light page's alphas with the dark ink (`.14` on a Card, where a dark
+  page has `.18`). They work the rungs out again on that element, so a rung you set at `:root` or
+  on the shadow host (`--glass-veil-dock: .5`, say) no longer reaches them. Set it on the section
+  too, `:root, .dark { --glass-veil-dock: .5 }`. A `--glass-veil-base` set only at the root never
+  reached one, since `.dark` has its own.
+- **Glass's own words on a light plate read 4.5:1 or more over any ground**: the page's ink, its
+  quieter inks and the error red. A control's edge reads 3:1. On 11.4.0 the muted words fell as low
+  as 1.3:1 over a saturated field. An accent of your own is yours to check.
+- **The light card is one point lighter.** `--card` and `--popover` go from `hsl(30 85% 96%)` to
+  `hsl(30 85% 97%)`.
+- **A Select trigger and an Input are one field.** The trigger's fill goes from
+  `var(--glass-plate-quiet)` to `var(--input-on-glass)`, read at the control, so an
+  `--input-on-glass` you set on a panel reaches both. The trigger draws the Input's edge, and a
+  ToggleGroup item stands on the same fill. `--control-surface-bg` still replaces it on the trigger
+  and the item, on any element round them; glass no longer gives it a value at the root, so a rule
+  of yours that reads it needs a fallback, `var(--control-surface-bg, var(--input-on-glass))`. The
+  hover, `--control-surface-bg-hover`, is now the
+  page's ink at 8%.
+- **A control's edge is a little stronger.** `--ink-perimeter` goes from `0.48` to `0.55`.
+- **Menus, popovers, hints and a Select's list are denser in dark**: the floating and overlay
+  rungs, `.22` and `.26`, become `.77`, so glass's own words read over any ground. The error red is
+  lighter there, `oklch(0.8 0.12 27.5)` where the page has `oklch(0.702 0.184 27.5)`, and
+  `oklch(0.87 0.08 27.5)` on a highlighted row. A red of your own keeps its hue and is lifted to
+  the same lightness. `--primary` is not lifted: glass's violet reads 3.8:1 in a dark popover over
+  pure white, and 4.7:1 and up over black, tan and three saturated grounds.
+- **A highlighted menu row is a warm amber tint at 12%**, in both themes. It was a grey bar in
+  light and could hardly be seen in dark. A press under Reduce Motion takes 24%. The row's quieter
+  words, a shortcut or an option's description, ease from `--muted-foreground` to
+  `--muted-foreground-strong` while the row is highlighted, and to the row's own ink while it is
+  pressed that way, so they read 4.5:1 there too. The list a phone raises from the foot of the
+  screen goes from `.26` to `.77` in dark.
+- **A dark card holds its words over a bright field.** Where a page sets `--glass-backdrop-luma`,
+  the dark plate now stays at OKLab lightness 0.40 or under. It used to add 8% of ink and stop.
+- **A primary Button stands off the page at least as far as a secondary one**, in both themes. In
+  light it is a honey plate, further from the page than the secondary's cream. In dark it takes more
+  of the theme's warm, half of the fill where 11.4 gave 16%, and stands further out than the
+  secondary, which it did not on 11.4. A fill of your own in `--glass-capsule-fill`, on the Button or
+  on anything round it, still replaces it, and `--glass-capsule-warm` sets the warm it takes. A primary
+  destructive Button takes 32% of the red in light and a secondary one 18%, where both took 18%.
+- **Hovers and presses on glass Buttons step 12% and 24% toward the page's ink in light**, as they do
+  by 8% and 16% in dark. `--button-hover-veil` still adds to a light plate's alpha on hover, and its
+  default goes from `calc(var(--glass-veil-resting) * 1.1)` to `0`.
+- **A pressed ToggleGroupItem keeps its fill in `background-color`**, 20% of the page's ink over the
+  field fill and 24% hovered, so a `background-color` of yours replaces it as before. Inside a
+  Popover or a dock in dark the fill is 15% and 19%, and its words are a shade lighter.
+- **The two tier colours can be read as words in light.** `--tier-featured` goes from
+  `oklch(0.841 0.173 84.2)` to `oklch(0.500 0.103 84.2)`, and `--tier-saved` from
+  `oklch(0.676 0.176 252.3)` to `oklch(0.500 0.150 252.3)`.
+- **Other plates that stand on the page are warm paper in light too**: a Table's container, a Metric
+  cell, an Avatar with no photo, an empty slot and the search bar. Each keeps its edge.
+- **Fills that borrowed a plate's colour are drawn in ink in light**, at about the weight they had:
+  the SegmentedTabs track (8%), the dock's hover, active and press fills (12%, 16% and 18%), the
+  configurator's chosen preset (12%), a Sheet's seams (8%) and the focus veil's dim (10%). The
+  dock's chosen layer, `--dock-layer-switcher-active`, goes from `var(--glass-plate-floating)` to
+  the page's ink at 16%. A MusicStaff's folio is its cream paper.
+- **A checked Checkbox, Radio or Switch is one flat colour.** `--control-checked-bg` goes from
+  `--primary` at 88% over the floating plate to `--primary` at 90%, in both themes.
+- **Two colours of yours that are each a `color-mix()` can end the page in one test browser.** The
+  WebKit that Playwright 1.61.0 and 1.61.1 install (build 2311) stops the page when it draws a mix
+  whose two arms each hold a mix. Glass now makes two such mixes from your colours. A light plate
+  mixes `--glass-veil-ink`, which is your `--card`, with `--card`, so a page whose light `--card` is
+  a `color-mix()` stops there. A pressed ToggleGroupItem mixes your field fill with
+  `--toggle-tint`, or with `--foreground` when no tint is set, so it stops when both are mixes. The
+  later build we read (2370, Playwright 1.64.1) draws them all, as Chromium does. Move Playwright past
+  1.61, or write one of the two as a plain colour: in light, a plain `--glass-veil-ink` is enough.
+  No CSS of ours avoids it, since a registered colour that holds a mix stops that build too.
+
+New:
+
+- **`--toggle-tint`** on a ToggleGroupItem or its group colours an item while it is on: the fill,
+  the rim and the words. The words keep the colour's hue and read 4.5:1 or more for any colour,
+  hovered too, on the page and inside a Popover. Unset, a pressed item takes the page's ink, held to the same
+  bounds (OKLCH lightness 0.36 at most in light, 0.90 at least in dark).
+- **`--glass-bound`** (`0.892` in light, `0.77` in dark) is the least alpha at which glass's own
+  words on a plate read over any ground. It rises with a base you set above it. Set
+  `--glass-veil-tier: var(--glass-bound)` on glass of your own that carries text over a picture or
+  a chart, and check any accent you write in.
+- **`glassPowerSyncScript()` and `confirmGlassPower()`**, from `./dark`, paint glass as solid cards
+  in a browser that has neither WebGL nor WebGPU, where each blur is drawn by the CPU. They do
+  nothing until you add them. `GLASS_POWER_ATTRIBUTE` names the mark, `data-glass-power`. The mark
+  does not reach a shadow root. Set `--glass-level: 0` on the host for solid cards in there. Set on
+  the page it stops at the host in WebKit 2370, unless the shadow sheet has
+  `@layer properties { :host { --glass-level: inherit } }` after glass's CSS.
+
+### A Button's words
+
+Every Button's words read 4.5:1 or more at rest, focused, hovered, pressed and on, in both themes, over
+the demo's own grounds, on a Card and on a glass pane. Three moved:
+
+- **A quiet Button in light takes the firmer muted ink**, `--muted-foreground-strong`, where it took
+  `--muted-foreground` and read as low as 3.6:1 on warm paper. A site that sets only the plain one sets
+  the strong one too, to keep its own ink there.
+- **A destructive Button in dark lifts its words with its plate.** Hovered they read 3.8:1 on a glass pane
+  and pressed under Reduce Motion 4.0:1. They now step 60% of the way to the page's ink on hover and 85%
+  on that press.
+- **A quiet or text destructive Button in dark** is the red drawn 20% toward the page's ink, where the red
+  itself read 4.4:1 on a glass pane. A quiet one that is on steps to 50%.
+
+### Weight and type
+
+- **Titles, headings and group labels are weight 400.** Size tells a title from its text. A form
+  field's `Label`, a tab and a table's column head stay at 500.
+
+  | what | 11.4.0 | now |
+  | --- | --- | --- |
+  | `--font-display-weight`, `--type-weight-display` | 600 | 400 |
+  | `--type-weight-heading`, `--type-weight-title` | 700 | 400 |
+  | `text-subheading`, a Card's title, a disclosure's trigger, a DataTable card's title, a menu's and a Select's group label, an Alert's title, a Toast's title | 600 | 400 |
+  | `--configurator-section-weight` | 600 | 400 |
+  | a primary Button | 600 | 500 |
+  | a Badge, an Avatar's initials | 600 | 500 |
+
+  The four tokens still set each weight, and `--font-display-weight: 600` brings the display
+  weight back. A Toast's title takes the body size (it was the small one), and a Select's group
+  label takes the muted ink a menu's has.
+- **Metric has one voice.** The label is sentence case at 400 with no tracking (it was
+  capitals at 550, tracked). The value is the text face at 400 with tabular figures (it was
+  Fira Code at 650), and the unit and the delta share the face. The unit sits 0.3em after the
+  value whatever its length: a value no longer holds a width of `3ch`, except while it loads.
+
+- **Captions are 14px or more at every width.** `--type-caption-floor` is `0.875rem`, where it
+  was `0.75rem` under a mouse above 768px. From about 1258px up nothing changes, since the
+  fluid size is past 14px there. `--dropdown-text-secondary` (a DropdownMenu's label and shortcut, a
+  Command's heading and shortcut, a Select's group label) has the same floor of its own. Set
+  either variable lower if you want 11.4.0's sizes back.
+
+### Sizes, padding and touch
+
+| | in 11.4.0 | now |
+| --- | --- | --- |
+| padding of a Dialog, a Sheet and a room Card under 768px | 12px | 20px, as at every other width |
+| padding of a Card and a small room Card under 768px | 8px | 12px, as at every other width |
+| padding of a small Card under 768px | 4px | 8px, as at every other width |
+| padding of a toast | 24px at the sides, 30.5px above and below | 12px on every side |
+| a menu or Select row, mouse | 44px tall | 32px |
+| a menu or Select row, touch | 44px tall | 44px |
+| `--type-micro` on touch | 11px | 12px |
+| `--type-display-1`, the least it paints | 25.9px | 32.9px, the title's size; from 860px wide it is as before |
+| a pill SegmentedTabs' label | the caption size under 640px, the small size above | `--control-text`, as a Button's: 14px or more with a mouse, 16px on touch |
+| a SegmentedTabs tab, mouse, window under 640px | as tall as its label needs | at least 44px both ways |
+| a labelled Button on touch | 44px tall at every size | its own size: 45px at `sm`, 50px at `md`, 55px at `lg`, as an icon Button, an Input and a Select are |
+| a Select trigger you set lower than 44px, on touch | 44px | the height you set, with a 44px target around it |
+| a labelled Button with a `height` of yours under its size's (`h-8`), on touch | 44px | its own size, 45, 50 or 55px. A `height` alone doesn't take a Button under its size, on touch or with a mouse; `h-8 min-h-8` does |
+| an icon Button you set narrower than 44px (`w-7`, `size-7`), on touch | 44px wide | the width you set, with a 44px target around it |
+| a Timeline's marks on touch | 44px boxes, and a row that made room for them | the 24px marks they are with a mouse, each with a 44px target |
+| a SortableList's grip and row on touch | a 44px grip in a 60px row | the grip a mouse gets, in a 44px row |
+| a Select trigger outside a LabeledField | as wide as its container | as wide as its value |
+| a horizontal LabeledField, 576px wide or less, in a wide window | side by side | stacked |
+| a horizontal LabeledField wider than 576px in a narrow window | stacked | side by side |
+| a `lg` Chip's label | Tailwind's `text-base`, 16px | `--type-body`, 16px on a phone and 18.6px at 1440 |
+
+New:
+
+- **`--ui-base-size`, the size glass is drawn at.** Every length glass writes in `rem` is now a
+  multiple of it. Write it as one `px` or `rem` length. Unset, it is `1rem`, and nothing moves. A page whose root isn't 16px sets one
+  line, `:root { --ui-base-size: 16px }`, or the same on `:host` in a shadow root, and glass
+  keeps its size there. `14px` draws glass as a 14px root would, and `20px` as a 20px one. Three
+  things don't follow it: the width a `@media` or `@container` rule asks about, which CSS reads
+  from the root; the touch target, which never goes under 44px; and what glass states in `px`
+  (hairlines, and the 4, 6 and 12px corners).
+- **`--pad-plate-sm`, `--pad-plate` and `--pad-room`**, 8, 12 and 20px: the padding of each
+  plate by its role. The two larger ones follow `--radius-surface` once your corner outgrows
+  them, up to 32 and 52px.
+- **`--spacing` is in glass's theme**, at Tailwind's own 0.25rem, so your spacing utilities
+  follow the base size with glass: with a 14px root and a 16px base, your `p-4` goes from 14px
+  to 16. Don't restate it to hold yours back. Glass's parts read the same step and would leave
+  the base with you. Write out a length of your own that should stay on the root, `p-[1rem]`.
+
+Changed:
+
+- **A size token's text is an expression.** `getPropertyValue("--type-title")` was `2.058rem` and
+  is now `calc(2.058*1rem)`. Code or a test that reads that text as a number finds none. Put the
+  token on an element and read the property it lands in. In glass's own files the length is
+  `calc(2.058*var(--ui-base-size,1rem))`, so a test that searches them for `2.058rem` wants that.
+- **A plate's padding is the same at every width.** The `--space-*` rungs still step down under
+  768px, and are the gaps alone. Content that you pull out to a plate's edge with a negative
+  `--space-family` or `--space-body` margin takes `--pad-room` or `--pad-plate` instead, or it
+  falls 8px or 4px short of the edge on a phone.
+- **On touch a control's 44px target is an area around it, not its size.** Button, the Select
+  trigger, a Timeline's marks, ExpandableContainer's toggle and a SortableList's grip keep the
+  size their own tokens give them. The area is centred, at least 44px both ways, and adds
+  nothing to a scroller's width or height. A scroller or an `overflow: hidden` box still cuts
+  the part of it that hangs past, as `overflow: hidden` on the control itself does, and beside another control it stops at that control's edge, so
+  a press on what a control paints is that control's. A neighbour that is hidden, clipped away or inert cuts nothing. Leave 44px from centre to centre where both should have it whole. `data-control-target` on an element of your own means what it
+  did, a 44px box, and a Button drawn `as-child` keeps that box too.
+- **A glass Button has one more child on the page**, an empty `<glass-hit>` after its content. A
+  rule of yours that styles a Button's `:last-child` or `:only-child` finds it. So does
+  `space-x-*` on a Button, which then leaves its space after the last word, with a mouse too.
+  Use `gap-*` there.
+- **A horizontal LabeledField stacks when the field is narrower than 36rem**, whatever the
+  window. LabeledInput, LabeledSwitch and LabeledSlider with `layout="horizontal"` do the same.
+- **A Select trigger sizes to its content.** Add `class="w-full"` where it should fill. Inside a
+  LabeledField it still does. A trigger with a width class of its own is as it was. An empty trigger
+  is 50px wide, and one with only a `min-w-*` class shrinks to that width.
+
+### Motion
+
+- **`.liquid-enter` is a fade and a rise of 0.5rem.** It no longer starts 6 % wide, 5.5 %
+  short and under a 4px blur. `--lq-stretch-x`, `--lq-stretch-y` and `--lq-enter-blur` rest at
+  1, 1 and 0px, and a value of yours still paints. The native popover and dialog recipe and
+  `--enter-overlay-blur` (6px) and `--enter-menu-blur` (2px) rest at 0px too, and the
+  `metric-swap` transition and `dock-in` no longer scale. Under Reduce Motion `dock-in` fades for
+  150 ms where it used to cut.
+- **A `lateral` crossing comes in from a side.** `--route-direction: -1` comes from the inline
+  start. `1`, `0` and an unset direction come from the inline end; 0 and unset used to swap in
+  place. A right-to-left page mirrors both. With
+  `routeTransition` the window's box no longer travels between two sizes, so a crossing between
+  a short page and a tall one no longer arrives from a corner.
+- **One page clock.** `--route-page-clock` (370 ms) is the crossing's length and
+  `--route-page-exit-clock` (222 ms) is the leaving card's. A site that carries a part of its
+  own across reads them, so everything ends together. `--route-lateral-clock` goes from 210 to
+  370 ms and `--route-lateral-spring` to the entrance curve, and the arriving card keeps its
+  own size (`--route-card-enter-scale` was 0.98).
+- **A crossing you run yourself keeps the travelling box.** `routeTransition` tells the sheet
+  where the old card stood, so its box can stand still. A site that names `gl-route-window` in
+  its own CSS and starts the browser's view transition gets the new side and clock, and its box
+  still travels from the old card's size and place to the new one's, now over 370 ms.
+- **New: `page` on `routeTransition`.** `routeTransition({ nav: "lateral", page: true })` with
+  no `source` slides the page itself. Without it such a crossing still cuts.
+- **A second crossing keeps its slide.** `routeTransition` called again before the last
+  crossing ends takes over its names, side and place. The first one's end used to clear the
+  second's, so a quick next, next crossed with no slide.
+- **A thrown body lands at its rest.** A sortable row, a tabs plate and a detented Sheet no
+  longer pass where they land, however hard the throw. At 40 times its travel a second a body
+  used to go 20 % past. One let go on its rest, or past it and still going, moves no further
+  out: a Sheet at its top stop stays there, and a tabs plate turns back from the hand.
+
+### Engagement
+
+- **New: `data-engagement`.** A control says what it is to a hand: `pressed`, `chosen`,
+  `disclosed`, `held`, `dragged`, `presented`, `field` or `ambient`. A part nobody presses
+  carries nothing. A Constellation or a FourierField with `interactive` says `pressed` and
+  `held`; without it, `ambient`.
+- **New: `data-press`.** The part under a press carries it, by pointer, Space or Enter, for
+  at least 120 ms. The nearest part that answers takes it, so a press in a field inside a
+  selectable Card or an ExpandableContainer marks neither, and your own `<button>` or link
+  inside one takes the press without a mark. A pager shows it on the dot's pip, as before; the
+  pip now holds its press for those 120 ms and answers a key too. Nothing else in glass paints
+  by it yet.
+- **A NumberField whose step button is held carries `data-held`** and grows to 1.06 of its
+  height after 120 ms, and back when the hand leaves. A step button with nothing left to step
+  holds nothing. Under Reduce Motion it keeps its size. It
+  moves with the page if the layout shifts under it.
+
+### Parts
+
+- **StatusDot is quiet.** `success`, `online`, `warning` and `active` paint 35 % of their hue
+  over the muted ink. `error` keeps its hue. `--feedback-state-strength: 100%`, on the mark or
+  a parent, paints them whole; `--feedback-mark-color` still sets your own.
+- **EasingPicker draws the mode being edited alone.** The other mode's faint line is gone.
+  Each preset has a drawing of its curve beside its name, and `:presets="false"` leaves the
+  list out for a page with its own gallery.
+- In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
+  could stand a pixel or two off.
+
+### ToggleGroup
+
+The tile and the held line change no page that doesn't ask for them, apart from the three fixes below. A
+group with no `shape` changes by its fill (above) and by its words:
+
+- **A ToggleGroup item that is off reads 4.5:1 or more** on its own plate. In light it was
+  4.06:1. Its words read `--muted-foreground-strong` where they read `--muted-foreground`, so a
+  site that sets only the plain one sets the strong one too to keep its own ink there.
+
+New:
+
+- **A ToggleGroup of tiles: `<ToggleGroup shape="cell">`.** An option can hold more than one
+  row, such as a name over its settings or a picture over a name. The tile brings a column of
+  text, its padding (8 by 12px, 4 by 8 at `size="sm"`), the field corner, one height to a
+  row, and an edge in the page's ink at 3:1. The chosen tile draws a 2px perimeter and a light
+  fill, and nothing in it moves. The radio or toggle semantics, the roving tab stop and
+  `v-model` are the group's own.
+
+  | | an item in 11.4.0 | a tile |
+  | --- | --- | --- |
+  | corner | `--radius-control`, 6px | the field corner, 6px; 16px at most if you set rounder controls |
+  | at rest | a plate with a faint edge | no plate; a 1px edge at 55% ink |
+  | hover | the plate a step firmer | a 5% ink fill |
+  | chosen | a 20% ink fill and a 55% rim | an 8% fill and a 2px perimeter at full ink |
+  | chosen, under the pointer | a 24% ink fill | an 11% fill, the same perimeter |
+  | invalid | a red edge | a red edge; the chosen one keeps its 2px of ink inside it |
+  | disabled | half opacity | words and edge at full contrast, the edge dashed |
+  | muted words inside | `--muted-foreground` | the firmer muted ink, so they hold 4.5:1 on the chosen fill, hovered or not |
+
+- **`--selection-tone`** colours a chosen tile's perimeter and fill. Set it on the group or on
+  one item. Glass darkens the colour in light and lightens it in dark so it reads at 3:1. A tile
+  with no tone takes a `--toggle-tint` set there.
+- **Every arrow key moves among tiles.** Left and Right go in order; Up and Down go to the
+  nearest tile in the next row, across headings and wrappers. A tile that is hidden is passed over.
+- **A label held to one line: `<ToggleGroup shape="line">`.** A label wider than its row ends in
+  an ellipsis. With no `shape` it wraps, as in 11.4.0.
+
+Fixed:
+
+- **A ToggleGroup's edge fades when the group turns invalid, and back.** It used to turn red in
+  one frame. The colours are the same.
+- **A Slider or a field standing among a ToggleGroup's items keeps its own keys.** Its arrow
+  keys used to move the group's selection and take the focus.
+- **After a keyed list of ToggleGroup items is reordered, the arrow keys, Home and End follow
+  the new order**, also when the list sits in a component of yours or a TransitionGroup. They
+  kept walking the old one.
+
+### Right to left
+
+- **Parts take the page's direction where they are mounted.** RadioGroup, Select, the menus,
+  Slider and Command wrote `dir="ltr"` on themselves unless you passed `dir`, so in a
+  right-to-left page they read left to right. They now read the place they are in, and turn
+  when it does. A `dir` you pass still wins, and an Accordion, which dropped it, takes it too.
+- **A Slider turns in a right-to-left page, and what you lay over it does not.** A gradient, a mark or a
+  pointer reading of your own that counts from the left has to turn with it, or the Slider takes
+  `dir="ltr"`.
+
+Fixed there:
+
+- A Carousel snaps along the reading direction, commits the right slide, and its arrows point
+  the way they go. A deck's snap, turn, swipe and arrow keys follow too.
+- PagerDots' mark sits on its dot. It was drawn as a bar running off the rail.
+- A Timeline fills from the right, with its marks on the right points.
+- The arrow keys of PagerDots, a Timeline, a SortableList and a Sheet's grip go the way the
+  part reads.
+- A submenu's arrow points to the side it opens on.
+- A table's column heads and its `right`-aligned columns follow the reading direction.
+- The fade of a FadingScroll is at the end that hides something.
+- The scroll progress bar and the rim grow from the right.
+- A SegmentedTabs pill moves with its tab when the page changes direction while it is open.
+
+### Forms, keys and screen readers
+
+| | in 11.4.0 | now |
+| --- | --- | --- |
+| captions, menu labels, Command headings and shortcuts, mouse window from 768 to 1257px | 12.97px at 768, 13.51px at 1024 | 14px |
+| a glass field in a disabled `<fieldset>` | looked as usual, and a RadioGroup and a Slider still worked | disabled, in its looks and in fact |
+| the text of a sortable row and of a static Chip | could not be selected | can be |
+| a Select's height when its text is enlarged | 40px, the text cut | grows with the text |
+| a Select trigger with `h-auto` and a `min-h-*` under 42px | 42.6px | its own floor: `h-auto min-h-8` is 32px |
+| the caption and the column heads of a Table | `--muted-foreground`, 4.30:1 in light | `--muted-foreground-strong`, over 4.5:1; lighter in dark |
+| the label of a Metric in the `cell` posture | `--muted-foreground` | `--muted-foreground-strong`, a shade darker in light and lighter in dark |
+
+New:
+
+- **`:unmount-on-hide="false"` makes closed content findable**, on a Collapsible, an Accordion,
+  one AccordionItem or a ConfiguratorLayer. Without it a closed part is what it was in 11.4.0.
+  With it:
+  - Closed content stays in the page as `hidden="until-found"`. The browser's find, a link to an
+    `id` inside it and a text fragment all open the part, through its own `v-model`. It opens at
+    its full height and fades in, so the words stay where the browser scrolled to them. A press
+    on the trigger still opens it with its travel. A link to a field inside opens the part and puts
+    the focus on the field. A part your page holds closed stays shut, and its trigger takes the focus.
+  - While closed it takes no space and no focus, and a screen reader does not read it. That
+    includes `force-mount` content, which otherwise stays in view at its full height.
+  - A form sends the fields in it and checks them. If the first field to fail is in a closed
+    part, the part opens and the field takes focus. If your page holds the part shut, the field
+    shows all the same, since the form can't go without it. `checkValidity()` moves no focus and
+    opens nothing.
+  - When it closes with focus inside, focus goes to its trigger, or to the Dialog, Sheet or
+    Popover around it if it has none. Otherwise, as in 11.4.0, a modal Dialog or Sheet takes
+    the focus, and anywhere else it is lost.
+  - In an Accordion with one such item, the arrow keys, Home and End go from header to header.
+    Otherwise, as in 11.4.0, they also stop at a RadioGroup or a nested Accordion in an open item.
+  - What it holds is built with the page, not on the first opening, so leave it off where that is
+    costly: a canvas, a long list, a panel repeated on every row.
+  - A disabled part, which nothing can open, leaves the page all the same, and so does a
+    Collapsible or an Accordion among the rows of a menu or a Command. A ConfiguratorLayer's body
+    never leaves the page, so `false` is the only value it takes.
+- **Shift+F10 opens a ContextMenu**, at the element that has focus, on a Mac as well as on
+  Windows. The part sends the same `contextmenu` event a right press does, so a handler of
+  yours on that event hears it too. A Mac with a PC keyboard also has the menu key.
+
+Fixed:
+
+- **A form's reset reaches every glass field**: Checkbox, Switch, RadioGroup, Select,
+  NumberField, Slider, Input, Textarea and the Labeled fields. Each goes back to the value your
+  page last gave it, and says so through `update:modelValue`. A Slider glides there. Before, the fields kept what the
+  person had entered. A Textarea and an Input came out empty while the model still held the
+  text. A reset you cancel changes nothing, and a value you write in your own reset handler
+  stands. A value your page wrote in answer to the person counts as your page's. If picking
+  another country empties the region, a reset brings the first country back and leaves the
+  region empty. To bring both back, write both in your reset handler.
+- **A disabled `<fieldset>` reaches every glass field.** A RadioGroup and a Slider inside one
+  could still be focused and moved.
+- **A blocked submit marks the field it failed on.** A required Checkbox, Switch, RadioGroup,
+  Select or NumberField now takes the invalid edge and `aria-invalid`, and the first one that
+  failed takes focus. Before, focus went to a hidden input. An Input and a Textarea, which had
+  the edge already, take `aria-invalid` too. The mark goes as soon as the field is valid: when
+  its value changes, when `required` or another rule goes, when the field or its `<fieldset>`
+  is disabled, and when you take back a message you set with `setCustomValidity`.
+- **Tab goes round a Dialog, Sheet, Popover or ExpandableContainer past what it can't reach.**
+  A closed or `inert` part at either end is passed over, so Tab from the last control you
+  can use goes to the first, and Shift+Tab goes back. With a closed ConfiguratorLayer at
+  the end of a Dialog, Tab was lost there.
+- **A Slider inside a `<fieldset>` is drawn.** In Chromium one nested inside a wrapper there
+  painted nothing at all.
+- **A Slider's pointer target is at least 24px under a mouse**, on its band and on each thumb.
+  The small slider's was 12px. Nothing moves: the box, the band and the thumb keep their size.
+  The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
+  its near edge to it.
+  A spectrum slider's thumb now has its full 44px on touch, where it had 40.
+- **A Slider's `aria-label` is on its thumbs only.** It was on the wrapper too, where a name is
+  not allowed. A selector such as `.glass-slider[aria-label="…"]` no longer matches; use
+  `[role="slider"][aria-label="…"]`.
+- **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
+  taller. At the usual sizes every height is the one you had: 40px, or yours, whether you set
+  it by class (`h-8`), in CSS (`height: 32px`) or by the rung (`--control-h-md`). Those are now
+  the least height, so text a reader enlarges is never cut. Two cases aren't covered. A trigger
+  with a `min-h-*` of its own and no `h-*` keeps its height; add `h-auto` and it grows. One
+  with `h-auto` already is as tall as its `min-h-*`, as the table says, or as its words where
+  it has none.
+- **A step of a Carousel that shows both dots and a counter is announced once**, where each
+  part announced it. A DeckStage and the dots inside it do the same. Dots that follow
+  something else, such as the photos on one slide, still speak for themselves.
+- **A hint's text is in the page once** for a copy and a find. It was there twice.
+- **TypewriterText holds its phrase once, as one piece of text.** Copying it gave the phrase
+  twice and the cursor's bar. The typed part and the cursor are drawn by CSS now, so
+  `.tw-tail` and `.tw-cursor` are gone from the markup.
+- **An inline Command no longer hides the rest of the page from screen readers**, and its list
+  is named after its field.
+- **A sortable row's text and a static Chip can be selected.** The grip, a lifted row and a row
+  with no grip still can't, since a press there drags.
+- **A NumberField's `aria-label` names the input.** It named the group alone, so a person who
+  tabbed to the input heard no name. An input with a name of its own, or an `id` a label points
+  to, keeps that name.
+- **A ConfiguratorLayer's body is named by its label** as a region, and a Command's field points
+  to its list from the first render.
+- **A Metric in the `cell` posture reads at 4.5:1 or more.** Its label and context take
+  `--muted-foreground-strong` where they took `--muted-foreground`: in light, `hsl(28 24% 30%)`
+  for `hsl(30 22% 40%)`, which read 4.36:1 on the cell's wash.
+- **A Table's caption and heads read at 4.5:1 or more.** They take
+  `--muted-foreground-strong` where they took `--muted-foreground`, which read 4.30:1 on the
+  Table's own plate in light.
+
+### Forced colours, the focus ring and your classes
+
+| | in 11.4.0 | now |
+| --- | --- | --- |
+| a selected part under forced colours (a tab, a Chip, a Card, a Button, a table row, a menu row, a toggle) | a 2px border, so the part grew by up to 4px and its words moved | a 2px edge inside the part's own box; no size changes |
+| a checked Checkbox, Switch or radio button under forced colours | a square border round its 44px target | its filled face, and no square |
+| the selected item of a ToggleGroup under forced colours | its word drawn on a plate of the page's colour, unreadable | its word on the filled item |
+| a focused selected part under forced colours | a border and a ring 2px outside it | one double line, the edge and the ring together |
+| a dialog or popover wearing `glass-top-layer` in Safari and Firefox | opened with no motion, over the browser's own backdrop | fades in as in Chrome, over glass's backdrop. It closes at once there, as before |
+| a part given a class that sets a side it already sets (`p-4` on a part with `px-2`, `flex-1` on one with `shrink-0`) | both classes stayed, and the stylesheet's order chose | yours wins: `p-4`, `flex-1` |
+| a part given an important class and then a plain one of the same family (`!px-2 px-4`) | the plain one replaced it: `px-4` | both stay, and the important one wins: `!px-2` |
+
+New:
+
+- **`--focus-ring-offset`**, `2px`, beside `--focus-ring-width` and `--focus-ring-color`. The ring drawn
+  by `.focus-ring` reads it. Set it on `:root` or on one part.
+- **`--focus-ring-reach`**, 4px, is how far that ring stands past its control: its width and its offset.
+  - A ToggleGroup with a `shape` pads itself by it, so a scrolling box around the group cuts no ring. It
+    works the room out from the `--focus-ring-offset` it sees, set on the page, on a box round it or on the
+    group.
+  - To give that group another room, set `--focus-ring-reach` on the group itself. A value set on the page
+    or on a box round the group isn't read.
+  - Everywhere else the token follows the page's own offset, on `:root`. A clipping box inside a part that
+    sets another offset pads itself by `calc(var(--focus-ring-width) + var(--focus-ring-offset))`.
+
+Fixed:
+
+- **A class of yours that sets a whole family replaces the part's own classes for its sides.** The families:
+  `p-*`, `m-*`, `gap-*`, `size-*`, `rounded-*`, `overflow-*`, `overscroll-*`, `scroll-m-*`, `scroll-p-*`,
+  `border` and `border-*` by width and by a numbered colour, `inset-*`, `flex-1` and its kin, `translate-*`,
+  `line-clamp-*`, and `text-lg/7` over `leading-*`. The other way round, `p-4 px-2`, both stay, as before.
+- **An important class gives way only to a later important one**, in every family: `!px-2 px-4` and
+  `!leading-6 leading-4` keep both, and `!px-2 !px-4` gives `!px-4`. The mark counts at either end, so
+  `text-lg!` is read as a size and no longer drops a part's text colour.
+- A part given `border-t` and `border-b` keeps both. The last used to drop the first.
+- Left as they were: a size alone after a line height (`leading-6 text-lg`) keeps both, since Tailwind's own
+  sheet lets `leading-6` win in either order. `border-spacing-*`, `touch-*`, `@container` and the
+  `tabular-nums` family aren't merged, nor are colours by name (`border-primary`).
+
+### A page rendered on a server
+
+- **A lazy part that hydrates and takes the theme as a prop is drawn anew on a dark page.** The theme turns as
+  its parent mounts, and Vue throws away the server markup of a `defineAsyncComponent` part whose props
+  change before its chunk is in. 11.4.0 kept the markup, and with it the server's light values. To keep the
+  markup, call `useGlobalDark()` inside the lazy part, or pass the theme on once the part has mounted. The
+  same goes for a value from `useBreakpoint` or `useReducedMotion`.
+- **A page rendered on a server and hydrated keeps its attributes right.** The first render in the browser
+  now repeats what the server drew, and the visitor's theme, pointer and motion setting land as each part
+  mounts. In 11.4.0 a dark page kept `aria-pressed="false"` on its DarkModeToggle, and the Aurora's ground,
+  the SegmentedTabs mark, the Timeline's fills, a Dialog and a Sheet could keep the server's class or style.
+  `useGlobalDark`, `useReducedMotion` and `useBreakpoint` follow the same rule in your own components, so
+  while one hydrates they give the server's answer: a hook that you register before `useReducedMotion()` in
+  the same setup reads `false` under Reduce Motion, and one registered after reads `true`. Beside a slow
+  awaited part in the same `<Suspense>`, they give it until that part is in.
+- `useGlobalDark` can be called on a server. It wrote to `document` there and threw.
+- A FourierField no longer calls `getPalette` on a server.
+
 ## 11.4.1 — 2026-12-24
 
 A patch on 11.4.0. Nothing is removed or renamed.

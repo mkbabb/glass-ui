@@ -5,6 +5,99 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
+## 11.5.0
+
+A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a
+default that moved, with the line that keeps 11.4's. A line set on an unlayered `:root` rule beats
+glass's own. Pixel values are at a 16px root.
+
+### Light glass
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--glass-veil-ink`, in light | `oklch(0.28 0.035 70)` | `var(--card)` | `--glass-veil-ink: oklch(0.28 0.035 70);`, with the base below |
+| `--glass-veil-base`, in light | `0.14` | `0.972` | `--glass-veil-base: 0.14;` |
+| `--glass-bound` | (new) | `0.892` in light and `0.77` in dark, the least alpha at which glass's own words read over any ground | (new) |
+| `--card`, `--popover`, in light | `hsl(30 85% 96%)` | `hsl(30 85% 97%)` | set either |
+| `--ink-perimeter` | `0.48` | `0.55` | `--ink-perimeter: 0.48;`, and check a control's edge at 3:1 |
+| `--tier-featured`, `--tier-saved`, in light | `oklch(0.841 0.173 84.2)`, `oklch(0.676 0.176 252.3)` | `oklch(0.500 0.103 84.2)`, `oklch(0.500 0.150 252.3)` | set either |
+| `--control-checked-bg`, both themes | `--primary` at 88% over the floating plate | `--primary` at 90% | set it |
+
+Set the first two inside a light-only rule (`:root:not(.dark)`), since a `.dark` page has an ink and
+a base of its own. A page that already sets a thin base of its own keeps its five rungs, and takes
+the new ink unless it sets that too.
+
+- **In dark, menus, popovers, hints and a Select's list** stand at `.77`, where they stood at `.22` and
+  `.26`. For 11.4's, set `--glass-veil-tier: var(--glass-veil-floating)` on the surface and check its
+  words over your grounds.
+- **A field's fill.** A Select trigger and a ToggleGroup item read
+  `var(--control-surface-bg, var(--input-on-glass))` at the control. Glass gives `--control-surface-bg`
+  no value at the root now, so a rule of yours that reads it needs that fallback. A page that coloured
+  its triggers through `--glass-plate-quiet` sets `--control-surface-bg` instead.
+- **A primary Button's plate** is a honey in light and takes more of the warm in dark. Your own
+  `--glass-capsule-fill`, on the Button or round it, replaces it.
+- **A quiet Button's words in light** read `--muted-foreground-strong`, and so do the words of a
+  ToggleGroup item that is off, in both themes. Where you set `--muted-foreground`, set the strong one too.
+- **Code that parses glass's plate.** `--glass-veil-ink` is `var(--card)` in light, and the rungs above
+  and beside the base are `min(…, var(--glass-bound))`. Resolve them on an element.
+
+### Type
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--font-display-weight`, `--type-weight-display` | 600 | 400 | `--font-display-weight: 600;` |
+| `--type-weight-heading`, `--type-weight-title` | 700 | 400 | set either |
+| `--configurator-section-weight` | 600 | 400 | set it |
+| `--type-caption-floor` | `0.75rem` under a mouse, `0.875rem` on touch | `0.875rem` | `--type-caption-floor: 0.75rem;`, in a rule for a mouse above 768px |
+| `--dropdown-text-secondary` | `var(--control-text-sm)` | the same, 14px at least | `--dropdown-text-secondary: var(--control-text-sm);` |
+| `--type-micro` on touch | `0.6875rem`, 11px | 12px at least, by `--type-micro-floor` | `--type-micro-floor: 0px;` |
+| `--type-display-1`, the least it paints | `1.618rem`, 25.9px | `2.058rem`, 32.9px | `--type-display-1: clamp(1.618rem, 1.2rem + 1.6vw, 2.618rem);` |
+
+### Sizes and padding
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--ui-base-size` | (new) | unset, `1rem` | (new) |
+| `--pad-plate-sm`, `--pad-plate`, `--pad-room` | (new) | 8, 12 and 20px at every width | a plate's padding stepped down under 768px: set these there, to 4, 8 and 12px |
+| `--overlay-pad`, `--overlay-pad-hint` | `12px`, `8px` | `var(--pad-plate)`, `var(--pad-plate-sm)`, the same lengths | no change in value |
+| `--spacing` | Tailwind's, `0.25rem` | glass's theme states it, the same length | don't restate it: glass's parts read it too |
+| `--focus-ring-offset`, `--focus-ring-reach` | (new) | `2px`; the ring's width and its offset, 4px | (new) |
+
+- **A size token's text is an expression**, `calc(2.058*1rem)` where it was `2.058rem`. Code that reads
+  the text as a number reads the property on an element instead.
+- **Content pulled out to a plate's edge** by a negative `--space-family` or `--space-body` margin takes
+  `--pad-room` or `--pad-plate`.
+- **A Select trigger is as wide as its value** outside a LabeledField: add `class="w-full"` where it should
+  fill.
+- **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
+- **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
+  target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on
+  a Button's `:last-child` or `space-x-*` finds one more child.
+
+### Motion
+
+| Token | 11.4 | 11.5.0 | To keep 11.4 |
+|---|---|---|---|
+| `--lq-stretch-x`, `--lq-stretch-y`, `--lq-enter-blur` | 1.06, 0.945, 4px | 1, 1, 0px | set them in a `.liquid-enter` rule of your own |
+| `--enter-overlay-blur`, `--enter-menu-blur` | 6px, 2px | 0px | set either |
+| `--route-lateral-clock`, `--route-lateral-spring` | 210ms on the dock's spring | 370ms on the entrance curve | `--route-lateral-clock: var(--spring-dock-duration); --route-lateral-spring: var(--spring-dock);` |
+| `--route-card-enter-scale` | 0.98 | 1 | set it |
+| `--route-page-clock`, `--route-page-exit-clock` | (new) | 370ms, 222ms | (new) |
+| `--feedback-state-strength` on a StatusDot | whole | 35% for a good, waiting or active mark | `--feedback-state-strength: 100%;` on the mark or round it |
+
+### Direction, forms and find
+
+- **Parts read the page's direction** where they are mounted, and a `dir` you pass still wins. Under a
+  Slider, a track, a mark or a pointer reading of your own that counts from the left turns with it, or the
+  Slider takes `dir="ltr"`.
+- **A Slider's `aria-label` is on its thumbs only.** `.glass-slider[aria-label="…"]` becomes
+  `[role="slider"][aria-label="…"]`.
+- **`.tw-tail` and `.tw-cursor`** are gone from TypewriterText's markup, which draws both in CSS.
+- **Closed content is findable by an opt-in**, `:unmount-on-hide="false"` on a Collapsible, an Accordion, one
+  AccordionItem or a ConfiguratorLayer. Without it a closed part leaves the page, as in 11.4.
+- **A class that sets a whole family** (`p-4`, `border`, `flex-1`) replaces the part's own classes for its
+  sides, and an important class gives way only to a later important one.
+
 ## 11.4.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is
