@@ -15,6 +15,10 @@
 // it sets either, and clears them again on `finished` whatever the outcome. A caller
 // cannot leak a name, and a caller cannot name two cells.
 //
+// ONE CROSSING OWNS THE PAGE. A crossing begun while another runs skips it, and the skipped
+// one finishes a moment later. So the new call first takes back all the old one wrote, and
+// from then on the old one writes and clears nothing.
+//
 // THE LABEL IS ITS OWN NAME, AND THAT IS THE WHOLE OF "LABEL-DROPS-FIRST". I4 measures the
 // tapped icon inhaling "its label already gone". A label inside the window's snapshot
 // cannot leave before the window it is painted into, so the label is lifted into its own
@@ -39,6 +43,17 @@ export const ROUTE_WINDOW_ATTR = "data-route-window";
 export const ROUTE_LABEL_ATTR = "data-route-label";
 /** The root property the `lateral` class reads its swap direction from. */
 export const ROUTE_DIRECTION_PROP = "--route-direction";
+/** On the root while a `lateral` crossing moves the page itself. */
+const ROUTE_PAGE_ATTR = "data-route-page";
+/** On the root once the old window's place is written: its box then stands still. */
+const ROUTE_PLACED_ATTR = "data-route-placed";
+/** Where the old window stood, in px from the new one's left and top, and its width as a
+ *  share of the new one's (`view-transition.css`). */
+const WINDOW_BOX_PROPS = [
+    "--route-window-dx",
+    "--route-window-dy",
+    "--route-window-share",
+] as const;
 
 export interface RouteTransitionOptions {
     /** Which grammar class this navigation is. */
@@ -55,13 +70,23 @@ export interface RouteTransitionOptions {
      * callback — the last moment before the new state is snapshotted.
      */
     target?: () => HTMLElement | null;
-    /** `lateral` only: +1 forward, −1 back, 0 unknown (the arriving card does not travel). */
+    /**
+     * `lateral` only: +1 forward, from the inline end; −1 back, from the inline start.
+     * 0 and unset come in as forward does.
+     */
     direction?: number;
+    /**
+     * `lateral` only: with no `source`, slide the page itself. Off, a crossing with no
+     * window cuts the page, for a site that names and moves its own parts. A `source`
+     * whose destination has no window slides the page whatever this says.
+     */
+    page?: boolean;
 }
 
 /** Everything this helper wrote, so the cleanup is a list rather than a guess. */
 interface NamedElement {
     readonly el: HTMLElement;
+    readonly name: string;
     readonly previous: string;
 }
 
@@ -74,8 +99,11 @@ function nameElement(el: HTMLElement | null | undefined, name: string): NamedEle
     if (!el) return [];
     const previous = el.style.getPropertyValue(VT_NAME_PROP);
     el.style.setProperty(VT_NAME_PROP, name);
-    return [{ el, previous }];
+    return [{ el, name, previous }];
 }
+
+/** Takes back what the running crossing wrote, or null when none runs. */
+let takeBack: (() => void) | null = null;
 
 function labelOf(source: HTMLElement | null | undefined): HTMLElement | null {
     return source?.querySelector<HTMLElement>(`[${ROUTE_LABEL_ATTR}]`) ?? null;
@@ -105,15 +133,32 @@ function prefersReducedMotion(): boolean {
 export function routeTransition(options: RouteTransitionOptions): {
     finished: Promise<void>;
 } {
-    const { nav, mutate, source, target, direction } = options;
+    const { nav, mutate, source, target, direction, page = false } = options;
 
     const root =
         typeof document === "undefined" ? null : document.documentElement;
-    // A stale name from an interrupted predecessor is the silent-skip case, so the sweep
-    // runs unconditionally rather than only over what this call is about to write.
+    takeBack?.();
+    // A stale name is the silent-skip case, so the sweep runs unconditionally rather than
+    // only over what this call is about to write.
     sweepStaleNames();
 
     const named: NamedElement[] = [];
+    const release = (): void => {
+        if (takeBack !== release) return;
+        takeBack = null;
+        // Last written first: a window that is both source and destination was named twice.
+        for (const { el, name, previous } of named.reverse()) {
+            if (el.style.getPropertyValue(VT_NAME_PROP) !== name) continue;
+            if (previous) el.style.setProperty(VT_NAME_PROP, previous);
+            else el.style.removeProperty(VT_NAME_PROP);
+        }
+        for (const prop of [ROUTE_DIRECTION_PROP, ...WINDOW_BOX_PROPS]) {
+            root?.style.removeProperty(prop);
+        }
+        root?.removeAttribute(ROUTE_PAGE_ATTR);
+        root?.removeAttribute(ROUTE_PLACED_ATTR);
+    };
+    takeBack = release;
     let sourceNamed = false;
     // UNDER REDUCE MOTION NOTHING IS NAMED. The sheet's reduced rule holds every group at
     // its new box, so a named window's old picture would be drawn at the destination's
@@ -129,9 +174,12 @@ export function routeTransition(options: RouteTransitionOptions): {
         root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
     }
 
+    const lateral = nav === "lateral" && !prefersReducedMotion();
     const update = async (): Promise<void> => {
+        const from = lateral && sourceNamed ? source?.getBoundingClientRect() : undefined;
         await mutate();
-        if (nav === "route") return;
+        // A later crossing owns the page by now.
+        if (nav === "route" || takeBack !== release) return;
         // A NAME IS ONLY WORTH WRITING IF IT COMPLETES A PAIR. The old state is already
         // captured, so `sourceNamed` is settled fact by now: if nothing in it carried the
         // window name there is no pair to complete, and a lone new half is not a
@@ -144,24 +192,34 @@ export function routeTransition(options: RouteTransitionOptions): {
         // The mirror — a source that resolved and a destination that did not — is not
         // JS's to fix: the name is inside a snapshot the runtime already took. That half
         // is conserved in the sheet, by the `:only-child` forks in `view-transition.css`.
-        if (!sourceNamed) return;
+        if (!sourceNamed) {
+            if (lateral && page) root?.setAttribute(ROUTE_PAGE_ATTR, "");
+            return;
+        }
         // Naming the destination here hands the runtime a matched pair, which is what
         // makes the group interpolate a rect instead of cross-fading two unrelated
         // snapshots.
-        named.push(...nameElement(target?.() ?? null, ROUTE_WINDOW_NAME));
+        const arrived = target?.() ?? null;
+        named.push(...nameElement(arrived, ROUTE_WINDOW_NAME));
+        if (!root || !from) return;
+        if (!arrived) {
+            root.setAttribute(ROUTE_PAGE_ATTR, "");
+            return;
+        }
+        const to = arrived.getBoundingClientRect();
+        if (to.width === 0) return;
+        const box = [
+            `${from.left - to.left}px`,
+            `${from.top - to.top}px`,
+            `${from.width / to.width}`,
+        ];
+        WINDOW_BOX_PROPS.forEach((prop, i) => root.style.setProperty(prop, box[i]!));
+        root.setAttribute(ROUTE_PLACED_ATTR, "");
     };
 
     const { finished } = startViewTransition(update, { types: [nav] });
 
-    return {
-        finished: finished.then(() => {
-            for (const { el, previous } of named) {
-                if (previous) el.style.setProperty(VT_NAME_PROP, previous);
-                else el.style.removeProperty(VT_NAME_PROP);
-            }
-            root?.style.removeProperty(ROUTE_DIRECTION_PROP);
-        }),
-    };
+    return { finished: finished.then(release) };
 }
 
 /**
