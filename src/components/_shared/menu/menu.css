@@ -33,7 +33,11 @@
             border-color var(--duration-control) var(--ease-standard),
             box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
-        min-block-size: max(2rem, var(--touch-target, 2.75rem));
+        /* 32 under a mouse. On touch the row itself is the 44 target (`--control-floor`):
+           rows stand edge to edge, so a hit area around a shorter one would lie over its
+           neighbours and take their presses. */
+        min-block-size: max(2rem, var(--control-floor));
+        line-height: var(--type-leading-small);
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
            `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
            the same `@layer components` at the same 0-1-0 specificity as

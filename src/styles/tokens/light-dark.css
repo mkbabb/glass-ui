@@ -35,6 +35,7 @@
         --control-text: max(var(--type-small), 1rem);
         --type-caption-floor: 0.875rem;
         --control-text-sm: var(--type-caption);
+        --type-micro-floor: 0.75rem;
         --field-text-floor: 1rem;
     }
 }
@@ -43,7 +44,8 @@
    (the coarse block above) and here for a narrow window, whatever the pointer: a site may
    lower the base for its wide mouse windows, and nothing readable goes under 14px on a
    phone. The `-sm` rung is the caption step (times `--ui-scale`, 1 under a mouse), so it
-   floors with it; the micro step under it keeps its 11px. */
+   floors with it; the micro step under it paints 11px, and 12px
+   on touch. */
 @media (width < 768px) {
     :root {
         --type-caption-floor: 0.875rem;

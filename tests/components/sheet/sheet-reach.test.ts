@@ -278,7 +278,7 @@ describe("gate:G-SHEET-REACH — a detent is a size, so the actions stay on the 
             "var(--touch-target)",
         );
         expect(floor, "the region's gutters").toContain("var(--space-body)");
-        expect(floor, "the plate's own padding").toContain("var(--space-family)");
+        expect(floor, "the plate's own padding").toContain("var(--pad-room)");
         expect(floor, "the seams it draws").toContain("var(--sheet-seam-width)");
         expect(floor, "the body's last line").toContain("1lh");
         expect(

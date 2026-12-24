@@ -267,6 +267,8 @@ Every other `--shadow-*` name in the stylesheets is internal and may change in a
 
 **The easing seam.** `<EasingCurve>` writes `--easing-curve-accent: var(--motion-accent, var(--viz-legendre))` on its own wrapper, so that name is already bound on the curve's subtree and an ancestor's `--easing-curve-accent` never reaches it. The one free arm is `--motion-accent`: set it on or above the curve to re-point the accent.
 
+**The plate pads.** A plate's padding belongs to its role and is the same at every width: `--pad-room` (20px) in a Dialog, a Sheet and a room Card, `--pad-plate` (12px) in a Card, a menu, a popover and a toast, `--pad-plate-sm` (8px) in a small Card and a hint. Both of the larger two follow `--radius-surface` once it passes them. The `--space-*` rungs are the gaps, and they step down under 768px, so content that bleeds to a plate's edge pulls out by the pad, `margin-inline: calc(-1 * var(--pad-room))`.
+
 **The base size.** `--ui-base-size` is the one length glass is drawn from: every size, gap, corner and type step glass states in `rem` ships as a multiple of it. Unset, it is `1rem`, so glass follows the page's root and the reader's own text size. A page whose root is not 16px sets one line and glass keeps its size there:
 
 ```css

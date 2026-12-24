@@ -364,8 +364,11 @@
         padding: 0.25rem 0.625rem;
         /* The touch floor: `--control-floor` is 0 on a fine pointer and the 44px target
            under a coarse one (tokens/light-dark.css), so a tab, and the strip with it,
-           grows to a target a finger can hold. */
-        min-block-size: var(--control-floor);
+           grows to a target a finger can hold. A narrow window takes the same floor
+           whatever its pointer (below). The tab grows its box, not a hit area: the strip
+           is a scroller, which cuts whatever stands past it. */
+        --_tab-floor: var(--control-floor);
+        min-block-size: var(--_tab-floor);
         /* The button silhouette reads the SAME orientation-aware seam the indicator does
            (`--bouncy-slider-radius`): horizontal → `--radius-tab` (the control stadium),
            vertical → the parent's `--radius-strip` rebind (the bounded column-stack corner).
@@ -373,7 +376,8 @@
            indicator — one role decision, not a second raw radius. */
         border-radius: var(--bouncy-slider-radius);
         font: inherit;
-        font-size: var(--type-caption);
+        /* The control rung, as the Button beside it. */
+        font-size: var(--control-text);
         /* THE WATERMARK, not a dimmed white. An unselected label is a cream-WARM
            shift of the resting ink, never a grey knocked back with opacity: hue is
            what carries "this is the same family, asleep", and opacity carries only
@@ -394,10 +398,24 @@
             outline-color var(--duration-instant) var(--ease-standard);
     }
 
+    /* The floor on the inline axis, for a tab with a one-letter label: a strut with no
+       height, so the tab keeps its own minimum, its label, wherever that is wider. */
+    .segmented-tab::after {
+        content: "";
+        display: block;
+        block-size: 0;
+        inline-size: max(0px, var(--_tab-floor) - 1.25rem);
+    }
+
+    @media (max-width: 639.98px) {
+        .segmented-tab {
+            --_tab-floor: var(--touch-target);
+        }
+    }
+
     @media (min-width: 640px) {
         .segmented-tab {
             padding: 0.3125rem 0.75rem;
-            font-size: var(--type-small);
         }
     }
 

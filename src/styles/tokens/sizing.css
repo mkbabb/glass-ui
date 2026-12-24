@@ -58,6 +58,9 @@
        states it again for touch and for windows under 768px, so a site that lowers this one
        for its wide mouse windows keeps 14px on a phone. */
     --type-caption-floor: 0.875rem;
+    /* THE MICRO FLOOR, declared here for the same reason: 0 under a mouse, where the micro
+       step paints its 11px, and 12px on touch (light-dark.css's coarse block). */
+    --type-micro-floor: 0px;
     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
        `:not([class*=size-])` host-sized-icon escape intact. */
@@ -119,22 +122,17 @@
        changes. A px name could not survive that transposition, and `--space-3` would
        collide with Tailwind's own scale where `p-3` already means 12px.
 
+       A plate's own padding is not a rung: it is `--pad-*`, below. The padding roles here
+       are the insets inside one.
+
        | rung    | px | padding role                                    | gap role                                     |
        |---------|----|-------------------------------------------------|----------------------------------------------|
        | residue |  4 | concentric residue · inline-mark block inset    | intra-atom — dot ↔ caption                   |
        | atom    |  8 | atom ↔ glyph · pager pill · tooltip plate       | control ↔ glyph · term ↔ value               |
-       | body    | 12 | list plate + row · field inset ·                | peer ↔ peer, same rank; row ↔ row            |
-       |         |    | THE PRESENTED PLATE — card/popover/menu/toast   |                                              |
-       | family  | 20 | THE ROOM PLATE — dialog/sheet/drawer ·          | item ↔ item; THE SEPARATOR CHANNEL           |
-       |         |    | showcase frame                                  |                                              |
+       | body    | 12 | list row · field inset                          | peer ↔ peer, same rank; row ↔ row            |
+       | family  | 20 | showcase frame                                  | item ↔ item; THE SEPARATOR CHANNEL           |
        | section | 32 | section frame · page gutter                     | at this distance NO rule is ever drawn       |
        | page    | 52 | page-section break (block axis only)            | page-section                                 |
-
-       THE PAIRING LAW: `pad(role) = r(role) − 4`. Room 24−20=4 · card 16−12=4 ·
-       control 10−8=2→floor · stadium control (h/2)−4 = 10/14/16/18. Every radius
-       rung paired with the padding rung one below it yields the 4px floor exactly,
-       and it is the pairing law — not the plate labels — that is the arithmetic
-       ground.
 
        THE GAP RATIO: section : family : body = 32 : 20 : 12 = 8 : 5 : 3.
 
@@ -148,6 +146,17 @@
     --space-family:  1.25rem; /* 20px */
     --space-section: 2rem;    /* 32px */
     --space-page:    3.25rem; /* 52px */
+
+    /* THE PLATE PADS. A plate's padding belongs to its role and holds at every width; the
+       rungs above step down at 768px and carry the gaps. Each pad is set from the plate's
+       corner: the corner less 4px, so what sits against the padding rounds by 4, and never
+       under the role's own floor, which the 10px surface corner is under. A theme that
+       rounds its surfaces past the floor (`--radius-surface: 1.5rem`) deepens the pads
+       with them, up to a bound. Content that bleeds to a plate's edge pulls out by the
+       same name (`margin-inline: calc(-1 * var(--pad-room))`). */
+    --pad-plate-sm: 0.5rem; /* 8 — a small card, a hint */
+    --pad-plate: clamp(0.75rem, var(--radius-surface) - 4px, 2rem); /* 12 — a card, a menu, a popover, a toast */
+    --pad-room: clamp(1.25rem, var(--radius-surface) - 4px, 3.25rem); /* 20 — a dialog, a sheet, a room card */
 
     /* φ² and φ³ — a DERIVED pair off the series on purpose: they name the audacious
        chassis' own φ-continuation, not a rank, so they neither extend the six rungs

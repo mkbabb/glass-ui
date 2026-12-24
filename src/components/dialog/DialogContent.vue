@@ -449,7 +449,7 @@ const exitPress = useExitPress(
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
     "--radius-ctx": "var(--radius-surface)",
-    "--radius-inset": "var(--space-family)",
+    "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),

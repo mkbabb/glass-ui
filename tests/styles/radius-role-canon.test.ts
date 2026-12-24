@@ -561,16 +561,16 @@ describe("7. this wave's role bindings", () => {
         expect(close![1]).not.toMatch(/--radius-(?:xs|sm)\b/);
     });
 
-    it("Dialog plate wears the surface role, and pads on the family rung", () => {
+    it("Dialog plate wears the surface role, and pads on the room pad", () => {
         // The dialog and the sheet read the surface role (10), the card's corner, and pad
-        // on `--space-family` (20); a card inside reads the relay's floor.
+        // on `--pad-room` (20); a card inside reads the relay's floor.
         const plate = strip(read("src/components/dialog/styles.css")).match(
             /:where\(\[data-slot="dialog-content"\]\)\s*\{([^}]*)\}/,
         );
         expect(plate, "the plate rule exists").not.toBeNull();
         expect(plate![1]).toMatch(/border-radius:\s*var\(--radius-surface\);/);
-        expect(plate![1]).toMatch(/padding-inline:\s*var\(--space-family\);/);
-        expect(plate![1]).toMatch(/padding-block:\s*var\(--space-family\);/);
+        expect(plate![1]).toMatch(/padding-inline:\s*var\(--pad-room\);/);
+        expect(plate![1]).toMatch(/padding-block:\s*var\(--pad-room\);/);
         expect(px(resolveAlias(RADIUS_DECLS, "--radius-surface"))).toBe(ROLE_PX.surface);
     });
 

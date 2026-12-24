@@ -16,8 +16,8 @@
 
 @layer components {
     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
-       ONE pad, inline == block. `r : pad = 16 : 12` — the pairing law, residue
-       exactly one rung (4). Two gaps and only two: INTRA-group (title ↔
+       ONE pad, inline == block, the role's (`--pad-plate`, tokens/sizing.css) and the same
+       at every width. The gaps step down on a phone. Two gaps and only two: INTRA-group (title ↔
        description, footer member ↔ member) and GROUP ↔ GROUP (header ↔ content ↔
        footer).
 
@@ -37,7 +37,7 @@
        `::after` and a nested surface that derives its corner from `--radius-ctx` follow
        this card's corner, never one inherited from a Dialog or a Sheet around it. */
     .card {
-        --card-pad: var(--space-body); /* 12 */
+        --card-pad: var(--pad-plate); /* 12, at every width */
         --card-gap: var(--space-atom); /* 8 — intra-group */
         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
         --radius-ctx: var(--radius-card); /* the surface role, 10 */
@@ -49,18 +49,18 @@
     /* The room keeps its pad and draws the card's corner, the surface role that
        Dialog and Sheet read too. */
     .card[data-corner="room"] {
-        --card-pad: var(--space-family); /* 20 */
+        --card-pad: var(--pad-room); /* 20 */
     }
 
     .card[data-size="sm"] {
-        --card-pad: var(--space-atom); /* 8 */
+        --card-pad: var(--pad-plate-sm); /* 8 */
         --card-gap: var(--space-residue); /* 4 */
         --card-group-gap: var(--space-atom); /* 8 */
     }
 
     /* A small room card is one rung down, as a small card is. */
     .card[data-corner="room"][data-size="sm"] {
-        --card-pad: var(--space-body); /* 12 */
+        --card-pad: var(--pad-plate); /* 12 */
     }
 
     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.

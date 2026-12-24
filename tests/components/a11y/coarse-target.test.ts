@@ -111,7 +111,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         // still override it from any ancestor scope. The fallback stays only as long
         // as it agrees with the declaration — a divergent pair is the masking class.
         const declared = readFileSync(SIZING, "utf8").match(
-            /--slider-touch-target:\s*([\d.]+)rem/,
+            /--slider-touch-target:\s*max\(([\d.]+)rem, 44px\)/,
         );
         expect(declared, `${SIZING} declares --slider-touch-target`).not.toBeNull();
         expect(Number(declared![1]) * 16).toBe(TARGET_FLOOR_PX);

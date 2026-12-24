@@ -5,10 +5,10 @@
  * field-control override, a radius doc-row, base.css's focus-ring); the SFC ships no
  * <style> block and this partial is the single place the plate's geometry is authored.
  *
- * EVERY SPACE VALUE IS A NAMED RUNG. `tokens/sizing.css` §1.1 is the ONE mobile
- * transposition in the library: at ≤768px every rung steps down exactly one. So
- * `--space-family` is 20 → 12, `--space-body` 12 → 8, `--space-atom` 8 → 4 and the
- * whole plate transposes for free — no width query is authored here, and none may be.
+ * EVERY SPACE VALUE IS A NAMED RUNG. The plate's padding is its role's, `--pad-room`, 20
+ * at every width; the gaps are the space rungs, which step down one at ≤768px
+ * (`tokens/sizing.css` §1.1): `--space-body` 12 → 8, `--space-atom` 8 → 4. No width query
+ * is authored here, and none may be.
  */
 
 /* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
@@ -26,8 +26,8 @@
         grid-template-columns: minmax(0, 1fr);
         gap: var(--space-body);
         inline-size: min(100% - 2 * var(--space-section), 32rem);
-        padding-inline: var(--space-family);
-        padding-block: var(--space-family);
+        padding-inline: var(--pad-room);
+        padding-block: var(--pad-room);
         /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
            not move the page behind it. Under a modal dialog the root lock holds the page
            as well; a `modal={false}` dialog can leave the page live, and then this is the
@@ -63,7 +63,7 @@
     }
 
     /* THE ✕ GUTTER. The close button is absolutely positioned at `inset-inline-end:
-     * --space-family`, which is exactly the plate's own inline pad — so it occupies the last
+     * --pad-room`, which is exactly the plate's own inline pad — so it occupies the last
      * `--touch-target` of the CONTENT box, on top of whatever the header flows there. At the
      * shipped 16px ✕ that was a 16px collision zone; the 44px target this wave owes A6
      * TRIPLES it, and a long title measurably ran under the glyph. The header therefore
@@ -195,8 +195,8 @@
      * every state into the same wash. */
     :where([data-slot="dialog-close"]) {
         position: absolute;
-        inset-block-start: var(--space-family);
-        inset-inline-end: var(--space-family);
+        inset-block-start: var(--pad-room);
+        inset-inline-end: var(--pad-room);
         display: inline-flex;
         align-items: center;
         justify-content: center;

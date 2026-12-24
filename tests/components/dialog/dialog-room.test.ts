@@ -68,8 +68,8 @@ describe("G-DLG-ROOM · the plate is a room", () => {
     });
 
     it("pads block === inline on ONE named rung, with no minted multiplier", () => {
-        expect(declOf(plate(), "padding-inline")).toBe("var(--space-family)");
-        expect(declOf(plate(), "padding-block")).toBe("var(--space-family)");
+        expect(declOf(plate(), "padding-inline")).toBe("var(--pad-room)");
+        expect(declOf(plate(), "padding-block")).toBe("var(--pad-room)");
         // The `--overlay-pad-*` ladder and its sqrt-phi block lift are gone. 30.528 is on
         // no series, and a block axis that disagrees with the inline one is not a pad.
         // (√φ survives one rung further down as the TYPE interval, which is its job.)
@@ -188,7 +188,7 @@ describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
     });
 
     it("reserves its own gutter on the header, and only where a ✕ renders", () => {
-        // The ✕ sits at `inset-inline-end: --space-family` — the plate's own inline pad —
+        // The ✕ sits at `inset-inline-end: --pad-room` — the plate's own inline pad —
         // so it occupies the last `--touch-target` of the content box, over the header.
         // 16px of collision became 44px when the target grew to meet A6.
         const gutter = blockOf(

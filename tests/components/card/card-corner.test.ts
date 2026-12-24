@@ -35,8 +35,8 @@ describe("Card corner", () => {
         expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
     });
 
-    it("pads the room one rung wider than the card, and a small room one rung down", () => {
-        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
-        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
+    it("pads the room with the room pad, and a small room with the card", () => {
+        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--pad-room)");
+        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
     });
 });

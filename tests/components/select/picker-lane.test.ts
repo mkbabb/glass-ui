@@ -231,7 +231,7 @@ describe("W-PICKER lane battery", () => {
         expect(read("src/styles/tokens/offsets.css")).toContain(
             "--overlay-max-block: min(24rem, 60dvh)",
         );
-        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: 12px");
+        expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: var(--pad-plate)");
     });
 
     it("G4 — the option radius is the list row's rule, not a literal", () => {
