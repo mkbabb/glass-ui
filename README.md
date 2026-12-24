@@ -292,7 +292,18 @@ every `--control-h-xs|sm|md|lg` rung is a `max()` against it, so no `--ui-scale`
 below 1 can drop a control under the floor. `[data-control-target]` is the
 attribute opt-in — one shared rule in `styles/utilities/responsive.css` floors
 both axes of any element wearing it under coarse pointer, and you can put it on
-your own interactive faces. `.control-bit` is the binary-control register
+your own interactive faces. Glass's own controls (Button, the Select trigger,
+Timeline's marks, ExpandableContainer's toggle, SortableList's handle) take the target
+as a hit area around them instead. On touch each keeps the size its own tokens or your
+`height` give it, a finger lands on it up to 22px from its centre, and the area adds
+nothing to a scroller's width. Beside another control the area stops at that control's
+edge, so a press on what a control paints is always that control's; leave 44px between
+centres where each should have its full target. A scroller or an
+`overflow: hidden` box cuts the area where it cuts the control, and so does `overflow: hidden`
+on the control itself. A Button is never shorter than its `size`,
+on touch as with a mouse (50px and 40px at `md`), so `h-8` alone doesn't shrink one:
+take a smaller `size`, or set `min-h-8` with it. A Button drawn `as-child` holds nothing but your element,
+so it keeps the attribute's floor. `.control-bit` is the binary-control register
 (checkbox · switch · radio): the host itself is the ≥44 seat, in flow, and the
 paint sits on the smaller `.control-bit__face` child — so the rect the pointer
 hits is the rect `getBoundingClientRect` reads, and the paint stays small.

@@ -87,6 +87,17 @@
             oklch(from var(--foreground) l c h / var(--ink-seam));
     }
 
+    /* On touch a row is the target's height and the list's inset holds the target's
+       overhang past the grip, so each grip's 44px area stays inside its own row: rows
+       stand edge to edge, and the plate clips what runs past it. */
+    .sortable-list {
+        padding-inline: max(var(--space-body), (var(--control-floor) - 1.5rem) / 2);
+    }
+
+    .sortable-item__content {
+        min-block-size: max(0px, var(--control-floor) - 2 * var(--space-body));
+    }
+
     /* Two poles when there are two things to distribute, one left-packed child when
        there is one. `justify-content` buys the whole F13 horizontal cure for one
        declaration and zero API — the 7.0.0 row left 74.9% of its box empty at 1440 and
@@ -178,8 +189,7 @@
 
     /* ── the grip ───────────────────────────────────────────────────────────────
        32 = the glyph plus its own padding on both sides, on the control role, as an
-       icon-only Button. The coarse floor arrives through the existing
-       `[data-control-target]` responsive block (44), which is why no 44 appears here. */
+       icon-only Button. On touch its 44px target is an area around it (`HitArea`). */
     .sortable-handle {
         --sortable-grip-glyph: var(--icon-md);
         display: inline-flex;

@@ -129,8 +129,7 @@
         place-items: center;
         border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
         /* A glyph target on a floating plate reads the control role, as an icon-only
-         * Button does. The box is already ≥44px under a coarse pointer via the shared
-         * `[data-control-target]` floor (`utilities/responsive.css`). */
+         * Button does. On touch the size token rises to 44px. */
         border-radius: var(--radius-control);
         background: color-mix(in srgb, var(--card) 70%, transparent);
         color: var(--muted-foreground);

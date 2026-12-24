@@ -17,6 +17,7 @@ import {
 import { cn } from "../_shared/class-names";
 import { partElement } from "../_shared/field/participation";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+import { HitArea } from "../_shared/hit/HitArea";
 import { fixedHostAttrs } from "../_shared/primitive";
 import { injectSelectOpenInput } from "./openInput";
 
@@ -57,10 +58,9 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
        a flat cream pill lacks).
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
-    <!-- `data-control-target` is the shared coarse-pointer 44px floor
-       (utilities/responsive.css) that Button, SegmentedTabs and Slider already ride:
-       without it a trigger a host sets lower (a compact `h-8`) painted under the touch
-       target on a phone. -->
+    <!-- `data-control-target` and `HitArea` are the shared coarse-pointer 44px target
+       (utilities/responsive.css), an area around the trigger: one a host sets lower (a
+       compact `h-8`) keeps that height on a phone and still takes a finger's press. -->
     <RekaSelectTrigger
         ref="triggerRef"
         data-engagement="disclosed"
@@ -101,5 +101,6 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
                 class="transition-disclosure data-[turned]:rotate-180 h-4 w-4 shrink-0 opacity-(--select-chevron-opacity)"
             />
         </RekaSelectIcon>
+        <HitArea />
     </RekaSelectTrigger>
 </template>

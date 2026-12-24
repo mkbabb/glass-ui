@@ -29,6 +29,7 @@ import { Primitive } from "reka-ui";
 import type { Size, Tone } from "../_shared/axes";
 import { cn } from "../_shared/class-names";
 import type { PrimitiveProps } from "../_shared/primitive";
+import { HitArea } from "../_shared/hit/HitArea";
 import DotRing from "../_shared/feedback/DotRing.vue";
 import { asElement } from "../../composables/motion/core/asElement";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
@@ -217,5 +218,6 @@ installPress();
             <span v-show="loading" class="button-mark"><DotRing /></span>
         </Transition>
         <slot />
+        <HitArea v-if="!asChild" />
     </Primitive>
 </template>

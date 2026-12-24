@@ -5,6 +5,7 @@ import { springPreset } from "../../composables/motion/spring/springPresets";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useSpring } from "../../composables/motion/spring/useSpring";
+import { HitArea } from "../_shared/hit/HitArea";
 import { accentFor, aggregate, fillFor, layout } from "./geometry";
 import type { TimelineProps, TimelineSegment } from "./types";
 import { installPress } from "../../composables/motion/engage/engageMarks";
@@ -380,6 +381,7 @@ installPress();
                             <path d="M5 13l4 4L19 7" />
                         </svg>
                     </span>
+                    <HitArea />
                 </button>
             </li>
         </ul>
@@ -420,9 +422,7 @@ installPress();
         position: relative;
         /* The end marks sit centred on the track's ends, so half a mark's target lies
            past each end. The plate reserves it on the inline axis as the marks row
-           reserves it on the block axis below: a target never overhangs the plate.
-           Half the fine target (`.tl__mark`, 1.5rem); the coarse arm below takes half
-           of `--touch-target`. */
+           reserves it on the block axis below: half a mark (`.tl__mark`, 1.5rem). */
         padding-inline: 0.75rem;
     }
 
@@ -453,10 +453,7 @@ installPress();
         padding: 0;
         list-style: none;
         pointer-events: none;
-        /* The axis reserves the tallest REAL target, not a decorative floor: WCAG
-           2.5.8's 24px at fine. The 44px coarse reservation is one rule below, in
-           this component's own `(pointer: coarse)` arm — an unconditional 44 would
-           bank 20px of dead vertical on every desktop. */
+        /* The axis reserves the mark's own height, WCAG 2.5.8's 24px. */
         min-block-size: 1.5rem;
     }
 
@@ -556,15 +553,9 @@ installPress();
     }
 
     /* ── MARKS ─────────────────────────────────────────────────────────────────────
-       The hit box inflates and the paint never does: the `<button>` carries the
-       target, an inner `<span>` carries the disc. `[data-control-target]` DECLARES
-       the mark a coarse-floor member — it is the census marker every interactive
-       face in the library carries — but it cannot deliver the floor here: the shared
-       rule in `utilities/responsive.css` is a bare attribute selector (0,1,0) and
-       Vue suffixes every scoped selector with `[data-v-*]`, so this rule ships as
-       (0,2,0) and out-specifies it on the very two properties it sets. The floor is
-       therefore re-declared at this component's own specificity, off the SAME
-       `--touch-target` token — see the `(pointer: coarse)` arm below. */
+       The `<button>` is the 24px mark and an inner `<span>` carries the disc. On a coarse
+       pointer its 44px target is an area around it (`HitArea`,
+       `utilities/responsive.css`), so the row and its reserves are the same on touch. */
     .tl__mark {
         display: grid;
         place-items: center;
@@ -580,25 +571,6 @@ installPress();
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: 2px;
         transition: outline-color var(--duration-instant) var(--ease-standard);
-    }
-
-    /* WCAG 2.5.5's 44px, where a finger is the pointer. One value read from one
-       token at two declaration sites — never a second number typed beside it. The
-       row reserves the inflated box too, or a 44px mark overhangs a 24px list by
-       10px on both edges. */
-    @media (pointer: coarse) {
-        .tl {
-            padding-inline: calc(var(--touch-target) / 2);
-        }
-
-        .tl__marks {
-            min-block-size: var(--touch-target);
-        }
-
-        .tl__mark {
-            min-inline-size: var(--touch-target);
-            min-block-size: var(--touch-target);
-        }
     }
 
     .tl__mark:focus-visible {

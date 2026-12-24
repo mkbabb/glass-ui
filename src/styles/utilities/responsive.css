@@ -1,10 +1,41 @@
-/* Interactive faces opt into the shared coarse-pointer floor. Their fine-pointer
-   geometry remains component-owned and byte-for-byte unchanged. */
+/* The coarse-pointer floor. An element that wears `data-control-target` is at least the
+   touch target on both axes. A glass control wears it too, and carries its target as an area
+   around it instead (`_shared/hit/HitArea.ts`): the control keeps the size its own tokens
+   give it, and a centred box of at least the target takes the touch. Beside a neighbour the
+   area stops at the neighbour's edge (`--_hit-*`, `_shared/hit/crowd.ts`). Fine-pointer
+   geometry is the component's own. */
 @layer components {
+    glass-hit {
+        display: none;
+    }
+
     @media (pointer: coarse) {
-        [data-control-target] {
+        [data-control-target]:not(:has(> glass-hit)) {
             min-block-size: var(--touch-target, 2.75rem);
             min-inline-size: var(--touch-target, 2.75rem);
+        }
+
+        :where([data-control-target]:has(> glass-hit)) {
+            position: relative;
+        }
+
+        glass-hit {
+            display: block;
+            position: absolute;
+            inset: 0;
+            contain: layout;
+            /* Holds the target as a length `crowd.ts` can read, in a shadow root too. */
+            scroll-margin: var(--touch-target, 2.75rem);
+        }
+
+        glass-hit::after {
+            content: "";
+            position: absolute;
+            --_past: min(0px, (100% - var(--touch-target, 2.75rem)) / 2);
+            top: max(var(--_past), var(--_hit-top, -100vmax));
+            right: max(var(--_past), var(--_hit-right, -100vmax));
+            bottom: max(var(--_past), var(--_hit-bottom, -100vmax));
+            left: max(var(--_past), var(--_hit-left, -100vmax));
         }
     }
 }

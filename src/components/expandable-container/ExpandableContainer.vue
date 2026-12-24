@@ -40,6 +40,7 @@
                             @click="expand"
                         >
                             <Maximize2 class="expandable-container__icon" aria-hidden="true" />
+                            <HitArea />
                         </button>
                     </slot>
                 </div>
@@ -63,6 +64,7 @@
                                 @click="collapse"
                             >
                                 <Minimize2 class="expandable-container__icon" aria-hidden="true" />
+                                <HitArea />
                             </button>
                         </slot>
                     </div>
@@ -75,6 +77,7 @@
 
 <script setup lang="ts">
 import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
+import { HitArea } from "../_shared/hit/HitArea";
 import { Maximize2, Minimize2 } from "@lucide/vue";
 import { FocusScope } from "reka-ui";
 import { registerShortcut } from "../../composables/keyboard";

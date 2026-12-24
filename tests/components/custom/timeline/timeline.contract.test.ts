@@ -251,38 +251,23 @@ describe("T-A11Y-1 — one roving tab stop over the mark list", () => {
     });
 });
 
-describe("T-TARGET-1 — the coarse floor actually reaches the mark", () => {
-    it("the shared `[data-control-target]` rule is OUT-SPECIFIED by the scoped mark", () => {
-        // The shared rule is a bare attribute selector — (0,1,0). Vue suffixes
-        // every scoped selector with `[data-v-*]`, so `.tl__mark` ships as
-        // (0,2,0) and wins on the very two properties the shared rule sets. The
-        // attribute alone therefore cannot lift this mark to 44px, whatever the
-        // markup says.
-        const shared = readFileSync(RESPONSIVE, "utf8");
-        expect(shared).toMatch(
-            /@media\s*\(pointer:\s*coarse\)[\s\S]*?\[data-control-target\]\s*\{/,
-        );
-        expect(shared).not.toMatch(/[.#][\w-]+\[data-control-target\]/);
-
+describe("T-TARGET-1 — a mark's 44px touch target is an area around it", () => {
+    it("the mark keeps its 24px box on every pointer", () => {
         const mark = live.match(/\.tl__mark\s*\{([\s\S]*?)\}/);
         expect(mark, `${SFC} declares a .tl__mark rule`).not.toBeNull();
         expect(mark![1]).toMatch(/min-inline-size:\s*1\.5rem/);
         expect(mark![1]).toMatch(/min-block-size:\s*1\.5rem/);
+        expect(live).not.toMatch(/pointer:\s*coarse/);
     });
 
-    it("so the SFC re-declares the floor at its own specificity, off `--touch-target`", () => {
-        // MUTATION THAT REDS THIS: delete the coarse arm and lean on the shared
-        // attribute rule — which never bit. WCAG 2.5.5's 44px is the intent the
-        // markup's `data-control-target` declares; this is where it lands.
-        const coarse = atRuleBody(live, "@media (pointer: coarse)");
-        expect(coarse, `${SFC} declares a (pointer: coarse) arm`).not.toBeNull();
-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-inline-size:\s*var\(--touch-target/);
-        expect(coarse!).toMatch(/\.tl__mark\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
-        // The row reserves the inflated box, or a 44px mark overhangs a 24px
-        // list by 10px on both edges.
-        expect(coarse!).toMatch(/\.tl__marks\s*\{[^}]*min-block-size:\s*var\(--touch-target/);
-        // One value, two declaration sites — never a re-typed 2.75rem.
-        expect(coarse!).not.toMatch(/2\.75rem/);
+    it("each mark carries the hit area the shared coarse rule sizes", () => {
+        const wrapper = mount(Timeline, { props: { segments, label: "Install" } });
+        for (const mark of wrapper.findAll(".tl__mark")) {
+            expect(mark.attributes("data-control-target")).toBe("");
+            expect(mark.find("glass-hit").exists()).toBe(true);
+        }
+        const shared = readFileSync(RESPONSIVE, "utf8");
+        expect(shared).toMatch(/glass-hit::after\s*\{[^}]*var\(--touch-target/);
     });
 });
 
