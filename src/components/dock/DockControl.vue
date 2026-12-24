@@ -60,8 +60,9 @@ const props = withDefaults(
          * suppressed — so the row geometry holds and AT can still discover it.
          */
         disabled?: boolean;
-        // `as` and `asChild` are deleted: no app passed them. The host
-        // is a button. `type` stays: value.js passes `type="submit"` (SlugEditLayer.vue).
+        // `as` and `asChild` are no props. The host is a button, and a host tag passed
+        // through the attributes (`as="a"` with an `href`) still reaches it. `type` stays:
+        // value.js passes `type="submit"` (SlugEditLayer.vue).
         class?: HTMLAttributes["class"];
     }>(),
     {

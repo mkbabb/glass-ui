@@ -39,20 +39,6 @@
     /* No reader in src/: the `--stretch` squish this capped is gone. Left for the seat
        that owns it. */
     --dock-morph-max-stretch: 1.14;
-
-    /* ── The collapse-on-scroll trigger-points ─────────────────
-       The dock-search optional shrink-on-scroll (composing useScrollChrome — the
-       native dual-path reader, persistent-default) reads these two tunable px
-       trigger-points: the shrink BEGINS at `--dock-search-shrink-start` of scroll and
-       reaches the compact form at `--dock-search-shrink-end` (the words
-       `scrollInflectionPoint` generalized into dock-scoped tokens). They ride
-       `--dock-scale` transitively (a coarse-pointer dock's trigger-points scale with
-       its geometry), and a consumer retunes the inflection in ONE write. NOTE the
-       PERSISTENT default — these are inert unless the consumer opts in via
-       `collapseOnScroll`; the morph itself NEVER fires on a passive scroll (the
-       iOS-27 lesson — the scroll path is the distinct compositor shrink). */
-    --dock-search-shrink-start: calc(0rem * var(--dock-scale));
-    --dock-search-shrink-end: calc(7.25rem * var(--dock-scale));
 }
 
 @layer components {
