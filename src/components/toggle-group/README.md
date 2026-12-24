@@ -52,9 +52,13 @@ The Slider keeps its own arrow keys.
 ## The focus ring's room
 
 A focus ring stands `--focus-ring-reach` past its control (4px). A group with a `shape`
-pads itself by that much, so a scrolling or clipping box around it cuts no ring. A host of
-your own that clips can read the same token.
+pads itself by that much, so a scrolling or clipping box around it cuts no ring.
 
-The group follows a `--focus-ring-offset` you set on it or on anything around it. The token
-itself follows the one on `:root`. Where you set an offset on part of a page, a clipping host
-of your own there pads itself by `calc(var(--focus-ring-width) + var(--focus-ring-offset))`.
+Such a group works its room out from the `--focus-ring-offset` it sees, set on the group or
+on anything around it. To give it another room, set `--focus-ring-reach` on the group itself
+(`class="[--focus-ring-reach:12px]"`). A value set on the page, or on a box round the group,
+isn't read.
+
+Everywhere else the token follows the page's own offset, the one on `:root`. A host of your
+own that clips can pad itself by it. Where you set an offset on part of a page, pad a
+clipping host there by `calc(var(--focus-ring-width) + var(--focus-ring-offset))`.
