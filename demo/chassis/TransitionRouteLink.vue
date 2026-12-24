@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed } from "vue";
 import { useRouter, type RouteLocationRaw } from "vue-router";
-import { pushRoute } from "./routeTransition";
 
 defineOptions({ inheritAttrs: false });
 const props = defineProps<{ to: RouteLocationRaw }>();
@@ -22,7 +21,7 @@ function onClick(event: MouseEvent): void {
         return;
     }
     event.preventDefault();
-    void pushRoute(router, props.to);
+    void router.push(props.to);
 }
 </script>
 

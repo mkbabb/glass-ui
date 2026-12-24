@@ -6,7 +6,6 @@ import {
     type Category,
     type Story,
 } from "../stories/manifest";
-import { pushRoute } from "./routeTransition";
 
 export interface CategoryStoryLocation {
     kind: "category";
@@ -45,14 +44,14 @@ export function useStoryNavigation() {
     });
 
     function goTo(categoryId: string, storyId: string): void {
-        void pushRoute(router, `/${categoryId}/${storyId}`);
+        void router.push(`/${categoryId}/${storyId}`);
     }
 
     /** First story of a category (used by rail clicks + jump-to-category shortcuts). */
     function firstOfCategory(categoryId: string): void {
         const category = findCategory(categoryId);
         if (!category || category.stories.length === 0) return;
-        void pushRoute(router, `/${category.id}/${category.stories[0]!.id}`);
+        void router.push(`/${category.id}/${category.stories[0]!.id}`);
     }
 
     /** Every page on the site, in manifest order. */
@@ -64,7 +63,7 @@ export function useStoryNavigation() {
         const loc = current.value;
         if (!loc || pages.length === 0) return;
         const at = pages.indexOf(`/${loc.category.id}/${loc.story.id}`);
-        void pushRoute(router, pages[(at + by + pages.length) % pages.length]!);
+        void router.push(pages[(at + by + pages.length) % pages.length]!);
     }
 
     function next(): void {

@@ -7,6 +7,7 @@ import {
     firstStoryPath,
 } from "./stories/manifest";
 import { loadCodeFace } from "./chassis/code/code-face";
+import { installRouteArrivals } from "./chassis/routeTransition";
 
 /**
  * Routes are derived from the manifest: `/`, a `/:category` section page per category
@@ -109,9 +110,8 @@ router.beforeEach((to) => {
     if (to.meta.codeFace) void loadCodeFace();
 });
 
-// Pre-resolve each lazy route chunk before the View Transition update callback so
-// snapshot capture never includes an unresolved component. Warm chunks resolve
-// synchronously after the first visit.
+// Load each lazy route chunk before the arrival's transition starts, so the page keeps
+// drawing while it loads and the new page's picture never holds an unresolved component.
 router.beforeResolve(async (to) => {
     const comps = to.matched
         .map((r) => r.components?.default)
@@ -121,3 +121,5 @@ router.beforeResolve(async (to) => {
     await Promise.all(comps.map((c) => c().catch(() => undefined)));
     return true;
 });
+
+installRouteArrivals(router);

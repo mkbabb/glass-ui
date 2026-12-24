@@ -51,10 +51,10 @@ describe("W1-E — the shell offers a skip link before it offers the dock", () =
 
     it("activation runs the shell's ONE focus-the-body path", () => {
         // Two mechanisms for one intent is how a shell ends up with two disagreeing
-        // definitions of "the top of the page"; the skip handler and the route-settle
+        // definitions of "the top of the page"; the skip handler and the arrival
         // watch call the same function.
         expect(appShell).toMatch(/function focusMain\(\)/);
-        expect(appShell).toMatch(/void nextTick\(focusMain\)/);
+        expect(appShell).toMatch(/watch\(arrival,[\s\S]*?focusMain\(\)/);
         expect(appShell).toMatch(/function onSkipToContent\(\)[\s\S]*?focusMain\(\)/);
         expect(template).toMatch(/@click\.prevent="onSkipToContent"/);
     });

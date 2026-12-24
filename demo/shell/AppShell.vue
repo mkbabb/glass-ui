@@ -23,6 +23,7 @@ import {
     useRegisteredShortcuts,
 } from "@glass/composables/keyboard";
 import { useStoryNavigation } from "../chassis/useStoryNavigation";
+import { arrival } from "../chassis/routeTransition";
 import { warmFieldHue } from "../chassis/hero/warm-field";
 import {
     shellAuroraConfig as buildShellAuroraConfig,
@@ -87,32 +88,39 @@ function markPointerInput(): void {
     pendingRouteInput = "pointer";
 }
 
-// The SR route-change announce. The atomic keyed swap
-// has no skeleton `aria-busy`, so the live region is the only route-change signal AT
-// receives; it also strands focus at <body>, so on settle we move focus into <main
-// tabindex="-1"> (the new page's top).
+// The page's title, announced once it has arrived. The swap can strand focus at <body>,
+// so the same moment moves focus into <main tabindex="-1">, the new page's top.
 const routeAnnounce = ref("");
 
 // The ONE "put focus in the page body" act, shared by the two callers that need it:
-// the route-settle watch below (which cures the atomic swap stranding focus at
+// the arrival watch below (which cures the atomic swap stranding focus at
 // <body>) and the skip link (W1-E). Two mechanisms for one intent is how the shell
 // ends up with two disagreeing definitions of "the top of the page".
 function focusMain(): void {
     mainEl.value?.focus({ preventScroll: true });
 }
 
+let focusAtSwap: Element | null = null;
 watch(
     () => route.path,
     () => {
         mainEl.value?.scrollTo({ top: 0 });
-        routeAnnounce.value = String(route.meta?.title ?? "");
+        routeAnnounce.value = "";
         showRouteFocus.value = pendingRouteInput === "keyboard";
         pendingRouteInput = null;
-        void nextTick(focusMain);
+        void nextTick(() => (focusAtSwap = document.activeElement));
     },
 );
 
-// THE SKIP LINK (A11Y W1-E). Its target is the SAME <main tabindex="-1"> the settle
+// One move of focus and one announcement an arrival, both once its transition has
+// finished: during it the page is a picture, and a focus ring or a reader would be on a
+// page still in motion. Focus a person has moved meanwhile stays where they put it.
+watch(arrival, (to) => {
+    routeAnnounce.value = String(to?.meta.title ?? "");
+    if (document.activeElement === focusAtSwap || document.activeElement === document.body) focusMain();
+});
+
+// THE SKIP LINK (A11Y W1-E). Its target is the SAME <main tabindex="-1"> the arrival
 // watch focuses, reached through the same call — the href carries the semantic
 // contract AT announces, the handler carries the move. The default is prevented
 // because the native jump would write `#demo-main` into a history-mode SPA URL to
@@ -237,7 +245,7 @@ onMounted(() => {
         <!-- THE SKIP LINK (A11Y W1-E) — FIRST tabbable in the shell, and it has to be
              first in the DOM to be first in the tab order. Without it a keyboard user
              tabs the entire persistent SidebarDock on every first load; the
-             route-settle focus move covers navigations and covers first load not at
+             arrival focus move covers navigations and covers first load not at
              all, which is precisely when a visitor arrives. Hidden until focused (the
              `sr-only` / `focus:not-sr-only` pair) so it costs the pointer user
              nothing, then paints as a real control at the rail's own inset. -->
@@ -270,7 +278,7 @@ onMounted(() => {
         </nav>
 
         <!-- `<main>` owns route scroll and runs the full height; `tabindex="-1"`
-             lets the route-settle watch move focus here. -->
+             lets the arrival watch move focus here. -->
         <main
             id="demo-main"
             ref="mainEl"
@@ -278,10 +286,8 @@ onMounted(() => {
             :data-route-focus="showRouteFocus ? 'keyboard' : null"
             class="demo-main-scroller smooth-scroll relative min-h-0 min-w-0 overflow-y-auto"
         >
-            <!-- Screen-reader route-change announcement. The
-                 atomic keyed swap has no skeleton `aria-busy`, so this polite live
-                 region is the only route-change signal AT receives; the route-settle
-                 watch writes the new page title. -->
+            <!-- The screen reader's word of a new page: the arrival watch writes its
+                 title here. -->
             <p class="sr-only" aria-live="polite" role="status">
                 {{ routeAnnounce }}
             </p>
