@@ -1,0 +1,43 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-tip
+
+ ✓ tests/gates/dev-warnings.test.ts (2 tests) 62ms
+ ❯ tests/gates/orphan-css-partial.test.ts (9 tests | 1 failed) 16ms
+     ✓ the closure is anchored — roots resolve, the walk and the JS reach set are non-trivial 2ms
+     ✓ declaredCssRoots recurses conditional-object CSS export leaves (and skips non-styles leaves) 1ms
+     × no src/ CSS partial is orphaned 3ms
+     ✓ self-test bite — a planted orphan partial reds 0ms
+     ✓ self-test bite — a partial referenced ONLY by an unreachable SFC is NOT rescued (RED) 0ms
+     ✓ self-test bite — a reachable exported SFC keeps its partial GREEN 0ms
+     ✓ self-test bite — channel 2 rescues what channel 1 cannot reach, and carries real weight 8ms
+     ✓ every top-level style rule the reach union ships sits inside an @layer 0ms
+     ✓ self-test bite — a non-token `:root` rule and a block `@variant` each print a row 0ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/orphan-css-partial.test.ts > gate:orphan-CSS-partial — every src/ partial is reachable from a published entry via the source graph > no src/ CSS partial is orphaned
+AssertionError: expected 'src/components/dock/styles/search.css' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ src/components/dock/styles/search.css
+
+ ❯ tests/gates/orphan-css-partial.test.ts:409:36
+    407|     // reachable by a channel; a newly orphaned partial reds here — th…
+    408|     it("no src/ CSS partial is orphaned", () => {
+    409|         expect(orphans.join("\n")).toBe("");
+       |                                    ^
+    410|     });
+    411|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed | 1 passed (2)
+      Tests  1 failed | 10 passed (11)
+   Start at  01:29:29
+   Duration  458ms (transform 63ms, setup 87ms, import 153ms, tests 78ms, environment 265ms)
+
+JSON report written to /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/logs/m15/units-plant.json

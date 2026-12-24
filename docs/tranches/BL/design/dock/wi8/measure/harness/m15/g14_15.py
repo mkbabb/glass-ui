@@ -9,6 +9,8 @@ import glob, json, os, re, subprocess, sys, time
 H = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); L = os.path.join(H, "..", "logs", "m15", "g14"); os.makedirs(L, exist_ok=True)
 sys.path.insert(0, os.path.join(H, "m14m"))
 import g14snap14m as S
+MX = os.path.join(H, "m15", "q", "g14", "max")
+MAX = float(open(MX).read()) if os.path.exists(MX) else 6.0  # the start load the ruling asks; a higher one in q/g14/max reads rounds the ruling does not judge, each with its load printed
 def sets(eng):
     g = {}
     for x in S.tipfails():
@@ -16,13 +18,13 @@ def sets(eng):
         if x["file"].startswith("release-11-1-1") or x["file"] == "release-10-1-1.spec.ts": g.setdefault((x["cfg"], x["file"]), []).append((x["project"], x["title"]))
     return g
 if sys.argv[1] == "wait":
-    while os.getloadavg()[0] > 6: time.sleep(5)
+    while os.getloadavg()[0] > MAX: time.sleep(5)
     sys.exit(0)
 if sys.argv[1] == "run":
     tree, lab, eng, rnd = sys.argv[2:6]; t0 = time.time()
     # the locks are shared: they are held at most a minute for the load, then given back and the round taken again (86)
-    while os.getloadavg()[0] > 6 and time.time() - t0 < 60: time.sleep(5)
-    if os.getloadavg()[0] > 6: print("the load rose while the lock was awaited; taken again"); sys.exit(86)
+    while os.getloadavg()[0] > MAX and time.time() - t0 < 60: time.sleep(5)
+    if os.getloadavg()[0] > MAX: print("the load rose while the lock was awaited; taken again"); sys.exit(86)
     print(f"{lab} {eng} round {rnd}: start load {os.getloadavg()[0]:.2f} after {time.time() - t0:.0f} s"); rc = 0
     for k, ((cfg, spec), xs) in enumerate(sorted(sets(eng).items())):
         rx = "|".join(sorted({re.escape(t).replace("'", ".").replace('"', ".") for _, t in xs})); out = f"{L}/{lab}.{eng}.{k}.r{rnd}.json"

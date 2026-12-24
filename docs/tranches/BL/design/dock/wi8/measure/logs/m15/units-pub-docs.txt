@@ -1,0 +1,92 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140
+
+ ✓ tests/styles/dissolve.test.ts (22 tests) 99ms
+ ✓ tests/gates/boot-graph.test.ts (14 tests) 85ms
+stderr | tests/components/easing.contract.test.ts > EasingPicker product contract > turns Clipboard denial into failure and lets the same action retry
+[useClipboard] clipboard writeText rejected: DOMException [NotAllowedError]: Denied
+    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests/components/easing.contract.test.ts:233:32
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:302:11
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:26
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:2326:20
+    at new Promise (<anonymous>)
+    at runWithCancel (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:2323:10)
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:2305:20
+    at new Promise (<anonymous>)
+    at runWithTimeout (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:2272:10)
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/@vitest/runner/dist/chunk-artifact.js:2955:64
+
+ ✓ tests/components/easing.contract.test.ts (34 tests) 440ms
+ ✓ tests/gates/gate-register.test.ts (22 tests) 320ms
+ ✓ tests/docs/consumer-prose.test.ts (6 tests) 14ms
+ ✓ tests/gates/ci-sparse-checkout.test.ts (4 tests) 4ms
+stdout | tests/docs/consumer-paths-exist.test.ts > docs/audits/overfitting-audit.md — {CONSUMER_PATHS} resolve on disk > every listed sibling path exists (absent repos skipped with their reason)
+skipped:
+  ../atlas/src/ — sibling repo ../atlas is not cloned on this machine
+  ../bbnf-lang/playground/src/ — sibling repo ../bbnf-lang is not cloned on this machine
+  ../fourier-analysis/web/src/ — sibling repo ../fourier-analysis is not cloned on this machine
+  ../keyframes.js/demo/ — sibling repo ../keyframes.js is not cloned on this machine
+  ../muster/frontend/src/ — sibling repo ../muster is not cloned on this machine
+  ../sci-report/dashboards/ — sibling repo ../sci-report is not cloned on this machine
+  ../slides/src/ — sibling repo ../slides is not cloned on this machine
+  ../speedtest/src/ — sibling repo ../speedtest is not cloned on this machine
+  ../value.js/demo/ — sibling repo ../value.js is not cloned on this machine
+  ../words/frontend/src/ — sibling repo ../words is not cloned on this machine
+
+ ✓ tests/docs/consumer-paths-exist.test.ts (2 tests | 1 skipped) 3ms
+ ✓ tests/design/drive-tokens.test.ts (4 tests) 23ms
+ ❯ tests/gates/comment-ratio.test.ts (15 tests | 2 failed) 131ms
+     ✓ a line-local `//` regex is defeated — `https://…` is CODE 2ms
+     ✓ a `/*` inside a string does NOT open a block over the lines beneath it 0ms
+     ✓ the interior of a multi-line template literal is CODE, `//` lines and all 1ms
+     ✓ a `"` string does NOT carry across a newline — only a template can 0ms
+     ✓ block continuation lines are counted, and the closer with them 0ms
+     ✓ a line carrying code AND a trailing comment scores as CODE 0ms
+     ✓ CSS has no `//` comment form — a bare `url(//host/x)` is CODE 0ms
+     ✓ an SFC is lexed per block — HTML in template, JS in script, CSS in style 0ms
+     ✓ a phase id in a comment convicts — the class that had a hole 1ms
+     ✓ a TOKEN obituary convicts in either order, and a live contract does not 0ms
+     × the census is internally consistent — comment + code = non-blank 23ms
+     ✓ the COMMITTED figure is derivable at a named revision, free of lane dirt 55ms
+     × REPO-WIDE ≤20% AND zero tranche/wave/round names — OWED AT BATCH CLOSE 21ms
+     ✓ the convicting detector actually fires — a dead declaration is FOUND 0ms
+     ✓ src carries ZERO commented-out declarations 25ms
+ ✓ tests/design/token-bridges.test.ts (4 tests) 73ms
+ ✓ tests/gates/tabs-seam.test.ts (21 tests) 114ms
+ ✓ tests/gates/dev-warnings.test.ts (2 tests) 95ms
+ ✓ tests/gates/feedback-tint-seam.test.ts (3 tests) 47ms
+ ✓ tests/gates/token-hygiene.test.ts (4 tests) 33ms
+ ✓ tests/gates/no-orphan-lightningcss-polyfill.test.ts (1 test) 39ms
+ ✓ tests/gates/orphan-css-partial.test.ts (9 tests) 15ms
+ ✓ tests/gates/ci-browser-free.test.ts (4 tests) 4ms
+ ✓ tests/design/plate-register.test.ts (4 tests) 5ms
+ ✓ tests/gates/trap-gates.test.ts (6 tests) 6ms
+ ✓ tests/gates/type-hygiene.test.ts (7 tests) 5ms
+ ✓ tests/gates/overfit-structure.test.ts (15 tests) 41ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > the census is internally consistent — comment + code = non-blank
+AssertionError: expected 0 to be greater than 0
+ ❯ tests/gates/comment-ratio.test.ts:189:33
+    187|         const result = census("src");
+    188|         expect(result.comment + result.code).toBe(result.nonBlank);
+    189|         expect(result.nonBlank).toBeGreaterThan(0);
+       |                                 ^
+    190|         // Every classified line is one of exactly three things; a raw…
+    191|         // the non-blank count would mean the lexer invented lines.
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/gates/comment-ratio.test.ts > G-COMMENT-RATIO — source is not a tranche document (BK #17) > REPO-WIDE ≤20% AND zero tranche/wave/round names — OWED AT BATCH CLOSE
+Error: Expect test to fail
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 20 passed (21)
+      Tests  2 failed | 200 passed | 1 skipped (203)
+   Start at  01:55:56
+   Duration  7.67s (transform 945ms, setup 837ms, import 6.03s, tests 1.59s, environment 3.51s)
+
+JSON report written to /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/docs/tranches/BL/design/dock/wi8/measure/logs/m15/units-pub-docs.json

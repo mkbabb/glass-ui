@@ -61,3 +61,16 @@ applied s13-cast - RU-352 (S3): the root's cast on a capsule dock back, with the
 reverted s13-cast
 2026-12-22 04:10:19 ref-m13p built with s13-cast rc=0
 tree clean: 715 src files equal ae083394b
+applied s13-race+s13-guard+s13-waits - RU-348 (S4): the capsule's race mark set only on a hover's flip again (8ae5c93d2's !flipByPress) [re-anchored on ae083394b: S2's pointerAtTouch kept] | RU-351 (S4): 6414dddec's click guard back (a53c70d69's hunk) | RU-355 (S4): every open waits the idle window again, and expand() arms none (a53c70d69's state hunks) [fitted on ae083394b: S2 took expand()'s pinned arm out]
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted s13-race+s13-guard+s13-waits
+2026-12-24 01:26:30 ref-m13p built with s13-race+s13-guard+s13-waits rc=0
+tree clean: 715 src files equal 596f834bf
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+2026-12-24 01:37:42 ref-m13p built rc=0
+tree clean: 715 src files equal 596f834bf
+applied s13-race+s13-guard+s13-waits - RU-348 (S4): the capsule's race mark set only on a hover's flip again (8ae5c93d2's !flipByPress) [re-anchored on ae083394b: S2's pointerAtTouch kept] | RU-351 (S4): 6414dddec's click guard back (a53c70d69's hunk) | RU-355 (S4): every open waits the idle window again, and expand() arms none (a53c70d69's state hunks) [fitted on ae083394b: S2 took expand()'s pinned arm out]
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+reverted s13-race+s13-guard+s13-waits
+2026-12-24 01:57:07 ref-m13p built with s13-race+s13-guard+s13-waits rc=0
+tree clean: 715 src files equal 596f834bf
