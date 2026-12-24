@@ -255,16 +255,15 @@
         block-size: var(--control-h-md);
         min-block-size: fit-content;
         padding-block: clamp(0px, 1lh - 30px, 0.25rem);
+
+        /* As wide as the value it shows, and never wider than its container, where the
+           value ends in an ellipsis. `w-full` fills a container. */
+        inline-size: fit-content;
+        max-inline-size: 100%;
     }
-    /* On touch the padding also makes one line the touch target's height, so the floor
-       above holds the target and still follows the words. */
-    @media (pointer: coarse) {
-        [data-slot="select-trigger"][data-control-target] {
-            min-block-size: fit-content;
-            padding-block: max(
-                clamp(0px, 1lh - 30px, 0.25rem),
-                (var(--touch-target, 2.75rem) - 1lh - 2px) / 2
-            );
-        }
+
+    /* A field's controls share one edge, so there it fills, as the Input does. */
+    .labeled-field-control [data-slot="select-trigger"] {
+        inline-size: 100%;
     }
 }

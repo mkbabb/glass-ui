@@ -177,7 +177,7 @@ installPress();
                 data-control-target
                 :class="
                     cn(
-                        'segmented-tabs__trigger text-small w-auto min-w-input-sm',
+                        'segmented-tabs__trigger text-small min-w-input-sm',
                         responsiveCfg?.triggerClass,
                     )
                 "

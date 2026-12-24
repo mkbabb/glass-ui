@@ -84,7 +84,7 @@ const detached = ref(false);
                         </template>
                         <StoryEditorRow label="Medium" for="cfg-medium">
                             <Select v-model="cfg.config.medium">
-                                <SelectTrigger id="cfg-medium">
+                                <SelectTrigger id="cfg-medium" class="w-full">
                                     <SelectValue />
                                 </SelectTrigger>
                                 <SelectContent>
