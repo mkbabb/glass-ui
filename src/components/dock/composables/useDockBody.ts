@@ -275,6 +275,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     let capPlate: HTMLElement | null = null;
     let capK = 0;
     let capG = 8;
+    // The capsule's painted length less K: a seat that joins or leaves it moves the seam on the spring.
+    const capQ: Q = { d: 0, v: 0 };
     let savedScroll: number | null = null;
     let closedFace: HTMLElement | null = null;
     // O-268: whether the root or an ancestor is `position: fixed`, read once and again on a resize.
@@ -775,6 +777,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const ct = regions.get("capsule");
         const k = capPlate && ct ? (o.vertical() ? ct.h : ct.w) : 0;
         if (k !== capK) {
+            capQ.d = capK > 0 && k > 0 ? capQ.d + capK - k : 0;
             capK = k;
             if (k > 0) el.style.setProperty("--dock-capsule-px", `${k}px`);
             else el.style.removeProperty("--dock-capsule-px");
@@ -988,13 +991,16 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             if (reduce || seated) {
                 eq.v = 0;
                 if (seated) eq.d = u = uv = 0;
-                // Under reduced motion the plate's edges ease from where they painted, folds and
-                // opens included; every other quantity is at its rest in this frame.
+                // Under reduced motion a fold or an open eases every quantity from where it
+                // painted, so what the dock holds keeps to the plate's edges. A change of the
+                // seats eases the plate, the capsule's length and the regions beside the run;
+                // the run's own seats dip, and are at their rest in this frame.
                 const clock = reduce && !seated ? reducedClock(el) : null;
-                const edges = Object.values(edge);
+                const eased = new Set<Q>(postureChanged ? quantities() : [...Object.values(edge), capQ]);
+                for (const t of regions.values()) if (t.key !== "layers") eased.add(t.x).add(t.y);
                 eases.clear();
                 for (const q of quantities()) {
-                    if (clock && edges.includes(q) && q.d !== 0) eases.set(q, { d0: q.d, clock, ms: 0, last: null });
+                    if (clock && eased.has(q) && q.d !== 0) eases.set(q, { d0: q.d, clock, ms: 0, last: null });
                     else q.d = 0;
                     q.v = 0;
                 }
@@ -1017,7 +1023,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 travelling = true;
             }
             writeOutputs(el, next, posture);
-            el.setAttribute("data-morphing", "");
+            // The public mark is a fold's or an open's alone, as v11's: a host sizes or lifts
+            // its dock by it, which a change of the seats must not set off.
+            if (postureTravel) el.setAttribute("data-morphing", "");
+            el.setAttribute("data-carried", "");
             o.moving.value = true;
             start(reason === "ro");
         }
@@ -1113,6 +1122,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     function* quantities(): Generator<Q> {
         yield* Object.values(edge);
         yield scrollQ;
+        yield capQ;
         for (const t of regions.values()) yield* [t.x, t.y];
         for (const t of seats.values()) yield* [t.x, t.y, t.cw];
         for (const f of faces) if (f.q) yield* [f.q.x, f.q.y];
@@ -1229,8 +1239,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const vert = o.vertical();
             const neck = clamp01(e / 0.55);
             const part = clamp01(1 - (1 - e) / 0.55);
-            const r0 = Math.min(R, capK);
-            const bud = r0 + (capK - r0) * e;
+            const K = capK + capQ.d;
+            const r0 = Math.min(R, K);
+            const bud = r0 + (K - r0) * e;
             const cut = bud + capG * part;
             const C: Box = vert
                 ? { ...P, t: P.b - bud }
@@ -1247,9 +1258,13 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             capPlate.style.borderRadius = cap.map((c) => `${c}px`).join(" ");
             const ct = regions.get("capsule");
             if (ct) {
-                ct.tx = vert ? 0 : flip ? P.l - L.l : P.r - L.r;
-                ct.ty = vert ? P.b - L.b : 0;
+                // Carried by its start edge, so the seats it keeps glide from where they painted;
+                // past the plate's end it is cut.
+                ct.tx = vert ? 0 : flip ? P.l - L.l + capQ.d : P.r - L.r - capQ.d;
+                ct.ty = vert ? P.b - L.b - capQ.d : 0;
                 ct.el.style.translate = `${ct.tx}px ${ct.ty}px`;
+                if (capQ.d < 0) ct.el.style.clipPath = `inset(-100vmax ${flip || vert ? "-100vmax" : `${-capQ.d}px`} ${vert ? `${-capQ.d}px` : "-100vmax"} ${flip ? `${-capQ.d}px` : "-100vmax"})`;
+                else ct.el.style.removeProperty("clip-path");
             }
         } else {
             plate.style.inset = insetOf(P);
@@ -1449,6 +1464,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             wroteMargin = false;
         }
         el?.removeAttribute("data-morphing");
+        el?.removeAttribute("data-carried");
         o.moving.value = false;
         const cbs = settleCbs.splice(0);
         for (const cb of cbs) cb();
@@ -1511,9 +1527,17 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             });
         });
     }
-    /** The stale box, read once at layout with no travel, where a travel is asked. */
+    /** The stale box, read once at layout with no travel, where a travel is asked. The page can
+     *  also move a resting dock with no resize (a block above it, a font): its place is
+     *  compared with the one it was read at, so the travel starts from where it stands. */
     function readStale(): void {
-        if (!stale || raf !== null || travelling) return;
+        if (raf !== null || travelling) return;
+        const el = root();
+        if (!stale && el && layout) {
+            readLayer(el, false);
+            const b = rectOf(el);
+            if (Math.abs(b.l + layoutShed - layout.l) <= 0.5 && Math.abs(b.t - layout.t) <= 0.5) return;
+        }
         stale = false;
         resized = true;
         sync("resize");

@@ -937,7 +937,7 @@
     /* While the window is open the carrier writes the run's offset as one of
        its quantities; a mandatory snap would pull each written offset to a snap position.
        The offset it rests at is the open seat's anchor, a snap position. */
-    .glass-dock[data-morphing] :where(.dock-layers) > .dock-run {
+    .glass-dock:is([data-morphing], [data-carried]) :where(.dock-layers) > .dock-run {
         scroll-snap-type: none;
     }
 

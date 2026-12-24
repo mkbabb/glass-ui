@@ -129,10 +129,10 @@ the end of a row, say). `collapsedLabel` names the collapsed summary, e.g. "Tool
 Fund balance by year". A dock whose collapsed face is its persistent seats (below) has
 no summary to name.
 
-While the dock travels (a fold, an open, a change of its seats) its root carries
-`data-morphing`, and the attribute goes when it lands. That is the public signal for a
-page that waits on the dock's motion; the classes `collapsed` and `expanded` name the
-posture it is going to.
+While the dock folds or opens its root carries `data-morphing`, and the attribute goes when
+it lands. That is the public signal for a page that waits on the dock's motion; the classes
+`collapsed` and `expanded` name the posture it is going to. A change of its seats glides
+too, and sets no mark, so a rule keyed on `data-morphing` doesn't run for it.
 
 A run that exceeds its size cap scrolls natively. It rests the seat with `aria-current`
 in its middle, with the seats on either side showing, wherever the run can scroll to
