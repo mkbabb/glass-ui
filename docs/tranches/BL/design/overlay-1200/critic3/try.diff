@@ -1,0 +1,18 @@
+328a329
+>         const home = host && !host.hasAttribute(OVERLAY_HOST) ? inTreeOf(from, host) : host;
+330c331
+<             to: native ? boxIn(kept ?? host) : kept ? undefined : (host ?? undefined),
+---
+>             to: native ? boxIn(kept ?? home!) : kept ? undefined : ((home as HTMLElement | null) ?? undefined),
+416a418,428
+> }
+> 
+> /** Where in `box` an overlay goes so that it stays in the tree `from` is styled in: the box
+>  *  itself, or, where a slot or a shadow root lies between, the outermost node of that tree in it. */
+> function inTreeOf(from: Node | null, box: HTMLElement): ParentNode {
+>     const root = from?.getRootNode();
+>     if (!from || root === box.getRootNode()) return box;
+>     let at: ParentNode = box;
+>     for (let n: Node | null = from; n && n !== box; n = around(n))
+>         if (n.getRootNode() === root && (n === root || n instanceof Element)) at = n as unknown as ParentNode;
+>     return at;

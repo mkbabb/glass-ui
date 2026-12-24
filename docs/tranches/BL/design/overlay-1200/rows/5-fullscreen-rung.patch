@@ -1,0 +1,83 @@
+diff --git a/.published-roster b/.published-roster
+index 5e9b36a..d1c0343 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -236,7 +236,6 @@ theme --z-index-behind
+ theme --z-index-content
+ theme --z-index-controls
+ theme --z-index-dock
+-theme --z-index-fullscreen
+ theme --z-index-header
+ theme --z-index-max
+ theme --z-index-modal
+diff --git a/DESIGN.md b/DESIGN.md
+index 677e8a1..604a0cd 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -338,15 +338,17 @@ Twelve-tier stacking, plus two out-of-band tiers:
+ | `--z-header`     | 35    | Headers                             |
+ | `--z-dock`       | 40    | Docks                               |
+ | `--z-panel`      | 45    | Floating editor panels              |
+-| `--z-overlay`    | 50    | Full-screen overlays                |
+-| `--z-hovercard`  | 60    | Hover cards                         |
+-| `--z-tooltip`    | 60    | Tooltips (coequal with hover cards) |
+-| `--z-popover`    | 70    | Popovers, dropdowns                 |
+-| `--z-modal`      | 80    | Dialogs, sheets                     |
+-| `--z-fullscreen` | 90    | Fullscreen takeovers                |
+-| `--z-toast`      | 100   | Toast notifications                 |
++| `--z-overlay`    | 50    | Scrims                              |
++| `--z-popover`    | 130   | Menus, listboxes, popovers          |
++| `--z-modal`      | 140   | Dialogs, sheets, enlarged figures   |
++| `--z-toast`      | 160   | Toast notifications                 |
++| `--z-tooltip`    | 170   | Hints                               |
++| `--z-toggle`     | 9999  | A page's own overlay switch         |
+ | `--z-max`        | 9999  | Emergency escape hatch              |
+-| `--z-debug`      | 99999 | Debug overlays                      |
++
++A modal Dialog or Sheet stands in the browser's top layer, over all of these. What opens from
++inside an overlay stands one step above it. `src/components/_shared/overlay/contract.ts` holds
++each overlay's rung, gap, host and dismissal.
+ 
+ ---
+ 
+diff --git a/src/styles/theme/bridges.css b/src/styles/theme/bridges.css
+index c51ed27..43e5dbd 100644
+--- a/src/styles/theme/bridges.css
++++ b/src/styles/theme/bridges.css
+@@ -272,7 +272,6 @@
+     --z-index-tooltip: var(--z-tooltip);
+     --z-index-popover: var(--z-popover);
+     --z-index-modal: var(--z-modal);
+-    --z-index-fullscreen: var(--z-fullscreen);
+     --z-index-toast: var(--z-toast);
+     --z-index-toggle: var(--z-toggle);
+     --z-index-max: var(--z-max);
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 15c362c..88cb396 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -184,10 +184,9 @@
+        component, two reka roots); a rung nobody stands on is not a rung. */
+     --z-popover: 130;
+     --z-modal: 140;
+-    --z-fullscreen: 150;
+     --z-toast: 160;
+     /* A hint names its trigger, and its trigger can sit in any surface above: a popover,
+-       a modal Dialog, a fullscreen layer or a toast. So it stands above all of them. At
++       a modal Dialog, an enlarged figure or a toast. So it stands above all of them. At
+        120 a hint from a control inside a popover or a Dialog opened under the plate. */
+     --z-tooltip: 170;
+     --z-toggle: 999;
+diff --git a/tests/styles/z-tooltip-rung.test.ts b/tests/styles/z-tooltip-rung.test.ts
+index 97f5db0..7f4ae1d 100644
+--- a/tests/styles/z-tooltip-rung.test.ts
++++ b/tests/styles/z-tooltip-rung.test.ts
+@@ -11,7 +11,7 @@ const rung = (name: string): number => {
+ };
+ 
+ describe("the tooltip's z rung", () => {
+-    it.each(["popover", "modal", "fullscreen", "toast"])("is above --z-%s", (name) => {
++    it.each(["popover", "modal", "toast"])("is above --z-%s", (name) => {
+         expect(rung("tooltip")).toBeGreaterThan(rung(name));
+     });
+ });

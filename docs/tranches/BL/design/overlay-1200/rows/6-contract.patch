@@ -1,0 +1,3585 @@
+diff --git a/src/components/_shared/overlay/ModalPortal.vue b/src/components/_shared/overlay/ModalPortal.vue
+new file mode 100644
+index 0000000..36f0c42
+--- /dev/null
++++ b/src/components/_shared/overlay/ModalPortal.vue
+@@ -0,0 +1,26 @@
++<script setup lang="ts">
++import { DialogPortal } from "reka-ui";
++import OverlayLayer from "./OverlayLayer.vue";
++
++/**
++ * Where a Dialog or a Sheet is drawn: the portal its contract names, and in it the layer,
++ * raised while the surface is modal or over a modal one (`useOverlayLayer`). What opens
++ * inside the surface is drawn in the same layer.
++ */
++defineOptions({ inheritAttrs: false });
++defineProps<{
++    to?: HTMLElement;
++    forceMount?: boolean;
++    /** Whether there is anything to draw. */
++    present: boolean;
++    raised: boolean;
++}>();
++</script>
++
++<template>
++    <DialogPortal :to="to" :force-mount="forceMount">
++        <OverlayLayer v-if="present" :raised="raised">
++            <slot />
++        </OverlayLayer>
++    </DialogPortal>
++</template>
+diff --git a/src/components/_shared/overlay/OverlayLayer.vue b/src/components/_shared/overlay/OverlayLayer.vue
+new file mode 100644
+index 0000000..01408c5
+--- /dev/null
++++ b/src/components/_shared/overlay/OverlayLayer.vue
+@@ -0,0 +1,66 @@
++<script setup lang="ts">
++import { computed, onMounted, watch, type CSSProperties } from "vue";
++import { OVERLAY_HOST } from "./contract";
++import { LAYER_STYLE, raises, showOnTop, TOP_LAYER, useRaised } from "./layer";
++
++/**
++ * The layer a modal Dialog, a modal Sheet or the toasts are drawn in. Raised, it is a
++ * `popover="manual"` box the size of the screen in the browser's top layer: over every
++ * `z-index` of the page, and out of any box round it that clips, scales or stacks, in the
++ * page or in a shadow root. What opens inside it portals into it. Not raised, it lays out no
++ * box and its content stands on the page's own rungs.
++ *
++ * - `manual`: the browser closes it on nothing and makes nothing inert, and it is shown with
++ *   the focus left where it was (`showOnTop`), so the focus trap and the hidden page stay
++ *   reka's.
++ * - It takes no press itself; what it holds does (`glass/overlay-plate.css`).
++ * - `contain: layout` makes it the box its `position: fixed` children are laid out in. WebKit
++ *   26 lays out the fixed children of a top-layer box in the nearest transformed box round
++ *   it, so without this a scrim inside a scaled card was the card's size.
++ * - Where the browser has no popover, it stands on the modal rung, one step up for each
++ *   layer raised before it.
++ */
++const props = defineProps<{
++    raised: boolean;
++    /** The toasts: on top again each time another layer is raised. Takes no place itself. */
++    last?: boolean;
++}>();
++
++let el: HTMLElement | null = null;
++
++// Called in the patch that puts the box in the page, before anything reads a size in it.
++function seat(node: unknown): void {
++    el = node as HTMLElement | null;
++    if (TOP_LAYER && props.raised && el?.isConnected && !el.matches(":popover-open")) showOnTop(el);
++}
++const order = useRaised(() => props.raised && !props.last);
++onMounted(() => seat(el));
++watch(
++    raises,
++    () => {
++        if (props.last && TOP_LAYER && el?.matches(":popover-open")) showOnTop(el);
++    },
++    { flush: "post" },
++);
++
++const style = computed<CSSProperties>(() =>
++    props.raised
++        ? {
++              ...LAYER_STYLE,
++              zIndex: props.last ? "var(--z-toast)" : `calc(var(--z-modal) + ${order.value})`,
++          }
++        : { display: "contents" },
++);
++</script>
++
++<template>
++    <div
++        :ref="seat"
++        data-slot="overlay-layer"
++        :[OVERLAY_HOST]="props.raised ? (props.last ? 'last' : '') : undefined"
++        :popover.attr="props.raised && TOP_LAYER ? 'manual' : undefined"
++        :style="style"
++    >
++        <slot />
++    </div>
++</template>
+diff --git a/src/components/_shared/overlay/content.ts b/src/components/_shared/overlay/content.ts
+index 7b3ae77..f004cbc 100644
+--- a/src/components/_shared/overlay/content.ts
++++ b/src/components/_shared/overlay/content.ts
+@@ -1,52 +1,24 @@
+ import { cn, type ClassValue } from "../class-names";
+ import { surfaceClass } from "../surface/resolve";
++import type { OverlayRole } from "./contract";
+ import type { DockPortalAttrs } from "./participation";
+ 
+-/**
+- * ══ THE ONE OVERLAY REGISTER ══
+- *
+- * Three surfaces that are one register used to paint through three cascade
+- * origins and six independent spellings of the literal `"floating"`. This is the
+- * seam they collapse to.
+- *
+- * The ROLE is the register row, and it rides the EXISTING `data-glass-reveal` axis —
+- * nothing parallel is minted. A `hint` is an annotation (bezier, no mass, the
+- * tight pad); a `menu` is an anchored materialization; a `panel` is a body that
+- * arrives with weight. The three differ in exactly three declared values — pad,
+- * corner, minimum measure — and `styles/glass/overlay-plate.css` states them
+- * once, keyed off `.glass-overlay-plate` and the role attribute this writes.
+- *
+- * `data-material` and the content-level `data-surface` are GONE. The first keyed
+- * a role-shadow grammar deleted at #86; the second was a per-component knob for
+- * a decision the rung already owns.
+- */
+-export type OverlayRole = "hint" | "menu" | "panel";
++/** The roles that are placed against a trigger and draw the overlay plate. */
++export type PlateRole = Extract<OverlayRole, "hint" | "menu" | "panel">;
+ 
+ /**
+- * Role → the motion register it binds. `panel` reads `overlay`, the register a
+- * presented body enters on (`--enter-overlay-*`); the name on the attribute is the
+- * register's, the name in the API is the surface's.
++ * Role → the motion register it binds, written on `data-glass-reveal`. A `hint` is an
++ * annotation (bezier, no mass, the tight pad); a `menu` is an anchored list; a `panel` is
++ * a body that arrives with weight. `styles/glass/overlay-plate.css` states what differs
++ * between them, keyed off `.glass-overlay-plate` and this attribute. `panel` reads
++ * `overlay`, the register a presented body enters on (`--enter-overlay-*`).
+  */
+-const ROLE_REVEAL: Record<OverlayRole, "tooltip" | "menu" | "overlay"> = {
++const ROLE_REVEAL: Record<PlateRole, "tooltip" | "menu" | "overlay"> = {
+     hint: "tooltip",
+     menu: "menu",
+     panel: "overlay",
+ };
+ 
+-/**
+- * Role → the z rung it paints at. The rung is a fact of the ROLE, so it is
+- * stated here once and no content component spells it. A menu carried none at
+- * all while the popover and the hint each spelled their own, so a dropdown
+- * opened from a dock seat painted at `z-index: auto`, under `--z-dock` (atlas
+- * G-2). A menu is an anchored materialization of the same register as the
+- * popover panel, and it takes the same rung; a hint takes the tooltip rung.
+- */
+-const ROLE_Z: Record<OverlayRole, "z-tooltip" | "z-popover"> = {
+-    hint: "z-tooltip",
+-    menu: "z-popover",
+-    panel: "z-popover",
+-};
+-
+ export interface OverlayAttrs extends DockPortalAttrs {
+     class: string;
+     "data-slot": string;
+@@ -60,7 +32,7 @@ export interface OverlayAttrs extends DockPortalAttrs {
+  * attrs half would ship with exactly one consumer, which is this function.
+  */
+ export function overlayContentAttrs(o: {
+-    role: OverlayRole;
++    role: PlateRole;
+     slot: string;
+     /** The stamp pair from `useDockParticipation()`. Absent outside a dock. */
+     dock?: DockPortalAttrs;
+@@ -68,12 +40,7 @@ export function overlayContentAttrs(o: {
+     class?: ClassValue;
+ }): OverlayAttrs {
+     return {
+-        class: cn(
+-            surfaceClass("floating"),
+-            "glass-overlay-plate glass-reveal",
+-            ROLE_Z[o.role],
+-            o.class,
+-        ),
++        class: cn(surfaceClass("floating"), "glass-overlay-plate glass-reveal", o.class),
+         "data-slot": o.slot,
+         "data-glass-reveal": ROLE_REVEAL[o.role],
+         ...o.dock,
+diff --git a/src/components/_shared/overlay/contract.ts b/src/components/_shared/overlay/contract.ts
+new file mode 100644
+index 0000000..0159f72
+--- /dev/null
++++ b/src/components/_shared/overlay/contract.ts
+@@ -0,0 +1,158 @@
++/**
++ * THE OVERLAY CONTRACT: how high each overlay stands, how near the edge it comes, what
++ * closes it and which box holds it. Every overlay reads its answers here.
++ *
++ * - `z`: the rung it stands on. One opened from inside another stands at least one step
++ *   above that one (`layer.ts`).
++ * - `gap`: the token that holds the space to its trigger. A `sideOffset` of the site's own
++ *   wins.
++ * - `escape`: one Escape closes the newest open overlay and no other. It marks the key as
++ *   handled, so a page's own Escape shortcut rests.
++ * - `outside`: a press beside it closes it. `dock` says a press on a GlassDock isn't
++ *   beside it: a live Sheet stays open while its page is worked from the dock.
++ * - `frame`: it closes when the focus leaves for another document, a frame in the page or
++ *   the page round a frame: a press there is one its own document never hears of. Its
++ *   `pointerDownOutside` and `interactOutside` listeners are asked first.
++ * - `host`: `trigger` puts it in the nearest box around its trigger that the page has
++ *   raised (`hostOf`). One of glass's own is as large as the screen and holds it as it is.
++ *   A native popover or dialog clips what it holds, and one that is frosted or transformed
++ *   moves it too, so there it is raised in a layer of its own inside that box (`layer.ts`).
++ *   `top` raises it by itself, when it is modal and when it was opened from a raised box. It
++ *   goes into a native modal dialog or an element shown full screen alone, since nothing
++ *   outside those is seen or pressed; any other box can close behind what it opened.
++ *
++ * The block ceiling is the stylesheet's: an anchored overlay takes the room its popper
++ * measured (`glass/overlay-plate.css`), a Dialog the viewport less its margin
++ * (`dialog/styles.css`), and each scrolls inside.
++ */
++export type OverlayRole = "hint" | "menu" | "panel" | "dialog" | "sheet" | "figure";
++
++export interface OverlayRule {
++    z: "--z-tooltip" | "--z-popover" | "--z-modal";
++    gap?: "--overlay-side-offset" | "--overlay-side-offset-hint";
++    escape: true;
++    outside: boolean;
++    dock?: true;
++    frame?: true;
++    host: "trigger" | "top";
++}
++
++export const OVERLAYS: Readonly<Record<OverlayRole, OverlayRule>> = {
++    hint: {
++        z: "--z-tooltip",
++        gap: "--overlay-side-offset-hint",
++        escape: true,
++        outside: true,
++        frame: true,
++        host: "trigger",
++    },
++    menu: {
++        z: "--z-popover",
++        gap: "--overlay-side-offset",
++        escape: true,
++        outside: true,
++        frame: true,
++        host: "trigger",
++    },
++    panel: {
++        z: "--z-popover",
++        gap: "--overlay-side-offset",
++        escape: true,
++        outside: true,
++        frame: true,
++        host: "trigger",
++    },
++    dialog: { z: "--z-modal", escape: true, outside: true, dock: true, host: "top" },
++    sheet: { z: "--z-modal", escape: true, outside: true, dock: true, host: "top" },
++    // An enlarged ExpandableContainer: it fills the screen, so nothing is beside it.
++    figure: { z: "--z-modal", escape: true, outside: false, host: "trigger" },
++};
++
++/** How near the screen's edge an anchored overlay comes, in px. */
++export const OVERLAY_EDGE = 16;
++
++/** The attribute on a box of glass's own that holds the overlays opened inside it. The
++ *  toasts' layer writes it as `last`: it goes back on top each time another is raised. */
++export const OVERLAY_HOST = "data-overlay-host";
++
++const matches = (el: Element, selector: string): boolean => {
++    try {
++        return el.matches(selector);
++    } catch {
++        // An engine without the pseudo-class has no such box.
++        return false;
++    }
++};
++/** A box the browser draws or presses nothing outside of: a native modal dialog, and an
++ *  element shown full screen. */
++const isWhole = (el: Element): boolean => matches(el, ":modal") || matches(el, ":fullscreen");
++const isHost = (el: Element): boolean =>
++    el.hasAttribute(OVERLAY_HOST) ||
++    matches(el, ":popover-open") ||
++    isWhole(el);
++
++/** The node round `node` in the tree the page draws, through slots and shadow roots. */
++export function around(node: Node): Node | null {
++    return (
++        (node as Element).assignedSlot ?? node.parentNode ?? (node as ShadowRoot).host ?? null
++    );
++}
++
++/** Whether `node` sits in `box`, shadow roots included. */
++export function holds(box: Node, node: Node | null | undefined): boolean {
++    for (let at = node ?? null; at; at = around(at)) if (at === box) return true;
++    return false;
++}
++
++/**
++ * The nearest box around `node` that stands over the page and so has to hold what is opened
++ * from inside it: an open native dialog or popover, an element shown full screen, a modal
++ * Dialog's or Sheet's layer, an enlarged ExpandableContainer. Null where there is none and
++ * the overlay goes where the site sends it. The root and `body` hold every overlay already,
++ * so a page shown full screen by either is not a host. `whole` asks for a native modal
++ * dialog or an element shown full screen alone.
++ */
++export function hostOf(node: Node | null | undefined, whole = false): HTMLElement | null {
++    for (let at = node ?? null; at; at = around(at)) {
++        if (!(at instanceof HTMLElement) || at.matches("html, body")) continue;
++        if (whole ? isWhole(at) : isHost(at)) return at;
++    }
++    return null;
++}
++
++/** The boxes raised over the page now, in the document and in the shadow roots around each of
++ *  `from`. The toasts' layer isn't one: it is never under what opens. */
++export function raisedBoxes(...from: (Node | null | undefined)[]): Set<Element> {
++    const roots = new Set<ParentNode>([document]);
++    for (const node of from)
++        for (let at = node ?? null; at; at = around(at))
++            if (at instanceof ShadowRoot) roots.add(at);
++    const boxes = new Set<Element>();
++    for (const selector of [
++        `[${OVERLAY_HOST}]:not([${OVERLAY_HOST}="last"])`,
++        ":popover-open",
++        ":modal",
++        ":fullscreen",
++    ])
++        for (const root of roots)
++            try {
++                root.querySelectorAll(selector).forEach((el) => boxes.add(el));
++            } catch {
++                // An engine without the pseudo-class has no such box.
++            }
++    for (const box of boxes) if (box.getAttribute(OVERLAY_HOST) === "last") boxes.delete(box);
++    return boxes;
++}
++
++/** The gap a role keeps to its trigger, in px, as `at` resolves the token. */
++export function gapOf(role: OverlayRole, at: Element | null | undefined): number {
++    const token = OVERLAYS[role].gap;
++    if (!token || typeof document === "undefined") return 0;
++    const value = getComputedStyle(at ?? document.documentElement).getPropertyValue(token).trim();
++    const number = Number.parseFloat(value) || 0;
++    // The token is a registered length and reads in px. A page that keeps glass's
++    // stylesheet inside a shadow root registers nothing, and there it reads as written.
++    return value.endsWith("rem")
++        ? number * Number.parseFloat(getComputedStyle(document.documentElement).fontSize)
++        : number;
++}
+diff --git a/src/components/_shared/overlay/escape.ts b/src/components/_shared/overlay/escape.ts
+deleted file mode 100644
+index da41e68..0000000
+--- a/src/components/_shared/overlay/escape.ts
++++ /dev/null
+@@ -1,78 +0,0 @@
+-import { watch } from "vue";
+-
+-/* ONE ESCAPE CLOSES ONE LAYER.
+- *
+- * reka closes the top layer from a `keydown` listener on `window`, which the layer adds
+- * as it mounts, and it never marks the key it took. A page listener on `window` added
+- * before the layer opened (a sheet's, a selection's) runs first, finds the key unmarked
+- * and closes its own surface as well; one added later finds it unmarked too. So the
+- * layer on top takes its Escape on `document`, after every element on the key's way
+- * has had it and before any `window` listener: it asks its own `escapeKeyDown`
+- * listeners, and unless one keeps it open it marks the key handled (`preventDefault()`)
+- * and closes through its root's own channel. reka's listener then finds the key marked
+- * and does nothing more, as it does when a consumer keeps a layer open.
+- *
+- * An element that answers Escape itself (a field that clears first) still has the key
+- * first; if it marks it, the layer stays open. A layer stands under another while an
+- * open layer sits inside it or follows it in the document: a portal lands at the end of
+- * `body` as it opens. There it leaves the key to the layer above. */
+-
+-const LAYER = "[data-dismissable-layer]";
+-const CLOSED = '[data-state="closed"]';
+-const OPEN_LAYER = `${LAYER}:not(${CLOSED})`;
+-
+-function covered(layer: Element): boolean {
+-    for (const other of document.querySelectorAll(OPEN_LAYER)) {
+-        if (other === layer || other.contains(layer)) continue;
+-        if (layer.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING) {
+-            return true;
+-        }
+-    }
+-    return false;
+-}
+-
+-/**
+- * Takes Escape for an open layer, as above. Returns the handler for reka's own
+- * `escapeKeyDown`, which forwards every key but the one this layer already asked about.
+- */
+-export function useLayerEscape(o: {
+-    open: () => boolean;
+-    /** The layer's content element; anything else while it is not rendered. */
+-    element: () => unknown;
+-    /** Asks the layer's `escapeKeyDown` listeners. */
+-    emit: (event: KeyboardEvent) => void;
+-    /** Closes the layer through its root, as reka's dismissal does. */
+-    close: () => void;
+-}): (event: KeyboardEvent) => void {
+-    let asked: KeyboardEvent | null = null;
+-    const onKeydown = (event: KeyboardEvent): void => {
+-        if (event.key !== "Escape" || event.defaultPrevented || !o.open()) return;
+-        const content = o.element();
+-        if (!(content instanceof Element)) return;
+-        // The content element is the layer, or a popper's wrapper with the layer inside
+-        // it; only then is the layer an ancestor, so a layer kept inside another (one
+-        // that does not portal) finds itself and not the one around it.
+-        const layer = content.matches(LAYER)
+-            ? content
+-            : (content.querySelector(LAYER) ?? content.closest(LAYER) ?? content);
+-        // A layer on its way out leaves the key to what stays.
+-        if (!layer.isConnected || layer.matches(CLOSED) || covered(layer)) return;
+-        asked = event;
+-        o.emit(event);
+-        if (event.defaultPrevented) return;
+-        event.preventDefault();
+-        o.close();
+-    };
+-    watch(
+-        o.open,
+-        (open, _was, onCleanup) => {
+-            if (!open || typeof document === "undefined") return;
+-            document.addEventListener("keydown", onKeydown);
+-            onCleanup(() => document.removeEventListener("keydown", onKeydown));
+-        },
+-        { immediate: true },
+-    );
+-    return (event) => {
+-        if (event !== asked) o.emit(event);
+-    };
+-}
+diff --git a/src/components/_shared/overlay/focus-return.ts b/src/components/_shared/overlay/focus-return.ts
+index 7ea5466..868d23f 100644
+--- a/src/components/_shared/overlay/focus-return.ts
++++ b/src/components/_shared/overlay/focus-return.ts
+@@ -1,11 +1,12 @@
++import { shallowRef, watch, type Ref } from "vue";
+ import { deepActive } from "../focus";
++import { holds, hostOf } from "./contract";
+ 
+ /**
+  * THE QUIET RETURN (U/B7b L · O-11, O-19). reka's modal content answers its
+- * close-auto-focus with a bare `triggerElement.focus()`. In WebKit a clicked button
+- * takes no focus, so reka records the nearest focusable ancestor as the trigger (a
+- * figure plate, a section), and the bare focus scrolls the page to it on every close.
+- * Glass owns the return instead: the same element, with `preventScroll`. A consumer
++ * close-auto-focus with a bare `triggerElement.focus()`, which scrolls the page to it on
++ * every close. Glass owns the return instead: what opened the surface (`useOpener`), with
++ * `preventScroll`. A consumer
+  * that cancels the event (its own `@close-auto-focus` runs first) keeps its say.
+  *
+  * The return is for focus the plate holds or has dropped: inside the plate, which fires
+@@ -22,6 +23,34 @@ export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined
+     };
+ }
+ 
++/**
++ * What opened a Dialog or a Sheet, for its focus to go back to.
++ *
++ * reka takes the element that holds the focus as the content mounts for the trigger. In
++ * WebKit a clicked button takes no focus, so that is the box round the button: a Dialog's
++ * plate, an enlarged figure, a section. reka then read every press in that box as a press on
++ * the trigger, and a live Sheet opened from it never closed on one. So a box is not kept as
++ * the trigger: the button the box holds is, where a `DialogTrigger` named one. With none, the
++ * surface has no trigger, and the box is only where the focus returns.
++ */
++export function useOpener(
++    trigger: Ref<HTMLElement | undefined>,
++): () => HTMLElement | undefined {
++    const opener = shallowRef(trigger.value);
++    watch(
++        trigger,
++        (now, was) => {
++            if (!now) return;
++            const button = was?.isConnected && was !== now && holds(now, was) ? was : undefined;
++            opener.value = button ?? now;
++            if (button || now.matches("[data-dismissable-layer]") || hostOf(now) === now)
++                trigger.value = button;
++        },
++        { flush: "sync" },
++    );
++    return () => trigger.value ?? opener.value;
++}
++
+ /**
+  * Whether focus sits inside `el`, across shadow roots. Each tree names the focus by the
+  * host it passes through (the document its outermost host, each shadow root the next),
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index 65884da..bc6e8a8 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -7,16 +7,17 @@
+  * contracts, stated once, beside each other, with their readers.
+  */
+ export { restingAnchor, type RestingAnchor } from "./anchor";
+-export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
+-export { useLayerEscape } from "./escape";
++export { overlayContentAttrs, type OverlayAttrs } from "./content";
++export { OVERLAY_EDGE, OVERLAYS, type OverlayRole, type OverlayRule } from "./contract";
+ export { useExitPress } from "./exit-press";
+ export {
+     useLeaveFinished,
+     type LeaveFinishedDetail,
+     type LeaveKind,
+ } from "./leave-finished";
+-export { holdsFocus, returnFocusQuietly } from "./focus-return";
++export { holdsFocus, returnFocusQuietly, useOpener } from "./focus-return";
+ export { isTeleportedTarget } from "./isTeleportedTarget";
++export { useOverlayLayer, type OverlayLayer } from "./layer";
+ export {
+     answerTap,
+     keepTriggerPress,
+@@ -31,10 +32,11 @@ export {
+     type HoldTarget,
+     type HoldToken,
+ } from "./participation";
+-export type {
+-    FloatingAlign,
+-    FloatingPlacementProps,
+-    FloatingSide,
++export {
++    placementOf,
++    type FloatingAlign,
++    type FloatingPlacementProps,
++    type FloatingSide,
+ } from "./placement";
+ export {
+     acquireRootScrollLock,
+@@ -42,4 +44,3 @@ export {
+     useRootScrollLock,
+ } from "./root-scroll-lock";
+ export { useSheetWidth } from "./sheet-width";
+-export { useModalShortcutBarrier } from "./shortcuts";
+diff --git a/src/components/_shared/overlay/layer.ts b/src/components/_shared/overlay/layer.ts
+new file mode 100644
+index 0000000..263759b
+--- /dev/null
++++ b/src/components/_shared/overlay/layer.ts
+@@ -0,0 +1,462 @@
++import {
++    computed,
++    getCurrentInstance,
++    inject,
++    nextTick,
++    onMounted,
++    onScopeDispose,
++    provide,
++    shallowReactive,
++    shallowRef,
++    watch,
++    type ComputedRef,
++    type CSSProperties,
++    type InjectionKey,
++} from "vue";
++import { suspendShortcuts } from "../../../composables/keyboard";
++import { deepActive } from "../focus";
++import type { PointerDownOutsideEvent } from "../interaction";
++import {
++    around,
++    gapOf,
++    holds,
++    hostOf,
++    OVERLAY_HOST,
++    OVERLAYS,
++    raisedBoxes,
++    type OverlayRole,
++} from "./contract";
++import { useTeleportTarget } from "./shadow-modal";
++
++/**
++ * THE OPEN OVERLAYS, in the order they opened. The contract (`contract.ts`) says how each
++ * role behaves; this carries it out, once for all of them.
++ *
++ * ESCAPE. reka closes its top layer from a `keydown` listener on `window` and never marks
++ * the key, so a page's own Escape shortcut ran as well. The newest open overlay takes the
++ * key on `document` instead, after every element on its way and every other `document`
++ * listener has had it (a field that clears first keeps it, and so does a panel inside the
++ * overlay) and before any `window` listener: it asks its own `escapeKeyDown` listeners,
++ * marks the key and, unless one of them kept it open, closes. reka's listener finds the key
++ * marked and does nothing. A reka layer glass doesn't draw, inside the overlay or after it
++ * in the page, is above it and keeps the key.
++ *
++ * A Dialog or a Sheet that isn't modal stands beside a live page. When its listeners keep
++ * it open on a key pressed outside it, the key goes on, unmarked, to the overlay under it
++ * and then to the page.
++ *
++ * KEYS. A modal overlay owns the keyboard while it is open: every shortcut the page had
++ * registered rests until it closes (`suspendShortcuts`).
++ */
++interface Layer {
++    role: OverlayRole;
++    element: () => Element | null;
++    modal: () => boolean;
++    /** Whether the key is this overlay's to take. */
++    claims: (event: KeyboardEvent) => boolean;
++    ask: (event: KeyboardEvent) => void;
++    outside: (event: PointerDownOutsideEvent) => void;
++    close: () => void;
++}
++const stack: Layer[] = [];
++
++const OPEN_LAYER =
++    '[data-dismissable-layer]:not([data-state="closed"], [data-slot="overlay-outside"])';
++
++/** The element reka knows `layer` by: its content, or the layer inside a popper's wrapper. */
++const layerOf = (el: Element): Element =>
++    el.matches("[data-dismissable-layer]")
++        ? el
++        : (el.querySelector("[data-dismissable-layer]") ??
++          el.closest("[data-dismissable-layer]") ??
++          el);
++
++function strangerAbove(el: Element): boolean {
++    const own = new Set(stack.map((l) => l.element()).filter((e) => e !== null).map(layerOf));
++    return [...document.querySelectorAll(OPEN_LAYER)].some(
++        (other) =>
++            !own.has(other) &&
++            !other.contains(el) &&
++            !!(el.compareDocumentPosition(other) & Node.DOCUMENT_POSITION_FOLLOWING),
++    );
++}
++
++/** Whether `layer`'s listeners keep it open, with the key itself left unmarked. */
++function declines(layer: Layer, event: KeyboardEvent): boolean {
++    let kept = false;
++    const preventDefault = (): void => void (kept = true);
++    Object.defineProperty(event, "preventDefault", { configurable: true, value: preventDefault });
++    layer.ask(event);
++    Reflect.deleteProperty(event, "preventDefault");
++    return kept;
++}
++
++/** Puts the listener below last on `document` for this key, whoever listened since. */
++function seatLast(event: KeyboardEvent): void {
++    if (event.key !== "Escape") return;
++    document.removeEventListener("keydown", onKeydown);
++    document.addEventListener("keydown", onKeydown);
++}
++
++function onKeydown(event: KeyboardEvent): void {
++    // A `document` listener that stops the key keeps it from the overlay, marked or not.
++    if (event.key !== "Escape" || event.defaultPrevented || event.cancelBubble) return;
++    for (const layer of [...stack].reverse()) {
++        const el = layer.element();
++        // A submenu that isn't drawn, or a surface on its way out, leaves the key to the next.
++        if (!el?.isConnected || layerOf(el).matches('[data-state="closed"]')) continue;
++        if (strangerAbove(layerOf(el)) || !layer.claims(event)) return;
++        const beside =
++            OVERLAYS[layer.role].host === "top" &&
++            !layer.modal() &&
++            !holds(el, event.composedPath()[0] as Node);
++        if (beside && declines(layer, event)) continue;
++        if (!beside) layer.ask(event);
++        const kept = event.defaultPrevented;
++        event.preventDefault();
++        if (!kept) layer.close();
++        return;
++    }
++}
++
++/** The outside press reka would report, for a press this document never heard: its target is
++ *  the frame that took the focus, or the page's root. */
++function unheardPress(at: Element): PointerDownOutsideEvent {
++    const aimed = <E extends Event>(event: E): E => (at.dispatchEvent(event), event);
++    const originalEvent = aimed(new PointerEvent("glass:unheard-press"));
++    return aimed(
++        new CustomEvent("dismissableLayer.pointerDownOutside", {
++            cancelable: true,
++            detail: { originalEvent },
++        }),
++    );
++}
++
++/* A press in another document reaches this one only as the window losing its focus: to a
++   frame in the page, or, in a framed page, to the page round it. A framed page can't tell
++   that from the reader leaving for another window, which closes the overlay too. */
++function onBlur(): void {
++    setTimeout(() => {
++        const at = deepActive();
++        const frame = at?.matches("iframe, object, embed") ? at : null;
++        if (!frame && (window.parent === window || document.hasFocus())) return;
++        for (const layer of [...stack].reverse()) {
++            const el = layer.element();
++            if (frame && el && holds(el, frame)) return;
++            if (OVERLAYS[layer.role].frame) {
++                const press = unheardPress(frame ?? document.documentElement);
++                layer.outside(press);
++                if (!press.defaultPrevented) layer.close();
++            } else if (layer.modal()) return;
++        }
++    });
++}
++
++function join(layer: Layer): void {
++    if (stack.length === 0) {
++        window.addEventListener("keydown", seatLast, true);
++        document.addEventListener("keydown", onKeydown);
++        window.addEventListener("blur", onBlur);
++    }
++    stack.push(layer);
++}
++function leave(layer: Layer): void {
++    const at = stack.indexOf(layer);
++    if (at === -1) return;
++    stack.splice(at, 1);
++    if (stack.length > 0) return;
++    window.removeEventListener("keydown", seatLast, true);
++    document.removeEventListener("keydown", onKeydown);
++    window.removeEventListener("blur", onBlur);
++}
++
++/** The overlay a component is drawn inside, for what it opens to stand above. */
++interface Around {
++    element: () => Element | null;
++    z: () => string;
++}
++/* A RAISED BOX: a `popover="manual"` element the size of the screen in the browser's top
++   layer. A modal Dialog's or Sheet's and the toasts' is `OverlayLayer.vue`'s; an anchored
++   overlay opened from a native box has one made for it below. */
++export const TOP_LAYER =
++    typeof HTMLElement !== "undefined" && "showPopover" in HTMLElement.prototype;
++
++export const LAYER_STYLE = {
++    position: "fixed",
++    inset: "0",
++    width: "auto",
++    height: "auto",
++    maxWidth: "none",
++    maxHeight: "none",
++    margin: "0",
++    padding: "0",
++    border: "0",
++    overflow: "visible",
++    background: "none",
++    color: "inherit",
++    contain: "layout",
++    pointerEvents: "none",
++} as const satisfies CSSProperties;
++
++/** Shows `box` over every other box, the focus left where it is. `showPopover()` focuses the
++ *  first `autofocus` element inside, ahead of the focus trap, which then took that element
++ *  for what had opened the Dialog. So nothing inside is marked `autofocus` while it runs. */
++export function showOnTop(box: HTMLElement): void {
++    const marked = [...box.querySelectorAll("[autofocus]")].map(
++        (el) => [el, el.getAttribute("autofocus") ?? ""] as const,
++    );
++    for (const [el] of marked) el.removeAttribute("autofocus");
++    if (box.matches(":popover-open")) box.hidePopover();
++    box.showPopover();
++    for (const [el, value] of marked) el.setAttribute("autofocus", value);
++}
++
++const AROUND: InjectionKey<Around | null> = Symbol("glass-overlay-around");
++
++export interface OverlayLayer {
++    /** The `z-index` it stands at. */
++    z: ComputedRef<string>;
++    /** The box its portal goes to; undefined for the site's own (`teleportTo`, or `body`). */
++    to: ComputedRef<HTMLElement | undefined>;
++    /** The gap to its trigger, in px, for a popper given no `sideOffset`. */
++    gap: ComputedRef<number>;
++    /** For reka's `escapeKeyDown`: every key but the one already asked about. */
++    onEscapeKeyDown: (event: KeyboardEvent) => void;
++    /** For reka's `interactOutside`: keeps the overlay through a press or a focus that isn't
++     *  beside it. */
++    keepOutside: (event: Event) => void;
++    /** Whether a Dialog or a Sheet is drawn in a layer of its own over the page
++     *  (`OverlayLayer.vue`): a modal one is, and so is one opened over a modal one or from
++     *  inside a box the page has raised. */
++    raised: ComputedRef<boolean>;
++}
++
++/**
++ * Takes a place among the open overlays while `open()`, and gives back the contract's
++ * answers for it. Where it stands is read at each open and kept through the leave.
++ */
++export function useOverlayLayer(o: {
++    role: OverlayRole;
++    open: () => boolean;
++    /** The overlay's element; anything else while it isn't drawn. */
++    element: () => unknown;
++    close: () => void;
++    /** Asks the overlay's `escapeKeyDown` listeners. */
++    emit?: (event: KeyboardEvent) => void;
++    /** Asks its `pointerDownOutside` and `interactOutside` listeners. */
++    outside?: (event: PointerDownOutsideEvent) => void;
++    /** Whether the page rests while it is open. */
++    modal?: () => boolean;
++    /** What opened it, or what it is placed against. Where that says nothing, its place is
++     *  read from where its component is written. */
++    trigger?: () => unknown;
++    /** False for a key that isn't this overlay's to take. */
++    claims?: (event: KeyboardEvent) => boolean;
++    /** Whether it is round what it holds. Default always; an ExpandableContainer is only
++     *  while it is enlarged. */
++    raised?: () => boolean;
++    /** False for one drawn where it is written, with no portal. */
++    portal?: () => boolean;
++}): OverlayLayer {
++    const rule = OVERLAYS[o.role];
++    const instance = getCurrentInstance();
++    const parent = inject(AROUND, null);
++    const siteTarget = useTeleportTarget();
++    const element = (): Element | null => {
++        const el = o.element();
++        return typeof Element !== "undefined" && el instanceof Element ? el : null;
++    };
++    const place = shallowRef<{ to?: HTMLElement; z: string; gap: number }>({
++        z: `var(${rule.z})`,
++        gap: 0,
++    });
++    const overModal = shallowRef(false);
++    const fromRaised = shallowRef(false);
++    let under = new Set<Element>();
++
++    /* A layer of its own in a native popover or dialog. Made empty at the open, so the portal
++       fills it, and gone once the overlay has left it. */
++    let box: HTMLElement | null = null;
++    let tidy = (): void => {};
++    function boxIn(parent: ParentNode): HTMLElement {
++        // Reopened as it leaves: it is still in there.
++        if (box?.isConnected && box.parentNode === parent) return box;
++        const made = document.createElement("div");
++        made.dataset.slot = "overlay-layer";
++        made.setAttribute(OVERLAY_HOST, "");
++        made.setAttribute("popover", "manual");
++        Object.assign(made.style, LAYER_STYLE);
++        parent.append(made);
++        showOnTop(made);
++        const emptied = new MutationObserver(() => tidyMade());
++        const tidyMade = (): void => {
++            if (box === made && o.open()) return;
++            // A closed Select keeps one empty element in its portal.
++            if ([...made.children].some((el) => el.childElementCount > 0)) return;
++            emptied.disconnect();
++            if (box === made) {
++                box = null;
++                place.value = { ...place.value, to: undefined };
++            }
++            // The portal leaves it in the next patch.
++            void nextTick(() => made.remove());
++        };
++        emptied.observe(made, { childList: true });
++        box = made;
++        tidy = tidyMade;
++        return made;
++    }
++
++    function read(): void {
++        const trigger = o.trigger?.();
++        const written = (instance?.vnode.el as Node | null | undefined) ?? null;
++        const from = trigger instanceof Node && trigger.isConnected ? trigger : written;
++        const top = rule.host === "top";
++        const host = hostOf(from, top) ?? hostOf(written, top);
++        fromRaised.value = top && (hostOf(from) ?? hostOf(written)) !== null;
++        if (top) under = raisedBoxes(from, deepActive());
++        // A site that already draws its overlays inside that box keeps them there.
++        const site = siteTarget();
++        const kept = host && site && holds(host, site) ? (site as unknown as ParentNode) : null;
++        const native =
++            TOP_LAYER &&
++            !top &&
++            (o.portal?.() ?? true) &&
++            host &&
++            !host.hasAttribute(OVERLAY_HOST);
++        const over = parent?.element();
++        const above = over ? Number.parseInt(getComputedStyle(over).zIndex, 10) : Number.NaN;
++        place.value = {
++            to: native ? boxIn(kept ?? host) : kept ? undefined : (host ?? undefined),
++            z: !parent
++                ? `var(${rule.z})`
++                : `max(var(${rule.z}), calc(${Number.isNaN(above) ? parent.z() : above} + 1))`,
++            gap: gapOf(o.role, from instanceof Element ? from : from?.parentElement),
++        };
++    }
++
++    let asked: KeyboardEvent | null = null;
++    const self: Layer = {
++        role: o.role,
++        element,
++        modal: () => o.modal?.() ?? false,
++        claims: (event) => o.claims?.(event) ?? true,
++        ask: (event) => {
++            asked = event;
++            o.emit?.(event);
++        },
++        outside: (event) => o.outside?.(event),
++        close: o.close,
++    };
++    let wake: (() => void) | null = null;
++    const rest = (on: boolean): void => {
++        if (!on) {
++            wake?.();
++            wake = null;
++        } else wake ??= suspendShortcuts();
++    };
++    watch(
++        o.open,
++        (open) => {
++            if (typeof window === "undefined") return;
++            leave(self);
++            if (open) {
++                overModal.value = pageIsCovered();
++                read();
++                join(self);
++            } else void nextTick(() => tidy());
++        },
++        { immediate: true, flush: "sync" },
++    );
++    // Raised in setup, ahead of the content: what the content registers stays live.
++    watch(() => typeof window !== "undefined" && o.open() && self.modal(), rest, {
++        immediate: true,
++        flush: "sync",
++    });
++    // One open from its first render had no trigger to read before this.
++    onMounted(() => o.open() && read());
++    onScopeDispose(() => {
++        leave(self);
++        rest(false);
++        box = null;
++        void nextTick(() => tidy());
++    });
++
++    const isAround = (): boolean => o.raised?.() ?? true;
++    provide(AROUND, {
++        element: () => (isAround() ? element() : (parent?.element() ?? null)),
++        z: () => (isAround() ? place.value.z : (parent?.z() ?? "0")),
++    });
++    return {
++        z: computed(() => place.value.z),
++        to: computed(() => place.value.to),
++        gap: computed(() => place.value.gap),
++        onEscapeKeyDown: (event) => {
++            if (event !== asked) return o.emit?.(event);
++            // Asked, kept open and passed on. reka closes it unless the key reads as marked,
++            // which it reads next, once: the page's own listeners after it find it unmarked.
++            if (!event.defaultPrevented) markForNextRead(event);
++        },
++        raised: computed(() => self.modal() || overModal.value || fromRaised.value),
++        keepOutside: (event) => {
++            if (!rule.dock) return;
++            const { detail } = event as CustomEvent<{ originalEvent?: Event } | null>;
++            const origin = detail?.originalEvent;
++            // reka answers a touch at its click, when the press has no path left to read.
++            let at = (origin?.composedPath()[0] ?? origin?.target) as Node | null | undefined;
++            for (; at; at = around(at)) {
++                if (!(at instanceof Element)) continue;
++                if (
++                    (!self.modal() && at.classList.contains("glass-dock")) ||
++                    (raisedBeside(at, element()) && (self.modal() || !under.has(at)))
++                )
++                    return event.preventDefault();
++            }
++        },
++    };
++}
++
++function markForNextRead(event: Event): void {
++    const get = (): boolean => Reflect.deleteProperty(event, "defaultPrevented");
++    Object.defineProperty(event, "defaultPrevented", { configurable: true, get });
++}
++
++/** Whether `at` is a raised box that doesn't hold the overlay: a native popover or dialog, or
++ *  another overlay's layer. A press that reaches one beside a modal is over it, since a modal
++ *  covers the rest; beside a live Sheet it can be the box the Sheet was opened from, or any
++ *  that was up before it. A Slider's body, which glass raises where it stands, isn't one. */
++function raisedBeside(at: Element, overlay: Element | null): boolean {
++    if (!(at instanceof HTMLElement) || at.closest('[data-slot="slider"]')) return false;
++    return hostOf(at) === at && !holds(at, overlay);
++}
++
++/* THE RAISED LAYERS (`OverlayLayer.vue`), in the order they were raised. */
++const raised = shallowReactive<object[]>([]);
++
++/** Whether any modal layer stands over the page. */
++export const pageIsCovered = (): boolean => raised.length > 0;
++/** How many layers have been raised: the toasts go back on top at each. */
++export const raises = shallowRef(0);
++
++/** Takes a place in the order of raising while `on()`. Its place, from 0. */
++export function useRaised(on: () => boolean): ComputedRef<number> {
++    const self = {};
++    const drop = (): void => {
++        const at = raised.indexOf(self);
++        if (at !== -1) raised.splice(at, 1);
++    };
++    watch(
++        on,
++        (now) => {
++            if (typeof window === "undefined") return;
++            drop();
++            if (now) {
++                raised.push(self);
++                raises.value += 1;
++            }
++        },
++        { immediate: true, flush: "sync" },
++    );
++    onScopeDispose(drop);
++    return computed(() => Math.max(0, raised.indexOf(self)));
++}
+diff --git a/src/components/_shared/overlay/modal-layers.ts b/src/components/_shared/overlay/modal-layers.ts
+deleted file mode 100644
+index 2668fd6..0000000
+--- a/src/components/_shared/overlay/modal-layers.ts
++++ /dev/null
+@@ -1,61 +0,0 @@
+-import { computed, onScopeDispose, shallowReactive, watch, type ComputedRef } from "vue";
+-
+-/* THE MODAL LAYERS, in the order they opened.
+- *
+- * A modal surface (a Dialog or a Sheet over its scrim, an enlarged ExpandableContainer)
+- * stands above every modal surface that opened before it. Document order cannot say
+- * which that is: a portal keeps the place its component mounted in, so a Dialog
+- * declared before the Dialog that opens it lands earlier in `body` and, on the same
+- * rung, paints under it. The order here is the order of opening.
+- *
+- * The open layer on top keeps the modal rung. Each scrim stands two steps per layer
+- * below it above the overlay rung, so it dims every earlier layer, and a covered
+- * layer's plate stands one step above its own scrim. With one layer open nothing moves:
+- * its scrim is on the overlay rung and its plate on the modal rung. A layer leaves when
+- * its scrim has gone, so the layer below takes its rung back only once nothing dims it. */
+-const layers = shallowReactive<object[]>([]);
+-
+-export interface ModalLayer {
+-    /** This layer's place in the opening order, from 0. */
+-    index: ComputedRef<number>;
+-    /** Whether a layer that opened later is still present above this one. */
+-    covered: ComputedRef<boolean>;
+-}
+-
+-/** Take a place in the modal order for as long as `present()` reads true. On the
+- *  server nothing takes a place: the order is shared by the whole module, and a render
+- *  there has no page to stack. */
+-export function useModalLayer(present: () => boolean): ModalLayer {
+-    if (typeof document === "undefined")
+-        return { index: computed(() => 0), covered: computed(() => false) };
+-    const self = {};
+-    const leave = (): void => {
+-        const at = layers.indexOf(self);
+-        if (at !== -1) layers.splice(at, 1);
+-    };
+-    watch(
+-        present,
+-        (now) => {
+-            if (!now) leave();
+-            else if (!layers.includes(self)) layers.push(self);
+-        },
+-        { immediate: true, flush: "sync" },
+-    );
+-    onScopeDispose(leave);
+-    const index = computed(() => Math.max(0, layers.indexOf(self)));
+-    const covered = computed(() => {
+-        const at = layers.indexOf(self);
+-        return at !== -1 && at < layers.length - 1;
+-    });
+-    return { index, covered };
+-}
+-
+-/** The z-index of the scrim of the layer at `index`. */
+-export function scrimZ(index: number): string {
+-    return `calc(var(--z-overlay) + ${2 * index})`;
+-}
+-
+-/** The z-index of a covered layer's plate: one step above its own scrim. */
+-export function coveredZ(index: number): string {
+-    return `calc(var(--z-overlay) + ${2 * index + 1})`;
+-}
+diff --git a/src/components/_shared/overlay/outside.ts b/src/components/_shared/overlay/outside.ts
+index 27aa9cc..0fd4eb4 100644
+--- a/src/components/_shared/overlay/outside.ts
++++ b/src/components/_shared/overlay/outside.ts
+@@ -27,9 +27,9 @@ import { useSheetWidth } from "./sheet-width";
+  * the tap that closes the surface lands on the layer and presses nothing under it. A
+  * modal menu turns `body`'s pointer events off, and in WebKit a tap on a spot with no
+  * pointer events sends no click; the layer answers it. A modal popover lays the layer
+- * with a mouse too, while it is open. The layer stands at `--z-popover`, as the plate
+- * does, and a modal Dialog or Sheet stands above that rung: beside a menu or a popover
+- * opened in one, the tap lands on the modal plate and presses what is under it there. A
++ * with a mouse too, while it is open. The layer stands where the plate does, so beside a
++ * menu or a popover opened in a Dialog it lies over the Dialog, and the tap presses nothing
++ * there either. A
+  * `modal={false}` Sheet or Dialog lays no layer: the page beside it stays live to a
+  * tap, as beside an iPhone's nonmodal sheet, so a site can keep the sheet open while
+  * the reader works the page. A sheet whose tap beside should only close it is a modal
+diff --git a/src/components/_shared/overlay/placement.ts b/src/components/_shared/overlay/placement.ts
+index 7d58948..c8d7f8c 100644
+--- a/src/components/_shared/overlay/placement.ts
++++ b/src/components/_shared/overlay/placement.ts
+@@ -1,15 +1,5 @@
+ import type { Placement } from "../axes";
+-
+-/**
+- * The placement TYPES, and nothing else.
+- *
+- * This file is what is left of `_shared/floating.ts` after the 38-entry
+- * retired-attribute denylist died (#19 W-SHIM-PURGE): four type
+- * declarations that every portalled surface's props extend. It moves here
+- * because the types belong beside the seam that consumes them
+- * (`overlayContentAttrs`), not in a `_shared/` root that no longer has a
+- * runtime half to justify its own file.
+- */
++import { OVERLAY_EDGE } from "./contract";
+ 
+ /** Edge used to place floating content relative to its trigger. */
+ export type FloatingSide = Exclude<Placement, "center">;
+@@ -20,7 +10,22 @@ export type FloatingAlign = "start" | "center" | "end";
+ /** Placement controls intentionally shared by Glass floating surfaces. */
+ export interface FloatingPlacementProps {
+     side?: FloatingSide;
++    /** The gap to the trigger, in px. Unset, `--overlay-side-offset`
++     *  (`--overlay-side-offset-hint` for a hint). */
+     sideOffset?: number;
+     align?: FloatingAlign;
+     alignOffset?: number;
+ }
++
++/** What an anchored overlay hands its popper: the site's placement, the contract's gap where
++ *  the site names none, and the contract's edge. */
++export function placementOf(props: FloatingPlacementProps, gap: number) {
++    return {
++        side: props.side,
++        sideOffset: props.sideOffset ?? gap,
++        align: props.align,
++        alignOffset: props.alignOffset,
++        avoidCollisions: true,
++        collisionPadding: OVERLAY_EDGE,
++    };
++}
+diff --git a/src/components/_shared/overlay/shadow-modal.ts b/src/components/_shared/overlay/shadow-modal.ts
+index 471a99f..e630e2e 100644
+--- a/src/components/_shared/overlay/shadow-modal.ts
++++ b/src/components/_shared/overlay/shadow-modal.ts
+@@ -2,9 +2,11 @@ import {
+     computed,
+     inject,
+     provide,
++    shallowRef,
+     watch,
+     type ComputedRef,
+     type InjectionKey,
++    type ShallowRef,
+ } from "vue";
+ import { injectConfigProviderContext, injectDialogRootContext } from "reka-ui";
+ 
+@@ -21,11 +23,16 @@ import { injectConfigProviderContext, injectDialogRootContext } from "reka-ui";
+  * and the content hides the page itself, at every level, as aria-hidden hides one: in each
+  * shadow root on the way up, everything beside the path to the content; then everything in
+  * `body` beside the path's outermost host. A live region and a script stay at every level,
+- * with their ancestors. The modal's own reads (the scrim, `aria-modal`, the shortcut barrier, the
++ * with their ancestors. The modal's own reads (the scrim, `aria-modal`, the page's keyboard, the
+  * outside press) take the declared modality from `useDialogRoot`.
+  */
+ 
+-const DIALOG_MODAL: InjectionKey<ComputedRef<boolean>> = Symbol("glass-dialog-modal");
++interface DialogModal {
++    modal: ComputedRef<boolean>;
++    /** The box the content is drawn in where that isn't the site's target. */
++    host: ShallowRef<Node | undefined>;
++}
++const DIALOG_MODAL: InjectionKey<DialogModal> = Symbol("glass-dialog-modal");
+ 
+ /**
+  * The shadow root `node` sits in, or null in the document. Read by the node's own fields,
+@@ -51,21 +58,25 @@ export function useTeleportTarget(): () => Node | null {
+     };
+ }
+ 
+-/** Whether reka's portal puts its content inside a shadow root. */
+-export function useInShadow(): ComputedRef<boolean> {
++/** Whether the content is drawn inside a shadow root: in `host`, or in the site's target. */
++function useInShadow(host: () => Node | undefined): ComputedRef<boolean> {
+     const target = useTeleportTarget();
+-    return computed(() => shadowRootOf(target()) !== null);
++    return computed(() => shadowRootOf(host() ?? target()) !== null);
+ }
+ 
+-/** Called by the dialog root: the modality it was declared with, for its content to read. */
+-export function provideDialogModal(modal: ComputedRef<boolean>): void {
+-    provide(DIALOG_MODAL, modal);
++/** Called by the dialog root with the modality it was declared with, for its content to
++ *  read. Returns the modality for reka: not modal where the content is in a shadow root. */
++export function provideDialogModal(modal: ComputedRef<boolean>): ComputedRef<boolean> {
++    const host = shallowRef<Node>();
++    provide(DIALOG_MODAL, { modal, host });
++    const inShadow = useInShadow(() => host.value);
++    return computed(() => modal.value && !inShadow.value);
+ }
+ 
+ /** reka's dialog root, its `modal` the declared one where a glass root declared it. */
+ export function useDialogRoot(): NonNullable<ReturnType<typeof injectDialogRootContext>> {
+     const root = injectDialogRootContext();
+-    const declared = inject(DIALOG_MODAL, null);
++    const declared = inject(DIALOG_MODAL, null)?.modal;
+     return declared ? { ...root, modal: declared as unknown as typeof root.modal } : root;
+ }
+ 
+@@ -134,11 +145,16 @@ function hideOutside(content: Element): () => void {
+ export function useShadowModal(o: {
+     modal: () => boolean;
+     content: () => Element | null;
++    /** The box the content is drawn in where that isn't the site's target. */
++    host: () => HTMLElement | undefined;
+ }): {
+     focusOutside: (event: Event) => void;
+     pointerDownOutside: (event: Event) => void;
+ } {
+-    const inShadow = useInShadow();
++    const root = inject(DIALOG_MODAL, null);
++    // The root reads it before it renders the content, so reka's content is of the right kind.
++    watch(o.host, (to) => root && (root.host.value = to), { immediate: true, flush: "sync" });
++    const inShadow = useInShadow(o.host);
+     const active = () => o.modal() && inShadow.value;
+     watch(
+         () => (active() ? o.content() : null),
+diff --git a/src/components/_shared/overlay/shortcuts.ts b/src/components/_shared/overlay/shortcuts.ts
+deleted file mode 100644
+index c0bba0e..0000000
+--- a/src/components/_shared/overlay/shortcuts.ts
++++ /dev/null
+@@ -1,43 +0,0 @@
+-// The MODAL KEYBOARD BARRIER — the overlay half of `suspendShortcuts()`.
+-//
+-// An app registers accelerators on `window` through the keyboard registry; a modal
+-// overlay takes the keyboard away from the page while it is open, and every one of
+-// those accelerators firing behind it is a bug the consumer cannot fix from
+-// markup. One watch, four holders — the same shape `useDockParticipation` takes for
+-// the keep-open token, and for the same reason: four hand-rolled copies of a
+-// suspend/resume pair is four places to forget the resume.
+-
+-import { onScopeDispose, watch } from "vue";
+-import { suspendShortcuts } from "../../../composables/keyboard";
+-
+-/**
+- * Hold a shortcut barrier for as long as `active` reads true.
+- *
+- * ORDERING is the whole contract and it is why this runs `immediate` in SETUP:
+- * the barrier admits registrations made AFTER it, so it has to be raised before
+- * the overlay's own content mounts and registers anything. A `pre`-flush watch
+- * fires ahead of the render that mounts that content, and the immediate arm covers
+- * an overlay that is open on its first frame.
+- *
+- * The release is idempotent, so the scope-dispose arm is safe beside a close.
+- */
+-export function useModalShortcutBarrier(active: () => boolean): void {
+-    let resume: (() => void) | null = null;
+-
+-    const release = (): void => {
+-        resume?.();
+-        resume = null;
+-    };
+-
+-    watch(
+-        active,
+-        (isActive) => {
+-            if (!isActive) release();
+-            // No barrier where there is no keyboard: a server never releases one.
+-            else if (typeof window !== "undefined") resume ??= suspendShortcuts();
+-        },
+-        { immediate: true },
+-    );
+-
+-    onScopeDispose(release);
+-}
+diff --git a/src/components/command/CommandList.vue b/src/components/command/CommandList.vue
+index 0a06d58..6288451 100644
+--- a/src/components/command/CommandList.vue
++++ b/src/components/command/CommandList.vue
+@@ -7,7 +7,7 @@ import {
+     injectDialogRootContext,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+-import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
++import { useDockParticipation, useOverlayLayer } from "../_shared/overlay";
+ import type { ComboboxListEmits } from "../_shared/selection";
+ import type { CommandListProps } from "./types";
+ 
+@@ -17,7 +17,7 @@ import type { CommandListProps } from "./types";
+  * that is itself inside reka's Dialog. It is gone, with `dialogContext.ts`. The list
+  * takes its Escape before the page's listeners and closes through the combobox root,
+  * the channel reka's own dismissal uses, so a CommandDialog's host still closes the
+- * dialog (`_shared/overlay/escape.ts`). `escapeKeyDown` is still emitted first, so a
++ * dialog (`_shared/overlay/layer.ts`). `escapeKeyDown` is still emitted first, so a
+  * consumer that wants to intervene calls `preventDefault()` on the real event. */
+ defineOptions({ name: "CommandList", inheritAttrs: false });
+ 
+@@ -46,10 +46,16 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+    no focus moved, and no scroll but its own. */
+ const listRef = ref();
+ const comboboxRoot = injectComboboxRootContext(null);
+-const onEscapeKeyDown = useLayerEscape({
++const layer = useOverlayLayer({
++    role: "menu",
++    raised: () => false,
+     open: () => comboboxRoot?.open.value ?? false,
+     element: () => unrefElement(listRef),
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => {
++        emit("pointerDownOutside", event);
++        emit("interactOutside", event);
++    },
+     close: () => comboboxRoot?.onOpenChange(false),
+ });
+ onMounted(() => {
+@@ -89,7 +95,7 @@ function revealChecked(list: HTMLElement): void {
+         :force-mount="leaving || undefined"
+         :data-surface="props.surface"
+         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
+-        @escape-key-down="onEscapeKeyDown"
++        @escape-key-down="layer.onEscapeKeyDown"
+         @pointer-down-outside="emit('pointerDownOutside', $event)"
+         @focus-outside="emit('focusOutside', $event)"
+         @interact-outside="emit('interactOutside', $event)"
+diff --git a/src/components/command/styles.css b/src/components/command/styles.css
+index 0f8360d..2bdd586 100644
+--- a/src/components/command/styles.css
++++ b/src/components/command/styles.css
+@@ -172,11 +172,9 @@
+     }
+ 
+     .command__list {
+-        /* The bound is the family's ONE measure (`--overlay-max-block`, offsets.css),
+-           which now resolves `min(24rem, 60dvh)` — a comfortable ceiling that a short
+-           viewport tightens. It used to be a bare `60vh`, which on mobile measures
+-           against the *largest* viewport and so let the list run under the URL bar. */
+-        max-height: var(--overlay-max-block);
++        /* The overlays' one ceiling (`--overlay-max-block`, offsets.css), held to 60 % of
++           a short viewport: `dvh`, so the list never runs under a phone's URL bar. */
++        max-height: min(var(--overlay-max-block), 60dvh);
+         /* The BLOCK axis is `.fading-scroll--y`'s (utilities/base-misc.css) — the list
+            composes it for the edge feather, and that class already declares
+            `overflow-y: auto`. Re-declaring it here was a same-value duplicate: one
+diff --git a/src/components/dialog/Dialog.vue b/src/components/dialog/Dialog.vue
+index 6e8886c..ae44766 100644
+--- a/src/components/dialog/Dialog.vue
++++ b/src/components/dialog/Dialog.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+ import { computed, provide } from "vue";
+ import { DialogRoot, useForwardPropsEmits } from "reka-ui";
+-import { provideDialogModal, useInShadow } from "../_shared/overlay/shadow-modal";
++import { provideDialogModal } from "../_shared/overlay/shadow-modal";
+ import { DIALOG_ORIGIN, type DialogOrigin } from "./origin";
+ 
+ export interface DialogProps {
+@@ -36,9 +36,8 @@ const forwarded = useForwardPropsEmits(rootProps, emits);
+ // reka's modal content cannot hide a page from inside a shadow root (`shadow-modal.ts`): there
+ // reka gets a non-modal dialog and the content holds the page itself.
+ const modal = computed(() => (forwarded.value as { modal?: boolean }).modal ?? true);
+-provideDialogModal(modal);
+-const inShadow = useInShadow();
+-const rootBindings = computed(() => ({ ...forwarded.value, modal: modal.value && !inShadow.value }));
++const rekaModal = provideDialogModal(modal);
++const rootBindings = computed(() => ({ ...forwarded.value, modal: rekaModal.value }));
+ </script>
+ 
+ <template>
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index aa9b7b9..8085961 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -11,12 +11,10 @@ import {
+ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+-    DialogPortal as RekaDialogPortal,
+     DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+-import { usePresence } from "../_shared/overlay/presence";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "./ModalOverlay.vue";
+ import { DIALOG_ORIGIN } from "./origin";
+@@ -26,20 +24,22 @@ import type { Motion, Surface } from "../_shared/axes";
+ import { useMotionAxis } from "../_shared/useMotionAxis";
+ import { surfaceClass } from "../_shared/surface/resolve";
+ import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
+-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import { deepActive } from "../_shared/focus";
+ import {
+     holdsFocus,
+     keepTriggerPress,
+     returnFocusQuietly,
++    useOpener,
+     useExitPress,
+-    useModalShortcutBarrier,
++    useOverlayLayer,
+     useOverlayOutside,
+ } from "../_shared/overlay";
++import ModalPortal from "../_shared/overlay/ModalPortal.vue";
++import { usePresence } from "../_shared/overlay/presence";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+ import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
+-import type { DismissableContentEmits } from "../_shared/interaction";
++import type { DismissableContentEmits, PointerDownOutsideEvent } from "../_shared/interaction";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+@@ -104,12 +104,22 @@ const motionAxis = useMotionAxis(() => props.motion);
+ const live = computed(() => motionAxis.resolved.value !== "off");
+ 
+ const dialogRoot = useDialogRoot();
++const opener = useOpener(dialogRoot.triggerElement);
+ 
+-// The app's accelerators go quiet while a MODAL plate is open — reka's own `modal`
+-// flag is the measurement, because that is the flag that traps focus and makes the
+-// page behind inert; a `modal={false}` dialog leaves the page operable and its
+-// keyboard with it. Raised here, in setup, ahead of anything the slot registers.
+-useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
++// Its place, its host, its Escape and the page's keyboard are the contract's
++// (`_shared/overlay/contract.ts`), taken in setup, ahead of anything the slot registers.
++const layer = useOverlayLayer({
++    role: "dialog",
++    modal: () => dialogRoot.modal.value,
++    trigger: () => dialogRoot.triggerElement.value ?? deepActive(),
++    open: () => dialogRoot.open.value,
++    element: () => resolveContentEl(),
++    emit: (event) => {
++        emits("escapeKeyDown", event);
++        refuse(event);
++    },
++    close: () => dialogRoot.onOpenChange(false),
++});
+ // A modal plate holds the page through its scrim. On touch a `modal={false}` one holds
+ // the page's scroll too, and the page beside it stays live to a tap
+ // (`useOverlayOutside`).
+@@ -290,13 +300,7 @@ const scrimAlpha = computed(() =>
+ const scrimForceMount = computed(() =>
+     live.value ? presence.present.value || dialogRoot.open.value : undefined,
+ );
+-// A modal plate takes its place in the modal order for as long as its scrim is present,
+-// so a dialog opened from another one stands above it wherever either was declared.
+-const layer = useModalLayer(
+-    () =>
+-        dialogRoot.modal.value &&
+-        (dialogRoot.open.value || (live.value && presence.present.value)),
+-);
++const present = computed(() => contentForceMount.value || dialogRoot.open.value);
+ 
+ // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
+ // logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger
+@@ -304,18 +308,22 @@ const layer = useModalLayer(
+ // then reka's focus trap still holds the plate and pulls a focus moved out of it straight
+ // back in. By then focus is still in the plate, or on `<body>` if the inert plate has
+ // already dropped it.
+-const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
++const shadow = useShadowModal({
++    modal: () => dialogRoot.modal.value,
++    content: resolveContentEl,
++    host: () => layer.to.value,
++});
+ watch(
+     () => dialogRoot.open.value,
+     (open) => {
+         if (!live.value || open !== false) return;
+         const active = deepActive();
+         if (!active || active === document.body || holdsFocus(resolveContentEl()))
+-            dialogRoot.triggerElement.value?.focus({ preventScroll: true });
++            opener()?.focus({ preventScroll: true });
+     },
+     { flush: "post" },
+ );
+-const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
++const onCloseAutoFocus = returnFocusQuietly(opener);
+ 
+ // A plate mounted by the open is measured once it is laid out, before it first paints.
+ watch(
+@@ -401,20 +409,36 @@ function refuseOutside(event: Event) {
+     else refuse(event);
+ }
+ 
++function onPointerDownOutside(event: PointerDownOutsideEvent) {
++    layer.keepOutside(event);
++    if (event.defaultPrevented) return;
++    shadow.pointerDownOutside(event);
++    if (!exitPress.letThrough(event)) refuseOutside(event);
++}
++function onInteractOutside(event: Event) {
++    layer.keepOutside(event);
++    keepTriggerPress(event, dialogRoot.triggerElement.value);
++}
++
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ 
+ // Once the exit has finished, the plate says so (`_shared/overlay/held-leave.ts`).
+ const leave = useHeldLeaveFinished({
+     kind: "dialog",
+     open: () => dialogRoot.open.value,
+-    present: () => contentForceMount.value || dialogRoot.open.value,
++    present: () => present.value,
+     element: resolveContentEl,
+     emit: () => emits("leaveFinished"),
+ });
+ // The forwarded emits carry the leave emit as a listener; on reka's content it would
+-// land on the element and answer the DOM event of the same name a second time.
++// land on the element and answer the DOM event of the same name a second time. Escape is
++// the layer's to ask about.
+ const forwardedToContent = computed(() => {
+-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<
++    const {
++        onLeaveFinished: _leave,
++        onEscapeKeyDown: _escape,
++        ...rest
++    } = forwarded.value as Record<
+         string,
+         unknown
+     >;
+@@ -448,7 +472,6 @@ const contentStyle = computed<CSSProperties>(() => ({
+     "--radius-inset": "var(--space-family)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+-    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
+ 
+ // What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
+@@ -471,7 +494,12 @@ installPress();
+ </script>
+ 
+ <template>
+-    <RekaDialogPortal :force-mount="contentForceMount">
++    <ModalPortal
++        :to="layer.to.value"
++        :force-mount="contentForceMount"
++        :present="present || !dialogRoot.unmountOnHide.value"
++        :raised="present && layer.raised.value"
++    >
+         <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
+              veil's frost is centred and sized on the plate, wherever it is seated.
+              `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+@@ -481,7 +509,6 @@ installPress();
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+-            :layer="layer.index.value"
+         />
+         <RekaDialogContent
+             data-engagement="presented"
+@@ -505,10 +532,10 @@ installPress();
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+             :data-motion="motionAxis.dataMotion.value"
+-            @escape-key-down="refuse"
+-            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuseOutside($event)"
++            @escape-key-down="layer.onEscapeKeyDown"
++            @pointer-down-outside="onPointerDownOutside"
+             @focus-outside="shadow.focusOutside"
+-            @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
++            @interact-outside="onInteractOutside"
+         >
+             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
+                  via `closest`, never a Presence-transient `$el`. -->
+@@ -539,5 +566,5 @@ installPress();
+             </RekaDialogClose>
+             <slot />
+         </RekaDialogContent>
+-    </RekaDialogPortal>
++    </ModalPortal>
+ </template>
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index c87794a..a06a822 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -3,7 +3,6 @@ import { computed, type HTMLAttributes } from "vue";
+ import { Presence } from "reka-ui";
+ import { engagedMark } from "../../composables/motion/engage/engageMarks";
+ import { cn } from "../_shared/class-names";
+-import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+ import { useDialogRoot } from "../_shared/overlay/shadow-modal";
+ import type { DialogScrim } from "./DialogContent.vue";
+@@ -61,11 +60,6 @@ interface ModalOverlayProps {
+     /** The plate's resting box in viewport coordinates: the veil's frost is centred and
+      *  sized on it. */
+     veilBox?: OriginBox | null;
+-    /**
+-     * The surface's place in the modal order (`useModalLayer`). Above the first open
+-     * layer the scrim rises with it, so it dims every plate that opened before it.
+-     */
+-    layer?: number;
+     /** The dim's weight, one of the three scrim tokens (`--overlay-scrim-subtle`,
+      *  `--overlay-scrim`, `--overlay-scrim-strong`). */
+     weight?: DialogScrim;
+@@ -75,7 +69,6 @@ const props = withDefaults(defineProps<ModalOverlayProps>(), {
+     opacity: null,
+     veil: false,
+     veilBox: null,
+-    layer: 0,
+     weight: "default",
+ });
+ 
+@@ -86,12 +79,7 @@ const SCRIM_FILL: Record<DialogScrim, string> = {
+ };
+ 
+ const scrimStyle = computed(() =>
+-    props.opacity == null && props.layer === 0
+-        ? undefined
+-        : {
+-              ...(props.opacity == null ? {} : { opacity: props.opacity }),
+-              ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
+-          },
++    props.opacity == null ? undefined : { opacity: props.opacity },
+ );
+ 
+ /* reka's `DialogOverlay` mounting, kept: a modal root only, present while open (or
+@@ -123,7 +111,7 @@ const veilStyle = computed(() => ({
+     ...(props.opacity == null || props.opacity >= 1
+         ? {}
+         : { opacity: props.opacity, transition: "none" }),
+-    zIndex: scrimZ(props.layer),
++    zIndex: "var(--z-overlay)",
+ }));
+ </script>
+ 
+diff --git a/src/components/dialog/README.md b/src/components/dialog/README.md
+index e7fa79a..b423b24 100644
+--- a/src/components/dialog/README.md
++++ b/src/components/dialog/README.md
+@@ -30,6 +30,30 @@ A weight changed while the modal is open cross-fades to the new dim, and a plate
+ fades to its new level and ink on the same clock, under Reduce Motion too, since the fade
+ moves nothing.
+ 
++## Over the page, and inside it
++
++A modal Dialog or Sheet is drawn in the browser's top layer: over every `z-index` of the
++page, and out of any box round it that clips, scales or stacks it, in the page or in a
++shadow root. A menu, a list, a popover or a hint opened from inside one is drawn in the same
++layer, and a toast stands over it. A `:modal="false"` one stays on the page, at `--z-modal`,
++unless it opens over a modal one.
++
++Focus, the hidden page behind and the scroll lock are as they are for any reka dialog. A
++native `popover` or `<dialog>` of the page's own opened over a modal is live, and a press in
++it leaves the modal open. A press on a `GlassDock` leaves a `:modal="false"` surface open.
++
++## Its height
++
++A Dialog fits the screen, clear of a notch and of the home bar, and scrolls inside. A plate
++that lays out its own scrolling region sets `overflow: hidden` on `DialogContent` in its own
++class.
++
++## Escape
++
++One Escape closes the newest open overlay and marks the key as handled, so a page's own
++Escape shortcut runs only when nothing was open. An `escapeKeyDown`
++listener that calls `preventDefault()` keeps the surface open. While a modal is open the page's other registered shortcuts rest.
++
+ ## When the exit has finished
+ 
+ Each surface emits `leave-finished` once its exit has painted its last frame, once per
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index 87e8198..55cb7e0 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -1,5 +1,5 @@
+ <template>
+-    <Teleport to="body" :disabled="!placed">
++    <Teleport :to="layer.to.value ?? siteTarget() ?? 'body'" :disabled="!placed">
+         <FocusScope
+             ref="scope"
+             as-child
+@@ -19,7 +19,8 @@
+                 :role="open ? 'dialog' : undefined"
+                 :aria-label="open ? expandLabel : undefined"
+                 :aria-modal="open || undefined"
+-                :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
++                :[OVERLAY_HOST]="placed ? '' : undefined"
++                :style="placed ? { '--overlay-z': layer.z.value } : undefined"
+                 v-bind="$attrs"
+             >
+                 <div class="expandable-container__chrome" :hidden="placed">
+@@ -76,13 +77,17 @@
+ import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
+ import { Maximize2, Minimize2 } from "@lucide/vue";
+ import { FocusScope } from "reka-ui";
+-import { registerShortcut } from "../../composables/keyboard";
+ import type { Surface } from "../_shared/axes";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+-import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
++import {
++    acquireRootScrollLock,
++    releaseRootScrollLock,
++    useOverlayLayer,
++} from "../_shared/overlay";
++import { holds, OVERLAY_HOST } from "../_shared/overlay/contract";
+ import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
+ import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
+-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
++import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -158,7 +163,6 @@ function collapse() {
+ }
+ 
+ let holdsRootOverflowLock = false;
+-let unregEsc: (() => void) | null = null;
+ let restoreTarget: HTMLElement | null = null;
+ 
+ function syncRootOverflowLock(fullscreen: boolean) {
+@@ -217,8 +221,8 @@ function onScopeMountAutoFocus(event: Event) {
+  * `data-leaving`, while the overlay leaves on the same channels in reverse; it goes
+  * back to its in-flow place when the overlay's own transitions have finished. A reopen
+  * during the exit (or a close during the entrance) turns the transitions around from
+- * where they stand, and the subtree never moves. Escape is registered the moment
+- * `open` turns true, so it is live from the entrance's first frame.
++ * where they stand, and the subtree never moves. Escape is live from the entrance's
++ * first frame.
+  */
+ const placed = ref(open.value);
+ let leave = 0;
+@@ -255,30 +259,27 @@ function restBox(panel: HTMLElement): OriginBox | null {
+     };
+     return rect.width >= 1 && rect.height >= 1 ? rect : null;
+ }
+-/* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
+-   opened from inside it stands above it, and its Escape yields to any surface above it:
+-   a modal layer that covers it, an open layer that opened after it (a popover, a menu or
+-   a list opened from it, which takes the key even while focus stays on its trigger in
+-   the figure), or a surface the key was pressed in that it does not contain. The figure
+-   is placed at the end of `body`, so a layer that follows it there opened after it. */
+-const layer = useModalLayer(() => placed.value);
+-
+-function onEscape(event: KeyboardEvent) {
+-    const container = getContainer();
+-    const target = event.target;
+-    const elsewhere =
+-        target instanceof Node && target !== document.body && !container?.contains(target);
+-    const layerAbove =
+-        !!container &&
+-        [...document.querySelectorAll("[data-dismissable-layer]")].some(
+-            (el) =>
+-                el.getAttribute("data-state") !== "closed" &&
+-                !container.contains(el) &&
+-                !!(container.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
++/* While it is enlarged it takes its place among the open overlays by the contract
++   (`_shared/overlay/contract.ts`): what opens from inside it is drawn inside it, and its
++   Escape yields to anything open above it. It yields too when the key was pressed in a
++   surface it does not hold, such as a toast. Enlarged from inside a Dialog, it fills that
++   Dialog's layer. */
++const siteTarget = useTeleportTarget();
++const layer = useOverlayLayer({
++    role: "figure",
++    open: () => open.value,
++    element: getContainer,
++    raised: () => placed.value,
++    claims: (event) => {
++        const target = event.composedPath()[0];
++        return (
++            !(target instanceof Node) ||
++            target === document.body ||
++            holds(getContainer() ?? document.body, target)
+         );
+-    if (layer.covered.value || elsewhere || layerAbove) return;
+-    collapse();
+-}
++    },
++    close: collapse,
++});
+ 
+ function overlayTransitions(): Animation[] {
+     const root = getContainer();
+@@ -377,15 +378,8 @@ watch(
+                 typeof document !== "undefined" ? document.activeElement : null;
+             if (!getContainer()?.contains(active))
+                 restoreTarget = active instanceof HTMLElement ? active : null;
+-            unregEsc = registerShortcut("Escape", onEscape, {
+-                label: "Exit fullscreen",
+-                group: "UI",
+-                allowInInput: true,
+-            });
+             void enterFullscreenFocus();
+         } else if (!isOpen && wasOpen) {
+-            unregEsc?.();
+-            unregEsc = null;
+             // Reduce Motion turned on while the panel was open: it fades where it is.
+             if (grown.value && readReducedMotion()) grown.value = false;
+         }
+@@ -424,8 +418,6 @@ watch(
+ 
+ onUnmounted(() => {
+     leave++;
+-    unregEsc?.();
+-    unregEsc = null;
+     syncRootOverflowLock(false);
+ });
+ 
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index f740374..0fc9631 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -6,7 +6,7 @@
+     .expandable-container[data-state="expanded"] {
+         position: fixed;
+         inset: 0;
+-        z-index: var(--z-modal);
++        z-index: var(--overlay-z, var(--z-modal));
+         display: flex;
+         flex-direction: column;
+         /* The world scrim: background-only, dim without blur. See the template comment
+diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
+index 52f3f81..85c84b3 100644
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -9,12 +9,13 @@ import type {
+ } from "../_shared/interaction";
+ import {
+     outsideAttrs,
++    OVERLAY_EDGE,
+     overlayContentAttrs,
++    placementOf,
+     restingAnchor,
+     useDockParticipation,
+-    useLayerEscape,
+     useLeaveFinished,
+-    useModalShortcutBarrier,
++    useOverlayLayer,
+     useOverlayOutside,
+     type FloatingPlacementProps,
+ } from "../_shared/overlay";
+@@ -37,7 +38,6 @@ defineOptions({ name: "DropdownMenuContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<DropdownMenuContentProps>(), {
+     side: "bottom",
+-    sideOffset: 4,
+     align: "start",
+     alignOffset: 0,
+ });
+@@ -58,24 +58,13 @@ const placementProps = computed(() =>
+         ? {
+               alignOffset: props.alignOffset,
+               avoidCollisions: true,
+-              collisionPadding: 16,
++              collisionPadding: OVERLAY_EDGE,
+           }
+-        : {
+-              side: props.side,
+-              sideOffset: props.sideOffset,
+-              align: props.align,
+-              alignOffset: props.alignOffset,
+-              avoidCollisions: true,
+-              collisionPadding: 16,
+-          },
++        : placementOf(props, layer.gap.value),
+ );
+ /* The root overhead publishes `open` and `modal`; the family reads its own reka root
+-   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
+-   leaves the page's keyboard live and keeps its accelerators. */
++   context. */
+ const menuRoot = family.injectRoot();
+-useModalShortcutBarrier(
+-    () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
+-);
+ 
+ /* A menu a dock seat opened closes when that dock collapses: the collapse owns the
+    close, through the menu root's own open channel (O-102 (3)). */
+@@ -120,11 +109,19 @@ const leaving = useLeavingPopper({
+     trigger: () => dropdownRoot?.triggerElement.value,
+     content: () => unrefElement(contentRef),
+ });
+-// One Escape closes the menu and nothing under it (`_shared/overlay/escape.ts`).
+-const onEscapeKeyDown = useLayerEscape({
++// Where it stands, what holds it and its Escape are the contract's
++// (`_shared/overlay/contract.ts`).
++const layer = useOverlayLayer({
++    role: "menu",
++    modal: () => menuRoot?.modal.value ?? false,
++    trigger: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
+     open: () => menuRoot?.open.value ?? false,
+     element: () => unrefElement(contentRef),
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => {
++        emit("pointerDownOutside", event);
++        emit("interactOutside", event);
++    },
+     close: () => menuRoot?.onOpenChange(false),
+ });
+ const contentAttrs = computed(() =>
+@@ -138,8 +135,8 @@ const contentAttrs = computed(() =>
+ </script>
+ 
+ <template>
+-    <component :is="PortalComp">
+-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
++    <component :is="PortalComp" :to="layer.to.value">
++        <div v-if="outsideLayer" v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)" />
+         <component
+             :is="ContentComp"
+             v-bind="{
+@@ -151,12 +148,15 @@ const contentAttrs = computed(() =>
+             }"
+             :data-plate="firm ? 'firm' : undefined"
+             :inert="leaving.inert.value"
++            :style="{ '--overlay-z': layer.z.value }"
+             ref="contentRef"
+-            @escape-key-down="onEscapeKeyDown"
++            @escape-key-down="layer.onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="
+-                emit('interactOutside', $event), menuRoot?.modal.value || leaving.outside($event)
++                emit('interactOutside', $event),
++                    layer.keepOutside($event),
++                    menuRoot?.modal.value || leaving.outside($event)
+             "
+             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
+         >
+diff --git a/src/components/menu/DropdownMenuSubContent.vue b/src/components/menu/DropdownMenuSubContent.vue
+index 0c3a401..78b9a86 100644
+--- a/src/components/menu/DropdownMenuSubContent.vue
++++ b/src/components/menu/DropdownMenuSubContent.vue
+@@ -5,12 +5,14 @@ import type { DismissableContentEmits } from "../_shared/interaction";
+ import {
+     overlayContentAttrs,
+     useDockParticipation,
+-    useLayerEscape,
++    OVERLAY_EDGE,
++    useOverlayLayer,
+     useSheetWidth,
+ } from "../_shared/overlay";
+ import { useMenuFamily, useMenuPart } from "./context";
+ 
+ export interface DropdownMenuSubContentProps {
++    /** The gap to its row, in px. Unset, `--overlay-side-offset`. */
+     sideOffset?: number;
+     alignOffset?: number;
+     class?: HTMLAttributes["class"];
+@@ -23,7 +25,6 @@ export interface DropdownMenuSubContentEmits extends DismissableContentEmits {
+ defineOptions({ name: "DropdownMenuSubContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<DropdownMenuSubContentProps>(), {
+-    sideOffset: 0,
+     alignOffset: 0,
+ });
+ const emit = defineEmits<DropdownMenuSubContentEmits>();
+@@ -51,14 +52,18 @@ const dock = useDockParticipation();
+ /* A dock menu's submenu at sheet width wears its menu's firm plate. */
+ const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
+ const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
+-/* One Escape closes the menu, as reka's submenu does, and nothing under it
+-   (`_shared/overlay/escape.ts`). The submenu's element exists only while it is
+-   open, so it takes the key only then. */
++/* One Escape closes the menu, as reka's submenu does, and nothing under it. The submenu's
++   element exists only while it is open, so it takes the key only then. */
+ const contentRef = ref();
+-const onEscapeKeyDown = useLayerEscape({
++const layer = useOverlayLayer({
++    role: "menu",
+     open: () => menuRoot?.open.value ?? false,
+     element: () => unrefElement(contentRef),
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => {
++        emit("pointerDownOutside", event);
++        emit("interactOutside", event);
++    },
+     close: () => menuRoot?.onOpenChange(false),
+ });
+ const contentAttrs = computed(() =>
+@@ -73,17 +78,19 @@ const contentAttrs = computed(() =>
+ 
+ <template>
+     <!-- Submenus share the content portal so scroll clipping cannot hide them. -->
+-    <component :is="PortalComp">
++    <component :is="PortalComp" :to="layer.to.value">
+         <component
+             :is="SubContentComp"
+             ref="contentRef"
+             v-bind="{ ...forwardedAttrs, ...contentAttrs }"
+-            :side-offset="sideOffset"
++            :side-offset="sideOffset ?? layer.gap.value"
+             :align-offset="alignOffset"
+             :avoid-collisions="true"
++            :collision-padding="OVERLAY_EDGE"
++            :style="{ '--overlay-z': layer.z.value }"
+             :data-plate="firm ? 'firm' : undefined"
+             :inert="menuRoot?.open.value ? undefined : ''"
+-            @escape-key-down="onEscapeKeyDown"
++            @escape-key-down="layer.onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="emit('interactOutside', $event)"
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index 98f9085..cb422cd 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -16,12 +16,12 @@ import type {
+ import {
+     outsideAttrs,
+     overlayContentAttrs,
++    placementOf,
+     restingAnchor,
+     useDockParticipation,
+     useExitPress,
+-    useLayerEscape,
+     useLeaveFinished,
+-    useModalShortcutBarrier,
++    useOverlayLayer,
+     useOverlayOutside,
+     useRootScrollLock,
+     type FloatingPlacementProps,
+@@ -60,7 +60,8 @@ export interface PopoverContentProps extends FloatingPlacementProps {
+      * needed.
+      */
+     reference?: Element | PopoverVirtualElement;
+-    /** Teleport content to the document body. */
++    /** Draw the content at the end of the page, or of the open modal, full-screen element or
++     *  native popover its trigger sits in. `false` draws it where it is written. */
+     portal?: boolean;
+     /**
+      * Accessible name. REQUIRED on the HOVER arm — that is the one arm this
+@@ -80,7 +81,6 @@ defineOptions({ name: "PopoverContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<PopoverContentProps>(), {
+     side: "bottom",
+-    sideOffset: 4,
+     align: "center",
+     alignOffset: 0,
+     portal: true,
+@@ -98,13 +98,8 @@ defineSlots<{ default?: () => unknown }>();
+ const attrs = useAttrs();
+ 
+ const placementProps = computed(() => ({
+-    side: props.side,
+-    sideOffset: props.sideOffset,
+-    align: props.align,
+-    alignOffset: props.alignOffset,
++    ...placementOf(props, layer.gap.value),
+     reference: props.reference ?? ownTrigger.value,
+-    avoidCollisions: true,
+-    collisionPadding: 16,
+ }));
+ 
+ /* THE HOVER/CLICK FORK IS A COMPONENT SELECTION, and that is ALL it is. Three
+@@ -158,13 +153,8 @@ const a11yAttrs = computed(() => ({
+     ...(isModal.value ? { "aria-modal": "true" } : {}),
+ }));
+ 
+-/* The keyboard follows the SAME axis, and only it. A non-modal popover leaves the
+-   page's keyboard live, so the page keeps its accelerators; a modal one has the page inert
+-   behind it and the accelerators go with it. The root context is injected with a
+-   `null` fallback because the hover arm is under a HoverCardRoot instead — and a
+-   hover preview is never modal, so the barrier is dead on that arm by construction. */
++/* Injected with a `null` fallback, because the hover arm is under a HoverCardRoot. */
+ const popoverRoot = injectPopoverRootContext(null);
+-useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
+ /* On touch an open click popover takes the touch beside it and holds the page
+    (`useOverlayOutside`); a modal one holds it itself (below). The hover arm is
+    a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
+@@ -291,23 +281,35 @@ const leaving = useLeavingPopper({
+     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
+     content: () => unrefElement(contentRef),
+ });
+-// One Escape closes the panel and nothing under it (`_shared/overlay/escape.ts`).
+-const onEscapeKeyDown = useLayerEscape({
++// Where it stands, what holds it and its Escape are the contract's
++// (`_shared/overlay/contract.ts`).
++const layer = useOverlayLayer({
++    role: "panel",
++    modal: () => isModal.value,
++    portal: () => props.portal,
++    trigger: () => {
++        const at = props.reference ?? ownTrigger.value;
++        return at && "contextElement" in at ? at.contextElement : at;
++    },
+     open: () =>
+         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
+         false,
+     element: () => unrefElement(contentRef),
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => {
++        emit("pointerDownOutside", event);
++        emit("interactOutside", event);
++    },
+     close: () =>
+         usesHoverRoot.value ? hoverRoot?.onDismiss() : popoverRoot?.onOpenChange(false),
+ });
+ </script>
+ 
+ <template>
+-    <component :is="PortalComp">
++    <component :is="PortalComp" :to="props.portal ? layer.to.value : undefined">
+         <div
+             v-if="outsideLayer || exitPress.blockOutside.value"
+-            v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
++            v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)"
+         />
+         <component
+             data-engagement="presented"
+@@ -322,11 +324,14 @@ const onEscapeKeyDown = useLayerEscape({
+                 ...leave.attrs,
+                 inert: usesHoverRoot ? undefined : leaving.inert.value,
+             }"
+-            @escape-key-down="onEscapeKeyDown"
++            :style="{ '--overlay-z': layer.z.value }"
++            @escape-key-down="layer.onEscapeKeyDown"
+             @pointer-down-outside="onPointerDownOutside"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="
+-                emit('interactOutside', $event), isModal || leaving.outside($event)
++                emit('interactOutside', $event),
++                    layer.keepOutside($event),
++                    isModal || leaving.outside($event)
+             "
+             @open-auto-focus="emit('openAutoFocus', $event)"
+             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index b1b77b2..39c63af 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -18,6 +18,7 @@ export interface SelectContentEmits {
+ 
+ <script setup lang="ts">
+ import { computed, shallowRef, useAttrs, useId, watch } from "vue";
++import { cn } from "../_shared/class-names";
+ import {
+     injectSelectRootContext,
+     SelectContent as RekaSelectContent,
+@@ -25,16 +26,18 @@ import {
+     SelectViewport as RekaSelectViewport,
+ } from "reka-ui";
+ import SelectScrollButton from "./SelectScrollButton.vue";
+-import { cn } from "../_shared/class-names";
+ import {
++    OVERLAY_EDGE,
+     outsideAttrs,
++    placementOf,
+     restingAnchor,
+     useDockParticipation,
+     useExitPress,
+-    useLayerEscape,
+     useLeaveFinished,
++    useOverlayLayer,
+     useOverlayOutside,
+ } from "../_shared/overlay";
++import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
+ import { injectSelectOpenInput } from "./openInput";
+ 
+ defineOptions({
+@@ -44,10 +47,6 @@ defineOptions({
+ 
+ const props = withDefaults(defineProps<SelectContentProps>(), {
+     side: "bottom",
+-    /* The 4px gap to the trigger is a placement offset, as it is on the menu and the
+-       popover, so the collision measure counts it. It used to be a translate that
+-       moved the plate after reka measured, eating 4px of the 16px padding. */
+-    sideOffset: 4,
+     align: "start",
+     alignOffset: 0,
+ });
+@@ -109,7 +108,6 @@ const sheet = computed(() => narrow.value && long.value);
+  * as the foot is for the plain sheet: a page that scrolls under an open list moves the
+  * trigger, never the sheet. */
+ const SHEET_GAP = 8;
+-const EDGE = 16;
+ const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
+     null,
+ );
+@@ -124,8 +122,8 @@ watch(
+         const seated = shown && Math.min(trigger.bottom, height) > height / 2;
+         seat.value = {
+             seated,
+-            padTop: shown && !seated ? Math.max(EDGE, trigger.bottom + SHEET_GAP) : EDGE,
+-            foot: seated ? Math.max(EDGE, trigger.top - SHEET_GAP) : height,
++            padTop: shown && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
++            foot: seated ? Math.max(OVERLAY_EDGE, trigger.top - SHEET_GAP) : height,
+             name: fieldName(selectRoot?.triggerElement.value),
+         };
+     },
+@@ -155,7 +153,7 @@ const viewportFoot = {
+         const width = document.documentElement.clientWidth;
+         const height = window.innerHeight;
+         if (!seat.value?.seated) return new DOMRect(0, height, width, 0);
+-        return new DOMRect(EDGE, Math.min(seat.value.foot, height), width - 2 * EDGE, 0);
++        return new DOMRect(OVERLAY_EDGE, Math.min(seat.value.foot, height), width - 2 * OVERLAY_EDGE, 0);
+     },
+ };
+ 
+@@ -175,23 +173,13 @@ const rootAttrs = computed(() => ({
+               align: "start" as const,
+               alignOffset: 0,
+               avoidCollisions: false,
+-              collisionPadding: { top: seat.value?.padTop ?? EDGE, right: 0, bottom: 0, left: 0 },
++              collisionPadding: { top: seat.value?.padTop ?? OVERLAY_EDGE, right: 0, bottom: 0, left: 0 },
+           }
+-        : {
+-              side: props.side,
+-              sideOffset: props.sideOffset,
+-              align: props.align,
+-              alignOffset: props.alignOffset,
+-              avoidCollisions: true,
+-              collisionPadding: 16,
+-          }),
++        : placementOf(props, layer.gap.value)),
+     reference: leaving.reference.value,
+     inert: leaving.inert.value,
+ }));
+-/* The stamp comes from the ONE module now, not from a hand-copied attribute
+-   pair. The listbox PLATE stays #81's (`[data-slot="select-content"]`,
+-   glass/overlay-plate.css) — only the portal seam moves here.
+-   A listbox a dock seat opened is a dropdown, and it closes when that dock collapses,
++/* A listbox a dock seat opened is a dropdown, and it closes when that dock collapses,
+    through the select root's own open channel (O-102 (3)), as the menu does. The
+    inject is not the guard against a rootless part: reka's own content injects the
+    same context strictly and throws, so a rootless SelectContent still fails loud;
+@@ -217,6 +205,18 @@ function onPointerDownOutside(event: PointerDownOutsideEvent): void {
+     exitPress.letThrough(event);
+     emit("pointerDownOutside", event);
+ }
++// The list, in the page or in the shadow root it is drawn in.
++const teleportTarget = useTeleportTarget();
++function content(): HTMLElement | null {
++    const id = selectRoot?.contentId;
++    if (!id || typeof document === "undefined") return null;
++    const trees = [document, layer.to.value?.getRootNode(), teleportTarget()?.getRootNode()];
++    for (const tree of trees) {
++        const el = (tree as Document | ShadowRoot | undefined)?.getElementById?.(id);
++        if (el) return el;
++    }
++    return null;
++}
+ // A leaving list holds where it is and takes nothing (`_shared/overlay/leaving-popper.ts`).
+ const leaving = useLeavingPopper({
+     open: () => selectRoot?.open.value ?? false,
+@@ -227,7 +227,7 @@ const leaving = useLeavingPopper({
+               // Against the trigger at rest, so a press does not move the list.
+               restingAnchor(selectRoot?.triggerElement.value)),
+     trigger: () => selectRoot?.triggerElement.value,
+-    content: () => document.getElementById(selectRoot?.contentId ?? ""),
++    content,
+     // A list opened and picked by a pointer hands the trigger back without the ring.
+     quiet: () => openInput?.input.value === "pointer",
+ });
+@@ -237,18 +237,22 @@ const dock = useDockParticipation({
+         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
+     },
+ });
+-// One Escape closes the list and nothing under it (`_shared/overlay/escape.ts`).
+-const onEscapeKeyDown = useLayerEscape({
++// Where it stands, what holds it and its Escape are the contract's
++// (`_shared/overlay/contract.ts`).
++const layer = useOverlayLayer({
++    role: "menu",
++    trigger: () => selectRoot?.triggerElement.value,
+     open: () => selectRoot?.open.value ?? false,
+-    element: () => document.getElementById(selectRoot?.contentId ?? ""),
++    element: content,
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => emit("pointerDownOutside", event),
+     close: () => selectRoot?.onOpenChange(false),
+ });
+ </script>
+ 
+ <template>
+-    <RekaSelectPortal>
+-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
++    <RekaSelectPortal :to="layer.to.value">
++        <div v-if="outsideLayer" v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)" />
+         <!--
+       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
+       listbox looks and how tall it may grow — the collision bound, the overlay
+@@ -268,23 +272,24 @@ const onEscapeKeyDown = useLayerEscape({
+                 disableOutsidePointerEvents: exitPress.blockOutside.value,
+                 ...leave.attrs,
+             }"
+-            data-glass-reveal="menu"
+             data-slot="select-content"
+-            :data-form="sheet ? 'sheet' : undefined"
+-            :data-seated="sheet && seat?.seated ? '' : undefined"
+-            :data-plate="narrow ? 'firm' : undefined"
+-            :data-open-input="openInput?.input.value"
+-            :aria-labelledby="sheetName ? nameId : undefined"
++            data-glass-reveal="menu"
+             :class="
+                 cn(
+-                    'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
++                    'relative overflow-hidden text-popover-foreground glass-reveal',
+                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
+                     'glass-floating glass-field-portal',
+                     props.class,
+                 )
+             "
++            :data-form="sheet ? 'sheet' : undefined"
++            :data-seated="sheet && seat?.seated ? '' : undefined"
++            :data-plate="narrow ? 'firm' : undefined"
++            :data-open-input="openInput?.input.value"
++            :aria-labelledby="sheetName ? nameId : undefined"
++            :style="{ '--overlay-z': layer.z.value }"
+             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
+-            @escape-key-down="onEscapeKeyDown"
++            @escape-key-down="layer.onEscapeKeyDown"
+             @pointer-down-outside="onPointerDownOutside"
+             @keydown="openInput?.mark('keyboard')"
+         >
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index 1a7306f..b76b732 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -3,13 +3,11 @@ import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "v
+ import {
+     DialogClose as RekaDialogClose,
+     DialogContent as RekaDialogContent,
+-    DialogPortal as RekaDialogPortal,
+     DialogTitle as RekaDialogTitle,
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+-import { usePresence } from "../_shared/overlay/presence";
+ import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import ModalOverlay from "../dialog/ModalOverlay.vue";
+ import type { DialogScrim } from "../dialog/DialogContent.vue";
+@@ -20,10 +18,13 @@ import {
+     holdsFocus,
+     keepTriggerPress,
+     returnFocusQuietly,
++    useOpener,
+     useExitPress,
+-    useModalShortcutBarrier,
++    useOverlayLayer,
+     useOverlayOutside,
+ } from "../_shared/overlay";
++import ModalPortal from "../_shared/overlay/ModalPortal.vue";
++import { usePresence } from "../_shared/overlay/presence";
+ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+ import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
+@@ -37,7 +38,6 @@ import {
+     type SidePlacement,
+ } from "./motion";
+ import { useSheetSlide } from "./detents/use";
+-import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import type { DismissableContentEmits } from "../_shared/interaction";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+@@ -141,11 +141,19 @@ const contentClass = computed(() =>
+ );
+ 
+ const dialogRoot = useDialogRoot();
+-
+-// A sheet is a dialog by root, so it takes the keyboard on the same terms the plate
+-// does: while reka is enforcing modality, the app's accelerators are barriered off
+-// and only what this sheet registers after this line answers a keystroke.
+-useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
++const opener = useOpener(dialogRoot.triggerElement);
++
++// Its place, its host, its Escape and the page's keyboard are the contract's
++// (`_shared/overlay/contract.ts`), taken in setup, ahead of anything the slot registers.
++const layer = useOverlayLayer({
++    role: "sheet",
++    modal: () => dialogRoot.modal.value,
++    trigger: () => dialogRoot.triggerElement.value ?? deepActive(),
++    open: () => dialogRoot.open.value,
++    element: () => resolveContentEl(),
++    emit: (event) => emits("escapeKeyDown", event),
++    close: () => dialogRoot.onOpenChange(false),
++});
+ // A modal sheet holds the page through its scrim. On touch a `modal={false}` sheet
+ // holds the page's scroll too, and the page beside it stays live to a tap
+ // (`useOverlayOutside`).
+@@ -271,15 +279,9 @@ const springStyle = computed<CSSProperties | undefined>(() => {
+     };
+ });
+ 
+-// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
+-// stands with the sheet's own scrim, under the plate.
++// The frost sampler takes the plate's fade.
+ const haloStyle = computed<CSSProperties | undefined>(() =>
+-    fade.value === null && !layer.covered.value
+-        ? undefined
+-        : {
+-              ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
+-              ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
+-          },
++    fade.value === null ? undefined : { opacity: fadeOf(fade.value) },
+ );
+ 
+ // Mount-hold — the spring, not a keyframe, owns unmount timing.
+@@ -315,11 +317,6 @@ const scrimAlpha = computed(() => {
+ const scrimForceMount = computed(() =>
+     live.value ? held.value || dialogRoot.open.value : undefined,
+ );
+-// A modal sheet takes its place in the modal order for as long as its scrim is present,
+-// so a surface opened from it stands above it, and it above one it was opened from.
+-const layer = useModalLayer(
+-    () => dialogRoot.modal.value && (dialogRoot.open.value || (live.value && held.value)),
+-);
+ 
+ // ── the grip: the ladder made visible, and the only thing that carries it ──────────
+ // It is a slider over the rungs, so the keyboard reaches every one of them, and its
+@@ -385,18 +382,22 @@ try {
+ } catch {
+     // No replacement: no warning.
+ }
+-const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
++const shadow = useShadowModal({
++    modal: () => dialogRoot.modal.value,
++    content: resolveContentEl,
++    host: () => layer.to.value,
++});
+ watch(
+     () => dialogRoot.open.value,
+     (open) => {
+         if (!live.value || open !== false) return;
+         const active = deepActive();
+         if (!active || active === document.body || holdsFocus(resolveContentEl()))
+-            dialogRoot.triggerElement.value?.focus({ preventScroll: true });
++            opener()?.focus({ preventScroll: true });
+     },
+     { flush: "post" },
+ );
+-const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
++const onCloseAutoFocus = returnFocusQuietly(opener);
+ 
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ 
+@@ -409,9 +410,14 @@ const leave = useHeldLeaveFinished({
+     emit: () => emits("leaveFinished"),
+ });
+ // The forwarded emits carry the leave emit as a listener; on reka's content it would
+-// land on the element and answer the DOM event of the same name a second time.
++// land on the element and answer the DOM event of the same name a second time. Escape is
++// the layer's to ask about.
+ const forwardedToContent = computed(() => {
+-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<string, unknown>;
++    const {
++        onLeaveFinished: _leave,
++        onEscapeKeyDown: _escape,
++        ...rest
++    } = forwarded.value as Record<string, unknown>;
+     return rest;
+ });
+ 
+@@ -425,6 +431,11 @@ const exitPress = useExitPress(
+             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
+ );
+ 
++function onInteractOutside(event: Event) {
++    layer.keepOutside(event);
++    keepTriggerPress(event, dialogRoot.triggerElement.value);
++}
++
+ // THE SHEET KEEPS ITS WHEEL. A wheel on the sheet that nothing in it can scroll (on its
+ // header, its foot, its padding, a list that fits or a list at its end) went on to the
+ // page behind a `modal={false}` sheet a mouse opened, which holds no lock.
+@@ -537,14 +548,18 @@ const contentStyle = computed<CSSProperties>(() => ({
+     "--radius-inset": "var(--space-family)",
+     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
+     ...(springStyle.value ?? {}),
+-    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
+ 
+ installPress();
+ </script>
+ 
+ <template>
+-    <RekaDialogPortal :force-mount="contentForceMount">
++    <ModalPortal
++        :to="layer.to.value"
++        :force-mount="contentForceMount"
++        :present="present || !dialogRoot.unmountOnHide.value"
++        :raised="present && layer.raised.value"
++    >
+         <!-- The scrim is DIM ONLY here — no `veil`. The focus veil's core is fixed at
+              the viewport centre, and a sheet is anchored at an edge: the pool would
+              frost the middle of the page with nothing engaged inside it. -->
+@@ -552,7 +567,6 @@ installPress();
+             :weight="props.scrim"
+             :opacity="scrimAlpha"
+             :force-mount="scrimForceMount"
+-            :layer="layer.index.value"
+         />
+         <!-- THE SHEET'S ROOT holds the plate and its frost sampler and lays out no box; a
+              site's fade of `--sheet-fade` here takes the frost with the plate. -->
+@@ -574,10 +588,11 @@ installPress();
+                 :data-surface="props.surface"
+                 :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+                 data-slot="sheet-content"
++                @escape-key-down="layer.onEscapeKeyDown"
+                 @close-auto-focus="onCloseAutoFocus"
+                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+                 @focus-outside="shadow.focusOutside"
+-                @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
++                @interact-outside="onInteractOutside"
+                 :data-side="props.side"
+                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
+                 :data-detents="detented ? '' : undefined"
+@@ -684,5 +699,5 @@ installPress();
+                 aria-hidden="true"
+             />
+         </div>
+-    </RekaDialogPortal>
++    </ModalPortal>
+ </template>
+diff --git a/src/components/sortable-list/ghost.ts b/src/components/sortable-list/ghost.ts
+index db340fa..0935448 100644
+--- a/src/components/sortable-list/ghost.ts
++++ b/src/components/sortable-list/ghost.ts
+@@ -17,6 +17,7 @@
+  * 26-line `getComputedStyle` descendant walk that used to guess it is gone.
+  */
+ 
++import { hostOf } from "../_shared/overlay/contract";
+ import { tiltFor } from "./motion";
+ 
+ export interface Ghost {
+@@ -70,7 +71,8 @@ export function createGhost(source: HTMLElement, rect: DOMRect): Ghost {
+ 
+     writePlate();
+     clone.style.rotate = "0deg";
+-    document.body.appendChild(plate);
++    // A row in a Dialog is lifted inside the Dialog's layer, which stands over the page.
++    (hostOf(source) ?? document.body).appendChild(plate);
+ 
+     // The promotion runs on the NEXT frame so the transition has a start value to
+     // travel from — a class added in the same frame as the element is an initial
+diff --git a/src/components/toast/Toaster.vue b/src/components/toast/Toaster.vue
+index 9b6694d..0de58a3 100644
+--- a/src/components/toast/Toaster.vue
++++ b/src/components/toast/Toaster.vue
+@@ -7,6 +7,8 @@ import ToastTitle from "./ToastTitle.vue";
+ import ToastDescription from "./ToastDescription.vue";
+ import { useToastQueue, removeToast } from "./use-toast";
+ import { cn } from "../_shared/class-names";
++import OverlayLayer from "../_shared/overlay/OverlayLayer.vue";
++import { pageIsCovered } from "../_shared/overlay/layer";
+ import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export type ToasterPosition =
+@@ -138,11 +140,15 @@ installPress();
+       Primitive, landing on the rendered region element.
+     -->
+         <ToastPortal>
+-            <ToastViewport
+-                :class="viewportClass"
+-                aria-live="polite"
+-                aria-atomic="false"
+-            />
++            <!-- Over a modal Dialog or Sheet while one is open, and on the page's own rung
++                 otherwise. -->
++            <OverlayLayer :raised="pageIsCovered()" last>
++                <ToastViewport
++                    :class="viewportClass"
++                    aria-live="polite"
++                    aria-atomic="false"
++                />
++            </OverlayLayer>
+         </ToastPortal>
+     </ToastProvider>
+ </template>
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 224cbda..3242eec 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -7,10 +7,12 @@ import {
+     injectTooltipRootContext,
+ } from "reka-ui";
+ import {
++    OVERLAY_EDGE,
+     overlayContentAttrs,
++    placementOf,
+     useDockParticipation,
+-    useLayerEscape,
+     useLeaveFinished,
++    useOverlayLayer,
+     type FloatingPlacementProps,
+     type FloatingSide,
+ } from "../_shared/overlay";
+@@ -42,11 +44,9 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<TooltipContentProps>(), {
+     side: "top",
+-    // The gap between the trigger and the hint, in px.
+-    sideOffset: 8,
+     align: "center",
+     alignOffset: 0,
+-    collisionPadding: 16,
++    collisionPadding: OVERLAY_EDGE,
+ });
+ const emit = defineEmits<TooltipContentEmits>();
+ defineSlots<{ default?: () => unknown }>();
+@@ -54,11 +54,7 @@ defineSlots<{ default?: () => unknown }>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => ({ ...attrs }));
+ const placementProps = computed(() => ({
+-    side: props.side,
+-    sideOffset: props.sideOffset,
+-    align: props.align,
+-    alignOffset: props.alignOffset,
+-    avoidCollisions: true,
++    ...placementOf(props, layer.gap.value),
+     collisionPadding: props.collisionPadding,
+     reference: props.reference,
+ }));
+@@ -82,13 +78,19 @@ const leave = useLeaveFinished({
+     emit: () => emit("leaveFinished"),
+ });
+ 
+-// One Escape closes the hint and nothing under it (`_shared/overlay/escape.ts`): a hint
+-// over a Popover leaves the Popover and the page open.
++// Where it stands, what holds it and its Escape are the contract's
++// (`_shared/overlay/contract.ts`): one Escape closes a hint and leaves the Popover under it.
+ const contentRef = ref();
+-const onEscapeKeyDown = useLayerEscape({
++const layer = useOverlayLayer({
++    role: "hint",
++    trigger: () => {
++        const at = props.reference ?? tooltipRoot.trigger.value;
++        return at && "contextElement" in at ? at.contextElement : at;
++    },
+     open: () => tooltipRoot.open.value,
+     element: () => unrefElement(contentRef),
+     emit: (event) => emit("escapeKeyDown", event),
++    outside: (event) => emit("pointerDownOutside", event),
+     close: () => tooltipRoot.onClose(),
+ });
+ 
+@@ -159,7 +161,7 @@ function onPlaced(): void {
+     placed = true;
+     const wrapper = plate.parentElement;
+     // The gap a hint that takes the pointer bridges to its trigger (overlay-plate.css).
+-    wrapper?.style.setProperty("--_hint-gap", `${props.sideOffset}px`);
++    wrapper?.style.setProperty("--_hint-gap", `${placementProps.value.sideOffset}px`);
+     if (wrapper && typeof MutationObserver !== "undefined") {
+         placement = new MutationObserver(readCover);
+         placement.observe(wrapper, { attributes: true, attributeFilter: ["style"] });
+@@ -187,8 +189,7 @@ watch(
+ );
+ onBeforeUnmount(stopReading);
+ 
+-/* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
+-   everything else the plate is. The retired
++/* The retired
+    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
+    were a SECOND boundary author over `.glass-floating`'s rim (the bare `border`
+    resolved to the raw shadcn `--border` ink and painted the 2px black rule the
+@@ -205,7 +206,7 @@ const contentAttrs = computed(() =>
+ </script>
+ 
+ <template>
+-    <RekaTooltipPortal>
++    <RekaTooltipPortal :to="layer.to.value">
+         <!-- NO `aria-label`. The content-side override used to replace the very
+            node the trigger's `aria-describedby` relation reads, so the hint
+            announced text it did not paint. A hint is a DESCRIPTION of its
+@@ -221,8 +222,9 @@ const contentAttrs = computed(() =>
+                 'data-hoverable': hoverable ? '' : undefined,
+             }"
+             ref="contentRef"
++            :style="{ '--overlay-z': layer.z.value }"
+             @placed="onPlaced"
+-            @escape-key-down="onEscapeKeyDown"
++            @escape-key-down="layer.onEscapeKeyDown"
+             @pointer-down-outside="emit('pointerDownOutside', $event)"
+         >
+             <slot />
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 9b634d4..f39da87 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -31,15 +31,14 @@
+        shadow and padding that `.glass-floating` already owns. They are ONE
+        block now, in ONE layer, and what they re-authored is simply gone.
+ 
+-       THE ROLE RIDES `data-glass-reveal`, the axis that already exists — nothing
+-       parallel is minted. `overlayContentAttrs()` (_shared/overlay/content.ts)
++       THE ROLE RIDES `data-glass-reveal`. `overlayContentAttrs()` (_shared/overlay/content.ts)
+        is the sole writer of both the class and the attribute:
+          hint  → `data-glass-reveal="tooltip"` — an annotation: the tight pad, the
+                  smaller corner, no measure of its own.
+          menu  → `data-glass-reveal="menu"`    — an anchored list: the card corner, the
+                  minimum measure, the collision ceiling, its own scroll.
+-         panel → `data-glass-reveal="overlay"` — a body: the card corner, a real
+-                 measure that yields on a narrow viewport.
++         panel → `data-glass-reveal="overlay"` — a body: the card corner, its
++                 content's own width up to a cap.
+ 
+        ONE BOUNDARY AUTHORITY. THE REGISTER — `.glass-overlay-plate` and its
+        three roles — declares no `border` and no `box-shadow`: the rung is the
+@@ -68,6 +67,27 @@
+         overflow: hidden;
+     }
+ 
++    /* WHERE IT STANDS (`_shared/overlay/contract.ts`): its role's rung, or one step above
++       the overlay it was opened from. `useOverlayLayer` writes it; a site's own `z-index`
++       wins. */
++    .glass-overlay-plate,
++    [data-slot="select-content"] {
++        z-index: var(--overlay-z, auto);
++    }
++
++    /* A raised layer (`_shared/overlay/OverlayLayer.vue`) is as large as the screen and
++       takes no press of its own; what it holds does. The toasts' region takes none beside
++       its toasts. While a native popover or dialog of the page's own stands over a modal
++       Dialog, it takes presses too: the modal turns them off on `body`. */
++    :where([data-slot="overlay-layer"][popover] > :not([role="region"])),
++    :where([popover]:popover-open:not([data-slot="overlay-layer"])),
++    :where(dialog:modal) {
++        pointer-events: auto;
++    }
++    [data-slot="overlay-layer"]::backdrop {
++        display: none;
++    }
++
+     /* THE INLINE BOUND, one statement for every anchored plate (DropdownMenu, Select,
+        Popover). A plate is at least as wide as its anchor and grows to 22rem for its own
+        content, but never past the room reka measured from its inline-start edge to the
+@@ -103,12 +123,11 @@
+         min-inline-size: var(--overlay-min-width);
+     }
+ 
+-    /* The PANEL role — a body with a real measure. The retired `w-72` was a flat
+-       18rem that overflowed a 320px viewport; the measure now yields to the
+-       viewport minus its own two pads, so the panel is never wider than the room
+-       it has. */
++    /* The PANEL role — a body. It is as wide as its content, up to 21rem and never past
++       the inline bound above. */
+     .glass-overlay-plate[data-glass-reveal="overlay"] {
+-        inline-size: min(21rem, calc(100dvw - 2 * var(--overlay-pad)));
++        inline-size: max-content;
++        max-inline-size: min(21rem, var(--overlay-inline-cap));
+     }
+ 
+     /* The HINT role — an annotation. Its pad is the register's
+@@ -144,7 +163,7 @@
+         max-inline-size: var(--overlay-inline-cap);
+         max-block-size: min(
+             var(--overlay-max-block),
+-            var(--reka-popper-available-height, var(--overlay-max-block))
++            var(--reka-popper-available-height, 100dvh)
+         );
+         overflow-y: auto;
+     }
+diff --git a/src/styles/tokens/offsets.css b/src/styles/tokens/offsets.css
+index 71e60e7..97a8a3f 100644
+--- a/src/styles/tokens/offsets.css
++++ b/src/styles/tokens/offsets.css
+@@ -72,13 +72,14 @@
+     /* THE COMMAND LIST AND THE HINT read this bound. The anchored overlays
+        (DropdownMenu, Select, Popover) do not: they take the room reka measured,
+        with no fixed ceiling (the sizing law, glass/overlay-plate.css, U/B7).
+-       `min(24rem, 60dvh)` is a COMFORTABLE ceiling that a short viewport tightens:
+-       24rem is the height past which a menu stops being a menu, and `dvh` — not
+-       `vh` — is what makes the mobile arm honest, because `vh` measures against the
+-       LARGEST viewport and so let a list run under a retracted URL bar. Reka's
+-       measured `--reka-popper-available-height` tightens it further where the
+-       positioner reports one. */
+-    --overlay-max-block: min(24rem, 60dvh);
++       24rem is a comfortable height, and each reader holds it to its room: the hint to
++       the height reka measured, the Command list to 60 % of the viewport. */
++    --overlay-max-block: 24rem;
++    /* THE GAP between a trigger and what opens from it: a menu, a listbox, a popover, a
++       submenu. A hint stands a little further off. The two are registered lengths
++       (property-regs.css), so a site may write them in rem; `sideOffset` on one overlay wins. */
++    --overlay-side-offset: 4px;
++    --overlay-side-offset-hint: 8px;
+     /* THE PLATE PAD — one axis for every overlay plate, so the panel, the menu and
+        the command list cannot disagree about their own inset. 12 is on the space
+        series; the retiring `--panel-padding` 6 was not, and the φ `×1.272` block
+diff --git a/src/styles/tokens/property-regs.css b/src/styles/tokens/property-regs.css
+index c91f627..9fc3b40 100644
+--- a/src/styles/tokens/property-regs.css
++++ b/src/styles/tokens/property-regs.css
+@@ -326,3 +326,21 @@
+     inherits: true;
+     initial-value: 0px;
+ }
++
++/* The gap from a trigger to what opens from it (offsets.css), read as px by
++   `gapOf()` (`_shared/overlay/contract.ts`) whatever unit a site writes. */
++@property --overlay-side-offset {
++    syntax: "<length>";
++    inherits: true;
++    initial-value: 4px;
++}
++@property --overlay-side-offset-hint {
++    syntax: "<length>";
++    inherits: true;
++    initial-value: 8px;
++}
++/* Where one overlay stands (`_shared/overlay/layer.ts`); what it holds states its own. */
++@property --overlay-z {
++    syntax: "*";
++    inherits: false;
++}
+diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
+index 88cb396..30ba8c3 100644
+--- a/src/styles/tokens/scheme-motion.css
++++ b/src/styles/tokens/scheme-motion.css
+@@ -189,7 +189,7 @@
+        a modal Dialog, an enlarged figure or a toast. So it stands above all of them. At
+        120 a hint from a control inside a popover or a Dialog opened under the plate. */
+     --z-tooltip: 170;
+-    --z-toggle: 999;
++    --z-toggle: var(--z-max);
+     --z-max: 9999;
+ }
+ 
+diff --git a/tests/components/_shared/leaving-popper.test.ts b/tests/components/_shared/leaving-popper.test.ts
+index 33a8dca..0c16350 100644
+--- a/tests/components/_shared/leaving-popper.test.ts
++++ b/tests/components/_shared/leaving-popper.test.ts
+@@ -296,7 +296,10 @@ describe("useLeavingPopper", () => {
+             const plate = /^menu-(sub-)?content$/.test(el.getAttribute("data-slot") ?? "");
+             const name = plate && el.getAttribute("data-state") === "closed" ? "lp-leave" : "none";
+             return new Proxy(style, {
+-                get: (t, k) => (k === "animationName" ? name : Reflect.get(t, k)),
++                get: (t, k) => {
++                    const value = k === "animationName" ? name : Reflect.get(t, k);
++                    return typeof value === "function" ? value.bind(t) : value;
++                },
+             });
+         });
+         const open = ref(true);
+diff --git a/tests/components/_shared/overlay-contract.test.ts b/tests/components/_shared/overlay-contract.test.ts
+new file mode 100644
+index 0000000..890315d
+--- /dev/null
++++ b/tests/components/_shared/overlay-contract.test.ts
+@@ -0,0 +1,599 @@
++// The overlay contract, one case a role: where it stands, what closes it, and the box its
++// portal goes to (`_shared/overlay/contract.ts`, `layer.ts`). Paint, the top layer and the
++// frames are the browser's to show.
++import { mount, type VueWrapper } from "@vue/test-utils";
++import { defineComponent, h, nextTick, ref, type Ref, type VNode } from "vue";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { OVERLAY_EDGE, OVERLAYS } from "@glass/components/_shared/overlay";
++import { CommandDialog, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++import { Dialog, DialogContent, DialogTrigger } from "@glass/components/dialog";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++import {
++    DropdownMenu,
++    DropdownMenuContent,
++    DropdownMenuItem,
++    DropdownMenuTrigger,
++} from "@glass/components/menu";
++import { Popover, PopoverContent, PopoverTrigger } from "@glass/components/popover";
++import { Select, SelectContent, SelectItem, SelectTrigger } from "@glass/components/select";
++import { SheetContent } from "@glass/components/sheet";
++import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@glass/components/tooltip";
++import { registerShortcut } from "@glass/composables/keyboard";
++
++type Open = Ref<boolean>;
++const bind = (open: Open) => ({
++    open: open.value,
++    "onUpdate:open": (value: boolean) => void (open.value = value),
++});
++const button = (text: string) => h("button", { type: "button" }, text);
++
++const SURFACES: Record<string, { z: string; slot: string; draw: (open: Open) => VNode }> = {
++    hint: {
++        z: "--z-tooltip",
++        slot: "tooltip-content",
++        draw: (open) =>
++            h(TooltipProvider, null, () =>
++                h(Tooltip, bind(open), () => [
++                    h(TooltipTrigger, { asChild: true }, () => button("t")),
++                    h(TooltipContent, null, () => "A hint"),
++                ]),
++            ),
++    },
++    menu: {
++        z: "--z-popover",
++        slot: "menu-content",
++        draw: (open) =>
++            h(DropdownMenu, bind(open), () => [
++                h(DropdownMenuTrigger, { asChild: true }, () => button("t")),
++                h(DropdownMenuContent, null, () => h(DropdownMenuItem, null, () => "One")),
++            ]),
++    },
++    listbox: {
++        z: "--z-popover",
++        slot: "select-content",
++        draw: (open) =>
++            h(Select, bind(open), () => [
++                h(SelectTrigger, { "aria-label": "t" }, () => "t"),
++                h(SelectContent, null, () => h(SelectItem, { value: "a" }, () => "One")),
++            ]),
++    },
++    panel: {
++        z: "--z-popover",
++        slot: "popover-content",
++        draw: (open) =>
++            h(Popover, bind(open), () => [
++                h(PopoverTrigger, { asChild: true }, () => button("t")),
++                h(PopoverContent, { ariaLabel: "A panel" }, () => button("in")),
++            ]),
++    },
++    dialog: {
++        z: "--z-modal",
++        slot: "dialog-content",
++        draw: (open) =>
++            h(Dialog, bind(open), () => h(DialogContent, { ariaLabel: "A dialog" }, () => button("in"))),
++    },
++    sheet: {
++        z: "--z-modal",
++        slot: "sheet-content",
++        draw: (open) =>
++            h(Dialog, bind(open), () => h(SheetContent, { ariaLabel: "A sheet" }, () => button("in"))),
++    },
++};
++
++const mounted: VueWrapper[] = [];
++const cleanups: (() => void)[] = [];
++function put(draw: () => VNode | VNode[], attachTo: Element = document.body) {
++    const wrapper = mount(defineComponent(() => draw), {
++        attachTo,
++        global: { stubs: { teleport: false } },
++    });
++    mounted.push(wrapper);
++    return wrapper;
++}
++const settle = async () => {
++    for (let i = 0; i < 6; i++) await nextTick();
++};
++const surface = (slot: string) => document.querySelector<HTMLElement>(`[data-slot="${slot}"]`);
++function escape(at: EventTarget = document.activeElement ?? document.body): KeyboardEvent {
++    const event = new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true });
++    at.dispatchEvent(event);
++    return event;
++}
++/** The page's own Escape shortcut. */
++function pageShortcut() {
++    const heard = vi.fn();
++    cleanups.push(registerShortcut("Escape", heard, { allowInInput: true }));
++    return heard;
++}
++
++beforeEach(() => {
++    document.body.innerHTML = "";
++});
++afterEach(() => {
++    for (const wrapper of mounted.splice(0)) wrapper.unmount();
++    for (const undo of cleanups.splice(0)) undo();
++});
++
++describe("the contract", () => {
++    it("stands a hint over a modal, and a modal over a menu", () => {
++        expect(OVERLAY_EDGE).toBe(16);
++        expect(OVERLAYS.hint.z).toBe("--z-tooltip");
++        expect(OVERLAYS.menu.z).toBe("--z-popover");
++        expect(OVERLAYS.panel.z).toBe("--z-popover");
++        for (const role of ["dialog", "sheet", "figure"] as const)
++            expect(OVERLAYS[role].z).toBe("--z-modal");
++    });
++
++    it("gives every anchored role a gap from a token, and no other role one", () => {
++        expect(OVERLAYS.hint.gap).toBe("--overlay-side-offset-hint");
++        expect(OVERLAYS.menu.gap).toBe("--overlay-side-offset");
++        expect(OVERLAYS.panel.gap).toBe("--overlay-side-offset");
++        for (const role of ["dialog", "sheet", "figure"] as const)
++            expect(OVERLAYS[role].gap).toBeUndefined();
++    });
++});
++
++describe.each(Object.entries(SURFACES))("%s", (name, { z, slot, draw }) => {
++    const anchored = !["dialog", "sheet"].includes(name);
++
++    it("stands on its rung", async () => {
++        const open = ref(true);
++        put(() => draw(open));
++        await settle();
++        const el = surface(slot)!;
++        if (anchored) expect(el.style.getPropertyValue("--overlay-z")).toBe(`var(${z})`);
++        else {
++            expect(el.closest<HTMLElement>("[data-overlay-host]")!.style.zIndex).toContain(z);
++        }
++    });
++
++    it("takes one Escape, marks it, and leaves the next to the page", async () => {
++        const heard = pageShortcut();
++        const open = ref(true);
++        put(() => draw(open));
++        await settle();
++        expect(escape().defaultPrevented).toBe(true);
++        expect(open.value).toBe(false);
++        expect(heard).not.toHaveBeenCalled();
++        await settle();
++        expect(escape(document.body).defaultPrevented).toBe(false);
++        expect(heard).toHaveBeenCalledTimes(1);
++    });
++
++    it("goes into the native modal dialog it is opened from", async () => {
++        const native = document.createElement("dialog");
++        document.body.append(native);
++        // jsdom has no top layer: the dialog says it is modal.
++        const matches = native.matches.bind(native);
++        native.matches = ((selector: string) =>
++            selector === ":modal" || matches(selector)) as typeof native.matches;
++        put(() => draw(ref(true)), native);
++        await settle();
++        expect(native.contains(surface(slot))).toBe(true);
++    });
++
++    if (anchored) {
++        it("goes into an enlarged ExpandableContainer round its trigger, and steps above it", async () => {
++            put(() => h(ExpandableContainer, { open: true }, () => draw(ref(true))));
++            await settle();
++            const el = surface(slot)!;
++            expect(document.querySelector(".expandable-container")!.contains(el)).toBe(true);
++            expect(el.style.getPropertyValue("--overlay-z")).toMatch(/\+ 1\)\)$/);
++        });
++
++        it("goes to the page's own target otherwise", async () => {
++            put(() => draw(ref(true)));
++            await settle();
++            expect(surface(slot)!.closest("[data-overlay-host]")).toBeNull();
++        });
++    }
++});
++
++describe("figure", () => {
++    const figure = (open: Open, inner?: () => VNode) =>
++        h(ExpandableContainer, bind(open), () => inner?.() ?? "content");
++
++    it("takes one Escape and leaves the next to the page", async () => {
++        const heard = pageShortcut();
++        const open = ref(true);
++        put(() => figure(open));
++        await settle();
++        expect(escape(document.querySelector(".expandable-container")!).defaultPrevented).toBe(true);
++        expect(open.value).toBe(false);
++        await settle();
++        escape(document.body);
++        expect(heard).toHaveBeenCalledTimes(1);
++    });
++
++    it("leaves a key pressed in a surface it does not hold", async () => {
++        const open = ref(true);
++        const other = document.createElement("button");
++        document.body.append(other);
++        put(() => figure(open));
++        await settle();
++        expect(escape(other).defaultPrevented).toBe(false);
++        expect(open.value).toBe(true);
++    });
++
++    it("closes after the menu opened from it, one key each", async () => {
++        const [open, menu] = [ref(true), ref(false)];
++        put(() => figure(open, () => SURFACES.menu!.draw(menu)));
++        await settle();
++        menu.value = true;
++        await settle();
++        escape();
++        expect([open.value, menu.value]).toEqual([true, false]);
++        await settle();
++        escape(document.querySelector(".expandable-container")!);
++        expect(open.value).toBe(false);
++    });
++});
++
++describe("a modal over the page", () => {
++    it("rests the page's shortcuts while it is open, and wakes them after", async () => {
++        const heard = vi.fn();
++        cleanups.push(registerShortcut("k", heard, { allowInInput: true }));
++        const press = () =>
++            document.body.dispatchEvent(new KeyboardEvent("keydown", { key: "k", bubbles: true }));
++        const open = ref(true);
++        put(() => SURFACES.dialog!.draw(open));
++        await settle();
++        press();
++        expect(heard).not.toHaveBeenCalled();
++        open.value = false;
++        await settle();
++        press();
++        expect(heard).toHaveBeenCalledTimes(1);
++    });
++
++    it("keeps the key when it is locked, and stays", async () => {
++        const heard = pageShortcut();
++        const open = ref(true);
++        put(() =>
++            h(Dialog, bind(open), () => h(DialogContent, { ariaLabel: "A gate", dismiss: "locked" })),
++        );
++        await settle();
++        expect(escape().defaultPrevented).toBe(true);
++        expect(open.value).toBe(true);
++        expect(heard).not.toHaveBeenCalled();
++    });
++
++    it("asks the site's escapeKeyDown once", async () => {
++        const asked = vi.fn((event: KeyboardEvent) => event.preventDefault());
++        const open = ref(true);
++        put(() =>
++            h(Dialog, bind(open), () =>
++                h(DialogContent, { ariaLabel: "Kept", onEscapeKeyDown: asked }),
++            ),
++        );
++        await settle();
++        escape();
++        expect(asked).toHaveBeenCalledTimes(1);
++        expect(open.value).toBe(true);
++    });
++
++    it("holds what opens inside it", async () => {
++        put(() =>
++            h(Dialog, { open: true }, () =>
++                h(DialogContent, { ariaLabel: "Outer" }, () => SURFACES.panel!.draw(ref(true))),
++            ),
++        );
++        await settle();
++        const layer = surface("dialog-content")!.closest("[data-overlay-host]")!;
++        expect(layer.contains(surface("popover-content"))).toBe(true);
++    });
++
++    it("a palette marks its Escape", async () => {
++        const heard = pageShortcut();
++        const open = ref(true);
++        put(() =>
++            h(CommandDialog, bind(open), () => [
++                h(CommandInput),
++                h(CommandList, null, () => h(CommandItem, { value: "a" }, () => "One")),
++            ]),
++        );
++        await settle();
++        expect(escape().defaultPrevented).toBe(true);
++        expect(open.value).toBe(false);
++        expect(heard).not.toHaveBeenCalled();
++    });
++});
++
++/** The page's own bare listener for Escape. */
++function onKey(target: Document | Window, heard: (event: KeyboardEvent) => void) {
++    const listener = (event: Event) => {
++        if ((event as KeyboardEvent).key === "Escape") heard(event as KeyboardEvent);
++    };
++    target.addEventListener("keydown", listener);
++    cleanups.push(() => target.removeEventListener("keydown", listener));
++}
++/** Has `el` answer `selector` as a browser's top layer would make it. */
++function answers(el: Element, selector: string) {
++    const matches = el.matches.bind(el);
++    el.matches = ((asked: string) => asked === selector || matches(asked)) as typeof el.matches;
++    cleanups.push(() => Reflect.deleteProperty(el, "matches"));
++}
++
++describe("the order Escape is heard in", () => {
++    const dialog = (open: Open) => () => SURFACES.dialog!.draw(open);
++
++    it.each(["before", "after"])(
++        "a document listener added %s the open keeps the key by marking it",
++        async (when) => {
++            const open = ref(when === "after");
++            const panel = vi.fn((event: KeyboardEvent) => event.preventDefault());
++            put(dialog(open));
++            await settle();
++            onKey(document, panel);
++            open.value = true;
++            await settle();
++            escape();
++            await settle();
++            expect(panel).toHaveBeenCalledTimes(1);
++            expect(open.value).toBe(true);
++        },
++    );
++
++    it.each(["before", "after"])(
++        "a window listener added %s the open finds the key marked, a document one does not",
++        async (when) => {
++            const open = ref(when === "after");
++            const marked: Record<string, boolean> = {};
++            put(dialog(open));
++            await settle();
++            onKey(document, (event) => void (marked.document = event.defaultPrevented));
++            onKey(window, (event) => void (marked.window = event.defaultPrevented));
++            open.value = true;
++            await settle();
++            escape();
++            expect(marked).toEqual({ document: false, window: true });
++            expect(open.value).toBe(false);
++        },
++    );
++});
++
++it("a document listener that stops Escape keeps it from the overlay", async () => {
++    const open = ref(true);
++    put(() => SURFACES.dialog!.draw(open));
++    await settle();
++    const stop = (event: Event) => event.stopPropagation();
++    document.addEventListener("keydown", stop);
++    escape();
++    document.removeEventListener("keydown", stop);
++    expect(open.value).toBe(true);
++    escape();
++    expect(open.value).toBe(false);
++});
++
++describe("a press beside a live Sheet", () => {
++    const live = (open: Open) =>
++        h(Dialog, { ...bind(open), modal: false }, () =>
++            h(SheetContent, { ariaLabel: "Live" }, () => button("in")),
++        );
++    const press = async (at: Element) => {
++        await new Promise((done) => setTimeout(done, 5));
++        at.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
++        await settle();
++    };
++    const boxes: Record<string, (inner: () => VNode) => VNode> = {
++        Dialog: (inner) =>
++            h(Dialog, { open: true }, () =>
++                h(DialogContent, { ariaLabel: "Outer" }, () => [h("p", { id: "at" }, "Text"), inner()]),
++            ),
++        "enlarged figure": (inner) =>
++            h(ExpandableContainer, { open: true }, () => [h("p", { id: "at" }, "Text"), inner()]),
++    };
++
++    it.each(Object.keys(boxes))("in the %s it was opened from closes it", async (name) => {
++        const open = ref(false);
++        put(() => boxes[name]!(() => live(open)));
++        await settle();
++        open.value = true;
++        await settle();
++        await press(document.querySelector("#at")!);
++        expect(open.value).toBe(false);
++    });
++
++    // WebKit gives a clicked button no focus: the plate round it has it as the Sheet opens.
++    it.each([true, false])(
++        "in the Dialog that holds the focus closes it, opened by a trigger: %s",
++        async (named) => {
++            const open = ref(false);
++            put(() =>
++                h(Dialog, { open: true }, () =>
++                    h(DialogContent, { ariaLabel: "Outer" }, () => [
++                        h("p", { id: "at" }, "Text"),
++                        h(Dialog, { ...bind(open), modal: false }, () => [
++                            named ? h(DialogTrigger, { id: "opens" }, () => "Open") : null,
++                            h(SheetContent, { ariaLabel: "Live" }, () => button("in")),
++                        ]),
++                    ]),
++                ),
++            );
++            await settle();
++            const plate = surface("dialog-content")!;
++            plate.focus();
++            open.value = true;
++            await settle();
++            await press(document.querySelector("#at")!);
++            expect(open.value).toBe(false);
++            await new Promise((done) => setTimeout(done, 400));
++            const back = named ? document.querySelector("#opens") : plate;
++            expect(document.activeElement).toBe(back);
++        },
++    );
++
++    it("in a Dialog opened after it leaves it open", async () => {
++        const [open, dialog] = [ref(true), ref(false)];
++        put(() => [live(open), SURFACES.dialog!.draw(dialog)]);
++        await settle();
++        dialog.value = true;
++        await settle();
++        await press(surface("dialog-content")!);
++        expect([open.value, dialog.value]).toEqual([true, true]);
++    });
++});
++
++describe("a live Sheet that keeps itself open on Escape", () => {
++    const kept = vi.fn((event: KeyboardEvent) => event.preventDefault());
++    const standing = (open: Open) =>
++        h(Dialog, { ...bind(open), modal: false }, () =>
++            h(SheetContent, { ariaLabel: "Standing", onEscapeKeyDown: kept }, () => button("in")),
++        );
++    beforeEach(() => void kept.mockClear());
++
++    it.each(["before", "after"])(
++        "leaves a key pressed beside it to a page that listened %s it opened",
++        async (when) => {
++            const open = ref(false);
++            const marked: boolean[] = [];
++            put(() => standing(open));
++            if (when === "after") open.value = true;
++            await settle();
++            onKey(window, (event) => void marked.push(event.defaultPrevented));
++            const heard = pageShortcut();
++            open.value = true;
++            await settle();
++            expect(escape(document.body).defaultPrevented).toBe(false);
++            await settle();
++            expect(marked).toEqual([false]);
++            expect(heard).toHaveBeenCalledTimes(1);
++            expect(kept).toHaveBeenCalledTimes(1);
++            expect(open.value).toBe(true);
++        },
++    );
++
++    it("keeps a key pressed inside it", async () => {
++        const heard = pageShortcut();
++        const open = ref(true);
++        put(() => standing(open));
++        await settle();
++        const inside = surface("sheet-content")!.querySelector("button")!;
++        expect(escape(inside).defaultPrevented).toBe(true);
++        expect(open.value).toBe(true);
++        expect(heard).not.toHaveBeenCalled();
++    });
++
++    it("passes a key pressed beside it to the overlay under it", async () => {
++        const heard = pageShortcut();
++        const [open, panel] = [ref(true), ref(true)];
++        put(() => SURFACES.panel!.draw(panel));
++        await settle();
++        put(() => standing(open));
++        await settle();
++        expect(escape(document.body).defaultPrevented).toBe(true);
++        await settle();
++        expect([open.value, panel.value]).toEqual([true, false]);
++        expect(heard).not.toHaveBeenCalled();
++    });
++});
++
++describe("the focus leaving for a frame", () => {
++    async function intoFrame(at: Element = document.body) {
++        const frame = document.createElement("iframe");
++        at.append(frame);
++        const active = vi.spyOn(document, "activeElement", "get").mockReturnValue(frame);
++        window.dispatchEvent(new Event("blur"));
++        await new Promise((done) => setTimeout(done, 20));
++        active.mockRestore();
++        await settle();
++        return frame;
++    }
++    const panel = (open: Open, on: Record<string, unknown> = {}) =>
++        h(Popover, bind(open), () => [
++            h(PopoverTrigger, { asChild: true }, () => button("t")),
++            h(PopoverContent, { ariaLabel: "A panel", ...on }, () => button("in")),
++        ]);
++
++    it("closes a panel, but not one that holds the frame", async () => {
++        const open = ref(true);
++        put(() => panel(open));
++        await settle();
++        await intoFrame(surface("popover-content")!);
++        expect(open.value).toBe(true);
++        await intoFrame();
++        expect(open.value).toBe(false);
++    });
++
++    it.each(["onPointerDownOutside", "onInteractOutside"])(
++        "asks %s once, aimed at the frame, and stays when it prevents",
++        async (name) => {
++            const open = ref(true);
++            const targets: unknown[] = [];
++            const asked = (event: CustomEvent<{ originalEvent: Event }>) => {
++                targets.push(event.target, event.detail.originalEvent.target);
++                event.preventDefault();
++            };
++            put(() => panel(open, { [name]: asked }));
++            await settle();
++            const frame = await intoFrame();
++            expect(targets).toEqual([frame, frame]);
++            expect(open.value).toBe(true);
++        },
++    );
++});
++
++describe("the box an overlay goes to", () => {
++    const live = (open: Open) => () =>
++        h(Dialog, { ...bind(open), modal: false }, () =>
++            h(SheetContent, { ariaLabel: "Live" }, () => button("in")),
++        );
++
++    it("is body when the whole page is shown full screen", async () => {
++        answers(document.documentElement, ":fullscreen");
++        put(() => SURFACES.panel!.draw(ref(true)));
++        await settle();
++        expect(document.body.contains(surface("popover-content"))).toBe(true);
++    });
++
++    it("the whole page full screen, a press on it still closes a live Sheet", async () => {
++        answers(document.documentElement, ":fullscreen");
++        const open = ref(true);
++        const page = document.createElement("p");
++        document.body.append(page);
++        put(live(open));
++        await settle();
++        await new Promise((done) => setTimeout(done, 5));
++        page.dispatchEvent(new PointerEvent("pointerdown", { bubbles: true, composed: true }));
++        await settle();
++        expect(open.value).toBe(false);
++    });
++
++    it.each([
++        [":popover-open", false],
++        [":fullscreen", true],
++    ])(
++        "a live Sheet opened from a box that is %s is raised over it, and drawn in it: %s",
++        async (state, within) => {
++            const box = document.createElement("div");
++            document.body.append(box);
++            answers(box, state);
++            const open = ref(false);
++            put(live(open), box);
++            open.value = true;
++            await settle();
++            const el = surface("sheet-content")!;
++            expect(el.closest("[data-overlay-host]")).not.toBeNull();
++            expect(box.contains(el)).toBe(within);
++        },
++    );
++
++    it("a Dialog in a native modal in a shadow root hides the page at each level", async () => {
++        const host = document.createElement("div");
++        const beside = document.createElement("p");
++        document.body.append(host, beside);
++        const root = host.attachShadow({ mode: "open" });
++        const native = document.createElement("dialog");
++        const sibling = document.createElement("p");
++        root.append(native, sibling);
++        answers(native, ":modal");
++        const open = ref(false);
++        put(() => SURFACES.dialog!.draw(open), native);
++        open.value = true;
++        await settle();
++        expect(native.querySelector('[data-slot="dialog-content"]')).not.toBeNull();
++        expect(beside.getAttribute("aria-hidden")).toBe("true");
++        expect(sibling.getAttribute("aria-hidden")).toBe("true");
++        expect(host.getAttribute("aria-hidden")).toBeNull();
++    });
++});
+diff --git a/tests/components/dialog/dialog-focus-return.test.ts b/tests/components/dialog/dialog-focus-return.test.ts
+index 7007ed3..c24f7cb 100644
+--- a/tests/components/dialog/dialog-focus-return.test.ts
++++ b/tests/components/dialog/dialog-focus-return.test.ts
+@@ -98,9 +98,8 @@ describe("DialogContent — focus-return (W1-C)", () => {
+         wrapper.unmount = () => {};
+     });
+ 
+-    // The MODAL KEYBOARD BARRIER, witnessed through a real mount (O-26 R-8 (e)).
+-    // `useModalShortcutBarrier` is wired in DialogContent's setup; the only way to
+-    // see it act is to register an app binding BEFORE the plate opens and watch it
++    // A modal rests the page's shortcuts (`_shared/overlay/layer.ts`). The only way to
++    // see it is to register an app binding BEFORE the plate opens and watch it
+     // go quiet, come back at the close, and come back again when the plate is torn
+     // down while still open.
+     it("suspends the app's accelerators while the modal plate is open", async () => {
+diff --git a/tests/components/menu/menu-z-rung.test.ts b/tests/components/menu/menu-z-rung.test.ts
+index 7ab9e80..8de5dbc 100644
+--- a/tests/components/menu/menu-z-rung.test.ts
++++ b/tests/components/menu/menu-z-rung.test.ts
+@@ -1,15 +1,10 @@
+-// 10.1.1 · atlas G-2 — a menu and its submenu paint at `--z-popover`, above `--z-dock`.
+-//
+-// RED on 10.1.0: `DropdownMenuContent` and `DropdownMenuSubContent` passed no z class
+-// to `overlayContentAttrs`, so the menu computed `z-index: auto` and opened under the
+-// dock (40). The rung is now a fact of the overlay ROLE, written once by the one
+-// register, so no content component spells it and none can forget it.
++// A menu and its submenu stand on `--z-popover`, above the dock. The rung is the overlay
++// contract's, so no content component spells it.
+ 
+ import { mount } from "@vue/test-utils";
+ import { defineComponent, h, nextTick } from "vue";
+ import { afterEach, describe, expect, it } from "vitest";
+ 
+-import { overlayContentAttrs } from "@glass/components/_shared/overlay";
+ import {
+     DropdownMenu,
+     DropdownMenuContent,
+@@ -25,25 +20,8 @@ afterEach(() => {
+     for (const wrapper of mounted.splice(0)) wrapper.unmount();
+ });
+ 
+-describe("overlayContentAttrs — the role carries the z rung", () => {
+-    it.each([
+-        ["menu", "z-popover"],
+-        ["panel", "z-popover"],
+-        ["hint", "z-tooltip"],
+-    ] as const)("role=%s → %s", (role, rung) => {
+-        const classes = overlayContentAttrs({ role, slot: "x" }).class.split(/\s+/);
+-        expect(classes).toContain(rung);
+-    });
+-
+-    it("a consumer class still merges last", () => {
+-        const attrs = overlayContentAttrs({ role: "menu", slot: "x", class: "z-modal" });
+-        expect(attrs.class.split(/\s+/)).toContain("z-modal");
+-        expect(attrs.class.split(/\s+/)).not.toContain("z-popover");
+-    });
+-});
+-
+ describe("DropdownMenu — G-2, the menu and the submenu both take the rung", () => {
+-    it("an open menu and its open submenu carry z-popover", async () => {
++    it("an open menu and its open submenu stand on it", async () => {
+         const Host = defineComponent(() => () =>
+             h(DropdownMenu, { open: true, modal: false }, () => [
+                 h(DropdownMenuTrigger, {}, () => "Open"),
+@@ -67,7 +45,7 @@ describe("DropdownMenu — G-2, the menu and the submenu both take the rung", ()
+         const sub = document.querySelector<HTMLElement>('[data-slot="menu-sub-content"]');
+         expect(menu).not.toBeNull();
+         expect(sub).not.toBeNull();
+-        expect(menu!.classList.contains("z-popover")).toBe(true);
+-        expect(sub!.classList.contains("z-popover")).toBe(true);
++        expect(menu!.style.getPropertyValue("--overlay-z")).toContain("var(--z-popover)");
++        expect(sub!.style.getPropertyValue("--overlay-z")).toContain("var(--z-popover)");
+     });
+ });
+diff --git a/tests/components/select/picker-lane.test.ts b/tests/components/select/picker-lane.test.ts
+index a20464b..68dcc0a 100644
+--- a/tests/components/select/picker-lane.test.ts
++++ b/tests/components/select/picker-lane.test.ts
+@@ -229,7 +229,7 @@ describe("W-PICKER lane battery", () => {
+         expect(stripComments(lane)).not.toContain("var(--border)");
+         // The bound is the family's one token, and it is the honest unit.
+         expect(read("src/styles/tokens/offsets.css")).toContain(
+-            "--overlay-max-block: min(24rem, 60dvh)",
++            "--overlay-max-block: 24rem",
+         );
+         expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: 12px");
+     });
+diff --git a/tests/composables/useKeyboardShortcuts.server.test.ts b/tests/composables/useKeyboardShortcuts.server.test.ts
+index 5268106..8df1a56 100644
+--- a/tests/composables/useKeyboardShortcuts.server.test.ts
++++ b/tests/composables/useKeyboardShortcuts.server.test.ts
+@@ -2,7 +2,7 @@
+ // no `window` of its own (its listeners go to VueUse's window, which a server does not have),
+ // and an open overlay raises no barrier there, since a server never disposes the scope that
+ // would release it.
+-import { effectScope } from "vue";
++import { createApp, effectScope } from "vue";
+ import { describe, expect, it, vi } from "vitest";
+ 
+ const raised = vi.hoisted(() => ({ count: 0 }));
+@@ -38,14 +38,22 @@ describe("the shortcut registry with no window", () => {
+     });
+ 
+     it("raises no barrier for an open overlay", async () => {
+-        const { useModalShortcutBarrier } = await import(
+-            "@glass/components/_shared/overlay"
+-        );
++        const { useOverlayLayer } = await import("@glass/components/_shared/overlay");
+         await withoutWindow(async () => {
+             const scope = effectScope();
+             raised.count = 0;
+             expect(() =>
+-                scope.run(() => useModalShortcutBarrier(() => true)),
++                createApp({}).runWithContext(() =>
++                    scope.run(() =>
++                        useOverlayLayer({
++                            role: "dialog",
++                            open: () => true,
++                            modal: () => true,
++                            element: () => null,
++                            close: () => {},
++                        }),
++                    ),
++                ),
+             ).not.toThrow();
+             expect(raised.count).toBe(0);
+             scope.stop();
+diff --git a/tests/styles/overlay-plate-available-height.test.ts b/tests/styles/overlay-plate-available-height.test.ts
+index 5652c45..2782c73 100644
+--- a/tests/styles/overlay-plate-available-height.test.ts
++++ b/tests/styles/overlay-plate-available-height.test.ts
+@@ -59,8 +59,6 @@ describe("overlay plate — the hint role's block ceiling", () => {
+         expect(declaration).not.toBeNull();
+         const value = declaration![1].replace(/\s+/g, " ").trim();
+         expect(value).toContain("--reka-popper-available-height");
+-        // The ceiling stands alone before reka measures: the family's own
+-        // `--overlay-max-block` is both the outer bound and the var's fallback.
+         expect(value).toContain("--overlay-max-block");
+     });
+ 
+diff --git a/tests/styles/overlay-plate-inline-bound.test.ts b/tests/styles/overlay-plate-inline-bound.test.ts
+index 50bc146..0893594 100644
+--- a/tests/styles/overlay-plate-inline-bound.test.ts
++++ b/tests/styles/overlay-plate-inline-bound.test.ts
+@@ -30,8 +30,9 @@ describe("overlay plate — one inline bound", () => {
+         // `none` is the sheet form, which spans the screen and is not anchored. The
+         // overlay arm, the tooltip arm and the Select plate each read the bound.
+         const caps = (plate.match(/max-inline-size:\s*[^;]+;/g) ?? []).filter((c) => !c.endsWith("none;"));
+-        expect(caps.length).toBe(3);
+-        for (const cap of caps) expect(cap).toBe("max-inline-size: var(--overlay-inline-cap);");
++        // The panel arm holds its own 21rem inside it.
++        expect(caps.length).toBe(4);
++        for (const cap of caps) expect(cap).toContain("var(--overlay-inline-cap)");
+         expect(plate).not.toMatch(/100vw\s*-/);
+     });
+ 

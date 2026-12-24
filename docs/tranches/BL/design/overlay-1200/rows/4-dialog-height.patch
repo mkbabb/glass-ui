@@ -1,0 +1,65 @@
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 8704a74..aa9b7b9 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -64,7 +64,6 @@ export interface DialogContentProps {
+     class?: HTMLAttributes["class"];
+     surface?: Surface;
+     motion?: Motion;
+-    scroll?: boolean;
+     dismiss?: DialogDismiss;
+     /** How heavily the scrim dims the page behind a modal Dialog. */
+     scrim?: DialogScrim;
+@@ -79,7 +78,6 @@ defineOptions({ inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<DialogContentProps>(), {
+     surface: "glass",
+-    scroll: false,
+     dismiss: "free",
+     scrim: "default",
+ });
+@@ -90,7 +88,6 @@ const delegatedProps = computed(() => {
+         class: _,
+         surface: _su,
+         motion: _mo,
+-        scroll: _sl,
+         dismiss: _di,
+         scrim: _sc,
+         ariaLabel: _al,
+@@ -466,7 +463,6 @@ const contentClass = computed(() =>
+     cn(
+         "fixed z-modal",
+         surfaceClass("floating"),
+-        props.scroll ? "max-h-[calc(100dvh-2rem)] overflow-y-auto" : "",
+         props.class,
+     ),
+ );
+@@ -508,7 +504,6 @@ installPress();
+             @close-auto-focus="onCloseAutoFocus"
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+-            :data-scroll="props.scroll ? '' : undefined"
+             :data-motion="motionAxis.dataMotion.value"
+             @escape-key-down="refuse"
+             @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuseOutside($event)"
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 5bebe8c..f127814 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -28,6 +28,16 @@
+         inline-size: min(100% - 2 * var(--space-section), 32rem);
+         padding-inline: var(--space-family);
+         padding-block: var(--space-family);
++        /* It fits the screen, clear of a notch and of the home bar, and scrolls inside. */
++        max-block-size: calc(
++            100dvh - 2 *
++                max(
++                    var(--space-body),
++                    env(safe-area-inset-top, 0px),
++                    env(safe-area-inset-bottom, 0px)
++                )
++        );
++        overflow-y: auto;
+         /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
+            not move the page behind it. Under a modal dialog the root lock holds the page
+            as well; a `modal={false}` dialog can leave the page live, and then this is the

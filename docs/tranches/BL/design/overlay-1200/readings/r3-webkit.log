@@ -1,0 +1,142 @@
+== stack2 focus ·|outside ·
+[guarded] waiting for the 'webkit' lock
+PASS focus · dlg takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · sheet takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · dlg with an autofocus field gives the focus back 
+PASS focus · dlg with an autofocus field gives the focus back in two shadow roots 
+PASS focus · sheet with an autofocus field gives the focus back 
+PASS focus · sheet with an autofocus field gives the focus back in two shadow roots 
+PASS focus · a live Sheet opened from a Dialog gives the focus back to its button on Escape 
+PASS focus · a live Sheet opened from an enlarged figure gives the focus back to its button on Escape 
+PASS focus · a toast that holds an autofocus button takes no focus as a Dialog opens 
+PASS outside · a press on the dock beside an open Select closes it; a tap presses nothing · light 1440 
+PASS outside · a press on the dock acts and a live Sheet stays · light 1440 
+PASS outside · a press on the page closes a live Sheet · light 1440 
+PASS outside · a press on the scrim closes a Dialog once · light 1440 
+PASS outside · a site's native popover over a Dialog is live, and the Dialog stays · light 1440 
+PASS outside · a press on the dock beside an open Select closes it; a tap presses nothing · light 390 
+PASS outside · a press on the dock acts and a live Sheet stays · light 390 
+FAIL outside · a press on the page closes a live Sheet · light 390 {"open":true}
+PASS outside · a press on the scrim closes a Dialog once · light 390 
+PASS outside · a site's native popover over a Dialog is live, and the Dialog stays · light 390 
+PASS outside · a live Sheet opened from a Dialog closes on a press in it 
+PASS outside · a live Sheet opened from an enlarged figure closes on a press in it 
+PASS outside · a live Sheet opened from a native popover closes on a press in it 
+PASS outside · a live Sheet opened from a native dialog closes on a press in it 
+PASS outside · a live Sheet a Dialog's button opened by state closes on a press in the Dialog 
+PASS outside · a live Sheet stays when the press is in a native popover raised after it 
+PASS outside · a Dialog stays when the press is in a native popover the page raised again over it 
+PASS outside · a menu beside its Dialog: the press closes the menu and nothing under it 
+PASS outside · a framed page's pop closes on a press in the page round it 
+PASS outside · a framed page's menu closes on a press in the page round it 
+PASS outside · a framed page's sel closes on a press in the page round it 
+PASS outside · a press in a frame closes a Popover 
+PASS outside · a framed page's Popover closes on a press round it 
+PASS outside · a press in a frame asks a Popover the site holds, which stays 
+PASS outside · a framed page's Popover the site holds stays on a press round it 
+contract stack2 webkit: 33 of 34 pass
+== stack2 box ·
+[guarded] waiting for the 'webkit' lock
+PASS box · sel in a plain native popover (manual) · light 1440 
+PASS box · pop in a plain native popover (manual) · light 1440 
+PASS box · menu in a plain native popover (manual) · light 1440 
+PASS box · tip in a plain native popover (manual) · light 1440 
+PASS box · sel in a frosted native popover (manual) · light 1440 
+PASS box · pop in a frosted native popover (manual) · light 1440 
+PASS box · menu in a frosted native popover (manual) · light 1440 
+PASS box · tip in a frosted native popover (manual) · light 1440 
+PASS box · sel in a moved native popover (manual) · light 1440 
+PASS box · pop in a moved native popover (manual) · light 1440 
+PASS box · menu in a moved native popover (manual) · light 1440 
+PASS box · tip in a moved native popover (manual) · light 1440 
+PASS box · sel in a contained native popover (manual) · light 1440 
+PASS box · pop in a contained native popover (manual) · light 1440 
+PASS box · menu in a contained native popover (manual) · light 1440 
+PASS box · tip in a contained native popover (manual) · light 1440 
+PASS box · sel in a frosted native popover (auto) · light 1440 
+PASS box · pop in a frosted native popover (auto) · light 1440 
+PASS box · menu in a frosted native popover (auto) · light 1440 
+PASS box · tip in a frosted native popover (auto) · light 1440 
+PASS box · sel in a plain native dialog · light 1440 
+PASS box · pop in a plain native dialog · light 1440 
+PASS box · menu in a plain native dialog · light 1440 
+PASS box · tip in a plain native dialog · light 1440 
+PASS box · sel in a frosted native dialog · light 1440 
+PASS box · pop in a frosted native dialog · light 1440 
+PASS box · menu in a frosted native dialog · light 1440 
+PASS box · tip in a frosted native dialog · light 1440 
+PASS box · sel in a moved native dialog · light 1440 
+PASS box · pop in a moved native dialog · light 1440 
+PASS box · menu in a moved native dialog · light 1440 
+PASS box · tip in a moved native dialog · light 1440 
+PASS box · sel in a contained native dialog · light 1440 
+PASS box · pop in a contained native dialog · light 1440 
+PASS box · menu in a contained native dialog · light 1440 
+PASS box · tip in a contained native dialog · light 1440 
+PASS box · sel in a plain native popover (manual) · light 390 
+PASS box · pop in a plain native popover (manual) · light 390 
+PASS box · menu in a plain native popover (manual) · light 390 
+PASS box · tip in a plain native popover (manual) · light 390 
+PASS box · sel in a frosted native popover (manual) · light 390 
+PASS box · pop in a frosted native popover (manual) · light 390 
+PASS box · menu in a frosted native popover (manual) · light 390 
+PASS box · tip in a frosted native popover (manual) · light 390 
+PASS box · sel in a moved native popover (manual) · light 390 
+PASS box · pop in a moved native popover (manual) · light 390 
+PASS box · menu in a moved native popover (manual) · light 390 
+PASS box · tip in a moved native popover (manual) · light 390 
+PASS box · sel in a contained native popover (manual) · light 390 
+PASS box · pop in a contained native popover (manual) · light 390 
+PASS box · menu in a contained native popover (manual) · light 390 
+PASS box · tip in a contained native popover (manual) · light 390 
+PASS box · sel in a frosted native popover (auto) · light 390 
+PASS box · pop in a frosted native popover (auto) · light 390 
+PASS box · menu in a frosted native popover (auto) · light 390 
+PASS box · tip in a frosted native popover (auto) · light 390 
+PASS box · sel in a plain native dialog · light 390 
+PASS box · pop in a plain native dialog · light 390 
+PASS box · menu in a plain native dialog · light 390 
+PASS box · tip in a plain native dialog · light 390 
+PASS box · sel in a frosted native dialog · light 390 
+PASS box · pop in a frosted native dialog · light 390 
+PASS box · menu in a frosted native dialog · light 390 
+PASS box · tip in a frosted native dialog · light 390 
+PASS box · sel in a moved native dialog · light 390 
+PASS box · pop in a moved native dialog · light 390 
+PASS box · menu in a moved native dialog · light 390 
+PASS box · tip in a moved native dialog · light 390 
+PASS box · sel in a contained native dialog · light 390 
+PASS box · pop in a contained native dialog · light 390 
+PASS box · menu in a contained native dialog · light 390 
+PASS box · tip in a contained native dialog · light 390 
+PASS box · dlg from a frosted native popover is whole 
+PASS box · dlg from a frosted native dialog is whole 
+PASS box · sheet from a frosted native popover is whole 
+PASS box · sheet from a frosted native dialog is whole 
+PASS box · ec from a frosted native popover is whole 
+PASS box · ec from a frosted native dialog is whole 
+PASS box · sel in a frosted popover in two shadow roots 
+PASS box · menu in a frosted popover in two shadow roots 
+PASS box · a submenu and its menu in a frosted popover 
+PASS box · a menu reopened as it leaves keeps its layer and is seen 
+PASS box · a press on the page beside the box closes its menu, and the menu's trigger opens it again · light 1440 
+PASS box · a press on the page beside the box closes its menu, and the menu's trigger opens it again · light 390 
+contract stack2 webkit: 84 of 84 pass
+== stack2 top ·|site layer
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 escape ·|keys ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 host ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 gap ·|fit ·|name ·|edge ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 z ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 ceiling ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== stack2 cast ·
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+== motion stack2
+[guarded] REFUSED: disk low (2026-12-24 11:02:27 free=27G (set below 30G; clears above 40G)): free your own worktrees, target/, node_modules/, dist/ and frame output per ~/.dev-logs/disk-watch/RULES.md, then retry
+ALLDONE
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      [guarded] waiting for the 'webkit' lock

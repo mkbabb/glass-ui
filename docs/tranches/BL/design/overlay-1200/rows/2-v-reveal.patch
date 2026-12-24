@@ -1,0 +1,172 @@
+diff --git a/src/components/deck/styles/reveal.css b/src/components/deck/styles/reveal.css
+index 06e2e27..e977ea9 100644
+--- a/src/components/deck/styles/reveal.css
++++ b/src/components/deck/styles/reveal.css
+@@ -1,9 +1,6 @@
+-/* ── THE REVEAL SHEET — the CSS half of `v-reveal`, at last ───────────────────
+-   The directive deliberately writes only two hooks (`[data-reveal]` and the `--d`
+-   step index) and leaves the animation to the consumer, which is the right call
+-   for a directive and leaves every deck consumer writing the same forty lines.
+-   This is those forty lines, optional and tokens-first: import it and the hooks
+-   animate; do not, and the directive behaves exactly as before.
++/* ── THE REVEAL SHEET: a slide's steps ─────────────────────────────────────────
++   A step is an element with `data-reveal` (it rises) or `data-reveal="fade"` (it fades),
++   and `--d`, its place in the order. Import this sheet and the steps animate.
+ 
+    IT IS ACTIVE-GATED, which is the whole point. Ungated, every step on every
+    member runs its entrance at mount — so by the time a viewer reaches slide nine
+diff --git a/src/composables/glass/vSpecular.ts b/src/composables/glass/vSpecular.ts
+index dd643e7..bc7db01 100644
+--- a/src/composables/glass/vSpecular.ts
++++ b/src/composables/glass/vSpecular.ts
+@@ -14,7 +14,7 @@
+ // The pointer-following gleam is an OPT-IN: no library control, card or pane carries
+ // it. A site arms a large surface that is not a control by name, with this directive
+ // and `.glass-specular-track` on the same node. This dependency-free `ObjectDirective`
+-// (the `vReveal` playbook) attaches the rAF-coalesced `pointermove` position write to
++// attaches the rAF-coalesced `pointermove` position write to
+ // its host on `mounted` and tears it down on `unmounted`, with no
+ // `useSpecularTracking` call site and no `:style`/`@pointermove` pair.
+ //
+diff --git a/src/composables/motion/core/index.ts b/src/composables/motion/core/index.ts
+index c7310ba..493901d 100644
+--- a/src/composables/motion/core/index.ts
++++ b/src/composables/motion/core/index.ts
+@@ -48,10 +48,6 @@ export * from "../route/useRouteTransition";
+ // Pure data and pure functions: no `vue`, no `@mkbabb/keyframes.js`, no `@vueuse/core`,
+ // so it ships on the engine-free `/motion-core` surface beside the route grammar.
+ export * from "../dissolve/dissolveGrammar";
+-// v-reveal entrance directive. Dependency-free (`vue` type-only —
+-// no `@mkbabb/keyframes.js`, no `@vueuse/core`), so it ships on the engine-free
+-// `/motion-core` surface AND is re-exported from the root barrel below.
+-export * from "../reveal/vReveal";
+ // Shared amorphous flex+squish primitive.
+ // PURE projection of a caller-driven normalized scalar onto a size span + a
+ // volume-preserving squish (the reconcile of the tabs-indicator reciprocal-stretch +
+diff --git a/src/composables/motion/reveal/vReveal.ts b/src/composables/motion/reveal/vReveal.ts
+deleted file mode 100644
+index 9055a68..0000000
+--- a/src/composables/motion/reveal/vReveal.ts
++++ /dev/null
+@@ -1,28 +0,0 @@
+-// v-reveal — a dependency-free declarative entrance-choreography directive.
+-//
+-// It sets two hooks the consumer's own CSS keyframes read:
+-//   data-reveal  — `"fade"` when used with the `:fade` arg, else `""` (the
+-//                  default rise entrance). The CSS selects the entrance variant
+-//                  off this attribute.
+-//   --d          — the stagger STEP index (a unitless custom property). The CSS
+-//                  multiplies it by a per-step delay so siblings cascade.
+-//
+-// Usage:
+-//   v-reveal="1"        → rise entrance, step 1
+-//   v-reveal:fade="6"   → fade entrance, step 6
+-//
+-// The directive is a pure DOM writer — `vue` is type-only, so it carries no
+-// runtime dependency and is root-barrel safe. The consumer owns the CSS that
+-// reacts to `[data-reveal]` / `--d` (e.g. gating the animation under an
+-// active-region selector); this directive only writes the hooks.
+-import type { DirectiveBinding, ObjectDirective } from "vue";
+-
+-function apply(el: HTMLElement, binding: DirectiveBinding<number>): void {
+-    el.setAttribute("data-reveal", binding.arg === "fade" ? "fade" : "");
+-    el.style.setProperty("--d", String(binding.value ?? 0));
+-}
+-
+-export const vReveal: ObjectDirective<HTMLElement, number> = {
+-    mounted: apply,
+-    updated: apply,
+-};
+diff --git a/src/index.ts b/src/index.ts
+index 9ee2b82..867293e 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -514,10 +514,6 @@ export {
+     type ViewTransitionResult,
+ } from "./composables/motion/core/useViewTransition";
+ 
+-// The v-reveal entrance directive. Dependency-free (`vue` type-only — no
+-// keyframes, no vueuse), so it is root-barrel safe per the `useViewTransition`
+-// precedent; also reachable via `@mkbabb/glass-ui/motion-core`.
+-export { vReveal } from "./composables/motion/reveal/vReveal";
+ 
+ // Shared amorphous flex-and-squish primitive.
+ // A PURE projection of a caller-driven normalized scalar onto a size span + a
+diff --git a/tests/composables/vReveal.test.ts b/tests/composables/vReveal.test.ts
+deleted file mode 100644
+index 35543a7..0000000
+--- a/tests/composables/vReveal.test.ts
++++ /dev/null
+@@ -1,60 +0,0 @@
+-// `vReveal` — the dependency-free entrance directive. Writes the
+-// `[data-reveal]` hook + the `--d` stagger-step the consumer CSS reads.
+-import { describe, expect, it } from "vitest";
+-import type { DirectiveBinding } from "vue";
+-import { vReveal } from "@glass/composables/motion/reveal/vReveal";
+-
+-function bind(
+-    el: HTMLElement,
+-    value: number,
+-    arg?: string,
+-): DirectiveBinding<number> {
+-    return {
+-        value,
+-        oldValue: null,
+-        arg,
+-        modifiers: {},
+-        instance: null,
+-        dir: vReveal,
+-    } as DirectiveBinding<number>;
+-}
+-
+-describe("vReveal", () => {
+-    it("is a Vue directive with mounted + updated", () => {
+-        expect(typeof vReveal.mounted).toBe("function");
+-        expect(typeof vReveal.updated).toBe("function");
+-    });
+-
+-    it('v-reveal="3" sets data-reveal="" + --d:3', () => {
+-        const el = document.createElement("div");
+-        vReveal.mounted!(el, bind(el, 3), null as never, null as never);
+-        expect(el.getAttribute("data-reveal")).toBe("");
+-        expect(el.style.getPropertyValue("--d")).toBe("3");
+-    });
+-
+-    it('v-reveal:fade="6" sets data-reveal="fade" + --d:6', () => {
+-        const el = document.createElement("div");
+-        vReveal.mounted!(el, bind(el, 6, "fade"), null as never, null as never);
+-        expect(el.getAttribute("data-reveal")).toBe("fade");
+-        expect(el.style.getPropertyValue("--d")).toBe("6");
+-    });
+-
+-    it("updated re-applies on value change", () => {
+-        const el = document.createElement("div");
+-        vReveal.mounted!(el, bind(el, 1), null as never, null as never);
+-        expect(el.style.getPropertyValue("--d")).toBe("1");
+-        vReveal.updated!(el, bind(el, 9), null as never, null as never);
+-        expect(el.style.getPropertyValue("--d")).toBe("9");
+-    });
+-
+-    it("defaults --d to 0 on a nullish value", () => {
+-        const el = document.createElement("div");
+-        vReveal.mounted!(
+-            el,
+-            bind(el, undefined as unknown as number),
+-            null as never,
+-            null as never,
+-        );
+-        expect(el.style.getPropertyValue("--d")).toBe("0");
+-    });
+-});
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index a767c19..d3d3fa8 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -285,7 +285,6 @@ const rootRuntimeExports = [
+     "useTokenColor",
+     "useUserInvalidAria",
+     "useViewportReady",
+-    "vReveal",
+     "vSpecular",
+ ] as const;
+ 

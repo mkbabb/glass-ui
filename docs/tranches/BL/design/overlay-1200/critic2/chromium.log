@@ -1,0 +1,46 @@
+== c2base
+PASS live Sheet opened from figure: a press beside it closes it {"pass":true,"open":true,"hit":"fig","sheet":false,"host":true}
+PASS live Sheet opened from dialog: a press beside it closes it {"pass":true,"open":true,"hit":"dlgp","sheet":false,"host":true}
+PASS live Sheet opened from page: a press beside it closes it {"pass":true,"open":true,"sheet":false,"host":null}
+PASS a Dialog with an autofocus field gives focus back to its trigger {"pass":true,"inside":"BUTTON","back":"dlgt"}
+PASS a Dialog kept in the page (unmountOnHide false) is raised and pressed at each open {"pass":true,"r":[[null,"dlgin"],[false,"HTML"],[null,"dlgin"],[false,"HTML"]]}
+PASS a tall Dialog scrolled: its painted boxes {"pass":true,"before":["absolute","0px","2469.88px","radial-gradient(36% 36%, oklch(0.947247 ","none"],"after":null,"h":2470,"sh":2470,"sw":0}
+FAIL sel opened in a small native popover is seen whole {"pass":false,"share":75,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+FAIL menu opened in a small native popover is seen whole {"pass":false,"share":83,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small native popover is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small native popover is seen whole {"pass":false,"share":58,"w":336,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+FAIL sel opened in a small native dialog is seen whole {"pass":false,"share":0,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+FAIL menu opened in a small native dialog is seen whole {"pass":false,"share":0,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small native dialog is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small native dialog is seen whole {"pass":false,"share":0,"w":336,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+FAIL sel opened in a small frosted native popover is seen whole {"pass":false,"share":75,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+FAIL menu opened in a small frosted native popover is seen whole {"pass":false,"share":83,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small frosted native popover is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small frosted native popover is seen whole {"pass":false,"share":58,"w":336,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+FAIL sel opened in a small frosted native dialog is seen whole {"pass":false,"share":0,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+FAIL menu opened in a small frosted native dialog is seen whole {"pass":false,"share":0,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small frosted native dialog is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small frosted native dialog is seen whole {"pass":false,"share":0,"w":336,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+== c2
+FAIL live Sheet opened from figure: a press beside it closes it {"pass":false,"open":true,"hit":"fig","sheet":true,"host":true}
+FAIL live Sheet opened from dialog: a press beside it closes it {"pass":false,"open":true,"hit":"dlgp","sheet":true,"host":true}
+PASS live Sheet opened from page: a press beside it closes it {"pass":true,"open":true,"sheet":false,"host":null}
+FAIL a Dialog with an autofocus field gives focus back to its trigger {"pass":false,"inside":"field","back":"BODY"}
+PASS a Dialog kept in the page (unmountOnHide false) is raised and pressed at each open {"pass":true,"r":[[true,"dlgin"],[false,"HTML"],[true,"dlgin"],[false,"HTML"]]}
+PASS a tall Dialog scrolled: its painted boxes {"pass":true,"before":["absolute","0px","874px","radial-gradient(36% 36%, oklch(0.947247 ","none"],"after":null,"h":874,"sh":2470,"sw":0}
+PASS sel opened in a small native popover is seen whole {"pass":true,"share":100,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+PASS menu opened in a small native popover is seen whole {"pass":true,"share":100,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small native popover is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+PASS pop opened in a small native popover is seen whole {"pass":true,"share":100,"w":170,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+PASS sel opened in a small native dialog is seen whole {"pass":true,"share":100,"w":128,"h":362,"top":140,"scroll":360,"room":"744px"}
+PASS menu opened in a small native dialog is seen whole {"pass":true,"share":100,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small native dialog is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+PASS pop opened in a small native dialog is seen whole {"pass":true,"share":100,"w":170,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+FAIL sel opened in a small frosted native popover is seen whole {"pass":false,"share":25,"w":128,"h":362,"top":127,"scroll":360,"room":"757px"}
+FAIL menu opened in a small frosted native popover is seen whole {"pass":false,"share":17,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small frosted native popover is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small frosted native popover is seen whole {"pass":false,"share":42,"w":170,"h":193,"top":146,"scroll":191,"room":"738.09375px"}
+FAIL sel opened in a small frosted native dialog is seen whole {"pass":false,"share":25,"w":128,"h":362,"top":127,"scroll":360,"room":"757px"}
+FAIL menu opened in a small frosted native dialog is seen whole {"pass":false,"share":17,"w":128,"h":378,"top":146,"scroll":376,"room":"738.09375px"}
+FAIL tip opened in a small frosted native dialog is seen whole {"pass":false,"share":0,"w":157,"h":37,"top":51,"scroll":35,"room":"72px"}
+FAIL pop opened in a small frosted native dialog is seen whole {"pass":false,"share":42,"w":170,"h":193,"top":146,"scroll":191,"room":"738.09375px"}

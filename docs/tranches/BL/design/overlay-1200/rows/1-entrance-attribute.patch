@@ -1,0 +1,463 @@
+diff --git a/demo/capture/capture.css b/demo/capture/capture.css
+index d49631f..ab02a31 100644
+--- a/demo/capture/capture.css
++++ b/demo/capture/capture.css
+@@ -57,7 +57,8 @@ html[data-capture] * {
+ html[data-capture] .scroll-cascade > *,
+ html[data-capture] .scroll-cascade--columns > *,
+ html[data-capture] [data-scroll-reveal] > *,
+-html[data-capture] [data-reveal] {
++html[data-capture] [data-reveal],
++html[data-capture] [data-glass-reveal] {
+     opacity: 1 !important;
+     transform: none !important;
+     translate: none !important;
+diff --git a/src/components/_shared/overlay/content.ts b/src/components/_shared/overlay/content.ts
+index 19edd15..7b3ae77 100644
+--- a/src/components/_shared/overlay/content.ts
++++ b/src/components/_shared/overlay/content.ts
+@@ -9,7 +9,7 @@ import type { DockPortalAttrs } from "./participation";
+  * origins and six independent spellings of the literal `"floating"`. This is the
+  * seam they collapse to.
+  *
+- * The ROLE is the register row, and it rides the EXISTING `data-reveal` axis —
++ * The ROLE is the register row, and it rides the EXISTING `data-glass-reveal` axis —
+  * nothing parallel is minted. A `hint` is an annotation (bezier, no mass, the
+  * tight pad); a `menu` is an anchored materialization; a `panel` is a body that
+  * arrives with weight. The three differ in exactly three declared values — pad,
+@@ -50,7 +50,7 @@ const ROLE_Z: Record<OverlayRole, "z-tooltip" | "z-popover"> = {
+ export interface OverlayAttrs extends DockPortalAttrs {
+     class: string;
+     "data-slot": string;
+-    "data-reveal": "tooltip" | "menu" | "overlay";
++    "data-glass-reveal": "tooltip" | "menu" | "overlay";
+ }
+ 
+ /**
+@@ -75,7 +75,7 @@ export function overlayContentAttrs(o: {
+             o.class,
+         ),
+         "data-slot": o.slot,
+-        "data-reveal": ROLE_REVEAL[o.role],
++        "data-glass-reveal": ROLE_REVEAL[o.role],
+         ...o.dock,
+     };
+ }
+diff --git a/src/components/dock/composables/useDockState.ts b/src/components/dock/composables/useDockState.ts
+index 44c7e4d..3b7ab21 100644
+--- a/src/components/dock/composables/useDockState.ts
++++ b/src/components/dock/composables/useDockState.ts
+@@ -793,7 +793,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
+     const portalOpen = () =>
+         !!dockId &&
+         !!globalThis.document?.querySelector(
+-            `[data-glass-dock-owner="${dockId}"]:not([data-reveal=tooltip])`,
++            `[data-glass-dock-owner="${dockId}"]:not([data-glass-reveal=tooltip])`,
+         );
+ 
+     function scheduleCollapse(ms = linger() ?? idleWindow) {
+diff --git a/src/components/select/SelectContent.vue b/src/components/select/SelectContent.vue
+index 7aa8367..b1b77b2 100644
+--- a/src/components/select/SelectContent.vue
++++ b/src/components/select/SelectContent.vue
+@@ -268,7 +268,7 @@ const onEscapeKeyDown = useLayerEscape({
+                 disableOutsidePointerEvents: exitPress.blockOutside.value,
+                 ...leave.attrs,
+             }"
+-            data-reveal="menu"
++            data-glass-reveal="menu"
+             data-slot="select-content"
+             :data-form="sheet ? 'sheet' : undefined"
+             :data-seated="sheet && seat?.seated ? '' : undefined"
+diff --git a/src/components/toast/Toast.vue b/src/components/toast/Toast.vue
+index a39b129..c4db2cd 100644
+--- a/src/components/toast/Toast.vue
++++ b/src/components/toast/Toast.vue
+@@ -99,7 +99,7 @@ const leave = useLeaveFinished({
+         data-slot="toast"
+         :data-tone="tone"
+         :data-surface="surface"
+-        data-reveal="overlay"
++        data-glass-reveal="overlay"
+         data-corner="top-left"
+         v-bind="{ ...forwarded, ...leave.attrs }"
+         @update:open="isOpen = $event"
+@@ -113,7 +113,7 @@ const leave = useLeaveFinished({
+                 // (no quotes/parens detail here: this comment lives inside the binding attr).
+                 surfaceClass('floating'),
+                 // The toast arrives on the ONE overlay register
+-                // (`data-reveal=overlay`: a fade on the `--enter-overlay-clock`, with no
++                // (`data-glass-reveal=overlay`: a fade on the `--enter-overlay-clock`, with no
+                 // scale and no blur) — the SAME transition contract the Dialog/Sheet/Popover
+                 // ride (the toast enters exactly like the dialog, no bespoke transient fork).
+                 // It fades in where it sits, never sliding in from a viewport edge. The reka
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index ba9608d..88a3c60 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -174,7 +174,7 @@
+     }
+ }
+ 
+-/* THE MENU PLATE GROWS FROM ITS TRIGGER (glass/reveal.css, `data-reveal="menu"`).
++/* THE MENU PLATE GROWS FROM ITS TRIGGER (glass/reveal.css, `data-glass-reveal="menu"`).
+  * The plate is laid out at its final size from the first frame; a clip uncovers it from
+  * the edge that faces its trigger, starting as a strip the trigger's own height and
+  * ending past the plate by `--menu-grow-bleed` on every side, so the plate's shadow is
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index e9d68f9..9b634d4 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -31,14 +31,14 @@
+        shadow and padding that `.glass-floating` already owns. They are ONE
+        block now, in ONE layer, and what they re-authored is simply gone.
+ 
+-       THE ROLE RIDES `data-reveal`, the axis that already exists — nothing
++       THE ROLE RIDES `data-glass-reveal`, the axis that already exists — nothing
+        parallel is minted. `overlayContentAttrs()` (_shared/overlay/content.ts)
+        is the sole writer of both the class and the attribute:
+-         hint  → `data-reveal="tooltip"` — an annotation: the tight pad, the
++         hint  → `data-glass-reveal="tooltip"` — an annotation: the tight pad, the
+                  smaller corner, no measure of its own.
+-         menu  → `data-reveal="menu"`    — an anchored list: the card corner, the
++         menu  → `data-glass-reveal="menu"`    — an anchored list: the card corner, the
+                  minimum measure, the collision ceiling, its own scroll.
+-         panel → `data-reveal="overlay"` — a body: the card corner, a real
++         panel → `data-glass-reveal="overlay"` — a body: the card corner, a real
+                  measure that yields on a narrow viewport.
+ 
+        ONE BOUNDARY AUTHORITY. THE REGISTER — `.glass-overlay-plate` and its
+@@ -90,8 +90,8 @@
+        There is no fixed ceiling under it: a list that fits the room shows whole,
+        and a longer one scrolls inside the plate without scrolling the page. Before
+        reka measures, the plate takes the dynamic viewport height. */
+-    .glass-overlay-plate[data-reveal="menu"],
+-    .glass-overlay-plate[data-reveal="overlay"] {
++    .glass-overlay-plate[data-glass-reveal="menu"],
++    .glass-overlay-plate[data-glass-reveal="overlay"] {
+         max-inline-size: var(--overlay-inline-cap);
+         max-block-size: var(--reka-popper-available-height, 100dvh);
+         overflow-y: auto;
+@@ -99,7 +99,7 @@
+     }
+ 
+     /* The MENU role — an anchored list with a minimum measure. */
+-    .glass-overlay-plate[data-reveal="menu"] {
++    .glass-overlay-plate[data-glass-reveal="menu"] {
+         min-inline-size: var(--overlay-min-width);
+     }
+ 
+@@ -107,7 +107,7 @@
+        18rem that overflowed a 320px viewport; the measure now yields to the
+        viewport minus its own two pads, so the panel is never wider than the room
+        it has. */
+-    .glass-overlay-plate[data-reveal="overlay"] {
++    .glass-overlay-plate[data-glass-reveal="overlay"] {
+         inline-size: min(21rem, calc(100dvw - 2 * var(--overlay-pad)));
+     }
+ 
+@@ -132,7 +132,7 @@
+        measure is PLACEMENT-derived, so a short hint pinned against a viewport edge is
+        clamped too. Capping without the scroller would clip the tail silently, which is
+        the masking fallback house law bars. */
+-    .glass-overlay-plate[data-reveal="tooltip"] {
++    .glass-overlay-plate[data-glass-reveal="tooltip"] {
+         --radius-ctx: var(--radius-panel);
+         --radius-inset: var(--overlay-pad-hint);
+         padding: var(--overlay-pad-hint);
+@@ -153,9 +153,9 @@
+        whose text reaches the cap above, so its tail scrolls, and one that covers another
+        hint's trigger. Its popper wrapper takes none either. `!important` beats the
+        `pointer-events: auto` reka writes on the plate above a page a modal holds. */
+-    .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable]),
++    .glass-overlay-plate[data-glass-reveal="tooltip"]:not([data-hoverable]),
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable])
++            > .glass-overlay-plate[data-glass-reveal="tooltip"]:not([data-hoverable])
+         ) {
+         pointer-events: none !important;
+     }
+@@ -167,35 +167,35 @@
+        pointer is on no trigger and inside reka's grace area, so the hint stays open.
+        `data-side` is physical, so the bridge's sides are too, in either direction. */
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable]
++            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable]
+         )::before {
+         content: "";
+         position: absolute;
+         inset: 0;
+     }
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="top"]
++            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="top"]
+         )::before {
+         top: 100%;
+         bottom: auto;
+         height: var(--_hint-gap, 0px);
+     }
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="bottom"]
++            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="bottom"]
+         )::before {
+         top: auto;
+         bottom: 100%;
+         height: var(--_hint-gap, 0px);
+     }
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="left"]
++            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="left"]
+         )::before {
+         left: 100%;
+         right: auto;
+         width: var(--_hint-gap, 0px);
+     }
+     [data-reka-popper-content-wrapper]:has(
+-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="right"]
++            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="right"]
+         )::before {
+         left: auto;
+         right: 100%;
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index a57aac7..f132e5a 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -44,7 +44,7 @@
+     .glass-reveal {
+         /* ── Register-binding knobs ───────────────────────────────────────────────
+            The base binds the `enter-overlay` register (Dialog/Sheet/Popover/Toast — the
+-           DEFAULT); a `data-reveal="menu|tooltip"` variant below swaps ONLY
++           DEFAULT); a `data-glass-reveal="menu|tooltip"` variant below swaps ONLY
+            these knobs, never the recipe BODY. The knobs source tokens/motion-registers.css
+            (which reads the parity-fixed --spring-* clocks without retiming them here).
+            Curve parity, not response-shortening, keeps the entrance in band; retain
+@@ -61,7 +61,7 @@
+            legible band by the generator's clamp), derived from the entering row's own
+            settle, on `--exit-curve`. It owns a token instead of retuning
+            shared --duration-fast, and it is a RATIO, so it can never drift out of
+-           proportion with the entrance it reverses. Each `data-reveal` register binds
++           proportion with the entrance it reverses. Each `data-glass-reveal` register binds
+            its OWN row's reader below — a recede never outlasts its arrival. */
+         --reveal-exit-clock: var(--exit-overlay-duration);
+         --reveal-exit-curve: var(--exit-curve);
+@@ -99,13 +99,13 @@
+     }
+ 
+     /* ── Register-binding axis ────────────────────────────────────────────────────
+-       `data-reveal="overlay|menu|tooltip"` swaps ONLY the register knobs
++       `data-glass-reveal="overlay|menu|tooltip"` swaps ONLY the register knobs
+        (spring/clock/scale/blur/slide/exit-clock) — the recipe BODY (@starting-style
+-       from-state, data-state legs, coupled channels, PRM carve) stays ONE. `data-reveal`
++       from-state, data-state legs, coupled channels, PRM carve) stays ONE. `data-glass-reveal`
+        is distinct from the full/reduced/off `data-motion` axis. Default (no attr) is
+        enter-overlay; Toast rides that overlay register too (F20 parity — the same
+        spring/transition contract as the Dialog, no bespoke transient fork). */
+-    .glass-reveal[data-reveal="overlay"] {
++    .glass-reveal[data-glass-reveal="overlay"] {
+         /* Explicit restatement of the base default (legibility — a no-op re-point). */
+         --reveal-spring: var(--enter-overlay-spring);
+         --reveal-clock: var(--enter-overlay-clock);
+@@ -118,7 +118,7 @@
+        from its trigger as geometry (the menu rules after the side variants below), so
+        every bloom channel is neutral here — no scale, no squish, no blur, no slide —
+        and the recipe's shared legs settle without moving. */
+-    .glass-reveal[data-reveal="menu"] {
++    .glass-reveal[data-glass-reveal="menu"] {
+         --reveal-spring: var(--enter-menu-spring);
+         --reveal-clock: var(--enter-menu-clock);
+         --reveal-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
+@@ -132,7 +132,7 @@
+         --glass-reveal-slide: 0px;
+     }
+     /* enter-tooltip — tooltip/hover-card, with no overshoot and the fastest arrival. */
+-    .glass-reveal[data-reveal="tooltip"] {
++    .glass-reveal[data-glass-reveal="tooltip"] {
+         --reveal-spring: var(--enter-tooltip-spring);
+         --reveal-clock: var(--enter-tooltip-clock);
+         --reveal-fade-clock: var(--enter-tooltip-clock);
+@@ -200,7 +200,7 @@
+            exit turns the exit around, each from its current value (the engine retargets
+            a running transition; a keyframe would restart from its first stop). The
+            channels share the named exit register (`--reveal-exit-clock`, which each
+-           `data-reveal` variant binds to the exit reader of ITS OWN entering row) on the
++           `data-glass-reveal` variant binds to the exit reader of ITS OWN entering row) on the
+            no-overshoot `--reveal-exit-curve`.
+ 
+            reka-ui's `usePresence` unmounts a closing node on `animationend` and has no
+@@ -272,7 +272,7 @@
+        clip held open: nothing runs back into the strip. Both legs are transitions, so a
+        menu turned back mid-way goes on from where it stands. The open clip reaches past
+        the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
+-    .glass-reveal[data-reveal="menu"] {
++    .glass-reveal[data-glass-reveal="menu"] {
+         --menu-grow-bleed: 2rem;
+         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
+         /* The strip the grow starts from: at least one row's height, so a menu never grows
+@@ -289,7 +289,7 @@
+         );
+     }
+     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
+-    .glass-reveal[data-reveal="menu"][data-side="top"] {
++    .glass-reveal[data-glass-reveal="menu"][data-side="top"] {
+         --menu-clip-strip: inset(
+             calc(100% - var(--menu-grow-from))
+                 calc(-1 * var(--menu-grow-bleed))
+@@ -301,7 +301,7 @@
+     /* Only the clip travels on the way in; the other channels move only when the menu
+        turns back from its exit, and then they retrace the exit on its own clock and
+        curve (the sheet form's slide, the fade). */
+-    .glass-reveal[data-reveal="menu"][data-state="open"] {
++    .glass-reveal[data-glass-reveal="menu"][data-state="open"] {
+         clip-path: var(--menu-clip-open);
+         transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
+         transition-duration: var(--reveal-exit-clock), var(--reveal-exit-clock),
+@@ -319,15 +319,15 @@
+        The sheet form leaves the way a sheet does: it slides down past the foot of the
+        screen as it fades, on the exit clock, and keeps its full width and its material
+        (the closed state's `translate`, above). */
+-    .glass-reveal[data-reveal="menu"][data-state="closed"] {
++    .glass-reveal[data-glass-reveal="menu"][data-state="closed"] {
+         clip-path: var(--menu-clip-open);
+     }
+ 
+     /* ── The `data-motion` reduction axis ─────────────────────────────────────────
+        `useMotionAxis` (_shared/useMotionAxis.ts) emits `data-motion="reduced"/"off"`
+        from the overlay content SFCs (Dialog + Sheet). These arms consume that signal.
+-       It is disjoint from the `data-reveal` register axis above (two attributes, two
+-       concerns): `data-reveal` picks the enter-register BUNDLE (overlay/menu/tooltip);
++       It is disjoint from the `data-glass-reveal` register axis above (two attributes, two
++       concerns): `data-glass-reveal` picks the enter-register BUNDLE (overlay/menu/tooltip);
+        `data-motion` DEGRADES the whole reveal for a motion-sensitive
+        consumer. OS `prefers-reduced-motion` (the @media carve below, ~~unlayered~~) still
+        WINS where active — PRM ≥ the prop reduction (the useMotionAxis precedence).
+@@ -407,10 +407,10 @@
+         }
+         /* The menu keeps no geometry under reduced motion: it fades in and out on the
+            same short clock as every reveal, its whole plate uncovered. */
+-        .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
++        .glass-reveal.glass-reveal.glass-reveal[data-glass-reveal="menu"][data-state] {
+             clip-path: none;
+         }
+-        .glass-reveal.glass-reveal[data-reveal="menu"][data-state="open"] {
++        .glass-reveal.glass-reveal[data-glass-reveal="menu"][data-state="open"] {
+             transition-property: opacity, display, overlay;
+             transition-duration: 150ms !important;
+             transition-timing-function: var(--exit-curve) !important;
+diff --git a/src/styles/index.css b/src/styles/index.css
+index eded94e..f2c0ee5 100644
+--- a/src/styles/index.css
++++ b/src/styles/index.css
+@@ -139,7 +139,7 @@
+  *                              pane-swap, metric-swap, dock-in).
+  *                              Retired unused fade-slide/pop/
+  *                              dialog-scale/dropdown; overlay/menu
+- *                              enters ride the .glass-reveal data-reveal register.
++ *                              enters ride the .glass-reveal data-glass-reveal register.
+  *  10. animations.css        — @keyframes for components consumed via
+  *                              `animation:` properties in (9) and component
+  *                              <style> blocks. Includes the native top-layer
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index db83d25..9df7373 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -1,7 +1,7 @@
+ /* tokens/motion-registers.css
+    Named motion registers over the single `.glass-reveal` recipe. This table maps
+    a semantic name to `{spring, clock, scale, blur, slide}`. The one `.glass-reveal` recipe
+-   (glass/reveal.css) binds a register by name via `data-reveal="overlay|menu|
++   (glass/reveal.css) binds a register by name via `data-glass-reveal="overlay|menu|
+    tooltip"` — swapping ONLY these knob vars, never the recipe body.
+ 
+    Imported by tokens.css immediately after scheme-spring.css, it reads the
+diff --git a/src/styles/transitions.css b/src/styles/transitions.css
+index c1cd332..7e9fd3e 100644
+--- a/src/styles/transitions.css
++++ b/src/styles/transitions.css
+@@ -23,13 +23,13 @@
+ 
+     /* `fade-slide` RETIRED (census-dead: 0 src/ consumers; the
+        demo showcase tile is deleted with it). Clean break, no alias — an overlay
+-       entrance rides `.glass-reveal` + its `data-reveal` register, not a hand-rolled
++       entrance rides `.glass-reveal` + its `data-glass-reveal` register, not a hand-rolled
+        Vue-<Transition> recipe. */
+ 
+     /* `dialog-scale` / `pop` / `dropdown` RETIRED (census-dead:
+        0 src/ consumers each; the demo showcase tiles are deleted with them). Clean
+        break, no alias. The overlay/menu entrances they duplicated now ride the ONE
+-       `.glass-reveal` recipe bound by `data-reveal` (enter-overlay / enter-menu) — the
++       `.glass-reveal` recipe bound by `data-glass-reveal` (enter-overlay / enter-menu) — the
+        register table replaces the per-recipe fork. `pane-swap` (below, live dock
+        consumer) + `fade` / `tab-fade` / `metric-swap` are KEPT. */
+ 
+@@ -91,7 +91,7 @@
+     /* ── Toast contract (the overlay register binding) ──
+      *
+      * `<Toast>` (reka-ui `ToastRoot`, components/toast/Toast.vue) MATERIALIZES on the
+-     * ONE overlay register — `.glass-reveal[data-reveal="overlay"]` — the SAME
++     * ONE overlay register — `.glass-reveal[data-glass-reveal="overlay"]` — the SAME
+      * spring/transition contract the Dialog/Sheet/Popover ride (F20: the toast enters
+      * exactly like the refined dialog; scale-from 0.94 + decongest-blur + fade on the
+      * `--enter-overlay-clock`). It blooms FROM its own centre (law 18: an overlay
+diff --git a/tests/components/custom/dock/GlassDock.linger.test.ts b/tests/components/custom/dock/GlassDock.linger.test.ts
+index 0d0bd9b..317acc1 100644
+--- a/tests/components/custom/dock/GlassDock.linger.test.ts
++++ b/tests/components/custom/dock/GlassDock.linger.test.ts
+@@ -105,7 +105,7 @@ function mountDock(collapse: "closed" | "open" = "closed", persistentFace = fals
+         const el = document.body.appendChild(document.createElement("div"));
+         el.setAttribute("data-glass-dock-portal", "");
+         el.setAttribute("data-glass-dock-owner", id);
+-        el.setAttribute("data-reveal", reveal);
++        el.setAttribute("data-glass-reveal", reveal);
+         return el;
+     };
+     /** A menu of its own with one item. */
+diff --git a/tests/components/menu/public-contracts.test-d.ts b/tests/components/menu/public-contracts.test-d.ts
+index 0da8026..1437af5 100644
+--- a/tests/components/menu/public-contracts.test-d.ts
++++ b/tests/components/menu/public-contracts.test-d.ts
+@@ -80,7 +80,7 @@ type ContentContract = [
+     Assert<Has<"alignOffset", DropdownMenuContentProps>>,
+     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~Assert<Has<"surface", DropdownMenuContentProps>>~~ — the `surface`
+     // prop is GONE. #89 W-OVERLAY made `.glass-overlay-plate` the ONE overlay
+-    // register and put the role on `data-reveal`, written by the single writer
++    // register and put the role on `data-glass-reveal`, written by the single writer
+     // `overlayContentAttrs()`; a per-content material prop was the second author
+     // that cut removed. The assertion INVERTS rather than disappearing, so a
+     // re-minted prop turns this RED instead of sailing past.
+diff --git a/tests/components/tooltip.contract.test.ts b/tests/components/tooltip.contract.test.ts
+index 694b345..e165a4f 100644
+--- a/tests/components/tooltip.contract.test.ts
++++ b/tests/components/tooltip.contract.test.ts
+@@ -130,7 +130,7 @@ describe("Tooltip composition contract", () => {
+         expect(trigger.attributes("aria-describedby")).toBeTruthy();
+ 
+         document.body
+-            .querySelector<HTMLElement>('[data-reveal="tooltip"]')!
++            .querySelector<HTMLElement>('[data-glass-reveal="tooltip"]')!
+             .dispatchEvent(
+                 new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
+             );
+diff --git a/tests/styles/overlay-plate-available-height.test.ts b/tests/styles/overlay-plate-available-height.test.ts
+index ad80788..5652c45 100644
+--- a/tests/styles/overlay-plate-available-height.test.ts
++++ b/tests/styles/overlay-plate-available-height.test.ts
+@@ -17,7 +17,7 @@
+ // SEATS +0 — a plain vitest file in the `tests/styles/*` readFileSync idiom
+ // (`focus-veil.test.ts`), no G-id, nothing minted.
+ //
+-// BORN-RED, measured: at HEAD 2984e377 the `[data-reveal="tooltip"]` block reads
++// BORN-RED, measured: at HEAD 2984e377 the `[data-glass-reveal="tooltip"]` block reads
+ //   { --radius-ctx; --radius-inset; padding; font-size }
+ // and both arms below fail on it.
+ 
+@@ -46,8 +46,8 @@ const ruleBody = (selector: string): string => {
+     return "";
+ };
+ 
+-const tooltip = ruleBody('.glass-overlay-plate[data-reveal="tooltip"]');
+-const menu = ruleBody('.glass-overlay-plate[data-reveal="menu"]');
++const tooltip = ruleBody('.glass-overlay-plate[data-glass-reveal="tooltip"]');
++const menu = ruleBody('.glass-overlay-plate[data-glass-reveal="menu"]');
+ 
+ describe("overlay plate — the hint role's block ceiling", () => {
+     it("caps the hint against reka's measured available height", () => {

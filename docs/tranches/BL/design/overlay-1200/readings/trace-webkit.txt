@@ -1,0 +1,66 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== dialog
+30 pointerdown sheett open=false
+30 mousedown sheett open=false
+30 focusout BUTTON from dlg open=false
+30 focusin dlg from undefined open=false
+31 click sheett open=false
+41 focusout dlg from undefined open=true
+41 focusin BUTTON from dlg open=true
+-- press
+950 pointerdown dlg open=true
+950 dismissableLayer.pointerDownOutside dlg open=true
+   sent dismissableLayer.pointerDownOutside at dlg prevented=false open=true
+954 focusout BUTTON from sheett open=false
+954 focusin sheett from undefined open=false
+955 dismissableLayer.focusOutside sheett open=false
+   sent dismissableLayer.focusOutside at sheett prevented=true open=false
+955 mousedown dlg open=false
+955 focusout sheett from dlg open=false
+955 focusin dlg from sheett open=false
+955 dismissableLayer.focusOutside dlg open=false
+   sent dismissableLayer.focusOutside at dlg prevented=true open=false
+960 click dlg open=false
+PASS trace dialog 
+== figure
+20 pointerdown sheett open=false
+20 mousedown sheett open=false
+20 focusout BUTTON from ec open=false
+21 focusin ec from undefined open=false
+23 click sheett open=false
+34 focusout ec from undefined open=true
+34 focusin BUTTON from ec open=true
+-- press
+943 pointerdown fig open=true
+944 dismissableLayer.pointerDownOutside fig open=true
+   sent dismissableLayer.pointerDownOutside at fig prevented=false open=true
+948 focusout BUTTON from sheett open=false
+948 focusin sheett from undefined open=false
+949 dismissableLayer.focusOutside sheett open=false
+   sent dismissableLayer.focusOutside at sheett prevented=true open=false
+949 mousedown fig open=false
+949 focusout sheett from ec open=false
+949 focusin ec from sheett open=false
+949 dismissableLayer.focusOutside ec open=false
+   sent dismissableLayer.focusOutside at ec prevented=true open=false
+952 click fig open=false
+PASS trace figure 
+== page
+22 pointerdown sheett open=false
+22 mousedown sheett open=false
+22 click sheett open=false
+34 focusin BUTTON open=true
+-- press
+944 pointerdown HTML open=true
+944 dismissableLayer.pointerDownOutside HTML open=true
+   sent dismissableLayer.pointerDownOutside at HTML prevented=false open=true
+948 focusout BUTTON from sheett open=false
+948 focusin sheett from undefined open=false
+949 dismissableLayer.focusOutside sheett open=false
+   sent dismissableLayer.focusOutside at sheett prevented=true open=false
+949 mousedown HTML open=false
+949 focusout sheett open=false
+951 click HTML open=false
+1182 focusin sheett open=false
+PASS trace page 

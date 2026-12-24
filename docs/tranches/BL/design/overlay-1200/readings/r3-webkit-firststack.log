@@ -1,0 +1,203 @@
+== stack focus ·|outside ·
+[guarded] waiting for the 'webkit' lock
+PASS focus · dlg takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · sheet takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · dlg with an autofocus field gives the focus back 
+PASS focus · dlg with an autofocus field gives the focus back in two shadow roots 
+PASS focus · sheet with an autofocus field gives the focus back 
+PASS focus · sheet with an autofocus field gives the focus back in two shadow roots 
+PASS focus · a live Sheet opened from a Dialog gives the focus back to its button on Escape 
+PASS focus · a live Sheet opened from an enlarged figure gives the focus back to its button on Escape 
+PASS focus · a toast that holds an autofocus button takes no focus as a Dialog opens 
+PASS outside · a press on the dock beside an open Select closes it; a tap presses nothing · light 1440 
+PASS outside · a press on the dock acts and a live Sheet stays · light 1440 
+PASS outside · a press on the page closes a live Sheet · light 1440 
+PASS outside · a press on the scrim closes a Dialog once · light 1440 
+PASS outside · a site's native popover over a Dialog is live, and the Dialog stays · light 1440 
+PASS outside · a press on the dock beside an open Select closes it; a tap presses nothing · light 390 
+PASS outside · a press on the dock acts and a live Sheet stays · light 390 
+FAIL outside · a press on the page closes a live Sheet · light 390 {"open":true}
+PASS outside · a press on the scrim closes a Dialog once · light 390 
+PASS outside · a site's native popover over a Dialog is live, and the Dialog stays · light 390 
+PASS outside · a live Sheet opened from a Dialog closes on a press in it 
+PASS outside · a live Sheet opened from an enlarged figure closes on a press in it 
+PASS outside · a live Sheet opened from a native popover closes on a press in it 
+PASS outside · a live Sheet opened from a native dialog closes on a press in it 
+PASS outside · a live Sheet a Dialog's button opened by state closes on a press in the Dialog 
+PASS outside · a live Sheet stays when the press is in a native popover raised after it 
+PASS outside · a Dialog stays when the press is in a native popover the page raised again over it 
+PASS outside · a menu beside its Dialog: the press closes the menu and nothing under it 
+PASS outside · a framed page's pop closes on a press in the page round it 
+PASS outside · a framed page's menu closes on a press in the page round it 
+PASS outside · a framed page's sel closes on a press in the page round it 
+PASS outside · a press in a frame closes a Popover 
+PASS outside · a framed page's Popover closes on a press round it 
+PASS outside · a press in a frame asks a Popover the site holds, which stays 
+PASS outside · a framed page's Popover the site holds stays on a press round it 
+contract stack webkit: 33 of 34 pass
+== stack box ·
+[guarded] waiting for the 'webkit' lock
+PASS box · sel in a plain native popover (manual) · light 1440 
+PASS box · pop in a plain native popover (manual) · light 1440 
+PASS box · menu in a plain native popover (manual) · light 1440 
+PASS box · tip in a plain native popover (manual) · light 1440 
+PASS box · sel in a frosted native popover (manual) · light 1440 
+PASS box · pop in a frosted native popover (manual) · light 1440 
+PASS box · menu in a frosted native popover (manual) · light 1440 
+PASS box · tip in a frosted native popover (manual) · light 1440 
+PASS box · sel in a moved native popover (manual) · light 1440 
+PASS box · pop in a moved native popover (manual) · light 1440 
+PASS box · menu in a moved native popover (manual) · light 1440 
+PASS box · tip in a moved native popover (manual) · light 1440 
+PASS box · sel in a contained native popover (manual) · light 1440 
+PASS box · pop in a contained native popover (manual) · light 1440 
+PASS box · menu in a contained native popover (manual) · light 1440 
+PASS box · tip in a contained native popover (manual) · light 1440 
+PASS box · sel in a frosted native popover (auto) · light 1440 
+PASS box · pop in a frosted native popover (auto) · light 1440 
+PASS box · menu in a frosted native popover (auto) · light 1440 
+PASS box · tip in a frosted native popover (auto) · light 1440 
+PASS box · sel in a plain native dialog · light 1440 
+PASS box · pop in a plain native dialog · light 1440 
+PASS box · menu in a plain native dialog · light 1440 
+PASS box · tip in a plain native dialog · light 1440 
+PASS box · sel in a frosted native dialog · light 1440 
+PASS box · pop in a frosted native dialog · light 1440 
+PASS box · menu in a frosted native dialog · light 1440 
+PASS box · tip in a frosted native dialog · light 1440 
+PASS box · sel in a moved native dialog · light 1440 
+PASS box · pop in a moved native dialog · light 1440 
+PASS box · menu in a moved native dialog · light 1440 
+PASS box · tip in a moved native dialog · light 1440 
+PASS box · sel in a contained native dialog · light 1440 
+PASS box · pop in a contained native dialog · light 1440 
+PASS box · menu in a contained native dialog · light 1440 
+PASS box · tip in a contained native dialog · light 1440 
+PASS box · sel in a plain native popover (manual) · light 390 
+PASS box · pop in a plain native popover (manual) · light 390 
+PASS box · menu in a plain native popover (manual) · light 390 
+PASS box · tip in a plain native popover (manual) · light 390 
+PASS box · sel in a frosted native popover (manual) · light 390 
+PASS box · pop in a frosted native popover (manual) · light 390 
+PASS box · menu in a frosted native popover (manual) · light 390 
+PASS box · tip in a frosted native popover (manual) · light 390 
+PASS box · sel in a moved native popover (manual) · light 390 
+PASS box · pop in a moved native popover (manual) · light 390 
+PASS box · menu in a moved native popover (manual) · light 390 
+PASS box · tip in a moved native popover (manual) · light 390 
+PASS box · sel in a contained native popover (manual) · light 390 
+PASS box · pop in a contained native popover (manual) · light 390 
+PASS box · menu in a contained native popover (manual) · light 390 
+PASS box · tip in a contained native popover (manual) · light 390 
+PASS box · sel in a frosted native popover (auto) · light 390 
+PASS box · pop in a frosted native popover (auto) · light 390 
+PASS box · menu in a frosted native popover (auto) · light 390 
+PASS box · tip in a frosted native popover (auto) · light 390 
+PASS box · sel in a plain native dialog · light 390 
+PASS box · pop in a plain native dialog · light 390 
+PASS box · menu in a plain native dialog · light 390 
+PASS box · tip in a plain native dialog · light 390 
+PASS box · sel in a frosted native dialog · light 390 
+PASS box · pop in a frosted native dialog · light 390 
+PASS box · menu in a frosted native dialog · light 390 
+PASS box · tip in a frosted native dialog · light 390 
+PASS box · sel in a moved native dialog · light 390 
+PASS box · pop in a moved native dialog · light 390 
+PASS box · menu in a moved native dialog · light 390 
+PASS box · tip in a moved native dialog · light 390 
+PASS box · sel in a contained native dialog · light 390 
+PASS box · pop in a contained native dialog · light 390 
+PASS box · menu in a contained native dialog · light 390 
+PASS box · tip in a contained native dialog · light 390 
+PASS box · dlg from a frosted native popover is whole 
+PASS box · dlg from a frosted native dialog is whole 
+PASS box · sheet from a frosted native popover is whole 
+PASS box · sheet from a frosted native dialog is whole 
+PASS box · ec from a frosted native popover is whole 
+PASS box · ec from a frosted native dialog is whole 
+PASS box · sel in a frosted popover in two shadow roots 
+PASS box · menu in a frosted popover in two shadow roots 
+PASS box · a submenu and its menu in a frosted popover 
+PASS box · a menu reopened as it leaves keeps its layer and is seen 
+PASS box · a press on the page beside the box closes its menu, and the menu's trigger opens it again · light 1440 
+PASS box · a press on the page beside the box closes its menu, and the menu's trigger opens it again · light 390 
+contract stack webkit: 84 of 84 pass
+== stack top ·|site layer
+[guarded] waiting for the 'webkit' lock
+PASS top · dlg over a site's bar · light 1440 
+PASS top · dlg in two shadow roots over a site's bar · light 1440 
+PASS top · sheet over a site's bar · light 1440 
+PASS top · sheet in two shadow roots over a site's bar · light 1440 
+PASS top · dlg over a site's bar · dark 1440 
+PASS top · dlg in two shadow roots over a site's bar · dark 1440 
+PASS top · sheet over a site's bar · dark 1440 
+PASS top · sheet in two shadow roots over a site's bar · dark 1440 
+PASS top · dlg over a site's bar · light 390 
+PASS top · dlg in two shadow roots over a site's bar · light 390 
+PASS top · sheet over a site's bar · light 390 
+PASS top · sheet in two shadow roots over a site's bar · light 390 
+PASS top · dlg over a site's bar · dark 390 
+PASS top · dlg in two shadow roots over a site's bar · dark 390 
+PASS top · sheet over a site's bar · dark 390 
+PASS top · sheet in two shadow roots over a site's bar · dark 390 
+PASS top · a toast stands over a Dialog that opened after it 
+PASS top · a toast raised while a Dialog is open stands over it 
+PASS top · a Dialog opens over a Sheet the page keeps live 
+PASS top · a Sheet that isn't modal, opened by a Dialog's button, stands over it 
+PASS top · the second Dialog stands over the first, wherever it was declared 
+PASS top · one Dialog closes as the next opens 
+PASS site layer · a full layer of ghosts is where it was, and over a Dialog · light 1440 
+PASS site layer · a corner panel is where it was, and over a Dialog · light 1440 
+PASS site layer · a full layer of ghosts is where it was, and over a Dialog · light 390 
+PASS site layer · a corner panel is where it was, and over a Dialog · light 390 
+contract stack webkit: 26 of 26 pass
+== stack host ·
+[guarded] waiting for the 'webkit' lock
+PASS host · sel in a native modal dialog · light 1440 
+PASS host · pop in a native modal dialog · light 1440 
+PASS host · menu in a native modal dialog · light 1440 
+PASS host · tip in a native modal dialog · light 1440 
+PASS host · dlg in a native modal dialog · light 1440 
+PASS host · sheet in a native modal dialog · light 1440 
+PASS host · sel in an ExpandableContainer · light 1440 
+PASS host · pop in an ExpandableContainer · light 1440 
+PASS host · menu in an ExpandableContainer · light 1440 
+PASS host · tip in an ExpandableContainer · light 1440 
+PASS host · an ExpandableContainer enlarged in a Dialog · light 1440 
+PASS host · sel in a native modal dialog · light 390 
+PASS host · pop in a native modal dialog · light 390 
+PASS host · menu in a native modal dialog · light 390 
+PASS host · tip in a native modal dialog · light 390 
+PASS host · dlg in a native modal dialog · light 390 
+PASS host · sheet in a native modal dialog · light 390 
+PASS host · sel in an ExpandableContainer · light 390 
+PASS host · pop in an ExpandableContainer · light 390 
+PASS host · menu in an ExpandableContainer · light 390 
+PASS host · tip in an ExpandableContainer · light 390 
+PASS host · an ExpandableContainer enlarged in a Dialog · light 390 
+PASS host · a dragged row in a Dialog is drawn over it 
+PASS host · sel with the whole page full screen stays in body 
+PASS host · pop with the whole page full screen stays in body 
+PASS host · menu with the whole page full screen stays in body 
+PASS host · tip with the whole page full screen stays in body 
+PASS host · dlg with the whole page full screen stays in body 
+PASS host · sheet with the whole page full screen stays in body 
+PASS host · with the whole page full screen a press on it closes a live Sheet 
+PASS host · sel from a box shown full screen is seen 
+PASS host · pop from a box shown full screen is seen 
+PASS host · menu from a box shown full screen is seen 
+PASS host · tip from a box shown full screen is seen 
+PASS host · dlg from a box shown full screen is seen 
+PASS host · sheet from a box shown full screen is seen 
+PASS host · dlg that isn't modal from a box shown full screen is seen 
+PASS host · sheet that isn't modal from a box shown full screen is seen 
+PASS host · sel from a box that is a native popover is seen 
+PASS host · pop from a box that is a native popover is seen 
+PASS host · menu from a box that is a native popover is seen 
+PASS host · tip from a box that is a native popover is seen 
+PASS host · dlg from a box that is a native popover is seen 
+PASS host · sheet from a box that is a native popover is seen 
+PASS host · dlg that isn't modal from a box that is a native popover is seen 
+PASS host · sheet that isn't modal from a box that is a native popover is seen 
+contract stack webkit: 46 of 46 pass
+== stack escape ·|keys ·
