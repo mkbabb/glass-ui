@@ -1,0 +1,279 @@
+diff --git a/.published-roster b/.published-roster
+index 5e9b36af01687441a21c781b677dc1db3df3af2a..a5a4311ade15283fbaebdf5a5aab349b8b9974be 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -166,7 +166,6 @@ theme --radius-surface
+ theme --radius-tab
+ theme --radius-xl
+ theme --radius-xs
+-theme --shadow-focus-ring
+ theme --shadow-glass-floating
+ theme --shadow-glass-overlay
+ theme --shadow-glass-quiet
+diff --git a/DESIGN.md b/DESIGN.md
+index 4b5a007c750262ad8be9dd9bc594891a9e3d6988..456a0def082a4e49c7eb9a01f1821a058c459275 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -618,7 +618,7 @@ Every interactive element implements the four-state contract plus focus and togg
+ | Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
+ | Active / pressed              | Scale down                         | `--scale-press` (0.96, the canonical iOS rung — see §L3) · `--scale-press-btn` (0.97; aliases `--scale-press-sm`) · `--scale-press-dock` (0.92) |
+ | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
+-| Focus-visible                 | Ring + glow                        | `--focus-ring-shadow`: 0 0 0 2px rgba(ring, 0.30), 0 0 8px rgba(ring, 0.15)                                                                     |
++| Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
+ | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |
+ 
+ ### Composable base classes
+@@ -626,7 +626,7 @@ Every interactive element implements the four-state contract plus focus and togg
+ - `.interactive-item`—bg-tint four-state (50% accent) + focus ring
+ - `.active-scale`—atomic `:active { transform: scale(0.97) }`
+ - `.disabled-base`—atomic `:disabled { opacity + pointer-events }`
+-- `.focus-ring`—atomic `:focus-visible { box-shadow: var(--focus-ring-shadow) }`
++- `.focus-ring`—atomic `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color) }` at `--focus-ring-offset`
+ 
+ ### Press-scale tokens
+ 
+@@ -1009,7 +1009,7 @@ paired with `<Badge variant="outline" size="md">`. The `outline` variant supplie
+ - Color `var(--muted-foreground)`
+ - Hover: 85% bg lighten, 20% foreground border, 15% foreground color, `transform: scale(1.08)`
+ - Active: `transform: scale(0.95)`
+-- Focus-visible: `box-shadow: var(--focus-ring-shadow)`
++- Focus-visible: the `.focus-ring` outline
+ - Disabled: 50% opacity, `cursor: not-allowed`
+ - `.is-active` / `[aria-pressed="true"]`: 10% foreground bg, 25% foreground border
+ 
+diff --git a/demo/shell/AppShell.vue b/demo/shell/AppShell.vue
+index 905c6326728dcdb4e87929abed92e04b3699a969..15371cef216adfffe27bf0e373767e75f0d43f5d 100644
+--- a/demo/shell/AppShell.vue
++++ b/demo/shell/AppShell.vue
+@@ -243,7 +243,7 @@ onMounted(() => {
+              nothing, then paints as a real control at the rail's own inset. -->
+         <a
+             href="#demo-main"
+-            class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-pill focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:font-medium focus-visible:text-foreground focus-visible:shadow-[var(--focus-ring-shadow)]"
++            class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-pill focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:font-medium focus-visible:text-foreground focus-ring"
+             data-shell-region="skip-to-content"
+             @click.prevent="onSkipToContent"
+             >Skip to content</a
+diff --git a/demo/shell/dock-nav.css b/demo/shell/dock-nav.css
+index b643cf768ebde3c8c16c0a08b345e5b1b93842cd..9996f89b5eb160c4bd65e1ea47aa137c5725b623 100644
+--- a/demo/shell/dock-nav.css
++++ b/demo/shell/dock-nav.css
+@@ -115,5 +115,6 @@
+ /* A keyboard navigation marks the new page's title. */
+ .demo-main-scroller[data-route-focus="keyboard"]:focus [data-story-title] {
+     border-radius: var(--radius-sm);
+-    box-shadow: var(--focus-ring-shadow);
++    outline: var(--focus-ring-width) solid var(--focus-ring-color);
++    outline-offset: var(--focus-ring-offset);
+ }
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index ba7c62e5195e6123e4ec1f7044369521e42b549a..0d1cb367bfa923b1e15f0a4a1e157167a8f971b3 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -52,7 +52,7 @@
+         transition: outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
+-    /* The house keyboard ring, on `outline`. The 30% `--focus-ring-shadow`
++    /* The house keyboard ring, on `outline`. A 30% shadow ring
+        measured about 2:1, and its `outline: none` also took the ring off a trigger that
+        carries `.focus-ring` (a CollapsibleTrigger `as-child` over a Button). The recipe
+        restates `.focus-ring:focus-visible` (`utilities/base.css`), as `.menu__trigger`
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 014e4a5ff360ef5ed6a01cb9fa9d78d2c462ce49..187c5e82757460763d68ac0832dcd4e900be6a2b 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -202,8 +202,7 @@
+        invalid field shows the destructive ring on focus too. */
+     .input-pill:where(:user-invalid, [aria-invalid="true"]):focus-visible {
+         border-color: var(--destructive);
+-        /* The shared destructive ring register (the
+-           --focus-ring-shadow sibling). The byte-identical recipe is now ONE
++        /* The shared destructive ring register. The byte-identical recipe is now ONE
+            token; the `8%` at-rest bg arm above stays `.input-pill`-local (a
+            glass-tint substrate the bare-ring surfaces do not carry). */
+         box-shadow: var(--invalid-ring);
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35439aeae942e608cd0d510b21214081b19..46a3fb3135b5d29ea2a76ebb2008670364e1ed43 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -236,8 +236,7 @@
+            commission, not omission. `:focus-visible`, never `:focus`, so a
+            pointer-opened menu never paints the keyboard ring.
+ 
+-           [2026-08-28 · BK π-CURE · R3 · owner #47 W8 MATERIAL] ~~`outline: none;
+-           box-shadow: var(--focus-ring-shadow);`~~ — THE THIRD SITE OF THE ONE-PROPERTY
++           [2026-08-28 · BK π-CURE · R3 · owner #47 W8 MATERIAL] ~~`outline: none` with a shadow ring~~ — THE THIRD SITE OF THE ONE-PROPERTY
+            COLLISION, and the one W8 did not know it had. A `.dock-dropdown-trigger` that
+            is ALSO a `.menu__trigger` (`DockTrigger.vue:46` + `DropdownMenuTrigger.vue:72`
+            on one element) painted THREE concentric rings at a single `:focus-visible`:
+diff --git a/src/styles/theme/bridges.css b/src/styles/theme/bridges.css
+index c51ed275e1625d242ad48bf25335b7358b4fde45..37967d0a0880f3d76b051180d9d655bd7867aeb3 100644
+--- a/src/styles/theme/bridges.css
++++ b/src/styles/theme/bridges.css
+@@ -328,20 +328,6 @@
+     --shadow-glass-floating: var(--glass-shadow-floating);
+     --shadow-glass-overlay:  var(--glass-shadow-overlay);
+ 
+-    /* The warm focus-ring box-shadow bridged to the
+-       `shadow-focus-ring` utility (--focus-ring-shadow register). The
+-       `.focus-ring` utility auto-arms on :focus-visible; this bridge lets a
+-       surface compose the SAME warm ring on a NON-:focus-visible state ~~(the
+-       TagsInputItem reka roving-tabindex `data-[state=active]` selection)~~ via the
+-       @theme utility, not a `shadow-[var(--focus-ring-shadow)]` arbitrary wrap.
+-       [2026-08-09 · BK #66 CLOSE · RT-18A] the one exemplar this bridge ever named is deleted.
+-       The bridge itself was ALREADY a zero-consumer alias at HEAD (detector:
+-       `git grep -n shadow-focus-ring HEAD -- src demo` → two hits, both in this
+-       file), so this cut did not orphan it and does not retire it: a @theme
+-       bridge retirement is the token lane's act with its own gate. ROUTED → #68
+-       W-TOKEN-CANON. */
+-    --shadow-focus-ring: var(--focus-ring-shadow);
+-
+     /* ═══════════════════════════════════════════════
+        Blur → blur-* and backdrop-blur-* utilities
+        ═══════════════════════════════════════════════ */
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index af608b0fa7b79959113843e886e54e156ec5a506..24c681bb8a84d4f0f0581337680d9d3ab1b91a09 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -181,7 +181,7 @@
+     --destructive-foreground: var(--neutral-0);
+     /* The house focus-accent register, off the shadcn
+        `--ring` token (clean break, no alias — the de-shadcn break). Every
+-       `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the
++       `.focus-ring` reader + the input-fold + the
+        configurator crown resolve THIS token; the theme-bridge `--color-ring`
+        (the shadcn `ring`/`outline-ring` utility surface) is DELETED. */
+     --focus-ring-color: hsl(24 10% 10%);
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index 33e4147d88b0f7c874a1efc6cdfb5f28dabbc4d9..60001e0700d8843e5bf5e32d487f063202d5c028 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -39,7 +39,7 @@ export const semanticTokens = {
+     ],
+     shadow: [
+         "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-xl",
+-        "--shadow-card", "--shadow-dock", "--shadow-modal", "--focus-ring-shadow",
++        "--shadow-card", "--shadow-dock", "--shadow-modal",
+     ],
+     motion: [
+         "--duration-fast", "--duration-normal", "--duration-slow",
+diff --git a/src/styles/tokens/scale-paper.css b/src/styles/tokens/scale-paper.css
+index 28e823ee561c1ebccbfde52971df560a5702e118..0c9c44018fda0585b437b37bf13450fee7eea0b8 100644
+--- a/src/styles/tokens/scale-paper.css
++++ b/src/styles/tokens/scale-paper.css
+@@ -35,29 +35,23 @@
+     --opacity-icon-muted: 0.8;
+ 
+     --focus-ring-width: 2px;
+-    /* Reads the house `--focus-ring-color` (off the shadcn
+-       `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
+-    --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
+-        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+     /* The clear gap between a control's edge and its ring, read by `.focus-ring`. */
+     --focus-ring-offset: 2px;
+ 
+-    /* The destructive twin of --focus-ring-shadow. The
+-       aria-invalid ring is ONE register: every form control (Input/Textarea/
++    /* The aria-invalid ring is ONE register: every form control (Input/Textarea/
+        NumberField via `.input-pill`, SelectTrigger, ComboboxInput)
+        reads `box-shadow: var(--invalid-ring)` instead of re-spelling the recipe
+-       inline. ONE geometry (the SAME `--focus-ring-width`), ONE tint knob
++       inline. ONE geometry (the focus ring's `--focus-ring-width`), ONE tint knob
+        (`--invalid-ring-tint`, the documented retint axis), resolving
+        `var(--destructive)` so a dark `--destructive` re-anchor flows through. A
+        consumer retints every invalid ring library-wide from a single
+-       `:root { --invalid-ring-tint: … }` override — the token-first axis
+-       `--focus-ring-shadow` already grants the focus ring. */
++       `:root { --invalid-ring-tint: … }` override. */
+     --invalid-ring-tint: 35%;
+     --invalid-ring: 0 0 0 var(--focus-ring-width)
+         color-mix(in srgb, var(--destructive) var(--invalid-ring-tint), transparent);
+ 
+-    /* The selection-control STATE register (the `--focus-ring-shadow`
+-       / `--invalid-ring` precedent: one named register, read everywhere — never a
++    /* The selection-control STATE register (the `--invalid-ring` precedent: one
++       named register, read everywhere — never a
+        per-control magic literal). The checks family (Checkbox + Switch +
+        RadioGroupItem) reads it so a re-tint is ONE edit, library-wide.
+ 
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index eb4e4022f56c3551a94d5a1b3b3bcd8569bca2b2..6a09e92d35e269af92d343da5e4bb88bcf957d0b 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -271,7 +271,8 @@
+        ring from a single `:root` override. A dock control hosting consumer indicator
+        content in its active seat carries `data-ring-yield`, and the dock's own
+        ring/accent defers so the consumer's indicator reads. */
+-    --dock-ring: var(--focus-ring-shadow);
++    --dock-ring: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
++        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
+ 
+     /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
+        scale-press so a press lands a brief glass-darken rather than scaling alone.
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index e93dba0bfe2ae4b37402d6509629a81a8140eb88..56a2a220c91ca2d2bd1203279229f2c4b56dd48a 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -142,12 +142,7 @@
+        page's ink in light and a mid-tone in dark, and a site that sets the token colours
+        every ring. The perimeter rung (0.48) read 2.6 to 3.0:1 on paper, a card, a tinted
+        card and a glass plate, under the 3:1 a ring owes; the token at full strength reads
+-       8.5:1 and up in light and 4.5:1 and up in dark on those grounds. The retired
+-       `--focus-ring-shadow` recipe carried a 0.30 ring measuring 1.91:1
+-       plus an 8px bloom whose whole job was rescuing it — the bloom is gone with the
+-       thing it was rescuing, and its own mass spread over 8px was sub-edge (1.17:1)
+-       anyway. No rule in the library reads `--focus-ring-shadow` now; it stays defined
+-       for sites that read it. */
++       8.5:1 and up in light and 4.5:1 and up in dark on those grounds. */
+     .focus-ring:focus-visible {
+         outline: var(--focus-ring-width) solid var(--focus-ring-color);
+         outline-offset: var(--focus-ring-offset);
+diff --git a/tests/components/a11y/focus-visible.test.ts b/tests/components/a11y/focus-visible.test.ts
+index fea46e8961f7af73f5bdeac194c71c398559d7b2..699b6a689d27b8f2c7defb6f51ce961e708891bd 100644
+--- a/tests/components/a11y/focus-visible.test.ts
++++ b/tests/components/a11y/focus-visible.test.ts
+@@ -124,8 +124,7 @@ describe("W2-E — the Slider's two focus registers agree on what focus means",
+ });
+ 
+ describe("every focus ring is an outline", () => {
+-    // The 30 % shadow ring measured 1.91:1; each reader moved to the outline in one
+-    // change. The token and its two aliases stay defined for the sites that read them.
++    // The 30 % shadow ring measured 1.91:1, so its token and its aliases are gone.
+     const files = (dir: string): string[] =>
+         readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
+             e.isDirectory()
+@@ -135,16 +134,23 @@ describe("every focus ring is an outline", () => {
+                   : [],
+         );
+ 
+-    it("no rule under src reads var(--focus-ring-shadow)", () => {
+-        const readers = files("src").filter((f) =>
+-            /var\(--focus-ring-shadow/.test(read(f).replace(/\/\*[\s\S]*?\*\//g, "")),
++    it("no sheet under src or demo names the shadow ring", () => {
++        const named = [...files("src"), ...files("demo")].filter((f) =>
++            /--focus-ring-shadow|shadow-focus-ring/.test(
++                read(f).replace(/\/\*[\s\S]*?\*\//g, ""),
++            ),
++        );
++        expect(named).toEqual([]);
++    });
++
++    it("the house ring stands `--focus-ring-offset` clear of the edge", () => {
++        const rule = read("src/styles/utilities/base.css")
++            .replace(/\/\*[\s\S]*?\*\//g, "")
++            .match(/\.focus-ring:focus-visible\s*\{([^}]*)\}/)![1]
++            .replace(/\s+/g, " ")
++            .trim();
++        expect(rule).toBe(
++            "outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset);",
+         );
+-        expect(readers).toEqual([
+-            "src/styles/theme/bridges.css",
+-            "src/styles/tokens/sizing.css",
+-        ]);
+-        expect(read("src/styles/theme/bridges.css")).toMatch(/--shadow-focus-ring:\s*var\(--focus-ring-shadow\);/);
+-        expect(read("src/styles/tokens/sizing.css")).toMatch(/--dock-ring:\s*var\(--focus-ring-shadow\);/);
+-        expect(read("src/styles/tokens/scale-paper.css")).toMatch(/--focus-ring-shadow:\s*0 0 0 var\(--focus-ring-width\)/);
+     });
+ });

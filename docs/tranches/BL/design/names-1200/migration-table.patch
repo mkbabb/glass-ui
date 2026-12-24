@@ -1,0 +1,26 @@
+--- a/MIGRATION.md	2026-12-24 08:27:39
++++ b/MIGRATION.md	2026-12-24 08:27:39
+@@ -2291,3 +2291,3 @@
+ | `HandMarkProps` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
+-| `HandShape` | type | `/handmark` |
++| `HandShape` | type | ~~`/handmark`~~ removed 12.0.0 — no successor (see _Marks_ under 12.0.0) |
+ | `HapticPattern` | type | removed 5.0.0 — dead-composable sweep; `useHaptic` retired |
+@@ -2304,3 +2304,3 @@
+ | `LazyLoaderOptions` | type | `/sidebar` |
+-| `LiquidRevealPreset` | type | `/motion` |
++| `LiquidRevealPreset` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
+ | `MarkBox` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
+@@ -2314,4 +2314,4 @@
+ | `MetricCellProps` | type | removed 8.0.0 — `MetricCell` folds into the one `Metric` atom; use `MetricProps` (/metric) and set `posture="cell"` |
+-| `MetricRowProps` | type | `/metric` |
+-| `MetricStackProps` | type | `/metric` |
++| `MetricRowProps` | type | ~~`/metric`~~ removed 12.0.0 — no successor (see _Readouts_ under 12.0.0) |
++| `MetricStackProps` | type | ~~`/metric`~~ removed 12.0.0 — no successor (see _Readouts_ under 12.0.0) |
+ | `MotionCurve` | type | removed 7.0.0 — /motion-curves retired; import easing math from `@mkbabb/value.js/easing` |
+@@ -2395,4 +2395,4 @@
+ | `UseHapticReturn` | type | removed 5.0.0 — dead-composable sweep; `useHaptic` retired |
+-| `UseLiquidRevealOptions` | type | `/motion` |
+-| `UseLiquidRevealReturn` | type | `/motion` |
++| `UseLiquidRevealOptions` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
++| `UseLiquidRevealReturn` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
+ | `UsePaperGridOptions` | type | removed 5.0.0 — renamed → `UseLiquidGridOptions` (/liquid-grid) (`UseLiquidGridOptions` left with `./liquid-grid` at 8.0.0 (see _Deleted — `LiquidGrid`_ under 8.0.0); no successor) |

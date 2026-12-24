@@ -1,0 +1,190 @@
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3242aa30c71f392a2c4c9c6a4a26b23dd90cb1a7..4fb520d6fbd15fb90948e45ad4670ea661da677a 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -55,7 +55,6 @@ const props = withDefaults(defineProps<SliderProps>(), {
+     variant: "scrubber",
+     size: "md",
+     invalid: false,
+-    loupe: false,
+     knob: undefined,
+     expand: true,
+ });
+@@ -85,9 +84,8 @@ const delegatedProps = computed(() => {
+         valueText: _______,
+         modelValue: ________,
+         defaultValue: _________,
+-        loupe: __________,
+-        knob: ___________,
+-        expand: ____________,
++        knob: __________,
++        expand: ___________,
+         ...delegated
+     } = props;
+     // The containment law: reka's `contain` alignment clamps the thumb's value-follow
+diff --git a/src/components/slider/types.ts b/src/components/slider/types.ts
+index df5bb990a993b62d4bf73aa8129f255ecd95a47f..881bb2aacce796da07ecfcddd1fa6c4d628af78c 100644
+--- a/src/components/slider/types.ts
++++ b/src/components/slider/types.ts
+@@ -45,9 +45,4 @@ export interface SliderProps extends FormFieldProps {
+      * takes the drag. On by default; `false` keeps the slider at its resting size.
+      */
+     expand?: boolean;
+-    /**
+-     * @deprecated Does nothing: the lens and the frost around a held slider are gone,
+-     * and the expanded view (`expand`) is the held view. The name leaves in 12.0.0.
+-     */
+-    loupe?: boolean;
+ }
+diff --git a/tests-visual/release-10-1-5.spec.ts b/tests-visual/release-10-1-5.spec.ts
+index d4eba262e7f4d95f9ea778a40a055d0d13bdaea9..7ec6409e0ba053b82c36afea454685f5913118c9 100644
+--- a/tests-visual/release-10-1-5.spec.ts
++++ b/tests-visual/release-10-1-5.spec.ts
+@@ -16,7 +16,7 @@
+ //
+ // Critique round 1 (docs/release-10.1.5/critique-1.md), RED on the round-0 branch
+ // (0162d71cf) and GREEN after the fix round:
+-//   c1  (D1) a value mark is the thumb's centre at that value; the loupe's value point too
++//   c1  (D1) a value mark is the thumb's centre at that value
+ //   c2  (D2) coarse: the `-sm` rung stays below the default for every non-field reader;
+ //       an sm field still floors at 16px
+ //   c3  (D3) the disabled scrubber dims its thumb with its fill
+@@ -435,9 +435,7 @@ test("g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock
+ 
+ /* ── critique round 1 ───────────────────────────────────────────────────────── */
+ 
+-test("c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre", async ({
+-    page,
+-}) => {
++test("c1 a value mark is the thumb's centre at that value, on every axis", async ({ page }) => {
+     await open(page, "scene=marks");
+     const rows = await page.evaluate(() =>
+         [...document.querySelectorAll<HTMLElement>("[data-witness]")].map((row) => {
+@@ -470,35 +468,6 @@ test("c1 a value mark is the thumb's centre at that value, on every axis; the lo
+         expect(on, `${cell}: a mark at the value`).toBeTruthy();
+         expect(Math.abs(on.at - row.thumbCentre), `${cell}: mark = thumb centre`).toBeLessThanOrEqual(0.5);
+     }
+-
+-    // The loupe: grasp the on-25 thumb and read the lens's value point against it.
+-    const thumb = page.locator('[data-witness="on-25"] .slider-thumb');
+-    const box = (await thumb.boundingBox())!;
+-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-    await page.mouse.down();
+-    await settle(page, 400);
+-    const loupe = await page.evaluate(() => {
+-        const lens = document.querySelector<HTMLElement>(".glass-loupe");
+-        const row = document.querySelector('[data-witness="on-25"]')!;
+-        const track = row.querySelector<HTMLElement>(".slider-track")!;
+-        const thumb = row.querySelector<HTMLElement>(".slider-thumb")!;
+-        // Layout, not the held squish: the lane's centre law from the live value.
+-        const p = Number(thumb.getAttribute("aria-valuenow")) / 100;
+-        const d = thumb.offsetWidth;
+-        const centre = d / 2 + p * (track.offsetWidth - d);
+-        return {
+-            mounted: !!lens,
+-            p,
+-            x: lens ? Number.parseFloat(lens.style.getPropertyValue("--loupe-x")) : NaN,
+-            fillW: lens ? Number.parseFloat(lens.style.getPropertyValue("--loupe-fill-w")) : NaN,
+-            centre,
+-            fillEnd: centre + d / 2,
+-        };
+-    });
+-    await page.mouse.up();
+-    expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);
+-    expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+-    expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
+ });
+ 
+ test.describe("coarse phone, round 1", () => {
+diff --git a/tests-visual/release-10-1-5/harness.ts b/tests-visual/release-10-1-5/harness.ts
+index 5d42cb746ccbb5eee9bba23b50a5fc5f9c48b51f..b4720db1101de7658ce28844eb029bcc8f964b39 100644
+--- a/tests-visual/release-10-1-5/harness.ts
++++ b/tests-visual/release-10-1-5/harness.ts
+@@ -281,7 +281,6 @@ const scenes: Record<string, Component> = {
+ 
+     // Value marks on the scrubber (critique D1): a mark at each quarter with the value
+     // ON a mark, the same inverted and vertical, and a value at min below a near mark.
+-    // on-25 sets `loupe`, so a grasp on it raises the lens.
+     marks: defineComponent(() => {
+         const quarters = [0, 25, 50, 75, 100];
+         const row = (id: string, value: number, marks: number[], extra: Record<string, unknown> = {}) =>
+@@ -298,7 +297,7 @@ const scenes: Record<string, Component> = {
+             );
+         return () =>
+             h("div", [
+-                row("on-25", 25, quarters, { loupe: true }),
++                row("on-25", 25, quarters),
+                 row("on-75", 75, quarters),
+                 row("inv-25", 25, quarters, { inverted: true }),
+                 row("v-75", 75, quarters, { orientation: "vertical" }),
+diff --git a/tests/components/ui/slider/Slider.loupe.test.ts b/tests/components/ui/slider/Slider.held.test.ts
+similarity index 79%
+rename from tests/components/ui/slider/Slider.loupe.test.ts
+rename to tests/components/ui/slider/Slider.held.test.ts
+index bdcf53ea09c182485a77f7359b76979c3799aacd..9d56254fd5d2f92ab5345cf7bd9231c9b56aa426 100644
+--- a/tests/components/ui/slider/Slider.loupe.test.ts
++++ b/tests/components/ui/slider/Slider.held.test.ts
+@@ -1,7 +1,7 @@
+ /**
+- * A held Slider mounts no lens and no frost, with or without `loupe`, and is never
+- * raised over the page by an inline z-index. `loupe` does nothing: the expanded view is
+- * the held view, and its body floats in the top layer.
++ * A held Slider mounts no lens and no frost, and is never raised over the page by an
++ * inline z-index: the expanded view is the held view, and its body floats in the top
++ * layer.
+  */
+ import { mount } from "@vue/test-utils";
+ import { nextTick } from "vue";
+@@ -31,8 +31,7 @@ afterEach(() => {
+ describe("Slider · no lens", () => {
+     for (const [name, props] of [
+         ["by default", {}],
+-        ["with loupe", { loupe: true }],
+-        ["with loupe, vertical", { loupe: true, orientation: "vertical" }],
++        ["vertical", { orientation: "vertical" }],
+     ] as const) {
+         it(`${name}: a grasp mounts no lens and no frost, and the root is not raised`, async () => {
+             const { wrapper, root } = await grasp(props);
+@@ -41,7 +40,6 @@ describe("Slider · no lens", () => {
+             expect(count(".glass-focus-veil")).toBe(0);
+             expect(root.hasAttribute("data-focus-veil")).toBe(false);
+             expect(root.style.zIndex).toBe("");
+-            expect(root.hasAttribute("loupe")).toBe(false);
+             expect(root.hasAttribute("data-expand")).toBe(true);
+             wrapper.unmount();
+         });
+diff --git a/tests/components/ui/slider/expand.test.ts b/tests/components/ui/slider/expand.test.ts
+index 85711e9e84cedfae191bc6a4305c61c808ef9a85..705412582cd7454fd236d93da80e20a78424d1ed 100644
+--- a/tests/components/ui/slider/expand.test.ts
++++ b/tests/components/ui/slider/expand.test.ts
+@@ -1,8 +1,7 @@
+ // The expanded view is on by default. Its body (the track and the thumbs) is a manual
+ // popover, so while the slider is in use it floats in the top layer over the root's box,
+ // and the shell, the track's ground, grows round the band there. `expand` false keeps the
+-// slider at rest with neither; `loupe` changes nothing. The root's box is the root's in
+-// every case.
++// slider at rest with neither. The root's box is the root's in either case.
+ import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { KeepAlive, defineComponent, h, nextTick, ref } from "vue";
+@@ -19,7 +18,6 @@ describe("the expanded view", () => {
+     const cases: [string, Record<string, unknown>, boolean][] = [
+         ["by default", {}, true],
+         ["with expand false", { expand: false }, false],
+-        ["with the loupe", { loupe: true }, true],
+     ];
+ 
+     for (const [name, props, on] of cases) {
+diff --git a/tests/styles/slider-cursor-affordance.test.ts b/tests/styles/slider-cursor-affordance.test.ts
+index b17bcfa29718e938f105130cf91b07904824aa21..8fdba2b8c6f6f56c911709ee5b5035fc8fe2e4c9 100644
+--- a/tests/styles/slider-cursor-affordance.test.ts
++++ b/tests/styles/slider-cursor-affordance.test.ts
+@@ -3,7 +3,7 @@
+ // The slider is the library's most-consumed dragging surface and the only one that did
+ // not speak the house drag idiom: a full census of the published CSS found 47 cursor
+ // rules and not one whose selector matched `.glass-slider`, `.slider-track`,
+-// `.slider-range`, `.slider-thumb` or `.glass-loupe`. The scrubber rendered the default
++// `.slider-range` or `.slider-thumb`. The scrubber rendered the default
+ // arrow, so nothing on screen said "pull me".
+ //
+ // The idiom is already in the tree and is adopted verbatim rather than invented:

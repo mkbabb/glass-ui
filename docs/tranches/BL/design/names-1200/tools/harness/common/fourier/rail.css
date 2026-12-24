@@ -1,0 +1,42 @@
+/* fourier-analysis f62g, the rail form: VisualizationView.vue:936-960 and EquationView.vue:841-855, :deep() written out. */
+.viz-workspace[data-form="rail"] .viz-configurator > [data-slot="configurator"] {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+}
+.viz-workspace[data-form="rail"] .viz-configurator .configurator-stage {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+}
+.viz-workspace[data-form="rail"] .viz-configurator > [data-slot="configurator"] > .configurator-aside {
+    flex: 0 0 clamp(16rem, 38%, 22rem);
+    min-height: 0;
+    border-block-start-width: 0;
+}
+/* A phone held sideways (audit 26): the stage passes half the screen. The
+   rail narrows to 18rem and the gutters to 8 px. */
+@media (orientation: landscape) and (max-height: 500px) {
+    .viz-workspace[data-form="rail"] {
+        --workspace-gutter: 0.5rem;
+    }
+    .viz-workspace[data-form="rail"] .viz-configurator > [data-slot="configurator"] > .configurator-aside {
+        flex-basis: 18rem;
+    }
+}
+
+.eq-workspace[data-form="rail"] .eq-configurator > [data-slot="configurator"] {
+    display: flex;
+    flex-direction: row;
+    min-width: 0;
+}
+.eq-workspace[data-form="rail"] .eq-configurator .configurator-stage {
+    flex: 1 1 0%;
+    min-width: 0;
+    min-height: 0;
+}
+.eq-workspace[data-form="rail"] .eq-configurator > [data-slot="configurator"] > .configurator-aside {
+    flex: 0 0 clamp(16rem, 38%, 22rem);
+    min-height: 0;
+    border-block-start-width: 0;
+}

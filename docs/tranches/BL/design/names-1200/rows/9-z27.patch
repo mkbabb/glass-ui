@@ -1,0 +1,906 @@
+diff --git a/demo/chassis/layout.css b/demo/chassis/layout.css
+index 65f8aa64d1461e2d872f7bcd28d5639c458d960e..fe9a1ea9fc16789457b327b5e1f464441bd99828 100644
+--- a/demo/chassis/layout.css
++++ b/demo/chassis/layout.css
+@@ -80,8 +80,6 @@
+     --story-stage-tall: min(56svh, 40rem);
+     /* The `fit` stage's floor: small controls at their natural size. */
+     --story-stage-fit-min: 16rem;
+-    /* The editor's stage floor at narrow widths. */
+-    --configurator-stage-min: 18.75rem;
+     /* The stage's plate: a paper wash that reads as a surface in both themes. */
+     --story-stage-plate: color-mix(in srgb, var(--card) 70%, transparent);
+ }
+diff --git a/demo/stories/motion/springs.stage.vue b/demo/stories/motion/springs.stage.vue
+index 31297a2693a3f0764be6f028a92af8acdd871781..c331440f42025fc163887bd6e09a8384dafa104a 100644
+--- a/demo/stories/motion/springs.stage.vue
++++ b/demo/stories/motion/springs.stage.vue
+@@ -92,7 +92,6 @@ defineExpose({ play });
+             class="springs-plot"
+             :strokes="[{ d: path }]"
+             :progress="t"
+-            :travel="value"
+             :clipped="clipped"
+             :drawn="drawn"
+             label="Response over time"
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 97cc762feefe0727923ec509e0ee67754a15c379..e8531dae9c85b539de25ad1b64d956e2f928adff 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -224,7 +224,6 @@
+         "BLOB_STRETCH_MAX",
+         "CORNER_AFFORDANCE",
+         "DAMPING",
+-        "DISSOLVE_DIALECTS",
+         "FRAME_MS",
+         "MOTION_WEIGHT_REST",
+         "ROUTE_CONSTANTS",
+@@ -246,7 +245,6 @@
+         "channelFraction",
+         "constellationWellMapping",
+         "cornerAffordanceOffset",
+-        "dissolveDialect",
+         "effectiveCap",
+         "foregroundClockToken",
+         "foregroundCurveToken",
+@@ -473,8 +471,6 @@
+         "MAX_DEGREE",
+         "MAX_NODES",
+         "StillConstellation",
+-        "WARP_RESPONSE",
+-        "WARP_ZETA",
+         "appendPointerWeb",
+         "buildEdges",
+         "fireBurst",
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index c9486723ecd454157336133052f8b32f4b098c86..bf6b1bc1637dfdfc13247d5b21de91619cdf248d 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -264,24 +264,9 @@ const containerClass = computed(() =>
+         // in configurator/styles.css; once that sheet is layered a utility here
+         // would beat its `@container` arm.]
+         "grid",
+-        // the single-column band sets EXPLICIT rows so the
+-        // stage row is a DEFINITE track (a `--configurator-stage-min` floor),
+-        // not a content-auto row that collapses to 0 when its child sizes off a
+-        // percentage/`h-full` height (the mobile 0×0 live-specimen collapse —
+-        // a GooBlob hero painting nothing on a phone). The aside row takes the
+-        // remainder (`minmax(0,1fr)`) and scrolls its controls internally. At
+-        // `lg`+ the two-COLUMN layout (configurator.css) owns the geometry, so
+-        // the explicit rows reset to `none` there (one auto row stretched to the
+-        // taller column) — the `grid-template-rows: none` arm rides the same
+-        // precompiled desktop rule.
+-        // Mobile rows: gallery (auto) → stage (a definite `--configurator-stage-min`
+-        // floor so a percentage/`h-full` stage child cannot collapse to 0 — the
+-        //  mobile 0×0 fix) → controls (the 1fr remainder, scrolls
+-        // internally). When no gallery renders the first `auto` row collapses to 0.
+-        // Past the fork the configurator.css rules reset the template to the
+-        // two-column geometry (per `data-gallery`).
+-        // [2026-09-22 · BK register wave 10-1 — these rows ship from the same
+-        // sheet base rule, not from a utility here.]
++        // One column: gallery, stage, controls. The controls keep a floor and
++        // the stage gives way to it; both ship from the sheet's base rule
++        // (configurator/styles.css), whose `@container` arm sets the wide layout.
+         "min-h-0",
+     ),
+ );
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 3fc278386d3c384bf3f5bede8277e7c21525c63b..a1ed05ca3400f230ad58d4d94eb6772a82c59d9a 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -18,6 +18,13 @@
+  * SFC class lists for the rules here).]
+  */
+ 
++/* A length, so a gap set to a bare `0` still works in the row it is taken from (§4). */
++@property --configurator-detached-gap {
++    syntax: "<length>";
++    inherits: true;
++    initial-value: 0px;
++}
++
+ /* The ONE section-vs-chrome inline padding anchor + the
+  * inter-section card gap. `--configurator-pad-inline` is the SINGLE inline anchor
+  * BOTH the sheet chrome (SheetHeader/footer) AND the section rows read, so the
+@@ -309,27 +316,32 @@
+      * stretches to the taller column. */
+     /* The MOBILE / base placement of the three section-level children (the gallery
+      * moved OUT of the aside to a grid sibling). Single
+-     * column, three rows: gallery → stage → aside. The base `grid-template-rows`
+-     * (`auto minmax(stage-min,auto) 1fr`) ships from ~~the SFC~~ [2026-09-22 · BK
+-     * register wave 10-1 — the base rule below]; these rules pin each
++     * column: gallery → stage → aside. These rules pin each
+      * child to its row so the source order (gallery, stage, aside) reads correctly.
+      * When no gallery renders the `auto` row collapses to 0 (an empty track). */
+     /* The base template — the ONE source the `@container (inline-size >= 64rem)` arm
+-     * below overrides. A single column; the stage row is a definite
+-     * `--configurator-stage-min` floor so an `h-full` stage child cannot collapse to 0,
+-     * and the aside takes the remainder and scrolls internally. */
++     * below overrides. THE STAGE GIVES WAY TO THE CONTROLS: in a bounded shell the
++     * controls keep three control rows or 40% of it, whichever is less, and scroll inside
++     * that. The stage takes what is left, up to its own content or 18rem, whichever is
++     * more, and the controls take the rest. The stage spans two rows for it: the first
++     * reaches 18rem whatever the stage holds, so a stage whose child is `h-full` has a
++     * height in a shell with none of its own, and the second takes content past that.
++     * Nothing else is in the grid, so a page may lay the regions out its own way. */
+     [data-slot="configurator"] {
+         grid-template-columns: minmax(0, 1fr);
+         grid-template-rows:
+             auto
+-            minmax(var(--configurator-stage-min, 18rem), auto)
+-            minmax(0, 1fr);
++            minmax(0, var(--_configurator-stage-row, 18rem))
++            minmax(0, auto)
++            minmax(min(3 * var(--control-h-md), 40%), 1fr);
+     }
+     /* `layout="detached"`: no shell plate, so the regions are separate cards and the
+      * grid gap is the page ground between them. The seam rules below still set their
+      * widths, but a detached region's own `border` utility (all sides) outranks them
+      * from the utilities layer, so each card keeps a whole edge. */
+     [data-slot="configurator"][data-layout="detached"] {
++        /* The gap between the stage's own two rows is inside the stage. */
++        --_configurator-stage-row: calc(18rem - var(--configurator-detached-gap));
+         gap: var(--configurator-detached-gap);
+     }
+     [data-slot="configurator"] > [data-gallery-dock] {
+@@ -337,11 +349,11 @@
+         grid-column: 1;
+     }
+     [data-slot="configurator"] > .configurator-stage {
+-        grid-row: 2;
++        grid-row: 2 / span 2;
+         grid-column: 1;
+     }
+     [data-slot="configurator"] > .configurator-aside {
+-        grid-row: 3;
++        grid-row: 4;
+         grid-column: 1;
+     }
+ 
+diff --git a/src/components/constellation/README.md b/src/components/constellation/README.md
+index 504e1cdb03fc74465d1ae6679ea7ac4564eeae6a..15663ca8cd42190dd553f70f476102976b23d231 100644
+--- a/src/components/constellation/README.md
++++ b/src/components/constellation/README.md
+@@ -428,14 +428,12 @@ the consumer's preset — the single legitimate preset boundary.
+ 
+ #### The numeric interaction cohort
+ 
+-The warp / well / wander mechanics read a 9-member numeric token cohort (the interaction tuning, NOT
++The well / wander mechanics read a 7-member numeric token cohort (the interaction tuning, NOT
+ legibility — these are physics constants, not color). All ship as library defaults; a consumer
+ overrides a token to retune the mechanic without touching the engine.
+ 
+ | Token | Default | Role |
+ |---|---|---|
+-| `--constellation-warp-response` | `0.55` | the warp spring's keyframes.js ANGULAR PERIOD (the ω convention — NOT a settle-duration) |
+-| `--constellation-warp-zeta` | `1.0` | critically damped — a focal mark must NOT ring |
+ | `--constellation-well-gain` | `22000` | inverse-square force scale (the held-pull gain) |
+ | `--constellation-well-reach` | `340` | base-width px — the well's reach (k-scaled at step) |
+ | `--constellation-well-ramp` | `8.0` | 1/s arm rate (≈0.12s bloom; release is the fixed brisk field-cools invariant, not consumer-tunable) |
+@@ -444,8 +442,8 @@ overrides a token to retune the mechanic without touching the engine.
+ | `--constellation-wander-idle` | `8000` | ms — min idle between auto re-targets (the wander cadence) |
+ | `--constellation-wander-jitter` | `8000` | ms — random extra idle per cadence (so the rhythm is not metronomic) |
+ 
+-Note the keyframes.js convention: `--constellation-warp-response` is an ANGULAR period (the ω the
+-spring runtime consumes), NOT a settle duration — a smaller value is a STIFFER spring.
++The warp rides a named spring, `world`: critically damped, so a focal mark does not ring. A
++field you step yourself takes another by name, `field.warpCfg = { spring: "bloom" }`.
+ 
+ **Recessive-by-default calibration.** `--constellation-alpha` ships tuned to the legible-but-RECESSIVE
+ midpoint, NOT maximum legibility — the lattice must RECEDE behind type while staying visible on both
+diff --git a/src/components/constellation/constants.ts b/src/components/constellation/constants.ts
+index 9c918f9bcfe97d7ca7ecec6f427d96dba90f6e97..0ea9201c33edf06e06419da86ff64e5ef2bd43ae 100644
+--- a/src/components/constellation/constants.ts
++++ b/src/components/constellation/constants.ts
+@@ -40,14 +40,6 @@ export const DEFAULT_PALETTE: ConstellationPalette = {
+     edgeAccentAlpha: 0.3, // the accent-incident edge multiplier
+ };
+ 
+-/**
+- * Warp spring DEFAULTS — `--constellation-warp-*` tokens override these on mount.
+- * `WARP_RESPONSE` is the keyframes.js angular PERIOD (s, NOT a settle-duration);
+- * `WARP_ZETA = 1.0` is critically damped so a focal mark never rings/overshoots.
+- */
+-export const WARP_RESPONSE = 0.55;
+-export const WARP_ZETA = 1.0;
+-
+ /**
+  * Gravity-well tuning defaults. The `--constellation-well-*` tokens
+  * override these on mount via `field.well.cfg`; these stay the fallback. SET by the
+diff --git a/src/components/constellation/constellationInteraction.ts b/src/components/constellation/constellationInteraction.ts
+index 1a229a62bbc0fe2fae9a42049d291e698206bb3e..cafc82142f648b4f12448265613db1843fe210d1 100644
+--- a/src/components/constellation/constellationInteraction.ts
++++ b/src/components/constellation/constellationInteraction.ts
+@@ -6,6 +6,7 @@
+ // per-frame `stepField`; this module imports only the field TYPES from the core
+ // (`import type` — no runtime cycle).
+ 
++import { springPreset, type SpringPresetName } from "../../composables/motion/spring/springPresets";
+ import type {
+     ConstellationField,
+     ConstellationPinnedDrift,
+@@ -16,28 +17,24 @@ import {
+     DEFAULT_WANDER_IDLE,
+     DEFAULT_WANDER_JITTER,
+     DEFAULT_WELL_CONFIG,
+-    WARP_RESPONSE,
+-    WARP_ZETA,
+     DEFAULT_PINNED_DRIFT_FRAC,
+     DEFAULT_PINNED_DRIFT_DUR,
+     DEFAULT_PINNED_DRIFT_IDLE,
+     DEFAULT_PINNED_DRIFT_JITTER,
+ } from "./constants";
+ 
+-// The CONFIG-DEFAULT constants (the warp spring + gravity-well + wander cadence
+-// defaults the `--constellation-*` tokens override) live in the feature-dir constants
+-// home and ship from THERE — this module consumes them and holds no barrel-freezing
+-// re-export (BK #19 W-SHIM-PURGE). The algorithm-LOCAL physics tuning below (the well
+-// cool/ramp rates, the dt-clamp, the settle band) stays INTERNAL — it travels with the
+-// algorithm, not the package config surface.
++// The config defaults (the gravity well's and the wander cadence's, which the
++// `--constellation-*` tokens override) live in the folder's constants and ship from there.
++// The physics tuning below (the well's cool and ramp rates, the dt clamp, the settle band)
++// stays internal: it travels with the algorithm, not the package's config surface.
+ 
+ /**
+- * Read the NUMERIC interaction-tuning tokens (the warp spring + the gravity-well
+- * gains) off a canvas's resolved custom properties once on mount,
+- * via `parseFloat`, NOT per-frame `getComputedStyle` (the hot loop stays clean).
+- * Returns `{ warp, well }` configs the field carries; every member falls back to
++ * Read the NUMERIC interaction-tuning tokens (the gravity-well gains and the wander
++ * cadence) off a canvas's resolved custom properties once on mount, via
++ * `parseFloat`, NOT per-frame `getComputedStyle` (the hot loop stays clean).
++ * Returns the `{ warp, well, wander }` configs the field carries; every member falls back to
+  * the shipped default when the token is absent (an SSR / no-token mount reads the
+- * byte-identical spring). The tokens are PLAIN numbers (`0.55`, `12000`), immune
++ * byte-identical spring). The tokens are PLAIN numbers (`340`, `12000`), immune
+  * to the `light-dark()`-into-Canvas2D leak (they never reach a `fillStyle`).
+  */
+ export function readInteractionConfig(canvas: HTMLCanvasElement): {
+@@ -45,7 +42,7 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
+     well: ConstellationWellConfig;
+     wander: { minIdle: number; jitter: number };
+ } {
+-    const warp: ConstellationWarpConfig = { response: WARP_RESPONSE, zeta: WARP_ZETA };
++    const warp: ConstellationWarpConfig = { spring: WARP_SPRING };
+     const well: ConstellationWellConfig = { ...DEFAULT_WELL_CONFIG };
+     const wander = { minIdle: DEFAULT_WANDER_IDLE, jitter: DEFAULT_WANDER_JITTER };
+     if (typeof window === "undefined") return { warp, well, wander };
+@@ -56,8 +53,6 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
+         const n = Number.parseFloat(raw);
+         return Number.isFinite(n) ? n : fallback;
+     };
+-    warp.response = readNum("--constellation-warp-response", WARP_RESPONSE);
+-    warp.zeta = readNum("--constellation-warp-zeta", WARP_ZETA);
+     well.gain = readNum("--constellation-well-gain", DEFAULT_WELL_CONFIG.gain);
+     well.reach = readNum("--constellation-well-reach", DEFAULT_WELL_CONFIG.reach);
+     well.ramp = readNum("--constellation-well-ramp", DEFAULT_WELL_CONFIG.ramp);
+@@ -82,17 +77,9 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
+ // the substrate's ONE rAF. The keyframes.js `(response, dampingFraction)` PARAM
+ // model is reused (ω₀ = 2π/response, ζ = dampingFraction) but NOT its rAF.
+ 
+-// The warp-spring DEFAULTS (`WARP_RESPONSE`/`WARP_ZETA`) live in `./constants`.
+-//
+-// `WARP_RESPONSE` is the keyframes.js `(response, dampingFraction)` model's ANGULAR
+-// PERIOD (the SwiftUI `.spring(response:)` axis), `ω₀ = 2π/response` — NOT a
+-// settle-duration. At ζ=1 the 2%-settle lands at `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`
+-// (the `(1 + ω₀t)e^(−ω₀t)` critically-damped envelope); the shipped 0.55 settles
+-// at ≈0.51s. The engine keeps the keyframes.js
+-// `ω₀ = 2π/response` convention (the shared house model — `regen-spring-tokens.mjs`,
+-// `keyframes.d.ts:860-882`) and mints NO second ω formula; the SEMANTIC honesty
+-// (period, not settle) lives in this doc + the token comment + the settle-time unit
+-// assertion, so a consumer setting the token gets the documented behaviour at ANY ζ.
++/** The warp's spring: the `world` row, critically damped, so a focal mark never rings.
++ *  The integrator reads the row as keyframes.js does (`ω₀ = 2π/response`). */
++const WARP_SPRING: SpringPresetName = "world";
+ 
+ /** dt clamp (s) — guards a tab-throttle / offscreen-park-resume gap from teleporting. */
+ const WARP_DT_CLAMP = 0.05; // ≈50ms; a clamped dt resolves the park-mid-warp teleport for free.
+@@ -138,8 +125,8 @@ export function nearestNode(
+  *
+  *   x += v·dt ;  v += (−2ζω·v − ω²·(x − target))·dt
+  *
+- * Reads `(response, ζ)` from `field.warpCfg` (the tokenised override),
+- * falling back to the shipped `WARP_RESPONSE`/`WARP_ZETA` defaults. `ω = 2π/response`
++ * Reads `(response, ζ)` off the preset `field.warpCfg.spring` names, `world` when it
++ * names none. `ω = 2π/response`
+  * is the keyframes.js `(response, dampingFraction)` convention (the SHARED house
+  * model — `ω₀` is the angular frequency, `response` its ANGULAR PERIOD, NOT a
+  * settle-duration; at ζ=1 the 2%-settle is `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`). NO
+@@ -153,10 +140,9 @@ export function warpStep(field: ConstellationField, dt: number): void {
+     if (!warp || warp.targetIdx < 0 || warp.targetIdx >= nodes.length) return;
+     if (!(dt > 0)) return;
+     const h = Math.min(dt, WARP_DT_CLAMP);
+-    // ω/ζ from the tokenised config, else the shipped defaults —
+-    // `ω = 2π/response` (the keyframes.js angular-period convention, unchanged).
+-    const response = field.warpCfg?.response ?? WARP_RESPONSE;
+-    const zeta = field.warpCfg?.zeta ?? WARP_ZETA;
++    // ω/ζ off the preset's row — `ω = 2π/response` (the keyframes.js angular-period
++    // convention).
++    const { response, dampingFraction: zeta } = springPreset(field.warpCfg?.spring ?? WARP_SPRING);
+     const omega = (2 * Math.PI) / response;
+     const target = nodes[warp.targetIdx];
+     // Per-axis critically-damped step (semi-implicit Euler — velocity first,
+diff --git a/src/components/constellation/constellationTypes.ts b/src/components/constellation/constellationTypes.ts
+index 0afc1d3c32327975be25c8b36912c6bd7503e326..e0cfd1e0e769183a301b0c2024a86f90df59cfd0 100644
+--- a/src/components/constellation/constellationTypes.ts
++++ b/src/components/constellation/constellationTypes.ts
+@@ -9,6 +9,8 @@
+ // barrel (`index.ts`) re-exports the `Constellation*` types from here; the
+ // public surface is unchanged.
+ 
++import type { SpringPresetName } from "../../composables/motion/spring/springPresets";
++
+ export interface ConstellationNode {
+     x: number;
+     y: number;
+@@ -169,24 +171,10 @@ export interface ConstellationPinnedDrift {
+     jitter: number;
+ }
+ 
+-/**
+- * The warp-spring tuning the integrator reads. Tokenised numeric (the
+- * `--constellation-warp-*` cohort) so a consumer retunes the warp WITHOUT editing
+- * src — read ONCE on mount via `parseFloat`, threaded onto the field.
+- *
+- * `response` is the keyframes.js `(response, dampingFraction)` model's ANGULAR
+- * PERIOD (the SwiftUI `.spring(response:)` axis): `ω₀ = 2π/response`. It is NOT a
+- * settle-duration — at ζ=1 the 2%-settle lands at `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`
+- * (the `(1 + ω₀t)e^(−ω₀t)` critically-damped envelope). Documented here + in the
+- * `--constellation-warp-response` token comment so the token semantics are honest
+- * at ANY ζ (the ω-reconcile; the engine keeps the keyframes.js convention,
+- * mints NO second ω formula).
+- */
++/** The spring the warp rides, by its preset name: one row of `SPRING_PRESETS`. */
+ export interface ConstellationWarpConfig {
+-    /** keyframes.js angular period (s) — `ω₀ = 2π/response`, NOT a settle-duration. */
+-    response: number;
+-    /** damping ratio ζ — 1 critically damped (a focal mark must NOT ring). */
+-    zeta: number;
++    /** `world` when absent: critically damped, so a focal mark never rings. */
++    spring: SpringPresetName;
+ }
+ 
+ /**
+diff --git a/src/components/constellation/index.ts b/src/components/constellation/index.ts
+index cf224c3adde5406c0a45d5f3495d5971a4140283..9cb7f6b67b8395bf2bcb791433a87cd354caf952 100644
+--- a/src/components/constellation/index.ts
++++ b/src/components/constellation/index.ts
+@@ -23,8 +23,6 @@ export {
+     DEFAULT_WELL_CONFIG,
+     DEFAULT_WANDER_IDLE,
+     DEFAULT_WANDER_JITTER,
+-    WARP_RESPONSE,
+-    WARP_ZETA,
+     DEFAULT_PINNED_DRIFT_FRAC,
+     DEFAULT_PINNED_DRIFT_DUR,
+     DEFAULT_PINNED_DRIFT_IDLE,
+diff --git a/src/components/easing/EasingCurve.vue b/src/components/easing/EasingCurve.vue
+index 97c0065878195dd75775fc972f2d215a25d6a0b7..5d459718a27c7b3e75728bbfdead7c7f6c94bb2a 100644
+--- a/src/components/easing/EasingCurve.vue
++++ b/src/components/easing/EasingCurve.vue
+@@ -12,9 +12,10 @@
+ // Every stroke weight is a whole CSS pixel carried by `vector-effect`, so the plot
+ // scales without the ink scaling with it — the defect that made two plots on one page
+ // 9% apart while the page invited you to compare them.
+-import type { HTMLAttributes } from "vue";
++import { computed, type HTMLAttributes } from "vue";
+ import { cn } from "../_shared/class-names";
+-import { FRAME_MAX, FRAME_MIN, SVG_FLIP, VIEW_BOX } from "./constants";
++import { FRAME_MAX, FRAME_MIN, VIEW_BOX } from "./constants";
++import { strokeY } from "./strokeY";
+ 
+ /** `ink` is the subject; `ghost` is the same plot's other reading, held back. */
+ export type EasingStrokeTone = "ink" | "ghost";
+@@ -42,10 +43,11 @@ const props = withDefaults(
+     defineProps<{
+         /** The plotted curves, drawn in order. */
+         strokes: EasingStroke[];
+-        /** Normalized travel position; the dot rides the FIRST `ink` stroke's curve. */
+-        progress?: number;
+-        /** The travelling dot's value at `progress`, in curve space (0 bottom). */
+-        travel?: number | null;
++        /**
++         * Where the marker sits, 0 to 1 along the first `ink` stroke. None when absent, and
++         * none on a path drawn with anything but absolute `M`, `L`, `H`, `V` and `C`.
++         */
++        progress?: number | null;
+         /** Marks the plot as leaving the frame — the crossed edges take the accent. */
+         clipped?: boolean;
+         /**
+@@ -60,8 +62,7 @@ const props = withDefaults(
+         class?: HTMLAttributes["class"];
+     }>(),
+     {
+-        progress: 0,
+-        travel: null,
++        progress: null,
+         clipped: false,
+         drawn: true,
+         label: "Easing curve",
+@@ -71,6 +72,14 @@ const props = withDefaults(
+ 
+ const GRID = [0.25, 0.5, 0.75];
+ 
++/** The marker, read off the drawn path itself, so it can never leave the stroke. */
++const marker = computed(() => {
++    if (props.progress === null) return null;
++    const ink = props.strokes.find((stroke) => stroke.tone !== "ghost");
++    const y = ink ? strokeY(ink.d, props.progress) : null;
++    return y === null ? null : { x: props.progress, y };
++});
++
+ /**
+  * The SUBJECT's wipe, as one class string per state.
+  *
+@@ -172,9 +181,9 @@ function wipe(tone: EasingStrokeTone | undefined): string | false {
+             <circle cx="1" cy="0" r="0.018" class="fill-muted-foreground/50" />
+ 
+             <!-- the travelling dot + its fading trail (a fade, never a cut) -->
+-            <template v-if="props.travel !== null">
+-                <line :x1="0" :y1="SVG_FLIP(0)" :x2="props.progress" :y2="SVG_FLIP(props.travel)" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke" />
+-                <circle :cx="props.progress" :cy="SVG_FLIP(props.travel)" r="0.03" fill="currentColor" data-slot="easing-curve-travel" />
++            <template v-if="marker">
++                <line x1="0" y1="1" :x2="marker.x" :y2="marker.y" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke" />
++                <circle :cx="marker.x" :cy="marker.y" r="0.03" fill="currentColor" data-slot="easing-curve-travel" />
+             </template>
+         </svg>
+ 
+diff --git a/src/components/easing/EasingPicker.vue b/src/components/easing/EasingPicker.vue
+index 1aab93ea7337e47cdb1f60f22ddbb962d3058efb..7151506ecb32d3454d7d02caca58e6d0dc195598 100644
+--- a/src/components/easing/EasingPicker.vue
++++ b/src/components/easing/EasingPicker.vue
+@@ -95,7 +95,6 @@ const {
+     steps,
+     term,
+     terms,
+-    easingFn,
+     readout: readoutLiteral,
+     reparseOk,
+     value,
+@@ -186,8 +185,8 @@ const strokes = computed<EasingStroke[]>(() =>
+           ],
+ );
+ 
+-const travel = computed<number | null>(() =>
+-    props.playback && playbackState.value !== "idle" ? easingFn.value(progress.value) : null,
++const marker = computed<number | null>(() =>
++    props.playback && playbackState.value !== "idle" ? progress.value : null,
+ );
+ 
+ // ── the handle overlay (self-contained pointer capture, no external seam) ──────
+@@ -443,8 +442,7 @@ onUnmounted(() => {
+         <div class="relative">
+             <EasingCurve
+                 :strokes="strokes"
+-                :progress="progress"
+-                :travel="travel"
++                :progress="marker"
+                 :clipped="excursion.clipped"
+                 :drawn="drawn"
+                 :label="label"
+diff --git a/src/components/easing/README.md b/src/components/easing/README.md
+index ccdc53ebec70b7c313e8487a85c8c60f14c2f641..0714906a46212ab6c2d1e099ea0bebfe2c736394 100644
+--- a/src/components/easing/README.md
++++ b/src/components/easing/README.md
+@@ -100,7 +100,9 @@ change the ink stroke reveals left to right over `--duration-slow` on
+ sweep. A DRAG is deliberately exempt: it is a continuous edit of one curve, not the
+ arrival of a new one. `<EasingCurve>` takes the sweep as the `drawn` prop and keeps no
+ state of its own; the default is `true`, so a plot that is merely shown is shown
+-finished.
++finished. `progress`, 0 to 1, puts a marker on the first ink stroke. Its height is read off
++that stroke's path, so the path keeps to absolute `M`, `L`, `H`, `V` and `C`; one with any other
++command is drawn with no marker.
+ 
+ The mechanism is a `clip-path` WIPE and not a `stroke-dashoffset` one, because every stroke here carries
+ `vector-effect: non-scaling-stroke` and Chrome does not gate the paint by
+diff --git a/src/components/easing/strokeY.ts b/src/components/easing/strokeY.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..09fc1fec254653b52c398d4fbad75332fe279420
+--- /dev/null
++++ b/src/components/easing/strokeY.ts
+@@ -0,0 +1,43 @@
++/**
++ * The height of a plotted curve at `x`, in the plot's SVG space, read off its path `d`.
++ *
++ * It reads the absolute commands a curve is plotted with (`M`, `L`, `H`, `V` and `C`); a
++ * path holding any other gives `null`, as does an `x` the path never reaches. Where a
++ * staircase rises at `x`, the answer is the tread it rises to.
++ */
++export function strokeY(d: string, x: number): number | null {
++    let px = 0;
++    let py = 0;
++    let found: number | null = null;
++    for (const [, cmd, args] of d.matchAll(/([a-zA-Z])([^a-zA-Z]*(?:e-?\d+[^a-zA-Z]*)*)/g)) {
++        const n = (args!.match(/[-+]?(?:\d+\.?\d*|\.\d+)(?:e[-+]?\d+)?/gi) ?? []).map(Number);
++        const size = { M: 2, L: 2, H: 1, V: 1, C: 6 }[cmd!];
++        if (!size || n.length === 0 || n.length % size) return null;
++        for (let i = 0; i < n.length; i += size) {
++            const nx = cmd === "V" ? px : cmd === "H" ? n[i]! : n[i + size - 2]!;
++            const ny = cmd === "H" ? py : n[i + size - 1]!;
++            // A move draws nothing, but a second pair after it is a line.
++            const draws = cmd !== "M" || i > 0;
++            if (draws && nx === px && x === px && found !== null) found = ny;
++            if (draws && nx > px && x >= px && x <= nx) {
++                let t = (x - px) / (nx - px);
++                if (cmd === "C") {
++                    let lo = 0;
++                    let hi = 1;
++                    for (let step = 0; step < 30; step++) {
++                        t = (lo + hi) / 2;
++                        if (cubic(px, n[i]!, n[i + 2]!, nx, t) < x) lo = t;
++                        else hi = t;
++                    }
++                    found = cubic(py, n[i + 1]!, n[i + 3]!, ny, t);
++                } else found = py + (ny - py) * t;
++            }
++            px = nx;
++            py = ny;
++        }
++    }
++    return found;
++}
++
++const cubic = (a: number, b: number, c: number, d: number, t: number): number =>
++    (1 - t) ** 3 * a + 3 * (1 - t) ** 2 * t * b + 3 * (1 - t) * t ** 2 * c + t ** 3 * d;
+diff --git a/src/composables/motion/core/index.ts b/src/composables/motion/core/index.ts
+index c7310ba4c05e802a90aaad4dcf64886293f1c55c..f81d16a8fa0642219c3899d15a7ff68c7560fddb 100644
+--- a/src/composables/motion/core/index.ts
++++ b/src/composables/motion/core/index.ts
+@@ -42,7 +42,7 @@ export * from "./useViewTransition";
+ // `src/styles/view-transition.css` + the `--route-*` registers.
+ export * from "../route/routeGrammar";
+ export * from "../route/useRouteTransition";
+-// The typed EXIT-DIALECT table + the vaporize's measured constants — the source the
++// The vaporize's measured constants — the source the
+ // `.glass-vaporize` recipe (`src/styles/glass/dissolve.css`) is mirrored from, and the
+ // only place the sat:dim:blur ratio and the corner-affordance geometry are written down.
+ // Pure data and pure functions: no `vue`, no `@mkbabb/keyframes.js`, no `@vueuse/core`,
+diff --git a/src/composables/motion/dissolve/dissolveGrammar.ts b/src/composables/motion/dissolve/dissolveGrammar.ts
+index 054681615b45e876b2f12b5a0647eab457bbdf90..68d7653ffa78010465401253cf87ffde8ff8d6a2 100644
+--- a/src/composables/motion/dissolve/dissolveGrammar.ts
++++ b/src/composables/motion/dissolve/dissolveGrammar.ts
+@@ -1,103 +1,9 @@
+-// THE EXIT DIALECTS — five ways a surface can leave, and the one this library builds.
++// The vaporize: the one dismissal the library builds. The backdrop filter releases in three
++// channels on three clocks while the ink drops first.
+ //
+-// EXEMPLARS-CODEX D3 (`:92`) is the adjudicated exit table: five named recipes, each with
+-// its own channel order, distinguished by WHO ENDED IT. TERMINAL-ROSTER #30 carries that
+-// table plus the mechanism of record for the fifth — `IOS27-ARCHIVE.md` §4b (`:182-210`),
+-// the Control-Centre dismissal, measured at 60fps on a background strip the panel never
+-// occupies. That mechanism is "a desynchronised three-channel release of the backdrop
+-// filter itself, with the element's own ink dropped first" — not mask erosion, not
+-// per-particle scatter, not displacement. It is the owner's vaporize.
+-//
+-// WHY A TABLE AND NOT FIVE STYLESHEETS. Four of the five dialects belong to surfaces this
+-// row does not own: the auto-expiry corner-tuck and the corner-anchored miniaturize are
+-// the toast's (#34 W-TOAST, CWT §TOAST), the flicked return-to-anchor is a gesture the
+-// sheet detent row owns (#39), and the in-place row dissolve was FOLDED INTO the vaporize
+-// by TR#30's own amendment list ("blur-leads-fade at 0.5×height/floor 0.30"). Writing all
+-// five as CSS here would author four recipes with no consumer and pre-empt three rows'
+-// rulings. So the table names them, each with the row that owns it, and this cut builds
+-// exactly the one it owns.
+-//
+-// IT MINTS NO CLOCK, on the `routeGrammar.ts` precedent. The vaporize's absolute
+-// durations are not written here or anywhere: the recipe reads `--exit-overlay-duration`
+-// (which #26's generator derives from the `panel` row's own settle) and spends it in the
+-// measured RATIO. "Ratios to preserve, not the absolutes" is the archive's own
+-// instruction, and it is what stops a dismissal outlasting the arrival it reverses.
+-
+-/** The five dialects, by the name each is known by in the codex table. */
+-export type DissolveDialect =
+-    | "auto-expiry"
+-    | "flicked"
+-    | "miniaturize"
+-    | "row-dissolve"
+-    | "vaporize";
+-
+-/**
+- * A row states what the dialect IS, who ended it, and which roster row owns the surface
+- * that speaks it. It carries no figures: a dialect that this library has not built has no
+- * constants to carry, and the one it HAS built keeps its constants in
+- * `VAPORIZE_CONSTANTS` below, where the CSS mirror reads them.
+- */
+-export interface DissolveDialectRow {
+-    readonly dialect: DissolveDialect;
+-    /** Who ended it — the selector the codex row rules by ("who ended it selects the dialect"). */
+-    readonly endedBy: "timer" | "gesture" | "system" | "user";
+-    /** Built by THIS library today, or named-and-routed. */
+-    readonly built: boolean;
+-    /** The roster row that owns the surface speaking it. */
+-    readonly owner: string;
+-    readonly comment: string;
+-}
+-
+-/** The table. Reading order is the codex row's, not a precedence. */
+-export const DISSOLVE_DIALECTS: readonly DissolveDialectRow[] = [
+-    {
+-        dialect: "auto-expiry",
+-        endedBy: "timer",
+-        built: false,
+-        owner: "#34 W-TOAST",
+-        comment:
+-            "Slide, then tuck to a miniature at CONSTANT alpha, then hold, then fade with the geometry frozen and no blur — the banner nobody dismissed. Archive §4a proves the shrink and the fade are sequential, so anything running scale and opacity on one timeline is wrong.",
+-    },
+-    {
+-        dialect: "flicked",
+-        endedBy: "gesture",
+-        built: false,
+-        owner: "#39 W-DIALOG-DETENT",
+-        comment:
+-            "Thrown off the top, re-entering from the anchor blurred, re-sharpening mid-flight and blurring out again — blur = k·|v| in both directions. A velocity-coupled profile no static recipe can produce, so it belongs to the row that owns the gesture. RECEIVED AND RULED at #39 (RT-30C, 2026-08-06), and the ruling splits the dialect: its MOTION ships — `sheet/detents/projection.ts` integrates the release velocity over the catching spring's own settle horizon, so a throw that projects short is carried back to its anchor and one that projects past the first rung resolves onto 0 and dismisses. Its INK is REFUSED here on three grounds, none of them scheduling: (1) `blur = k·|v|` puts a per-frame `filter` over the whole plate during exactly the drag-and-settle window that is this row's own falsifier — the detent is a SIZE, so the box already animates on layout, and P7's fps budget is the price that bought that geometry; spending it twice, before it has once been measured, is the second cost the row refused to pay. (2) The surface's own exit is that same spring reversed to 0; a velocity-coupled blur composed onto it is two exits on one clock — the identical ground RT-30D was refused on at this row. (3) `k` has no mechanism of record: the archive measures the vaporize's channels, not this one, and #30's own law is that a dialect with no measurement is NAMED, never authored from a guess. The row that revives it owes the measurement first.",
+-    },
+-    {
+-        dialect: "miniaturize",
+-        endedBy: "user",
+-        built: false,
+-        owner: "#34 W-TOAST",
+-        comment:
+-            "Retract, rematerialize at the corner near a quarter scale, shrink SHARP to about an eighth, then freeze the geometry and let the fade run 1.75× longer with terminal micro-blur only. RULED at codex ADJ-1 — blur is a last-third coherence loss here, never a driving channel, and no capture is owed.",
+-    },
+-    {
+-        dialect: "row-dissolve",
+-        endedBy: "user",
+-        built: true,
+-        owner: "#30 W-DISSOLVE (folded into the vaporize)",
+-        comment:
+-            "In place: the blur LEADS the fade, the centroid and width never move, and the element grows only by its own blur bleed. TR#30 folds this into the vaporize as two of its four amendments, so it ships as the vaporize's ink channel rather than as a sixth recipe.",
+-    },
+-    {
+-        dialect: "vaporize",
+-        endedBy: "system",
+-        built: true,
+-        owner: "#30 W-DISSOLVE",
+-        comment:
+-            "The backdrop filter releases in three channels on three clocks while the ink drops first — for a beat you see colour with no form. The owner's ask, and the only dialect that reaches every backdrop-bearing dismissal rather than one component's exit.",
+-    },
+-] as const;
+-
+-/** Look one dialect up by name. */
+-export function dissolveDialect(dialect: DissolveDialect): DissolveDialectRow {
+-    const row = DISSOLVE_DIALECTS.find((r) => r.dialect === dialect);
+-    if (!row) throw new Error(`Unknown dissolve dialect: ${dialect}`);
+-    return row;
+-}
++// It mints no clock: the recipe reads `--exit-overlay-duration` (derived from the `panel`
++// row's own settle) and spends it in the measured ratio, so a dismissal never outlasts the
++// arrival it reverses.
+ 
+ /**
+  * The vaporize's measured constants, carried in ONE table.
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index 24c681bb8a84d4f0f0581337680d9d3ab1b91a09..6ba73d7c388db288cc2b281c9198c237689cfbaf 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -299,18 +299,12 @@
+     --constellation-edge-floor:          0;
+     --constellation-edge-accent-alpha:   0.30;
+ 
+-    /* §interaction — the warp spring + the gravity-well tunings (NUMERIC, NOT
++    /* §interaction — the gravity-well and wander tunings (NUMERIC, NOT
+        colors — read ONCE on mount via parseFloat, never reach a Canvas2D
+        fillStyle, so immune to the light-dark()/Canvas2D leak).
+        Mode-INVARIANT, declared ONCE in :root (the .dark arm needs no numeric
+        re-declare — a per-mode value SPLIT is what proof:constellation-tokens
+-       clause (c) flags, and these tunings are identical in both modes).
+-       `--constellation-warp-response` is the keyframes.js ANGULAR PERIOD (the
+-       SwiftUI .spring(response:) axis), NOT a settle-duration — at ζ=1 the 2%
+-       settle lands at t₂ ≈ 5.83/ω₀ ≈ 0.93·response (the engine keeps the
+-       keyframes.js ω₀ = 2π/response convention, mints no second ω). */
+-    --constellation-warp-response:    0.55;   /* s — keyframes.js angular period (NOT a settle) */
+-    --constellation-warp-zeta:        1.0;    /* critically damped — a focal mark must NOT ring */
++       clause (c) flags, and these tunings are identical in both modes). */
+     --constellation-well-gain:        19000;  /* inverse-square force scale (the held-pull gain). Lifted 14000→19000: the GPU substrate's high-refresh frame loop ramps the held strength to only ~0.70 within the egg-live π perturb window, so the weaker effective force (fought by the |v|→speed ease-back) fell under the gate's ≥20% perturb floor — a stronger pull restores the heat. Held-physics only; rest is byte-untouched. Mirrors DEFAULT_WELL_CONFIG.gain. */
+     --constellation-well-reach:       340;    /* base-width px — the well's reach (k-scaled at step) */
+     --constellation-well-ramp:        8.0;    /* 1/s — the ARM rate. Doubled 4→8 so the strength reaches near-full power within the gate's 40-frame perturb window at the GPU substrate's high refresh (~0.12s bloom); release is the fixed brisk WELL_RELEASE_RAMP — the field-cools invariant, not consumer-tunable. Mirrors DEFAULT_WELL_CONFIG.ramp. */
+diff --git a/src/styles/tokens/sizing-config.css b/src/styles/tokens/sizing-config.css
+index f43842a2ed836ffcb6f10d2060d3ac6a143237c8..aa6860cec967f8f10ed42213ff5e51f996441aaa 100644
+--- a/src/styles/tokens/sizing-config.css
++++ b/src/styles/tokens/sizing-config.css
+@@ -40,14 +40,6 @@
+     --configurator-section-size: var(--type-heading);    /* 25.9px — φ section rung (F10 widen) */
+     --configurator-section-weight: 600;                   /* the heading weight */
+ 
+-    /* The SINGLE-COLUMN stage-row FLOOR. Below `lg` the
+-       Configurator stacks stage-over-aside; a percentage stage height against
+-       an INDEFINITE auto-row resolves to 0 (the GooBlob hero painted 0×0 on a
+-       phone). The single-column band's `grid-template-rows` floors the stage
+-       row at this DEFINITE `minmax(…)` minimum so the percentage resolves;
+-       the aside row takes the remainder and scrolls internally. */
+-    --configurator-stage-min: 18rem;                      /* 288px — the mobile live-specimen stage floor */
+-
+     /* 2. Preset-row PRIMARY-AFFORDANCE lift. The preset picker is the primary
+           interaction (C6-10); D6-3's defect is the preset row being spatially
+           CRAMPED. This token's binding SEMANTIC is the preset row's SPATIAL
+diff --git a/tests/components/custom/constellation/constellationField.test.ts b/tests/components/custom/constellation/constellationField.test.ts
+index a61189840428e8f589675e1a1049debe37e05134..885afe1b062af566b14051b94eeeead613e99818 100644
+--- a/tests/components/custom/constellation/constellationField.test.ts
++++ b/tests/components/custom/constellation/constellationField.test.ts
+@@ -29,10 +29,12 @@ import {
+ import { stepWell } from "@glass/components/constellation/constellationWell";
+ import {
+     DEFAULT_WELL_CONFIG,
+-    WARP_RESPONSE,
+-    WARP_ZETA,
+ } from "@glass/components/constellation/constants";
+ import { DEFAULT_PALETTE } from "@glass/components/constellation/constants";
++import {
++    springPreset,
++    type SpringPresetName,
++} from "@glass/composables/motion/spring/springPresets";
+ 
+ /** A complete `ConstellationField` (focalIndex + warp) */
+ function makeField(
+@@ -443,19 +445,18 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
+ 
+     /**
+      * Integrate the warp spring from a known start over a step target and return
+-     * the per-frame |x−target| gap. `response`/`zeta` ride field.warpCfg (the
+-     * tokenised override seam). Still nodes so the target does not drift.
++     * the per-frame |x−target| gap. `spring` rides field.warpCfg, and with none the
++     * warp takes its default. Still nodes so the target does not drift.
+      */
+     function warpGapTrace(
+-        response: number,
+-        zeta: number,
++        spring: SpringPresetName | undefined,
+         frames: number,
+     ): { gap: number[]; startGap: number } {
+         const field = makeField([
+             { x: 0, y: 0, vx: 0, vy: 0, r: 2, dim: false },
+             { x: 600, y: 0, vx: 0, vy: 0, r: 2, dim: false },
+         ]);
+-        field.warpCfg = { response, zeta };
++        if (spring) field.warpCfg = { spring };
+         field.warp.x = 0; // start at node 0
+         field.warp.y = 0;
+         setWarpTarget(field, 1); // chase node 1 at (600, 0)
+@@ -477,9 +478,10 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
+         // frame of discretization lag — so assert the integrated gap crosses below 2%
+         // of the initial gap WITHIN ±2 frames of the model frame, and that the
+         // discrete/model ratio is ≈ 1.0 (NOT "looks springy", NOT off by a factor).
+-        const response = 0.55;
+-        const f = settleFrames(response); // ≈ 31
+-        const { gap, startGap } = warpGapTrace(response, 1.0, f + 12);
++        const { response, dampingFraction } = springPreset("world");
++        expect(dampingFraction).toBe(1);
++        const f = settleFrames(response); // ≈ 27
++        const { gap, startGap } = warpGapTrace(undefined, f + 12);
+         const thresh = startGap * 0.02;
+         const firstUnder = gap.findIndex((g) => g <= thresh);
+         expect(firstUnder).toBeGreaterThan(0);
+@@ -497,38 +499,13 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
+         expect(gap[early]!).toBeGreaterThan(thresh);
+     });
+ 
+-    it("warp-settle-SCALES-with-response — halving response ≈ halves the settle frame (the token semantics)", () => {
+-        // The proof the token is the ANGULAR PERIOD: a SHORTER response settles
+-        // PROPORTIONALLY sooner (not "stays ~0.55"). Settle = first frame the gap
+-        // drops below 2%, measured at two response values.
+-        const firstUnder = (response: number) => {
+-            const { gap, startGap } = warpGapTrace(response, 1.0, 120);
+-            const thresh = startGap * 0.02;
+-            return gap.findIndex((g) => g <= thresh);
+-        };
+-        const settle55 = firstUnder(0.55);
+-        const settle30 = firstUnder(0.3);
+-        expect(settle55).toBeGreaterThan(0);
+-        expect(settle30).toBeGreaterThan(0);
+-        // 0.30/0.55 ≈ 0.545 — the settle frame scales with response (±20% tolerance
+-        // for the discrete-step rounding). A response-independent settle would FAIL.
+-        const ratio = settle30 / settle55;
+-        expect(
+-            ratio,
+-            `the settle frame did not scale with response: response 0.55 → ${settle55}f, 0.30 → ${settle30}f (ratio ${ratio.toFixed(2)}, expected ≈ 0.545) — `,
+-        ).toBeGreaterThan(0.4);
+-        expect(ratio).toBeLessThan(0.72);
+-    });
+-
+-    it("interaction-config-overrides-spring — a response:0.30 field settles FASTER than the 0.55 default", () => {
+-        const fast = warpGapTrace(0.3, 1.0, 60).gap;
+-        const slow = warpGapTrace(WARP_RESPONSE, WARP_ZETA, 60).gap;
+-        // at the SAME frame, the faster (shorter-period) spring is closer to target.
+-        const at = 18;
+-        expect(
+-            fast[at]! < slow[at]!,
+-            `the tokenised override did not reach the integrator: at frame ${at} response-0.30 gap ${fast[at]!.toFixed(1)}px should be < response-0.55 gap ${slow[at]!.toFixed(1)}px`,
+-        ).toBe(true);
++    it("a named spring reaches the integrator: `dock` closes sooner than the default", () => {
++        const fast = warpGapTrace("dock", 60).gap;
++        const slow = warpGapTrace(undefined, 60).gap;
++        expect(springPreset("dock").response).toBeLessThan(springPreset("world").response);
++        expect(fast[8]!).toBeLessThan(slow[8]!);
++        // and the default IS `world`, frame for frame
++        expect(warpGapTrace("world", 60).gap).toEqual(slow);
+     });
+ 
+     // ── gravity-well ────────────────────────────────────────────────────────────
+diff --git a/tests/components/easing.contract.test.ts b/tests/components/easing.contract.test.ts
+index 8cc22dc168df7dae74f5aff80d5aa65fcd4ed256..d71352bf11e71d09613c35424e8bd750f0129d92 100644
+--- a/tests/components/easing.contract.test.ts
++++ b/tests/components/easing.contract.test.ts
+@@ -13,7 +13,7 @@ import {
+     STEP_COUNT_MAX,
+     VIEW_BOX,
+ } from "@glass/components/easing/constants";
+-import type { EasingPickerValue } from "@glass/components/easing/usePicker";
++import { useEasingPicker, type EasingPickerValue } from "@glass/components/easing/usePicker";
+ import { bezierPresets } from "@mkbabb/value.js/easing";
+ 
+ const EASING_DIR = resolve(__dirname, "../../src/components/easing");
+@@ -615,6 +615,35 @@ describe("G-E6 SPLIT — the display unit is addressable and the vacuous registe
+         wrapper.unmount();
+     });
+ 
++    it("sits the marker on the stroke it is given, at `progress`, and draws none without one", async () => {
++        const picker = useEasingPicker();
++        const wrapper = mount(EasingCurve, {
++            props: { strokes: [{ d: picker.bezierPathD.value, tone: "ink" }] },
++        });
++        const dot = () => wrapper.find('[data-slot="easing-curve-travel"]');
++        expect(dot().exists()).toBe(false);
++        for (const x of [0, 0.2, 0.5, 0.8, 1]) {
++            await wrapper.setProps({ progress: x });
++            expect(Number(dot().attributes("cx"))).toBe(x);
++            // The path is written to a few decimals; the reading is as close as the ink.
++            expect(Number(dot().attributes("cy"))).toBeCloseTo(1 - picker.easingFn.value(x), 2);
++        }
++        // A staircase: each tread, then the riser it lands on.
++        picker.mode.value = "steps";
++        for (const term of picker.terms) {
++            picker.term.value = term;
++            await wrapper.setProps({ strokes: [{ d: picker.stepPathD.value, tone: "ink" }] });
++            for (const x of [0.1, 0.25, 0.6, 1]) {
++                await wrapper.setProps({ progress: x });
++                expect(Number(dot().attributes("cy")), `${term} at ${x}`).toBeCloseTo(
++                    1 - picker.easingFn.value(x),
++                    2,
++                );
++            }
++        }
++        wrapper.unmount();
++    });
++
+     it("leaves no configurator on disk, in the barrel, or in any importer", () => {
+         expect(existsSync(resolve(EASING_DIR, "EasingConfigurator.vue"))).toBe(false);
+         expect(existsSync(resolve(EASING_DIR, "composables"))).toBe(false);
+diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
+index 90afd0f7778c29f7ee20acf2e6a5ef7422609c89..f77f60d98394e9576da72ef13b8d7a11ebc2cb0c 100644
+--- a/tests/styles/dissolve.test.ts
++++ b/tests/styles/dissolve.test.ts
+@@ -34,12 +34,10 @@ import { describe, expect, it } from "vitest";
+ import { FRAME_MS } from "../../src/composables/motion/core/constants";
+ import {
+     CORNER_AFFORDANCE,
+-    DISSOLVE_DIALECTS,
+     VAPORIZE_CONSTANTS,
+     backdropOutlivesPanel,
+     channelFraction,
+     cornerAffordanceOffset,
+-    dissolveDialect,
+     inkBlurFraction,
+ } from "../../src/composables/motion/dissolve/dissolveGrammar";
+ 
+@@ -637,20 +635,7 @@ describe("the census — who releases a backdrop, and how many of them there are
+     });
+ });
+ 
+-describe("the dialect table — five exits, one built here", () => {
+-    it("names an owner for every dialect this row does not build", () => {
+-        expect(DISSOLVE_DIALECTS).toHaveLength(5);
+-        for (const row of DISSOLVE_DIALECTS) {
+-            expect(row.owner, row.dialect).toMatch(/#\d+/);
+-            expect(row.comment.length).toBeGreaterThan(0);
+-        }
+-        const built = DISSOLVE_DIALECTS.filter((row) => row.built).map((row) => row.dialect);
+-        // The row dissolve is not a sixth recipe: TR#30 folds it into the vaporize as two
+-        // of the four amendments, so both rows point at the same built mechanism.
+-        expect(built.sort()).toEqual(["row-dissolve", "vaporize"]);
+-        expect(dissolveDialect("vaporize").owner).toBe("#30 W-DISSOLVE");
+-    });
+-
++describe("the measured ratio", () => {
+     it("keeps the measured ratio in ONE place — the table, and nowhere in src/", () => {
+         // The census that matters: the measurement lives in the table, and the cascade
+         // SPENDS it as the stop each channel lands on (checked against `channelFraction`

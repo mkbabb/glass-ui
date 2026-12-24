@@ -1,0 +1,105 @@
+Thu Dec 24 06:17:27 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+PASS demo-ring/display/buttons/light/390 {"n":19,"min":10.72,"bad":[]}
+PASS demo-ring/forms/inputs/light/390 {"n":3,"min":12.5,"bad":[]}
+PASS demo-ring/navigation/tabs/light/390 {"n":6,"min":12.37,"bad":[]}
+PASS demo-ring/data/metric/light/390 {"n":6,"min":12.41,"bad":[]}
+PASS demo-ring/display/buttons/dark/390 {"n":19,"min":6.16,"bad":[]}
+PASS demo-ring/forms/inputs/dark/390 {"n":3,"min":7.8,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/390 {"n":6,"min":7.53,"bad":[]}
+PASS demo-ring/data/metric/dark/390 {"n":6,"min":7.77,"bad":[]}
+8/8 cure chromium
+exit 0 chromium cure ^demo-ring.*/390$
+Thu Dec 24 06:19:23 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+PASS demo-ring/display/buttons/light/390 {"n":19,"min":10.74,"bad":[]}
+PASS demo-ring/forms/inputs/light/390 {"n":3,"min":12.47,"bad":[]}
+PASS demo-ring/navigation/tabs/light/390 {"n":6,"min":12.47,"bad":[]}
+FAIL demo-ring/data/metric/light/390 {"n":6,"min":1,"bad":[["BUTTON.disclosure-trigger story-code-trigger fo",1],["BUTTON.disclosure-trigger story-code-trigger fo",1]]}
+PASS demo-ring/display/buttons/dark/390 {"n":19,"min":6.01,"bad":[]}
+PASS demo-ring/forms/inputs/dark/390 {"n":3,"min":7.41,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/390 {"n":6,"min":7.56,"bad":[]}
+FAIL demo-ring/data/metric/dark/390 {"n":6,"min":1,"bad":[["BUTTON.disclosure-trigger story-code-trigger fo",1],["BUTTON.disclosure-trigger story-code-trigger fo",1.01]]}
+6/8 cure webkit
+exit 0 webkit cure ^demo-ring.*/390$
+Thu Dec 24 06:32:05 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+PASS demo-ring/display/buttons/light/1440 {"n":11,"min":10.76,"bad":[]}
+PASS demo-ring/forms/inputs/light/1440 {"n":2,"min":10.41,"bad":[]}
+PASS demo-ring/navigation/tabs/light/1440 {"n":3,"min":10.41,"bad":[]}
+PASS demo-ring/data/metric/light/1440 {"n":3,"min":10.41,"bad":[]}
+PASS demo-ring/display/buttons/dark/1440 {"n":11,"min":6.17,"bad":[]}
+PASS demo-ring/forms/inputs/dark/1440 {"n":2,"min":7.86,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/1440 {"n":3,"min":7.77,"bad":[]}
+PASS demo-ring/data/metric/dark/1440 {"n":3,"min":7.77,"bad":[]}
+8/8 cure chromium
+exit 0 chromium cure ^demo-ring.*/1440$
+Thu Dec 24 06:33:56 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+PASS demo-ring/display/buttons/light/1440 {"n":15,"min":10.65,"bad":[]}
+PASS demo-ring/forms/inputs/light/1440 {"n":3,"min":10.48,"bad":[]}
+PASS demo-ring/navigation/tabs/light/1440 {"n":3,"min":10.41,"bad":[]}
+PASS demo-ring/data/metric/light/1440 {"n":3,"min":10.41,"bad":[]}
+PASS demo-ring/display/buttons/dark/1440 {"n":15,"min":6.12,"bad":[]}
+PASS demo-ring/forms/inputs/dark/1440 {"n":3,"min":7.7,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/1440 {"n":3,"min":7.68,"bad":[]}
+PASS demo-ring/data/metric/dark/1440 {"n":3,"min":7.68,"bad":[]}
+8/8 cure webkit
+exit 0 webkit cure ^demo-ring.*/1440$
+Thu Dec 24 06:40:19 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+PASS ring/light/390/fine {"n":56,"low":{"page":13.73,"card":13.23,"muted":12.92,"secondary":11.64,"popover":13.23,"resting":10.5,"floating":9.75,"overlay":8.96},"bad":[]}
+PASS ring/light/390/coarse {"n":56,"low":{"page":13.6,"card":13.11,"muted":12.8,"secondary":11.53,"popover":13.11,"resting":10.39,"floating":9.65,"overlay":8.93},"bad":[]}
+PASS ring/light/1440/fine {"n":56,"low":{"page":13.6,"card":13.11,"muted":12.8,"secondary":11.53,"popover":13.11,"resting":10.39,"floating":9.65,"overlay":8.93},"bad":[]}
+PASS ring/light/1440/coarse {"n":56,"low":{"page":13.6,"card":13.11,"muted":12.8,"secondary":11.53,"popover":13.11,"resting":10.39,"floating":9.65,"overlay":8.93},"bad":[]}
+PASS ring/dark/390/fine {"n":56,"low":{"page":8.76,"card":5.83,"muted":7.19,"secondary":6.08,"popover":5.83,"resting":8.6,"floating":8.59,"overlay":8.56},"bad":[]}
+PASS ring/dark/390/coarse {"n":56,"low":{"page":8.76,"card":5.83,"muted":7.19,"secondary":6.08,"popover":5.83,"resting":8.6,"floating":8.59,"overlay":8.56},"bad":[]}
+PASS ring/dark/1440/fine {"n":56,"low":{"page":8.76,"card":5.83,"muted":7.19,"secondary":6.08,"popover":5.83,"resting":8.6,"floating":8.59,"overlay":8.56},"bad":[]}
+PASS ring/dark/1440/coarse {"n":56,"low":{"page":8.76,"card":5.83,"muted":7.19,"secondary":6.08,"popover":5.83,"resting":8.6,"floating":8.59,"overlay":8.56},"bad":[]}
+8/8 base webkit
+exit 0 webkit base ^ring/
+Thu Dec 24 06:58:57 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+PASS demo-ring/display/buttons/light/390 {"n":18,"min":10.75,"bad":[]}
+PASS demo-ring/forms/inputs/light/390 {"n":2,"min":12.47,"bad":[]}
+PASS demo-ring/navigation/tabs/light/390 {"n":4,"min":12.47,"bad":[]}
+PASS demo-ring/data/metric/light/390 {"n":4,"min":12.38,"bad":[]}
+PASS demo-ring/display/buttons/light/1440 {"n":14,"min":10.65,"bad":[]}
+PASS demo-ring/forms/inputs/light/1440 {"n":2,"min":12.51,"bad":[]}
+PASS demo-ring/navigation/tabs/light/1440 {"n":2,"min":12.5,"bad":[]}
+PASS demo-ring/data/metric/light/1440 {"n":2,"min":12.49,"bad":[]}
+PASS demo-ring/display/buttons/dark/390 {"n":18,"min":5.98,"bad":[]}
+PASS demo-ring/forms/inputs/dark/390 {"n":2,"min":7.41,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/390 {"n":4,"min":7.49,"bad":[]}
+PASS demo-ring/data/metric/dark/390 {"n":4,"min":7.47,"bad":[]}
+PASS demo-ring/display/buttons/dark/1440 {"n":14,"min":6.16,"bad":[]}
+PASS demo-ring/forms/inputs/dark/1440 {"n":2,"min":7.76,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/1440 {"n":2,"min":7.71,"bad":[]}
+PASS demo-ring/data/metric/dark/1440 {"n":2,"min":7.68,"bad":[]}
+16/16 base webkit
+exit 0 webkit base ^demo-ring
+Thu Dec 24 07:19:54 EST 2026
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+PASS demo-ring/display/buttons/light/390 {"n":18,"min":10.72,"bad":[]}
+PASS demo-ring/forms/inputs/light/390 {"n":2,"min":12.5,"bad":[]}
+PASS demo-ring/navigation/tabs/light/390 {"n":4,"min":12.37,"bad":[]}
+PASS demo-ring/data/metric/light/390 {"n":4,"min":12.5,"bad":[]}
+PASS demo-ring/display/buttons/light/1440 {"n":10,"min":10.76,"bad":[]}
+PASS demo-ring/forms/inputs/light/1440 {"n":1,"min":12.51,"bad":[]}
+PASS demo-ring/navigation/tabs/light/1440 {"n":2,"min":12.5,"bad":[]}
+PASS demo-ring/data/metric/light/1440 {"n":2,"min":12.5,"bad":[]}
+PASS demo-ring/display/buttons/dark/390 {"n":18,"min":6.16,"bad":[]}
+PASS demo-ring/forms/inputs/dark/390 {"n":2,"min":7.8,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/390 {"n":4,"min":7.53,"bad":[]}
+PASS demo-ring/data/metric/dark/390 {"n":4,"min":7.83,"bad":[]}
+PASS demo-ring/display/buttons/dark/1440 {"n":10,"min":6.17,"bad":[]}
+PASS demo-ring/forms/inputs/dark/1440 {"n":1,"min":7.86,"bad":[]}
+PASS demo-ring/navigation/tabs/dark/1440 {"n":2,"min":7.77,"bad":[]}
+PASS demo-ring/data/metric/dark/1440 {"n":2,"min":7.77,"bad":[]}
+16/16 base chromium
+exit 0 chromium base ^demo-ring
+ALLDONE

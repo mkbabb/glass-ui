@@ -1,0 +1,37 @@
+.metric-stack {
+    container: metric-stack / inline-size;
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, auto);
+    inline-size: 100%;
+    gap: 0.75rem 1.25rem;
+}
+
+.metric-stack[data-density="compact"] {
+    gap: 0.5rem 1rem;
+}
+
+.metric-row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    padding-block: 0.25rem;
+}
+
+.metric-row > .metric[data-posture="row"] {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+}
+
+@container metric-stack (max-width: 24rem) {
+    .metric-row,
+    .metric-row > .metric[data-posture="row"] {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 0.25rem;
+    }
+
+    .metric[data-posture="row"] > .metric__reading {
+        justify-self: start;
+    }
+}

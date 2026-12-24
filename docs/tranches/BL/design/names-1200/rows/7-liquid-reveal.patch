@@ -1,0 +1,255 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 456a0def082a4e49c7eb9a01f1821a058c459275..ab5756fbf2093997c1c9e032bdf6cded868d4818 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -122,7 +122,7 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
+ | 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
+ | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
+ | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
+-| 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useLiquidReveal` source-rect FLIP path — a real curve, not a line |
++| 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useElementMorph` source-rect FLIP path — a real curve, not a line |
+ | 9   | **Timing**                   | tap < 250ms; transition 400–600ms; modal 500–800ms                                         | `--duration-fast` / `-base` / `-slow` (§Duration)                                                                              |
+ | 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2), capped at the panel spring                                        |
+ | 11  | **Solid drawing**            | glass depth conveys z; the cartoon layered-offset shadow gives a 2.5-D pop                 | the §L1 seven-tier ladder + `--z-*`; the §Shadows Cartoon register                                                             |
+diff --git a/docs/design/affordance-map.md b/docs/design/affordance-map.md
+index 4588b594a33c72840444c7e8ea6e926c997149df..0dc34e9e42e690573c5d1c9475c847c0aeb1676e 100644
+--- a/docs/design/affordance-map.md
++++ b/docs/design/affordance-map.md
+@@ -59,7 +59,7 @@ PRM behavior.
+ 
+ **The sixth register is OUT of this set by design (the reveal-surface bloom).** The
+ top-layer reveal surfaces (Tooltip/Popover/Dialog/Drawer/HoverCard/menu content) carry
+-the `.glass-reveal` SURFACE-BLOOM (`glass/reveal.css` + `useLiquidReveal`) — a SURFACE
++the `.glass-reveal` SURFACE-BLOOM (`glass/reveal.css`) — a SURFACE
+ that APPEARS, not an ELEMENT a pointer touches. It is recorded in the map (the
+ reveal-surface row) so the gate does not red a Dialog for "no hover-lift," but it is NOT
+ one of the five pointer affordances; it carries the bloom + focus-trap as its own floor.
+@@ -95,7 +95,7 @@ the SFC template + the CVA `index.ts`).
+ | **AccordionTrigger** (clickable header) | ui/accordion | ✓ `transition-control` hover | — | ✓ `.tap-squish` `:active` | — | ✓ `.focus-ring` | `AccordionTrigger.vue` (`tap-squish focus-ring transition-control`); the content REVEAL is the surface-bloom |
+ | **CollapsibleTrigger** (clickable header) | ui/collapsible | ✓ `transition-control` hover | — | ✓ `.tap-squish` `:active` | — | ✓ `.focus-ring` | `CollapsibleTrigger.vue` (`tap-squish focus-ring transition-control`); the content REVEAL is the surface-bloom (the AccordionTrigger twin) |
+ | **composed-Button host** (CarouselNext/Previous, DataTable sort+pagination, MultiSelect chips, NumberField steppers) | ui/carousel, ui/data-table, ui/multi-select, ui/number-field | ✓ (inherits Button `scale-hover`) | ✓ (Button glass gleam) | ✓ (inherits Button `useSpringPress`+`tap-squish`) | — | ✓ (inherits Button `.focus-ring`) | the operable child composes `<Button>` (`from '../button'`) → it IS a Button, inheriting the full Button floor (the routing fence — no second affordance engine) |
+-| **Tooltip / Popover / HoverCard / Dialog / Drawer / Sheet content** (top-layer reveals) | ui/tooltip, ui/popover, ui/hover-card, ui/dialog, ui/drawer, ui/sheet | — (a surface BLOOMS, it does not hover-lift) | — | — | (Drawer: ✓ snap-drag) | ✓ (the trigger carries focus; the surface traps it) | `glass/reveal.css`·`useLiquidReveal.ts` — the SIXTH-register SURFACE-BLOOM (recorded, off the five-pointer-affordance set) |
++| **Tooltip / Popover / HoverCard / Dialog / Drawer / Sheet content** (top-layer reveals) | ui/tooltip, ui/popover, ui/hover-card, ui/dialog, ui/drawer, ui/sheet | — (a surface BLOOMS, it does not hover-lift) | — | — | (Drawer: ✓ snap-drag) | ✓ (the trigger carries focus; the surface traps it) | `glass/reveal.css` — the SIXTH-register SURFACE-BLOOM (recorded, off the five-pointer-affordance set) |
+ 
+ A `—` cell is recorded-not-befitting (the proportion fence — the gate does NOT demand
+ every affordance on every element, it demands the MAPPED floor). The reveal-surface row
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 26344ea8aebe0facd5ab715d69b8a4fff9657be7..02ffc8365b75f73e8d7884482896106d968566b2 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -214,7 +214,6 @@
+         "useDragMorph",
+         "useElementMorph",
+         "useLiquidPress",
+-        "useLiquidReveal",
+         "useSpring",
+         "useSpringMount"
+     ],
+diff --git a/src/composables/motion/index.ts b/src/composables/motion/index.ts
+index 363f9d06cb55dfda582c1180fcb52e959a03cd3d..4bae74a4d467836238fc1e68beda73513c9117ec 100644
+--- a/src/composables/motion/index.ts
++++ b/src/composables/motion/index.ts
+@@ -39,16 +39,9 @@ export * from "./morph/useElementMorph";
+ // `asElement` ships from its OWN home — never a re-export shim held on a
+ // neighbouring module to freeze a barrel path (BK #19 W-SHIM-PURGE).
+ export { asElement } from "./core/asElement";
+-// iOS-style bloom-from-source-rect open primitive. A thin wrapper over
+-// `useElementMorph`: an explicit source→surface FLIP
+-// blooming FROM the trigger (scale+fade+filter-blur-settle), compositor-only + PRM-snap.
+-// The CSS `.glass-reveal` recipe is the zero-JS floor the ≥8 overlays compose; this leaf
+-// is the source-rect REFINEMENT (the dialog-from-button, the dock-from-pill).
+-export * from "./reveal/useLiquidReveal";
+ // External-CTA-to-dock morph. Composes the same
+-// kf `ElementMorph` + `springTimingFunction` substrate useLiquidReveal activates,
+-// driven FORWARD (the reveal's inverse): an EXTERNAL CTA flies + reshapes from its
+-// own rect ONTO a dock control's rect, fades + congests into the glass, then hands
++// kf `ElementMorph` + `springTimingFunction` substrate `useElementMorph` runs: an EXTERNAL CTA
++// flies + reshapes from its own rect ONTO a dock control's rect, fades + congests into the glass, then hands
+ // off beside the dock morph family without changing `useDockMorph` or `DOCK_SPRING`.
+ // Keyframes-bearing → `/motion` ONLY, never the root barrel (the SCC-trap
+ // discipline). Compositor-only + PRM-seats.
+diff --git a/src/composables/motion/morph/useDockCtaReceive.ts b/src/composables/motion/morph/useDockCtaReceive.ts
+index 7f4955359b52049fc17c03670c94ef307e9adb7b..7618aef78298f8b12e87f8495408a08b61d296e8 100644
+--- a/src/composables/motion/morph/useDockCtaReceive.ts
++++ b/src/composables/motion/morph/useDockCtaReceive.ts
+@@ -3,8 +3,8 @@
+ // An EXTERNAL CTA — a button/control OUTSIDE the dock — MORPHS INTO a dock control: it
+ // flies + reshapes from its own rect onto the target dock control's rect (a continuous
+ // compositor-flat morph), is absorbed (fades + congests into the glass), and the dock
+-// control takes over. Where `useLiquidReveal` blooms a surface FROM a trigger onto its OWN
+-// settled rect (the open), this morphs the CTA FROM its own rect TO a FOREIGN target: the
++// control takes over. Where a surface that opens blooms FROM a trigger onto its OWN
++// settled rect, this morphs the CTA FROM its own rect TO a FOREIGN target: the
+ // reveal's inverse. CTA-rect → fly+reshape → land-on-dock-control → hand-off.
+ //
+ // This is a thin wrapper over `useElementMorph` (the one compositor
+diff --git a/src/composables/motion/morph/useElementMorph.ts b/src/composables/motion/morph/useElementMorph.ts
+index 450b10d2473a328ff40b1295da51e3bfe387ac2c..012e7b33b80290cb3a267c4475a9565ae5fbe731 100644
+--- a/src/composables/motion/morph/useElementMorph.ts
++++ b/src/composables/motion/morph/useElementMorph.ts
+@@ -18,7 +18,7 @@ import { springPreset, type SpringPresetName } from "../spring/springPresets";
+ /** A measured endpoint, or the morphed surface's own settled box. */
+ export type MorphEndpoint = Ref<HTMLElement | ComponentPublicInstance | null> | "self";
+ /** The registers the FLIP runner drives: coordinated travel (the default), the fired
+- *  deploy, and the room-sized bloom its `useLiquidReveal` leaf defaults to. */
++ *  deploy, and the room-sized bloom of a surface that opens from its trigger. */
+ export type ElementMorphPreset = Extract<SpringPresetName, "dock" | "panel" | "bloom">;
+ 
+ export interface MorphChannels {
+diff --git a/src/composables/motion/reveal/useLiquidReveal.ts b/src/composables/motion/reveal/useLiquidReveal.ts
+deleted file mode 100644
+index 946ec6abe559b1937ea316e708b690ce34e99d7a..0000000000000000000000000000000000000000
+--- a/src/composables/motion/reveal/useLiquidReveal.ts
++++ /dev/null
+@@ -1,82 +0,0 @@
+-// useLiquidReveal — the iOS-style bloom-from-source-rect open.
+-//
+-// A top-layer surface (a dialog from its button, the dock from its collapsed pill)
+-// MATERIALIZES as glass coalescing — it SCALES + FADES + DECONGESTS (a filter blur(4px)→0
+-// "light-bending modulation") FROM its trigger's rect onto its own settled rect, on a
+-// `bloom` spring — big, patient, dead-landing. It blooms FROM the source; it
+-// never flies in on a flat fixed-bezier zoom-95.
+-//
+-// This is a thin wrapper over `useElementMorph` (the one compositor
+-// FLIP runner). It owns NO rAF loop, NO geometry fallback, NO spring sample — it declares
+-// the trigger as source and the surface as destination, with
+-// the opacity + blur channels, and the runner drives it. The reveal is the surface arriving
+-// at its OWN settled rect FROM the trigger; the CSS `.glass-reveal` recipe is the zero-JS
+-// everywhere floor, this leaf is the source-rect REFINEMENT (the dialog-from-button, the
+-// dock-from-pill). Keyframes-bearing (via the runner) → `/motion` ONLY, never the root
+-// barrel (the SCC-trap discipline).
+-
+-import { type ComponentPublicInstance, type Ref } from "vue";
+-import { asElement } from "../core/asElement";
+-import { useElementMorph, type ElementMorphPreset } from "../morph/useElementMorph";
+-
+-/** The reveal spring register — `bloom` (the room-sized growth, the default: a surface
+- *  expanding to fill a sheet or a screen IS this row's one job) or `panel` (the emphatic
+- *  fired deploy, the one row that rebounds). */
+-export type LiquidRevealPreset = Extract<ElementMorphPreset, "bloom" | "panel">;
+-
+-export interface UseLiquidRevealOptions {
+-    /**
+-     * The trigger element the surface blooms FROM — the source rect (the button, the
+-     * collapsed dock pill). A templateRef to the trigger ELEMENT or to a COMPONENT (e.g.
+-     * `<Button>`), whose root element is resolved via `.$el` (the binding-verification
+-     * cure). When null at reveal time, the explicit-endpoint episode completes
+-     * immediately; no invented geometry substitutes for a missing trigger.
+-     */
+-    trigger?: Ref<HTMLElement | ComponentPublicInstance | null>;
+-    /** The spring register (default `bloom`). */
+-    preset?: LiquidRevealPreset;
+-    /** The starting filter-blur radius in px (the decongest start). Default 4. */
+-    blur?: number;
+-    /** Honor `prefers-reduced-motion: reduce` (snap to settled, fade only). Default true. */
+-    respectReducedMotion?: boolean;
+-}
+-
+-export interface UseLiquidRevealReturn {
+-    /** Bloom the surface open from the trigger's rect (drives the FLIP inversion). A no-op
+-     *  if the surface element is not yet mounted. */
+-    reveal: () => void;
+-    /** Clear the bloom transform/blur — the CSS recipe's `--ease-out` exit owns the close. */
+-    conceal: () => void;
+-}
+-
+-/**
+- * The iOS-27 source-rect bloom. A ≤20-line adapter over `useElementMorph` — declares the
+- * reveal as an explicit trigger→surface episode, with opacity + blur
+- * coupled. See `useElementMorph` for managed playback, PRM, and compositor writes.
+- *
+- * @example
+- * ```ts
+- * const { reveal, conceal } = useLiquidReveal(surfaceRef, { trigger: triggerRef, preset: "panel" })
+- * watch(open, (o) => (o ? reveal() : conceal()))
+- * ```
+- */
+-export function useLiquidReveal(
+-    surface: Ref<HTMLElement | ComponentPublicInstance | null>,
+-    options: UseLiquidRevealOptions = {},
+-): UseLiquidRevealReturn {
+-    const engine = useElementMorph(surface, {
+-        source: options.trigger ?? "self",
+-        destination: "self",
+-        preset: options.preset ?? "bloom",
+-        respectReducedMotion: options.respectReducedMotion,
+-        channels: { opacity: true, blur: options.blur ?? 4 },
+-    });
+-
+-    return {
+-        reveal: engine.play,
+-        conceal() {
+-            engine.cancel();
+-            engine.clear(asElement(surface.value));
+-        },
+-    };
+-}
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index e10691e0259817bcf657bc229b32f4536d2ff071..932c21bc12a60946a6e722e7843295f12da32839 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -15,7 +15,7 @@
+      • SCROLL — `.scroll-cascade` (scroll-choreography.css), the section cascade; this
+                 file does NOT touch it. The retired `.scroll-build` page-build recipe
+                 and its `gl-page-build` clobber fence do not survive.
+-     • TRIGGER— `useLiquidReveal` (the JS source-rect bloom).
++     • TRIGGER— `useElementMorph` from the trigger's rect (the JS source-rect bloom).
+ 
+    THE FOUR CHANNELS (the spatial/effects split):
+      1. SPATIAL bloom — `translate:` rise (the LONGHAND, composes with a centering
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index a57aac784dd9456f88d27839ec632d4f132f6192..294323a53ee9c34f7e0111b6c43ae8e90024702d 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -3,9 +3,8 @@
+    coupled-channel overlay open that replaces `popover-animate`'s fixed-bezier
+    zoom-95 (clean break, no alias). The zero-JS floor the reka portaled overlays
+    compose (they are not native top-layer, so they cannot ride `@starting-style`;
+-   `.glass-reveal` is the data-state form). The `useLiquidReveal` JS leaf is the
+-   source-rect REFINEMENT (the dialog-from-button / dock-from-pill bloom); this CSS
+-   recipe is the everywhere floor.
++   `.glass-reveal` is the data-state form). A surface that blooms from its
++   trigger's own rect plays `useElementMorph` (`./motion`) over it.
+    Imported by glass.css in cascade order, in its own @layer components
+    (isomorphic to the monolith). */
+ 
+diff --git a/tests/components/_shared/shadow-root.fixture.ts b/tests/components/_shared/shadow-root.fixture.ts
+index 2513c0f8228233af3d1ba838baf84d131f3733c6..de7c0531d93455695e870d942f1922bd5a80fd3a 100644
+--- a/tests/components/_shared/shadow-root.fixture.ts
++++ b/tests/components/_shared/shadow-root.fixture.ts
+@@ -19,7 +19,7 @@ import { SegmentedTabs } from "@glass/components/tabs";
+ import { Slider } from "@glass/components/slider";
+ import { PagerDots } from "@glass/components/pager-dots";
+ import { Popover, PopoverContent } from "@glass/components/popover";
+-import { useLiquidReveal } from "@glass/composables/motion/reveal/useLiquidReveal";
++import { useElementMorph } from "@glass/composables/motion/morph/useElementMorph";
+ 
+ export type Scene = "dialog" | "sheet" | "detented" | "reveal" | "menu" | "popover" | "tabs" | "slider" | "pager";
+ export type Mode = "trigger" | "prop" | "mounted" | "together";
+@@ -146,7 +146,12 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
+ const Reveal = {
+     setup() {
+         const surface = ref<HTMLElement | null>(null);
+-        reveal = useLiquidReveal(surface, { trigger: source }).reveal;
++        reveal = useElementMorph(surface, {
++            source,
++            destination: "self",
++            preset: "bloom",
++            channels: { opacity: true, blur: 4 },
++        }).play;
+         return () =>
+             h("div", {
+                 ref: surface,
+diff --git a/tests/styles/stacked-url-filter.test.ts b/tests/styles/stacked-url-filter.test.ts
+index 0396415fbf327c39b2814a48693ab8417532feef..811fd99fd169945a9759cac43d7ca155cbd4d27d 100644
+--- a/tests/styles/stacked-url-filter.test.ts
++++ b/tests/styles/stacked-url-filter.test.ts
+@@ -24,7 +24,7 @@ import { describe, expect, it } from "vitest";
+ //      form: a green latch over a held invariant reports RED forever.
+ //
+ // Both read AUTHORED CSS only. The JS inline blur channel (useElementMorph.ts,
+-// useLiquidReveal.ts, useDockCtaReceive.ts) is structurally invisible here and is owned
++// useDockCtaReceive.ts) is structurally invisible here and is owned
+ // by the motion rows.
+ 
+ const root = join(process.cwd(), "src");

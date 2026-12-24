@@ -1,0 +1,428 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index ab5756fbf2093997c1c9e032bdf6cded868d4818..c40e037b35f56f6be4cd9bb72b62193822b169bd 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -1327,7 +1327,7 @@ The canonical mechanism for letting a consumer retint or reshape a primitive's i
+ 2. **Primitive surfaces the token in DESIGN.md**: a token row in the component's section, with the property name, accepted value type, and default. This is the contract.
+ 3. **Consumer overrides via inline style OR a wrapper class**: `<Primitive :style="{ '--token-name': '...' }">` or `.consumer-wrap { --token-name: ...; }`. Either form reaches every descendant via the cascade.
+ 
+-**Worked example—Metric ledger geometry.** `MetricStack` owns the shared responsive grid and each `MetricRow` reads it through subgrid. Product-specific phase tint and animation stay outside the static metric family, so no internal selector or compatibility token is required.
++**Worked example—Metric ledger geometry.** A ledger's page owns the shared responsive grid, and each `Metric` with `posture="row"` reads its columns through subgrid. Product-specific phase tint and tabular columns are the page's own.
+ 
+ **Worked example—Timeline groove thickness.** `<Timeline>` reads `var(--timeline-track-h)` on its `.tl__track` selector. The consumer sets the variable on the wrapping context (`.timeline-wrap { --timeline-track-h: 0; }` collapses the groove to a bare marker strip) and the cascade flows into the primitive's internal selectors — no `:deep()` reach, and one knob rather than a private dialect of fourteen. [2026-08-07 · BK #46] ~~the `--timeline-continuous-fill-opacity` example~~ struck with its variant.
+ 
+diff --git a/demo/stories/data/metric.vue b/demo/stories/data/metric.vue
+index e87826bdf2cc69b15add9ef2b01bfa4da7a0c679..79525ee481189a78614728661869550a25f07e39 100644
+--- a/demo/stories/data/metric.vue
++++ b/demo/stories/data/metric.vue
+@@ -1,5 +1,5 @@
+ <script setup lang="ts">
+-import { Metric, MetricRow, MetricStack } from "@glass/components/metric";
++import { Metric } from "@glass/components/metric";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+ import StoryStage from "../../chassis/stage/StoryStage.vue";
+ import StoryVariants from "../../chassis/variants/StoryVariants.vue";
+@@ -29,14 +29,10 @@ import { Metric } from "@mkbabb/glass-ui/metric";
+             <StoryVariants>
+                 <StoryVariantRow label="Layouts">
+                     <Metric posture="cell" label="Queue" :value="18" :delta="-4" class="metric-cell" />
+-                    <MetricStack density="compact" class="metric-ledger">
+-                        <MetricRow>
+-                            <Metric posture="row" label="Latency" :value="42.8" unit="ms" />
+-                        </MetricRow>
+-                        <MetricRow>
+-                            <Metric posture="row" label="Uptime" :value="99.9" unit="%" />
+-                        </MetricRow>
+-                    </MetricStack>
++                    <div class="metric-ledger">
++                        <Metric posture="row" label="Latency" :value="42.8" unit="ms" />
++                        <Metric posture="row" label="Uptime" :value="99.9" unit="%" />
++                    </div>
+                 </StoryVariantRow>
+             </StoryVariants>
+         </template>
+@@ -55,7 +51,17 @@ import { Metric } from "@mkbabb/glass-ui/metric";
+     align-self: flex-start;
+ }
+ 
++/* One grid for the ledger, its two columns shared by every row. */
+ .metric-ledger {
++    display: grid;
++    grid-template-columns: minmax(7rem, 1fr) minmax(0, auto);
++    gap: 1rem;
+     inline-size: 14rem;
+ }
++
++.metric-ledger > * {
++    display: grid;
++    grid-column: 1 / -1;
++    grid-template-columns: subgrid;
++}
+ </style>
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 02ffc8365b75f73e8d7884482896106d968566b2..97cc762feefe0727923ec509e0ee67754a15c379 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -602,8 +602,6 @@
+     ],
+     "@mkbabb/glass-ui/metric": [
+         "Metric",
+-        "MetricRow",
+-        "MetricStack",
+         "coalesceMetric",
+         "metricPolarity"
+     ],
+diff --git a/src/components/metric/Metric.vue b/src/components/metric/Metric.vue
+index 76b077fd23eec567de7225b5971856508c3a1b3e..bc32e0db93a3c588bdb33a1d244bdd7b432a8d68 100644
+--- a/src/components/metric/Metric.vue
++++ b/src/components/metric/Metric.vue
+@@ -7,13 +7,9 @@ import type { MetricProps } from "./types";
+ 
+ defineOptions({ name: "Metric" });
+ 
+-// ONE ATOM (BK #87 W-MARKS · SL-2). The family shipped as FOUR components —
+-// Metric, MetricCell, MetricRow, MetricStack — and three of them re-implemented the
+-// same readout: the same `coalesceMetric` call, the same `metric__reading` /
+-// `metric__value` / `metric__unit` markup, the same empty/loading stamps, three
+-// times. A cell is not a second readout; it is a readout with a heading row and a
+-// plate around it. A row is not a third; it is a readout whose term and reading
+-// sit on a shared grid. Both are POSTURES, and this is the atom that takes them.
++// ONE ATOM. A cell is not a second readout: it is a readout with a heading row and a plate
++// around it. A row is not a third: it is a readout whose term and reading sit at the two ends
++// of its line. Both are POSTURES, and this is the atom that takes them.
+ const props = withDefaults(defineProps<MetricProps>(), {
+     loading: false,
+     posture: "inline",
+diff --git a/src/components/metric/MetricRow.vue b/src/components/metric/MetricRow.vue
+deleted file mode 100644
+index b3ca1c9baa2473c0f54055684d896307dae5cefa..0000000000000000000000000000000000000000
+--- a/src/components/metric/MetricRow.vue
++++ /dev/null
+@@ -1,21 +0,0 @@
+-<script setup lang="ts">
+-import "./styles.css";
+-import { cn } from "../_shared/class-names";
+-import type { MetricRowProps } from "./types";
+-
+-defineOptions({ name: "MetricRow" });
+-
+-// A PURE LAYOUT COMPOSER — zero visual authority of its own. It owns subgrid
+-// placement inside a `<MetricStack>` and nothing else: no type, no ink, no
+-// spacing of its own, no readout. It used to render a whole metric (its own
+-// `coalesceMetric` call, its own value/unit markup), which is why the family had
+-// three copies of one readout. The readout is `<Metric posture="row">`; this is
+-// where it sits.
+-defineProps<MetricRowProps>();
+-</script>
+-
+-<template>
+-    <div :class="cn('metric-row', $props.class)">
+-        <slot />
+-    </div>
+-</template>
+diff --git a/src/components/metric/MetricStack.vue b/src/components/metric/MetricStack.vue
+deleted file mode 100644
+index 0a3a4cdb9a4e1d6b0613bf0bac63d240eeb8bd02..0000000000000000000000000000000000000000
+--- a/src/components/metric/MetricStack.vue
++++ /dev/null
+@@ -1,17 +0,0 @@
+-<script setup lang="ts">
+-import "./styles.css";
+-import { cn } from "../_shared/class-names";
+-import type { MetricStackProps } from "./types";
+-
+-defineOptions({ name: "MetricStack" });
+-
+-// The other PURE LAYOUT COMPOSER: the container grid its rows share, plus the one
+-// density axis. It paints nothing.
+-withDefaults(defineProps<MetricStackProps>(), { density: "default" });
+-</script>
+-
+-<template>
+-    <div :class="cn('metric-stack', $props.class)" :data-density="density">
+-        <slot />
+-    </div>
+-</template>
+diff --git a/src/components/metric/README.md b/src/components/metric/README.md
+index 3ad2352a7ff72b3cdd0044eebe5e6d33f8d6eaea..2e198bfa1f9a541f1ada00273f54cf29d396b2aa 100644
+--- a/src/components/metric/README.md
++++ b/src/components/metric/README.md
+@@ -1,17 +1,11 @@
+ # Metric
+ 
+-One static numeric-readout atom, plus two layout composers, at
+-`@mkbabb/glass-ui/metric`.
++One static numeric-readout atom, at `@mkbabb/glass-ui/metric`.
+ 
+ ```vue
+ <Metric value="94.2" unit="Mbps" label="Download" />
+ <Metric posture="cell" :value="18" unit="ms" label="Latency" :delta="-3" />
+ <Metric :value="12400" compact label="Requests" />
+-
+-<MetricStack density="compact">
+-    <MetricRow><Metric posture="row" label="Download" value="94.2" unit="Mbps" /></MetricRow>
+-    <MetricRow><Metric posture="row" label="Upload" value="11.8" unit="Mbps" /></MetricRow>
+-</MetricStack>
+ ```
+ 
+ `Metric` is the only thing here that paints. Its four parts are **value · unit ·
+@@ -19,8 +13,8 @@ label · delta**, and `posture` — `inline` (default) · `stacked` · `cell` ·
+ is how it arranges them. A cell is a posture of one readout, not a second
+ component; so is a row.
+ 
+-`MetricRow` and `MetricStack` are pure layout composers: subgrid placement and one
+-density axis, zero visual authority of their own.
++A stack of labelled readings is the page's own grid: give each `posture="row"` readout the
++grid's columns with `grid-template-columns: subgrid`.
+ 
+ Finite numbers including `0` and `-0`, plus nonblank strings, are readings. Blank
+ strings, non-finite numbers, `null`, and `undefined` use the placeholder. `loading`
+diff --git a/src/components/metric/index.ts b/src/components/metric/index.ts
+index 8c11e47f5a8d18de74d2f68ba8a83afb4b665fde..9d6b3b23fcdaa116835e56c90ac98b29fc162b33 100644
+--- a/src/components/metric/index.ts
++++ b/src/components/metric/index.ts
+@@ -1,16 +1,11 @@
+ export { default as Metric } from "./Metric.vue";
+-export { default as MetricRow } from "./MetricRow.vue";
+-export { default as MetricStack } from "./MetricStack.vue";
+ export { coalesceMetric, metricPolarity } from "./coalesce-metric";
+ export type { CoalesceMetricOptions } from "./coalesce-metric";
+ export type {
+-    MetricDensity,
+     MetricPolarity,
+     MetricPosture,
+     MetricProps,
+-    MetricRowProps,
+     MetricSize,
+-    MetricStackProps,
+     MetricValue,
+     MetricValueProps,
+ } from "./types";
+diff --git a/src/components/metric/styles.css b/src/components/metric/styles.css
+index dfec2240d31f6b5cdeea7b782993d7c4a0c11d0b..7c80f155f73570db6f966d27e5024c271a056d2d 100644
+--- a/src/components/metric/styles.css
++++ b/src/components/metric/styles.css
+@@ -1,11 +1,10 @@
+ /* ════════════════════════════════════════════════════════════════════════
+-   Metric — the numeric-readout atom + its two layout composers
++   Metric — the numeric-readout atom
+    (BK #87 W-MARKS · SL-2)
+ 
+    ONE ATOM, FOUR POSTURES. `inline` · `stacked` · `cell` · `row`. The `cell`
+-   posture is what `MetricCell.vue` was a whole component for; the `row` posture
+-   is what `MetricRow.vue` was. Both re-implemented the atom's readout markup
+-   verbatim, so the family carried three copies of one thing.
++   posture is what `MetricCell.vue` was a whole component for. A stack of rows is
++   the page's own grid.
+ 
+    ZERO LOCAL TYPE MINTS. The label rides `--control-label` (PROPORTION §6's
+    budgeted ratio rung — the same rung `<Label>` reads, and for the same reason:
+@@ -144,35 +143,7 @@
+         gap: 0.375rem;
+     }
+ 
+-    /* ── The two layout composers — placement only, zero visual authority ──────── */
+-    .metric-stack {
+-        container: metric-stack / inline-size;
+-        display: grid;
+-        grid-template-columns: minmax(7rem, 1fr) minmax(0, auto);
+-        inline-size: 100%;
+-        gap: 0.75rem 1.25rem;
+-    }
+-
+-    .metric-stack[data-density="compact"] {
+-        gap: 0.5rem 1rem;
+-    }
+-
+-    .metric-row {
+-        display: grid;
+-        grid-column: 1 / -1;
+-        grid-template-columns: subgrid;
+-        align-items: baseline;
+-        padding-block: 0.25rem;
+-    }
+-
+-    /* The ROW posture spreads its own parts across the stack's subgrid: the label
+-       (and any context) take the term column, the reading takes the value column. */
+-    .metric-row > .metric[data-posture="row"] {
+-        display: grid;
+-        grid-column: 1 / -1;
+-        grid-template-columns: subgrid;
+-    }
+-
++    /* ── The ROW posture — the reading at the end of the line ───────────────────── */
+     .metric[data-posture="row"] > .metric__reading {
+         justify-self: end;
+     }
+@@ -180,16 +151,4 @@
+     .metric[data-posture="row"] > .metric__context {
+         grid-column: 1;
+     }
+-
+-    @container metric-stack (max-width: 24rem) {
+-        .metric-row,
+-        .metric-row > .metric[data-posture="row"] {
+-            grid-template-columns: minmax(0, 1fr);
+-            gap: 0.25rem;
+-        }
+-
+-        .metric[data-posture="row"] > .metric__reading {
+-            justify-self: start;
+-        }
+-    }
+ }
+diff --git a/src/components/metric/types.ts b/src/components/metric/types.ts
+index f6afdb77ef628806a6d2aa0bbdd9560204e819fd..60b1f3f0682e63d4c180f7aef49ca63c11d8e517 100644
+--- a/src/components/metric/types.ts
++++ b/src/components/metric/types.ts
+@@ -2,12 +2,12 @@ import type { HTMLAttributes } from "vue";
+ 
+ export type MetricValue = string | number | null | undefined;
+ export type MetricSize = "sm" | "md" | "lg" | "xl";
+-export type MetricDensity = "default" | "compact";
+ 
+ /**
+  * How the atom arranges its own four parts. This axis is what `MetricCell` used to
+  * be a separate component for: a cell is a POSTURE of one readout, not a second
+- * readout. `row` is the term/reading split a `<MetricStack>` subgrid aligns on.
++ * readout. `row` puts the term at the start and the reading at the end, and a page's own
++ * grid can align several rows by handing them its columns.
+  */
+ export type MetricPosture = "inline" | "stacked" | "cell" | "row";
+ 
+@@ -40,12 +40,3 @@ export interface MetricProps extends MetricValueProps {
+     /** Override the derived polarity (for a string delta, or a reversed metric). */
+     polarity?: MetricPolarity;
+ }
+-
+-export interface MetricRowProps {
+-    class?: HTMLAttributes["class"];
+-}
+-
+-export interface MetricStackProps {
+-    density?: MetricDensity;
+-    class?: HTMLAttributes["class"];
+-}
+diff --git a/tests/components/metric.contract.test.ts b/tests/components/metric.contract.test.ts
+index 7ceec21ea0cc393d365e1d7c3815896f52e5505c..12075cffa831e382fee477554faee54da363b9da 100644
+--- a/tests/components/metric.contract.test.ts
++++ b/tests/components/metric.contract.test.ts
+@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
+ import * as MetricSurface from "@glass/components/metric";
+ import { coalesceMetric, metricPolarity } from "@glass/components/metric/coalesce-metric";
+ 
+-const { Metric, MetricRow, MetricStack } = MetricSurface;
++const { Metric } = MetricSurface;
+ 
+ describe("metric value truth", () => {
+     it.each([
+@@ -87,16 +87,10 @@ describe("metric value truth", () => {
+ });
+ 
+ describe("metric family contract", () => {
+-    // BORN-RED at HEAD (SL-2). The family shipped FOUR components and three of them
+-    // re-implemented one readout — the same `coalesceMetric` call, the same
+-    // `metric__reading`/`__value`/`__unit` markup, the same empty/loading stamps.
+-    // HEAD reading: `Object.keys(MetricSurface)` included `MetricCell`, and
+-    // `MetricRow` declared `label`/`value`/`unit`/`context` props of its own.
+-    it("publishes ONE atom and TWO layout composers", () => {
++    // A cell and a row are postures of the one readout; a stack of rows is the page's grid.
++    it("publishes ONE atom", () => {
+         expect(Object.keys(MetricSurface).sort()).toEqual([
+             "Metric",
+-            "MetricRow",
+-            "MetricStack",
+             "coalesceMetric",
+             "metricPolarity",
+         ]);
+@@ -217,55 +211,16 @@ describe("metric family contract", () => {
+         expect(text("+2%", "up")).toBe("+2%");
+     });
+ 
+-    // BORN-RED at HEAD. `MetricRow` rendered a whole metric; it now places one.
+-    it("makes MetricRow a pure layout composer with zero readout of its own", () => {
++    it("the row posture carries its label, context and reading, with no box of its own", () => {
+         const label = "Extraordinarily long checkpoint description";
+-        const wrapper = mount(MetricRow, {
+-            slots: {
+-                default: () =>
+-                    h(Metric, {
+-                        posture: "row",
+-                        context: "Current window",
+-                        label,
+-                        value: 12048,
+-                        unit: "events",
+-                    }),
+-            },
+-        });
+-
+-        expect(wrapper.element.tagName).toBe("DIV");
+-        expect(wrapper.attributes("tabindex")).toBeUndefined();
+-        // It stamps NOTHING of its own — no empty, no loading, no aria-busy: those
+-        // belong to the readout, and a composer that mirrored them was a second
+-        // source of truth for the same fact.
+-        expect(wrapper.attributes("data-empty")).toBeUndefined();
+-        expect(wrapper.attributes("data-loading")).toBeUndefined();
+-        expect(wrapper.attributes("aria-busy")).toBeUndefined();
+-        expect(wrapper.get(".metric__label").text()).toBe(label);
+-        expect(wrapper.get(".metric__context").text()).toBe("Current window");
+-        expect(wrapper.get(".metric__value").text()).toBe("12048");
+-        expect(wrapper.get(".metric").attributes("data-posture")).toBe("row");
+-    });
+-
+-    it("makes MetricStack only a density-bearing div grid", () => {
+-        const wrapper = mount(MetricStack, {
+-            props: { density: "compact" },
+-            slots: {
+-                default: () => [
+-                    h(MetricRow, null, {
+-                        default: () => h(Metric, { posture: "row", label: "A", value: 1 }),
+-                    }),
+-                    h(MetricRow, null, {
+-                        default: () => h(Metric, { posture: "row", label: "B", value: 2 }),
+-                    }),
+-                ],
+-            },
++        const metric = mount(Metric, {
++            props: { posture: "row", context: "Current window", label, value: 12048, unit: "events" },
+         });
+-
+-        expect(wrapper.element.tagName).toBe("DIV");
+-        expect(wrapper.attributes("data-density")).toBe("compact");
+-        expect(wrapper.findAll(":scope > .metric-row")).toHaveLength(2);
+-        expect(wrapper.attributes("data-register")).toBeUndefined();
+-        expect(wrapper.attributes("data-variant")).toBeUndefined();
++        expect(metric.attributes("data-posture")).toBe("row");
++        expect(metric.get(".metric__label").text()).toBe(label);
++        expect(metric.get(".metric__context").text()).toBe("Current window");
++        expect(metric.get(".metric__value").text()).toBe("12048");
++        const sheet = readFileSync("src/components/metric/styles.css", "utf8");
++        expect(sheet).not.toMatch(/metric-(stack|row)\b/);
+     });
+ });
+diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
+index 370761cca77cd7432a57c59383c47a5cc51150ac..228a5a912b5dac91d286668316e18e0e4da96759 100644
+--- a/tests/public-surface.spec.ts
++++ b/tests/public-surface.spec.ts
+@@ -465,8 +465,6 @@ const exactSubpathRuntimeSurfaces = [
+         // not re-derived at each call site.
+         names: [
+             "Metric",
+-            "MetricRow",
+-            "MetricStack",
+             "coalesceMetric",
+             "metricPolarity",
+         ],
+diff --git a/tests/styles/component-sheets.test.ts b/tests/styles/component-sheets.test.ts
+index e6e9ac30e737d462c2d7a17f914eeaf9953da2c2..353e6ccd94da6abc1a2e776a6e8d17b3714f4924 100644
+--- a/tests/styles/component-sheets.test.ts
++++ b/tests/styles/component-sheets.test.ts
+@@ -27,8 +27,6 @@ const SHEETS: Record<string, string[]> = {
+     "components/music-staff/styles.css": ["components/music-staff/MusicStaff.vue"],
+     "components/metric/styles.css": [
+         "components/metric/Metric.vue",
+-        "components/metric/MetricRow.vue",
+-        "components/metric/MetricStack.vue",
+     ],
+     "components/deck/styles/index.css": [
+         "components/deck/DeckStage.vue",

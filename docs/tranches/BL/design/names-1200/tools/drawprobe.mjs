@@ -1,0 +1,11 @@
+// drawprobe.mjs <build>: why `marks-draw` sees no draw in some runs. Ten loads in one browser; what the page did and what its own watcher saw.
+import http from "node:http"; import fs from "node:fs"; import path from "node:path"; import { createRequire } from "node:module";
+const S = path.resolve(path.dirname(new URL(import.meta.url).pathname), ".."); const pw = createRequire(`${S}/trees/t/package.json`)("playwright"); const dir = `${S}/trees/dist-${process.argv[2]}`;
+const T = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".woff2": "font/woff2", ".svg": "image/svg+xml" };
+const s = http.createServer((q, r) => { let p = path.join(dir, new URL(q.url, "http://x").pathname); if (!fs.existsSync(p) || fs.statSync(p).isDirectory()) p = dir + "/index.html"; r.writeHead(200, { "content-type": T[path.extname(p)] ?? "application/octet-stream" }); fs.createReadStream(p).pipe(r); }); await new Promise((r) => s.listen(0, "127.0.0.1", r));
+const b = await pw.chromium.launch();
+try { for (let i = 0; i < 10; i++) { const c = await b.newContext({ viewport: { width: 1440, height: 1000 }, reducedMotion: "no-preference" }); try { const p = await c.newPage();
+    await p.addInitScript(() => { window.__drew = new Set(); window.__n = 0; window.__log = []; const f = () => { window.__n++; document.querySelectorAll('[data-ink="draw"]').forEach((e) => window.__drew.add(e.closest("[data-k]").dataset.k)); requestAnimationFrame(f); }; requestAnimationFrame(f);
+        new MutationObserver((l) => l.forEach((m) => m.attributeName === "data-ink" && window.__log.push([Math.round(performance.now()), m.target.closest("[data-k]")?.dataset.k, m.target.dataset.ink, document.fonts.status]))).observe(document, { subtree: true, attributes: true }); });
+    await p.goto(`http://127.0.0.1:${s.address().port}/?c=marks&scheme=light`, { waitUntil: "load" }); await p.waitForFunction(() => window.__ready); for (const e of await p.locator("[data-k]").all()) { await e.scrollIntoViewIfNeeded(); await new Promise((r) => setTimeout(r, 300)); }
+    console.log(i, JSON.stringify(await p.evaluate(() => ({ drew: window.__drew.size, frames: window.__n, log: window.__log.slice(0, 20), h: document.documentElement.scrollHeight })))); } finally { await c.close(); } } } finally { await b.close(); s.close(); }

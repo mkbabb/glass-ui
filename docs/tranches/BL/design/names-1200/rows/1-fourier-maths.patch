@@ -1,0 +1,393 @@
+diff --git a/package.json b/package.json
+index 37bb4c1ebb380b6ebc6c0d6110d9178550cf6f8b..5935bae12266637cee8ace823602adec997a986a 100644
+--- a/package.json
++++ b/package.json
+@@ -58,9 +58,6 @@
+             "reactive": [
+                 "dist/reactive.d.ts"
+             ],
+-            "fourier-math": [
+-                "dist/fourier-math.d.ts"
+-            ],
+             "accordion": [
+                 "dist/accordion.d.ts"
+             ],
+@@ -287,10 +284,6 @@
+             "types": "./dist/reactive.d.ts",
+             "import": "./dist/reactive.js"
+         },
+-        "./fourier-math": {
+-            "types": "./dist/fourier-math.d.ts",
+-            "import": "./dist/fourier-math.js"
+-        },
+         "./accordion": {
+             "types": "./dist/accordion.d.ts",
+             "import": "./dist/accordion.js"
+diff --git a/scripts/data/payload.json b/scripts/data/payload.json
+index 5e27199eb300b9f2902d15b49722fa31a1a6190f..2a8680efc301b777c3264b2fb4e77d41f8cbc80c 100644
+--- a/scripts/data/payload.json
++++ b/scripts/data/payload.json
+@@ -14,7 +14,6 @@
+     "@mkbabb/glass-ui/color": 2560,
+     "@mkbabb/glass-ui/dom": 5376,
+     "@mkbabb/glass-ui/reactive": 512,
+-    "@mkbabb/glass-ui/fourier-math": 1280,
+     "@mkbabb/glass-ui/accordion": 5888,
+     "@mkbabb/glass-ui/alert": 4096,
+     "@mkbabb/glass-ui/aurora": 27136,
+diff --git a/scripts/data/surface.json b/scripts/data/surface.json
+index 218d4312125bab33261b15f84b9ee86dbbade9f2..22cfc332574b84eaf33424705122fd54fdc4c185 100644
+--- a/scripts/data/surface.json
++++ b/scripts/data/surface.json
+@@ -349,16 +349,6 @@
+         "useInterval",
+         "useTimer"
+     ],
+-    "@mkbabb/glass-ui/fourier-math": [
+-        "FOURIER_FIGURES",
+-        "FOURIER_FIGURE_KEYS",
+-        "comp",
+-        "dftFromPoints",
+-        "makeEllipticSpectrum",
+-        "makeHarmonicFigure",
+-        "partialSumAt",
+-        "positionsAt"
+-    ],
+     "@mkbabb/glass-ui/accordion": [
+         "Accordion",
+         "AccordionContent",
+@@ -578,12 +568,9 @@
+         "FOURIER_FIGURES",
+         "FOURIER_FIGURE_KEYS",
+         "FourierField",
+-        "dftFromPoints",
+         "makeEllipticSpectrum",
+         "makeHarmonicFigure",
+-        "mintSpectrum",
+-        "partialSumAt",
+-        "positionsAt"
++        "mintSpectrum"
+     ],
+     "@mkbabb/glass-ui/handmark": [
+         "HandMark",
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index fa98973c69307f38ba454ca5ceafafd3a524fd1d..39ddfefdee922c9d9b46fea9e3764c859b4ad0f2 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -189,7 +189,7 @@ export const CURATED = {
+     // BI.W-BLOB-SEAMS (RP-2 / L20) — the value.js-FREE `/blob-config` config leaf.
+     // This maps directly to the real config barrel so `namedExports` + fidelity
+     // read the concrete surface
+-    // (the `canvas`/`fourier-math` name≠leaf pattern). A config-only consumer imports
++    // (its name is not its source file's). A config-only consumer imports
+     // the `BlobConfig` shape + hero preset WITHOUT Blob.vue's value.js `/color` eager
+     // weight (~−33 KiB), the established dynamic color-leaf discipline.
+     "blob-config": "src/components/blob/config.ts",
+@@ -212,7 +212,6 @@ export const COMPOSABLE_SUBPATHS = {
+     // removes zero reachable names. G-RELAY walk at the cut: zero consumers across the
+     // 15 generated roots, zero in-repo readers of the package specifier. `canvas2d` stays
+     // INTERNAL substrate, unmoved — this deletes a door, never a room.
+-    "fourier-math": "src/components/fourier-field/math.ts", // nested, name ≠ leaf
+ };
+ 
+ // The non-JS export keys — verbatim, never derived.
+diff --git a/src/components/fourier-field/index.ts b/src/components/fourier-field/index.ts
+index d6d5821cb236a90bc11e9872d08fb39f6a244375..3e2228839c17166e2c86b363ed6e5c8b88debb18 100644
+--- a/src/components/fourier-field/index.ts
++++ b/src/components/fourier-field/index.ts
+@@ -1,13 +1,10 @@
+ export { default as FourierField } from "./FourierField.vue";
+ export {
+-    dftFromPoints,
+-    partialSumAt,
+-    positionsAt,
+     makeEllipticSpectrum,
+     makeHarmonicFigure,
+     FOURIER_FIGURES,
+     FOURIER_FIGURE_KEYS,
+-    type BasisComponent,
++    type HarmonicTerm,
+ } from "./math";
+ export { mintSpectrum, type MintedSpectrum } from "./renderer/mint";
+ // `FourierSource` rides the barrel because `FourierFieldConfig.source` is published and
+diff --git a/src/components/fourier-field/math.ts b/src/components/fourier-field/math.ts
+index 83b10114eeab28a2011cb78d3507d2a08fab0e97..4dd88ca4ddd42e0020444208aca1514b0bfd030b 100644
+--- a/src/components/fourier-field/math.ts
++++ b/src/components/fourier-field/math.ts
+@@ -1,24 +1,14 @@
+-// The pure Fourier math leaf: the forward DFT, the truncated inverse, the epicycle
+-// chain, and the two spectrum generators. No Vue, no DOM — a test or a worker imports it
+-// without a render context.
++// The field's own spectra: the elliptic generator and the closed figures. The transform and
++// the sums are `@mkbabb/fourier`'s. No Vue, no DOM: a test imports it without a render
++// context.
+ 
+-/**
+- * One Fourier phasor. `index` is the integer frequency (a counter-rotating pair is `+1`
+- * and `-1`); `coefficient` is the complex coefficient `[re, im]`; `amplitude`/`phase` are
+- * its polar form (the reconstruction uses the rectangular `coefficient`).
+- */
+-export interface BasisComponent {
+-    index: number;
+-    coefficient: [number, number];
+-    amplitude: number;
+-    phase: number;
+-}
++import type { BasisComponent } from "@mkbabb/fourier";
+ 
+ /**
+  * Build a {@link BasisComponent} from a frequency index and its rectangular coefficient,
+  * deriving the polar `amplitude`/`phase`.
+  */
+-export function comp(index: number, re: number, im: number): BasisComponent {
++function comp(index: number, re: number, im: number): BasisComponent {
+     return {
+         index,
+         coefficient: [re, im],
+@@ -27,97 +17,6 @@ export function comp(index: number, re: number, im: number): BasisComponent {
+     };
+ }
+ 
+-/**
+- * The epicycle chain at parameter `t`: the running tip of each phasor stacked on the
+- * last, starting at the origin. `positions[0]` is `[0, 0]`; the final entry is the curve
+- * point. `maxCircles` truncates the chain.
+- */
+-export function positionsAt(
+-    components: readonly BasisComponent[],
+-    t: number,
+-    maxCircles?: number,
+-): [number, number][] {
+-    const positions: [number, number][] = [[0, 0]];
+-    let cx = 0;
+-    let cy = 0;
+-    const n = maxCircles ?? components.length;
+-    for (let i = 0; i < n && i < components.length; i++) {
+-        const c = components[i];
+-        const angle = 2 * Math.PI * c.index * t;
+-        const cos = Math.cos(angle);
+-        const sin = Math.sin(angle);
+-        cx += c.coefficient[0] * cos - c.coefficient[1] * sin;
+-        cy += c.coefficient[0] * sin + c.coefficient[1] * cos;
+-        positions.push([cx, cy]);
+-    }
+-    return positions;
+-}
+-
+-/**
+- * The PARTIAL-SUM curve point at `t` over the first `maxTerms` phasors — the truncated
+- * inverse DFT `Σ_{k<maxTerms} c_k · e^{2πi·k·t}`. It is {@link positionsAt} read at its
+- * final tip without building the chain, so the fit pass and the N axis share one
+- * evaluator. Sweeping `t` over `[0,1)` traces the partial-sum curve: at `maxTerms = 1` a
+- * single ellipse, growing toward the full reconstruction as `maxTerms` climbs.
+- */
+-export function partialSumAt(
+-    components: readonly BasisComponent[],
+-    t: number,
+-    maxTerms?: number,
+-): [number, number] {
+-    let cx = 0;
+-    let cy = 0;
+-    const n = maxTerms ?? components.length;
+-    for (let i = 0; i < n && i < components.length; i++) {
+-        const c = components[i];
+-        const angle = 2 * Math.PI * c.index * t;
+-        const cos = Math.cos(angle);
+-        const sin = Math.sin(angle);
+-        cx += c.coefficient[0] * cos - c.coefficient[1] * sin;
+-        cy += c.coefficient[0] * sin + c.coefficient[1] * cos;
+-    }
+-    return [cx, cy];
+-}
+-
+-/**
+- * The forward DFT — the inverse of {@link positionsAt}. Takes a closed sequence of
+- * `[x, y]` samples around a curve (the complex signal `x + i·y`, uniformly spaced in
+- * `t ∈ [0, 1)`) and returns the spectrum {@link positionsAt} reconstructs.
+- *
+- * Frequencies run symmetrically around 0 — `0, +1, -1, +2, -2, …` up to Nyquist. The DC
+- * term (`index 0`) is the curve's centroid; the mint hoists it out as the fit anchor.
+- * Any point set drives it: a glyph outline, a hand-traced path, a digitized signature.
+- */
+-export function dftFromPoints(points: readonly [number, number][]): BasisComponent[] {
+-    const N = points.length;
+-    if (N === 0) return [];
+-
+-    // The signed-frequency order: 0, +1, -1, +2, …
+-    const order: number[] = [0];
+-    const half = Math.floor(N / 2);
+-    for (let f = 1; f <= half; f++) {
+-        order.push(f);
+-        if (f !== N - f) order.push(-f); // skip the doubled Nyquist on even N
+-    }
+-
+-    const components: BasisComponent[] = [];
+-    for (const k of order) {
+-        let re = 0;
+-        let im = 0;
+-        for (let n = 0; n < N; n++) {
+-            const [px, py] = points[n];
+-            // c_k = (1/N) Σ_n (x_n + i·y_n) · exp(-2πi·k·n/N)
+-            const angle = (-2 * Math.PI * k * n) / N;
+-            const cos = Math.cos(angle);
+-            const sin = Math.sin(angle);
+-            re += px * cos - py * sin;
+-            im += px * sin + py * cos;
+-        }
+-        components.push(comp(k, re / N, im / N));
+-    }
+-    return components;
+-}
+-
+ /**
+  * Emit a procedural elliptic spectrum: a DOMINANT counter-rotating pair (index `+1` and
+  * `-1`) of UNEQUAL magnitude — the inequality is what draws a tilted ellipse rather than
+diff --git a/src/components/fourier-field/renderer/mint.ts b/src/components/fourier-field/renderer/mint.ts
+index 7584b03d542130170a67a2fc3e9020e95fd9ea06..13fb44743c8a7608167dd308a9b73306aeccb3f3 100644
+--- a/src/components/fourier-field/renderer/mint.ts
++++ b/src/components/fourier-field/renderer/mint.ts
+@@ -97,8 +97,8 @@ function boundCurve(terms: readonly BasisComponent[]): {
+ }
+ 
+ /**
+- * Mint a raw spectrum into the shipped one. The input is anything `dftFromPoints`,
+- * `makeHarmonicFigure` or `makeEllipticSpectrum` produced; the output is what the GPU
++ * Mint a raw spectrum into the shipped one. The input is anything `makeHarmonicFigure`
++ * or `makeEllipticSpectrum` produced, or a list in `@mkbabb/fourier`'s `BasisComponent`; the output is what the GPU
+  * ever sees.
+  *
+  * Deterministic: the same input array yields the same output, term for term. An empty or
+diff --git a/src/components/fourier-field/shaders/compute.wgsl.ts b/src/components/fourier-field/shaders/compute.wgsl.ts
+index 3ad8097c7b1e1f57c9d522674cbb3e1981c620b3..09bc7bcb6eae4d045eb9fc3e66bae182a1c40dab 100644
+--- a/src/components/fourier-field/shaders/compute.wgsl.ts
++++ b/src/components/fourier-field/shaders/compute.wgsl.ts
+@@ -35,7 +35,7 @@ struct ComputeUniforms {
+ @group(0) @binding(3) var<storage, read_write> chainTips: array<vec4<f32>>;
+ 
+ // The truncated inverse DFT at parameter t over the first n terms — the transcription of
+-// math.ts partialSumAt:  c += vec2(re*cos - im*sin, re*sin + im*cos), angle = TAU*index*t.
++// The partial sum:  c += vec2(re*cos - im*sin, re*sin + im*cos), angle = TAU*index*t.
+ fn partialSumAt(t: f32, n: i32) -> vec2<f32> {
+   var c = vec2<f32>(0.0, 0.0);
+   let lim = min(n, i32(arrayLength(&phasors)));
+diff --git a/tests/components/fourier-field/FourierField.smoke.test.ts b/tests/components/fourier-field/FourierField.smoke.test.ts
+index 5a3a3ac339edc35daa95d58e77e6efe3becf8436..9890b560e71d2f4c7b3a41975709c4880bbc8f22 100644
+--- a/tests/components/fourier-field/FourierField.smoke.test.ts
++++ b/tests/components/fourier-field/FourierField.smoke.test.ts
+@@ -6,7 +6,7 @@
+ //   THE RINGS  — a ring is drawn only when it can be seen as a ring.
+ //   THE CLOCK  — the head never runs backward and one gesture is one impulse.
+ //   THE A11Y   — interactive, the host is a real slider; ambient, it is nothing.
+-//   /fourier-math — the published subpath still reconstructs what it transformed.
++//   THE MATHS  — the transform is the package's, and its terms feed the field unchanged.
+ //
+ // The point of the battery is that every number it asserts is one the shipped code
+ // produces, not one restated beside it.
+@@ -15,12 +15,13 @@ import { describe, expect, it } from "vitest";
+ import { mount } from "@vue/test-utils";
+ import { readFileSync, readdirSync, statSync } from "node:fs";
+ import { join } from "node:path";
+-import * as fourierMath from "@mkbabb/glass-ui/fourier-math";
+-import { dftFromPoints, makeEllipticSpectrum, positionsAt } from "@mkbabb/glass-ui/fourier-math";
++import { chainAt, spectrumOf, toComponents } from "@mkbabb/fourier";
++import * as fourierField from "@glass/components/fourier-field";
+ import {
+     DEFAULT_FOURIER_CONFIG,
+     FourierField,
+     FOURIER_FIGURES,
++    makeEllipticSpectrum,
+     makeHarmonicFigure,
+     mintSpectrum,
+     type MintedSpectrum,
+@@ -420,47 +421,50 @@ describe("fourier-field — THE SURFACE", () => {
+     });
+ });
+ 
+-describe("/fourier-math leaf (the published subpath consumer-#1)", () => {
+-    it("builds a spectrum and reconstructs the chain through the published subpath", () => {
+-        let s = 0x9e3779b9;
+-        const rng = () => {
+-            s = (s + 0x6d2b79f5) | 0;
+-            let t = Math.imul(s ^ (s >>> 15), 1 | s);
+-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+-        };
+-        const spectrum = makeEllipticSpectrum(rng, 0.4);
+-        expect(spectrum.some((c) => c.index === 1)).toBe(true);
+-        expect(spectrum.some((c) => c.index === -1)).toBe(true);
+-        const chain = positionsAt(spectrum, 0.25);
+-        expect(chain[0]).toEqual([0, 0]);
+-        expect(chain.length).toBe(spectrum.length + 1);
+-    });
+-
+-    it("does not ship the retired names", () => {
+-        expect("evalFourier" in fourierMath).toBe(false);
+-        expect("EllipticSpectrumOptions" in fourierMath).toBe(false);
+-        expect(typeof fourierMath.positionsAt).toBe("function");
+-        expect(typeof fourierMath.comp).toBe("function");
+-    });
+-
+-    it("dftFromPoints is the inverse of positionsAt", () => {
+-        const N = 64;
+-        const pts: [number, number][] = [];
+-        for (let n = 0; n < N; n++) {
+-            const t = (2 * Math.PI * n) / N;
+-            pts.push([
+-                2 * Math.cos(t) + 0.3 * Math.cos(2 * t),
+-                0.7 * Math.sin(t) + 0.2 * Math.sin(2 * t),
+-            ]);
+-        }
+-        const spectrum = dftFromPoints(pts);
+-        for (const n of [0, 7, 16, 31, 48]) {
+-            const chain = positionsAt(spectrum, n / N);
+-            const [rx, ry] = chain[chain.length - 1]!;
+-            expect(rx).toBeCloseTo(pts[n][0], 6);
+-            expect(ry).toBeCloseTo(pts[n][1], 6);
+-        }
++describe("the maths is @mkbabb/fourier's", () => {
++    // The transform and the truncated sum as glass published them, in frequency order
++    // (0, +1, -1, +2, -2, ...): what a page that imported them has to get from the package.
++    const N = 64;
++    const points = Array.from({ length: N }, (_, n): [number, number] => {
++        const t = (2 * Math.PI * n) / N;
++        return [
++            2 * Math.cos(t) + 0.3 * Math.cos(2 * t) + 0.1,
++            0.7 * Math.sin(t) + 0.2 * Math.sin(2 * t),
++        ];
++    });
++    const order = [0];
++    for (let f = 1; f <= N / 2; f++) order.push(f, ...(f === N - f ? [] : [-f]));
++    const glassTerms = order.map((k) => {
++        let re = 0;
++        let im = 0;
++        points.forEach(([x, y], n) => {
++            const a = (-2 * Math.PI * k * n) / N;
++            re += (x * Math.cos(a) - y * Math.sin(a)) / N;
++            im += (x * Math.sin(a) + y * Math.cos(a)) / N;
++        });
++        return { index: k, coefficient: [re, im] as [number, number], amplitude: Math.hypot(re, im), phase: Math.atan2(im, re) };
++    });
++
++    it("exports no transform and no sum of its own", () => {
++        for (const name of ["dftFromPoints", "partialSumAt", "positionsAt", "comp"])
++            expect(fourierField, name).not.toHaveProperty(name);
++    });
++
++    it("spectrumOf and chainAt in frequency order give the sums the removed names gave", () => {
++        const spectrum = spectrumOf(Float64Array.from(points.flat()), Math.floor(N / 2));
++        for (const t of [0, 0.11, 0.25, 0.7])
++            for (const k of [1, 2, 3, 5, 9]) {
++                const chain = chainAt(spectrum, t, k, { order: "frequency" });
++                const [x, y] = evaluate(glassTerms, t, k);
++                expect(chain.at(-2)).toBeCloseTo(x, 9);
++                expect(chain.at(-1)).toBeCloseTo(y, 9);
++            }
++    });
++
++    it("a transformed curve's terms mint and draw", () => {
++        const spectrum = spectrumOf(Float64Array.from(points.flat()), 8);
++        expect(mintSpectrum(toComponents(spectrum)).terms.length).toBeGreaterThan(1);
++        expect(makeEllipticSpectrum(() => 0.5, 0.4).map((c) => c.index)).toEqual(expect.arrayContaining([1, -1]));
+     });
+ });
+ 

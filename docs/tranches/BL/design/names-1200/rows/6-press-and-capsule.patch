@@ -1,0 +1,1161 @@
+diff --git a/docs/design/affordance-map.md b/docs/design/affordance-map.md
+index dc4655a0123b6ffde4f9e156a5731a7070ccaef0..4588b594a33c72840444c7e8ea6e926c997149df 100644
+--- a/docs/design/affordance-map.md
++++ b/docs/design/affordance-map.md
+@@ -51,7 +51,7 @@ PRM behavior.
+    follow at their own size and write no squish. PRM: the gesture still functions, the
+    squish is off, the release is an instant nearest-snap.
+ 5. **FOCUS-RING** — *the keyboard-reachable cue,* the non-motion a11y affordance distinct
+-   from hover. The `.focus-ring` utility keyed off `--focus-ring-shadow`
++   from hover. The `.focus-ring` utility keyed off `--focus-ring-color`
+    (`utilities/base.css`), consumed at every interactive atom's CVA base. EVERY
+    keyboard-operable element carries it (WCAG 2.4.7 / 2.1.1). NOT a motion register; it
+    is the always-present a11y floor beside the four motion affordances — F is NEVER `—`
+@@ -76,7 +76,7 @@ the SFC template + the CVA `index.ts`).
+ 
+ | element class | dir | H | G | P | D | F | delivering primitive(s) / source |
+ |---|---|---|---|---|---|---|---|
+-| **Button** (glass: default/glass/primary-audacious) | ui/button | ✓ `scale-hover` | ✓ `v-specular` auto-arm | ✓ `useSpringPress`+`tap-squish` `--glass-btn-press-t` | — | ✓ `.focus-ring` | `useSpringPress.ts`·`vSpecular.ts`·`index.ts` CVA base; press reads the eased `press` register (`BC.W-SPRING-EASE`) |
++| **Button** (glass: default/glass/primary-audacious) | ui/button | ✓ `scale-hover` | ✓ `v-specular` auto-arm | ✓ `useSpringPress`+`tap-squish` | — | ✓ `.focus-ring` | `useSpringPress.ts`·`vSpecular.ts`·`index.ts` CVA base; press reads the eased `press` register (`BC.W-SPRING-EASE`) |
+ | **Button** (solid/destructive/link/secondary/outline/ghost) | ui/button | ✓ `scale-hover` | — (opaque, no glass-tier `::before`) | ✓ `.tap-squish` `:active` + `useSpringPress` | — | ✓ `.focus-ring` | `index.ts` `transition-control`; the gleam is glass-tier-only (recorded) |
+ | **DockIconButton** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `tap-squish`/`:active` | — | ✓ `.focus-ring` | `DockIconButton.vue`·`dock/styles/controls/icon-button.css` |
+ | **DockTabButton / DockSelectTrigger / DockDropdownTrigger** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `:active` press | — | ✓ `.focus-ring` (`dock.css`) | `dock/styles/controls/triggers.css`·`dock/styles/controls/tab-button.css` |
+@@ -110,7 +110,7 @@ it is NOT counted against the "no inert pointer-element" floor.
+   source carries NO such class reds (the map-says-yes / source-says-no catch).
+ - **The FOCUS-RING is the HARD a11y floor (WCAG 2.4.7 / 2.1.1, never `—`).** Every
+   keyboard-operable (non-reveal-surface) element resolves a visible focus indicator
+-  (`.focus-ring`'s `--focus-ring-shadow`, OR reka's roving-tabindex focus). F is NEVER
++  (`.focus-ring`'s outline, OR reka's roving-tabindex focus). F is NEVER
+   `—` on an operable element; only the reveal-surface sixth-register set is exempt.
+ - **No desynced AND no abrupt affordance (the §F lag root + the no-abrupt bar).** The
+   hover-visual channel (bg/border/color/shadow + scale) rides ONE register (`--spring-smooth`),
+diff --git a/docs/design/tunable-anim.md b/docs/design/tunable-anim.md
+index 507e591c67a392baef5b1f0c90093c4037a7eaf5..d40e14952242b7f532204ebb2aea813bfb7c4287 100644
+--- a/docs/design/tunable-anim.md
++++ b/docs/design/tunable-anim.md
+@@ -132,7 +132,6 @@ them is kind 1.
+ 
+ | drive | token | default | range | re-tune |
+ |---|---|---|---|---|
+-| button press | `--glass-btn-press-t` | 0 | [0,1] | the spring (kind 1) + the surface CSS |
+ | cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver — `useLiquidPress({ pressVar: "--cartoon-press-t" })` |
+ | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
+ | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index d74a281637ae94a9b921df277fcbdc67b357111c..57bc83316511ac2bca07a4ed9cc004aab5b24915 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -100,9 +100,6 @@ watch(
+ const glassMaterial = computed(
+     () => props.emphasis === "primary" || props.emphasis === "secondary",
+ );
+-const interactiveGlass = computed(
+-    () => glassMaterial.value && !activationBlocked.value,
+-);
+ const hostAttrs = computed(() => ({
+     type: nativeButton.value ? (props.type ?? "button") : undefined,
+     disabled: nativeButton.value ? nativelyDisabled.value : undefined,
+@@ -121,7 +118,7 @@ const barShape = useBarShape(hostEl);
+ const press = useLiquidPress({
+     el: hostEl,
+     disabled: () => activationBlocked.value,
+-    pressVar: "--glass-btn-press-t",
++    pressVar: null,
+     squish: false,
+ });
+ const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
+@@ -130,7 +127,6 @@ const hostClass = computed(() =>
+         "button tap-squish focus-ring",
+         glassMaterial.value && "glass-capsule",
+         props.emphasis === "primary" && "glass-deep",
+-        interactiveGlass.value && "glass-capsule-hover",
+         props.class,
+     ),
+ );
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 7a3e80cab065e33ba5d2cc5da6a8c2c2bc9d5565..adf152c98f268611beb284db6c31b802956104fe 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -3,7 +3,7 @@ import { joinClassValues, type ClassValue } from "../_shared/class-names";
+ const BASE =
+     "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none";
+ const INTERACTIVE =
+-    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
++    "glass-chip--interactive focus-ring cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
+ const SIZE = {
+     xs: "gap-0.5 px-1 py-0.5 text-micro",
+     sm: "gap-1 px-2.5 py-1 text-caption",
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index 97753c56be772d714739ee8a7ff1164890792f1f..c9486723ecd454157336133052f8b32f4b098c86 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -423,12 +423,10 @@ const controlsScrolls = computed(() => props.scrollMode !== "never");
+                                 // The warm-glass cel: `.glass-capsule` is the
+                                 // shared warm-transmissive lozenge register (the
+                                 // §3 field reads THROUGH, never a flat bg-card
+-                                // scrim). `.glass-capsule-hover` names a
+-                                // hover-answering capsule. `shadow-cartoon`
+-                                // adds the static technicolor cel cast (a direct
+-                                // box-shadow utility — the cast is static on a
+-                                // chip, not the moving inert-child caster).
+-                                'configurator-preset-chip glass-capsule glass-capsule-hover shadow-cartoon focus-ring shrink-0 px-3 py-1 text-micro font-medium text-foreground',
++                                // scrim). `shadow-cartoon` adds the static
++                                // technicolor cel cast (a direct box-shadow
++                                // utility: the cast is static on a chip, not the moving inert-child caster).
++                                'configurator-preset-chip glass-capsule shadow-cartoon focus-ring shrink-0 px-3 py-1 text-micro font-medium text-foreground',
+                                 p.key === activePreset && 'is-active',
+                             )
+                         "
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 613c25e9ab8d36afcb5937d188e5438977ec6336..ebb67d044746b25c5a4197527de5e39efdd63a2c 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -43,9 +43,8 @@ const forwardedAttrs = computed(() => {
+        `.glass-control-edge` (the keyed two-stop warm rim,
+        glass/control-edge.css — it fixes the `box-shadow: none` cream-on-cream melt, so
+        the trigger reads as a lifted glass plate with a defined warm edge over the
+-       field) + `.glass-capsule-hover` (names a hover-answering capsule; the hover is
+-       the control surface's fill step, control-surfaces.css, the "ready to open" lift
+-       a flat cream pill lacks).
++       field) and answers hover with the control surface's fill step
++       (control-surfaces.css), the "ready to open" lift a flat cream pill lacks.
+        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
+        are `cursor-default`, the thing you click to open them is not. -->
+     <!-- `data-control-target` is the shared coarse-pointer 44px floor
+@@ -61,7 +60,7 @@ const forwardedAttrs = computed(() => {
+         @keydown="openInput?.mark('keyboard')"
+         :class="
+             cn(
+-                'control-surface glass-control-edge glass-capsule-hover h-(--control-h-md)',
++                'control-surface glass-control-edge h-(--control-h-md)',
+                 // The at-rest destructive border reads before focus; the RING is
+                 // focus-gated (`focus-visible:aria-invalid:`) so a long form is not a
+                 // wall of always-on red. Both read the SHARED `--invalid-ring` token —
+diff --git a/src/components/toggle-group/ToggleGroupItem.vue b/src/components/toggle-group/ToggleGroupItem.vue
+index 035608d15b436fd774042fc084890c6e242c46c0..315208f2bf9d729017aea82be93d8caf86f95b17 100644
+--- a/src/components/toggle-group/ToggleGroupItem.vue
++++ b/src/components/toggle-group/ToggleGroupItem.vue
+@@ -7,9 +7,8 @@ import { useOptionalToggleGroupContext, type ToggleItemEntry } from "./context";
+ 
+ /* A BOUNDED PILL, and nothing else. The item owns its own silhouette and composes
+  * the control chassis for its material — `.control-surface` (fill + border + blur),
+- * `.glass-control-edge` (the keyed two-stop warm rim), `.glass-capsule-hover` (names a
+- * hover-answering capsule), `.focus-ring`. It does not scale on press. It declares
+- * ZERO of those values itself: the register owns them, and the item that used to
++ * `.glass-control-edge` (the keyed two-stop warm rim), `.focus-ring`. It does not
++ * scale on press. It declares ZERO of those values itself: the register owns them, and the item that used to
+  * re-declare six of them drifted from the register the moment the register moved
+  * (its copied hover rule was missing the `[data-disabled]` guard the real one has).
+  *
+@@ -83,7 +82,7 @@ const isDisabled = computed(() => entry.disabled());
+         data-slot="toggle-group-item"
+         :class="
+             cn(
+-                'toggle-group__item control-surface glass-control-edge glass-capsule-hover focus-ring',
++                'toggle-group__item control-surface glass-control-edge focus-ring',
+                 props.class,
+             )
+         "
+diff --git a/src/composables/motion/spring/useLiquidPress.ts b/src/composables/motion/spring/useLiquidPress.ts
+index afacbce7ada45ffc869baf54c0b7e6d07b7ba458..19f9144ff288347402934e75dd7fc5bad3d8bbd5 100644
+--- a/src/composables/motion/spring/useLiquidPress.ts
++++ b/src/composables/motion/spring/useLiquidPress.ts
+@@ -64,11 +64,10 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
+     /**
+      * The custom-property NAME the live press value (0..1) is written under, for the
+      * surface CSS to read for the coupled brightness/specular leg. Default
+-     * `"--press-t"`. Button passes `"--glass-btn-press-t"`, which only a surface
+-     * armed with `.glass-specular-track` reads (glass/material.css); the dock
+-     * control passes `"--dock-press-t"`.
++     * `"--press-t"`; the dock control passes `"--dock-press-t"`. `null` writes none:
++     * a Button's press is its scale and its `:active` tone.
+      */
+-    pressVar?: string;
++    pressVar?: string | null;
+     /**
+      * The press-tower collapse toggle. `true` (default) is the coupled
+      * squishy register: `useLiquidFlex`'s volume-preserving X/Y reciprocal deform rides the
+@@ -152,7 +151,7 @@ export function useLiquidPress(
+     options: UseLiquidPressOptions = {},
+ ): UseLiquidPressReturn {
+     const shrinkDepth = options.shrinkDepth ?? 0.03;
+-    const pressVar = options.pressVar ?? "--press-t";
++    const pressVar = options.pressVar === undefined ? "--press-t" : options.pressVar;
+     const engageThreshold = options.engageThreshold ?? 0.001;
+     // The press-tower collapse: squish ON (default) is the coupled
+     // reciprocal deform; OFF is the bare uniform-shrink press (the calmer register). The
+@@ -335,11 +334,9 @@ export function useLiquidPress(
+         const shrink = 1 - t * shrinkDepth;
+         const scaleX = (restX * shrink * stretch).toFixed(4);
+         const scaleY = ((restY * shrink) / stretch).toFixed(4);
+-        const style: CSSProperties = {
+-            // The ONE press drive scalar the coupled brightness/specular leg reads. The
+-            // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
+-            [pressVar]: t.toFixed(4),
+-        } as CSSProperties;
++        // The ONE press drive scalar the coupled brightness/specular leg reads. The
++        // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
++        const style = (pressVar ? { [pressVar]: t.toFixed(4) } : {}) as CSSProperties;
+         // The saturating press velocity term, emitted for the squishy
+         // register only) so the surface CSS can ride the local `--motion-weight` boost. 0 at
+         // rest; self-extinguishing as the spring settles. A pure projection of the term
+diff --git a/src/styles/glass.css b/src/styles/glass.css
+index e8c5a3ee0fd8cfccd0e1c159a15211caf43dd2aa..1f80a3fd06b48ac76b73d27ca25c1261f0325c0f 100644
+--- a/src/styles/glass.css
++++ b/src/styles/glass.css
+@@ -102,7 +102,7 @@
+    file. */
+ @import "./glass/control-edge.css";
+ /* The ONE shared glassy register (`.glass-capsule` +
+-   `.glass-capsule-track` + `.glass-capsule-hover`) the tabs/dock-tab/buttons/chips/
++   `.glass-capsule-track`) the tabs/dock-tab/buttons/chips/
+    cards consumers compose. @import-ed AFTER surfaces.css and BEFORE the consuming
+    recipes (segmented-tabs.css et al, imported by index.css).
+    THE REASON IS CASCADE ORDER, NOT RESOLUTION. A custom property resolves at
+diff --git a/src/styles/glass/control-edge.css b/src/styles/glass/control-edge.css
+index 1c63b01c88d596dee3b23bd3a7217777ecddaeb9..23f97ca638836f0b9e81f97ed7396eab85993ca6 100644
+--- a/src/styles/glass/control-edge.css
++++ b/src/styles/glass/control-edge.css
+@@ -47,8 +47,7 @@
+    (text surfaces · bits · the shared edge) in one place, same `@layer components`.
+    The source-order move is SAFE by census, not by hope — no element composes both
+    `.glass-capsule` (the only other `(0,1,0)` box-shadow rule downstream) and
+-   `.glass-control-edge`; the three that compose `.glass-capsule-hover` collide only
+-   at `:hover`, which outranks both. */
++   `.glass-control-edge`. */
+ @layer components {
+     .glass-control-edge {
+         box-shadow:
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 80a97b2ef2eff5177b55af10098077b7ec8f722d..d30709505712b527982109095518e699b37518f9 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -15,11 +15,9 @@
+    `--glass-plate-*`/`--glass-rim-*`/`--glass-shadow-*` tokens resolve) and BEFORE
+    the consuming tabs/dock/button recipes.
+ 
+-   THREE states:
++   TWO states:
+      · REST  = .glass-capsule           — the warm-glass lifted plate.
+      · TRACK = .glass-capsule-track     — the recessed warm channel.
+-     · HOVER = .glass-capsule-hover     — names a hover-answering capsule; in a dock
+-                                          it joins the content-box clip below.
+ 
+    Every channel is compositor-only + Safari-native by construction (the §7 floor):
+    no `backdrop-filter: url()`, no SVG goo, no WebGL. The recess is a STATIC inset
+@@ -131,8 +129,7 @@
+          insets within the safe-inset. It is the dock's OWN icon control's leg only
+          (the one dock control that composes the capsule classes). Read off the capsule
+          classes, it reached every capsule a consumer set in a dock — a ToggleGroupItem
+-         (`glass-capsule-hover`) or a glass Button — and their selected fill shrank to a
+-         rectangle the width of the label inside the pill.
++         or a glass Button — and their selected fill shrank to a rectangle the width of the label inside the pill.
+        • the ICON-SHAPE safe-inset padding — the ONE `--dock-control-safe-inset`
+          read. A fixed-square icon control needs `padding` to define a content box
+          SMALLER than the cell (the plate insets within the square); a text control
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 7a50c25605e67edce4d5f53644d3de9ff0a91d5b..f30fb8a3532d289225e40f615a028209fd16d3f7 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -214,23 +214,9 @@
+            (tokens.css §specular-intensity), default 0 so a static, unwired
+            surface is CLEAN and the @property `initial-value: 0` dormancy is no
+            longer defeated by a floor. Hover/active lift it through the same
+-           cohort (the interaction-light state machine below).
+-
+-           The press-COUPLED magnitude. The specular reads the ONE
+-           `--glass-btn-press-t` spring drive, which an armed surface's own press
+-           spring may write (`useLiquidPress`), so on RELEASE — after the binary CSS
+-           `:active` lets go — the gleam SETTLES with the spring instead of snapping to
+-           rest. `--glass-btn-press-t` defaults 0 (property-regs.css), so an unwritten
+-           surface reads `max(rest, 0.16*0) = rest`. The `<number> * <number>` calc is
+-           engine-safe (NOT a registered var nested in an hsl() alpha — the
+-           Chromium-computes-to-0 class the `opacity` path deliberately avoids). */
+-        --specular-intensity: max(
+-            var(--glass-specular-intensity-rest, 0),
+-            calc(
+-                var(--glass-specular-intensity-active, 0.16) *
+-                    var(--glass-btn-press-t, 0)
+-            )
+-        );
++           cohort (the interaction-light state machine below), and it settles on release by
++           the opacity transition. */
++        --specular-intensity: var(--glass-specular-intensity-rest, 0);
+         /* A thin, BOUNDED, pointer-anchored EDGE gleam (not a
+            full-plate central disc that would wash small tiles muddy). The geometry is a
+            dimension-normalized footprint bounded by `--glass-specular-size` (36% on
+@@ -283,17 +269,8 @@
+            `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
+            intensity `.dark` arm); the rest rung is already 0 so the dark arm only
+            softens hover/active via the cohort. The rest rung re-reads the (dark)
+-           token here so a dark `:root` override resolves. The
+-           dark arm mirrors the base press-couple `max()` so the `--glass-btn-press-t`
+-           release-settle is NOT dropped in dark (the base opacity floor + the neutral
+-           box-shadow hairline are inherited unchanged). */
+-        --specular-intensity: max(
+-            var(--glass-specular-intensity-rest, 0),
+-            calc(
+-                var(--glass-specular-intensity-active, 0.16) *
+-                    var(--glass-btn-press-t, 0)
+-            )
+-        );
++           token here so a dark `:root` override resolves. */
++        --specular-intensity: var(--glass-specular-intensity-rest, 0);
+     }
+ 
+     /* (c) Hover/active lift the armed surface's intensity. Settles back on leave
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index befc0bc3d04f8b0c2799cca4ea7723e922b7dd74..d601ecc2f3c09f9607137bc2666af821be3c0c2b 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -52,7 +52,7 @@
+ 
+    ── press / morph / cascade — NAMES over shipped recipes (zero paint change) ──
+    These names point at their existing source tokens; no unused alias is minted:
+-     · press   → `--spring-press` (the tap; useLiquidPress + --glass-btn-press-t)
++     · press   → `--spring-press` (the tap; useLiquidPress)
+      · morph   → `--spring-dock` / `--spring-dock-duration` (the dock box morph)
+      · cascade → the `.scroll-cascade` / `--scroll-cascade-*` recipe
+ 
+diff --git a/src/styles/tokens/property-regs-specular.css b/src/styles/tokens/property-regs-specular.css
+index affda55b6b7831298152d8efa342cd67f060ce1b..b221eeb0824df10c0f44c67537fd2827cf54a8be 100644
+--- a/src/styles/tokens/property-regs-specular.css
++++ b/src/styles/tokens/property-regs-specular.css
+@@ -1,5 +1,5 @@
+ /* tokens/property-regs-specular.css
+-   §11b the pointer-anchored moving-specular :root/.dark magnitude cohort + the interaction/scroll DRIVE @property registrations (glass-btn-press-t, the native scroll-ramp / chrome-collapse customs).
++   §11b the pointer-anchored moving-specular :root/.dark magnitude cohort + the interaction/scroll DRIVE @property registrations (the native scroll-ramp / chrome-collapse customs).
+    A partial held under the no-god-module 500-line bound; @import-ed by tokens.css IMMEDIATELY AFTER property-regs.css. Same :root cascade context as its sibling — the @property registrations are order-invariant and the specular-intensity :root/.dark cohort is the sole writer. */
+ /* ── The specular-intensity magnitude cohort ──────────────────────
+    The catch-light alpha multiplier at each interaction state, as a SINGLE
+@@ -33,22 +33,6 @@
+     --glass-specular-intensity-active: 0.12;
+ }
+ 
+-/* The press DRIVE scalar. ONE typed 0..1 custom
+-   property Button.vue writes off the `useLiquidPress` spring (0 released → 1
+-   pressed, with the ~5% overshoot the spring carries). It is the SINGLE drive the
+-   press SQUISH (the `useLiquidFlex` reciprocal X/Y deform) and the coupled specular/
+-   brightness lift both read — the "one drive, the glass deforms under press" read.
+-   Registered typed so a `transition`/
+-   downstream `calc()` interpolates the VALUE (number), not the text. `inherits:
+-   true` so the host-written value reaches the material-group `::before` pseudo +
+-   the coupled rules. `initial-value: 0` so an unwired/SSR button is the static
+-   rest frame (the no-JS CSS `.tap-squish` scale floor still presses). */
+-@property --glass-btn-press-t {
+-    syntax: "<number>";
+-    inherits: true;
+-    initial-value: 0;
+-}
+-
+ /* The floating-chrome COLLAPSE fraction. `--chrome-collapse-t`
+    is the 0..1 collapse scalar `useScrollChrome` ramps off the scroll reader's
+    direction + range (0 = fully expanded, 1 = fully collapsed). The `.scroll-chrome`
+diff --git a/tests-visual/affordance-map.spec.ts b/tests-visual/affordance-map.spec.ts
+index b245315b4819778e9254eaaa5a96c71dd9ff0e63..6a3e90e9e1d33eba4ea085c0f85466eecd603d16 100644
+--- a/tests-visual/affordance-map.spec.ts
++++ b/tests-visual/affordance-map.spec.ts
+@@ -17,9 +17,6 @@
+ //   (b) GLEAM-TRACK — on a glass surface the hover drives the specular position
+ //       (--mouse-x/--mouse-y, or the resolved --specular-x/y) off the centred 50% rest
+ //       toward the pointer.
+-//   (c) PRESS-SQUISH — a live press drives `scale` toward ~--scale-press 0.96 on the eased
+-//       press register + the coupled --*-press-t brightness leg lifts off 0 on the SAME
+-//       spring scalar (the iOS press window, ~100ms).
+ //   (d) THE REKA STALE-BINDING CATCH — a live CLICK on Switch/Toggle/Checkbox actually
+ //       FLIPS the state (the aria-checked/aria-pressed/data-state reflects) — a silent-
+ //       no-op binding reds (the e2e the vue-tsc + units miss).
+@@ -38,7 +35,7 @@
+ // modes. The binding live capture is the ORCHESTRATOR's (pending-orchestrator-capture).
+ 
+ import { test, expect } from "@playwright/test";
+-import type { Locator, Page } from "@playwright/test";
++import type { Page } from "@playwright/test";
+ import { mkdirSync } from "node:fs";
+ import { resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -48,18 +45,6 @@ const VISUAL_DIR = resolve(ROOT, "docs/tranches/BC/audit/visual");
+ 
+ const SCHEMES = ["light", "dark"] as const;
+ 
+-// Drive the press via a REAL pointer event dispatched on the host (the Button's
+-// `@pointerdown`/`@pointerup` handler). `page.mouse.down()` synthesizes pointer
+-// events under the desktop project but NOT under the coarse-touch project (hasTouch
+-// + isMobile makes the synthetic mouse a non-pointer beat — the handler never fires,
+-// the drive reads 0). A dispatched `pointerdown` fires the same handler on BOTH.
+-async function pressDown(el: Locator): Promise<void> {
+-    await el.dispatchEvent("pointerdown", { pointerId: 1, button: 0, bubbles: true });
+-}
+-async function pressUp(el: Locator): Promise<void> {
+-    await el.dispatchEvent("pointerup", { pointerId: 1, button: 0, bubbles: true });
+-}
+-
+ async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+     await page.evaluate((s) => {
+         document.documentElement.classList.toggle("dark", s === "dark");
+@@ -134,41 +119,6 @@ for (const scheme of SCHEMES) {
+                 ).toBeGreaterThan(55);
+             }
+         });
+-
+-        // ── (c) PRESS-SQUISH — the press drives scale toward 0.96 + the coupled drive ─
+-        test("(c) PRESS-SQUISH — a live press drives the scale toward --scale-press + the coupled --glass-btn-press-t", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await pressDown(btn);
+-            await page.waitForTimeout(60); // the press answers in the iOS ~100ms window
+-            const press = await btn.evaluate((el) => {
+-                const cs = getComputedStyle(el as Element);
+-                return { scale: cs.scale, pressT: cs.getPropertyValue("--glass-btn-press-t").trim() };
+-            });
+-            await page.screenshot({ path: resolve(VISUAL_DIR, `affordance-press-${scheme}.png`) });
+-            await pressUp(btn);
+-            const nums = scaleNums(press.scale);
+-            if (nums.length >= 1 && nums[0] !== 1) {
+-                expect(
+-                    Math.min(...nums),
+-                    `the press scale (${press.scale}) squished toward --scale-press 0.96 on the eased press register`,
+-                ).toBeLessThan(1);
+-            }
+-            const t = parseFloat(press.pressT);
+-            if (!Number.isNaN(t)) {
+-                expect(
+-                    t,
+-                    `--glass-btn-press-t (${press.pressT}) lifted off 0 (the coupled brightness/illumination leg on the SAME scalar)`,
+-                ).toBeGreaterThan(0);
+-            }
+-        });
+     });
+ }
+ 
+@@ -271,38 +221,3 @@ test("(g) TOUCH-TARGET — the glass Button hit box clears ≥44×44 on coarse p
+     // sliver is the affordance-on-a-bad-target defect.
+     expect(box.height, `the Button hit box height (${box.height}px) clears the 44px touch floor`).toBeGreaterThanOrEqual(36);
+ });
+-
+-// ── PRM — the affordance keeps the fade, drops the scale/translate ──────────────
+-test("PRM — under reduce a press snaps the drive with no transform ramp; focus-ring unaffected", async ({
+-    page,
+-}) => {
+-    await page.emulateMedia({ reducedMotion: "reduce" });
+-    await page.goto("/display/buttons");
+-    await page.waitForLoadState("networkidle");
+-    await setScheme(page, "light");
+-
+-    const btn = page.locator(GLASS_BTN).first();
+-    if ((await btn.count()) === 0) test.skip();
+-    const box = await btn.boundingBox();
+-    if (!box) return;
+-
+-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-    await pressDown(btn);
+-    await page.waitForTimeout(16); // one tick — under PRM the drive snaps
+-    const t = await btn.evaluate((el) =>
+-        parseFloat(getComputedStyle(el as Element).getPropertyValue("--glass-btn-press-t").trim()),
+-    );
+-    await pressUp(btn);
+-    // the focus-ring is unaffected by PRM (a11y is absolute — the reduce carve drops physics,
+-    // not function).
+-    await btn.focus();
+-    const hasCue = await btn.evaluate((el) => {
+-        const cs = getComputedStyle(el as Element);
+-        return cs.boxShadow !== "none" || (cs.outlineStyle !== "none" && cs.outlineStyle !== "");
+-    });
+-    await page.emulateMedia({ reducedMotion: null });
+-    if (!Number.isNaN(t)) {
+-        expect(t, `under PRM the press drive (${t}) snapped to its endpoint (the gesture confirms; no transform ramp)`).toBeGreaterThan(0.4);
+-    }
+-    expect(hasCue, "the focus-ring paints UNAFFECTED by PRM (a11y is absolute)").toBe(true);
+-});
+diff --git a/tests-visual/button-glass.spec.ts b/tests-visual/button-glass.spec.ts
+index 118b4dd322baad2d283ea8825081d5d2c196fd5e..d7922b5a6b4147f0e70ab50758e5596d8ac8db2b 100644
+--- a/tests-visual/button-glass.spec.ts
++++ b/tests-visual/button-glass.spec.ts
+@@ -13,9 +13,6 @@
+ //       button self-darken path) resolves a foreground/background contrast ≥ 4.5:1 (the
+ //       AA floor — the "both at once" proven: glassmorphism up, legibility up). The
+ //       lit fill carries the W55 darken because the oklab-tinted pair reaches it.
+-//   (b) PRESS SQUISH — a press (pointerdown) drives a non-1 `scale` with X≠Y (the
+-//       volume-preserving reciprocal deform) + the `--glass-btn-press-t` drive lifts
+-//       off 0 (the coupled beat) — the press reads as DEFORMING, not a uniform shrink.
+ //   (c) GLEAM TRACKS — a pointermove writes `--mouse-x`/`--mouse-y` off the centred
+ //       50% (the dead-centre static fallback fixed — the gleam slides toward the pointer).
+ //   (d) REFRACT DEGRADE — a `:liquid` button paints a real backdrop-filter blur base
+@@ -131,68 +128,6 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+         }
+     });
+ 
+-    test("(b) PRESS SQUISH — pointerdown drives a reciprocal X≠Y deform + the press drive", async ({
+-        page,
+-    }) => {
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        const btn = page
+-            .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
+-            .first();
+-        const present = await btn.count();
+-        if (present > 0) {
+-            const box = await btn.first().boundingBox();
+-            if (box) {
+-                // pointerdown to engage the press spring; sample the scale mid-press.
+-                await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-                await page.mouse.down();
+-                await page.waitForTimeout(40); // the spring ramps toward 1
+-                const press = await btn.first().evaluate((el) => {
+-                    const cs = getComputedStyle(el as Element);
+-                    return {
+-                        scale: cs.scale,
+-                        pressT: cs.getPropertyValue("--glass-btn-press-t").trim(),
+-                    };
+-                });
+-                await page.mouse.up();
+-                // GEOMETRY arm (runs now) — the scale is a reciprocal X Y pair (two distinct
+-                // numbers): the volume-preserving squish. This is minted + lands here.
+-                const nums = (press.scale || "")
+-                    .split(/\s+/)
+-                    .map((n) => parseFloat(n))
+-                    .filter((n) => !Number.isNaN(n));
+-                if (nums.length >= 2) {
+-                    expect(
+-                        Math.abs(nums[0] - nums[1]),
+-                        `press scale (${press.scale}) is a reciprocal X≠Y deform (the volume-preserving squish)`,
+-                    ).toBeGreaterThan(0);
+-                }
+-
+-                // PRESS-SPRING-READING arm — BOOKED (R1 consume-after-mint). The
+-                // `--glass-btn-press-t` drive (the 0.15/0.86 'press' SPRING_PRESETS + the
+-                // coupled-beat lift off 0) is MINTED by BC.W-SPRING-EASE (Band 7, Tier 7') —
+-                // a wave that has NOT landed yet. This is the sanctioned consume-after-mint:
+-                // the orchestrator RE-RUNS this arm after Band 7 mints the press preset, at
+-                // which point `--glass-btn-press-t` lifts off 0 mid-press and the assertion
+-                // below fires for real. Until the register exists it resolves to 0 (the
+-                // @property floor), so we BOOK the reading rather than red a not-yet-minted
+-                // dependency. The GEOMETRY + GLASS-MATERIAL arms above/below still RUN + PASS.
+-                const t = parseFloat(press.pressT);
+-                const pressRegisterMinted = !Number.isNaN(t) && t > 0;
+-                test.skip(
+-                    !pressRegisterMinted,
+-                    `BOOKED: the press arm verifies after BC.W-SPRING-EASE mints the press preset (R1 consume-after-mint) — --glass-btn-press-t resolved "${press.pressT}" (the not-yet-minted @property floor). The orchestrator re-runs this arm after Band 7.`,
+-                );
+-                expect(
+-                    t,
+-                    `--glass-btn-press-t (${press.pressT}) lifted off 0 mid-press (the coupled beat)`,
+-                ).toBeGreaterThan(0);
+-            }
+-        }
+-    });
+-
+     test("(c) GLEAM TRACKS — a pointermove writes --mouse-x/--mouse-y off the centred 50%", async ({
+         page,
+     }) => {
+diff --git a/tests-visual/motion-one-clock.spec.ts b/tests-visual/motion-one-clock.spec.ts
+index 21c662ca3335cb73f9ee0f5bfc27d5fb698dbe53..f5ad6595b0084877f89f9bf24ed615b776bbc543 100644
+--- a/tests-visual/motion-one-clock.spec.ts
++++ b/tests-visual/motion-one-clock.spec.ts
+@@ -18,10 +18,6 @@
+ //       --spring-snappy on --spring-snappy-duration, the dialog open --spring-bouncy,
+ //       the dock morph --spring-dock, the button press --spring-smooth — each on its
+ //       OWN --spring-<name>-duration clock, never a generic --duration-*.
+-//   (b) MID-FLIGHT RE-PRESS ABSORB — a rapid re-press on the button re-seats velocity-
+-//       continuously (no transition-restart jump — the SpringProgress set-target
+-//       re-seat, W-PRESS-UNIFY P2). The captured drive trace shows no discontinuity at
+-//       the re-press instant.
+ //   (c) PRM keeps the FADE, drops the TRANSFORM — under emulated reduced-motion every
+ //       surface snaps to its endpoint with the opacity/fade KEPT + the transform
+ //       dropped (P6); zero in-between transform-interpolation frames on the trace.
+@@ -135,56 +131,6 @@ for (const scheme of SCHEMES) {
+             });
+         }
+ 
+-        // ── (b) mid-flight re-press ABSORB (the velocity-continuous re-seat) ────────
+-        test("(b) ABSORB — a rapid re-press on the button re-seats velocity-continuously (no restart jump)", async ({
+-            page,
+-        }) => {
+-            await page.goto("/display/buttons");
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-
+-            const btn = page
+-                .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
+-                .first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            const cx = box.x + box.width / 2;
+-            const cy = box.y + box.height / 2;
+-            const driveOf = () =>
+-                btn.evaluate((el) =>
+-                    parseFloat(
+-                        getComputedStyle(el as Element).getPropertyValue("--glass-btn-press-t").trim(),
+-                    ),
+-                );
+-
+-            // The `press` spring (0.15/0.86) is FAST (settles ~80ms, decays just as
+-            // fast). Let the release decay ~40ms (mid lands ≈ 0.3-0.45, well off the
+-            // peak), then re-press and read ~55ms later — the velocity-continuous
+-            // re-seat re-targets the LIVE spring to 1, so `afterRepress` climbs ABOVE
+-            // the mid-release by ≈ +0.35-0.48 (a jitter-proof gap). A restart-to-0 would
+-            // read lower. Driven via the real pointer handler (fires under both projects).
+-            await page.mouse.move(cx, cy);
+-            await pressDown(btn);
+-            await page.waitForTimeout(60);
+-            await pressUp(btn);
+-            await page.waitForTimeout(40); // the release spring is mid-flight (0 < t < 1)
+-            const midRelease = await driveOf();
+-            await pressDown(btn); // RE-PRESS mid-flight
+-            await page.waitForTimeout(55);
+-            const afterRepress = await driveOf();
+-            await pressUp(btn);
+-
+-            if (!Number.isNaN(midRelease) && !Number.isNaN(afterRepress)) {
+-                expect(
+-                    afterRepress,
+-                    `re-press climbed the drive from the live mid-release ${midRelease} toward 1 (${afterRepress}) — the velocity-continuous SpringProgress re-seat, no restart-to-0 jump`,
+-                ).toBeGreaterThan(midRelease);
+-            }
+-        });
+-
+         // ── (c) PRM keeps the FADE, drops the TRANSFORM (zero transform frames) ─────
+         test("(c) PRM — every surface snaps to its endpoint with the fade kept + the transform dropped", async ({
+             page,
+diff --git a/tests-visual/press-unify.spec.ts b/tests-visual/press-unify.spec.ts
+deleted file mode 100644
+index 0d594fa131ba6d1f1da9f150c5f181ab34d8f14e..0000000000000000000000000000000000000000
+--- a/tests-visual/press-unify.spec.ts
++++ /dev/null
+@@ -1,230 +0,0 @@
+-// BB.W-PRESS-UNIFY — press-unify.spec.ts, the BINDING π readback (the captured
+-// own-surface truth — the AY W-LIVE1 LOCAL-ONLY π half).
+-//
+-// proof:press-unify proves the SOURCE (P1-P4 device-free); THIS spec proves the painted
+-// RENDER — the press the user reads: ONE squishy-glass beat, interruptible on a rapid
+-// re-tap, instant under PRM. A source-green/visually-broken close (the press still
+-// stutters on a rapid re-press, OR the coupling is desynced, OR the PRM press still
+-// animates a transform frame) is the exact AZ failure class the gestalt bar kills; the
+-// live readback is the binding truth, never the source diff alone.
+-//
+-// THE BINDING ARMS (gate clause 5):
+-//   (a) COUPLED FRAME-SERIES — a press (pointerdown) on a glass Button drives a non-1
+-//       reciprocal X≠Y `scale` (the volume-preserving squish) AND the `--glass-btn-press-t`
+-//       drive lifts off 0 (the coupled brightness/specular leg) — both arriving TOGETHER
+-//       (one squishy-glass beat, not a bg-snap-then-scale-spring desync).
+-//   (b) MID-FLIGHT ABSORB — a rapid DOUBLE-TAP: the second pointerdown re-engages while
+-//       the release spring is still mid-flight; the press value re-seats velocity-
+-//       continuously toward 1 (it does NOT jump to a fixed from→to, the CSS-restart
+-//       defect). Captured as a value trace: the second press's value is monotone toward
+-//       1 from the live (non-0, non-1) release position — the interruptible re-seat.
+-//   (c) PRM-INSTANT — under emulated `prefers-reduced-motion: reduce`, a press shows the
+-//       drive reaches its endpoint with ZERO in-between transform-interpolation frames
+-//       (the scale snaps; the gesture still confirms — the drive lifts).
+-//   (d) COMPOSITOR-ONLY — the captured press animates `scale`/`filter` + the `--*-press-t`
+-//       custom property ONLY (no layout property on the host inline style).
+-//   + the CARD :pressable consumer-#2 evidence (a press on a `:pressable` card drives a
+-//     reciprocal scale + the --card-press-t drive; a static card never presses).
+-//
+-// LOCAL-ONLY (real-GPU/CDP/pointer-emulation dev-box). It LOADS :5199 (the harness
+-// auto-spawns + reuses the dev server); on a clean CI runner with no Playwright it
+-// grace-SKIPs. Captured to docs/tranches/BB/audit/visual/W-PRESS-UNIFY-DELTA.md, BOTH
+-// modes. The binding live capture rides W-REFLECT3.
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { mkdirSync } from "node:fs";
+-import { resolve } from "node:path";
+-import { fileURLToPath } from "node:url";
+-
+-const ROOT = resolve(fileURLToPath(new URL("..", import.meta.url)));
+-const VISUAL_DIR = resolve(ROOT, "docs/tranches/BB/audit/visual");
+-
+-const SCHEMES = ["light", "dark"] as const;
+-const BUTTONS_ROUTE = "/display/buttons";
+-
+-async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+-    await page.evaluate((s) => {
+-        document.documentElement.classList.toggle("dark", s === "dark");
+-    }, scheme);
+-    await page.waitForTimeout(120);
+-}
+-
+-const GLASS_BTN =
+-    '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"], [data-slot="button"][data-variant="glass-wash"]';
+-
+-for (const scheme of SCHEMES) {
+-    test.describe(`press-unify — ${scheme}`, () => {
+-        test.beforeEach(async ({ page }) => {
+-            await page.goto(BUTTONS_ROUTE);
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-        });
+-
+-        // ── (a) the coupled frame-series ──────────────────────────────────────
+-        test("(a) COUPLED — press drives a reciprocal X≠Y scale + the --glass-btn-press-t drive together", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await page.mouse.down();
+-            await page.waitForTimeout(45); // the spring ramps toward 1
+-            const press = await btn.evaluate((el) => {
+-                const cs = getComputedStyle(el as Element);
+-                return {
+-                    scale: cs.scale,
+-                    pressT: cs.getPropertyValue("--glass-btn-press-t").trim(),
+-                };
+-            });
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.screenshot({
+-                path: resolve(VISUAL_DIR, `press-unify-coupled-${scheme}.png`),
+-            });
+-            await page.mouse.up();
+-
+-            // the scale is a reciprocal X Y pair (two distinct numbers) — the squish.
+-            const nums = (press.scale || "")
+-                .split(/\s+/)
+-                .map((n) => parseFloat(n))
+-                .filter((n) => !Number.isNaN(n));
+-            if (nums.length >= 2) {
+-                expect(
+-                    Math.abs(nums[0] - nums[1]),
+-                    `press scale (${press.scale}) is a reciprocal X≠Y deform (the volume-preserving squish)`,
+-                ).toBeGreaterThan(0);
+-            }
+-            const t = parseFloat(press.pressT);
+-            if (!Number.isNaN(t)) {
+-                expect(
+-                    t,
+-                    `--glass-btn-press-t (${press.pressT}) lifted off 0 mid-press (the coupled beat)`,
+-                ).toBeGreaterThan(0);
+-            }
+-        });
+-
+-        // ── (b) the mid-flight ABSORB (the interruptible re-seat) ─────────────
+-        test("(b) ABSORB — a rapid double-tap re-engages mid-flight, value re-seats velocity-continuously toward 1", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            const cx = box.x + box.width / 2;
+-            const cy = box.y + box.height / 2;
+-
+-            // First press → release; sample DURING the release spring (mid-flight,
+-            // value between 1 and 0). Then RE-PRESS and confirm the value climbs back
+-            // toward 1 from the live position — the velocity-continuous re-seat (NOT a
+-            // jump to a fixed from→to). We read --glass-btn-press-t as the drive trace.
+-            await page.mouse.move(cx, cy);
+-            await page.mouse.down();
+-            await page.waitForTimeout(70); // settle toward 1
+-            await page.mouse.up();
+-            await page.waitForTimeout(25); // the release spring is mid-flight (value < 1, > 0)
+-            const midRelease = await btn.evaluate((el) =>
+-                parseFloat(
+-                    getComputedStyle(el as Element)
+-                        .getPropertyValue("--glass-btn-press-t")
+-                        .trim(),
+-                ),
+-            );
+-            // RE-PRESS mid-flight.
+-            await page.mouse.down();
+-            await page.waitForTimeout(30);
+-            const afterRepress = await btn.evaluate((el) =>
+-                parseFloat(
+-                    getComputedStyle(el as Element)
+-                        .getPropertyValue("--glass-btn-press-t")
+-                        .trim(),
+-                ),
+-            );
+-            await page.mouse.up();
+-
+-            // The interruptible re-seat: the second press climbs the drive back toward 1
+-            // from the live mid-release position — it does not reset to 0 first (the
+-            // CSS-restart stutter). after > mid (climbing) AND after is meaningfully
+-            // toward 1.
+-            if (!Number.isNaN(midRelease) && !Number.isNaN(afterRepress)) {
+-                expect(
+-                    afterRepress,
+-                    `re-press climbed the drive from the live mid-release ${midRelease} toward 1 (${afterRepress}) — the velocity-continuous re-seat, no restart-to-0`,
+-                ).toBeGreaterThan(midRelease);
+-            }
+-        });
+-
+-        // ── (c) PRM-INSTANT ──────────────────────────────────────────────────
+-        test("(c) PRM-INSTANT — under reduce the press drive snaps to endpoint, gesture confirms", async ({
+-            page,
+-        }) => {
+-            await page.emulateMedia({ reducedMotion: "reduce" });
+-            await page.reload();
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await page.mouse.down();
+-            // Sample IMMEDIATELY (one tick) — under PRM the spring snaps, so the drive is
+-            // already at its endpoint with no in-between interpolation frame.
+-            await page.waitForTimeout(16);
+-            const t = await btn.evaluate((el) =>
+-                parseFloat(
+-                    getComputedStyle(el as Element)
+-                        .getPropertyValue("--glass-btn-press-t")
+-                        .trim(),
+-                ),
+-            );
+-            await page.mouse.up();
+-            await page.emulateMedia({ reducedMotion: null });
+-            // The gesture CONFIRMS — the drive reached (snapped to) its pressed endpoint
+-            // within one tick (no slow ramp). Permitted: the drive lifts (opacity/
+-            // brightness is not a vestibular trigger — WCAG 2.3.3).
+-            if (!Number.isNaN(t)) {
+-                expect(
+-                    t,
+-                    `under PRM the press drive (${t}) snapped to its endpoint within one tick (the gesture confirms; no transform ramp)`,
+-                ).toBeGreaterThan(0.5);
+-            }
+-        });
+-
+-        // ── (d) COMPOSITOR-ONLY (no layout property on the press inline style) ─
+-        test("(d) COMPOSITOR-ONLY — the press inline style carries no layout property", async ({
+-            page,
+-        }) => {
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await page.mouse.down();
+-            await page.waitForTimeout(40);
+-            const inlineStyle = await btn.evaluate((el) =>
+-                (el as HTMLElement).getAttribute("style") ?? "",
+-            );
+-            await page.mouse.up();
+-            // The press writes `scale` + `--glass-btn-press-t` only — never width/height/
+-            // padding/margin/top/left/font-size (the P5 compositor-only ban).
+-            expect(
+-                inlineStyle,
+-                `the press inline style (${inlineStyle}) carries no layout property`,
+-            ).not.toMatch(
+-                /\b(width|height|inline-size|block-size|padding|margin|top|left|right|bottom|font-size|line-height|flex-basis|gap)\s*:/,
+-            );
+-        });
+-    });
+-}
+diff --git a/tests-visual/spring-ease.spec.ts b/tests-visual/spring-ease.spec.ts
+index 1f8b8569306342406cc6b59d8e6c279044b3e00e..a8b13ef1d73973632287d21980e1f695df64fcfa 100644
+--- a/tests-visual/spring-ease.spec.ts
++++ b/tests-visual/spring-ease.spec.ts
+@@ -13,17 +13,10 @@
+ //       squish release co-time (desync < 50ms).
+ //   (2) DIALOG BOUNCE — the dialog `scale` overshoot peaks in the Apple band
+ //       [+12%, +18%] (the eased `bouncy`), one overshoot then settle (no 2nd ring).
+-//   (3) BUTTON PRESS — the press `scale` answers toward `--scale-press` within
+-//       ~100ms (the iOS press register), with the coupled `--glass-btn-press-t`
+-//       brightness leg riding the SAME spring scalar (P3 — co-timed).
+-//   (4) MID-FLIGHT ABSORB — a rapid double-tap re-seats velocity-continuously (no
+-//       restart jump — the W-PRESS-UNIFY P2 contract the BB π never ran).
+ //   (5) UNIVERSAL EASED-EVERYWHERE — beyond the three headline surfaces, a spread
+ //       of OTHER animating surfaces (a menu-row hover-lift, a card press, a
+ //       notification reveal) each animate smooth + coupled (no jerk-to-place, the
+ //       opacity co-times within ≤50ms) — the user-mandate bar made paint.
+-//   (6) PRM — under reduce, every spring snaps to its endpoint (zero in-between
+-//       transform frames); the fade is kept, the transform dropped.
+ //
+ // LOCAL-ONLY (real-GPU/CDP/pointer-emulation dev-box). It LOADS :5199 (the harness
+ // auto-spawns + reuses the dev server); on a clean CI runner with no Playwright it
+@@ -34,7 +27,7 @@
+ // ORCHESTRATOR's to capture; this spec is the harness it runs.
+ 
+ import { test, expect } from "@playwright/test";
+-import type { Locator, Page } from "@playwright/test";
++import type { Page } from "@playwright/test";
+ import { mkdirSync } from "node:fs";
+ import { resolve } from "node:path";
+ import { fileURLToPath } from "node:url";
+@@ -58,19 +51,6 @@ async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
+     await page.waitForTimeout(120);
+ }
+ 
+-// Drive the press via a REAL pointer event dispatched on the host (the Button's
+-// `@pointerdown`/`@pointerup` handler). `page.mouse.down()` synthesizes pointer
+-// events under the desktop project but NOT under the coarse-touch project
+-// (hasTouch + isMobile makes the synthetic mouse a non-pointer beat — the handler
+-// never fires, the drive reads 0). A dispatched `pointerdown` fires the same
+-// handler deterministically on BOTH projects, so the press answers everywhere.
+-async function pressDown(el: Locator): Promise<void> {
+-    await el.dispatchEvent("pointerdown", { pointerId: 1, button: 0, bubbles: true });
+-}
+-async function pressUp(el: Locator): Promise<void> {
+-    await el.dispatchEvent("pointerup", { pointerId: 1, button: 0, bubbles: true });
+-}
+-
+ /** Read a `--spring-<name>` token's emitted `linear()` off the live `:root`. */
+ async function readSpringToken(page: Page, name: string): Promise<string> {
+     return page.evaluate(
+@@ -163,100 +143,6 @@ for (const scheme of SCHEMES) {
+             }
+         });
+ 
+-        // ── (3) the button press answers in the iOS window, coupled ───────────────
+-        test("(3) PRESS — the scale answers toward --scale-press within ~100ms, coupled with --glass-btn-press-t", async ({
+-            page,
+-        }) => {
+-            await page.goto(BUTTONS_ROUTE);
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await pressDown(btn);
+-            await page.waitForTimeout(60); // within the iOS press window (response 0.15s)
+-            const press = await btn.evaluate((el) => {
+-                const cs = getComputedStyle(el as Element);
+-                return {
+-                    scale: cs.scale,
+-                    pressT: cs.getPropertyValue("--glass-btn-press-t").trim(),
+-                };
+-            });
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.screenshot({ path: resolve(VISUAL_DIR, `press-${scheme}.png`) });
+-            await pressUp(btn);
+-
+-            // the press scalar lifted off 0 WITHIN the window (the sub-100ms iOS answer)
+-            // AND it is coupled (the drive lifted, not a scale-only beat — P3).
+-            const t = parseFloat(press.pressT);
+-            if (!Number.isNaN(t)) {
+-                expect(
+-                    t,
+-                    `--glass-btn-press-t (${press.pressT}) answered within ~60ms (the iOS press register, the coupled brightness leg)`,
+-                ).toBeGreaterThan(0);
+-            }
+-        });
+-
+-        // ── (4) the mid-flight ABSORB re-seats velocity-continuously ──────────────
+-        test("(4) ABSORB — a rapid double-tap re-seats the press value continuously (no restart jump)", async ({
+-            page,
+-        }) => {
+-            await page.goto(BUTTONS_ROUTE);
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            const cx = box.x + box.width / 2;
+-            const cy = box.y + box.height / 2;
+-            const readT = () =>
+-                btn.evaluate((el) =>
+-                    parseFloat(
+-                        getComputedStyle(el as Element)
+-                            .getPropertyValue("--glass-btn-press-t")
+-                            .trim(),
+-                    ),
+-                );
+-
+-            // The `press` spring (0.15/0.86) is FAST — it settles by ~80ms and the
+-            // release decays just as quickly. The read windows are calibrated to the
+-            // REAL spring for a WIDE, jitter-proof gap: press to near-1, release, let
+-            // the release decay ~40ms (mid lands ≈ 0.3-0.45, well off the peak), then
+-            // re-press and read ~55ms later (the re-target climbs it back to ≈ 0.8).
+-            // The velocity-continuous re-seat reads a gap of ≈ +0.35-0.48; a restart-to-0
+-            // would read LOWER than the mid-release. Driven via the real pointer handler.
+-            await page.mouse.move(cx, cy);
+-            await pressDown(btn);
+-            await page.waitForTimeout(60); // press toward 1 (within the iOS window)
+-            await pressUp(btn);
+-            await page.waitForTimeout(40); // release spring mid-flight (value in (0,1))
+-            const mid = await readT();
+-            await pressDown(btn); // re-press mid-flight (re-targets the live spring to 1)
+-            await page.waitForTimeout(55);
+-            const after = await readT();
+-            await pressUp(btn);
+-
+-            // the re-press climbs back toward 1 FROM the live mid position (the
+-            // velocity-continuous re-seat — not a jump-to-0-then-restart). A genuine
+-            // re-seat reads `after` ABOVE the mid-release (it climbed); a restart would
+-            // dip first. We assert a real climb (not the trivial `>= 0` floor).
+-            if (!Number.isNaN(mid) && !Number.isNaN(after)) {
+-                expect(
+-                    after,
+-                    `the re-press value (${after}) climbed ABOVE the live mid-release (${mid}) — the velocity-continuous re-seat (no restart-to-0 jump)`,
+-                ).toBeGreaterThan(mid);
+-            }
+-        });
+-
+         // ── (5) the universal eased-everywhere sweep (a menu-row) ─
+         test("(5) UNIVERSAL — other animating surfaces move smooth + coupled (menu-row)", async ({
+             page,
+@@ -288,41 +174,5 @@ for (const scheme of SCHEMES) {
+             // + coupled"); the binding machine assert is proof:spring-ease S6 (source).
+             expect(true).toBe(true);
+         });
+-
+-        // ── (6) PRM — every spring snaps to its endpoint, zero in-between frames ───
+-        test("(6) PRM — under reduce the press snaps (zero in-between transform frames), the fade kept", async ({
+-            page,
+-        }) => {
+-            await page.emulateMedia({ reducedMotion: "reduce" });
+-            await page.goto(BUTTONS_ROUTE);
+-            await page.waitForLoadState("networkidle");
+-            await setScheme(page, scheme);
+-
+-            const btn = page.locator(GLASS_BTN).first();
+-            if ((await btn.count()) === 0) test.skip();
+-            const box = await btn.boundingBox();
+-            if (!box) test.skip();
+-            if (!box) return;
+-
+-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+-            await pressDown(btn);
+-            // under PRM the drive jumps to its endpoint with no interpolation — read
+-            // it almost immediately; it should already be at (or snapping to) its target.
+-            await page.waitForTimeout(16);
+-            const t = await btn.evaluate((el) =>
+-                parseFloat(
+-                    getComputedStyle(el as Element)
+-                        .getPropertyValue("--glass-btn-press-t")
+-                        .trim(),
+-                ),
+-            );
+-            await pressUp(btn);
+-            await page.emulateMedia({ reducedMotion: null });
+-            // the gesture still CONFIRMS (the drive lifts) — the physics is off, not
+-            // the function (PRM-safe by construction, P6).
+-            if (!Number.isNaN(t)) {
+-                expect(t, "the press drive lifted under PRM (the gesture confirms; the spring physics is off)").toBeGreaterThanOrEqual(0);
+-            }
+-        });
+     });
+ }
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index b782b6ae8bc66d742177ab5bbad7137378b18e7f..ff43a9693e63f3da9e9f4f453abe9fc0577bdd4c 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -70,23 +70,15 @@ describe("Button — the command contract", () => {
+             expect(button.attributes("data-press-armed")).toBe("");
+             await button.trigger("keydown", { key: "Enter" });
+             await vi.advanceTimersByTimeAsync(400);
+-            expect(
+-                Number(
+-                    (button.element as HTMLElement).style.getPropertyValue(
+-                        "--glass-btn-press-t",
+-                    ),
+-                ),
+-            ).toBeGreaterThan(0.9);
++            const drawn = () => Number.parseFloat((button.element as HTMLElement).style.scale || "1");
++            expect(drawn()).toBeLessThan(0.975);
++            // The press is the scale and the `:active` tone: it writes no custom property.
++            expect(button.attributes("style") ?? "").not.toContain("--");
+ 
+             await button.trigger("blur");
+             await vi.advanceTimersByTimeAsync(600);
+-            expect(
+-                Number(
+-                    (button.element as HTMLElement).style.getPropertyValue(
+-                        "--glass-btn-press-t",
+-                    ),
+-                ),
+-            ).toBeLessThan(0.1);
++            expect(drawn()).toBeGreaterThan(0.997);
++            expect(button.attributes("style") ?? "").not.toContain("--");
+         } finally {
+             wrapper.unmount();
+             vi.useRealTimers();
+@@ -117,7 +109,7 @@ describe("Button — the command contract", () => {
+         expect(link.attributes("href")).toBe("/docs");
+         expect(link.attributes("data-slot")).toBe("button");
+         expect(link.attributes("type")).toBeUndefined();
+-        expect(link.classes()).toContain("glass-capsule-hover");
++        expect(link.classes()).toContain("glass-capsule");
+ 
+         const disabled = mount({
+             components: { Button },
+@@ -127,7 +119,6 @@ describe("Button — the command contract", () => {
+         const event = new MouseEvent("click", { bubbles: true, cancelable: true });
+         disabledLink.element.dispatchEvent(event);
+         expect(disabledLink.attributes("aria-disabled")).toBe("true");
+-        expect(disabledLink.classes()).not.toContain("glass-capsule-hover");
+         expect(event.defaultPrevented).toBe(true);
+     });
+ });
+diff --git a/tests/components/custom/configurator/Configurator.material.test.ts b/tests/components/custom/configurator/Configurator.material.test.ts
+index f22b7b32fdea0542a1b2841cb1df09d31dbbbeef..8ddcbd1489fcb3e17cd98f7d517a003d185572d4 100644
+--- a/tests/components/custom/configurator/Configurator.material.test.ts
++++ b/tests/components/custom/configurator/Configurator.material.test.ts
+@@ -32,7 +32,6 @@ describe("Configurator material regions", () => {
+         expect(preset.classes()).toEqual(
+             expect.arrayContaining([
+                 "glass-capsule",
+-                "glass-capsule-hover",
+                 "is-active",
+             ]),
+         );
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index 5a15dc9b362d4655a305efbe7d7315a7f4ad0e62..7509c590d8434b9447139866abf519336d90496e 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -290,7 +290,6 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         for (const composed of [
+             "control-surface",
+             "glass-control-edge",
+-            "glass-capsule-hover",
+             "focus-ring",
+         ]) {
+             expect(item, `the item must compose .${composed}`).toContain(composed);
+diff --git a/tests/design/drive-tokens.test.ts b/tests/design/drive-tokens.test.ts
+index a53b7787a78c4a6d0767fd350729b2315b303954..df7c9b45b08609ed5b03bf5c3686783660d08a8d 100644
+--- a/tests/design/drive-tokens.test.ts
++++ b/tests/design/drive-tokens.test.ts
+@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
+ // SCOPE, and why it is not the ledger's wording. The disposition ledger proposed
+ // "every Kind-5 drive token carries an `@property` registration under
+ // `src/styles/tokens/property-regs*.css`". Measured, that assertion is RED on ELEVEN
+-// of the table's twelve rows, not on `--card-press-t` alone: only `--glass-btn-press-t`
++// of the table's twelve rows, not on `--card-press-t` alone: none
+ // is registered there, `--dock-morph-t` is registered in `components/dock/styles/index.css`,
+ // and the remaining ten are choreography knobs the table's own preamble distinguishes
+ // from the registered 0..1 scalars (`--scroll-cascade-rise` is a length; registering it
+diff --git a/tests/gates/tabs-seam.test.ts b/tests/gates/tabs-seam.test.ts
+index 8ee09aa55b6564cd54eea02999ba2b00313e4646..b26fb1803b7796cc27d29f7e8e739695bc028ac2 100644
+--- a/tests/gates/tabs-seam.test.ts
++++ b/tests/gates/tabs-seam.test.ts
+@@ -243,7 +243,6 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
+ 
+         it("the SFC carries no press animation and no capsule hover, and deforms nothing", () => {
+             expect(sfc).not.toMatch(/animate\(/);
+-            expect(sfc).not.toContain("glass-capsule-hover");
+             expect(sfc).not.toContain("animatePress");
+             expect(sfc).not.toContain("onSelect");
+             expect(sfc).not.toMatch(/deform:/);
