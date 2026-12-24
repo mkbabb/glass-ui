@@ -8,7 +8,7 @@ const SIZE = {
     xs: "gap-0.5 px-1 py-0.5 text-micro",
     sm: "gap-1 px-2.5 py-1 text-caption",
     md: "gap-1.5 px-3.5 py-1.5 text-small",
-    lg: "gap-2 px-5 py-2 text-base",
+    lg: "gap-2 px-5 py-2 text-body",
 } as const;
 const SHAPE = {
     rounded: "",
@@ -22,7 +22,7 @@ const ICON_SIZE = {
     xs: "size-6 text-micro",
     sm: "size-8 text-caption",
     md: "size-10 text-small",
-    lg: "size-12 text-base",
+    lg: "size-12 text-body",
 } as const;
 
 export interface ChipVariants {
