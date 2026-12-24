@@ -28,18 +28,34 @@
         }
     }
 
+    /* UNDER FORCED COLOURS a selected part takes a 2px `Highlight` edge just inside its
+       own box. It is an outline, so nothing grows and no word moves when a selection
+       changes. With the keyboard on the part, one `double` outline of three widths draws
+       both lines, the edge and the focus ring, with a clear line between them: the ring
+       stands where the part's own ring stands, outside, or inside for a part whose host
+       clips it (a tab, a menu row, a table row). A checkbox, radio or switch marks its
+       face instead (glass/control-bit.css), and an indicator inside a marked part takes no
+       second mark. */
     @media (forced-colors: active) {
         :is(
             [aria-current]:not([aria-current="false"]),
             [aria-selected="true"],
             [aria-pressed="true"],
             [aria-checked="true"],
-            [data-state="checked"],
-            [data-state="on"]
-        ) {
-            border-color: Highlight !important;
-            border-style: solid !important;
-            border-width: 2px !important;
+            :is([data-state="checked"], [data-state="on"]):not(
+                :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
+            )
+        ):not(.control-bit) {
+            outline: 2px solid Highlight !important;
+            outline-offset: -2px !important;
+
+            &:is(:focus-visible, [data-highlighted]) {
+                outline: 6px double Highlight !important;
+            }
+
+            &:is(.segmented-tab, .glass-menu-row, tr):is(:focus-visible, [data-highlighted]) {
+                outline-offset: -6px !important;
+            }
         }
 
         :is([aria-invalid="true"], :user-invalid) {

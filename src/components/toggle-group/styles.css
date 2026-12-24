@@ -156,6 +156,8 @@
             border-color: Highlight;
             background: Highlight;
             color: HighlightText;
+            /* Without it the engine backs the words in `Canvas`, under `HighlightText`. */
+            forced-color-adjust: none;
         }
     }
 }
