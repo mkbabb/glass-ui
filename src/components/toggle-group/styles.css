@@ -43,6 +43,12 @@
         align-items: stretch;
     }
 
+    /* A group with a form leaves its focus ring's room itself, so a scroll port or a
+       `contain: paint` box around the row cuts no ring and no site pads for one. */
+    .toggle-group[data-shape] {
+        padding: var(--focus-ring-reach);
+    }
+
     /* THE ITEM DECLARES GEOMETRY AND TYPE ONLY. Fill, border and blur are
        `.control-surface`'s; the resting rim is `.glass-control-edge`'s; the hover is
        the control surface's fill step; nothing scales on press; the focus ring is
@@ -89,6 +95,43 @@
     .toggle-group[data-size="lg"] .toggle-group__item {
         --toggle-group-item-size: var(--control-h-lg);
         padding-inline: 1.25rem;
+    }
+
+    /* A LABEL HELD TO ONE LINE (`shape="line"`): the item stays on its rung, and each
+       label in it ends in an ellipsis where the row runs out. The block pad keeps the
+       descenders the clip would cut at the item's line height of 1. */
+    .toggle-group[data-shape="line"] .toggle-group__item > :not(svg) {
+        min-inline-size: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        padding-block: 0.15em;
+    }
+
+    /* A TILE (`shape="cell"`): an option of more than one row. A column of text at body
+       leading on the field corner, a card's pad, and one height to a row. Its edge, its
+       selected perimeter and its disabled edge are the register's
+       (glass/control-surfaces.css), and so is its light selected fill. */
+    .toggle-group .toggle-group__item[data-shape="cell"] {
+        position: relative;
+        flex-direction: column;
+        align-items: stretch;
+        justify-content: flex-start;
+        align-self: stretch;
+        gap: var(--space-residue);
+        padding: var(--space-atom) var(--space-body);
+        border-radius: min(var(--radius-control), var(--radius-pill));
+        text-align: start;
+        line-height: var(--type-leading-body);
+        overflow-wrap: break-word;
+    }
+
+    .toggle-group[data-size="sm"] .toggle-group__item[data-shape="cell"] {
+        padding: var(--space-residue) var(--space-atom);
+    }
+
+    .toggle-group__item[data-shape="cell"] > * {
+        min-inline-size: 0;
     }
 
     /* THE ON-STATE CARRIES ON INK AND FILL, AT THE ITEM'S ONE WEIGHT. A bolder
@@ -171,11 +214,11 @@
         pointer-events: none;
     }
 
-    /* The one invalid grammar, stamped by `controlStateAttrs` on the group and
-       reaching the items by descent — the same two attributes every other control in
-       the library carries, so an app-driven validity has one answer everywhere. */
-    .toggle-group[data-invalid] .toggle-group__item {
-        border-color: var(--destructive);
+    /* A disabled tile still says what it is: its words and its edge keep their contrast,
+       and the edge is dashed (glass/control-surfaces.css). */
+    .toggle-group__item[data-shape="cell"]:disabled {
+        opacity: 1;
+        color: var(--muted-foreground);
     }
 
     .toggle-group__item > svg {

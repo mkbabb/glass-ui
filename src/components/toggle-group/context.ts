@@ -1,6 +1,7 @@
 import type { ComputedRef } from "vue";
 import { createOptionalContext } from "../../composables/context";
 import type { SelectionValue } from "../_shared/selection";
+import type { ToggleGroupShape } from "./shape";
 
 /* The ITEM REGISTRY — the price of engine adoption, paid once (BK #84 W-TOGGLE-ROW).
  *
@@ -42,6 +43,8 @@ export interface ToggleGroupContext {
     select: (entry: ToggleItemEntry) => void;
     /** The group's disabled axis, so an item need not read two sources. */
     disabled: ComputedRef<boolean>;
+    /** The options' form, declared on the group. */
+    shape: ComputedRef<ToggleGroupShape | undefined>;
 }
 
 const ctx = createOptionalContext<ToggleGroupContext>("glass-ui:toggle-group");

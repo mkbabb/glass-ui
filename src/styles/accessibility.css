@@ -5,7 +5,9 @@
 @import "./utilities/a11y-overrides.css";
 
 /* Selection and validation keep a non-hue boundary when contrast is requested.
-   The system-color arm yields fully to the user's forced palette. */
+   The system-color arm yields fully to the user's forced palette. A tile draws its own
+   selected perimeter in both (glass/control-surfaces.css), and a wider border would move
+   its words, so it is left out. */
 @layer components {
     @media (prefers-contrast: more) {
         :is(
@@ -15,7 +17,7 @@
             [aria-checked="true"],
             [data-state="checked"],
             [data-state="on"]
-        ) {
+        ):not(.toggle-group__item[data-shape="cell"]) {
             border-color: currentColor !important;
             border-style: solid !important;
             border-width: 2px !important;
@@ -45,7 +47,7 @@
             :is([data-state="checked"], [data-state="on"]):not(
                 :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
             )
-        ):not(.control-bit) {
+        ):not(.control-bit, .toggle-group__item[data-shape="cell"]) {
             outline: 2px solid Highlight !important;
             outline-offset: -2px !important;
 

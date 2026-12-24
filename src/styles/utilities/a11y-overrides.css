@@ -40,7 +40,7 @@
      fade moves nothing, so no list here replaces it.
    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
      switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
-     view's trigger, a Chip and a selectable Chip's flood)
+     view's trigger, a Chip and a selectable Chip's flood, a tile's selected layer)
      runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
      label and shadow on the control clock, and no press, lift or size. The list
      replaces any other layered one, a utility's included, so nothing a utility moves
@@ -126,7 +126,11 @@
                 .glass-chip
             ),
         :where(:root:not([data-glass-scheme-flip]))
-            :where(.glass-chip[data-mode="selectable"])::after {
+            :where(.glass-chip[data-mode="selectable"])::after,
+        :where(:root:not([data-glass-scheme-flip]))
+            :where(.toggle-group__item[data-shape="cell"])::before,
+        :where(:root:not([data-glass-scheme-flip]))
+            :where(.toggle-group__item[data-shape="cell"])::after {
             transition: var(--_transition-reduced);
         }
     }

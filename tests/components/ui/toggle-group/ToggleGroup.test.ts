@@ -20,7 +20,7 @@
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { mount } from "@vue/test-utils";
-import { defineComponent, nextTick, ref } from "vue";
+import { defineComponent, Fragment, h, nextTick, ref } from "vue";
 import { describe, expect, it } from "vitest";
 import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
 
@@ -433,7 +433,9 @@ describe("W-TOGGLE-ROW — the selection row", () => {
     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         expect(css).toContain("flex-wrap: wrap");
-        expect(css).not.toContain("nowrap");
+        // One declaration holds a label to one line: a group's `shape="line"`.
+        for (const rule of (css.match(/[^{}]+\{[^}]*\}/g) ?? []).filter((r) => r.includes("nowrap")))
+            expect(rule.trim()).toMatch(/^\.toggle-group\[data-shape="line"\] \.toggle-group__item > :not\(svg\)/);
         expect(css).not.toContain("inline-flex;\n        inline-size");
         // No corner, no plate, no scroller — all three died with the track.
         expect(css).not.toContain("--radius-ctx");
@@ -452,8 +454,11 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         expect(groupRules.length).toBeGreaterThan(0);
         for (const rule of groupRules) {
             expect(rule, `the group may not paint: ${rule}`).not.toMatch(
-                /background|border-radius|box-shadow|backdrop-filter|padding/,
+                /background|border-radius|box-shadow|backdrop-filter/,
             );
+            // The one pad a group owns is its focus ring's room, read from the token.
+            for (const pad of rule.match(/padding[^;]*;/g) ?? [])
+                expect(pad).toBe("padding: var(--focus-ring-reach);");
         }
     });
 
@@ -469,7 +474,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         ]) {
             expect(barrel, `${dead} was deleted, not aliased`).not.toContain(dead);
         }
-        // Four exports, clean break, no shim. Read off the `export` clauses so the
+        // Five exports, clean break, no shim. Read off the `export` clauses so the
         // `from "./ToggleGroup.vue"` specifiers are not counted as surface.
         const exported = new Set(
             [...barrel.matchAll(/(?:default as|type)\s+(ToggleGroup\w*)/g)].map(
@@ -481,6 +486,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
             "ToggleGroupItem",
             "ToggleGroupItemProps",
             "ToggleGroupProps",
+            "ToggleGroupShape",
         ]);
     });
 
@@ -507,6 +513,170 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         });
         expect(wrapper.get("[data-mark='a']").text()).toBe("false");
         expect(wrapper.get("[data-mark='b']").text()).toBe("true");
+        wrapper.unmount();
+    });
+
+    /* The tile and the held line. What they paint is read in a browser; here, that the
+     * group's one declaration reaches the items, and what each form does to the slot. */
+    it("shape=cell makes every item a tile, one inside another element included", async () => {
+        const wrapper = mount(ToggleGroup, {
+            props: { type: "single", shape: "cell", modelValue: "a" },
+            slots: {
+                default:
+                    '<ToggleGroupItem value="a">A</ToggleGroupItem><div><ToggleGroupItem value="b">B</ToggleGroupItem></div>',
+            },
+            global: { components: { ToggleGroupItem } },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const items = wrapper.findAll("button");
+        expect(items.map((b) => b.attributes("data-shape"))).toEqual(["cell", "cell"]);
+        expect(wrapper.get('[data-slot="toggle-group"]').attributes("data-shape")).toBe("cell");
+        // Every arrow moves among tiles.
+        items[0]!.element.focus();
+        await items[0]!.trigger("keydown", { key: "ArrowDown" });
+        expect(document.activeElement).toBe(items[1]!.element);
+        wrapper.unmount();
+    });
+
+    it("shape=line gives bare text a span to end in an ellipsis, and leaves an element as it is", () => {
+        const wrapper = mount(ToggleGroup, {
+            props: { type: "single", shape: "line" },
+            slots: {
+                default:
+                    '<ToggleGroupItem value="a"><svg /> Bare</ToggleGroupItem><ToggleGroupItem value="b"><b>Own</b></ToggleGroupItem>',
+            },
+            global: { components: { ToggleGroupItem } },
+        });
+        const [a, b] = wrapper.findAll("button");
+        expect(a!.find("span").text()).toBe("Bare");
+        expect(b!.html()).not.toContain("<span");
+        expect(a!.attributes("data-shape")).toBeUndefined();
+        wrapper.unmount();
+    });
+
+    it("shape=line draws its labels again when the site replaces them", async () => {
+        const labels = ref(["Yes", "No"]);
+        const items = {
+            text: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i">{{ l }}</ToggleGroupItem>',
+            span: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><span>{{ l }}</span></ToggleGroupItem>',
+            nested: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><b><i>{{ l }}</i></b></ToggleGroupItem>',
+            branch: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><template v-if="l">{{ l }}</template></ToggleGroupItem>',
+        };
+        const templates = Object.values(items).map((item) =>
+            mount(
+                defineComponent({
+                    components: { ToggleGroup, ToggleGroupItem },
+                    setup: () => ({ labels }),
+                    template: `<ToggleGroup type="single" shape="line">${item}</ToggleGroup>`,
+                }),
+            ),
+        );
+        const rendered = mount(
+            defineComponent(() => () => {
+                const now = labels.value;
+                return h(ToggleGroup, { type: "single", shape: "line" }, {
+                    default: () => now.map((l, i) => h(ToggleGroupItem, { key: i, value: i }, { default: () => l })),
+                });
+            }),
+        );
+        const all = [...templates, rendered];
+        const read = () => all.map((w) => w.findAll("button").map((b) => b.text()).join());
+        expect(read()).toEqual(all.map(() => "Yes,No"));
+        const kept = all.map((w) => w.get("button").element);
+        labels.value = ["Oui", "Non"];
+        await nextTick();
+        expect(read()).toEqual(all.map(() => "Oui,Non"));
+        expect(all.map((w) => w.get("button").element)).toEqual(kept);
+        all.forEach((w) => w.unmount());
+    });
+
+    it("shape=line gives text its span inside a fragment too", () => {
+        const Forward = defineComponent({
+            components: { ToggleGroupItem },
+            template: '<ToggleGroupItem value="w"><slot /></ToggleGroupItem>',
+        });
+        const wrapper = mount(
+            defineComponent({
+                components: { ToggleGroup, ToggleGroupItem, Forward },
+                template: `
+                    <ToggleGroup type="single" shape="line">
+                        <Forward>Forwarded</Forward>
+                        <ToggleGroupItem value="x"><template v-if="true">Branch {{ 1 }}</template></ToggleGroupItem>
+                        <ToggleGroupItem value="y"><template v-for="n in 2" :key="n">{{ n }}</template></ToggleGroupItem>
+                    </ToggleGroup>`,
+            }),
+        );
+        expect(wrapper.findAll("button").map((b) => b.findAll(":scope > span").map((s) => s.text()))).toEqual([
+            ["Forwarded"],
+            ["Branch 1"],
+            ["12"],
+        ]);
+        wrapper.unmount();
+    });
+
+    /* A fragment a render function or JSX makes holds raw children until Vue mounts it. */
+    it("shape=line holds a fragment's raw children, and an empty one costs nothing", async () => {
+        const icon = () => h("svg");
+        const Bare = () => "From a component";
+        const cases: [string, () => any, string[]][] = [
+            ["an empty child", () => h(Fragment, null, [null, "Yes"]), ["Yes"]],
+            ["a string", () => h(Fragment, null, ["Yes"]), ["Yes"]],
+            ["a number and words", () => h(Fragment, null, [3, " guests"]), ["3 guests"]],
+            ["zero", () => h(Fragment, null, [0]), ["0"]],
+            ["false and undefined", () => h(Fragment, null, [false, undefined, "Yes", true]), ["Yes"]],
+            ["an array", () => h(Fragment, null, [["Yes", [", ", null, "both"]]]), ["Yes, both"]],
+            ["a fragment in a fragment", () => h(Fragment, null, [h(Fragment, null, [null, "Yes"])]), ["Yes"]],
+            ["an icon between words", () => h(Fragment, null, ["Yes", icon(), "No"]), ["Yes", "No"]],
+            ["an icon in a fragment", () => [h(Fragment, null, [icon(), null]), "Yes"], ["Yes"]],
+            ["an element", () => h(Fragment, null, [null, h("b", "Yes")]), []],
+            ["a component", () => h(Fragment, null, [h(Bare)]), []],
+            ["nothing", () => h(Fragment, null, [null]), []],
+            ["a fragment with no children", () => ["Yes", h(Fragment)], ["Yes"]],
+            ["null alone", () => null, []],
+        ];
+        for (const [name, label, spans] of cases) {
+            const draw = (shape?: "line") =>
+                mount({
+                    render: () =>
+                        h(ToggleGroup, { type: "single", shape }, () => h(ToggleGroupItem, { value: "a" }, label)),
+                });
+            const [line, unset] = [draw("line"), draw()];
+            expect(line.findAll("button > span").map((s) => s.text()), name).toEqual(spans);
+            expect(line.get("button").element.textContent, name).toBe(unset.get("button").element.textContent);
+            line.unmount();
+            unset.unmount();
+        }
+    });
+
+    it("shape=line follows a raw child that comes, goes and changes", async () => {
+        const icon = ref(false);
+        const label = ref<string | null>("Yes");
+        const wrapper = mount({
+            render: () => {
+                const [on, text] = [icon.value, label.value];
+                return h(ToggleGroup, { type: "single", shape: "line" }, () =>
+                    h(ToggleGroupItem, { value: "a" }, () => h(Fragment, null, [on ? h("svg") : null, text])),
+                );
+            },
+        });
+        const button = wrapper.get("button").element;
+        const read = () => [...button.children].map((e) => e.textContent || e.tagName.toLowerCase()).join();
+        const seen = [read()];
+        for (const step of [() => (icon.value = true), () => (label.value = "Oui"), () => (icon.value = false), () => (label.value = null), () => (label.value = "Non")]) {
+            step();
+            await nextTick();
+            seen.push(read());
+        }
+        expect(seen).toEqual(["Yes", "svg,Yes", "svg,Oui", "Oui", "", "Non"]);
+        expect(wrapper.get("button").element).toBe(button);
+        wrapper.unmount();
+    });
+
+    it("a group with no shape stamps none", () => {
+        const wrapper = mountGroup("single", "one");
+        expect(wrapper.get('[data-slot="toggle-group"]').attributes("data-shape")).toBeUndefined();
+        expect(wrapper.find("[data-shape]").exists()).toBe(false);
         wrapper.unmount();
     });
 });
