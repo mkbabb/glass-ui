@@ -702,7 +702,6 @@ defineExpose({
     expanded,
     isPinned,
     isHeld,
-    graspHeld,
     isTransitioning,
     expand,
     collapse,
