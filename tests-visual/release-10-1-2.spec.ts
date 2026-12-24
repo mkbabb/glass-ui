@@ -686,7 +686,7 @@ test("O-101 · a run keeps its offset when the seat it rests on is hidden (390)"
 // The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
 // seat it rests on, two, or a press on the seat the port cuts. An engine that keeps the
 // offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
-// where the glide lands. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
+// once the glide has landed. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
 // only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
 // key, 413 -> 405 after two, 173 -> 165 after the press).
 for (const how of ["one key", "two keys", "a press"] as const) {
@@ -724,3 +724,72 @@ for (const how of ["one key", "two keys", "a press"] as const) {
         expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
     });
 }
+
+// The run is let go with no glide and no scroll after it, then seat 2 widens. A press on a
+// seat the port shows begins just after the run's last scroll and is held past the beat in
+// which the rest is read; its lift moves nothing. Or a wheel stops a key's glide in its
+// tail and its travel ends on a seat, so the settle finds the run there. The rest is read
+// once the run is free. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest only
+// after a scroll or a glide's landing: the run moved a seat back in one frame (365 -> 357
+// after the press at 390, 364 -> 356 at 393, 413 -> 405 after the wheel).
+for (const width of [390, 393]) {
+    test(`O-101 · a resize keeps a run resting where a held press let it go (${width})`, async ({ page }) => {
+        await scrollScene(page, width, 20);
+        await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+        await page.waitForTimeout(500);
+        const from = (await restOf(page)).centred;
+        const seat = (await page.locator(`[data-witness="seat-${from}"]`).boundingBox())!;
+        await page.mouse.move(seat.x + seat.width / 2, seat.y + seat.height / 2);
+        await run(page).evaluate((el) => el.scrollBy({ left: 48, behavior: "instant" }));
+        await page.mouse.down();
+        await page.waitForTimeout(400);
+        await page.mouse.up();
+        await page.waitForTimeout(600);
+        const before = await restOf(page);
+        expect(before.centred, "the run rests a seat on").toBe(from + 1);
+        const frames = await framesAfter(page, { grow: 2 });
+        await page.waitForTimeout(200);
+        const after = await restOf(page);
+        expect(after.centred, "after a seat resized").toBe(before.centred);
+        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+    });
+}
+
+test("O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    const from = (await restOf(page)).centred;
+    const at = await run(page).evaluate((el, from) => {
+        const port = el.getBoundingClientRect();
+        const rest = (i: number) => {
+            const r = el.querySelector(`[data-witness="seat-${i}"]`)!.getBoundingClientRect();
+            return el.scrollLeft + (r.left + r.right) / 2 - (port.left + port.width / 2);
+        };
+        return { one: rest(from + 1), two: rest(from + 2), x: port.left + 20, y: (port.top + port.bottom) / 2 };
+    }, from);
+    await page.mouse.move(at.x, at.y);
+    await page.locator(`[data-witness="seat-${from}"]`).focus();
+    await page.waitForTimeout(600);
+    await page.keyboard.press("ArrowRight");
+    // The glide's tail: the offset is at its target and the glide still holds the snap.
+    await page.waitForFunction(
+        (one) => {
+            const el = document.querySelector<HTMLElement>(".dock-run")!;
+            return Math.abs(el.scrollLeft - one) < 1 && el.style.scrollSnapType === "none";
+        },
+        at.one,
+        { polling: "raf" },
+    );
+    await page.mouse.wheel(Math.round(at.two - at.one), 0);
+    await page.waitForTimeout(1200);
+    const before = await restOf(page);
+    // Under Reduce Motion the glide is 150 ms, and the wheel can reach the run once it has
+    // landed; the engine's own snap then takes the wheel, and the run still rests on a seat.
+    expect(before.centred, "the wheel took the run on").toBeGreaterThan(from + 1);
+    const frames = await framesAfter(page, { grow: 2 });
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.centred, "after a seat resized").toBe(before.centred);
+    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+});

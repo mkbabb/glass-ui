@@ -399,14 +399,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             glideTo = centreFor(el, glideSeat);
             writeScroll(el, from + (glideTo - from) * k);
         };
-        // The landing reads the rest: an engine that keeps the offset in whole pixels fires
-        // no scroll in the spring's last frames, so no scroll after the glide would.
         const land = () => {
             stopClock = null;
             glideTo = null;
             glideSeat = null;
             holdSnap(runEl.value, false);
-            restSoon();
         };
         stopClock?.();
         stopClock = null;
@@ -459,6 +456,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     let settling = false;
     let settleTimer = 0;
+    /** A hand, a settle or a glide owns the run's travel: it is not at rest. */
+    const owned = (): boolean => holding() || settling || glideSeat !== null;
+
     const SNAP_TARGETS =
         ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
 
@@ -507,6 +507,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * moves the run while the seat stays is travel, and the seat is read again once the run
      * is still. One that moves the run because the seat moved under it is the engine's
      * re-snap after a layout change, which can reach the run before the hold does.
+     *
+     * The read waits while the run is owned, so it comes within a beat of a glide landing,
+     * a press lifting or a settle ending. Each can end with no scroll: a press held through
+     * the beat, a settle that finds the run on a seat, or a glide whose last frames an
+     * engine that keeps the offset in whole pixels does not scroll for.
      */
     let resting: HTMLElement | null = null;
     let restAt = 0;
@@ -514,7 +519,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     function readRest(): void {
         const run = runEl.value;
-        if (!run || !open || holding() || settling || glideSeat || !isPort(run)) return;
+        if (!run || !open || !isPort(run)) return;
+        if (owned()) {
+            readRestSoon();
+            return;
+        }
         const pos = scrollPos(run);
         const max = scrollMax(run);
         const seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
@@ -525,10 +534,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
     }
 
-    function restSoon(): void {
-        resting = null;
+    function readRestSoon(): void {
         window.clearTimeout(restTimer);
         restTimer = window.setTimeout(readRest, 120);
+    }
+
+    /** The run travelled: its rest is read again once it is still. */
+    function restSoon(): void {
+        resting = null;
+        readRestSoon();
     }
 
     /** The seat the run rests on, while the run can still rest on it. */
@@ -647,8 +661,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     function hold(): boolean {
         const run = runEl.value;
-        if (!run || !open || holding() || settling || glideSeat) return false;
-        if (!isPort(run)) return false;
+        if (!run || !open || owned() || !isPort(run)) return false;
         const seat = restingSeat() ?? (strayed ? null : currentSeatOf(run));
         if (!seat) return false;
         const to = centreFor(run, seat);
