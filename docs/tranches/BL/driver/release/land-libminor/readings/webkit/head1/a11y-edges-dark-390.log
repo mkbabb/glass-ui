@@ -1,0 +1,20 @@
+PASS a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"sent":[{"name":"x","note":"kept","email":"a@b.c"}],"l":[]}
+PASS the same after one open and close, and while the region is still closing {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"b":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true}}
+PASS `checkValidity()` opens nothing {"v":false,"open":false,"h":0,"hidden":"until-found"}
+PASS two items of a single Accordion fail: the first opens {"a":{"submits":[],"focus":"Agree","seen":true,"open":false,"acc":"one","cfg":true},"l":[]}
+PASS a required field in a closed ConfiguratorLayer {"a":{"submits":[],"focus":"C","seen":true,"open":false,"cfg":true},"l":[]}
+PASS a region its site holds shut shows the field, and the form then sends {"a":{"submits":[],"focus":"A","seen":true,"open":false,"cfg":true},"sent":[{"a":"v"}],"l":[]}
+PASS a disabled region's fields stay out of the form {"submits":[{"name":"x"}],"focus":"BODY","seen":true,"open":false,"cfg":true}
+PASS long closed text rests in view, by a text fragment and by a link (far) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farsib) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcoll) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcfg) {"fragment":{"top":410,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS a reset gives the site's last value, where it equals the person's {"on":false}
+PASS a Slider's reset glides, as a value the site writes does {"reset":{"distinct":21,"first":346,"end":88},"write":{"distinct":20,"first":98,"end":314},"v":[90]}
+PASS a layer that holds something always moving is findable once closed {"hidden":"until-found","inert":false,"open":false}
+PASS tabs in a closed Collapsible open with the marker on the chosen tab ["0,0"]
+PASS a Table's caption and heads clear 4.5:1 on a plain page []
+PASS photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet {"a":[["stage","Slide 1 of 3: Step 0"]],"b":[["photos","Slide 2 of 3"],["stage","Slide 1 of 3: Step 0"]],"c":[["photos","Slide 1 of 3"],["stage","Slide 1 of 3: Step 0"]],"d":[["photos","Slide 1 of 3"],["stage","Slide 2 of 3: Step 1"]]}
+PASS a Select's height at the usual text size, however it is set {"plain":40,"xs":28,"css":32,"h8":32,"sm":36,"floor":44,"auto":32,"cssauto":36}
+PASS a Select on touch keeps the height it is given (the parts lane's ruling), and grows at 200 % text {"a":{"plain":{"h":50,"cut":false},"xs":{"h":44,"cut":false},"css":{"h":32,"cut":false},"h8":{"h":32,"cut":false},"sm":{"h":45,"cut":false},"floor":{"h":50,"cut":false},"auto":{"h":32,"cut":false},"cssauto":{"h":36,"cut":false}},"b":{"plain":{"h":67.6,"cut":false},"xs":{"h":67.6,"cut":false},"css":{"h":67.6,"cut":false},"h8":{"h":67.6,"cut":false},"sm":{"h":67.6,"cut":false},"floor":{"h":50,"cut":true},"auto":{"h":67.6,"cut":false},"cssauto":{"h":59.6,"cut":false}}}
+19/19 edges head1 webkit dark 390

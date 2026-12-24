@@ -1,0 +1,9 @@
+// Forced colours beyond edge.mjs's parts: a site's own marked elements, and dock seats.
+import { serve, launch, build, sleep } from "./lib.mjs"; import path from "node:path";
+const s = await serve(path.resolve(import.meta.dirname, `../trees/out-${build}/w`)); const b = await launch();
+try { const c = await b.newContext({ viewport: { width: 900, height: 500 }, forcedColors: "active", deviceScaleFactor: 2 }); const p = await c.newPage();
+  await p.goto(`http://127.0.0.1:${s.address().port}/?t=light&s=selected`, { waitUntil: "load" }); await sleep(600);
+  await p.evaluate(() => { const d = document.createElement("div"); d.id = "x"; d.style.cssText = "position:fixed;inset:0;z-index:99999;background:Canvas;padding:24px;display:grid;gap:18px;justify-items:start;font-size:18px"; d.innerHTML = `<nav>Go to <a href="#" aria-current="page" id="l">Illinois</a> or <a href="#">Other</a></nav><button aria-pressed="true" style="padding:0" id="b">Tight</button><p>Under a <span aria-invalid="true" aria-current="true" id="i" style="padding:6px">bad and current</span></p><button aria-pressed="true" disabled id="d" style="padding:8px">Disabled</button><svg width="60" height="40" ><g role="button" aria-pressed="true" id="g"><rect width="50" height="30" fill="gray"/></g></svg>`; document.body.append(d); });
+  await sleep(200); for (const id of ["l", "b", "i", "d", "g"]) console.log(build, id, await p.locator("#" + id).evaluate((e) => { const c = getComputedStyle(e), r = e.getBoundingClientRect(); return `outline ${c.outlineStyle} ${c.outlineWidth} ${c.outlineOffset} border ${c.borderTopStyle} ${c.borderTopWidth} box ${Math.round(r.width)}x${Math.round(r.height)}`; }));
+  await p.screenshot({ path: path.resolve(import.meta.dirname, `../trees/forced-${build}.png`) }); await c.close();
+} finally { await b.close(); s.close(); s.closeAllConnections?.(); }

@@ -1,0 +1,122 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/trees/t
+
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 2 failed) 100ms
+     × the dist-demo it measures is NEWER than every source it is built from 17ms
+     × the eager graph stays under the modulepreload and byte ceilings 3ms
+ ❯ tests/demo/server-render.test.ts (1 test | 1 failed) 1477ms
+     × renders every page with no fault 1476ms
+ ❯ tests/entry-surface.spec.ts (2 tests | 1 failed) 444ms
+     × matches the build 441ms
+(node:46929) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47106) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47209) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47241) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:48645) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/entry-surface.spec.ts > the names each entry exports > matches the build
+AssertionError: expected { '@mkbabb/glass-ui/dark': [ …(7) ] } to deeply equal { '@mkbabb/glass-ui/dark': [ …(4) ] }
+
+- Expected
++ Received
+
+  {
+    "@mkbabb/glass-ui/dark": [
+      "DARK_MODE_STORAGE_KEY",
++     "GLASS_POWER_ATTRIBUTE",
++     "confirmGlassPower",
+      "darkModeSyncScript",
++     "glassPowerSyncScript",
+      "installDarkModeSync",
+      "useGlobalDark",
+    ],
+  }
+
+ ❯ tests/entry-surface.spec.ts:25:72
+     23|             execFileSync(process.execPath, ["scripts/surface.mjs"], { …
+     24|         ) as Record<string, string[]>;
+     25|         for (const entry of entries) expect({ [entry]: built[entry] })…
+       |                                                                        ^
+     26|     }, 30_000);
+     27| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+AssertionError: dist-demo/index.html is STALE (built 2026-12-24T10:17:21.499Z, newest source 2026-12-24T10:19:28.839Z) — run `npm run demo:dist:build`; a stale build greens a regressed graph: expected 1798107441499.7964 to be greater than 1798107568839.2302
+ ❯ tests/gates/boot-graph.test.ts:704:11
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+AssertionError: eager graph: 65 modulepreloads + 1 entry = 66 files / 577038 B: expected 577038 to be less than or equal to 565248
+ ❯ tests/gates/boot-graph.test.ts:725:44
+    723|
+    724|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
+    725|         expect(graph.eagerJsBytes, report).toBeLessThanOrEqual(MAX_EAG…
+       |                                            ^
+    726|     });
+    727| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/demo/server-render.test.ts > the demo on a server > renders every page with no fault
+AssertionError: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/trees/t/demo/router.ts:86
+	document.title = [
+	^
+
+ReferenceError: document is not defined
+    at eval (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/trees/t/demo/router.ts:86:2)
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:62
+    at Object.runWithContext (/Users/mkbabb/Programming/.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4333:18)
+    at runWithContext (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1332:64)
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:41
+    at Array.forEach (<anonymous>)
+    at triggerAfterEach (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:22)
+    at file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1317:4
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/trees/t/scripts/server-render.mjs:34:9
+
+Node.js v26.0.0
+: expected [ 'no output' ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "no output",
++ ]
+
+ ❯ eval demo/router.ts:86:2
+     84|
+     85|     return routes;
+     86| }
+       |  ^
+     87|
+     88| export const router = createRouter({
+ ❯ ../../../../../../../../../.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:62
+ ❯ Object.runWithContext ../../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:4333:18
+ ❯ runWithContext ../../../../../../../../../.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1332:64
+ ❯ ../../../../../../../../../.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:41
+ ❯ triggerAfterEach ../../../../../../../../../.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1374:22
+ ❯ ../../../../../../../../../.glass-release-1140/node_modules/vue-router/dist/vue-router.mjs:1317:4
+ ❯ scripts/server-render.mjs:34:9
+ ❯ tests/demo/server-render.test.ts:9:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  3 failed | 421 passed (424)
+      Tests  4 failed | 3828 passed | 3 expected fail | 1 skipped (3836)
+   Start at  05:24:47
+   Duration  152.25s (transform 6.28s, setup 15.00s, import 53.65s, tests 115.65s, environment 65.43s)
+

@@ -1,0 +1,257 @@
+{
+ "at": "Thu Dec 24 2026 10:38:46 GMT-0500 (Eastern Standard Time)",
+ "build": "head1",
+ "eng": "webkit",
+ "theme": "light",
+ "width": 390,
+ "version": "26.5",
+ "rows": [
+  {
+   "id": "find opens an Accordion item through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "b",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false,
+     "outer": true,
+     "inner": false
+    }
+   }
+  },
+  {
+   "id": "find opens an item of a multiple Accordion through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [
+      "m1"
+     ],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false,
+     "outer": true,
+     "inner": false
+    }
+   }
+  },
+  {
+   "id": "find opens a Collapsible through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": true,
+     "forced": false,
+     "cfg": false,
+     "lazy": false,
+     "outer": true,
+     "inner": false
+    }
+   }
+  },
+  {
+   "id": "find opens a force-mounted Collapsible through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": true,
+     "cfg": false,
+     "lazy": false,
+     "outer": true,
+     "inner": false
+    }
+   }
+  },
+  {
+   "id": "find opens a ConfiguratorLayer through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": true,
+     "lazy": false,
+     "outer": true,
+     "inner": false
+    }
+   }
+  },
+  {
+   "id": "find opens a Collapsible inside an open one, which stays open through its model",
+   "pass": true,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false,
+     "outer": true,
+     "inner": true
+    }
+   }
+  },
+  {
+   "id": "a text fragment opens the item, in view",
+   "pass": true,
+   "d": {
+    "acc": "b",
+    "top": 177,
+    "h": 21
+   }
+  },
+  {
+   "id": "a link to a part inside opens the item, in view",
+   "pass": true,
+   "d": {
+    "acc": "b",
+    "top": 177,
+    "h": 21
+   }
+  },
+  {
+   "id": "closed regions take no space, no focus and are not in the accessibility tree",
+   "pass": true,
+   "d": {
+    "b": {
+     "collc": {
+      "h": 0,
+      "hidden": "until-found",
+      "state": "closed",
+      "text": "pelican marmaladelin",
+      "cv": "hidden",
+      "d": "grid"
+     },
+     "forcedc": {
+      "h": 0,
+      "hidden": "until-found",
+      "state": "closed",
+      "text": "cobalt lantern",
+      "cv": "hidden",
+      "d": "block"
+     },
+     "lazyc": {
+      "h": 0,
+      "hidden": "",
+      "state": "closed",
+      "text": "",
+      "cv": "visible",
+      "d": "none"
+     },
+     "disc": {
+      "h": 0,
+      "hidden": "",
+      "state": "closed",
+      "text": "",
+      "cv": "visible",
+      "d": "none"
+     },
+     "heldc": {
+      "h": 0,
+      "hidden": "until-found",
+      "state": "closed",
+      "text": "violet anchor",
+      "cv": "hidden",
+      "d": "block"
+     }
+    },
+    "gap": 0,
+    "layer": {
+     "h": 0,
+     "hidden": "until-found",
+     "inert": false
+    },
+    "leaked": [],
+    "stops": [
+     "Sources",
+     "Heavy",
+     "Field",
+     "Outer",
+     "Inner fold",
+     "Held",
+     "After",
+     "WitnessFirstgr"
+    ]
+   }
+  },
+  {
+   "id": "unmount-on-hide takes the content out; a disabled or held region stays shut on a find",
+   "pass": true,
+   "d": {
+    "lazy": {
+     "h": 0,
+     "hidden": "",
+     "state": "closed",
+     "text": "",
+     "cv": "visible",
+     "d": "none"
+    },
+    "a": false,
+    "d": {
+     "h": 0,
+     "hidden": "",
+     "state": "closed",
+     "text": "",
+     "cv": "visible",
+     "d": "none"
+    },
+    "h": true,
+    "hb": {
+     "h": 0,
+     "hidden": "until-found",
+     "state": "closed",
+     "text": "violet anchor",
+     "cv": "hidden",
+     "d": "block"
+    }
+   }
+  },
+  {
+   "id": "open and close still travel: heights between 0 and full",
+   "pass": true,
+   "d": {
+    "coll": {
+     "full": 84,
+     "openMid": 19,
+     "closeMid": 19,
+     "end": 0,
+     "openStart": 2,
+     "over": 84
+    },
+    "cfg": {
+     "full": 72,
+     "openMid": 18,
+     "closeMid": 19,
+     "end": 0,
+     "openStart": 0,
+     "over": 72
+    }
+   }
+  }
+ ]
+}

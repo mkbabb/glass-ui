@@ -1,0 +1,5 @@
+// radii.mjs <demo dist> <path>: each radius a page's content paints and what paints it. One browser.
+import path from "node:path"; import { chromium, serve } from "../w/material/witness/lib.mjs";
+const [dist, route] = process.argv.slice(2), s = await serve(path.resolve(dist)), b = await chromium.launch();
+try { const c = await b.newContext({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }), p = await c.newPage(); await p.goto(s.base + route); await p.waitForTimeout(900);
+  console.log(JSON.stringify(await p.evaluate(() => { const o = {}; for (const el of document.querySelector("main").querySelectorAll("*")) { const st = getComputedStyle(el); if (!el.getClientRects().length || el.closest(".glass-dock")) continue; if (st.backgroundColor === "rgba(0, 0, 0, 0)" && st.backgroundImage === "none" && st.borderTopWidth === "0px" && st.boxShadow === "none") continue; if (st.borderTopLeftRadius === "0px") continue; (o[st.borderTopLeftRadius] ??= []).push(`${el.localName}.${String(el.className).slice(0, 60)} ${el.offsetWidth}x${el.offsetHeight}`); } return o; }), null, 1)); await c.close(); } finally { await b.close(); s.close(); }

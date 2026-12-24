@@ -1,0 +1,237 @@
+{
+ "at": "Thu Dec 24 2026 07:22:53 GMT-0500 (Eastern Standard Time)",
+ "build": "head1",
+ "eng": "chromium",
+ "theme": "dark",
+ "width": 390,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "`required` goes: every mark and edge goes with it, and the form sends",
+   "pass": true,
+   "d": {
+    "failed": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "now": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    },
+    "edges": true,
+    "submits": 1,
+    "sent": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    }
+   }
+  },
+  {
+   "id": "`required` goes and comes back",
+   "pass": true,
+   "d": {
+    "failed": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "now": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    },
+    "edges": true,
+    "again": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "valid": false
+   }
+  },
+  {
+   "id": "the fields are disabled, and enabled again",
+   "pass": true,
+   "d": {
+    "failed": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "now": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    },
+    "edges": false,
+    "again": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "valid": false
+   }
+  },
+  {
+   "id": "a `<fieldset>` around them is disabled, and enabled again",
+   "pass": true,
+   "d": {
+    "failed": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "now": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    },
+    "edges": false,
+    "again": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "valid": false
+   }
+  },
+  {
+   "id": "a rule of the site's own, answered later (`setCustomValidity`)",
+   "pass": true,
+   "d": {
+    "failed": {
+     "said": true,
+     "edge": "oklch(0.702 0.184 27.5)"
+    },
+    "now": {
+     "said": false,
+     "edge": "oklab(0.926147 0.00162765 0.00610709 / 0.55)"
+    },
+    "rest": {
+     "said": false,
+     "edge": "oklab(0.926147 0.00162765 0.00610709 / 0.55)"
+    },
+    "n": 1
+   }
+  },
+  {
+   "id": "a Select opened and left without a choice stays marked, until its rule goes",
+   "pass": true,
+   "d": {
+    "left": {
+     "said": true,
+     "edge": "oklch(0.702 0.184 27.5)"
+    },
+    "now": {
+     "said": false,
+     "edge": "oklab(0.926147 0.00162765 0.00610709 / 0.55)"
+    }
+   }
+  },
+  {
+   "id": "an attribute the site writes on the element itself",
+   "pass": true,
+   "d": {
+    "a": {
+     "said": true,
+     "edge": "oklch(0.702 0.184 27.5)"
+    },
+    "b": {
+     "said": false,
+     "edge": "oklab(0.926147 0.00162765 0.00610709 / 0.55)"
+    }
+   }
+  },
+  {
+   "id": "a reset clears every mark",
+   "pass": true,
+   "d": {
+    "a": {
+     "sw": true,
+     "cb": true,
+     "rg": true,
+     "sel": true,
+     "num": true,
+     "ta": true,
+     "input": true
+    },
+    "b": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    }
+   }
+  },
+  {
+   "id": "`checkValidity()` alone marks nothing",
+   "pass": true,
+   "d": {
+    "v": false,
+    "a": {
+     "sw": false,
+     "cb": false,
+     "rg": false,
+     "sel": false,
+     "num": false,
+     "ta": false,
+     "input": false
+    }
+   }
+  }
+ ]
+}

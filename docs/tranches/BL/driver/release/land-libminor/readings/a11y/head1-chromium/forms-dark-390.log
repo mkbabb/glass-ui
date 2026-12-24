@@ -1,0 +1,11 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+PASS reset: the site's model, FormData and paint return to the value at mount {"filled":{"fruit":"plum","agree":true,"on":true,"plan":"team","vol":[42],"qty":9,"name":"hello","note":"changed","news":false,"lvl":6,"city":"Durham"},"bad":[]}
+PASS reset: controls that hold their own value {"bad":[]}
+PASS reset with nothing changed leaves every control as it was {"bad":[]}
+PASS reset: what the site writes in its own reset handler stands {"model":{"fruit":"apple","agree":false,"on":false,"plan":"solo","vol":[40],"qty":3,"name":"seeded","note":"first","news":true,"lvl":5,"city":"Raleigh"},"fd":{"fruit":"apple","plan":"solo","size":"","vol[0]":"40","qty":"3","name":"seeded","note":"first","news":"on","lvl[0]":"5","city":"Raleigh"}}
+PASS reset: a record that loads after mount is what a reset returns to {"edited":{"fruit":"plum","agree":false,"on":true,"plan":"team","vol":[71],"qty":8,"name":"x","note":"saved","news":false,"lvl":9,"city":"Cary"},"bad":[]}
+PASS a cancelled reset changes nothing {}
+PASS a disabled fieldset, at mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a disabled fieldset, after mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a blocked submit: every failing control says so and the first takes focus {"invalid":{"cb":"true","sw":"true","rq":"true","in":"true"},"quiet":{"rg":null,"sl":null,"ta":null},"focus":"cb","hidden":false,"submits":0,"after":[null,null,null,null],"sent":1}
+9/9 forms head1 chromium dark 390

@@ -1,0 +1,1 @@
+import fs from "node:fs"; import path from "node:path"; const root = process.argv[2]; const h = fs.readFileSync(path.join(root, "index.html"), "utf8"); const o = {}; for (const m of h.matchAll(/(?:href|src)="([^"]+\.js)"/g)) o[path.basename(m[1]).replace(/-[\w-]{8}\.js$/, "")] = fs.statSync(path.join(root, m[1])).size; console.log(JSON.stringify(o));

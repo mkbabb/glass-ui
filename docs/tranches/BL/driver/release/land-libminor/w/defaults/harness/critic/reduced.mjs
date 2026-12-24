@@ -1,0 +1,5 @@
+import { run, cell } from "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/lib.mjs";
+const [, , label] = process.argv;
+await run("chromium", `/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/trees/out/critic-${label}`, async (b, u) => {
+ for (const [scene, how] of [["route", "helper"], ["routecss", "css"]]) console.log(label, how, JSON.stringify(await cell(b, u, { scene, reduced: true }, async (p) => { await p.evaluate((h) => { window.fr = []; const t0 = performance.now(); const id = setInterval(() => { fr.push([Math.round(performance.now() - t0), window.__done, document.getAnimations().map((a) => (a.effect.pseudoElement ?? "") + ":" + a.animationName + ":" + a.effect.getComputedTiming().endTime).join(" "), document.documentElement.getAttribute("style")]); if (performance.now() - t0 > 900) clearInterval(id); }, 15); go(h, 1); }, how); await new Promise((ok) => setTimeout(ok, 1300)); const r = await p.evaluate(() => fr); return { n: r.length, picks: r.filter((x, i) => !i || x[2] !== r[i - 1][2] || x[1] !== r[i - 1][1]) }; })));
+});

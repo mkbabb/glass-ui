@@ -1,0 +1,16 @@
+// record.mjs: fills LANDING.md's marked places from the readings.
+import { readFileSync, statSync, writeFileSync } from "node:fs"; import { dirname, resolve } from "node:path"; import { fileURLToPath } from "node:url";
+const L = resolve(dirname(fileURLToPath(import.meta.url)), ".."); const R = (l, e) => JSON.parse(readFileSync(`${L}/readings/${l}-${e}.json`)); const t = (a) => a.slice(16, 21);
+const sum = ({ at, out }) => `${out.filter((r) => r.ok).length} of ${out.length} (${t(at)})`;
+const green = (l, e) => { const m = {}; for (const r of R(l, e).out) (m[r.name] ??= []).push(r.ok); return Object.keys(m).filter((k) => m[k].every(Boolean)).sort(); };
+const mins = (l, e) => { const m = {}; for (const r of R(l, e).out) { const k = /^(words|edge) (.*)/.exec(r.name); if (k) (m[k[2]] ??= {})[k[1]] = Math.min(m[k[2]]?.[k[1]] ?? 99, ...Object.values(r.got)); } return m; };
+let s = readFileSync(`${L}/LANDING.md`, "utf8");
+s = s.replace("@@RUNS@@", `| build | Chromium | Playwright WebKit |\n| --- | --- | --- |\n| v11.4.0 | ${sum(R("base", "chromium"))} | ${sum(R("base", "webkit"))} |\n| the cure | ${sum(R("cure", "chromium"))} | ${sum(R("cure", "webkit"))} |\n| the cure on the lanes ahead | ${sum(R("stack", "chromium"))} | ${sum(R("stack", "webkit"))} |`);
+s = s.replace("@@GREEN@@", green("base", "chromium").map((k) => `\`${k}\``).join(", "));
+const c = mins("cure", "chromium"), w = mins("cure", "webkit"), k = mins("stack", "chromium"), x = mins("stack", "webkit"); const p = (m, n, f) => m[n]?.[f] ?? "-";
+s = s.replace("@@TABLE@@", ["| state | words on the cure, Chromium and WebKit (4.5 owed) | words on the stack | edge on the cure (3 owed) | edge on the stack |", "| --- | --- | --- | --- | --- |", ...Object.keys(c).map((n) => `| ${n} | ${p(c, n, "words")}, ${p(w, n, "words")} | ${p(k, n, "words")}, ${p(x, n, "words")} | ${p(c, n, "edge")}, ${p(w, n, "edge")} | ${p(k, n, "edge")}, ${p(x, n, "edge")} |`)].join("\n"));
+const st = readFileSync(`${L}/readings/stack.log`, "utf8"); s = s.replace("@@STACK@@", "| lane | its patch, as stacked at " + new Date(statSync(`${L}/readings/stack.log`).mtime).toTimeString().slice(0, 5) + " | sha1 |\n| --- | --- | --- |\n" + st.split("\n").filter((l) => /^\w+-minor: /.test(l)).map((l) => { const [, n, d] = /^(\S+): (.*)/.exec(l); const m = /^(\S+ \S+) (\w{10})$/.exec(d); return m ? `| ${n} | ${m[1]} | ${m[2]} |` : `| ${n} | none yet | |`; }).join("\n"));
+const f = s.indexOf("| file | written |"), g = s.indexOf("## Refs read"); const files = ["cure.patch", ...["1-focus-ring-reach", "2-keys", "3-the-tile-and-the-held-line", "4-docs", "5-easing-props"].map((n) => `rows/${n}.patch`), "CHANGELOG-MINOR.md", "SITES.md", ...["cure", "base", "stack"].flatMap((l) => ["chromium", "webkit"].map((e) => `readings/${l}-${e}.json`)), "readings/parity.log", "readings/letter.log", "readings/site-today.log", "readings/site-letter.log", "readings/stack.log", "readings/unit-base.json", "readings/unit-cure.json", "readings/bytes-base.txt", "readings/bytes-cure.txt"];
+const at = (n) => { const d = new Date(statSync(`${L}/${n}`).mtime); return `${d.getMonth() + 1}-${d.getDate()} ${d.toTimeString().slice(0, 5)}`; };
+s = s.slice(0, f) + "| file | written |\n| --- | --- |\n" + files.map((n) => `| \`${n}\` | ${at(n)} |`).join("\n") + "\n\n" + s.slice(g);
+writeFileSync(`${L}/LANDING.md`, s);

@@ -1,0 +1,163 @@
+{
+ "at": "Thu Dec 24 2026 10:14:08 GMT-0500 (Eastern Standard Time)",
+ "build": "head1",
+ "eng": "webkit",
+ "theme": "dark",
+ "width": 1440,
+ "version": "26.5",
+ "rows": [
+  {
+   "id": "reset: the site's model, FormData and paint return to the value at mount",
+   "pass": true,
+   "d": {
+    "filled": {
+     "fruit": "plum",
+     "agree": true,
+     "on": true,
+     "plan": "team",
+     "vol": [
+      42
+     ],
+     "qty": 9,
+     "name": "hello",
+     "note": "changed",
+     "news": false,
+     "lvl": 6,
+     "city": "Durham"
+    },
+    "bad": []
+   }
+  },
+  {
+   "id": "reset: controls that hold their own value",
+   "pass": true,
+   "d": {
+    "bad": []
+   }
+  },
+  {
+   "id": "reset with nothing changed leaves every control as it was",
+   "pass": true,
+   "d": {
+    "bad": []
+   }
+  },
+  {
+   "id": "reset: what the site writes in its own reset handler stands",
+   "pass": true,
+   "d": {
+    "model": {
+     "fruit": "apple",
+     "agree": false,
+     "on": false,
+     "plan": "solo",
+     "vol": [
+      40
+     ],
+     "qty": 3,
+     "name": "seeded",
+     "note": "first",
+     "news": true,
+     "lvl": 5,
+     "city": "Raleigh"
+    },
+    "fd": {
+     "fruit": "apple",
+     "plan": "solo",
+     "size": "",
+     "vol[0]": "40",
+     "qty": "3",
+     "name": "seeded",
+     "note": "first",
+     "news": "on",
+     "lvl[0]": "5",
+     "city": "Raleigh"
+    }
+   }
+  },
+  {
+   "id": "reset: a record that loads after mount is what a reset returns to",
+   "pass": true,
+   "d": {
+    "edited": {
+     "fruit": "plum",
+     "agree": false,
+     "on": true,
+     "plan": "team",
+     "vol": [
+      71
+     ],
+     "qty": 8,
+     "name": "x",
+     "note": "saved",
+     "news": false,
+     "lvl": 9,
+     "city": "Cary"
+    },
+    "bad": []
+   }
+  },
+  {
+   "id": "a cancelled reset changes nothing",
+   "pass": true,
+   "d": {}
+  },
+  {
+   "id": "a disabled fieldset, at mount: no stop, no change, disabled paint; released, all work",
+   "pass": true,
+   "d": {
+    "stops": [],
+    "undisabled": [],
+    "vol": [
+     40
+    ],
+    "stuck": [],
+    "after": [
+     41
+    ]
+   }
+  },
+  {
+   "id": "a disabled fieldset, after mount: no stop, no change, disabled paint; released, all work",
+   "pass": true,
+   "d": {
+    "stops": [],
+    "undisabled": [],
+    "vol": [
+     40
+    ],
+    "stuck": [],
+    "after": [
+     41
+    ]
+   }
+  },
+  {
+   "id": "a blocked submit: every failing control says so and the first takes focus",
+   "pass": true,
+   "d": {
+    "invalid": {
+     "cb": "true",
+     "sw": "true",
+     "rq": "true",
+     "in": "true"
+    },
+    "quiet": {
+     "rg": null,
+     "sl": null,
+     "ta": null
+    },
+    "focus": "cb",
+    "hidden": false,
+    "submits": 0,
+    "after": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "sent": 1
+   }
+  }
+ ]
+}

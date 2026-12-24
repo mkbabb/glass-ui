@@ -1,0 +1,35 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+ 1,1 at 0 {"x":0,"frames":7,"wall":64,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-vt-route-in":42}}
+ 1,-1 at 0 {"x":0,"frames":7,"wall":63,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-vt-route-in":42}}
+ 1,-1 at 16 {"x":-96,"frames":51,"wall":383,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ 1,-1 at 40 {"x":-96,"frames":52,"wall":390,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ 1,1,1,-1 at 60 {"x":-96,"frames":51,"wall":391,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ zoom then -1 at 150 {"x":-96,"frames":52,"wall":411,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ collapse then 1 at 100 {"x":96,"frames":52,"wall":410,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ 1 then zoom at 150 {"x":0,"frames":44,"wall":598,"page":"0>0","left":[],"seen":{"group(gl-route-window) -ua-view-transition-group-anim-gl-route-window":370,"group(root) -ua-view-transition-group-anim-root":0,"new(root) gl-vt-route-in":570,"old(root) gl-vt-route-out":570,"old(root) gl-route-recede":570,"new(gl-route-window) gl-vt-route-in":42,"old(gl-route-window) gl-vt-route-out":42,"old(gl-route-window) gl-route-inhale":42}}
+ 1 then route at 150 {"x":0,"frames":28,"wall":211,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(root) gl-vt-route-in":200,"old(root) gl-vt-route-out":200}}
+ page then window at 120 {"x":-96,"frames":51,"wall":388,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(gl-route-window) gl-route-card-enter":370,"old(gl-route-window) gl-route-card-recede":222}}
+ window then page at 120 {"x":-96,"frames":51,"wall":380,"page":"0>0","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":0,"new(root) gl-route-card-enter":370,"old(root) gl-route-card-recede":222}}
+ window, then the page's own at 120 {"x":0,"frames":42,"wall":315,"page":"0>1","left":[],"seen":{"group(root) -ua-view-transition-group-anim-root":300,"new(root) -ua-view-transition-fade-in":300,"new(root) -ua-mix-blend-mode-plus-lighter":300,"old(root) -ua-view-transition-fade-out":300,"old(root) -ua-mix-blend-mode-plus-lighter":300}}
+reduced 1,-1 at 40 {"x":0,"frames":22,"wall":158,"page":"0>0","left":[],"seen":{"new(root) gl-vt-route-in":150,"old(root) gl-vt-route-out":150}}
+reduced page then window at 120 {"x":0,"frames":21,"wall":165,"page":"0>0","left":[],"seen":{"new(root) gl-vt-route-in":150,"old(root) gl-vt-route-out":150}}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+locator.click: Timeout 30000ms exceeded.
+Call log:
+[2m  - waiting for locator('[data-t="tabs-full"] [role="tab"]').first()[22m
+
+    at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/critic/round3.mjs:29:89
+    at cell (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/lib.mjs:21:27)
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/critic/round3.mjs:28:15
+    at async run (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/lib.mjs:13:42)
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-libminor/w/defaults/harness/critic/round3.mjs:12:1 {
+  log: [
+    `  - waiting for locator('[data-t="tabs-full"] [role="tab"]').first()`
+  ],
+  name: 'TimeoutError'
+}
+
+Node.js v26.0.0

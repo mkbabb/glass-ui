@@ -1,0 +1,59 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+PASS default: what a closed region is, and when its content mounts {"a":{"collc":["",false,"",false,null],"accc":["",false,"",false,null],"forcec":[null,true,"inner",false,null],"layer":[null,false,"inner",true,"true"]},"n":2,"open":3,"again":["",false,"",false,null]}
+PASS default: the Tab order past closed regions {"f":"t2 t3 in BUTTON after","b":"BUTTON in t3 t2 t1"}
+PASS keeps: what a closed region is, and the Tab order past it {"a":{"collc":["until-found",false,"inner",false,null],"accc":["until-found",false,"inner",false,null],"forcec":["until-found",false,"inner",false,null],"layer":["until-found",false,"inner",false,"false"]},"f":"t2 t3 BUTTON after"}
+PASS default: a form with a required field in a closed coll {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed acc {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"send","open":"false"}
+PASS keeps: a form with a required field in a closed coll {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed acc {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS default: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS default: the same with those items open {"down":"ra rb t2 n1","up":"t3 n1 t2 rb","end":"t4","home":"t1"}
+PASS keeps: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps: the same with those items open {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1","radio":"rb rb","nested":"n1"}
+PASS keeps on two items of an Accordion that doesn't {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps in a Collapsible, inside an item of an Accordion that doesn't "t2 t1 t2 t1"
+PASS keeps: a coll last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a acc last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a layer last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a coll last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a acc last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a layer last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a coll last in a dialog-free closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a bare last in a dialog closes round the focus {"seen":"dialog dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a dialog closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a sheet closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a popover closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a coll last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a page closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS keeps: a person who steps into a region as it closes is put on its trigger {"a":"t","b":"t"}
+PASS keeps: focus the site moves itself stays where it put it "outside"
+PASS default: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS default: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"a"}
+PASS default: a Select's arrow keys "i2 i1 i2"
+PASS default: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS default: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS default: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[72,261],[23,148]],"text":"rest"}
+PASS default: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+PASS keeps: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS keeps: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"a"}
+PASS keeps: a Select's arrow keys "i2 i1 i2"
+PASS keeps: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS keeps: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS keeps: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[72,261],[23,148]],"text":"rest"}
+PASS keeps: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+57/57 rest head1 chromium light 1440

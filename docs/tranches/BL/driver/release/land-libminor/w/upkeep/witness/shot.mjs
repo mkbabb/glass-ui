@@ -1,0 +1,4 @@
+// shot.mjs --q "s=selected&open=menu" --out file --fc 1 : one screenshot
+import { arg, build, launch, serve, sleep } from "./lib.mjs"; import path from "node:path";
+const H = path.dirname(new URL(import.meta.url).pathname); const s = await serve(`${H}/../trees/out-${build}/w`); const b = await launch();
+try { const c = await b.newContext({ viewport: { width: +arg("w", "700"), height: +arg("h", "1500") }, forcedColors: arg("fc") ? "active" : "none", colorScheme: arg("t", "light"), deviceScaleFactor: 1 }); const p = await c.newPage(); p.on("pageerror", (e) => console.log("ERR", String(e).slice(0, 200))); await p.goto(`http://127.0.0.1:${s.address().port}/?t=${arg("t", "light")}&${arg("q")}`); await sleep(900); await p.screenshot({ path: arg("out") }); await c.close(); } finally { await b.close(); s.close(); s.closeAllConnections(); }

@@ -1,0 +1,36 @@
+// build.mjs <tree> <label>: the witness page over that tree's src, into builds/<label>
+import fs from "node:fs";
+import path from "node:path";
+const HERE = path.dirname(new URL(import.meta.url).pathname);
+const [treeArg, label] = process.argv.slice(2);
+const wt = path.resolve(treeArg);
+const root = path.join(HERE, "builds", label);
+fs.mkdirSync(root, { recursive: true });
+const app = path.join(wt, ".witness-app");
+fs.mkdirSync(app, { recursive: true });
+for (const f of ["index.html", "main.ts", "App.vue"]) fs.copyFileSync(path.join(HERE, "app", f), path.join(app, f));
+fs.writeFileSync(path.join(app, "probe.css"), `@import "tailwindcss" source("./");
+@source "${wt}/src/components/**/*.vue";
+@source "${wt}/src/components/**/*.ts";
+@import "tw-animate-css";
+@import "${wt}/src/styles/index.css";
+html, body { margin: 0 } body { background: var(--background); color: var(--foreground); min-height: 100vh }
+.plate { height: 150px; padding: 10px } .fieldrow { display: grid; gap: 16px; width: 340px; margin-bottom: 20px }
+.ink { display: inline-block; width: 14px; height: 14px; margin: 3px }
+.fg { background: var(--foreground) } .muted { background: var(--muted-foreground) } .strong { background: var(--muted-foreground-strong) }
+.edge { background: color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent) }
+.accent { background: var(--accent-foreground) } .featured { background: var(--tier-featured) } .saved { background: var(--tier-saved) }
+`);
+process.env.NODE_ENV = "production";
+const nm = path.join(wt, "node_modules");
+const { build, runnerImport } = await import(`${nm}/vite/dist/node/index.js`);
+const vue = (await import(`${nm}/@vitejs/plugin-vue/dist/index.mjs`)).default;
+const tailwindcss = (await import(`${nm}/@tailwindcss/vite/dist/index.mjs`)).default;
+const { glassCssTarget } = await import(path.join(wt, "vite.targets.ts"));
+const { normalizeBackdropFilterPairs } = (await runnerImport(path.join(wt, "vite.style-fold.ts"))).module;
+const pair = { name: "pair", generateBundle(_o, b) { for (const o of Object.values(b)) if (o.type === "asset" && o.fileName.endsWith(".css") && typeof o.source === "string") o.source = normalizeBackdropFilterPairs(o.source); } };
+await build({ configFile: false, mode: "production", root: app, base: "./", cacheDir: path.join(wt, ".vite-witness"), logLevel: "warn", publicDir: false,
+    plugins: [tailwindcss(), vue(), pair], resolve: { alias: { "@glass": path.join(wt, "src") } },
+    build: { outDir: root, emptyOutDir: true, cssTarget: glassCssTarget, target: "esnext", minify: false, reportCompressedSize: false, chunkSizeWarningLimit: 1e9 } });
+fs.rmSync(app, { recursive: true });
+console.log("built", label);

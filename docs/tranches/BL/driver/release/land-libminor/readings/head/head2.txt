@@ -1,0 +1,43 @@
+build 0
+types 0
+units 1
+      Tests  1 failed | 3832 passed | 3 expected fail | 1 skipped (3837)
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
+ Test Files  1 failed | 423 passed (424)
+package 0
+{"schema":"glass-ui-package-verification/v2","terminal":"CLEAN","package":{"name":"@mkbabb/glass-ui","version":"11.4.1"},"claims":212,"declarations":487,"css":157,"roster":{"status":"PRESENT","datum":298,"emitted":298},"
+payload 1
+payload: @mkbabb/glass-ui is 123407 B, 271 B past its bound of 123136
+payload: @mkbabb/glass-ui/dark is 2115 B, 67 B past its bound of 2048
+payload: @mkbabb/glass-ui/carousel is 22747 B, 2267 B past its bound of 20480
+payload: @mkbabb/glass-ui/dock-trigger is 7449 B, 1049 B past its bound of 6400
+payload: @mkbabb/glass-ui/accordion is 8736 B, 2848 B past its bound of 5888
+payload: @mkbabb/glass-ui/button is 11236 B, 2020 B past its bound of 9216
+payload: @mkbabb/glass-ui/checkbox is 3528 B, 2248 B past its bound of 1280
+payload: @mkbabb/glass-ui/collapsible is 6925 B, 1293 B past its bound of 5632
+payload: @mkbabb/glass-ui/configurator is 21418 B, 2730 B past its bound of 18688
+payload: @mkbabb/glass-ui/dark-mode-toggle is 9648 B, 432 B past its bound of 9216
+payload: @mkbabb/glass-ui/deck is 12062 B, 542 B past its bound of 11520
+payload: @mkbabb/glass-ui/easing is 51858 B, 1682 B past its bound of 50176
+payload: @mkbabb/glass-ui/expandable-container is 10029 B, 2093 B past its bound of 7936
+payload: @mkbabb/glass-ui/input is 6445 B, 1069 B past its bound of 5376
+payload: @mkbabb/glass-ui/labeled-field is 25706 B, 1386 B past its bound of 24320
+payload: @mkbabb/glass-ui/menu is 14891 B, 299 B past its bound of 14592
+payload: @mkbabb/glass-ui/number-field is 15718 B, 3686 B past its bound of 12032
+payload: @mkbabb/glass-ui/popover is 13130 B, 74 B past its bound of 13056
+payload: @mkbabb/glass-ui/radio-group is 6538 B, 2186 B past its bound of 4352
+payload: @mkbabb/glass-ui/select is 16460 B, 3404 B past its bound of 13056
+payload: @mkbabb/glass-ui/slider is 17998 B, 1102 B past its bound of 16896
+payload: @mkbabb/glass-ui/sortable-list is 10513 B, 1553 B past its bound of 8960
+payload: @mkbabb/glass-ui/switch is 6190 B, 1838 B past its bound of 4352
+payload: @mkbabb/glass-ui/tabs is 28980 B, 3124 B past its bound of 25856
+payload: @mkbabb/glass-ui/textarea is 6485 B, 1109 B past its bound of 5376
+payload: @mkbabb/glass-ui/timeline is 11931 B, 1947 B past its bound of 9984
+payload: @mkbabb/glass-ui/toast is 6527 B, 383 B past its bound of 6144
+payload: @mkbabb/glass-ui/toggle-group is 10292 B, 2100 B past its bound of 8192
+payload: @mkbabb/glass-ui/tooltip is 7796 B, 372 B past its bound of 7424
+browser tests 1
+      Tests  2 failed | 552 passed (554)
+ FAIL  tests/components/presentations/exits.browser.test.ts > every exit fades where it is > select by pick, chromium light 1440 no-preference more
+ FAIL  tests/styles/radius-budget.browser.test.ts > a story draws three radii or fewer, and the listed ones alone draw more
+ Test Files  2 failed | 20 passed (22)

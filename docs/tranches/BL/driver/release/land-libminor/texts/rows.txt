@@ -1,0 +1,200 @@
+@upkeep/1-load-gate
+build(size): a bound for what each entry loads replaces the package's byte ratchet
+
+npm run payload weighs, in gzip bytes, the file, the static chunks and the sheets behind each of the 74 entries, and holds each to its reading plus a tenth. An entry inside its bound needs no edit, so a release moves none. It runs in CI, in the release workflow and in release.sh. .bundle-ratchet, its evidence reader and the red profile script that nothing ran are gone. tests/entry-surface.spec.ts holds the names each entry exports.
+@upkeep/2-server-render
+fix(ssr): the first render in the browser repeats what the server drew
+
+A dark page kept the server's light attributes, and Vue reported a mismatch on every demo page. The visitor's theme, pointer and motion setting now land as each part mounts, through one internal reader, useHydrating, that useGlobalDark, useReducedMotion, useBreakpoint, Popover, Timeline and Aurora share. useGlobalDark and FourierField make no DOM call on a server. tests/demo/server-render.test.ts renders all 80 pages in Node.
+@upkeep/3-migration
+docs(migration): two rows under 5.0.0, for useDockFission and the critical stylesheet split
+
+Both left at 5.0.0 by the published tarballs, and neither had a row.
+@upkeep/4-no-chrome-branch
+fix(top-layer): a dialog or popover wearing glass-top-layer fades in in every engine
+
+The class was gated on overlay, which only Chromium has, so Safari and Firefox opened with no motion over their own backdrop. The gate is now transition-behavior. The fade out stays where overlay is, since without it the box would stand somewhere else once it leaves the top layer. A test refuses a rule that only one engine takes.
+@upkeep/6-focus-ring-offset
+feat(focus): --focus-ring-offset sets the gap between a control and its ring
+
+2px, as it was, read by .focus-ring and by the forced-colours ring.
+@upkeep/7-forced-colours-edge
+fix(a11y): under forced colours a selected part's edge stands inside its box
+
+It was a 2px border, so the part grew and its words moved. It is now an outline inside the box, and with focus on the part one double line draws the edge and the ring. A Checkbox, Switch or radio button marks its face and takes no square, and a ToggleGroup's selected word is readable.
+@upkeep/8-class-merge
+fix(class): a class that sets a whole family replaces the part's classes for its sides
+
+p-4 over a part's px-2 left both, and the stylesheet's order chose. cn now follows tailwind-merge's table for the shorthands, and an important class gives way only to a later important one. border-t and border-b no longer drop each other.
+@material/1-material-values
+feat(material): light glass is the page's own card, and its words read over any ground
+
+A light plate painted a dark ink at 6 to 22%, which read as a grey pane. It now paints --card, at an alpha that holds glass's own inks at 4.5:1 over any ground; --glass-bound names the least of them. Menus, popovers, hints and a Select's list stand at their bound in dark too. A Select trigger and an Input are one field, a highlighted menu row is an amber tint, and a .dark section in a light page is the dark page's glass. The two tier colours can be read as words in light.
+@material/2-toggle-tint
+feat(toggle-group): --toggle-tint colours an item while it is on
+
+The fill, the rim and the words take the tint. The words keep its hue, with lightness and chroma bounded so they read 4.5:1 for any colour.
+@material/3-count-boot-power
+feat(dark): glass can be painted solid where the CPU draws each blur, and the demo paints a shell first
+
+glassPowerSyncScript() and confirmGlassPower() mark a page whose browser has neither WebGL nor WebGPU. They do nothing until a page adds them. npm run perf:count counts render passes a frame against a budget, and the demo's boot shell paints before its app arrives.
+@a11y/1-titles-and-menu-key
+feat(menu): Shift+F10 opens a ContextMenu at the element that has focus
+
+On a Mac as well, where the menu key does the same. The demo's 80 pages have a title each.
+@a11y/2-arrivals
+fix(demo): one owner starts, focuses and announces an arrival
+
+Focus and the announcement came about 600 ms before the crossing's end, and a quick run of three turns said all three. Both now happen once, after it.
+@a11y/3-form-participation
+fix(forms): a reset, a disabled fieldset and a failed check reach every glass field
+
+Checkbox, Switch, RadioGroup, Select, NumberField, Slider, Input, Textarea and the Labeled fields share one participation. A reset gives back the value the page last gave. The first field that failed takes focus, and its mark goes as soon as it is valid.
+@a11y/4-findable
+feat(disclosure): :unmount-on-hide="false" keeps closed content findable
+
+On a Collapsible, an Accordion or one item of it, and a ConfiguratorLayer. The closed content rests as hidden="until-found", and a find, a link or a failed check opens it through the model. Without the prop a closed part is what it was. Tab now goes round a Dialog, Sheet, Popover or ExpandableContainer past what it can't reach.
+@a11y/5-slider-target-and-name
+fix(slider): a 24px target under a mouse, one name, and a Slider in a fieldset is drawn
+
+The small slider's band was a 12px target. The name was on the wrapper too, where none is allowed. The anchor is named only while the body floats, which is what left a Slider in a fieldset unpainted in Chromium.
+@a11y/6-said-once
+fix(a11y): text that was in the page twice is there once, and a step is announced once
+
+TypewriterText's phrase, a hint's text, and a Carousel or DeckStage's step. An inline Command no longer hides the page around it, and a NumberField's name is on its input.
+@a11y/7-caption-floor
+fix(type): captions are 14px or more at every width
+
+The floor was 12px under a mouse above 768px, so a caption read 12.97px at 768. The menus' secondary text has the same floor of its own.
+@a11y/8-select-text-size
+fix(select): a Select grows with its text
+
+At twice the text size the value was cut at 40px. The height a page gives is now the least height, and the value wraps past one line.
+@a11y/9-axe-over-the-demo
+fix(a11y): a Metric cell's label and a Table's caption and heads take the stronger muted ink
+
+They read under 4.5:1 in light. The demo's own heading order, names and scroll regions are put right with them, and axe finds nothing on its 80 pages.
+@defaults/01-weight
+feat(type): titles, headings and group labels are weight 400, and Metric speaks in one voice
+
+Size tells a title from its text. A primary Button, a Badge and an Avatar's initials go to 500. The four weight tokens still set each.
+@defaults/02-status-tone
+feat(status-dot): a good, waiting or active mark is quiet
+
+35% of the hue over the muted ink; an error keeps its own. --feedback-state-strength: 100% paints them whole.
+@defaults/03-enter
+feat(motion): a mounted surface fades in with one short rise
+
+.liquid-enter's stretch and blur rest at none, and the overlay and menu blurs rest at 0px. A value a page sets still paints.
+@defaults/04-route
+feat(route): a lateral crossing always comes in from a side, on one page clock
+
+--route-page-clock and --route-page-exit-clock are what a page's own part reads to end with it. routeTransition takes page: true to slide a page that has no window, writes where the old card stood so the box holds still, and a second call takes over from the first whole.
+@defaults/05-landing
+fix(motion): a thrown body lands at its rest and no further
+
+A sortable row, a tabs plate and a detented Sheet passed their rest on a hard throw, by up to 90px. The release keeps only the speed toward the rest that a critically damped body can spend.
+@defaults/06-easing-picker
+feat(easing): EasingPicker draws the mode being edited alone, and each preset beside its name
+
+:presets="false" leaves the list out.
+@defaults/07-toggle-group-ink
+fix(toggle-group): the words of an item that is off read 4.5:1 or more
+
+They take --muted-foreground-strong; in light they read 4.06:1.
+@defaults/08-engagement
+feat(engage): a control says what it is to a hand, and one writer marks the part under a press
+
+data-engagement names the class, and data-press stands on the nearest part that answers, by pointer or key, for at least 120 ms. A NumberField whose step is held grows by 6% on its height.
+@defaults/09-budgets
+test(styles): a named list for gradients and one for corners
+
+A gradient outside the list fails the unit suite; a page that draws more than three corners fails the browser suite unless it is listed.
+@parts/1-base-size
+feat(theme): --ui-base-size, the size glass is drawn at
+
+Every length glass writes in rem is a multiple of it. Unset it is 1rem and nothing moves; a page whose root isn't 16px sets one line.
+@parts/2-density
+feat(theme): a plate's padding is set by its role and is the same at every width
+
+--pad-plate-sm, --pad-plate and --pad-room: 8, 12 and 20px. Menu and Select rows are 32px under a mouse and 44px on touch, and the micro step paints 12px on touch.
+@parts/3-hit-area
+feat(controls): on touch a control's 44px target is an area around it, not its size
+
+Button, the Select trigger, a Timeline's marks, ExpandableContainer's toggle and a SortableList's grip keep the size their tokens give, and the area stops at a neighbour's edge.
+@parts/4-labeled-field
+feat(labeled-field): a horizontal field stacks by its own width
+
+At 36rem of field, whatever the window.
+@parts/5-select-trigger
+feat(select): a Select trigger is as wide as its value
+
+Inside a LabeledField it still fills. The demo's three that should fill say w-full.
+@parts/6-type
+fix(chip): a large Chip's label is the body step
+@parts/7-direction
+feat(direction): parts take the page's direction where they are mounted
+
+Seven parts wrote dir="ltr" on themselves unless given one. Carousel, deck, PagerDots, Timeline, SortableList, the Sheet's grip, tables, fades and the progress rim read right to left too.
+@tile/1-focus-ring-reach
+feat(focus): --focus-ring-reach, how far a ring stands past its control
+@tile/2-keys
+fix(toggle-group): the arrow keys follow the items' order on the page, and leave a field its own
+
+After a keyed list is reordered the keys walked the old order, and a Slider among the items gave its arrows to the group.
+@tile/3-the-tile-and-the-held-line
+feat(toggle-group): shape="cell" for tiles, shape="line" for a label held to one line
+
+A tile holds more than one row, draws its choice as a 2px perimeter and a light fill, and takes --selection-tone. Every arrow moves among tiles. With no shape an item draws what it drew.
+@tile/4-docs
+docs(toggle-group): a README, and the demo's tiles
+@tile/5-easing-props
+test(easing): the picker's initial, playback, label and surface props
+@cure/cancel
+fix(motion): a drag the system takes away chooses nothing, and a throw past its rest reports once it has landed
+
+A release that keeps no speed resets the spring, which marks it settled and tells its watcher while the hand's place is still its value. The watcher then chose the target nearest the finger, at once: a cancelled tab drag moved the selection, and so did the dock's layer switcher, which drags through the same code. The drag now stays on until the speed is held.
+@cure/link
+fix(disclosure): a link to a field in a region closed before leaves the focus on the field
+
+With :unmount-on-hide="false" a closed region sends whoever steps into it back to its trigger, and it went on doing so as a link opened it. A find ends that now, as a failed check did. A region its page holds shut hands the focus to its trigger, where it was left on a field nobody can see.
+@cure/hydrating
+fix(ssr): a part that comes back under an awaited setup is made on the page
+
+A component whose setup was awaited keeps the mark of it for good, so a part inside it that was hidden and shown again took a render's worth of the server's answer: light on a dark page, and motion under Reduce Motion.
+@cure/crowd
+fix(controls): a neighbour that isn't drawn cuts no touch area
+
+One with visibility: hidden, clipped away or inert stopped the area of a Button beside it 3px out. The note at the head of the file says what a touch costs where each control has a layer of its own.
+@cure/reach
+fix(toggle-group): the room round a group's focus ring follows an offset set on it or around it
+
+--focus-ring-reach was worked out at :root alone, so an offset set on part of a page moved the ring and not the room for it.
+@cure/level
+test(glass): a level of 0 in a shadow root paints solid cards, set on the host or let in from the page
+
+The page's level stops at the host in an engine that takes Tailwind's fallback for a registered property. One line in the shadow root's sheet lets it in, and the cell holds both.
+@cure/primary
+fix(button): a primary Button stands off the page at least as far as a secondary one
+
+In light it was a tan plate on a tan page and sank into it, while the secondary beside it stood out as cream. It is a honey plate now, further from the page than the secondary over the demo's grounds and on a Card. In dark the two painted almost one colour, and the primary takes more of the warm.
+@cure/server
+fix(demo): the router names no tab and crosses to no page on a server
+@cure/surface
+test(surface): the three names ./dark gained
+@cure/count
+fix(perf): perf:count reads whole passes a frame
+
+A reading moved by a hundredth with the frame the trace cuts at each end, which put a route at its budget over it on some runs.
+@cure/route
+fix(route): a lateral crossing in a right-to-left page is mirrored once
+
+The sheet turned it and the script turned it back, so forward came in from the right, as in a left-to-right page. The sheet's turn stays: it also reaches a crossing that a site starts itself.
+@cure/row
+fix(menu): with more contrast a chosen row's edge stands inside its box
+
+A row is 32px tall now, so the 2px border it took made it taller, and a Select's list grew by 3px under a pick as it closed. The edge is drawn inside the row, as it is under forced colours.
+@cure/radii
+test(styles): the menu's page is on the list for corners
+
+Its menu is open in the page's own main, so a checked row's round dot counts beside the page's three.

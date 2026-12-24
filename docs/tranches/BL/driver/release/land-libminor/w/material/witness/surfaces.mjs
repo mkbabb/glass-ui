@@ -1,0 +1,5 @@
+import path from "node:path"; import { HERE, chromium, serve } from "./lib.mjs";
+const b = await chromium.launch({ args: ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--use-angle=metal"] });
+try { for (const d of [path.join(HERE,"builds/demo-base"), path.join(HERE,"../trees/mm/dist-demo")]) { const s = await serve(d); const c = await b.newContext({viewport:{width:1440,height:900}}); const p = await c.newPage(); await p.goto(s.base + process.argv[2], {waitUntil:"networkidle"}); await p.waitForTimeout(2000);
+ console.log(d.slice(-9), await p.evaluate(()=>[...document.querySelectorAll("*")].flatMap(e=>[null,"::before","::after"].flatMap(x=>{const s=getComputedStyle(e,x);if(s.backdropFilter==="none"||(x&&s.content==="none"))return[];const r=e.getBoundingClientRect();return (r.bottom>0&&r.top<innerHeight&&r.width&&r.height)?[(e.dataset.slot??"")+"."+String(e.className).slice(0,50)+(x??"")+" "+s.backdropFilter+Math.round(r.top)]:[]}))));
+ await c.close(); s.close(); } } finally { await b.close(); }
