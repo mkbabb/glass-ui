@@ -96,7 +96,8 @@ async function trace(context, page) {
     await complete;
     const frames = counts["DirectRenderer::DrawFrame"] ?? 0;
     const passes = counts["DirectRenderer::DrawRenderPass"] ?? 0;
-    return { frames, perFrame: frames ? Number((passes / frames).toFixed(2)) : null };
+    // A pass is drawn or it isn't: the hundredths are the frame the trace cuts at each end.
+    return { frames, perFrame: frames ? Math.round(passes / frames) : null };
 }
 
 const over = [];
