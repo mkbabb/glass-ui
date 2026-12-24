@@ -1,4 +1,5 @@
 import {
+    computed,
     getCurrentScope,
     onScopeDispose,
     readonly,
@@ -6,6 +7,7 @@ import {
     type EffectScope,
     type Ref,
 } from "vue";
+import { useHydrating } from "../../dom/useHydrating";
 
 const QUERY = "(prefers-reduced-motion: reduce)";
 
@@ -54,7 +56,8 @@ export function readReducedMotion(): boolean {
         : false;
 }
 
-/** Share one reactive OS preference and one MediaQueryList listener. */
+/** Share one reactive OS preference and one MediaQueryList listener. A component that
+    hydrates reads `false` until it mounts, as the server did. */
 export function useReducedMotion(): Readonly<Ref<boolean>> {
     const scope = getCurrentScope();
     if (!scope) {
@@ -71,5 +74,6 @@ export function useReducedMotion(): Readonly<Ref<boolean>> {
     syncListener();
     reduced.value = media?.matches ?? false;
 
-    return sharedReduced;
+    const hydrating = useHydrating();
+    return hydrating.value ? computed(() => !hydrating.value && reduced.value) : sharedReduced;
 }

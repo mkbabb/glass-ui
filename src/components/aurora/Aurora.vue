@@ -1,8 +1,10 @@
 <script setup lang="ts">
-import { computed, getCurrentInstance, ref, shallowRef, watch } from "vue";
+import { computed, getCurrentInstance, onMounted, ref, shallowRef, watch } from "vue";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import { useAurora } from "./composables/useAurora";
 import {
     auroraFallbackGround,
+    auroraServerGround,
     auroraGroundKey,
     type AuroraFallbackGround,
 } from "./composables/auroraFallbackGround";
@@ -184,25 +186,27 @@ const grounds = shallowRef<[AuroraFallbackGround | null, AuroraFallbackGround | 
 const activeGround = ref<0 | 1>(0);
 // 0 until the first key change; the first ground paints without a fade.
 const groundGeneration = ref(0);
-watch(
-    () => auroraGroundKey(props.config),
-    () => {
-        const ground = auroraFallbackGround(props.config);
-        if (!grounds.value[0]) {
-            grounds.value = [ground, null];
-            return;
-        }
-        const next = activeGround.value === 0 ? 1 : 0;
-        const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
-            ...grounds.value,
-        ];
-        layers[next] = ground;
-        grounds.value = layers;
-        activeGround.value = next;
-        groundGeneration.value += 1;
-    },
-    { immediate: true },
-);
+function setGround(draw = auroraFallbackGround): void {
+    const ground = draw(props.config);
+    if (!grounds.value[0]) {
+        grounds.value = [ground, null];
+        return;
+    }
+    const next = activeGround.value === 0 ? 1 : 0;
+    const layers: [AuroraFallbackGround | null, AuroraFallbackGround | null] = [
+        ...grounds.value,
+    ];
+    layers[next] = ground;
+    grounds.value = layers;
+    activeGround.value = next;
+    groundGeneration.value += 1;
+}
+// A server draws the ground as gradients, for want of a canvas. The first render over its
+// markup draws the same, and the raster then fades in as any new ground does.
+const served = useHydrating().value;
+setGround(served ? auroraServerGround : undefined);
+watch(() => auroraGroundKey(props.config), () => setGround());
+if (served) onMounted(() => setGround());
 // One style object per encoded ground. The layers carry `v-memo` on the ground and
 // its active state, so a re-render for any other prop (a nucleus move) patches
 // nothing on them: Vue would otherwise re-set both custom properties every render.

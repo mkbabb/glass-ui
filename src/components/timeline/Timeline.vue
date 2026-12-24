@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed, ref, watch } from "vue";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import { springPreset } from "../../composables/motion/spring/springPresets";
 import { useLiquidFlex } from "../../composables/motion/spring/useLiquidFlex";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
@@ -148,8 +149,10 @@ const advancing = computed<boolean>(() => !travel.isSettled.value);
 // span holds the larger of that and its new progress, so a falling progress drains with
 // the front rather than clamping in one frame.
 let rested: number[] = [];
+const hydrating = useHydrating();
 const fills = computed<number[]>(() => {
-    let remaining = travel.value.value * ownedWidth.value;
+    // Under reduced motion the front starts at the value; a server drew it at 0.
+    let remaining = hydrating.value ? 0 : travel.value.value * ownedWidth.value;
     const effs = list.value.map((seg) => fillFor(seg as TimelineSegment) ?? 0);
     const resting = Math.abs(travel.value.value - value.value) < 1e-4;
     if (resting) rested = effs;

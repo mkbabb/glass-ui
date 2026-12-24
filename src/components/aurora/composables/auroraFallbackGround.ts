@@ -241,6 +241,19 @@ export function auroraFallbackGround(
     config: AuroraConfig,
     options: AuroraFallbackGroundOptions = {},
 ): AuroraFallbackGround {
+    return drawGround(config, options, true);
+}
+
+/** The ground as a server draws it, in gradients: the first render over its markup. */
+export function auroraServerGround(config: AuroraConfig): AuroraFallbackGround {
+    return drawGround(config, {}, false);
+}
+
+function drawGround(
+    config: AuroraConfig,
+    options: AuroraFallbackGroundOptions,
+    raster: boolean,
+): AuroraFallbackGround {
     const grid = Math.max(2, Math.min(16, Math.round(options.grid ?? 8)));
 
     // Sample the static field at the grid-cell centres.
@@ -287,7 +300,7 @@ export function auroraFallbackGround(
     // export ONCE as a data: URI, and let CSS upscale it (bilinear → preserves the
     // per-quadrant mean luminance). SSR, no-`document` degrades to the layered
     // radial-gradient stack below (zero canvas, the same samples).
-    const rasterDataUri = rasterizeField(samples, grid);
+    const rasterDataUri = raster ? rasterizeField(samples, grid) : null;
     if (rasterDataUri) {
         return {
             backgroundImage: `url("${rasterDataUri}")`,

@@ -4,6 +4,7 @@ import {
     HoverCardRoot as RekaHoverCardRoot,
     PopoverRoot as RekaPopoverRoot,
 } from "reka-ui";
+import { useHydrating } from "../../composables/dom/useHydrating";
 import type { Trigger } from "../_shared/axes";
 import { useDockParticipation } from "../_shared/overlay";
 import { providePopoverUnion } from "./popoverContext";
@@ -85,7 +86,10 @@ const isCoarsePointer =
     typeof window !== "undefined" &&
     typeof window.matchMedia === "function" &&
     window.matchMedia("(pointer: coarse)").matches;
-const usesHoverRoot = computed(() => props.trigger === "hover" && !isCoarsePointer);
+const hydrating = useHydrating();
+const usesHoverRoot = computed(
+    () => props.trigger === "hover" && (hydrating.value || !isCoarsePointer),
+);
 
 providePopoverUnion({ usesHoverRoot, modal: computed(() => props.modal) });
 

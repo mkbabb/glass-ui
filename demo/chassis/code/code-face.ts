@@ -4,7 +4,7 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
  * The code face (Fira Code's Latin subset) loads only where code is set. The router
  * starts it as a navigation to a page whose first screen sets it starts; the code
  * disclosure starts it when "Code" is pointed at or focused. Nothing waits for it. One
- * load a page; a document with no font set (the tests' DOM) has no face to load.
+ * load a page; a server, and a document with no font set (the tests' DOM), has no face to load.
  *
  * The face is added from script, not declared in a stylesheet. When a stylesheet holding
  * `@layer` rules joins the document between two others (a route's lazy stylesheets
@@ -14,7 +14,7 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
  * script is kept, and with it the fallback it gave.
  */
 const face =
-    "fonts" in document
+    typeof document !== "undefined" && "fonts" in document
         ? new FontFace("Fira Code", `url(${faceUrl}) format("woff2")`, {
               weight: "300 700",
               display: "optional",

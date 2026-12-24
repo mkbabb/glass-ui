@@ -1,4 +1,4 @@
-import { createRouter, createWebHistory } from "vue-router";
+import { createMemoryHistory, createRouter, createWebHistory } from "vue-router";
 import type { RouteRecordRaw } from "vue-router";
 import {
     CATEGORIES,
@@ -83,7 +83,8 @@ function buildRoutes(): RouteRecordRaw[] {
 }
 
 export const router = createRouter({
-    history: createWebHistory(),
+    // A server has no address bar: it renders the page it is asked for.
+    history: import.meta.env.SSR ? createMemoryHistory() : createWebHistory(),
     routes: buildRoutes(),
     // `<main>` owns route scroll, so a window scroll reset would duplicate the
     // AppShell `route.path` watch that scrolls `mainEl` to the top. The ONE scroll-reset

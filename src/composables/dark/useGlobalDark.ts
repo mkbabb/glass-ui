@@ -16,6 +16,7 @@
 // before first paint — so the seed, the key and the FOUC eliminator agree.
 import { createGlobalState, useColorMode, useToggle } from "@vueuse/core";
 import { computed, ref, watch, type Ref, type WritableComputedRef } from "vue";
+import { useHydrating } from "../dom/useHydrating";
 
 /** Stable color-scheme seed accepted by the shared dark-mode controller. */
 export type GlobalColorSchema = "auto" | "light" | "dark";
@@ -220,10 +221,11 @@ const createGlobalDark = createGlobalState(() => {
     // Safari: force style recalculation after.dark class toggle.
     // WebKit doesn't always invalidate CSS custom properties when an ancestor
     // class changes. Mirroring color-scheme as an inline style on <html> forces
-    // a full cascade recalculation.
+    // a full cascade recalculation. A server has no page to write it on.
     watch(
         isDark,
         (dark) => {
+            if (typeof document === "undefined") return;
             document.documentElement.style.colorScheme = dark ? "dark" : "light";
         },
         { immediate: true },
@@ -279,5 +281,14 @@ export function useGlobalDark(options?: UseGlobalDarkOptions): UseGlobalDarkRetu
             );
         }
     }
-    return createGlobalDark();
+    const shared = createGlobalDark();
+    const hydrating = useHydrating();
+    if (!hydrating.value) return shared;
+    // What the server drew: the seed, or light where the system decides.
+    const served = seededInitialValue === "dark";
+    const isDark = computed<boolean>({
+        get: () => (hydrating.value ? served : shared.isDark.value),
+        set: (dark) => (shared.isDark.value = dark),
+    });
+    return { ...shared, isDark };
 }

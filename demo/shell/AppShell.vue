@@ -5,6 +5,7 @@ import {
     nextTick,
     onMounted,
     ref,
+    shallowRef,
     watch,
 } from "vue";
 import { useRoute } from "vue-router";
@@ -28,12 +29,13 @@ import {
     shellAuroraConfigDark as buildShellAuroraConfigDark,
 } from "../chassis/hero/aurora-hero";
 import { useGlobalDark } from "@glass/composables/dark/useGlobalDark";
+import { useHydrating } from "@glass/composables/dom/useHydrating";
 // The palette-derived ground is the shell field's FRAME-0 surface and, on the
 // `renderMode:"auto"` -> "css" substrate (low-power / reduced-motion / save-data), its
 // PERMANENT one. It must not ride the async chunk: an empty `-z-10` plane until that
 // chunk resolves is a first-paint regression, not a diet. Its deps
 // (`composables/color`, the type-only `aurora/constants/presets`) are already eager.
-import { auroraFallbackGround } from "@glass/components/aurora/composables/auroraFallbackGround";
+import { auroraFallbackGround, auroraServerGround } from "@glass/components/aurora/composables/auroraFallbackGround";
 // The docks stay EAGER: they are the always-visible nav chrome, and their bytes are
 // small next to the two deferred surfaces below (deferring them trades KB for a
 // flash of missing navigation on the first frame).
@@ -142,7 +144,20 @@ const shellAuroraConfig = computed(() =>
         : buildShellAuroraConfig(fieldHue.value),
 );
 
-const ground = computed(() => auroraFallbackGround(shellAuroraConfig.value));
+const hydrating = useHydrating();
+const ground = computed(() =>
+    hydrating.value
+        ? auroraServerGround(shellAuroraConfig.value)
+        : auroraFallbackGround(shellAuroraConfig.value),
+);
+
+// Vue throws a lazy part's server markup away if a prop of it changes before its chunk
+// comes. So over that markup the field keeps the config the server drew until it is in.
+const field = ref(null);
+const servedConfig = shallowRef(
+    hydrating.value && shellFieldLive.value ? shellAuroraConfig.value : null,
+);
+watch([field, shellFieldLive], () => (servedConfig.value = null), { once: true });
 
 // The shell field is a recessive enhancement, NEVER a legibility dependency — a GL
 // init failure leaves the placeholder/cream floor, logged but non-fatal (the M0
@@ -202,7 +217,8 @@ onMounted(() => {
     />
     <Aurora
         v-if="shellFieldLive"
-        :config="shellAuroraConfig"
+        ref="field"
+        :config="servedConfig ?? shellAuroraConfig"
         :opacity-ceiling="0.5"
         :on-init-error="onShellAuroraError"
         class="shell-aurora fixed inset-0 -z-10"

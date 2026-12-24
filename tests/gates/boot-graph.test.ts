@@ -613,7 +613,7 @@ describe("gate:boot-graph — source arm", () => {
         const source = readFileSync(APP_SHELL, "utf8");
         expect(scanFrame0Ground(source)).toEqual([]);
         const mutations = [
-            source.replace("import { auroraFallbackGround }", "import type { auroraFallbackGround }"),
+            source.replace("import { auroraFallbackGround,", "import type { auroraFallbackGround,"),
             source.replace("@glass/components/aurora/composables/auroraFallbackGround", "./wrong-ground"),
             source.replace("backgroundImage: ground.backgroundImage,", "backgroundImage: 'none',"),
             source.replace("backgroundColor: ground.backgroundColor,", "backgroundColor: 'transparent',"),
