@@ -1,0 +1,192 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 16 tests using 1 worker
+
+  ✘   1 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) (806ms)
+  ✘   2 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) (653ms)
+  ✘   3 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade (2.6s)
+  ✓   4 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:360:5 › exit · Tooltip leaves on the exit curve, shorter than it entered (3.2s)
+  ✓   5 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:489:5 › exit · a Tooltip leaves on opacity and its slide alone (1.6s)
+  ✘   6 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1243:9 › reverse · a Tooltip closed while it opens turns from where it is (2.1s)
+  ✘   7 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1255:9 › reverse · a Tooltip reopened while it closes turns from where it is (3.0s)
+  ✓   8 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1423:1 › tooltip · a hint keeps its size as it comes and goes (2.1s)
+  ✓   9 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1456:1 › tooltip · a Tooltip enters on a tween (1.5s)
+  ✓  10 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1472:5 › tooltip · a hint handed to its neighbour fades, incoming (2.0s)
+  ✓  11 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1472:5 › tooltip · a hint handed to its neighbour fades, outgoing (2.0s)
+  ✘  12 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1696:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  13 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1725:5 › leave · a Tooltip closed and reopened mid-exit says nothing (2.4s)
+  ✓  14 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2017:9 › standing · Tooltip by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✘  15 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2017:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  16 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2017:9 › standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: test-results/s15/release-10-1-1-10-1-1-O-10-e8441-un-and-not-clipped-desktop--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: test-results/s15/release-10-1-1-10-1-1-O-10-a5595--run-and-not-clipped-phone--chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade 
+
+    Error: out: the fade spans at least two frames {"in":{"fading":19,"rises":true,"falls":true,"span":143,"boxSteps":0,"stepped":[],"from":0,"to":1},"out":{"fading":0,"rises":true,"falls":true,"span":0,"boxSteps":0,"stepped":[],"from":1,"to":1},"leave":[]}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 2
+    Received:    0
+
+      103 |
+      104 | function expectFade(leg: Leg, dir: "in" | "out", at: string): void {
+    > 105 |     expect(leg.fading, `${dir}: the fade spans at least two frames ${at}`).toBeGreaterThanOrEqual(2);
+          |                                                                            ^
+      106 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      107 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+      108 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1-reduce.spec.ts:105:76)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1-reduce.spec.ts:231:9
+
+    Error Context: test-results/s15/release-11-1-1-reduce-fade-fbf29-ppears-and-leaves-on-a-fade-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1243:9 › reverse · a Tooltip closed while it opens turns from where it is 
+
+    Error: the film saw no second input (turnFrame -1, 201 frames)
+
+      1111 | function readTurn(film: Film, channel: Channel, ends: "gone" | "open"): TurnRead {
+      1112 |     const at = film.turnFrame ?? -1;
+    > 1113 |     if (at < 1) throw new Error(`the film saw no second input (turnFrame ${at}, ${film.frames.length} frames)`);
+           |                       ^
+      1114 |     const series: [number, number][] = film.frames.slice(at - 1).map((f) => [f.t, channel(f)]);
+      1115 |     // Where it turned: the furthest it went toward the end it was heading for before
+      1116 |     // the second input took hold. A surface that turns from where it is turns short of
+        at readTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1113:23)
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1143:16)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1246:26
+
+    Error Context: test-results/s15/release-11-1-1-reverse-·-a-1ab4d-pens-turns-from-where-it-is-chromium-headless-new/error-context.md
+
+  5) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1255:9 › reverse · a Tooltip reopened while it closes turns from where it is 
+
+    Error: the second input lands mid-motion {"atTurn":1,"turnedAt":1,"share":0,"end":1,"hole":12,"frames":[[0,1],[4,1],[11,1],[20,1],[29,1],[37,1],[44,1],[51,1],[57,1],[67,1],[75,1],[83,1],[88,1],[96,1],[104,1],[112,1],[117,1],[125,1],[133,1],[141,1],[146,1],[153,1],[162,1],[170,1],[178,1],[184,1],[191,1],[199,1],[207,1],[213,1],[220,1],[229,1],[237,1],[245,1],[251,1],[258,1],[266,1],[274,1],[280,1],[287,1],[295,1],[303,1],[310,1],[317,1],[325,1]]}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.96
+    Received:   1
+
+      1159 |     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
+      1160 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeGreaterThan(0.04);
+    > 1161 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeLessThan(0.96);
+           |                                                                    ^
+      1162 |     expect(read.share, `no frame after the turn moves more than a fifth ${at}`).toBeLessThanOrEqual(0.2);
+      1163 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeGreaterThan(0.02);
+      1164 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeLessThan(0.98);
+        at expectTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1161:68)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1266:13
+
+    Error Context: test-results/s15/release-11-1-1-reverse-·-a-e5622-oses-turns-from-where-it-is-chromium-headless-new/error-context.md
+
+  6) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1696:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame 
+
+    Error: one event {"events":[],"lastSeen":1199,"emitted":null}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      1716 |         await info.attach("leave", { body: JSON.stringify(read), contentType: "application/json" });
+      1717 |         const at = JSON.stringify(read);
+    > 1718 |         expect(events.length, `one event ${at}`).toBe(1);
+           |                                                  ^
+      1719 |         expect(events[0].kind, `its kind ${at}`).toBe(c.kind);
+      1720 |         expect(events[0].bubbles && events[0].composed, `it bubbles and is composed ${at}`).toBe(true);
+      1721 |         expect(events[0].at - film.t0, `it comes at or after the last seen frame ${at}`).toBeGreaterThanOrEqual(lastSeen);
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:1718:50
+
+    Error Context: test-results/s15/release-11-1-1-leave-·-a-T-10ce7-d-after-its-last-seen-frame-chromium-headless-new/error-context.md
+
+  7) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2017:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth 
+
+    Error: it leaves {"painted":187,"share":0,"travel":0,"travelShare":null,"gone":false,"frames":[[-9,1],[7,1],[15,1],[22,1],[32,1],[36,1],[44,1],[50,1],[60,1],[69,1],[73,1],[81,1],[88,1],[97,1],[105,1],[113,1],[122,1],[130,1],[139,1],[144,1],[153,1],[160,1],[166,1],[173,1],[181,1],[188,1],[197,1],[205,1],[211,1],[217,1],[226,1],[234,1],[239,1],[246,1],[254,1],[263,1],[271,1],[277,1],[283,1],[293,1]]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      2058 |             await info.attach("standing", { body: JSON.stringify(read), contentType: "application/json" });
+      2059 |             const at = JSON.stringify(read);
+    > 2060 |             expect(read.gone, `it leaves ${at}`).toBe(true);
+           |                                                  ^
+      2061 |             expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+      2062 |             expect(read.share, `no frame carries more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+      2063 |             if (read.travelShare !== null) expect(read.travelShare, `no frame carries more than a fifth of the travel ${at}`).toBeLessThanOrEqual(0.2);
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-1-1.spec.ts:2060:50
+
+    Error Context: test-results/s15/release-11-1-1-standing-·--5b861-rames-no-frame-over-a-fifth-chromium-headless-new/error-context.md
+
+  7 failed
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+    [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1243:9 › reverse · a Tooltip closed while it opens turns from where it is 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1255:9 › reverse · a Tooltip reopened while it closes turns from where it is 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1696:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2017:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth 
+  9 passed (40.0s)

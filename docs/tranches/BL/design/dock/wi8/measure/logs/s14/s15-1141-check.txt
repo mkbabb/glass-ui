@@ -1,0 +1,84 @@
+== 2026-12-24 05:20:20 check s15-1141 at ea3633f87 (+ worktree) load { 6.88 8.95 10.69 }
+typecheck:    1 tests/components/custom/dock/run-press.fixture.ts 
+typecheck:    2 tests/components/fourier-field/FourierField.smoke.test.ts 
+typecheck done
+     × open: one stop, the arrows cross the gap, Home and End are the pair's ends, no wrap 7ms
+   × focus resting in it holds it when the last hold lets go; its leaving starts the linger 39ms
+   × focus resting in a menu of its own holds it; leaving the menu for the page folds it 10ms
+   × the focus a press leaves on a control does not hold it 13ms
+   × Meta after a mouse press leaves the focus the pointer's 7ms
+   × Shift after a mouse press leaves the focus the pointer's 5ms
+   × Meta+S after a mouse press leaves the focus the pointer's 5ms
+   × Ctrl+S after a mouse press leaves the focus the pointer's 4ms
+   × Alt+S after a mouse press leaves the focus the pointer's 5ms
+   × a key pressed while an earlier dock was mounted is forgotten once no dock is 11ms
+   × focus that left through a menu of its own is not counted in a later opening 9ms
+   × the last hold's release, with the pointer gone, starts the linger of its dwell 7ms
+   × the focus an overlay hands back to its trigger after a mouse closed it does not cancel the linger 7ms
+   × after a pointer pick, the ringed focus a select hands back holds nothing once the pointer leaves 7ms
+   × an open menu of its own that takes no hold keeps it open; it folds a linger after the menu closes 9ms
+   × a pointer that leaves onto a menu of its own folds within a wait of its close 6ms
+   × a hint that focus handed back opened does not keep the dock open past the longest wait 5ms
+   × a hint that focus handed back opened does not hold the dock: the leave folds it by the dwell 5ms
+   × a pointer that leaves onto a hint of its own folds by the dwell, with the hint still open 6ms
+   × a dock a host's expand() opened folds after the idle window, with no pointer or focus on it 4ms
+   × PageDown over the focus a press left places nothing 4ms
+   × Space over the focus a press left places nothing 4ms
+   × Enter over the focus a press left places nothing 4ms
+   × ArrowDown over the focus a press left places nothing 4ms
+   × k over the focus a press left places nothing 5ms
+   × a key that moves focus makes it the keyboard's, after a press too 5ms
+   × a field a key types into holds it, however focus reached it 7ms
+   × a pointer's press ends the keyboard's hold, even on the focus it had 9ms
+   × the window giving focus back places nothing, and keeps the keyboard's 6ms
+   × the fold's hand-off to the persistent seat does not open it again 7ms
+   × Escape hands focus to the persistent seat and stays folded; then the dwell 10ms
+   × a key pressed with focus parked on the persistent seat places nothing 6ms
+   × focus the keyboard puts on the persistent seat holds it until it folds 6ms
+   × Escape closing a menu a click opened hands back focus that holds nothing 7ms
+   × Escape closing a menu the keyboard opened hands back focus that holds 9ms
+   × an arrow in a menu a click opened makes the focus it hands back the keyboard's 7ms
+   × Escape with the keyboard's focus on the persistent seat folds it at once 8ms
+     × a dock opened by focus and folded under the resting pointer opens again on a move inside 6ms
+     × arrows rove only the declared seats 9ms
+     × a DockTrigger for=select in a form keeps the toolbar claim of a declared run 15ms
+     × a RadioGroup seated directly keeps its arrows, and the run's arrows skip it 12ms
+     × a ToggleGroup seated directly keeps its arrows, and the run's arrows skip it 8ms
+     × a disabled Select's select trigger is aria-disabled, never native disabled, and holds the stop 8ms
+     × a disabled select trigger is aria-disabled, never native disabled, and holds the stop 10ms
+     × a disabled dropdown trigger is aria-disabled, never native disabled, and holds the stop 6ms
+     × a disabled popover trigger is aria-disabled, never native disabled, and holds the stop 4ms
+     × the arrows pass a disabled trigger mid-run (Q2) 4ms
+     × arrows travel, Home/End jump, and the ends hold 5ms
+     × a vertical dock answers the block-axis arrows 3ms
+     × keep-open: a focused descendant keeps the dock open (generalized from the Slider case) 12ms
+     × keep-open: an outside pointerdown folds the dock even while a hold is active 6ms
+     × no-regression: an already-expanded dock taps its control with no double-fire 6ms
+     × press: a press on the summary opens it pinned, and the idle timer never closes it 7ms
+   × a dock a hover opened stays open 2.4 s after the pointer leaves, then folds 45ms
+     × declared: one stop, and ArrowRight from the stop reaches seat 1 26ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 55 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/components/custom/dock/GlassDock.capsule.test.ts > one roving stop for the pair > open: one stop, the arrows cross the gap, Home and End are the pair's ends, no wrap
+TypeError: Cannot read properties of undefined (reading 'split')
+ FAIL  tests/components/custom/dock/GlassDock.figure-props.test.ts > GlassDock expandOn > press: a press on the summary opens it pinned, and the idle timer never closes it
+TypeError: Cannot read properties of undefined (reading 'split')
+ FAIL  tests/components/custom/dock/GlassDock.idle-window.test.ts > a dock a hover opened stays open 2.4 s after the pointer leaves, then folds
+TypeError: Cannot read properties of undefined (reading 'split')
+ FAIL  tests/components/custom/dock/GlassDock.intent-move.test.ts > what else opens and closes the dock > a dock opened by focus and folded under the resting pointer opens again on a move inside
+TypeError: Cannot read properties of undefined (reading 'split')
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > focus resting in it holds it when the last hold lets go; its leaving starts the linger
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > the focus a press leaves on a control does not hold it
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Meta after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Shift after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Meta+S after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Ctrl+S after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Alt+S after a mouse press leaves the focus the pointer's
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a key pressed while an earlier dock was mounted is forgotten once no dock is
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > PageDown over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Space over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > Enter over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > ArrowDown over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > k over the focus a press left places nothing
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a key that moves focus makes it the keyboard's, after a press too
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a field a key types into holds it, however focus reached it
+ FAIL  tests/components/custom/dock/GlassDock.linger.test.ts > a pointer's press ends the keyboard's hold, even on the focus it had

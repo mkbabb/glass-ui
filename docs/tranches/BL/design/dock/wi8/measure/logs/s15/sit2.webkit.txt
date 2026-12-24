@@ -1,0 +1,13 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+row webkit rc=0 | 80 records, 1120 tracks; 0 tracks RED | loop errors at load 0
+80 records, 1120 tracks; 0 tracks RED
+rm webkit rc=0 | 48 records, 672 tracks; 0 tracks RED | loop errors at load 0
+48 records, 672 tracks; 0 tracks RED
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSE
+  ✘   43 [webkit] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (3.9s)
+  ✘  127 [webkit-touch] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (2.6s)
+  2 failed
+  4 skipped
+  162 passed (6.7m)
+rc=1

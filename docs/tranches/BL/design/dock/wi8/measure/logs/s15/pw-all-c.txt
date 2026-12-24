@@ -1,0 +1,612 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+Running 321 tests using 1 worker
+
+  ✓    1 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:51:5 › 10.1.1 › G-1 · an open sheet is fixed and inside the viewport (998ms)
+  ✓    2 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:74:5 › 10.1.1 › G-2 · a menu and its submenu paint above the dock's rung (691ms)
+  ✓    3 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:84:5 › 10.1.1 › G-3 · a composite in a container seat keeps its tab stop and its arrows (251ms)
+  ✓    4 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:113:5 › 10.1.1 › G-3 · a composite seated directly in the run keeps its arrows (242ms)
+  ✓    5 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:137:9 › 10.1.1 › O-102(3) · a dropdown opened from a seat closes when the dock collapses (581ms)
+  ✓    6 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:137:9 › 10.1.1 › O-102(3) · a popover opened from a seat closes when the dock collapses (523ms)
+  ✓    7 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:137:9 › 10.1.1 › O-102(3) · a select opened from a seat closes when the dock collapses (563ms)
+  ✓    8 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:156:5 › 10.1.1 › O-102(3) · a collapse-closed menu hands focus to the summary, not <body> (859ms)
+  ✓    9 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:186:5 › 10.1.1 › O-102(3) · a popover opened from #persistent outlives the collapse, and the dock stays collapsed (1.8s)
+  ✘   10 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) (664ms)
+  ✓   11 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a popover opened from a seat is portalled out of the run and not clipped (desktop) (674ms)
+  ✓   12 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a popover-inline opened from a seat is portalled out of the run and not clipped (desktop) (663ms)
+  ✓   13 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a hovercard opened from a seat is portalled out of the run and not clipped (desktop) (650ms)
+  ✓   14 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a menu opened from a seat is portalled out of the run and not clipped (desktop) (662ms)
+  ✓   15 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a select opened from a seat is portalled out of the run and not clipped (desktop) (665ms)
+  ✘   16 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) (641ms)
+  ✓   17 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a popover opened from a seat is portalled out of the run and not clipped (phone) (686ms)
+  ✓   18 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a popover-inline opened from a seat is portalled out of the run and not clipped (phone) (665ms)
+  ✓   19 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a hovercard opened from a seat is portalled out of the run and not clipped (phone) (677ms)
+  ✓   20 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a menu opened from a seat is portalled out of the run and not clipped (phone) (708ms)
+  ✓   21 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a select opened from a seat is portalled out of the run and not clipped (phone) (701ms)
+  ✓   22 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:256:5 › 10.1.1 › Skeleton · shimmer travels, the plain tile breathes, an off-screen one is paused (376ms)
+  ✓   23 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:290:9 › 10.1.1 › Skeleton · the shimmer layer covers the tile through its whole cycle (ltr) (230ms)
+  ✓   24 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:290:9 › 10.1.1 › Skeleton · the shimmer layer covers the tile through its whole cycle (rtl) (217ms)
+  ✓   25 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:323:5 › 10.1.1 › Skeleton · shimmer holds still under reduced motion (210ms)
+  ✓   26 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:51:9 › 10.1.2 · 1440 › G-4 · the atlas shapes seated in a run are all Tab-reachable (320ms)
+  ✓   27 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:68:9 › 10.1.2 · 1440 › G-4 · arrows rove only the declared seats; an undeclared control keeps its keys (304ms)
+  ✓   28 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:84:9 › 10.1.2 · 1440 › G-4 · a run with an undeclared child claims no toolbar role (251ms)
+  ✓   29 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:92:9 › 10.1.2 · 1440 › G-4 · a focusable splitter is undeclared: its own stop, no toolbar role (231ms)
+  ✓   30 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:102:9 › 10.1.2 · 1440 › G-4 · an all-declared run is one toolbar stop with arrows across it (250ms)
+  ✓   31 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:119:9 › 10.1.2 · 1440 › G-4 · a DockTrigger for=select in a form keeps an all-declared run's toolbar (264ms)
+  ✓   32 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:137:9 › 10.1.2 · 1440 › G-4 · the toolbar claim follows a child's aria-hidden and tabindex in place (261ms)
+  ✓   33 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:158:9 › 10.1.2 · 1440 › G-4 · an aria-hidden wrapper around a Tab stop voids the toolbar claim (250ms)
+  ✓   34 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:169:9 › 10.1.2 · 1440 › G-4 · a child that drops its declaration is Tab-reachable again (265ms)
+  ✓   35 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:187:9 › 10.1.2 · 1440 › G-4 · a disabled DockTrigger holding the stop keeps the run in the Tab order (272ms)
+  ✓   36 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:203:9 › 10.1.2 · 1440 › G-4 · the arrows pass a disabled DockTrigger mid-run (250ms)
+  ✓   37 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:216:9 › 10.1.2 · 1440 › G-4 · a RadioGroup and a ToggleGroup seated directly keep their arrows (282ms)
+  ✓   38 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:51:9 › 10.1.2 · 390 › G-4 · the atlas shapes seated in a run are all Tab-reachable (272ms)
+  ✓   39 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:68:9 › 10.1.2 · 390 › G-4 · arrows rove only the declared seats; an undeclared control keeps its keys (263ms)
+  ✓   40 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:84:9 › 10.1.2 · 390 › G-4 · a run with an undeclared child claims no toolbar role (258ms)
+  ✓   41 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:92:9 › 10.1.2 · 390 › G-4 · a focusable splitter is undeclared: its own stop, no toolbar role (238ms)
+  ✓   42 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:102:9 › 10.1.2 · 390 › G-4 · an all-declared run is one toolbar stop with arrows across it (248ms)
+  ✓   43 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:119:9 › 10.1.2 · 390 › G-4 · a DockTrigger for=select in a form keeps an all-declared run's toolbar (265ms)
+  ✓   44 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:137:9 › 10.1.2 · 390 › G-4 · the toolbar claim follows a child's aria-hidden and tabindex in place (255ms)
+  ✓   45 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:158:9 › 10.1.2 · 390 › G-4 · an aria-hidden wrapper around a Tab stop voids the toolbar claim (240ms)
+  ✓   46 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:169:9 › 10.1.2 · 390 › G-4 · a child that drops its declaration is Tab-reachable again (270ms)
+  ✓   47 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:187:9 › 10.1.2 · 390 › G-4 · a disabled DockTrigger holding the stop keeps the run in the Tab order (299ms)
+  ✓   48 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:203:9 › 10.1.2 · 390 › G-4 · the arrows pass a disabled DockTrigger mid-run (247ms)
+  ✓   49 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:216:9 › 10.1.2 · 390 › G-4 · a RadioGroup and a ToggleGroup seated directly keep their arrows (268ms)
+  ✓   50 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:267:13 › 10.1.2 · 1440 · light › D-1 · a disabled DockTrigger paints disabled and takes no hover or press fill (596ms)
+  ✓   51 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:267:13 › 10.1.2 · 1440 · dark › D-1 · a disabled DockTrigger paints disabled and takes no hover or press fill (578ms)
+  ✓   52 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:267:13 › 10.1.2 · 390 · light › D-1 · a disabled DockTrigger paints disabled and takes no hover or press fill (583ms)
+  ✓   53 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:267:13 › 10.1.2 · 390 · dark › D-1 · a disabled DockTrigger paints disabled and takes no hover or press fill (584ms)
+  ✓   54 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · pinned · the expanded endpoint follows the pane (1440->390) (1.8s)
+  ✓   55 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · collapsed · the expanded endpoint follows the pane (1440->390) (2.1s)
+  ✓   56 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · reversal · the expanded endpoint follows the pane (1440->390) (1.3s)
+  ✓   57 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · mid-expand · the expanded endpoint follows the pane (1440->390) (778ms)
+  ✓   58 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · pinned · the expanded endpoint follows the pane (390->1440) (1.7s)
+  ✓   59 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · collapsed · the expanded endpoint follows the pane (390->1440) (2.1s)
+  ✓   60 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · reversal · the expanded endpoint follows the pane (390->1440) (1.3s)
+  ✓   61 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · horizontal · mid-expand · the expanded endpoint follows the pane (390->1440) (804ms)
+  ✓   62 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · pinned · the expanded endpoint follows the pane (1440->390) (1.8s)
+  ✓   63 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · collapsed · the expanded endpoint follows the pane (1440->390) (2.1s)
+  ✓   64 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · reversal · the expanded endpoint follows the pane (1440->390) (1.3s)
+  ✓   65 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · mid-expand · the expanded endpoint follows the pane (1440->390) (818ms)
+  ✓   66 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · pinned · the expanded endpoint follows the pane (390->1440) (1.8s)
+  ✓   67 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · collapsed · the expanded endpoint follows the pane (390->1440) (2.2s)
+  ✓   68 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · reversal · the expanded endpoint follows the pane (390->1440) (1.3s)
+  ✓   69 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:497:13 › O-101 · vertical · mid-expand · the expanded endpoint follows the pane (390->1440) (806ms)
+  ✓   70 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:530:5 › RU-35 · horizontal · the outputs read the root's extents after an unfold and after a fold (970ms)
+  ✓   71 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:530:5 › RU-35 · vertical · the outputs read the root's extents after an unfold and after a fold (975ms)
+  ✓   72 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · collapsed (1440->390) (2.0s)
+  ✓   73 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · reversal (1440->390) (1.3s)
+  ✓   74 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · mid-expand (1440->390) (820ms)
+  ✓   75 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · collapsed (390->1440) (2.0s)
+  ✓   76 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · reversal (390->1440) (1.3s)
+  ✓   77 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:573:9 › O-101a · a host change during the morph · mid-expand (390->1440) (813ms)
+[WebServer] 6:19:50 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   78 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:604:5 › O-101 · a capture keeps a scrolled run's scroll position (390) (1.7s)
+[WebServer] 6:19:52 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   79 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:604:5 › O-101 · a capture keeps a scrolled run's scroll position (393) (1.7s)
+[WebServer] 6:19:53 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   80 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:604:5 › O-101 · a capture keeps a scrolled run's scroll position (1440) (1.7s)
+[WebServer] 6:19:55 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   81 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its current seat (390) (1.4s)
+[WebServer] 6:19:56 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   82 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its end (390) (1.8s)
+[WebServer] 6:19:58 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   83 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (390) (1.8s)
+[WebServer] 6:20:00 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   84 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its current seat (1440) (1.4s)
+[WebServer] 6:20:02 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   85 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its end (1440) (1.8s)
+[WebServer] 6:20:03 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   86 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:703:9 › O-101 · a resize keeps a run resting on its end as its last seat widens (1440) (1.8s)
+[WebServer] 6:20:05 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+[WebServer] 6:20:05 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   87 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:732:1 › O-101 · a run keeps its seat through two resizes a beat apart (390) (1.8s)
+  ✓   88 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:748:1 › O-101 · a run keeps its offset when the seat it rests on is hidden (390) (1.8s)
+[WebServer] 6:20:11 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   89 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:768:5 › O-101 · a resize keeps a run resting where one key glided it (390) (4.0s)
+[WebServer] 6:20:15 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   90 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:768:5 › O-101 · a resize keeps a run resting where two keys glided it (390) (4.2s)
+[WebServer] 6:20:18 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   91 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:768:5 › O-101 · a resize keeps a run resting where a press glided it (390) (2.9s)
+[WebServer] 6:20:21 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   92 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:813:5 › O-101 · a resize keeps a run resting where a held press let it go (390) (3.0s)
+[WebServer] 6:20:24 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   93 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:813:5 › O-101 · a resize keeps a run resting where a held press let it go (393) (2.9s)
+[WebServer] 6:20:28 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   94 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.0s)
+[WebServer] 6:20:29 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   95 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:902:5 › O-101 · a rotation centres a current seat that shares the run's start (844 to 390) (1.7s)
+[WebServer] 6:20:31 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   96 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:902:5 › O-101 · a rotation centres a current seat that shares the run's end (844 to 390) (1.7s)
+[WebServer] 6:20:34 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   97 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:902:5 › O-101 · a rotation centres a current seat that shares the run's start, once the mark moves to it (844 to 390) (2.3s)
+[WebServer] 6:20:37 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   98 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:922:1 › O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390) (3.8s)
+[WebServer] 6:20:43 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓   99 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:952:5 › O-101 · a rotation centres a focused seat keys took to the run's end (844 to 390) (5.2s)
+[WebServer] 6:20:48 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓  100 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:952:5 › O-101 · a rotation centres a focused seat keys took to the run's end, away from its current seat (844 to 390) (5.2s)
+[WebServer] 6:20:52 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓  101 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:952:5 › O-101 · a rotation centres a focused seat a focus reached with no travel at the run's end (844 to 390) (3.9s)
+[WebServer] 6:20:57 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓  102 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:952:5 › O-101 · a rotation centres a focused seat keys took back to the run's start (844 to 390) (5.6s)
+[WebServer] 6:21:03 AM [vite] (client) [Unhandled error] Error: ResizeObserver loop completed with undelivered notifications.
+[WebServer]  > ../../../../../../../../../@vite/client:531:50
+[WebServer] 
+  ✓  103 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:952:5 › O-101 · a rotation centres a focused seat keys took back to the run's start, away from its current seat (844 to 390) (5.6s)
+  ✓  104 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  105 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  106 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 360 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.5s)
+  ✓  107 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  108 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  109 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 360 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.4s)
+  ✓  110 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  111 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  112 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 390 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.5s)
+  ✓  113 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  114 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  115 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 390 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.4s)
+  ✓  116 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  117 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  118 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 430 · right-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.5s)
+  ✓  119 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  120 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  121 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 430 · left-anchored (fourier f-w14v-au2 L2-15) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.5s)
+  ✓  122 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  123 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  124 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 1440 · right-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.4s)
+  ✓  125 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:156:13 › 10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a click on the anchored persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  126 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:182:13 › 10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · the expand grows from the anchored edge from its first frame; the seat stays under the pointer (1.7s)
+  ✓  127 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:243:13 › 10.1.3 · 1440 · left-anchored (fourier f-w14-control-row G-h) › O-110 · a press on the anchored persistent seat mid-expand is kept (1.4s)
+  ✓  128 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:289:9 › 11.1.4 · 390 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it (3.3s)
+  ✓  129 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:289:9 › 11.1.4 · 1440 · right-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it (3.3s)
+  ✓  130 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:289:9 › 11.1.4 · 390 · left-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it (3.3s)
+  ✓  131 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:289:9 › 11.1.4 · 390 · bottom-anchored, a rest on the persistent seat › 11.1.4 · a pointer resting on the folded dock's persistent seat leaves it folded and the first click acts; the summary opens it (3.3s)
+  ✓  132 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:347:9 › 10.1.3 · 390 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it (1.4s)
+  ✓  133 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:347:9 › 10.1.3 · 1440 · right-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it (1.4s)
+  ✓  134 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:347:9 › 10.1.3 · 390 · left-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it (1.4s)
+  ✓  135 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:347:9 › 10.1.3 · 390 · bottom-anchored, open-side seat › D-1 · a click on the open-side persistent seat of a collapsed dock reaches it and does not expand it (1.4s)
+  ✓  136 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:371:9 › 10.1.3 · 360 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  137 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:371:9 › 10.1.3 · 390 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  138 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:371:9 › 10.1.3 · 430 · touch · right-anchored, open-side seat › D-1 · a tap on the open-side persistent seat of a collapsed dock reaches it (1.4s)
+  ✓  139 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:397:9 › 10.1.3 · 390 · right-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap (3.5s)
+  ✓  140 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:397:9 › 10.1.3 · 390 · left-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap (3.5s)
+  ✓  141 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:397:9 › 10.1.3 · 390 · bottom-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap (3.5s)
+  ✓  142 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:397:9 › 10.1.3 · 390 · top-anchored collapse › D-2 · the collapse shrinks toward the anchored edge and settles without a snap (3.5s)
+  ✓  143 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:456:9 › 10.1.3 · 390 · right-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate (2.9s)
+  ✓  144 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:456:9 › 10.1.3 · 390 · left-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate (2.9s)
+  ✓  145 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:456:9 › 10.1.3 · 390 · bottom-anchored reversal › D-1 (critique-3) · a collapse() mid-expand keeps the summary glyph inside the plate (2.9s)
+  ✓  146 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:518:5 › 10.1.3 · 390 · reduced motion › D-3 · under reduced motion the expand's box lands at once and its glass eases on the reduced clock (1.5s)
+  ✓  147 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:565:9 › 10.1.3 · 390 · touch · run swipe, Escape, then focus › D-1 (critique-2) · after a clickless, cancel-less touch press, a focus expands the collapsed dock (4.7s)
+  ✓  148 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:565:9 › 10.1.3 · 390 · touch · run swipe, Escape, then hover › D-1 (critique-2) · after a clickless, cancel-less touch press, a hover expands the collapsed dock (4.8s)
+  ✓  149 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:616:5 › 10.1.3 · 390 · a touch press with no tap, then focus › D-1 (critique-2) · a focus after a clickless touch press expands the collapsed dock (1.7s)
+  ✓  150 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:643:5 › 10.1.3 · 390 · touch · Escape, then hover › D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus (4.1s)
+  ✓  151 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:752:9 › 10.1.3 · 390 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse (3.3s)
+  ✓  152 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:752:9 › 10.1.3 · 1440 · right-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse (3.3s)
+  ✓  153 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:752:9 › 10.1.3 · 390 · left-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse (3.3s)
+  ✓  154 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:752:9 › 10.1.3 · 390 · bottom-anchored, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate on the expand or the collapse (3.3s)
+  ✓  155 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:788:9 › 10.1.3 · 390 · right-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal (2.7s)
+  ✓  156 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:788:9 › 10.1.3 · 390 · bottom-anchored double reversal, the plate holds what it paints › D-1 (critique-4) · no control paints outside the plate through a double reversal (2.7s)
+  ✓  157 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:879:9 › 10.1.3 · 390 · right-anchored expand, frozen at 40 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-expand (794ms)
+  ✓  158 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:879:9 › 10.1.3 · 390 · right-anchored collapse, frozen at 30 % of its travel › D-1 (critique-4) · the stage beside the plate paints no control mid-collapse (2.1s)
+  ✓  159 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:969:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock (2.4s)
+  ✓  160 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:969:13 › 10.1.3 · 390 · right-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  161 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:969:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then focus › D-1 (critique-6) · after a press that became a native drag, a focus expands the collapsed dock (2.4s)
+  ✓  162 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:969:13 › 10.1.3 · 390 · left-anchored · drag a dock link out, then hover › D-1 (critique-6) · after a press that became a native drag, a hover expands the collapsed dock (2.4s)
+  ✓  163 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:994:5 › 10.1.3 · 390 · right-anchored · right-click a collapsed seat, then focus › D-1 (critique-6) · after a right-click, a focus expands the collapsed dock (2.3s)
+  ✓  164 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:1023:5 › 10.1.3 · 390 · right-anchored · hover-intent dwell across a right-click › D-1 (critique-6) · a hover dwell across a right-click on the persistent seat leaves the dock collapsed (1.4s)
+  ✓  165 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:1057:5 › 10.1.3 · 390 · a mouse press with no release, a press outside, then focus › D-1 (critique-6) · a press outside the dock supersedes an unreleased mouse press (1.7s)
+  ✓  166 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:1089:9 › 10.1.3 · 390 · right-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse (3.9s)
+  ✓  167 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:1089:9 › 10.1.3 · 390 · left-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse (3.9s)
+  ✓  168 [chromium-headless-new] › tests-visual/release-10-1-3.spec.ts:1089:9 › 10.1.3 · 390 · bottom-anchored · ancestor zoom 1.25 › D-1 (critique-7) · the summary glyph holds its box through the expand and the collapse (3.9s)
+  -  169 [chromium-headless-new] › tests-visual/release-11-1-1-controls.spec.ts:31:5 › round · a compact SegmentedTabs strip on touch seats its ends round tabs at the control corner
+  -  170 [chromium-headless-new] › tests-visual/release-11-1-1-controls.spec.ts:31:5 › round · a wide SegmentedTabs strip on touch seats its ends round tabs at the control corner
+  ✓  171 [chromium-headless-new] › tests-visual/release-11-1-1-controls.spec.ts:68:1 › weight · selecting a word-labelled ToggleGroupItem moves no item box (1.6s)
+  ✓  172 [chromium-headless-new] › tests-visual/release-11-1-1-controls.spec.ts:91:1 › lift · a scale-on-hover element lifts under a hovering mouse and returns to rest after a tap (1.4s)
+  ✓  173 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:134:1 › site · a site's own opacity fade keeps its clock under reduced motion (1.3s)
+  ✓  174 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Popover appears and leaves on a fade (2.6s)
+  ✓  175 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a DropdownMenu appears and leaves on a fade (2.6s)
+  ✓  176 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a dock Select appears and leaves on a fade (2.6s)
+  ✓  177 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a plain Select appears and leaves on a fade (2.6s)
+  ✘  178 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade (2.6s)
+[WebServer] 6:23:49 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  179 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Dialog appears and leaves on a fade (2.6s)
+[WebServer] 6:23:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  180 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Sheet right appears and leaves on a fade (2.6s)
+[WebServer] 6:23:54 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  181 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Sheet bottom appears and leaves on a fade (2.6s)
+[WebServer] 6:23:57 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  182 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a detented Sheet appears and leaves on a fade (2.6s)
+  ✓  183 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Toast appears and leaves on a fade (2.6s)
+  ✓  184 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Collapsible appears and leaves on a fade (2.6s)
+  ✓  185 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Accordion appears and leaves on a fade (2.6s)
+  ✓  186 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a ExpandableContainer appears and leaves on a fade (2.6s)
+  ✓  187 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:287:1 › fold · a dock unfolds and folds by cross-fading its faces, its box landing at once (2.5s)
+  ✓  188 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:306:1 › mark · a run's selected plate moves to a new seat by a cross-fade (1.7s)
+[WebServer] 6:24:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  189 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:444:1 › press · a pressed control shows its press by colour, not by size, under reduced motion (9.5s)
+  ✓  190 [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:483:1 › still · a Slider changes nothing in one frame under reduced motion (1.8s)
+  ✓  191 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · pick (2.2s)
+  ✓  192 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a long dock Select leaves in the form it opened in · pick (2.2s)
+  ✓  193 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:121:5 › form · a dock DropdownMenu keeps its material through the exit · pick (2.2s)
+  ✓  194 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · outside (2.2s)
+  ✓  195 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a long dock Select leaves in the form it opened in · outside (2.2s)
+  ✓  196 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:121:5 › form · a dock DropdownMenu keeps its material through the exit · outside (2.2s)
+  ✓  197 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · escape (2.2s)
+  ✓  198 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a long dock Select leaves in the form it opened in · escape (2.2s)
+  ✓  199 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:121:5 › form · a dock DropdownMenu keeps its material through the exit · escape (2.1s)
+  ✓  200 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · trigger (2.2s)
+  ✓  201 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a long dock Select leaves in the form it opened in · trigger (2.2s)
+  ✓  202 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:121:5 › form · a dock DropdownMenu keeps its material through the exit · trigger (2.2s)
+  ✓  203 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · current (2.2s)
+  ✓  204 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a long dock Select leaves in the form it opened in · current (2.2s)
+  -  205 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:121:5 › form · a dock DropdownMenu keeps its material through the exit · current
+  -  206 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · light
+  -  207 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone Select is glass with its rows at 4.5:1 over a busy ground · dark
+  -  208 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone Select is solid under reduced transparency and the opaque switch
+  -  209 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · light
+  -  210 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:235:9 › glass · a phone dock DropdownMenu is glass with its rows at 4.5:1 over a busy ground · dark
+  -  211 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:273:5 › glass · a phone dock DropdownMenu is solid under reduced transparency and the opaque switch
+  -  212 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:316:1 › glass · a phone plain Select opens at its field on the firm plate
+  ✓  213 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Select leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  214 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · DropdownMenu leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  215 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Popover leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  216 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Tooltip leaves on the exit curve, shorter than it entered (3.2s)
+[WebServer] 6:25:09 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  217 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Dialog leaves on the exit curve, shorter than it entered (3.2s)
+[WebServer] 6:25:12 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  218 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Sheet right leaves on the exit curve, shorter than it entered (3.2s)
+[WebServer] 6:25:15 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  219 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:387:5 › exit · Sheet bottom leaves on the exit curve, shorter than it entered (3.2s)
+  ✓  220 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:516:5 › exit · a Popover enters and leaves on opacity and its slide alone (2.1s)
+  ✓  221 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:516:5 › exit · a Tooltip leaves on opacity and its slide alone (1.5s)
+[WebServer] 6:25:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  222 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:574:5 › routes · a detented Sheet leaves whole by escape (3.4s)
+[WebServer] 6:25:26 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  223 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:574:5 › routes · a detented Sheet leaves whole by outside (3.4s)
+[WebServer] 6:25:29 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  224 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:600:1 › routes · a detented Sheet dragged off leaves from where the drag left it (3.7s)
+  ✓  225 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:664:5 › routes · a CommandDialog keeps its list through its exit by pick (3.4s)
+  ✓  226 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:664:5 › routes · a CommandDialog keeps its list through its exit by escape (3.2s)
+  ✓  227 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:664:5 › routes · a CommandDialog keeps its list through its exit by outside (3.1s)
+  ✓  228 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:715:5 › routes · a press on an open Select's trigger closes it once (2.3s)
+  ✓  229 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:715:5 › routes · a press on an open DropdownMenu's trigger closes it once (2.3s)
+  ✓  230 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:715:5 › routes · a press on an open Popover's trigger closes it once (2.3s)
+  -  231 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:820:1 › sheet · a detented Sheet rises into place at its rung's size
+  -  232 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1003:5 › sheet · a detented Sheet dragged up and let go at speed springs on from where the finger left it
+  -  233 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1003:5 › sheet · a detented Sheet dragged up and let go at rest springs on from where the finger left it
+  ✓  234 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Select closed while it opens turns from where it is (2.1s)
+  ✓  235 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a Select reopened while it closes turns from where it is (3.0s)
+  ✓  236 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a DropdownMenu closed while it opens turns from where it is (2.1s)
+  ✓  237 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a DropdownMenu reopened while it closes turns from where it is (3.0s)
+  ✓  238 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Popover closed while it opens turns from where it is (2.1s)
+  ✓  239 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a Popover reopened while it closes turns from where it is (3.0s)
+  ✓  240 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Toast closed while it opens turns from where it is (2.0s)
+  ✘  241 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Tooltip closed while it opens turns from where it is (2.1s)
+  ✘  242 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a Tooltip reopened while it closes turns from where it is (3.0s)
+  ✓  243 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1302:1 › reverse · a disclosure reopened while it closes finishes its reopen (4.9s)
+[WebServer] 6:26:17 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  244 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1338:5 › reverse · a press on a leaving Dialog's trigger reopens it from where it is (3.1s)
+[WebServer] 6:26:20 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  245 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1338:5 › reverse · a press on a leaving Sheet's trigger reopens it from where it is (3.1s)
+  ✓  246 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1338:5 › reverse · a press on a leaving Select's trigger reopens it from where it is (3.1s)
+[WebServer] 6:26:27 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  247 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1362:1 › reverse · a press on the page while a sheet leaves reaches the page (2.2s)
+  ✓  248 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1450:1 › tooltip · a hint keeps its size as it comes and goes (2.1s)
+  ✓  249 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1483:1 › tooltip · a Tooltip enters on a tween (1.5s)
+  ✓  250 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1499:5 › tooltip · a hint handed to its neighbour fades, incoming (2.0s)
+  ✓  251 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1499:5 › tooltip · a hint handed to its neighbour fades, outgoing (2.0s)
+  ✓  252 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1593:1 › expand · an ExpandableContainer enters on a tween (3.6s)
+  ✓  253 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1608:5 › expand · an ExpandableContainer leaves on a tween by exit (4.6s)
+  ✓  254 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1608:5 › expand · an ExpandableContainer leaves on a tween by escape (4.5s)
+  ✓  255 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1608:5 › expand · an ExpandableContainer leaves on a tween by open (4.5s)
+  ✓  256 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1631:1 › expand · an ExpandableContainer closed while it enters turns from where it is (3.7s)
+  ✓  257 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1648:1 › expand · an ExpandableContainer reopened while it leaves turns from where it is (4.6s)
+  ✓  258 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1664:1 › expand · Escape is live from the entrance's first frame (1.3s)
+[WebServer] 6:27:05 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  259 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Dialog says once that its leave has finished, after its last seen frame (4.4s)
+[WebServer] 6:27:08 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  260 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Dialog closed and reopened mid-exit says nothing (2.6s)
+[WebServer] 6:27:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  261 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Sheet says once that its leave has finished, after its last seen frame (2.7s)
+[WebServer] 6:27:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  262 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Sheet closed and reopened mid-exit says nothing (2.5s)
+  ✓  263 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Popover says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  264 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Popover closed and reopened mid-exit says nothing (2.4s)
+  ✓  265 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a DropdownMenu says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  266 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a DropdownMenu closed and reopened mid-exit says nothing (2.5s)
+  ✓  267 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Select says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  268 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Select closed and reopened mid-exit says nothing (2.5s)
+  ✘  269 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame (2.7s)
+  ✓  270 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Tooltip closed and reopened mid-exit says nothing (2.4s)
+  ✓  271 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Toast says once that its leave has finished, after its last seen frame (2.7s)
+  -  272 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1752:5 › leave · a Toast closed and reopened mid-exit says nothing
+  ✓  273 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1827:1 › leave · a Popover inside a shadow root says so to its host (3.4s)
+  ✓  274 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1851:5 › leave · a ContextMenu says once that its leave has finished, by escape (3.1s)
+  ✓  275 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1851:5 › leave · a ContextMenu says once that its leave has finished, by pick (3.1s)
+  ✓  276 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1869:1 › leave · a hover card says once that its leave has finished (3.3s)
+[WebServer] 6:27:53 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  277 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1887:1 › leave · a Dialog unmounted mid-exit says so once, at the unmount (3.0s)
+  ✓  278 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  279 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  280 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  281 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Select by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  282 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · DropdownMenu by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  283 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · DropdownMenu by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  284 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · DropdownMenu by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  285 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · DropdownMenu by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  286 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · plain Select by pick: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  287 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · plain Select by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  288 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · plain Select by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  289 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Popover by outside: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  290 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Popover by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  291 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Popover by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  292 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Popover by focus: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  293 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Tooltip by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✘  294 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  295 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Tooltip by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  296 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · brief Toast by timeout: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:28:52 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  297 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Dialog by close: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:28:55 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  298 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Dialog by outside: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:28:58 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  299 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Dialog by escape: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:01 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  300 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet right by close: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:04 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  301 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet right by outside: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:07 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  302 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet right by escape: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:10 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  303 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet bottom by close: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:13 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  304 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet bottom by outside: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:16 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  305 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet bottom by escape: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:19 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  306 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet top by close: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:22 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  307 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet top by outside: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:25 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  308 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet top by escape: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:28 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  309 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet left by close: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:31 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  310 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet left by outside: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:34 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  311 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Sheet left by escape: no exit in under two frames, no frame over a fifth (3.0s)
+[WebServer] 6:29:37 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  312 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · detented Sheet by outside: no exit in under two frames, no frame over a fifth (2.9s)
+[WebServer] 6:29:40 AM [vite] (client) [console.warn] Warning: Missing `Description` or `aria-describedby="undefined"` for DialogContent.
+  ✓  313 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · detented Sheet by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  314 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Toast by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  315 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Collapsible by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  316 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Accordion by trigger: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  317 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · ExpandableContainer by close: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  318 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · ExpandableContainer by escape: no exit in under two frames, no frame over a fifth (3.0s)
+  ✓  319 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · CommandDialog by pick: no exit in under two frames, no frame over a fifth (3.8s)
+  ✓  320 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · CommandDialog by outside: no exit in under two frames, no frame over a fifth (3.5s)
+  ✓  321 [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · CommandDialog by escape: no exit in under two frames, no frame over a fifth (3.6s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      247 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      248 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 249 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      250 |                 }
+      251 |             });
+      252 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-10-1-1.spec.ts:249:57
+
+    Error Context: test-results/s15/release-10-1-1-10-1-1-O-10-e8441-un-and-not-clipped-desktop--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      247 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      248 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 249 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      250 |                 }
+      251 |             });
+      252 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-10-1-1.spec.ts:249:57
+
+    Error Context: test-results/s15/release-10-1-1-10-1-1-O-10-a5595--run-and-not-clipped-phone--chromium-headless-new/error-context.md
+
+  3) [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade 
+
+    Error: out: the fade spans at least two frames {"in":{"fading":19,"rises":true,"falls":true,"span":142,"boxSteps":0,"stepped":[],"from":0,"to":1},"out":{"fading":0,"rises":true,"falls":true,"span":0,"boxSteps":0,"stepped":[],"from":1,"to":1},"leave":[]}
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 2
+    Received:    0
+
+      103 |
+      104 | function expectFade(leg: Leg, dir: "in" | "out", at: string): void {
+    > 105 |     expect(leg.fading, `${dir}: the fade spans at least two frames ${at}`).toBeGreaterThanOrEqual(2);
+          |                                                                            ^
+      106 |     expect(dir === "in" ? leg.rises : leg.falls, `${dir}: its opacity is monotone ${at}`).toBe(true);
+      107 |     expect(leg.boxSteps, `${dir}: no painted frame holds a box between its two ends ${at}`).toBe(0);
+      108 |     expect(leg.span, `${dir}: the fade is over within ${CLOCK} ms ${at}`).toBeLessThanOrEqual(CLOCK + SLACK);
+        at expectFade (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1-reduce.spec.ts:105:76)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1-reduce.spec.ts:231:9
+
+    Error Context: test-results/s15/release-11-1-1-reduce-fade-fbf29-ppears-and-leaves-on-a-fade-chromium-headless-new/error-context.md
+
+  4) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Tooltip closed while it opens turns from where it is 
+
+    Error: the film saw no second input (turnFrame -1, 203 frames)
+
+      1138 | function readTurn(film: Film, channel: Channel, ends: "gone" | "open"): TurnRead {
+      1139 |     const at = film.turnFrame ?? -1;
+    > 1140 |     if (at < 1) throw new Error(`the film saw no second input (turnFrame ${at}, ${film.frames.length} frames)`);
+           |                       ^
+      1141 |     const series: [number, number][] = film.frames.slice(at - 1).map((f) => [f.t, channel(f)]);
+      1142 |     // Where it turned: the furthest it went toward the end it was heading for before
+      1143 |     // the second input took hold. A surface that turns from where it is turns short of
+        at readTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1140:23)
+        at filmAndReadTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1170:16)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1273:26
+
+    Error Context: test-results/s15/release-11-1-1-reverse-·-a-1ab4d-pens-turns-from-where-it-is-chromium-headless-new/error-context.md
+
+  5) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a Tooltip reopened while it closes turns from where it is 
+
+    Error: the second input lands mid-motion {"atTurn":1,"turnedAt":1,"share":0,"end":1,"hole":10,"frames":[[0,1],[8,1],[17,1],[25,1],[31,1],[39,1],[46,1],[55,1],[63,1],[68,1],[76,1],[84,1],[92,1],[97,1],[105,1],[112,1],[121,1],[129,1],[135,1],[142,1],[150,1],[158,1],[166,1],[172,1],[179,1],[187,1],[195,1],[201,1],[209,1],[217,1],[225,1],[233,1],[238,1],[246,1],[254,1],[262,1],[272,1],[281,1],[290,1],[299,1],[305,1],[313,1],[321,1],[328,1],[338,1]]}
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.96
+    Received:   1
+
+      1186 |     const at = JSON.stringify({ ...read, frames: read.frames.slice(0, 45) });
+      1187 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeGreaterThan(0.04);
+    > 1188 |     expect(read.atTurn, `the second input lands mid-motion ${at}`).toBeLessThan(0.96);
+           |                                                                    ^
+      1189 |     expect(read.share, `no frame after the turn moves more than a fifth ${at}`).toBeLessThanOrEqual(0.2);
+      1190 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeGreaterThan(0.02);
+      1191 |     expect(read.turnedAt, `it turns short of the end it was heading for ${at}`).toBeLessThan(0.98);
+        at expectTurn (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1188:68)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1293:13
+
+    Error Context: test-results/s15/release-11-1-1-reverse-·-a-e5622-oses-turns-from-where-it-is-chromium-headless-new/error-context.md
+
+  6) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame 
+
+    Error: one event {"events":[],"lastSeen":1200,"emitted":null}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 1
+    Received: 0
+
+      1743 |         await info.attach("leave", { body: JSON.stringify(read), contentType: "application/json" });
+      1744 |         const at = JSON.stringify(read);
+    > 1745 |         expect(events.length, `one event ${at}`).toBe(1);
+           |                                                  ^
+      1746 |         expect(events[0].kind, `its kind ${at}`).toBe(c.kind);
+      1747 |         expect(events[0].bubbles && events[0].composed, `it bubbles and is composed ${at}`).toBe(true);
+      1748 |         expect(events[0].at - film.t0, `it comes at or after the last seen frame ${at}`).toBeGreaterThanOrEqual(lastSeen);
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:1745:50
+
+    Error Context: test-results/s15/release-11-1-1-leave-·-a-T-10ce7-d-after-its-last-seen-frame-chromium-headless-new/error-context.md
+
+  7) [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth 
+
+    Error: it leaves {"painted":185,"share":0,"travel":0,"travelShare":null,"gone":false,"frames":[[-6,1],[10,1],[19,1],[27,1],[30,1],[39,1],[41,1],[49,1],[57,1],[65,1],[74,1],[84,1],[85,1],[93,1],[99,1],[105,1],[110,1],[117,1],[124,1],[133,1],[142,1],[151,1],[156,1],[164,1],[173,1],[180,1],[186,1],[195,1],[203,1],[212,1],[218,1],[226,1],[235,1],[242,1],[249,1],[256,1],[264,1],[272,1],[280,1],[285,1]]}
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      2085 |             await info.attach("standing", { body: JSON.stringify(read), contentType: "application/json" });
+      2086 |             const at = JSON.stringify(read);
+    > 2087 |             expect(read.gone, `it leaves ${at}`).toBe(true);
+           |                                                  ^
+      2088 |             expect(read.painted, `painted for more than two frames ${at}`).toBeGreaterThan(2);
+      2089 |             expect(read.share, `no frame carries more than a fifth of what is seen ${at}`).toBeLessThanOrEqual(0.2);
+      2090 |             if (read.travelShare !== null) expect(read.travelShare, `no frame carries more than a fifth of the travel ${at}`).toBeLessThanOrEqual(0.2);
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/tests-visual/release-11-1-1.spec.ts:2087:50
+
+    Error Context: test-results/s15/release-11-1-1-standing-·--5b861-rames-no-frame-over-a-fifth-chromium-headless-new/error-context.md
+
+  7 failed
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:229:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+    [chromium-headless-new] › tests-visual/release-11-1-1-reduce.spec.ts:201:5 › fade · a Tooltip appears and leaves on a fade 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1270:9 › reverse · a Tooltip closed while it opens turns from where it is 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1282:9 › reverse · a Tooltip reopened while it closes turns from where it is 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:1723:5 › leave · a Tooltip says once that its leave has finished, after its last seen frame 
+    [chromium-headless-new] › tests-visual/release-11-1-1.spec.ts:2044:9 › standing · Tooltip by away: no exit in under two frames, no frame over a fifth 
+  14 skipped
+  300 passed (11.4m)
