@@ -17,10 +17,21 @@
             [aria-checked="true"],
             [data-state="checked"],
             [data-state="on"]
-        ):not(.toggle-group__item[data-shape="cell"]) {
+        ):not(.glass-menu-row, .toggle-group__item[data-shape="cell"]) {
             border-color: currentColor !important;
             border-style: solid !important;
             border-width: 2px !important;
+        }
+
+        /* A chosen row draws the same edge inside its own box: a border would make the row
+           taller, and the list would grow under a pick as it closes. */
+        .glass-menu-row:is(
+                [aria-current]:not([aria-current="false"]),
+                [aria-selected="true"],
+                [aria-checked="true"],
+                [data-state="checked"]
+            ) {
+            box-shadow: inset 0 0 0 2px currentColor !important;
         }
 
         :is([aria-invalid="true"], :user-invalid) {
