@@ -1,41 +1,19 @@
 /* glass/liquid-enter.css
-   Universal liquid-enter mount recipe.
+   The mount recipe: a surface that is born open fades in with one short rise.
 
-   `.glass-reveal`'s four coupled channels (SPATIAL bloom + SQUISH + fade + decongest),
-   promoted from an overlay-only `data-state` TRANSITION to a mount `@keyframes` so a
-   `v-if`-born-at-open surface ANIMATES (a CSS transition needs a state-change a
-   born-at-open element lacks; an `@keyframes` does not). This is the everywhere
-   entrance EVERY mount surface opts into — cards, rows, controls, dock-modules, demo
-   sub-sections — on the `--i` 1/φ time-clock stagger. The flat fade dies.
+   `.glass-reveal` animates an overlay by a `data-state` TRANSITION, which needs a state
+   change; a `v-if`-born surface has none, so its entrance is `@keyframes` on mount. Cards,
+   rows, controls and sections opt in with the class, staggered by `--i` at 1/φ of a beat.
 
-   THREE registers share ONE grammar (NOT three engines):
-     • MOUNT  — this file (`.liquid-enter`), plain @keyframes-on-mount, the Safari-15
-                floor, the DEFAULT. Zero JS. Route changes use native View Transitions,
-                not this recipe.
-     • SCROLL — `.scroll-cascade` (scroll-choreography.css), the section cascade; this
-                file does NOT touch it. The retired `.scroll-build` page-build recipe
-                and its `gl-page-build` clobber fence do not survive.
-     • TRIGGER— `useLiquidReveal` (the JS source-rect bloom).
+     • MOUNT  : this file. Zero JS. Route changes use native View Transitions.
+     • SCROLL : `.scroll-cascade` (scroll-choreography.css), the section cascade.
+     • TRIGGER: `useLiquidReveal`, the source-rect bloom.
 
-   THE FOUR CHANNELS (the spatial/effects split):
-     1. SPATIAL bloom — `translate:` rise (the LONGHAND, composes with a centering
-        transform) on the anchored-entrance spring.
-     2. SQUISH volume — the reciprocal `scale:` LONGHAND, born wide+flat (vol-preserving
-        sx·sy ≈ 1), settles square. NEVER a `transform: scale()` shorthand because it
-        REPLACES a base centering `transform: translate(-50%,-50%)` → a centered dialog
-        snaps to the corner; AND it composes with a `scale:` longhand → double-scale,
-        born at 78% area. The bloom-from-small GRACE is the coupled rise + blur + fade,
-        NOT an isotropic shrink (a 0.94 multiplier re-introduces a 0.884-area footprint).
-        When a JS clock is present, `--stretch` (useLiquidFlex — the ONE squish engine)
-        is written live and paired reciprocally on THIS longhand.
-     3. EFFECTS fade — `opacity 0→1` (coupled so scale+fade read as ONE coalescing layer).
-     4. EFFECTS decongest — `filter: blur(b)→blur(0)` on the surface's OWN pixels
-        (`filter`, NEVER `backdrop-filter` — the resting glass plate is untouched + the
-        WebKit per-frame-reblur hole is avoided), on the SAME spring clock.
-
-   The four channels are governed by ONE number — `--motion-weight` (rest 1/φ ≈ 0.618,
-   the resting token): weight 0 ⇒ no visible punch (PRM), weight 1 ⇒ the full
-   celebration slam. Co-scaled, never four unrelated tics.
+   ONE MOTION AND ITS FADE. The surface rises `--lq-enter-rise` on the `translate:`
+   longhand, which composes with a centring transform, and fades with it on
+   `--spring-present`, which lands without passing its rest. It keeps its own size and
+   stays sharp: `--lq-stretch-x`, `--lq-stretch-y` and `--lq-enter-blur` rest at 1, 1 and
+   0px, for a host that drives them. Under Reduce Motion the fade is all there is.
 
    @import-ed by glass.css in cascade order, in its own @layer components. */
 
@@ -45,12 +23,12 @@
        closed→open TRANSITION speak ONE grammar, no fork). */
     .liquid-enter {
         --lq-enter-rise: 0.5rem; /* the SPATIAL rise (the translate: longhand leg) */
-        --lq-enter-blur: 4px; /* the decongest start radius (the filter leg) */
-        --lq-enter-origin: center; /* the bloom anchor (a popper edge overrides) */
-        /* The born squish — wide+flat, vol-preserving (product ≈ 1.002). The settle is
-           1 1. A consumer driving useLiquidFlex writes --lq-stretch-x/-y live. */
-        --lq-stretch-x: 1.06;
-        --lq-stretch-y: 0.945;
+        --lq-enter-blur: 0px; /* the start radius of the filter leg: none */
+        --lq-enter-origin: center; /* the anchor of a host's own stretch */
+        /* The surface enters at its own size. A host driving useLiquidFlex writes
+           --lq-stretch-x/-y live. */
+        --lq-stretch-x: 1;
+        --lq-stretch-y: 1;
         /* The register's beat: the `present` spring's seen settle, scaled by
            `--motion-tempo`. The 1/φ overlap stagger keys off THIS, and so do the beziers
            that ride it (the display arm, the CEL register), so "launch beat N+1 as beat
@@ -60,9 +38,8 @@
     }
 
     /* ── Base register (the graceful floor, on the anchored-entrance spring) ──
-       A 2-stop squish-grow on the present spring, which lands without passing its
-       rest. ONE `scale:` longhand (the squish), ONE `translate:`
-       longhand (the rise) — NO `transform:` shorthand. */
+       A rise and its fade on the present spring, which lands without passing its rest.
+       Longhands only, NO `transform:` shorthand. */
     @media (prefers-reduced-motion: no-preference) {
         .liquid-enter {
             animation: gl-liquid-enter var(--spring-present-duration) var(--spring-present)
@@ -80,7 +57,7 @@
         }
 
         /* Display type arrives with gravity and no bounce because a heading must not
-           overshoot. The fade and decongest channels still ride the recipe. */
+           overshoot. The fade still rides the recipe. */
         .liquid-enter.is-display {
             animation-duration: var(--lq-enter-duration);
             animation-timing-function: var(--ease-out);
@@ -89,14 +66,11 @@
         @keyframes gl-liquid-enter {
             0% {
                 opacity: 0;
-                /* SQUISH on the scale: LONGHAND — born wide+flat (vol-preserving), the
-                   short axis pinches, the long swells. NO transform: shorthand here. */
-                scale: var(--lq-stretch-x, 1.06) var(--lq-stretch-y, 0.945);
-                /* SPATIAL rise on the translate: LONGHAND (composes with a base
-                   centering transform — never clobbers it). */
+                scale: var(--lq-stretch-x, 1) var(--lq-stretch-y, 1);
+                /* The rise, on the translate: LONGHAND (composes with a base centering
+                   transform, never clobbers it). */
                 translate: 0 var(--lq-enter-rise, 0.5rem);
-                /* DECONGEST — the surface's OWN pixels (filter, not backdrop-filter). */
-                filter: blur(var(--lq-enter-blur, 4px));
+                filter: blur(var(--lq-enter-blur, 0px));
             }
             100% {
                 opacity: 1;
@@ -131,7 +105,7 @@
                     calc(14px * var(--motion-weight, 0.618));
                 scale: calc(1 - 0.12 * var(--motion-weight, 0.618))
                     calc(1 + 0.06 * var(--motion-weight, 0.618));
-                filter: blur(var(--lq-enter-blur, 4px));
+                filter: blur(var(--lq-enter-blur, 0px));
             }
             62% {
                 opacity: 1;

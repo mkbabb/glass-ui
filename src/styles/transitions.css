@@ -77,7 +77,7 @@
     .metric-swap-enter-from,
     .metric-swap-leave-to {
         opacity: 0;
-        transform: translateY(0.375rem) scale(0.95);
+        transform: translateY(0.375rem);
     }
 
     /* ── Dock entrance utility ──
@@ -86,7 +86,6 @@
        clock — a fork here would be one job owned twice. */
     .dock-in {
         animation: dock-in var(--spring-dock-duration) var(--spring-dock) both;
-        transform-origin: center bottom;
     }
 
     /* ── Toast contract (the overlay register binding) ──
@@ -157,7 +156,8 @@
         }
 
         .dock-in {
-            animation-duration: 0.01ms !important;
+            /* The transform is held, so the keyframe's fade is all that runs. */
+            animation-duration: 0.15s !important;
             transform: none !important;
         }
 
