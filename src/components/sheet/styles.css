@@ -542,7 +542,7 @@
         }
     }
     /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
-    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
         --glass-level: 0;
     }
 
@@ -658,7 +658,7 @@
        brackets do, and a flip at run time fades it first: its opacity (over the inline
        fade glass writes on a detented or reduced sheet) on the effect clock, then
        `display: none`, so it leaves no backdrop filter at rest. */
-    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="glass-graded-halo"]) {
         opacity: 0 !important;
         display: none;
         transition:

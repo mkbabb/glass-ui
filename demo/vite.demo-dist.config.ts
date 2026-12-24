@@ -44,6 +44,29 @@ function normalizeDemoCssAssets(): Plugin {
     };
 }
 
+// The built page's one stylesheet goes after the boot shell instead of in the head. A
+// stylesheet holds back only what follows it, so the shell in `#app` paints on the first
+// response, and the app's module script still waits for the styles.
+function stylesAfterBootShell(): Plugin {
+    return {
+        name: "glass-ui:styles-after-boot-shell",
+        apply: "build",
+        transformIndexHtml: {
+            order: "post",
+            handler(html) {
+                const links = html.match(/\s*<link rel="stylesheet"[^>]*>/g) ?? [];
+                const entry = '<script type="module"';
+                const bare = links.reduce((page, link) => page.replace(link, ""), html);
+                const end = bare.lastIndexOf("<script>");
+                if (links.length === 0 || end < 0 || !bare.includes(entry)) {
+                    throw new Error("the built index.html has no stylesheet, probe or entry");
+                }
+                return bare.slice(0, end) + links.join("").trim() + "\n" + bare.slice(end);
+            },
+        },
+    };
+}
+
 // Cloudflare Pages reads `_headers` from the deployed directory. The template is
 // `demo/_headers`; its CSP allows inline scripts by hash only, and the inline
 // scripts (the text face's load, the dark-mode stamp) are known only once the HTML is
@@ -119,6 +142,7 @@ export default defineConfig({
         vue(),
         darkModeStamp(),
         normalizeDemoCssAssets(),
+        stylesAfterBootShell(),
         pagesHeaders(),
         pagesAssetMiss(),
     ],

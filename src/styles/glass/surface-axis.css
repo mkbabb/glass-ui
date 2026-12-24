@@ -185,7 +185,7 @@
        weight, so the twin ranks as the bracket above does. Its blur is the overlay
        rung's, which the switch thins and then sets to `none` from `<body>`; the level is
        its own, so it firms in the flip's frame. */
-    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) [data-plate="firm"] {
         --glass-level: 0;
     }
 

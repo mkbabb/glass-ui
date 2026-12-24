@@ -54,8 +54,15 @@
    bracket of their own answer the attribute with a twin of it, and the deep rung and
    the veil, which hold their blur at their own element, take `none` there by the same
    query (glass/deep.css). `data-surface="opaque"` is a different thing: it paints the
-   one element that carries it as a card. */
-:root[data-glass="opaque"] {
+   one element that carries it as a card.
+
+   `data-glass-power="low"` on `<html>` takes the same path, by the same rules. It is a
+   reading of the machine and not a choice: `glassPowerSyncScript()` (the `./dark`
+   subpath) writes it before first paint where the browser has no GPU to composite with,
+   and there one blurred full-bleed plate halves the frame rate. A site that never runs
+   the script never carries the mark. */
+:root[data-glass="opaque"],
+:root[data-glass-power="low"] {
     --glass-level: 0;
     --glass-grain-opacity: 0;
     --glass-under-shadow-quiet: 0 0 0 0 transparent;
@@ -64,7 +71,7 @@
 }
 @layer components {
     @container style(--glass-level: 0) {
-        :where(:root[data-glass="opaque"]) > body {
+        :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) > body {
             --glass-blur-wash: none;
             --glass-blur-quiet: none;
             --glass-blur-resting: none;

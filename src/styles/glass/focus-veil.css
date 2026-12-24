@@ -181,8 +181,8 @@
        `transition: none` while the scrim moves; the opacity and the clock here are
        important, as the Sheet's halo's are, so a flip made while a modal opens or closes
        fades the veil from where it stands. */
-    :where(:root[data-glass="opaque"]) .glass-focus-veil,
-    :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil,
+    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil[data-engaged] {
         opacity: 0 !important;
         display: none;
         transition:

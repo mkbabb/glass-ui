@@ -1,0 +1,18 @@
+{
+    "about": "The most render passes a frame and blurred surfaces on screen each route may draw at 1440x900 (scripts/perf/count.mjs). A budget only goes down.",
+    "routes": [
+        {"route": "/", "onScreen": 2, "perFrame": 2},
+        {"route": "/dock/nav", "onScreen": 6, "perFrame": 5},
+        {"route": "/dock/rail", "onScreen": 6, "perFrame": 5},
+        {"route": "/foundations/typography", "onScreen": 4, "perFrame": 4},
+        {"route": "/forms/select", "onScreen": 7, "perFrame": 4},
+        {"route": "/display/surface", "onScreen": 7, "perFrame": 5},
+        {"route": "/substrates/aurora", "onScreen": 15, "perFrame": 8},
+        {"route": "/substrates/blob", "onScreen": 13, "perFrame": 8},
+        {"route": "/substrates/constellation", "onScreen": 9, "perFrame": 6},
+        {"route": "/substrates/fourier-field", "onScreen": 14, "perFrame": 8},
+        {"route": "/containers/sheet", "state": "sheet open", "onScreen": 11, "perFrame": 7},
+        {"route": "/containers/sheet", "state": "sheet closed", "steps": ["Escape"], "onScreen": 7, "perFrame": 5},
+        {"route": "/containers/sheet", "state": "detented sheet open", "steps": ["Escape", "On"], "onScreen": 11, "perFrame": 9}
+    ]
+}

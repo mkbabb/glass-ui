@@ -526,6 +526,7 @@
         "iter-check": "vue-tsc --noEmit --project tsconfig.src.json",
         "iter-test": "vitest run --reporter=verbose",
         "iter-test-watch": "vitest --watch",
+        "perf:count": "node scripts/perf/count.mjs",
         "prepare": "npm run build",
         "prepublishOnly": "npm run typecheck && npm run build && npm test",
         "payload": "node scripts/payload.mjs",

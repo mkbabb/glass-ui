@@ -131,7 +131,7 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
         // inline with `transition: none` while the scrim moves, and a flip made then must
         // still fade it from where it stands rather than take it away in one frame.
         const rule = veil.match(
-            /:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil,\s*:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
+            /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) \.glass-focus-veil,\s*:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
         )?.[1] ?? "";
         expect(rule).toMatch(/opacity:\s*0 !important;/);
         expect(rule).toMatch(/display:\s*none;/);

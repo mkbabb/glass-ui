@@ -8,6 +8,7 @@ import {
     darkModeSyncScript,
     type DarkModeSyncScriptOptions,
 } from "@glass/composables/dark/darkModeSyncScript";
+import { glassPowerSyncScript } from "@glass/composables/dark/glassPowerSyncScript";
 
 // The emitted IIFE runs in a `<head>`-script context where `window` is the
 // global. Node's experimental localStorage is disabled in this env, so both
@@ -518,15 +519,18 @@ describe("G-NO-FLASH — the parse-time stamp: precedence, determinism, write-ba
             ) => Array<{ tag: string; children?: string; injectTo?: string }>;
             const tags = await handler("<html><head></head><body></body></html>", {});
 
-            // Two tags: the ground colour, then the theme script that picks its arm.
-            expect(tags).toHaveLength(2);
+            // Three tags: the ground colour, the theme script that picks its arm, and the
+            // low-power mark at the end of the body.
+            expect(tags).toHaveLength(3);
+            expect(tags[2].children).toBe(glassPowerSyncScript());
+            expect(tags[2].injectTo).toBe("body");
             expect(tags[0].tag).toBe("style");
             expect(tags[0].children).toMatch(/^html\{background-color:rgb\([^)]*\)\}html\.dark\{background-color:rgb\([^)]*\)\}$/);
             const script = tags[1];
             expect(script.tag).toBe("script");
             // `head-prepend`: before the icon link, before any stylesheet, before the
             // module — the position is the entire point of a parse-time stamp.
-            expect(tags.every((t) => t.injectTo === "head-prepend")).toBe(true);
+            expect(tags.slice(0, 2).every((t) => t.injectTo === "head-prepend")).toBe(true);
             // the EMITTED bytes, not a transcription of them (sci-report transcribed;
             // that is the failure this recipe exists to end)
             expect(script.children).toBe(darkModeSyncScript());
@@ -566,8 +570,8 @@ describe("G-NO-FLASH — the parse-time stamp: precedence, determinism, write-ba
             ) => Array<{ tag: string; children?: string; injectTo?: string }>;
             const tags = await handler("<html><head></head><body></body></html>", {});
 
-            expect(tags.map((t) => t.tag)).toEqual(["style", "script"]);
-            expect(tags.every((t) => t.injectTo === "head-prepend")).toBe(true);
+            expect(tags.map((t) => t.tag)).toEqual(["style", "script", "script"]);
+            expect(tags.slice(0, 2).every((t) => t.injectTo === "head-prepend")).toBe(true);
             expect(tags[1].children).toBe(darkModeSyncScript());
         },
         30_000,
