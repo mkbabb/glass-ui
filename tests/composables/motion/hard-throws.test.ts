@@ -62,9 +62,10 @@ async function throwSheet(last: number) {
     return { from, seen, rest: api.t.value };
 }
 
-/** Throws a plate from its centre at 50 toward the one at 150, let go at `end`. Places are
- *  its travel, so the far centre is 100. */
-async function throwPlate(end: number) {
+/** Throws a plate from its centre at 50 toward the one at 150, let go at `end` or taken away
+ *  there. Places are its travel, so the far centre is 100. `atOnce` is what it had chosen
+ *  when the release returned. */
+async function throwPlate(end: number, how: "pointerup" | "pointercancel" = "pointerup") {
     const el = document.createElement("div");
     document.body.append(el);
     el.getBoundingClientRect = () => new DOMRect(0, 0, 100, 34);
@@ -84,7 +85,8 @@ async function throwPlate(end: number) {
     el.dispatchEvent(pointer("pointerdown", { x: 50, y: 17 }, 1000));
     el.dispatchEvent(pointer("pointermove", { x: 60, y: 17 }, 1016));
     el.dispatchEvent(pointer("pointermove", { x: end, y: 17 }, 1024));
-    el.dispatchEvent(pointer("pointerup", { x: end, y: 17 }, 1025));
+    el.dispatchEvent(pointer(how, { x: end, y: 17 }, 1025));
+    const atOnce = [...landed];
     const seen: number[] = [];
     for (let i = 0; i < 250 && !landed.length; i += 1) {
         await wait(6);
@@ -93,7 +95,7 @@ async function throwPlate(end: number) {
     }
     await nextTick();
     scope.stop();
-    return { landed, seen };
+    return { atOnce, landed, seen };
 }
 
 describe("a hard throw at a rest close by", () => {
@@ -147,5 +149,17 @@ describe("a hard throw let go on its rest, or past it", () => {
         expect(Math.max(...seen)).toBeLessThan(end - 50 + 0.75);
         // Nothing here moves it from its centre but the last frame.
         if (seen.length > 1) expect(Math.abs(seen.at(-1)! - 100)).toBeLessThan(1);
+    });
+
+    it.each([151, 160, 400])("tells of a plate let go at %s once it has landed", async (end) => {
+        const { atOnce, landed } = await throwPlate(end);
+        expect(atOnce).toEqual([]);
+        expect(landed).toEqual(["b"]);
+    });
+
+    it.each([120, 140, 151])("chooses nothing new for a plate taken away at %s", async (end) => {
+        const { atOnce, landed } = await throwPlate(end, "pointercancel");
+        expect(atOnce).toEqual([]);
+        expect(landed).toEqual(["a"]);
     });
 });

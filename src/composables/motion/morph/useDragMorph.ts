@@ -518,11 +518,15 @@ export function useDragMorph<V = string>(
         }
         // The kf Draggable already re-seated the spring from `(value,
         // releaseVelocity)` AND snapped it toward the nearest declared target on its
-        // own pointerup (the native `DragOptions.snap` fling). We only flip the flag
-        // so the settle watcher arms the single COMMIT-side `onSnap` (off the value
-        // the spring settles at — the nearest center the engine snapped to).
-        dragging.value = false;
-        if (!spring) return;
+        // own pointerup (the native `DragOptions.snap` fling). The settle watcher makes the
+        // single COMMIT-side `onSnap` (off the value the spring settles at — the nearest
+        // center the engine snapped to). Until the speed below is held, the drag stays on:
+        // `reset` marks the spring settled where the hand let go and tells the watcher, which
+        // would commit the target nearest the finger there and then.
+        if (!spring) {
+            dragging.value = false;
+            return;
+        }
         // A release on the snap centre it already sits on has no travel left. The
         // Draggable re-seats the spring there with the release velocity and aims it at
         // that same centre, which kf treats as an unchanged target: the spring is left
@@ -535,6 +539,7 @@ export function useDragMorph<V = string>(
             spring.reset(value, capped);
             spring.target = target;
         }
+        dragging.value = false;
         const el = (params.surface ?? params.handle).value;
         if (el) {
             watcher ??= new MutationObserver(() => rebase());
