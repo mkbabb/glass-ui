@@ -1,9 +1,9 @@
 import { joinClassValues, type ClassValue } from "../_shared/class-names";
 
 const BASE =
-    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none";
+    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans";
 const INTERACTIVE =
-    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
+    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer select-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
 const SIZE = {
     xs: "gap-0.5 px-1 py-0.5 text-micro",
     sm: "gap-1 px-2.5 py-1 text-caption",

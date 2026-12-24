@@ -31,7 +31,7 @@ describe("Typewriter AT and geometry contract", () => {
         expect(accessible[0].text()).toBe("Atlas words");
         expect(accessible[0].attributes("aria-live")).toBeUndefined();
         expect(wrapper.get(".tw-visual").attributes("aria-hidden")).toBe("true");
-        expect(wrapper.get(".tw-visual").text()).not.toBe("Atlas words");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).not.toBe("Atlas words");
     });
 
     it("reserves every settled rotation phrase outside the accessibility tree", async () => {
@@ -58,7 +58,7 @@ describe("Typewriter AT and geometry contract", () => {
         await nextTick();
 
         expect(wrapper.get(".tw-accessible").text()).toBe("Longer words");
-        expect(wrapper.get(".tw-visual").text()).toBe("L");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("L");
     });
 
     it("seats a delayed start once when reduced motion arrives", async () => {
@@ -84,12 +84,12 @@ describe("Typewriter AT and geometry contract", () => {
             },
         });
 
-        expect(wrapper.get(".tw-visual").text()).toBe("");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("");
         reduced = true;
         listener?.({ matches: true } as MediaQueryListEvent);
         await nextTick();
 
-        expect(wrapper.get(".tw-visual").text()).toBe("Settled");
+        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("Settled");
         expect(wrapper.emitted("start")).toHaveLength(1);
         expect(wrapper.emitted("complete")).toHaveLength(1);
 

@@ -1,44 +1,27 @@
 <template>
-    <span class="tw-root">
-        <!-- Assistive technology gets one complete phrase, never partial glyph frames. -->
-        <span class="sr-only tw-accessible">{{ accessibleText }}</span>
-
-        <!-- These hidden settled candidates alone size the inline grid. Word rotation
-             therefore reserves the largest settled phrase before any typing begins. -->
+    <span class="tw-root" :data-settled="settled ? '' : undefined">
+        <!-- In word rotation these hidden candidates size the inline grid, so it holds the
+             largest settled phrase before any typing begins. -->
         <span
             v-for="(reservedText, index) in reservedTexts"
             :key="`${index}:${reservedText}`"
             class="tw-reserve"
             aria-hidden="true"
+            >{{ reservedText }}</span
         >
-            {{ reservedText }}
-        </span>
 
-        <span class="tw-visual" aria-hidden="true">
-            <span>{{ leadingText }}</span>
-            <span v-if="tailChar !== null" class="tw-tail">
-                {{ tailChar }}
-                <span
-                    v-if="cursorVisible"
-                    class="tw-cursor"
-                    :class="{
-                        'tw-cursor--blink':
-                            cursorBlink && !typewriter.isTyping.value,
-                    }"
-                >
-                    |
-                </span>
-            </span>
-            <span
-                v-else-if="cursorVisible"
-                class="tw-cursor"
-                :class="{
-                    'tw-cursor--blink': cursorBlink && !typewriter.isTyping.value,
-                }"
-            >
-                |
-            </span>
-        </span>
+        <!-- THE PHRASE IS IN THE PAGE ONCE, whole from the start: a screen reader, a find, a
+             copy and a translation all read this one. It is drawn once the typing settles;
+             until then the frame below draws the typed part over it. -->
+        <span :key="accessibleText" class="tw-accessible">{{ accessibleText }}</span>
+
+        <!-- The typed part and the cursor are generated content, so neither is text. -->
+        <span
+            class="tw-visual"
+            aria-hidden="true"
+            :data-typed="displayText"
+            :data-cursor="cursorVisible ? (cursorBlink && !typewriter.isTyping.value ? 'blink' : 'still') : undefined"
+        ></span>
     </span>
 </template>
 
@@ -46,7 +29,6 @@
 import { watch, onMounted, onUnmounted, computed } from "vue";
 import { useTypewriter } from "./composables/useTypewriter";
 import type { TypewriterWord } from "./types";
-import { splitGraphemes } from "./utils/graphemes";
 
 interface Props {
     /** Single text to type. Use this OR `words`, not both. */
@@ -116,18 +98,10 @@ const accessibleText = computed(() =>
 );
 
 const reservedTexts = computed(() =>
-    props.words && props.words.length > 0
-        ? props.words.map((word) => word.text)
-        : [props.text ?? ""],
+    props.words && props.words.length > 0 ? props.words.map((word) => word.text) : [],
 );
 
-const displayTextChars = computed(() => splitGraphemes(displayText.value));
-const leadingText = computed(() => displayTextChars.value.slice(0, -1).join(""));
-const tailChar = computed(() =>
-    displayTextChars.value.length > 0
-        ? displayTextChars.value[displayTextChars.value.length - 1]
-        : null,
-);
+const settled = computed(() => displayText.value === accessibleText.value);
 
 type TypewriterTimer = ReturnType<typeof setTimeout>;
 
@@ -216,13 +190,22 @@ defineExpose({
         vertical-align: baseline;
     }
 
-    .tw-reserve {
+    .tw-reserve,
+    .tw-accessible {
         grid-area: 1 / 1;
         min-width: 0;
-        visibility: hidden;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
+    }
+
+    .tw-reserve {
+        visibility: hidden;
         pointer-events: none;
+    }
+
+    /* Transparent, never clipped or hidden: a reader, a find and a copy still have it. */
+    .tw-root:not([data-settled]) > .tw-accessible {
+        opacity: 0;
     }
 
     .tw-visual {
@@ -230,24 +213,30 @@ defineExpose({
         inset: 0;
         white-space: pre-wrap;
         overflow-wrap: anywhere;
+        pointer-events: none;
     }
 
-    .tw-tail {
-        white-space: nowrap;
+    .tw-visual::before {
+        content: attr(data-typed);
     }
 
-    .tw-cursor {
-        display: inline-block;
+    /* Settled, the phrase draws itself; the frame keeps its line for the cursor's place. */
+    .tw-root[data-settled] > .tw-visual::before {
+        visibility: hidden;
+    }
+
+    .tw-visual[data-cursor]::after {
+        content: "|";
         font-weight: 100;
     }
 
     /* Keyframe typewriter-blink lives in src/styles/animations.css */
-    .tw-cursor--blink {
+    .tw-visual[data-cursor="blink"]::after {
         animation: typewriter-blink 1.06s step-end infinite;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .tw-cursor--blink {
+        .tw-visual[data-cursor="blink"]::after {
             animation: none;
         }
     }

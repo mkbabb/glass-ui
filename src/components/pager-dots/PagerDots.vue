@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
 import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+import { useStepAnnouncer } from "../deck/announcer";
 import { usePagerWorm } from "./worm";
 
 /* PagerDots — the ONE position-dot rail, and the survivor of the fold.
@@ -68,7 +69,8 @@ export interface PagerDotsProps {
      * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
      */
     slideLabel?: (index: number) => string;
-    /** Announce the step in an owned polite region. Default true. */
+    /** Announce the step in an owned polite region. Default true. Inside a Carousel or a
+     *  DeckStage one part announces for all, so the rail is quiet where another speaks. */
     announce?: boolean;
     /** Accessible name for the rail group. */
     ariaLabel?: string;
@@ -409,6 +411,10 @@ function onKeydown(e: KeyboardEvent): void {
 // THE ANNOUNCER, rehomed. The deck's headless core computed this string and
 // nothing rendered it, while the carousel route's one live region sat empty. The
 // rail owns the count, the active index and the accessible name; it owns this.
+const announces = useStepAnnouncer(
+    () => ({ count: count.value, index: activeIndex.value }),
+    () => props.announce,
+);
 const liveMessage = computed(() => {
     const base = `Slide ${activeIndex.value + 1} of ${count.value}`;
     const name = props.slideLabel?.(activeIndex.value);
@@ -529,14 +535,15 @@ const liveMessage = computed(() => {
             /></span>
         </span>
 
-        <!-- The step announcement's owned region. -->
+        <!-- The step announcement's owned region. It stays, empty, while another part
+             speaks, since a region that arrives with its words is not read. -->
         <span
             v-if="announce"
             class="sr-only"
             role="status"
             aria-live="polite"
             aria-atomic="true"
-            >{{ liveMessage }}</span
+            ><template v-if="announces">{{ liveMessage }}</template></span
         >
     </div>
 </template>

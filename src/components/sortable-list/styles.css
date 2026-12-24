@@ -71,6 +71,13 @@
            directions, so the transition is unconditional and the controller only ever
            writes (or clears) a transform. Compositor-only. */
         transition: transform var(--spring-dock-duration) var(--spring-dock);
+    }
+
+    /* Text a person can read they can also select, so only what starts a drag keeps the
+       selection off: the grip, a row with no grip (all of it drags), a lifted row. */
+    .sortable-item :where([data-sortable-handle]),
+    .sortable-item:not(:has([data-sortable-handle])),
+    .sortable-item[data-sortable-lifted] {
         user-select: none;
         -webkit-user-select: none;
     }

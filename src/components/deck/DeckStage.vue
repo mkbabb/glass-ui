@@ -3,6 +3,7 @@ import "./styles/index.css";
 import type { HTMLAttributes } from "vue";
 import { computed, ref } from "vue";
 import { cn } from "../_shared/class-names";
+import { provideStepAnnouncer, useStepAnnouncer } from "./announcer";
 import { provideDeck } from "./slideContext";
 import { useDeckSnap } from "./composables/useDeckSnap";
 import type { DeckCore } from "./composables/useDeck";
@@ -51,6 +52,11 @@ const props = withDefaults(
 const stripEl = ref<HTMLElement | null>(null);
 
 provideDeck(props.deck);
+const announces = useStepAnnouncer(
+    () => ({ count: props.deck.total.value, index: props.deck.index.value }),
+    undefined,
+    provideStepAnnouncer(),
+);
 
 // The travel arm is the snap register's, and only the snap register's.
 if (props.register === "snap") {
@@ -89,7 +95,7 @@ const styles = computed(() => ({
 
         <!-- The step announcement's DOM host. The core computed it and nothing
              rendered it; every consumer re-authored this paragraph. -->
-        <p class="sr-only" aria-live="polite" aria-atomic="true">
+        <p v-if="announces" class="sr-only" aria-live="polite" aria-atomic="true">
             {{ deck.liveMessage.value }}
         </p>
     </div>

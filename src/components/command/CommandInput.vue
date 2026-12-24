@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import { computed, inject, onBeforeUnmount, useAttrs, watch } from "vue";
+import { computed, inject, onBeforeUnmount, useAttrs, useId, watch } from "vue";
 import { Search } from "@lucide/vue";
-import { ComboboxInput as RekaComboboxInput, injectDialogRootContext } from "reka-ui";
+import { ComboboxInput as RekaComboboxInput, injectComboboxRootContext, injectDialogRootContext } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { fixedHostAttrs } from "../_shared/primitive";
 import type {
@@ -23,6 +23,11 @@ const forwardedAttrs = computed(() => ({
     ...fixedHostAttrs(attrs),
     placeholder: props.placeholder,
 }));
+
+/* The field names the list it drives (`aria-controls`) from its first render. reka makes the
+   list's id as the list mounts, after the field has drawn, and tells the field nothing. */
+const comboboxRoot = injectComboboxRootContext(null);
+if (comboboxRoot) comboboxRoot.contentId ||= `command-list-${useId()}`;
 
 /* A palette inside a dialog keeps its query through the dialog's exit. reka writes the
    query as the palette closes (a pick writes the picked value, and every close resets

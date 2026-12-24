@@ -1,5 +1,6 @@
 import { inject, provide, ref, watch, type InjectionKey, type Ref } from "vue";
 import { useDeck, useDeckSnap, type DeckCore } from "../deck";
+import { provideStepAnnouncer } from "../deck/announcer";
 import type { CarouselContext, CarouselEmits, CarouselProps } from "./types";
 
 /* The carousel's provide/inject, over the substrate.
@@ -75,6 +76,7 @@ export function useProvideCarousel(
     };
 
     provide(CAROUSEL, context);
+    provideStepAnnouncer();
     return context;
 }
 

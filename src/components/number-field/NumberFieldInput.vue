@@ -4,7 +4,7 @@ export default { inheritAttrs: false };
 
 <script setup lang="ts">
 import { injectNumberFieldRootContext, NumberFieldInput } from "reka-ui";
-import { computed, inject } from "vue";
+import { computed, inject, useAttrs } from "vue";
 import { cn } from "../_shared/class-names";
 import { isAriaInvalid } from "../_shared/field/control";
 import { numberFieldContextKey } from "./context";
@@ -14,6 +14,13 @@ import { numberFieldContextKey } from "./context";
 // was theatre standing next to a real guard.
 const context = inject(numberFieldContextKey)!;
 const root = injectNumberFieldRootContext();
+/* `aria-label` on the NumberField names its group, and a person tabs to the input, so the
+   input takes the same name. One a `<label for>` can reach (it has an `id`), or that the
+   site names itself, keeps its own. */
+const attrs = useAttrs();
+const name = computed(() =>
+    attrs.id || attrs["aria-label"] || attrs["aria-labelledby"] ? {} : context.name.value,
+);
 const state = computed(() =>
     root.disabled.value
         ? "disabled"
@@ -27,7 +34,7 @@ const state = computed(() =>
 
 <template>
     <NumberFieldInput
-        v-bind="$attrs"
+        v-bind="{ ...name, ...$attrs }"
         data-slot="input"
         data-kind="input"
         :data-size="context.size.value"

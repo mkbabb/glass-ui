@@ -7,6 +7,8 @@ export interface NumberFieldContext {
     /** The one size rung, threaded to the input AND the steppers so the stepper
      *  box and the field height cannot disagree. */
     size: ComputedRef<ControlSize>;
+    /** The name the site gave the field, for an input it did not name. */
+    name: ComputedRef<Pick<AriaAttributes, "aria-label" | "aria-labelledby">>;
 }
 
 export const numberFieldContextKey: InjectionKey<NumberFieldContext> = Symbol(

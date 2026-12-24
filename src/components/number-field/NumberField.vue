@@ -68,7 +68,11 @@ const size = computed(() => props.size);
 // widget that carries the role — the spinbutton. They travel down the context and
 // land on NumberFieldInput, which is also the element a screen reader's forms mode
 // stops on. The root keeps only the forwarded attrs a caller aimed at it.
-provide(numberFieldContextKey, { ariaInvalid, required, size });
+const name = computed(() => ({
+    "aria-label": attrs["aria-label"] as string | undefined,
+    "aria-labelledby": attrs["aria-labelledby"] as string | undefined,
+}));
+provide(numberFieldContextKey, { ariaInvalid, required, size, name });
 
 const forwarded = useForwardProps(delegatedProps);
 const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }));
