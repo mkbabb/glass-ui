@@ -285,6 +285,7 @@ const {
         aim: (to, land) => body.aimScroll(to, land),
         halt: () => body.haltScroll(),
         seat: (to) => body.seatScroll(to),
+        travels: () => body.scrollTravels(),
     },
 });
 /* One selected plate for a navigation run, gliding between `aria-current` seats: the
@@ -676,6 +677,17 @@ watch(visualExpanded, async (isExpanded, was) => {
     handFocus(target);
 });
 
+/* THE OPEN OWNS THE FOLDED FACE'S DROP. On the expand edge the folded face goes inert, and
+   the engine drops the focus it holds (Escape's collapse handed it to the summary) to
+   <body>, in the patch that writes `inert` or soon after, while the dock opens. That drop
+   is the dock's own move, not focus leaving the dock, so it starts no wait. The open moves
+   no focus, so a hover that opens the dock draws no ring and opens no seat's hint. */
+function onRootFocusOut(event: FocusEvent): void {
+    const target = event.target instanceof Node ? event.target : null;
+    if (!event.relatedTarget && visualExpanded.value && summaryEl.value?.contains(target)) return;
+    onFocusOut(event);
+}
+
 /* The CLICK-INTEGRITY guard. Scopes the collapsed-tap / hover-
    approach pass-through to the TAPPED ELEMENT'S IDENTITY (captured at pointerdown)
    so a mid-morph layer swap can never activate a DIFFERENT control under the
@@ -760,7 +772,7 @@ defineExpose({
         @mouseenter="onMouseEnter"
         @mouseleave="onMouseLeave($event)"
         @focusin="onFocusIn"
-        @focusout="onFocusOut"
+        @focusout="onRootFocusOut"
         @mousedown="onRootMousedown"
         @pointerdown.capture="onPointerDownCapture"
         @pointercancel.capture="onPointerCancelCapture"

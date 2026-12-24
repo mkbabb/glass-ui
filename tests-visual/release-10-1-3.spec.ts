@@ -552,9 +552,13 @@ test.describe("10.1.3 · 390 · reduced motion", () => {
 // `touch-action` is `pan-x`, dispatches `pointerdown` and `pointerup` and nothing else:
 // no click, no cancel. Escape then collapses the dock without a click anywhere, and a
 // keyboard focus or a mouse hover must still expand it. RED on the round-1 cure (the
-// touch press held until some later click), GREEN on 10.1.2 and here. The swipe is a
-// CDP touch sequence, so this cell is Chromium's; the next one witnesses WebKit. The dock
-// opens by a tap on its summary: a tap on the persistent seat no longer expands it (O-194).
+// touch press held until some later click), GREEN on 10.1.2 and here. From 11.1.2 a run
+// whose seats all show takes `touch-action: pan-x pan-y` (run.css), so a vertical swipe
+// across it is a pan and ends in a `pointercancel`. This scene's five seats fit at 390,
+// so the cell adds four (`?seats=4`): a long run keeps `pan-x` and refuses the swipe.
+// The swipe is a CDP touch sequence, so this cell is Chromium's; the next one witnesses
+// WebKit. The dock opens by a tap on its summary: a tap on the persistent seat no longer
+// expands it (O-194).
 for (const after of ["focus", "hover"] as const) {
     test.describe(`10.1.3 · 390 · touch · run swipe, Escape, then ${after}`, () => {
         test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
@@ -563,12 +567,16 @@ for (const after of ["focus", "hover"] as const) {
             browserName,
         }) => {
             test.skip(browserName !== "chromium", "a CDP touch swipe");
-            await open(page, "right");
+            await open(page, "right", "anchored", "&seats=4");
             const dock = page.locator(".glass-dock");
             const { x, y } = mid(await rect(page, '[data-witness="summary"]'));
             await page.touchscreen.tap(x, y);
             await page.waitForTimeout(1300);
             await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
+            expect(
+                await dock.locator(".dock-run.is-active").evaluate((el) => getComputedStyle(el).touchAction),
+                "the long run refuses a vertical pan",
+            ).toBe("pan-x");
             await listen(page);
             const cdp = await page.context().newCDPSession(page);
             const q = mid(await rect(page, '[data-witness="Equation"]'));
@@ -619,6 +627,61 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
         await page.locator(EDIT).focus();
         await page.waitForTimeout(1000);
         await expect(page.locator(".glass-dock")).toHaveClass(/expanded/);
+    });
+});
+
+// The hover after Escape, in any engine, with no swipe before it. Escape folds the dock
+// and hands focus to its folded face, where the reader sees it. The hover then opens the
+// dock and the folded face goes inert, so the engine drops that focus to <body>. The drop
+// is the dock's own move, not focus leaving the dock: on this touch screen, which has no
+// hover to hold it, the dock is still open a second later. The open moves no focus, so in
+// no frame does a seat show a ring or open its hint. RED on 11.4.0 in Chromium and WebKit
+// (the dock folded 0.4 s after the hover); RED once the open handed focus to a seat,
+// which drew its ring and opened its hint beside a pointer resting on another seat.
+test.describe("10.1.3 · 390 · touch · Escape, then hover", () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    test("D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus", async ({
+        page,
+    }) => {
+        await open(page, "right", "anchored", "&tips=1");
+        const dock = page.locator(".glass-dock");
+        const s = mid(await rect(page, SUMMARY));
+        await page.touchscreen.tap(s.x, s.y);
+        await page.waitForTimeout(1300);
+        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
+        await page.locator('[data-witness="Equation"]').focus();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(1300);
+        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
+        await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
+        await page.mouse.move(4, 700);
+        const h = mid(await rect(page, SUMMARY));
+        // Every seat that showed a ring or a hint, in any frame for a second after the hover.
+        // The folded face's own ring, Escape's, is no seat's.
+        const shown = page.evaluate(
+            () =>
+                new Promise<string[]>((resolve) => {
+                    const seen = new Set<string>();
+                    const t0 = performance.now();
+                    const tick = () =>
+                        requestAnimationFrame(() => {
+                            const ring = document.querySelector(".glass-dock :focus-visible:not(.dock-layer--summary)");
+                            if (ring) seen.add(`ring ${ring.getAttribute("data-witness") ?? ring.tagName}`);
+                            for (const tip of document.querySelectorAll("[data-tip]"))
+                                if (tip.getClientRects().length > 0) seen.add(`hint ${tip.getAttribute("data-tip")}`);
+                            if (performance.now() - t0 < 1000) tick();
+                            else resolve([...seen]);
+                        });
+                    tick();
+                }),
+        );
+        await page.mouse.move(h.x, h.y, { steps: 3 });
+        expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+        expect(
+            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+            "the open moved no focus into the run",
+        ).toBe(false);
     });
 });
 

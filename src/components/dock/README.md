@@ -186,8 +186,8 @@ or a bare plate, applies the `glass-plate` utility with
 The dock's level is 1 in light and 0.7 in dark, and it falls to 0 under reduced
 transparency and the site's opaque switch and to 0.3 under more contrast, so the plate
 follows the dock in each. At level 0 the dock's plate is solid and samples no backdrop.
-`data-glass="opaque"` on `<html>` turns every dock solid with the page's other glass; set or
-cleared while the page is shown, it eases.
+The switch turns every dock solid with the page's other glass, and set or cleared while
+the page is shown it eases.
 
 A selected seat's fill is a step of the dock's ink: 10 % in light, and in dark a hovered
 seat's fill, 5 %, the strongest step at which every selected name reads 4.5:1 or more,

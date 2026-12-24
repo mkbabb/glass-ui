@@ -591,10 +591,14 @@ for (const [from, to] of [
 // scrolled run where it is. Scene `scroll`: an always-open dock whose run scrolls, scrolled
 // to an interior rest, then one seat's text changes (a MutationObserver capture) and one
 // seat widens (a ResizeObserver capture). The text change leaves the offset; the resize
-// moves it only by the engine's own re-snap, never to the leading edge. RED on the
-// round-1 cure in WebKit (312 -> 24 at 390, 312 -> 0 at 1440); GREEN on 10.1.1.
+// moves it only forward, never to the leading edge. RED on the round-1 cure in WebKit
+// (312 -> 24 at 390, 312 -> 0 at 1440); GREEN on 10.1.1. At 393 the port is 377 px wide,
+// so each seat's snap position falls on a half pixel, which WebKit's whole-pixel offset
+// cannot meet exactly. RED on 11.4.0 in WebKit 2287, which re-snapped the run by place,
+// a seat back (317 -> 309 at 390, 316 -> 308 at 393); GREEN once the run holds its seat.
 for (const [width, n] of [
     [390, 20],
+    [393, 20],
     [1440, 60],
 ] as const) {
     test(`O-101 · a capture keeps a scrolled run's scroll position (${width})`, async ({ page }) => {
@@ -620,5 +624,352 @@ for (const [width, n] of [
         await frames2();
         await page.waitForTimeout(200);
         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+    });
+}
+
+// The same resize under a run that rests on its current seat, and under one that rests at
+// its end. The current seat stays centred, and the end stays the end. RED on 11.4.0 in
+// WebKit 2287, which re-snaps by place and not by seat: the current seat's run came to
+// rest a seat back (seat 10 -> 9 at 390), and the end's run off its end (1456 -> 1464 at
+// 1440); GREEN in Chromium and WebKit 2370. Then the last seat widens under the run at its
+// end, where the last seats share the end's snap position: the run stays at the new end,
+// its last seat whole. RED on 11.4.0 in Chromium and WebKit, which kept the first seat
+// of that group and left the run short of the end (586 -> 605 against 626 at 390). Each
+// frame after the resize shows the run where it rests: a hold that waited for the
+// engine's scroll would come a frame late, and that frame would show the engine's re-snap.
+async function scrollScene(page: Page, width: number, n: number, query = ""): Promise<void> {
+    await page.setViewportSize(viewport(width));
+    await page.goto(`/tests-visual/release-10-1-2/harness.html?scene=scroll&n=${n}${query}`);
+    await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
+    await page.locator('[data-witness="seat-0"]').waitFor();
+    await page.waitForTimeout(900);
+}
+
+/** The run's offset, its end, the seat nearest its centre and where that seat's start edge paints. */
+const restOf = (page: Page) =>
+    run(page).evaluate((el) => {
+        const port = el.getBoundingClientRect();
+        const centre = port.left + port.width / 2;
+        const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
+        const gaps = seats.map((s) => {
+            const r = s.getBoundingClientRect();
+            return r.width > 0 ? Math.abs((r.left + r.right) / 2 - centre) : Infinity;
+        });
+        const centred = gaps.indexOf(Math.min(...gaps));
+        const r = seats[centred].getBoundingClientRect();
+        return { offset: el.scrollLeft, max: el.scrollWidth - el.clientWidth, centred, x: r.left };
+    });
+
+/** Widen (or narrow again) or hide a seat of the scene, then read the run's offset, or where
+ *  the start edge of `seat` paints, in each of the next `count` frames, after the frame's paint.
+ *  The dock eases a change of its seats: the offset and the seats glide together, so what
+ *  holds still in every frame is the seat the run rests on, not the offset. */
+const framesAfter = (page: Page, act: { grow: number } | { hide: number }, count = 12, seat = -1) =>
+    page.evaluate(
+        ({ act, count, seat }) =>
+            new Promise<number[]>((resolve) => {
+                const el = document.querySelector<HTMLElement>(".dock-run")!;
+                if ("grow" in act) (window as unknown as { __grow: (i: number) => void }).__grow(act.grow);
+                else document.querySelector<HTMLElement>(`[data-witness="seat-${act.hide}"]`)!.style.display = "none";
+                const out: number[] = [];
+                const tick = () =>
+                    requestAnimationFrame(() =>
+                        setTimeout(() => {
+                            const r = el.querySelector(`[data-witness="seat-${seat}"]`)?.getBoundingClientRect();
+                            out.push(r ? r.left : el.scrollLeft);
+                            if (out.length < count) tick();
+                            else resolve(out);
+                        }, 0),
+                    );
+                tick();
+            }),
+        { act, count, seat },
+    );
+
+const awayFrom = (frames: number[], at: number, to = at, slack = 0.5) => frames.filter((f) => f < Math.min(at, to) - slack || f > Math.max(at, to) + slack);
+/** Where the start edge of a seat paints. */
+const paintedAt = (page: Page, i: number) =>
+    page.locator(`[data-witness="seat-${i}"]`).evaluate((s) => s.getBoundingClientRect().left);
+
+for (const [width, n, current] of [
+    [390, 20, 10],
+    [1440, 60, 21],
+] as const) {
+    for (const [rest, grow] of [
+        ["its current seat", 2],
+        ["its end", 2],
+        ["its end as its last seat widens", n - 1],
+    ] as const) {
+        test(`O-101 · a resize keeps a run resting on ${rest} (${width})`, async ({ page }) => {
+            await scrollScene(page, width, n, rest === "its current seat" ? `&current=${current}` : "");
+            if (rest !== "its current seat") {
+                await run(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+                await page.waitForTimeout(400);
+            }
+            const before = await restOf(page);
+            if (rest === "its current seat") expect(before.centred, "the run rests on its current seat").toBe(current);
+            else expect(before.offset, "the run rests at its end").toBe(before.max);
+            const held = rest === "its current seat";
+            const seat = held ? current : n - 1;
+            const from = await paintedAt(page, seat);
+            const frames = await framesAfter(page, { grow }, 12, seat);
+            await page.waitForTimeout(200);
+            const after = await restOf(page);
+            if (held) expect(after.centred, "after a seat resized").toBe(current);
+            else expect(after.offset, "after a seat resized").toBe(after.max);
+            // At its end a run whose range shortens by 2 px (its window gives way to the plain run)
+            // cannot show the offset it had, so its first frame stands 2 px off.
+            expect(awayFrom(frames, from, held ? from : await paintedAt(page, seat), held ? 0.5 : 2.5), "frames that showed the seat elsewhere").toEqual([]);
+        });
+    }
+}
+
+// Two resizes a beat apart under an interior rest with no current seat: seat 2 widens,
+// which lifts seat 3 off the run's start, and three frames later narrows again, which
+// puts it back. The hold's own scroll after the first leaves the run on the seat it rests
+// on, so the second is held too. A hold that read its own scroll as travel forgot the
+// seat, and WebKit 2287 then moved the run a seat on, by place.
+test("O-101 · a run keeps its seat through two resizes a beat apart (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const before = await restOf(page);
+    await framesAfter(page, { grow: 2 }, 3);
+    const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.centred, "after the second resize").toBe(before.centred);
+    expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+});
+
+// The page hides the seat the run rests on. The run can no longer rest there and keeps its
+// offset, as each engine does, rather than reading the hidden seat's empty box (which put
+// the run at its start). GREEN on 11.4.0.
+test("O-101 · a run keeps its offset when the seat it rests on is hidden (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const before = await restOf(page);
+    expect(before.offset, "the run rests inside its range").toBeGreaterThan(0);
+    const frames = await framesAfter(page, { hide: before.centred });
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.offset, "after the seat was hidden").toBe(before.offset);
+    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+});
+
+// The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
+// seat it rests on, two, or a press on the first seat past the port. An engine that keeps the
+// offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
+// once the glide has landed. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
+// only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
+// key, 413 -> 405 after two, 173 -> 165 after the press).
+for (const how of ["one key", "two keys", "a press"] as const) {
+    test(`O-101 · a resize keeps a run resting where ${how} glided it (390)`, async ({ page }) => {
+        await scrollScene(page, 390, 20);
+        let to: number;
+        if (how === "a press") {
+            const cut = await run(page).evaluate((el) => {
+                const port = el.getBoundingClientRect();
+                const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
+                const i = seats.findIndex((s) => s.getBoundingClientRect().right > port.right + 1);
+                // The run shows whole seats, so no pointer reaches the next one: its click does.
+                (seats[i] as HTMLElement).click();
+                return { i };
+            });
+            to = cut.i;
+        } else {
+            await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+            await page.waitForTimeout(500);
+            const from = (await restOf(page)).centred;
+            await page.locator(`[data-witness="seat-${from}"]`).focus();
+            await page.waitForTimeout(600);
+            await page.keyboard.press("ArrowRight");
+            if (how === "two keys") {
+                await page.waitForTimeout(80);
+                await page.keyboard.press("ArrowRight");
+            }
+            to = from + (how === "two keys" ? 2 : 1);
+        }
+        await page.waitForTimeout(1500);
+        const before = await restOf(page);
+        expect(before.centred, `${how} glided the run to seat ${to}`).toBe(to);
+        const frames = await framesAfter(page, { grow: 2 }, 12, to);
+        await page.waitForTimeout(200);
+        const after = await restOf(page);
+        expect(after.centred, "after a seat resized").toBe(to);
+        expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+    });
+}
+
+// The run is let go with no glide and no scroll after it, then seat 2 widens. A press on a
+// seat the port shows begins just after the run's last scroll and is held past the beat in
+// which the rest is read; its lift moves nothing. Or a wheel stops a key's glide in its
+// tail and its travel ends on a seat, so the settle finds the run there. The rest is read
+// once the run is free. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest only
+// after a scroll or a glide's landing: the run moved a seat back in one frame (365 -> 357
+// after the press at 390, 364 -> 356 at 393, 413 -> 405 after the wheel).
+for (const width of [390, 393]) {
+    test(`O-101 · a resize keeps a run resting where a held press let it go (${width})`, async ({ page }) => {
+        await scrollScene(page, width, 20);
+        await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+        await page.waitForTimeout(500);
+        const from = (await restOf(page)).centred;
+        const seat = (await page.locator(`[data-witness="seat-${from}"]`).boundingBox())!;
+        await page.mouse.move(seat.x + seat.width / 2, seat.y + seat.height / 2);
+        await run(page).evaluate((el) => el.scrollBy({ left: 48, behavior: "instant" }));
+        await page.mouse.down();
+        await page.waitForTimeout(400);
+        await page.mouse.up();
+        await page.waitForTimeout(600);
+        const before = await restOf(page);
+        expect(before.centred, "the run rests a seat on").toBe(from + 1);
+        const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
+        await page.waitForTimeout(200);
+        const after = await restOf(page);
+        expect(after.centred, "after a seat resized").toBe(before.centred);
+        expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+    });
+}
+
+test("O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(500);
+    const from = (await restOf(page)).centred;
+    const at = await run(page).evaluate((el, from) => {
+        const port = el.getBoundingClientRect();
+        const rest = (i: number) => {
+            const r = el.querySelector(`[data-witness="seat-${i}"]`)!.getBoundingClientRect();
+            return el.scrollLeft + (r.left + r.right) / 2 - (port.left + port.width / 2);
+        };
+        return { one: rest(from + 1), two: rest(from + 2), x: port.left + 20, y: (port.top + port.bottom) / 2 };
+    }, from);
+    await page.mouse.move(at.x, at.y);
+    await page.locator(`[data-witness="seat-${from}"]`).focus();
+    await page.waitForTimeout(600);
+    await page.keyboard.press("ArrowRight");
+    // The glide's tail: the offset is at its target and the glide still holds the snap. Under
+    // Reduce Motion the glide is 150 ms and can land in the frame that reaches the target.
+    const held = await page.waitForFunction(
+        (one) => {
+            const el = document.querySelector<HTMLElement>(".dock-run")!;
+            if (Math.abs(el.scrollLeft - one) >= 1) return null;
+            return el.style.scrollSnapType === "none" ? "the glide" : "nothing";
+        },
+        at.one,
+        { polling: "raf" },
+    );
+    const reduced = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!reduced) expect(await held.jsonValue(), "what held the run as the wheel came").toBe("the glide");
+    await page.mouse.wheel(Math.round(at.two - at.one), 0);
+    await page.waitForTimeout(1200);
+    const before = await restOf(page);
+    // A wheel that reached a landed run is taken by the engine's own snap, and the run still
+    // rests on a seat.
+    expect(before.centred, "the wheel took the run on").toBeGreaterThan(from + 1);
+    const frames = await framesAfter(page, { grow: 2 }, 12, before.centred);
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.centred, "after a seat resized").toBe(before.centred);
+    expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+});
+
+// A phone turns upright under a run whose current seat shares the run's start or its end with
+// the seats before or after it: too near that end to be centred at 844, it can be at 390, and
+// comes to the centre. RED on a hold that kept the first seat of the shared start, or the last
+// of the shared end; GREEN on 11.4.0. The same where the mark moved from seat 3 to seat 5,
+// which moves nothing at 844, so no travel says the rest changed: RED on a hold that read the
+// rest only after travel, GREEN on 11.4.0.
+/** The run's offset, its end, and how far the seat's centre is from the port's. */
+const offCentre = (page: Page, i: number) =>
+    run(page).evaluate((el, i) => {
+        const port = el.getBoundingClientRect();
+        const r = el.querySelector(`[data-witness="seat-${i}"]`)!.getBoundingClientRect();
+        return {
+            offset: el.scrollLeft,
+            max: el.scrollWidth - el.clientWidth,
+            off: (r.left + r.right) / 2 - (port.left + port.width / 2),
+            whole: r.left >= port.left - 0.5 && r.right <= port.right + 0.5,
+        };
+    }, i);
+
+for (const [where, opens, current] of [
+    ["the run's start", 5, 5],
+    ["the run's end", 34, 34],
+    ["the run's start, once the mark moves to it", 3, 5],
+] as const) {
+    test(`O-101 · a rotation centres a current seat that shares ${where} (844 to 390)`, async ({ page }) => {
+        await scrollScene(page, 844, 40, `&current=${opens}`);
+        if (opens !== current) {
+            await page.evaluate((i) => (window as unknown as { __current: (i: number) => void }).__current(i), current);
+            await page.waitForTimeout(600);
+        }
+        const before = await offCentre(page, current);
+        expect(before.offset, `the run rests at ${where}`).toBe(current === 34 ? before.max : 0);
+        expect(Math.abs(before.off), "the seat cannot be centred there").toBeGreaterThan(5);
+        await page.setViewportSize(viewport(390));
+        await page.waitForTimeout(600);
+        const after = await offCentre(page, current);
+        expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+    });
+}
+
+// The reader's key takes the run from its middle to its start, where the current seat shares
+// the start too. The run rests where the reader left it, and a rotation keeps it there, with
+// the focused seat in view. RED on a hold that takes the current seat of a shared start
+// whoever moved the run; GREEN on 11.4.0.
+test("O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390)", async ({ page }) => {
+    await scrollScene(page, 844, 40, "&current=5");
+    await page.locator('[data-witness="seat-20"]').focus();
+    await page.waitForTimeout(900);
+    expect((await offCentre(page, 20)).offset, "the focus took the run off its start").toBeGreaterThan(0);
+    await page.keyboard.press("Home");
+    await page.waitForTimeout(1200);
+    expect((await offCentre(page, 0)).offset, "the key took the run to its start").toBe(0);
+    await page.setViewportSize(viewport(390));
+    await page.waitForTimeout(600);
+    const after = await offCentre(page, 0);
+    expect(after.offset, "after the rotation").toBe(0);
+    expect(after.whole, "the focused seat is in view").toBe(true);
+});
+
+// A phone turns upright under a run whose focused seat shares the run's start or its end with
+// other seats, where the run is not on its current seat or has none. The focused seat comes to
+// the centre with its ring, whether the reader's keys took the run there or the focus moved
+// nothing. RED on a hold that asked only for the current seat and then kept the first seat of
+// the shared start or the last of the shared end, which cut the focused seat. At the start that
+// red is not steady: the engine's own re-snap can bring the seat back first, in some Chromium
+// runs and in Playwright WebKit 2370. GREEN on 11.4.0, except the start in Playwright WebKit
+// 2287, whose re-snap cuts the seat there.
+for (const [how, query, from, key, focused] of [
+    ["keys took to the run's end", "", 28, "ArrowRight", 33],
+    ["keys took to the run's end, away from its current seat", "&current=20", 28, "ArrowRight", 33],
+    ["a focus reached with no travel at the run's end", "", 33, null, 33],
+    ["keys took back to the run's start", "", 12, "ArrowLeft", 6],
+    ["keys took back to the run's start, away from its current seat", "&current=20", 12, "ArrowLeft", 6],
+] as const) {
+    test(`O-101 · a rotation centres a focused seat ${how} (844 to 390)`, async ({ page }) => {
+        await scrollScene(page, 844, 40, query);
+        if (key === null) {
+            await run(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+            await page.waitForTimeout(500);
+        }
+        await page.locator(`[data-witness="seat-${from}"]`).focus();
+        await page.waitForTimeout(800);
+        for (let i = from; key !== null && i !== focused; i += key === "ArrowRight" ? 1 : -1) {
+            await page.keyboard.press(key);
+            await page.waitForTimeout(350);
+        }
+        await page.waitForTimeout(900);
+        expect(await active(page), "the focused seat").toBe(`seat-${focused}`);
+        const before = await offCentre(page, focused);
+        expect(before.offset, "the run rests at that end").toBe(focused === 33 ? before.max : 0);
+        expect(Math.abs(before.off), "the seat cannot be centred there").toBeGreaterThan(5);
+        await page.setViewportSize(viewport(390));
+        await page.waitForTimeout(600);
+        const after = await offCentre(page, focused);
+        expect(Math.abs(after.off), "the focused seat's distance from the centre").toBeLessThanOrEqual(1);
+        expect(after.whole, "the focused seat is in view").toBe(true);
     });
 }

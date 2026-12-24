@@ -80,9 +80,10 @@ const { sheet: narrow, layer: outsideLayer } = useOverlayOutside(
  * list keeps the sheet's firm plate: it stands over whatever ground the page has at its
  * field, and its rows read 4.5:1 over any of it, where the floating plate's do not. Under
  * reduced transparency, or the site's opaque switch, that plate is solid with no backdrop.
- * The count is read as the list opens and held, as the width is, so the list leaves in the
- * form it opened in. A list whose options are not counted yet (one open from its first
- * render) takes the sheet. The count
+ * The count is read as the list opens and held until it opens again. The width is followed
+ * while the list is open and held through its exit (`useSheetWidth`), so a list leaves in
+ * the form and on the plate it wore as it closed. A list whose options are not counted yet
+ * (one open from its first render) takes the sheet. The count
  * is reka-ui's `optionsSet` on the Select root context, which is internal to reka-ui (2.10):
  * a release that renames it throws here as the list opens. */
 const SHORT_LIST = 7;

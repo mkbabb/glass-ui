@@ -34,11 +34,16 @@
 // centre.
 //
 // THE CURRENT SEAT HOLDS THE CENTRE while the run's geometry changes under it: a resize or
-// a rotation, the run starting to scroll, seats added or taken away, the open seat's
-// length easing. Each is read where the measure writes the run's reading
-// (dockMorphMeasure.ts) or where the current seat's box changes, and the offset is written
-// at once, before the frame paints: the seat stays where the eye is, and nothing travels.
-// A run the reader has swiped or wheeled away from its current seat keeps its offset.
+// a rotation, the run starting to scroll, seats added or taken away, a seat's length
+// changing or easing. Each is read where the carrier writes the run's reading
+// (useDockBody.ts) or where the run's or a seat's box changes, and the offset is written at
+// once, before the frame paints: the seat stays where the eye is, and nothing travels. A run
+// resting on another seat, or with no current seat, holds the seat it rests on the same way,
+// and a run at its far end holds that end. An engine re-snaps a `mandatory` port after a
+// layout change, and not every engine keeps the seat: one keeps the rest's place among the
+// run's distinct snap positions, and the first seats, which cannot be centred, share one, so
+// a seat near the start that changed length moved the whole run by a seat in one frame.
+// Where that re-snap reaches the run before the hold, the hold answers it there.
 
 import { onMounted, onUnmounted, ref, watch, type ComputedRef, type Ref } from "vue";
 
@@ -61,13 +66,15 @@ export interface UseDockRunOptions {
     /**
      * The run's offset has one writer, the dock's carrier, and the run
      * says only where it goes and when it holds. `aim` carries the offset to `to` and calls
-     * `land`; `halt` stops it where it paints; `seat` puts it at `to` with no travel. With
-     * no carrier (the composable alone), the offset is written at its destination.
+     * `land`; `halt` stops it where it paints; `seat` puts it at `to` with no travel;
+     * `travels` says it carries the offset now, a change of the seats' included. With no
+     * carrier (the composable alone), the offset is written at its destination.
      */
     carry?: {
         aim: (to: number, land: () => void) => void;
         halt: () => void;
         seat: (to: number) => void;
+        travels: () => boolean;
     };
 }
 
@@ -96,13 +103,14 @@ export interface UseDockRunReturn {
     controls: Readonly<Ref<number>>;
     /**
      * Where the run's scroll offset rests after a content change, read on the
-     * new layout from the offset `from`: the open seat's anchor when that seat is not
-     * fully in view, else `from` clamped to the run's range. Null when the run does not
+     * new layout from the offset `from`: the snap position of the seat it rests on, or of its
+     * current seat, else `from` clamped to the run's range. Null when the run does not
      * scroll on its axis.
      */
     restingScroll: (from: number) => number | null;
-    /** Stops a reach's glide (the carrier owns the offset while it travels). */
-    halt: () => void;
+    /** Stops a reach's glide (the carrier owns the offset while it travels) and returns the
+     *  offset the run last showed, which a re-snap in this frame's layout is not. */
+    halt: () => number;
 }
 
 /**
@@ -310,7 +318,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const rtl = !v && getComputedStyle(run).direction === "rtl";
         const [lo, hi] = rtl ? [-max, 0] : [0, max];
         const now = scrollPos(run);
-        let to = now + offset / (k > 0 ? k : 1);
+        // Less the translate the carrier holds the seat by mid-travel: the snap position is the
+        // seat's place in the layout, not where it paints on the way there.
+        const held = seatHolding(run, seat)?.style.getPropertyValue("translate").split(" ") ?? [];
+        let to = now + offset / (k > 0 ? k : 1) - (Number.parseFloat(held[v ? 1 : 0] ?? "") || 0);
         // An even whole-seat window rests its seats at their starts (run.css), a
         // pitch apart from the run's start, so the current seat rests in the nearer middle slot.
         if (run.dataset.runWindow === "even" && seat.parentElement === run) {
@@ -366,8 +377,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /** Where the offset rests after the seats change under an open run (the carrier's sync):
-     *  the current seat centred, as 11.2.2's centring has it, unless the reader
-     *  scrolled the run away from it; else `from`, clamped to the range. */
+     *  the seat it rests on, or else its current seat unless the reader scrolled the run
+     *  away from it; else `from`, clamped to the range. */
     function restingScroll(from: number): number | null {
         const run = runEl.value;
         if (!run) return null;
@@ -375,8 +386,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (max <= 0.5) return null;
         const rtl = !vertical() && getComputedStyle(run).direction === "rtl";
         const clamped = rtl ? Math.min(Math.max(from, -max), 0) : Math.min(Math.max(from, 0), max);
-        const seat = currentSeatOf(run);
-        return seat && !strayed ? centreFor(run, seat) : clamped;
+        const seat = restingSeat() ?? homeSeatOf(run);
+        return seat ? centreFor(run, seat) : clamped;
     }
 
     function announce(seat: HTMLElement): void {
@@ -487,15 +498,23 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      */
     let settling = false;
     let settleTimer = 0;
+    /** A hand, a settle, a glide or the carrier owns the run's travel: it is not at rest. */
+    const owned = (): boolean => holding() || settling || glideSeat !== null || !!carry?.travels();
+
     const SNAP_TARGETS =
         ":scope > *, :scope > .dock-layer-group .dock-face.is-active > .dock-face-content > *";
+
+    /** A seat the run can rest on: laid out, with a snap position. */
+    function restsOn(el: HTMLElement): boolean {
+        return el.getClientRects().length > 0 && getComputedStyle(el).scrollSnapAlign !== "none";
+    }
 
     function nearestSeat(run: HTMLElement): HTMLElement | null {
         const pos = scrollPos(run);
         let best: HTMLElement | null = null;
         let gap = Infinity;
         for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
-            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
+            if (!restsOn(el)) continue;
             const d = Math.abs(centreFor(run, el) - pos);
             if (d < gap) {
                 gap = d;
@@ -520,6 +539,66 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         settleTimer = window.setTimeout(settle, 120);
     }
 
+    /**
+     * THE SEAT THE RUN RESTS ON, read for the hold once its travel has been still for a
+     * beat, with its snap position. Several seats share the position at each end of the
+     * run, and a narrower port can centre one that a wider port could not. So of the seats
+     * that share it, the run rests on the current seat, unless the reader moved the run
+     * away; or else on the seat that holds focus, which keeps its ring in view; or else on
+     * the first of them at the run's start and the last at its far end, the seat that end
+     * keeps whole. An engine can keep the offset in whole pixels, so the run rests on a
+     * seat whose snap position lies within a pixel of it. A scroll that leaves the run
+     * there (the hold's own write, an engine that kept the seat) changes nothing. One that
+     * moves the run while the seat stays is travel, and the seat is read again once the run
+     * is still; the carrier's own travel to the seat's new rest is not. One that moves the
+     * run because the seat moved under it is the engine's re-snap after a layout change,
+     * which can reach the run before the hold does.
+     *
+     * A focus can move between seats that share a position, and nothing travels: the seat
+     * is read again after each focus and each press in the run too.
+     *
+     * The read waits while the run is owned, so it comes within a beat of a glide landing,
+     * a press lifting or a settle ending. Each can end with no scroll: a press held through
+     * the beat, a settle that finds the run on a seat, or a glide whose last frames an
+     * engine that keeps the offset in whole pixels does not scroll for.
+     */
+    let resting: HTMLElement | null = null;
+    let restAt = 0;
+    let restTimer = 0;
+
+    function readRest(): void {
+        const run = runEl.value;
+        if (!run || !open || !isPort(run)) return;
+        if (owned()) {
+            readRestSoon();
+            return;
+        }
+        const pos = scrollPos(run);
+        const max = scrollMax(run);
+        const rests = (seat: HTMLElement | null): seat is HTMLElement =>
+            seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
+        let seat = homeSeatOf(run);
+        if (!rests(seat)) seat = focusedSeatOf(run);
+        if (!rests(seat)) seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
+        if (!rests(seat)) return;
+        resting = seat;
+        restAt = centreFor(run, seat);
+    }
+
+    function readRestSoon(): void {
+        window.clearTimeout(restTimer);
+        restTimer = window.setTimeout(readRest, 120);
+    }
+
+    /** The run travelled: its rest is read again once it is still. */
+    function restSoon(): void {
+        resting = null;
+        readRestSoon();
+    }
+
+    /** The seat the run rests on, while the run can still rest on it. */
+    const restingSeat = (): HTMLElement | null => (resting && restsOn(resting) ? resting : null);
+
     function onScroll(): void {
         const run = runEl.value;
         if (run && focusSeat && performance.now() - focusAt < 100 && engineScroll(run)) {
@@ -529,7 +608,15 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             return;
         }
         // Every other scroll (the carrier's travel, a hand's, a wheel's) is where the run stands.
+        const shown = seenPos;
         if (run) seenPos = scrollPos(run);
+        const seat = restingSeat();
+        const at = run && seat ? centreFor(run, seat) : NaN;
+        if (run && Math.abs(at - scrollPos(run)) < 1) restAt = at;
+        else if (glideSeat || !carry?.travels()) {
+            if (Math.abs(at - restAt) >= 0.5 && hold()) seenPos = shown;
+            else restSoon();
+        }
         if (settling && !holding()) settleSoon();
     }
 
@@ -582,6 +669,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return null;
     }
 
+    /** The current seat, unless the reader moved the run away from it. */
+    const homeSeatOf = (run: HTMLElement): HTMLElement | null => (strayed ? null : currentSeatOf(run));
+
     /** The seat the tree declares current, read with no box (the tab stop's predicate). */
     const declaredSeatOf = (run: HTMLElement) => seatsOf(run)[openIndexOf(seatsOf(run))] ?? null;
 
@@ -593,11 +683,20 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /** The run's first seat it rests on, in document order. */
     function firstSeatOf(run: HTMLElement): HTMLElement | null {
-        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) {
-            if (el.getClientRects().length === 0 || getComputedStyle(el).scrollSnapAlign === "none") continue;
-            return el;
-        }
+        for (const el of run.querySelectorAll<HTMLElement>(SNAP_TARGETS)) if (restsOn(el)) return el;
         return null;
+    }
+
+    /** The run's last seat it rests on, in document order. */
+    function lastSeatOf(run: HTMLElement): HTMLElement | null {
+        return [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)].filter(restsOn).at(-1) ?? null;
+    }
+
+    /** The seat the run rests on that holds focus, or null. */
+    function focusedSeatOf(run: HTMLElement): HTMLElement | null {
+        const focused = deepActive();
+        const seats = [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)];
+        return seats.find((seat) => seat.contains(focused) && restsOn(seat)) ?? null;
     }
 
     /**
@@ -614,6 +713,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const seat = currentSeatOf(run);
         declared = declaredSeatOf(run);
         strayed = false;
+        // The run sets out for its new current seat, whose rest is read anew even where no
+        // travel follows: the seat can share the snap position the run is already at.
+        if (seat || opening) restSoon();
         if (!isPort(run)) return;
         let target = seat;
         if (!target && opening) {
@@ -638,19 +740,23 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     }
 
     /**
-     * THE HOLD. The run's geometry changed under a resting run: the current seat comes back
-     * to the centre at once. Not while a glide, a finger or a settle owns the run, not for a
-     * run the reader moved away from its current seat, and not for a run with no current
-     * seat, whose offset the platform keeps.
+     * THE HOLD. The run's geometry changed under a resting run: the seat it rests on comes
+     * back to the centre at once, or the far end it rests at stays its end. Until the run
+     * has rested since it last travelled, that is its current seat, unless the reader moved
+     * the run away from it. Not while a hand, a settle, a glide or the carrier owns the run,
+     * which goes to that seat's new rest itself. True when it held.
      */
-    function hold(): void {
+    function hold(): boolean {
         const run = runEl.value;
-        if (!run || !open || holding() || settling || glideSeat || strayed) return;
-        if (!isPort(run)) return;
-        const seat = currentSeatOf(run);
-        if (!seat) return;
+        if (!run || !open || owned() || !isPort(run)) return false;
+        const seat = restingSeat() ?? homeSeatOf(run);
+        if (!seat) return false;
         const to = centreFor(run, seat);
-        if (Math.abs(to - scrollPos(run)) >= 0.5) seatAt(run, to);
+        if (seat === resting) restAt = to;
+        // The offset the reader last saw stays the one the carrier starts from, where the seats
+        // that moved are its to carry in this frame too.
+        if (Math.abs(to - scrollPos(run)) >= 0.5) (carry?.seat ?? ((at: number) => writeScroll(run, at)))(to);
+        return true;
     }
 
     /**
@@ -689,6 +795,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             const held = glideSeat !== null || settling;
             settling = false;
             window.clearTimeout(settleTimer);
+            window.clearTimeout(restTimer);
+            resting = null;
             stopGlide(!held);
             return;
         }
@@ -947,6 +1055,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function onActivate(event: Event): void {
         const run = runEl.value;
         if (!run) return;
+        readRestSoon();
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
         const seat = seatHolding(run, event.target as Node);
         if (!seat) return;
@@ -1017,21 +1126,24 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     let firstFrame = 0;
     let sizes: ResizeObserver | null = null;
     let sized = false;
-    /** The seat `sizes` observes besides the run: the current seat, whose length eases. */
-    let watched: HTMLElement | null = null;
+    /** What `sizes` observes besides the run: its seats, and the current seat wherever it
+     *  stands. A seat that changes length moves every seat after it. */
+    let watched: HTMLElement[] = [];
     let geometry: MutationObserver | null = null;
     /** The run's reading the measure last wrote on the root, and its fit flag. */
     let reading = "";
 
-    function watchCurrent(run: HTMLElement): void {
+    function watchSeats(run: HTMLElement): void {
+        if (!sizes) return;
         const seat = currentSeatOf(run);
-        if (!sizes || seat === watched) return;
-        if (watched) sizes.unobserve(watched);
-        watched = seat;
-        if (seat) sizes.observe(seat);
+        const now = seatsOf(run);
+        if (seat && !now.includes(seat)) now.push(seat);
+        for (const el of watched) if (!now.includes(el)) sizes.unobserve(el);
+        for (const el of now) if (!watched.includes(el)) sizes.observe(el);
+        watched = now;
     }
 
-    /** The measure wrote the run's reading or flipped its fit flag: hold the current seat. */
+    /** The measure wrote the run's reading or flipped its fit flag: the hold. */
     function onGeometry(): void {
         const root = runEl.value?.closest<HTMLElement>(".glass-dock");
         if (!root) return;
@@ -1094,8 +1206,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         // An open dock's first centring waits for the first frame's layout, so the mount
         // task forces none: an observer made in the first frame is told after the
         // measure's (made at mount), which writes the run's reading, and before the
-        // first paint. Its later deliveries are the run's port and the current seat
-        // changing length: the hold.
+        // first paint. Its later deliveries are the run's port and a seat changing
+        // length: the hold.
         firstFrame = requestAnimationFrame(() => {
             firstFrame = 0;
             if (typeof ResizeObserver === "undefined") {
@@ -1111,7 +1223,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
                 readPosture();
             });
             sizes.observe(run);
-            watchCurrent(run);
+            watchSeats(run);
         });
         // The measure writes the run's reading on the dock's root (dockMorphMeasure.ts,
         // `publishYield`) inside its own observer's delivery, after this frame's layout; a
@@ -1134,7 +1246,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             if (records.some((record) => feedsRun(run, record))) syncRoving();
             if (records.some((r) => (r.type === "childList" && !isMarkRecord(r)) || r.attributeName === "aria-current")) {
                 followCurrent();
-                watchCurrent(run);
+                watchSeats(run);
             }
         });
         mo.observe(run, {
@@ -1156,6 +1268,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         for (const type of PRESS_ENDS) window.removeEventListener(type, onPressEnd, true);
         run?.removeEventListener("scroll", onScroll);
         window.clearTimeout(settleTimer);
+        window.clearTimeout(restTimer);
         run?.removeEventListener("touchend", onTouchEnd);
         run?.removeEventListener("touchcancel", onTouchEnd);
         cancelAnimationFrame(firstFrame);
@@ -1172,5 +1285,5 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     // a tab order that now reads across the wrong axis.
     watch(orientation, () => syncRoving());
 
-    return { reach, syncRoving, toolbar, controls, restingScroll, halt: dropGlide };
+    return { reach, syncRoving, toolbar, controls, restingScroll, halt: () => (dropGlide(), seenPos) };
 }

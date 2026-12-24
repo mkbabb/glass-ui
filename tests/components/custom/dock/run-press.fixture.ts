@@ -37,6 +37,7 @@ export function mount(): void {
             frame = requestAnimationFrame(step);
         },
         halt: stop,
+        travels: () => false,
         seat(to: number) {
             stop();
             if (run) run.scrollLeft = to;

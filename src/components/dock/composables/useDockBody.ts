@@ -156,6 +156,8 @@ export interface DockBody {
     aimScroll(to: number, land?: () => void): void;
     haltScroll(): void;
     seatScroll(to: number): void;
+    /** The loop carries the offset now. */
+    scrollTravels(): boolean;
 }
 
 const DOCK_BODY_KEY: InjectionKey<DockBody> = Symbol("glass-dock-body");
@@ -176,7 +178,7 @@ export interface UseDockBodyOptions {
     pill: () => boolean;
     moving: Ref<boolean>;
     /** R-5: the run's scroll offset as one more quantity (the run composable's reads). */
-    runScroll?: { resting: (from: number) => number | null; halt: () => void };
+    runScroll?: { resting: (from: number) => number | null; halt: () => number };
 }
 
 /** The dock's effective CSS zoom (an ancestor's `zoom`): boxes are read in the viewport's
@@ -919,8 +921,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             if (r && o.runScroll && !runFits) {
                 if (postureChanged && posture) restTo = o.runScroll.resting(savedScroll ?? readScroll(r));
                 else if (posture && seatsMoved) {
-                    restFrom = scrollRest !== null ? scrollRest + scrollQ.d : readScroll(r);
-                    o.runScroll.halt();
+                    // From the offset it last showed: the engine has already re-snapped the run
+                    // to the layout read above.
+                    const shownAt = o.runScroll.halt();
+                    restFrom = scrollRest !== null ? scrollRest + scrollQ.d : shownAt;
                     restTo = o.runScroll.resting(restFrom);
                 }
             }
@@ -970,12 +974,14 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const dipping = new Map<HTMLElement, { x: number; y: number }>();
             if (reduce && !seated && !postureChanged && posture) {
                 // A seat that painted moves with its own place and with its region's (a dock that
-                // re-centres moves every seat it keeps, none of them in the run).
+                // re-centres moves every seat it keeps, none of them in the run), less the run's
+                // offset, which lands in this frame: a seat the run holds still moves nothing.
                 const g = regions.get("layers");
+                const v = o.vertical();
                 for (const [s, t] of seats) {
                     if (!painted0.has(s)) continue;
-                    const x = t.x.d + (g?.x.d ?? 0);
-                    const y = t.y.d + (g?.y.d ?? 0);
+                    const x = t.x.d + (g?.x.d ?? 0) - (v ? 0 : scrollQ.d);
+                    const y = t.y.d + (g?.y.d ?? 0) - (v ? scrollQ.d : 0);
                     if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) dipping.set(s, { x, y });
                 }
             }
@@ -1671,7 +1677,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         writeScroll(r, to);
     }
 
-    const body: DockBody = { postureFaces, exchange, sync, onSettle, moving: o.moving, aimScroll, haltScroll, seatScroll };
+    const body: DockBody = { postureFaces, exchange, sync, onSettle, moving: o.moving, aimScroll, haltScroll, seatScroll, scrollTravels: () => scrollRest !== null };
     provide(DOCK_BODY_KEY, body);
     return body;
 }
