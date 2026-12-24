@@ -683,3 +683,4 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
   - The session's model is Opus 5.6. The dock pass's two unrun seats are told so in their args; `gen_lane.py` now writes that id, the 20M zone line and the 30/40 GB disk line.
   - **Next seats, in order:** the 11.4.1 landing, parts-minor, upkeep-minor. The ceiling is five to six.
   - 11.4.0 is still not on npm: NPM_TOKEN is dated 2026-09-17.
+- **2026-12-23 21:47, the 11.5.0 tile lane closed** after three rounds (6, 3 and 1 blocking items). Its code holds: 674 of 674 in Chromium on the lane's build and the critic's; WebKit 636 of 636 is the lane's own reading only. The last item is keyframes.js's letter, carried to the minor's landing. **The 11.4.1 landing took its seat** (`wf_4fb3fea8-77b`) on release/11.4.1, cut locally from v11.4.0. It also reads whether 11.4.0's Slider breaks value.js's unit test in jsdom.

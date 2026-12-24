@@ -1,0 +1,155 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 3331418..4111b6d 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -407,7 +407,7 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
+ | `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
+ | `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
+ | `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
+-| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields read the same bound at their element |
++| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
+ | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
+ | `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
+ | `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
+diff --git a/demo/stories/forms/toggle.vue b/demo/stories/forms/toggle.vue
+index 033f583..8cd4ada 100644
+--- a/demo/stories/forms/toggle.vue
++++ b/demo/stories/forms/toggle.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { ref } from "vue";
+ import { Bold, Italic, Underline } from "@lucide/vue";
++import { Slider } from "@glass/components/slider";
+ import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+ import StoryStage from "../../chassis/stage/StoryStage.vue";
+@@ -11,10 +12,35 @@ import ToggleStage from "./toggle.stage.vue";
+ 
+ const marks = ref<string[]>(["bold"]);
+ 
++const spring = ref("smooth");
++const SPRINGS = [
++    { value: "smooth", name: "Smooth", settings: "0.5 s, damping 0.86" },
++    { value: "snappy", name: "Snappy", settings: "0.3 s, damping 0.9" },
++    { value: "bouncy", name: "Bouncy", settings: "0.6 s, damping 0.5" },
++    { value: "gentle", name: "Gentle", settings: "0.9 s, damping 1" },
++];
++
++const light = ref("evening");
++const LIGHTS = [
++    { value: "evening", name: "Evening", settings: "Warm, all rooms" },
++    { value: "reading", name: "Reading", settings: "Neutral, one lamp" },
++];
++const levels = ref<Record<string, number[]>>({ evening: [35], reading: [80] });
++
++const reply = ref("yes");
++
+ const snippet = `<ToggleGroup v-model="view" type="single" aria-label="Calendar view">
+     <ToggleGroupItem value="day">Day</ToggleGroupItem>
+     <ToggleGroupItem value="week">Week</ToggleGroupItem>
+     <ToggleGroupItem value="month">Month</ToggleGroupItem>
++</ToggleGroup>
++
++<!-- Tiles: options of more than one row -->
++<ToggleGroup v-model="spring" type="single" shape="cell" aria-label="Spring" class="grid grid-cols-2">
++    <ToggleGroupItem v-for="s in springs" :key="s.value" :value="s.value">
++        <span>{{ s.name }}</span>
++        <span class="text-caption text-muted-foreground">{{ s.settings }}</span>
++    </ToggleGroupItem>
+ </ToggleGroup>`;
+ </script>
+ 
+@@ -41,6 +67,31 @@ const snippet = `<ToggleGroup v-model="view" type="single" aria-label="Calendar
+                         </ToggleGroupItem>
+                     </ToggleGroup>
+                 </StoryVariantRow>
++                <StoryVariantRow label="Tiles">
++                    <ToggleGroup v-model="spring" type="single" shape="cell" aria-label="Spring" class="grid w-full max-w-md grid-cols-2">
++                        <ToggleGroupItem v-for="s in SPRINGS" :key="s.value" :value="s.value">
++                            <span>{{ s.name }}</span>
++                            <span class="text-caption text-muted-foreground">{{ s.settings }}</span>
++                        </ToggleGroupItem>
++                    </ToggleGroup>
++                </StoryVariantRow>
++                <StoryVariantRow label="Tiles with a slider">
++                    <ToggleGroup v-model="light" type="single" shape="cell" aria-label="Lighting" class="grid w-full max-w-md">
++                        <div v-for="l in LIGHTS" :key="l.value" class="grid grid-cols-2 items-center gap-3">
++                            <ToggleGroupItem :value="l.value">
++                                <span>{{ l.name }}</span>
++                                <span class="text-caption text-muted-foreground">{{ l.settings }}</span>
++                            </ToggleGroupItem>
++                            <Slider v-model="levels[l.value]" :min="0" :max="100" :aria-label="`${l.name} brightness`" />
++                        </div>
++                    </ToggleGroup>
++                </StoryVariantRow>
++                <StoryVariantRow label="One line">
++                    <ToggleGroup v-model="reply" type="single" shape="line" aria-label="Reply" class="w-56">
++                        <ToggleGroupItem value="yes">Accepts, with a guest and children</ToggleGroupItem>
++                        <ToggleGroupItem value="no">Declines</ToggleGroupItem>
++                    </ToggleGroup>
++                </StoryVariantRow>
+                 <StoryVariantRow label="States">
+                     <ToggleGroup model-value="eu" type="single" invalid aria-label="Region">
+                         <ToggleGroupItem value="us">US</ToggleGroupItem>
+diff --git a/src/components/toggle-group/README.md b/src/components/toggle-group/README.md
+new file mode 100644
+index 0000000..071be1d
+--- /dev/null
++++ b/src/components/toggle-group/README.md
+@@ -0,0 +1,56 @@
++# ToggleGroup
++
++`@mkbabb/glass-ui/toggle-group`: a set of options, one chosen (`type="single"`, a radio
++group) or any number (`type="multiple"`, toggle buttons).
++
++## The options' form
++
++`shape`, on the group, says what an option holds.
++
++| `shape` | An option is | Past the row |
++| --- | --- | --- |
++| unset | one control | its label wraps between words |
++| `"cell"` | a tile of more than one row: a name over its settings, a picture over a name | its text wraps |
++| `"line"` | one control, its label held to one line | its label ends in an ellipsis |
++
++`"line"` holds the text you write in the item, straight or in a fragment, and any element
++you put there; text that a component of yours renders with no element round it isn't held.
++A label that is cut keeps its whole text for a screen reader; give the item a Tooltip if
++people need to read the rest.
++
++## Tiles
++
++```vue
++<ToggleGroup v-model="spring" type="single" shape="cell" aria-label="Spring" class="grid grid-cols-2">
++    <ToggleGroupItem v-for="s in springs" :key="s.name" :value="s.name">
++        <span>{{ s.name }}</span>
++        <span class="text-caption text-muted-foreground">{{ s.settings }}</span>
++    </ToggleGroupItem>
++</ToggleGroup>
++```
++
++The grid and its gap are yours. The tile brings the rest: a column of text, its padding, the
++field corner, one height to a row, an edge at 3:1, and a 2px perimeter on the selected one
++that moves nothing. Set `--selection-tone` on the group or an item to colour the selected
++perimeter and its light fill; glass darkens the tone in light and lightens it in dark until
++it reads at 3:1. A tile with no tone of its own takes a `--toggle-tint` set there. The words take the page's ink.
++
++Every arrow key moves among tiles: Left and Right in order, Up and Down to the nearest tile
++in the next row. Headings and wrappers between the group and its tiles are fine.
++
++A control that belongs to a tile stands beside it, since a tile is a button and holds none:
++
++```vue
++<div v-for="l in lights" :key="l.name" class="grid grid-cols-2 items-center gap-3">
++    <ToggleGroupItem :value="l.name">…</ToggleGroupItem>
++    <Slider v-model="l.level" :aria-label="`${l.name} brightness`" />
++</div>
++```
++
++The Slider keeps its own arrow keys.
++
++## The focus ring's room
++
++A focus ring stands `--focus-ring-reach` past its control (4px). A group with a `shape`
++pads itself by that much, so a scrolling or clipping box around it cuts no ring. A host of
++your own that clips can read the same token.

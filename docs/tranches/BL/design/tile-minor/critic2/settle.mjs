@@ -1,0 +1,6 @@
+// settle.mjs: how long an unset item's edge takes to settle after an invalid flip under Reduce Motion, sampled per frame. Chromium.
+import { createRequire } from "node:module"; import { serve } from "./serve.mjs";
+const T = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-minor/trees/crit2"; const pw = createRequire(`${T}/package.json`)("playwright"), b = await pw.chromium.launch();
+try { for (const l of ["base", "cure"]) { const s = await serve(`${T}/dist-c-${l}`), c = await b.newContext({ reducedMotion: "reduce" }); try { const p = await c.newPage(); await p.goto(`http://127.0.0.1:${s.address().port}/`); await p.waitForFunction(() => window.__ready); await p.waitForTimeout(400);
+ console.log(l, await p.evaluate(async () => { const n = document.querySelectorAll('[data-s="plain"] button')[1]; const col = () => getComputedStyle(n).borderTopColor; await window.__bad(true); const t0 = performance.now(); let last = col(), at = 0; while (performance.now() - t0 < 700) { await new Promise(requestAnimationFrame); const v = col(); if (v !== last) { last = v; at = performance.now() - t0; } } return Math.round(at) + " ms"; }));
+} finally { await c.close(); s.close(); } } } finally { await b.close(); }

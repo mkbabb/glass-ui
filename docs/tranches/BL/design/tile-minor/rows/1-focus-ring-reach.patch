@@ -1,0 +1,15 @@
+diff --git a/src/styles/tokens/scale-paper.css b/src/styles/tokens/scale-paper.css
+index 6830866..e8d42b5 100644
+--- a/src/styles/tokens/scale-paper.css
++++ b/src/styles/tokens/scale-paper.css
+@@ -35,6 +35,10 @@
+     --opacity-icon-muted: 0.8;
+ 
+     --focus-ring-width: 2px;
++    /* How far a focus ring stands past its control: its width and its offset. A host that
++       clips (a scroll port, a `contain: paint` box) leaves this much room around the
++       controls it holds; a ToggleGroup with a `shape` leaves it itself. */
++    --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset, 2px));
+     /* Reads the house `--focus-ring-color` (off the shadcn
+        `--ring`); this is the SOLE `--focus-ring-color` reader (the one retint knob). */
+     --focus-ring-shadow: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),

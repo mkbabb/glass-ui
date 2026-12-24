@@ -1,0 +1,59 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+(node:41376) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+[2m[WebServer] [22m(node:41429) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+[2m[WebServer] [22m(Use `node --trace-deprecation ...` to show where the warning was created)
+
+Running 22 tests using 1 worker
+
+(node:41479) [DEP0205] DeprecationWarning: `module.register()` is deprecated. Use `module.registerHooks()` instead.
+(Use `node --trace-deprecation ...` to show where the warning was created)
+  ✓   1 [smoke] › e2e/smoke/oracles/o17-easing-composition.spec.ts:126:5 › O-17 zero letterbox across curve regimes — desktop (12.7s)
+  ✓   2 [smoke] › e2e/smoke/oracles/o17-easing-composition.spec.ts:126:5 › O-17 zero letterbox across curve regimes — 390 (3.5s)
+  ✓   3 [smoke] › e2e/smoke/oracles/o17-easing-composition.spec.ts:163:5 › O-17 handle registration — each control point sits on the plot it controls — 1440 (5.2s)
+  ✓   4 [smoke] › e2e/smoke/oracles/o17-easing-composition.spec.ts:163:5 › O-17 handle registration — each control point sits on the plot it controls — 390 (2.7s)
+  ✓   5 [smoke] › e2e/smoke/oracles/o17-easing-composition.spec.ts:221:1 › O-17 composition: stamps, dot rest, one-literal, mint law (5.1s)
+U-1 light worst {"text":"CSS","ratio":6.473} of 34
+  ✓   6 [smoke] › e2e/smoke/ss8-b22-gradient-specimen.spec.ts:51:5 › U-1 · resting specimen labels and eyebrows clear 4.5:1 on their own plate (1440, light) (4.9s)
+  ✓   7 [smoke] › e2e/smoke/ss8-b22-gradient-specimen.spec.ts:111:5 › U-12 → C-04 · the in-plate specimen tiles are flat (no floating shadow, light) (4.1s)
+U-1 dark worst {"text":"end","ratio":6.871} of 34
+  ✓   8 [smoke] › e2e/smoke/ss8-b22-gradient-specimen.spec.ts:51:5 › U-1 · resting specimen labels and eyebrows clear 4.5:1 on their own plate (1440, dark) (4.2s)
+  ✓   9 [smoke] › e2e/smoke/ss8-b22-gradient-specimen.spec.ts:111:5 › U-12 → C-04 · the in-plate specimen tiles are flat (no floating shadow, dark) (4.0s)
+  ✓  10 [smoke] › e2e/smoke/ss8-b22-gradient-specimen.spec.ts:132:1 › U-7 (c) · an overshooting authored curve (Shift+ArrowUp ×4 on control point 2) keeps the pane (5.3s)
+  ✓  11 [smoke] › e2e/smoke/views/gradient.spec.ts:50:1 › gradient view renders direction slider with zero console errors (3.2s)
+  ✓  12 [smoke] › e2e/smoke/views/gradient.spec.ts:85:1 › the rail is a normalized 90° projection; the render tile carries type + direction (T-21b) (6.6s)
+  ✓  13 [smoke] › e2e/smoke/views/gradient.spec.ts:130:1 › selecting a stop marks it; Escape and re-tap release it without destroying it (P7-R1) (3.6s)
+  ✓  14 [smoke] › e2e/smoke/views/gradient.spec.ts:172:1 › neighbour-crossing drag round-trips: the emitted CSS re-applies with no verdict (6.6s)
+  ✓  15 [smoke] › e2e/smoke/views/gradient.spec.ts:266:1 › a grab is not a teleport, and no secondary button mints (3.8s)
+  ✓  16 [smoke] › e2e/smoke/views/gradient.spec.ts:300:1 › stop add (bar click mints the ramp color), drag, and touch-true remove (5.1s)
+  ✓  17 [smoke] › e2e/smoke/views/gradient.spec.ts:362:1 › round-trip: authored CSS applies atomically with literals preserved (4.2s)
+  ✓  18 [smoke] › e2e/smoke/views/gradient.spec.ts:393:1 › garbage input fails LOUD and leaves the model untouched (4.0s)
+  ✓  19 [smoke] › e2e/smoke/views/gradient.spec.ts:417:1 › radial geometry is model-or-reject, never a silent drop (3.7s)
+  ✓  20 [smoke] › e2e/smoke/views/gradient.spec.ts:431:1 › easing row carries its live ramp; steps mode lands in the literal (3.0s)
+  ✓  21 [smoke] › e2e/smoke/views/gradient.spec.ts:466:1 › no pane subtree rests on a permanent compositing transform (W5-10) (2.5s)
+  ✘  22 [smoke] › e2e/smoke/views/gradient.spec.ts:614:1 › gradient selector aurora (3.4s)
+
+
+  1) [smoke] › e2e/smoke/views/gradient.spec.ts:614:1 › gradient selector aurora ───────────────────
+
+    Error: no fitting primitive and no dated ask
+
+    [2mexpect([22m[31mreceived[39m[2m).[22mtoBe[2m([22m[32mexpected[39m[2m) // Object.is equality[22m
+
+    Expected: [32mtrue[39m
+    Received: [31mfalse[39m
+
+      727 |         // L3 — none fits: the dated ask carries the census, and nothing moves locally.
+      728 |         const askPath = join(process.cwd(), "docs/tranches/X/waves/W6-glass-ask-gradient-aurora.md");
+    > 729 |         expect(existsSync(askPath), "no fitting primitive and no dated ask").toBe(true);
+          |                                                                              ^
+      730 |         // The letter (dated against glass 7.0.0) is immutable (E-3); its census
+      731 |         // is re-run beside it as a dated addendum whenever the installed glass
+      732 |         // moves. Re-baselined X-W12U .q2 to glass 10.1.0 (X.W7L.m `c8a4959dd`),
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-minor/trees/site/e2e/smoke/views/gradient.spec.ts:729:78
+
+    Error Context: test-results/views-gradient-gradient-selector-aurora-smoke/error-context.md
+
+  1 failed
+    [smoke] › e2e/smoke/views/gradient.spec.ts:614:1 › gradient selector aurora ────────────────────
+  21 passed (1.7m)

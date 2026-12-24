@@ -1,0 +1,702 @@
+diff --git a/src/components/toggle-group/ToggleGroup.vue b/src/components/toggle-group/ToggleGroup.vue
+index ef86239..70a8c78 100644
+--- a/src/components/toggle-group/ToggleGroup.vue
++++ b/src/components/toggle-group/ToggleGroup.vue
+@@ -7,6 +7,7 @@ import {
+     type ControlSize,
+     controlStateAttrs,
+ } from "../_shared/control";
++import type { ToggleGroupShape } from "./shape";
+ import type { SelectionMode, SelectionValue } from "../_shared/selection";
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { provideToggleGroupContext, type ToggleItemEntry } from "./context";
+@@ -51,6 +52,11 @@ export interface ToggleGroupProps extends ControlProps {
+     activation?: "automatic" | "manual";
+     orientation?: Orientation;
+     size?: ControlSize;
++    /**
++     * The options' form: `"cell"` for tiles of more than one row, `"line"` for labels held
++     * to one line. Unset, a label wider than the row wraps.
++     */
++    shape?: ToggleGroupShape;
+     class?: HTMLAttributes["class"];
+ }
+ 
+@@ -102,6 +108,8 @@ const selection = useSelectionGroup<{ value: SelectionValue; disabled: boolean }
+      * the native radio behaviour (arrows move AND choose) unless the page asks for
+      * `manual`; `multiple` moves focus only and commits on Space/Enter. */
+     activation: computed(() => (props.type === "single" ? (props.activation ?? "automatic") : "manual")),
++    /* Tiles stand in a grid as often as in a row, so every arrow moves among them. */
++    arrows: computed(() => (props.shape === "cell" ? "grid" : "axis")),
+     containerRef,
+     buttonRefs,
+     /* indicatorRef DELIBERATELY OMITTED — see the header. What that omission actually
+@@ -149,6 +157,7 @@ provideToggleGroupContext({
+     tabindex: (entry) => selection.rovingTabindex(ordered.value.indexOf(entry)),
+     select: (entry) => selection.select(entry.value, ordered.value.indexOf(entry)),
+     disabled: computed(() => props.disabled ?? false),
++    shape: computed(() => props.shape),
+ });
+ </script>
+ 
+@@ -160,6 +169,7 @@ provideToggleGroupContext({
+         :role="selection.groupRole.value"
+         :data-type="props.type"
+         :data-size="props.size"
++        :data-shape="props.shape"
+         :data-orientation="props.orientation"
+         v-bind="controlStateAttrs(props.invalid)"
+         @keydown="onKeydown"
+diff --git a/src/components/toggle-group/ToggleGroupItem.vue b/src/components/toggle-group/ToggleGroupItem.vue
+index 035608d..9fa6af5 100644
+--- a/src/components/toggle-group/ToggleGroupItem.vue
++++ b/src/components/toggle-group/ToggleGroupItem.vue
+@@ -3,6 +3,7 @@ import { computed, onBeforeUnmount, onMounted, ref, type HTMLAttributes } from "
+ import { cn } from "../_shared/class-names";
+ import type { SelectionValue } from "../_shared/selection";
+ import { useBarShape } from "../_shared/shape/useBarShape";
++import { LineLabel } from "./lineLabel";
+ import { useOptionalToggleGroupContext, type ToggleItemEntry } from "./context";
+ 
+ /* A BOUNDED PILL, and nothing else. The item owns its own silhouette and composes
+@@ -40,8 +41,10 @@ defineSlots<{
+ }>();
+ 
+ const el = ref<HTMLElement | null>(null);
+-const barShape = useBarShape(el);
+ const group = useOptionalToggleGroupContext();
++const shape = computed(() => group?.shape.value);
++/* A tile's corner is its form's, so nothing measures it. */
++const barShape = useBarShape(computed(() => (shape.value === "cell" ? null : el.value)));
+ 
+ /* EITHER disables — never `??`. Vue casts an ABSENT Boolean prop to `false`, not to
+  * `undefined`, so a nullish chain (`props.disabled ?? group.disabled.value`) short-
+@@ -88,14 +91,15 @@ const isDisabled = computed(() => entry.disabled());
+             )
+         "
+         :data-state="selected ? 'on' : 'off'"
+-        :data-shape="barShape"
++        :data-shape="shape === 'cell' ? 'cell' : barShape"
+         :disabled="isDisabled || undefined"
+         :tabindex="group?.tabindex(entry) ?? 0"
+         v-bind="group?.itemAttrs(props.value)"
+         @click="group?.select(entry)"
+     >
+         <slot name="indicator" :selected="selected" />
+-        <slot />
++        <LineLabel v-if="shape === 'line'"><slot /></LineLabel>
++        <slot v-else />
+     </button>
+ </template>
+ 
+diff --git a/src/components/toggle-group/context.ts b/src/components/toggle-group/context.ts
+index 4c7c084..87ea5a7 100644
+--- a/src/components/toggle-group/context.ts
++++ b/src/components/toggle-group/context.ts
+@@ -1,6 +1,7 @@
+ import type { ComputedRef } from "vue";
+ import { createOptionalContext } from "../../composables/context";
+ import type { SelectionValue } from "../_shared/selection";
++import type { ToggleGroupShape } from "./shape";
+ 
+ /* The ITEM REGISTRY — the price of engine adoption, paid once (BK #84 W-TOGGLE-ROW).
+  *
+@@ -42,6 +43,8 @@ export interface ToggleGroupContext {
+     select: (entry: ToggleItemEntry) => void;
+     /** The group's disabled axis, so an item need not read two sources. */
+     disabled: ComputedRef<boolean>;
++    /** The options' form, declared on the group. */
++    shape: ComputedRef<ToggleGroupShape | undefined>;
+ }
+ 
+ const ctx = createOptionalContext<ToggleGroupContext>("glass-ui:toggle-group");
+diff --git a/src/components/toggle-group/index.ts b/src/components/toggle-group/index.ts
+index e1b7b9d..8943eaa 100644
+--- a/src/components/toggle-group/index.ts
++++ b/src/components/toggle-group/index.ts
+@@ -1,4 +1,5 @@
+ export { default as ToggleGroup, type ToggleGroupProps } from "./ToggleGroup.vue";
++export { type ToggleGroupShape } from "./shape";
+ export {
+     default as ToggleGroupItem,
+     type ToggleGroupItemProps,
+diff --git a/src/components/toggle-group/lineLabel.ts b/src/components/toggle-group/lineLabel.ts
+new file mode 100644
+index 0000000..daafbbb
+--- /dev/null
++++ b/src/components/toggle-group/lineLabel.ts
+@@ -0,0 +1,69 @@
++import {
++    Comment,
++    Fragment,
++    h,
++    isVNode,
++    Text,
++    type FunctionalComponent,
++    type VNodeArrayChildren,
++    type VNodeChild,
++} from "vue";
++
++/* A fragment's children are whatever its author passed until Vue mounts them: a string, a
++ * number, null, a boolean and an array are all children here, as they are to Vue. */
++
++/** What a list or a fragment holds, or undefined for any other child. */
++function inside(node: VNodeChild): VNodeArrayChildren | undefined {
++    if (Array.isArray(node)) return node;
++    if (!isVNode(node) || node.type !== Fragment) return undefined;
++    return Array.isArray(node.children) ? node.children : [node.children as string | null];
++}
++
++/** The text of a child that is text alone, at any depth of fragment ("" for an empty one),
++ *  or undefined for one that holds an element or a component. */
++function words(node: VNodeChild): string | undefined {
++    const list = inside(node);
++    if (list) {
++        const all = list.map((child) => words(child as VNodeChild));
++        return all.includes(undefined) ? undefined : all.join("");
++    }
++    if (isVNode(node)) {
++        if (node.type === Comment) return "";
++        return node.type === Text ? String(node.children) : undefined;
++    }
++    return node == null || typeof node === "boolean" ? "" : String(node);
++}
++
++/** The same children, each run of text in one span. An element or a component is left as
++ *  it is, and a fragment that holds one is looked into. */
++function hold(list: VNodeArrayChildren): VNodeArrayChildren {
++    const out: VNodeArrayChildren = [];
++    let run: VNodeArrayChildren = [];
++    let said = "";
++    const close = () => {
++        if (said.trim()) out.push(h("span", run));
++        else out.push(...run);
++        run = [];
++        said = "";
++    };
++    for (const item of list) {
++        const node = item as VNodeChild;
++        const text = words(node);
++        if (text !== undefined) {
++            run.push(node);
++            said += text;
++            continue;
++        }
++        close();
++        const kids = inside(node);
++        const key = isVNode(node) ? (node.key ?? undefined) : undefined;
++        out.push(kids ? h(Fragment, { key }, hold(kids)) : node);
++    }
++    close();
++    return out;
++}
++
++/** The label of a `shape="line"` item. An ellipsis is drawn only on an element, so text
++ *  written straight into the item's slot takes one here. The item hands its slot over from
++ *  its own render, so a label that changes is drawn again. */
++export const LineLabel: FunctionalComponent = (_, { slots }) => hold(slots.default?.() ?? []);
+diff --git a/src/components/toggle-group/shape.ts b/src/components/toggle-group/shape.ts
+new file mode 100644
+index 0000000..c20a536
+--- /dev/null
++++ b/src/components/toggle-group/shape.ts
+@@ -0,0 +1,9 @@
++/** A ToggleGroup's option form, declared once on the group.
++ *
++ *  - `cell`: a tile, an option of more than one row (a name over its settings, a picture
++ *    over a name). Its content stands in a column on the field corner, every tile in a row
++ *    takes the row's height, and the selected one draws its own perimeter.
++ *  - `line`: a label held to one line. Past the row it ends in an ellipsis.
++ *
++ *  Unset, an option is one control, and a label wider than the row wraps between words. */
++export type ToggleGroupShape = "cell" | "line";
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index cdb95a1..1d4738c 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -43,6 +43,12 @@
+         align-items: stretch;
+     }
+ 
++    /* A group with a form leaves its focus ring's room itself, so a scroll port or a
++       `contain: paint` box around the row cuts no ring and no site pads for one. */
++    .toggle-group[data-shape] {
++        padding: var(--focus-ring-reach);
++    }
++
+     /* THE ITEM DECLARES GEOMETRY AND TYPE ONLY. Fill, border and blur are
+        `.control-surface`'s; the resting rim is `.glass-control-edge`'s; the hover is
+        the control surface's fill step; nothing scales on press; the focus ring is
+@@ -91,6 +97,43 @@
+         padding-inline: 1.25rem;
+     }
+ 
++    /* A LABEL HELD TO ONE LINE (`shape="line"`): the item stays on its rung, and each
++       label in it ends in an ellipsis where the row runs out. The block pad keeps the
++       descenders the clip would cut at the item's line height of 1. */
++    .toggle-group[data-shape="line"] .toggle-group__item > :not(svg) {
++        min-inline-size: 0;
++        overflow: hidden;
++        text-overflow: ellipsis;
++        white-space: nowrap;
++        padding-block: 0.15em;
++    }
++
++    /* A TILE (`shape="cell"`): an option of more than one row. A column of text at body
++       leading on the field corner, a card's pad, and one height to a row. Its edge, its
++       selected perimeter and its disabled edge are the register's
++       (glass/control-surfaces.css), and so is its light selected fill. */
++    .toggle-group .toggle-group__item[data-shape="cell"] {
++        position: relative;
++        flex-direction: column;
++        align-items: stretch;
++        justify-content: flex-start;
++        align-self: stretch;
++        gap: var(--space-residue);
++        padding: var(--space-atom) var(--space-body);
++        border-radius: min(var(--radius-control), var(--radius-pill));
++        text-align: start;
++        line-height: var(--type-leading-body);
++        overflow-wrap: break-word;
++    }
++
++    .toggle-group[data-size="sm"] .toggle-group__item[data-shape="cell"] {
++        padding: var(--space-residue) var(--space-atom);
++    }
++
++    .toggle-group__item[data-shape="cell"] > * {
++        min-inline-size: 0;
++    }
++
+     /* THE ON-STATE CARRIES ON INK AND FILL, AT THE ITEM'S ONE WEIGHT. A bolder
+        selected label widened a word-sized item and pushed its neighbours, so the
+        weight no longer changes with the state. It used to be a
+@@ -133,11 +176,11 @@
+         pointer-events: none;
+     }
+ 
+-    /* The one invalid grammar, stamped by `controlStateAttrs` on the group and
+-       reaching the items by descent — the same two attributes every other control in
+-       the library carries, so an app-driven validity has one answer everywhere. */
+-    .toggle-group[data-invalid] .toggle-group__item {
+-        border-color: var(--destructive);
++    /* A disabled tile still says what it is: its words and its edge keep their contrast,
++       and the edge is dashed (glass/control-surfaces.css). */
++    .toggle-group__item[data-shape="cell"]:disabled {
++        opacity: 1;
++        color: var(--muted-foreground);
+     }
+ 
+     .toggle-group__item > svg {
+diff --git a/src/index.ts b/src/index.ts
+index 9ee2b82..13c62eb 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -379,6 +379,7 @@ export {
+     ToggleGroupItem,
+     type ToggleGroupItemProps,
+     type ToggleGroupProps,
++    type ToggleGroupShape,
+ } from "./components/toggle-group";
+ export {
+     Tooltip,
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index 77f12f0..0b67673 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -5,7 +5,9 @@
+ @import "./utilities/a11y-overrides.css";
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+-   The system-color arm yields fully to the user's forced palette. */
++   The system-color arm yields fully to the user's forced palette. A tile draws its own
++   selected perimeter in both (glass/control-surfaces.css), and a wider border would move
++   its words, so it is left out. */
+ @layer components {
+     @media (prefers-contrast: more) {
+         :is(
+@@ -15,7 +17,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ) {
++        ):not(.toggle-group__item[data-shape="cell"]) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+@@ -36,7 +38,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ) {
++        ):not(.toggle-group__item[data-shape="cell"]) {
+             border-color: Highlight !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 014e4a5..fe11a6f 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -157,6 +157,113 @@
+         --control-surface-rim: transparent;
+     }
+ 
++    /* A TILE (`<ToggleGroup shape="cell">`) is an option on its host's plate. At rest it
++       draws one edge, the perimeter ink at the rung a seat carries, and no fill, floor,
++       rim light or backdrop; its hover steps the fill as every control's does. Selected,
++       it draws a 2px perimeter in the selection ink: its 1px edge takes the ink and a
++       layer inside it adds the other pixel, so nothing in the tile moves and a paint
++       containment around it cuts none of it. The ink is the tile's tone (`--selection-tone`,
++       else the `--toggle-tint` a toggle takes, else the foreground) made solid, its
++       lightness held away from the plate, so any hue keeps 3:1. The selected fill is 8% of
++       the tone, 11% under the pointer, light because a tile's content brings its own inks;
++       it is the register's one fill, so the hover's wash never lies under it. Selection is
++       read from the ARIA the group writes, since a Tooltip or Popover trigger around a tile
++       writes its own `data-state` over the item's. An invalid group colours the edge, and
++       the layer then draws the second pixel of ink as an inset shadow, a colour that fades
++       in where a wider border would jump. Disabled, the edge is dashed: the solid one fades
++       out as the dashes fade in. */
++    .toggle-group__item.control-surface[data-shape="cell"] {
++        --ink-perimeter: 0.55;
++        --_tile-edge: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--ink-perimeter) * 100%),
++            transparent
++        );
++        --_tile-tone: var(--selection-tone, var(--toggle-tint, var(--foreground)));
++        --_tile-ink: oklch(from var(--_tile-tone) min(l, 0.42) c h / 1);
++        /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
++        --muted-foreground: var(--on-glass-muted-strong);
++        --control-surface-bg: transparent;
++        --control-surface-bg-hover: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--fill-hover) * 100%),
++            transparent
++        );
++        --glass-floor-fill: transparent;
++        --control-surface-rim: var(--_tile-edge);
++        --glass-rim-top: 0 0 #0000;
++        --glass-rim-bottom: 0 0 #0000;
++        backdrop-filter: none;
++    }
++    .dark .toggle-group__item.control-surface[data-shape="cell"] {
++        --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
++    }
++    .toggle-group__item[data-shape="cell"]::before,
++    .toggle-group__item[data-shape="cell"]::after {
++        content: "";
++        position: absolute;
++        inset: 0;
++        border: 1px solid var(--_tile-ink);
++        border-radius: calc(min(var(--radius-control), var(--radius-pill)) - 1px);
++        box-shadow: inset 0 0 0 1px transparent;
++        opacity: 0;
++        pointer-events: none;
++        --_transition-reduced:
++            opacity var(--duration-control) var(--ease-standard),
++            border-color var(--duration-control) var(--ease-standard),
++            box-shadow var(--duration-control) var(--ease-standard);
++        transition:
++            opacity var(--engage-control-engage-release) var(--ease-standard),
++            border-color var(--engage-control-engage-release) var(--ease-standard),
++            box-shadow var(--engage-control-engage-release) var(--ease-standard);
++    }
++    .toggle-group__item[data-shape="cell"]::after {
++        border: 1px dashed var(--_tile-edge);
++    }
++    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]) {
++        --control-surface-rim: var(--_tile-ink);
++        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 8%, transparent);
++        background-color: transparent;
++        color: var(--foreground);
++    }
++    .toggle-group__item.control-surface[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"]):hover:not(:disabled) {
++        --control-surface-fill: color-mix(in oklab, var(--_tile-tone) 11%, transparent);
++        background-color: transparent;
++    }
++    .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
++        opacity: 1;
++    }
++    .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"]) {
++        --control-surface-rim: transparent;
++    }
++    .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="true"], [aria-pressed="true"]) {
++        --_tile-ink: var(--_tile-edge);
++    }
++    .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
++        opacity: 1;
++    }
++    @media (forced-colors: active) {
++        .toggle-group__item[data-shape="cell"]:is([aria-checked="true"], [aria-pressed="true"])::before {
++            border-color: Highlight;
++        }
++        .toggle-group__item[data-shape="cell"]:disabled {
++            border-color: GrayText;
++        }
++    }
++
++    /* An invalid ToggleGroup (`controlStateAttrs` stamps the group, and it reaches the
++       items by descent) colours each item's edge through the registered rim, so the edge
++       fades to the invalid ink and back. */
++    .toggle-group[data-invalid] .toggle-group__item.control-surface {
++        --control-surface-rim: var(--destructive);
++    }
++    .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"] {
++        --_tile-edge: var(--destructive);
++    }
++    .toggle-group[data-invalid] .toggle-group__item[data-shape="cell"]::before {
++        box-shadow: inset 0 0 0 1px var(--_tile-ink);
++    }
++
+     /* Keyboard-focus ring only. Was bare `:focus` (showed the
+        accent ring on a mouse click); `:focus-visible` matches the
+        `.focus-ring` / Button / dock-control discipline. Ordered BEFORE
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 436a285..b98c776 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -40,7 +40,7 @@
+      fade moves nothing, so no list here replaces it.
+    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
+      switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
+-     view's trigger, a Chip and a selectable Chip's flood)
++     view's trigger, a Chip and a selectable Chip's flood, a tile's selected layer)
+      runs the list its own stylesheet states as `--_transition-reduced`: its fill, rim,
+      label and shadow on the control clock, and no press, lift or size. The list
+      replaces any other layered one, a utility's included, so nothing a utility moves
+@@ -126,7 +126,11 @@
+                 .glass-chip
+             ),
+         :where(:root:not([data-glass-scheme-flip]))
+-            :where(.glass-chip[data-mode="selectable"])::after {
++            :where(.glass-chip[data-mode="selectable"])::after,
++        :where(:root:not([data-glass-scheme-flip]))
++            :where(.toggle-group__item[data-shape="cell"])::before,
++        :where(:root:not([data-glass-scheme-flip]))
++            :where(.toggle-group__item[data-shape="cell"])::after {
+             transition: var(--_transition-reduced);
+         }
+     }
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index 0b91029..aeaf924 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -20,7 +20,7 @@
+ import { readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+ import { mount } from "@vue/test-utils";
+-import { defineComponent, nextTick, ref } from "vue";
++import { defineComponent, Fragment, h, nextTick, ref } from "vue";
+ import { describe, expect, it } from "vitest";
+ import { ToggleGroup, ToggleGroupItem } from "@glass/components/toggle-group";
+ 
+@@ -423,7 +423,9 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
+         const css = withoutForcedColors(code(LANE_SHEET));
+         expect(css).toContain("flex-wrap: wrap");
+-        expect(css).not.toContain("nowrap");
++        // One declaration holds a label to one line: a group's `shape="line"`.
++        for (const rule of (css.match(/[^{}]+\{[^}]*\}/g) ?? []).filter((r) => r.includes("nowrap")))
++            expect(rule.trim()).toMatch(/^\.toggle-group\[data-shape="line"\] \.toggle-group__item > :not\(svg\)/);
+         expect(css).not.toContain("inline-flex;\n        inline-size");
+         // No corner, no plate, no scroller — all three died with the track.
+         expect(css).not.toContain("--radius-ctx");
+@@ -442,8 +444,11 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         expect(groupRules.length).toBeGreaterThan(0);
+         for (const rule of groupRules) {
+             expect(rule, `the group may not paint: ${rule}`).not.toMatch(
+-                /background|border-radius|box-shadow|backdrop-filter|padding/,
++                /background|border-radius|box-shadow|backdrop-filter/,
+             );
++            // The one pad a group owns is its focus ring's room, read from the token.
++            for (const pad of rule.match(/padding[^;]*;/g) ?? [])
++                expect(pad).toBe("padding: var(--focus-ring-reach);");
+         }
+     });
+ 
+@@ -459,7 +464,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         ]) {
+             expect(barrel, `${dead} was deleted, not aliased`).not.toContain(dead);
+         }
+-        // Four exports, clean break, no shim. Read off the `export` clauses so the
++        // Five exports, clean break, no shim. Read off the `export` clauses so the
+         // `from "./ToggleGroup.vue"` specifiers are not counted as surface.
+         const exported = new Set(
+             [...barrel.matchAll(/(?:default as|type)\s+(ToggleGroup\w*)/g)].map(
+@@ -471,6 +476,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+             "ToggleGroupItem",
+             "ToggleGroupItemProps",
+             "ToggleGroupProps",
++            "ToggleGroupShape",
+         ]);
+     });
+ 
+@@ -499,4 +505,168 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         expect(wrapper.get("[data-mark='b']").text()).toBe("true");
+         wrapper.unmount();
+     });
++
++    /* The tile and the held line. What they paint is read in a browser; here, that the
++     * group's one declaration reaches the items, and what each form does to the slot. */
++    it("shape=cell makes every item a tile, one inside another element included", async () => {
++        const wrapper = mount(ToggleGroup, {
++            props: { type: "single", shape: "cell", modelValue: "a" },
++            slots: {
++                default:
++                    '<ToggleGroupItem value="a">A</ToggleGroupItem><div><ToggleGroupItem value="b">B</ToggleGroupItem></div>',
++            },
++            global: { components: { ToggleGroupItem } },
++            attachTo: document.body,
++        });
++        await nextTick();
++        const items = wrapper.findAll("button");
++        expect(items.map((b) => b.attributes("data-shape"))).toEqual(["cell", "cell"]);
++        expect(wrapper.get('[data-slot="toggle-group"]').attributes("data-shape")).toBe("cell");
++        // Every arrow moves among tiles.
++        items[0]!.element.focus();
++        await items[0]!.trigger("keydown", { key: "ArrowDown" });
++        expect(document.activeElement).toBe(items[1]!.element);
++        wrapper.unmount();
++    });
++
++    it("shape=line gives bare text a span to end in an ellipsis, and leaves an element as it is", () => {
++        const wrapper = mount(ToggleGroup, {
++            props: { type: "single", shape: "line" },
++            slots: {
++                default:
++                    '<ToggleGroupItem value="a"><svg /> Bare</ToggleGroupItem><ToggleGroupItem value="b"><b>Own</b></ToggleGroupItem>',
++            },
++            global: { components: { ToggleGroupItem } },
++        });
++        const [a, b] = wrapper.findAll("button");
++        expect(a!.find("span").text()).toBe("Bare");
++        expect(b!.html()).not.toContain("<span");
++        expect(a!.attributes("data-shape")).toBeUndefined();
++        wrapper.unmount();
++    });
++
++    it("shape=line draws its labels again when the site replaces them", async () => {
++        const labels = ref(["Yes", "No"]);
++        const items = {
++            text: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i">{{ l }}</ToggleGroupItem>',
++            span: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><span>{{ l }}</span></ToggleGroupItem>',
++            nested: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><b><i>{{ l }}</i></b></ToggleGroupItem>',
++            branch: '<ToggleGroupItem v-for="(l, i) in labels" :key="i" :value="i"><template v-if="l">{{ l }}</template></ToggleGroupItem>',
++        };
++        const templates = Object.values(items).map((item) =>
++            mount(
++                defineComponent({
++                    components: { ToggleGroup, ToggleGroupItem },
++                    setup: () => ({ labels }),
++                    template: `<ToggleGroup type="single" shape="line">${item}</ToggleGroup>`,
++                }),
++            ),
++        );
++        const rendered = mount(
++            defineComponent(() => () => {
++                const now = labels.value;
++                return h(ToggleGroup, { type: "single", shape: "line" }, {
++                    default: () => now.map((l, i) => h(ToggleGroupItem, { key: i, value: i }, { default: () => l })),
++                });
++            }),
++        );
++        const all = [...templates, rendered];
++        const read = () => all.map((w) => w.findAll("button").map((b) => b.text()).join());
++        expect(read()).toEqual(all.map(() => "Yes,No"));
++        const kept = all.map((w) => w.get("button").element);
++        labels.value = ["Oui", "Non"];
++        await nextTick();
++        expect(read()).toEqual(all.map(() => "Oui,Non"));
++        expect(all.map((w) => w.get("button").element)).toEqual(kept);
++        all.forEach((w) => w.unmount());
++    });
++
++    it("shape=line gives text its span inside a fragment too", () => {
++        const Forward = defineComponent({
++            components: { ToggleGroupItem },
++            template: '<ToggleGroupItem value="w"><slot /></ToggleGroupItem>',
++        });
++        const wrapper = mount(
++            defineComponent({
++                components: { ToggleGroup, ToggleGroupItem, Forward },
++                template: `
++                    <ToggleGroup type="single" shape="line">
++                        <Forward>Forwarded</Forward>
++                        <ToggleGroupItem value="x"><template v-if="true">Branch {{ 1 }}</template></ToggleGroupItem>
++                        <ToggleGroupItem value="y"><template v-for="n in 2" :key="n">{{ n }}</template></ToggleGroupItem>
++                    </ToggleGroup>`,
++            }),
++        );
++        expect(wrapper.findAll("button").map((b) => b.findAll(":scope > span").map((s) => s.text()))).toEqual([
++            ["Forwarded"],
++            ["Branch 1"],
++            ["12"],
++        ]);
++        wrapper.unmount();
++    });
++
++    /* A fragment a render function or JSX makes holds raw children until Vue mounts it. */
++    it("shape=line holds a fragment's raw children, and an empty one costs nothing", async () => {
++        const icon = () => h("svg");
++        const Bare = () => "From a component";
++        const cases: [string, () => any, string[]][] = [
++            ["an empty child", () => h(Fragment, null, [null, "Yes"]), ["Yes"]],
++            ["a string", () => h(Fragment, null, ["Yes"]), ["Yes"]],
++            ["a number and words", () => h(Fragment, null, [3, " guests"]), ["3 guests"]],
++            ["zero", () => h(Fragment, null, [0]), ["0"]],
++            ["false and undefined", () => h(Fragment, null, [false, undefined, "Yes", true]), ["Yes"]],
++            ["an array", () => h(Fragment, null, [["Yes", [", ", null, "both"]]]), ["Yes, both"]],
++            ["a fragment in a fragment", () => h(Fragment, null, [h(Fragment, null, [null, "Yes"])]), ["Yes"]],
++            ["an icon between words", () => h(Fragment, null, ["Yes", icon(), "No"]), ["Yes", "No"]],
++            ["an icon in a fragment", () => [h(Fragment, null, [icon(), null]), "Yes"], ["Yes"]],
++            ["an element", () => h(Fragment, null, [null, h("b", "Yes")]), []],
++            ["a component", () => h(Fragment, null, [h(Bare)]), []],
++            ["nothing", () => h(Fragment, null, [null]), []],
++            ["a fragment with no children", () => ["Yes", h(Fragment)], ["Yes"]],
++            ["null alone", () => null, []],
++        ];
++        for (const [name, label, spans] of cases) {
++            const draw = (shape?: "line") =>
++                mount({
++                    render: () =>
++                        h(ToggleGroup, { type: "single", shape }, () => h(ToggleGroupItem, { value: "a" }, label)),
++                });
++            const [line, unset] = [draw("line"), draw()];
++            expect(line.findAll("button > span").map((s) => s.text()), name).toEqual(spans);
++            expect(line.get("button").element.textContent, name).toBe(unset.get("button").element.textContent);
++            line.unmount();
++            unset.unmount();
++        }
++    });
++
++    it("shape=line follows a raw child that comes, goes and changes", async () => {
++        const icon = ref(false);
++        const label = ref<string | null>("Yes");
++        const wrapper = mount({
++            render: () => {
++                const [on, text] = [icon.value, label.value];
++                return h(ToggleGroup, { type: "single", shape: "line" }, () =>
++                    h(ToggleGroupItem, { value: "a" }, () => h(Fragment, null, [on ? h("svg") : null, text])),
++                );
++            },
++        });
++        const button = wrapper.get("button").element;
++        const read = () => [...button.children].map((e) => e.textContent || e.tagName.toLowerCase()).join();
++        const seen = [read()];
++        for (const step of [() => (icon.value = true), () => (label.value = "Oui"), () => (icon.value = false), () => (label.value = null), () => (label.value = "Non")]) {
++            step();
++            await nextTick();
++            seen.push(read());
++        }
++        expect(seen).toEqual(["Yes", "svg,Yes", "svg,Oui", "Oui", "", "Non"]);
++        expect(wrapper.get("button").element).toBe(button);
++        wrapper.unmount();
++    });
++
++    it("a group with no shape stamps none", () => {
++        const wrapper = mountGroup("single", "one");
++        expect(wrapper.get('[data-slot="toggle-group"]').attributes("data-shape")).toBeUndefined();
++        expect(wrapper.find("[data-shape]").exists()).toBe(false);
++        wrapper.unmount();
++    });
+ });
