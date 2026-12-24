@@ -64,6 +64,7 @@ function buildRoutes(): RouteRecordRaw[] {
                     categoryId: category.id,
                     storyId: story.id,
                     title: story.title,
+                    section: category.title,
                     ownsCanvas: Boolean(story.canvas),
                     codeFace: Boolean(story.codeFace),
                 },
@@ -77,6 +78,7 @@ function buildRoutes(): RouteRecordRaw[] {
         path: "/:pathMatch(.*)*",
         name: "not-found",
         component: () => import("./shell/NotFound.vue"),
+        meta: { title: "Page not found" },
     });
 
     return routes;
@@ -89,6 +91,14 @@ export const router = createRouter({
     // `<main>` owns route scroll, so a window scroll reset would duplicate the
     // AppShell `route.path` watch that scrolls `mainEl` to the top. The ONE scroll-reset
     // owner is the AppShell watch.
+});
+
+// The tab, the history list and a screen reader's page title name the page.
+const SITE = "Glass UI";
+router.afterEach((to, _from, failure) => {
+    if (failure) return;
+    // A story's title holds its section too: two sections have a page called Navigation.
+    document.title = [to.meta.title, to.meta.section, SITE].filter((part, i) => part && (i === 2 || part !== SITE)).join(" · ");
 });
 
 // A page whose first screen sets the code face starts the face's load as the navigation
