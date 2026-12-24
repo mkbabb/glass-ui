@@ -25,6 +25,7 @@ let anchors = 0;
 <script setup lang="ts">
 import {
     computed,
+    mergeProps,
     nextTick,
     onBeforeUnmount,
     onDeactivated,
@@ -52,6 +53,8 @@ import { useHoldToken } from "../_shared/overlay";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import type { SliderProps, SliderSize, SliderVariant } from "./types";
 
+defineOptions({ inheritAttrs: false });
+
 const props = withDefaults(defineProps<SliderProps>(), {
     variant: "scrubber",
     size: "md",
@@ -68,6 +71,8 @@ const emits = defineEmits<{
     /** The pointer let go; carries the value the hand left, already emitted. */
     release: [value: number[]];
 }>();
+
+const attrs = useAttrs();
 
 const v = computed<SliderVariant>(() => props.variant);
 const s = computed<SliderSize>(() => props.size);
@@ -97,6 +102,17 @@ const delegatedProps = computed(() => {
 });
 
 const forwarded = useForwardPropsEmits(delegatedProps);
+
+/* THE GROUP'S NAME IS THE THUMB'S. The attributes that name or describe the slider go to
+   the element with the role (the thumb binds them below). On the root, a `span` with no
+   role, they name nothing and `aria-label` is not allowed; a site that gives the root a
+   role keeps them there too. */
+const THUMB_ATTRS = new Set(["aria-label", "aria-labelledby", "aria-describedby", "aria-errormessage"]);
+const rootAttrs = computed(() =>
+    attrs.role != null
+        ? attrs
+        : Object.fromEntries(Object.entries(attrs).filter(([name]) => !THUMB_ATTRS.has(name))),
+);
 
 /* ── THE HAND AND THE MODEL ────────────────────────────────────────────────────────
    reka's root is driven by `own`, the value the slider paints, never by the prop
@@ -885,6 +901,7 @@ let following = 0;
 /** A masked body's clear border, in px (styles.css): the room its mask paints in. */
 let room = 0;
 /** Whether the engine anchors: the sheet then anchors the body to the root (styles.css). */
+const anchorName = `--glass-slider-${++anchors}`;
 const anchored = typeof CSS !== "undefined" && CSS.supports?.("anchor-name: --a") === true;
 const BOX_MOVES = new Set(["transform", "translate", "scale", "rotate"]);
 const movesBox = new WeakMap<Animation, boolean>();
@@ -1261,6 +1278,10 @@ function floatBody(): void {
     }
     readGround();
     sized = placed = painted = clipped = roomed = "";
+    // Named only while the body floats: inside a `<fieldset>`, Chromium (149 to 159) draws
+    // nothing of a size container whose child names an anchor from the first layout on.
+    root.style.setProperty("anchor-name", anchorName);
+    body.style.setProperty("position-anchor", anchorName);
     body.showPopover();
     placeBody();
     followRoot(true);
@@ -1272,6 +1293,8 @@ function landBody(): void {
     lineage = [];
     getRootEl()?.removeAttribute("data-reach-off");
     if (body && popoverOpen(body)) body.hidePopover();
+    getRootEl()?.style.removeProperty("anchor-name");
+    body?.style.removeProperty("position-anchor");
     for (const name of MASK_PROPS) body?.style.removeProperty(`mask-${name}`);
     body?.removeAttribute("data-masked");
     room = 0;
@@ -1356,9 +1379,6 @@ function onRootPress(): void {
 onMounted(() => {
     watchInput(true);
     const root = getRootEl();
-    const name = `--glass-slider-${++anchors}`;
-    root?.style.setProperty("anchor-name", name);
-    bodyRef.value?.style.setProperty("position-anchor", name);
     root?.addEventListener("pointermove", onReachMove, { passive: true });
     root?.addEventListener("pointerenter", onRootEnter);
     root?.addEventListener("pointerleave", onRootLeave);
@@ -1725,7 +1745,6 @@ function thumbLabelledBy(index: number): string | undefined {
    role="slider" thumb that is nameless to a screen reader. Warn in a site's development
    build only, gated as Button's warning is — no runtime name is invented, because that
    would be a lie. */
-const attrs = useAttrs();
 const warnNameless = () => {
     const named = attrs["aria-label"] != null || attrs["aria-labelledby"] != null;
     const values = props.modelValue ?? props.defaultValue ?? [0];
@@ -1768,7 +1787,7 @@ try {
         :data-motion="motionAxis.dataMotion.value"
         :data-touch="touched || undefined"
         :style="hostStyle"
-        v-bind="forwarded"
+        v-bind="mergeProps(forwarded, rootAttrs)"
         :disabled="isDisabled"
         :model-value="own"
         @update:model-value="onRekaUpdate"

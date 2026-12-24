@@ -167,11 +167,20 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         const moved = placed.filter((body) => /translate:/.test(body));
         expect(moved).toHaveLength(4);
         for (const body of moved) {
-            expect(body).toMatch(/:\s*0;/);
-            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\)\);/);
+            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-thumb-edge, 0px\)\);/);
+            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\);/);
             expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
         }
         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
+    });
+
+    it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {
+        const mouse = live.slice(0, live.indexOf("@media (pointer: coarse)"));
+        expect(mouse).toMatch(/--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), 24px\)/);
+        expect(mouse).toMatch(/\.glass-slider::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
+        expect(mouse).not.toMatch(/min-(?:block|inline)-size:\s*var\(--slider-target-floor\)/);
+        // Insets alone, so a site that sets `inset` on this pseudo has all of its place.
+        expect(mouse).not.toMatch(/\.slider-thumb::after\s*\{[^}]*translate:/);
     });
 
     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
