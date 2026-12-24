@@ -1,0 +1,4 @@
+// sheet.mjs <out.png> <cols> <name...>: a contact sheet of frames, for looking at pairs.
+import fs from "node:fs"; import { F, run } from "./lib.mjs"; const [, , out, cols, ...names] = process.argv;
+const img = (n) => `<figure><figcaption>${n}</figcaption><img src="data:image/png;base64,${fs.readFileSync(`${F}/page/frames/${n}.png`).toString("base64")}"></figure>`;
+await run("chromium", `${F}/page`, async (b) => { const c = await b.newContext({ viewport: { width: 1800, height: 900 } }); try { const p = await c.newPage(); await p.setContent(`<style>body{margin:8px;display:grid;grid-template-columns:repeat(${cols},1fr);gap:8px;font:12px sans-serif}img{width:100%;border:1px solid #999}figure{margin:0}</style>${names.map(img).join("")}`); await p.screenshot({ path: out, fullPage: true }); } finally { await c.close(); } });

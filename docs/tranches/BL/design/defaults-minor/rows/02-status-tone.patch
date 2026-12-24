@@ -1,0 +1,100 @@
+diff --git a/src/components/status-dot/README.md b/src/components/status-dot/README.md
+index 738c728..16dc18c 100644
+--- a/src/components/status-dot/README.md
++++ b/src/components/status-dot/README.md
+@@ -11,6 +11,10 @@ former `Pulse` states — liveness is the `motion` axis, not a second component.
+ <StatusDot state="active" size="lg" motion="off" /> <!-- static opt-down -->
+ ```
+ 
++Good, waiting and active states are quiet: 35 % of the state's hue over the muted ink. An
++error keeps its full hue. `--feedback-state-strength: 100%`, on the mark or on any parent,
++paints every hue whole, and `--feedback-mark-color` sets a colour of your own.
++
+ Omit `label` when adjacent text names the status; the dot is then explicitly decorative. A labelled
+ dot emits `role="img"`. It never owns a live region — announcements belong to the enclosing
+ `role="status"` line so a changing state never spawns a second live region.
+diff --git a/src/components/status-dot/StatusDot.vue b/src/components/status-dot/StatusDot.vue
+index db7cc55..67ff75c 100644
+--- a/src/components/status-dot/StatusDot.vue
++++ b/src/components/status-dot/StatusDot.vue
+@@ -85,7 +85,15 @@ const props = withDefaults(
+        dashed unknown mark, which is the honest thing for a state the component has
+        never been taught. */
+     .feedback-mark {
+-        --feedback-state-color: var(--muted-foreground);
++        /* A good or a waiting state is quiet: its hue mixed into the muted ink, so the mark
++           never outshouts the words beside it. `--feedback-state-strength: 100%` on the mark
++           or above it paints the hue whole. An error keeps its full hue. */
++        --feedback-state-hue: var(--muted-foreground);
++        --feedback-state-color: color-mix(
++            in oklab,
++            var(--feedback-state-hue) var(--feedback-state-strength, 35%),
++            var(--muted-foreground)
++        );
+         --feedback-state-ink: var(--background);
+         position: relative;
+         display: inline-grid;
+@@ -123,14 +131,6 @@ const props = withDefaults(
+ 
+     /* ── The seven explicit states — seven distinct silhouettes ──────────────────── */
+ 
+-    .feedback-mark[data-state="unknown"] {
+-        --feedback-state-color: var(--muted-foreground);
+-    }
+-
+-    .feedback-mark[data-state="idle"] {
+-        --feedback-state-color: var(--muted-foreground);
+-    }
+-
+     .feedback-mark[data-state="idle"]::before {
+         border-style: solid;
+     }
+@@ -140,7 +140,7 @@ const props = withDefaults(
+     }
+ 
+     .feedback-mark[data-state="success"] {
+-        --feedback-state-color: var(--success);
++        --feedback-state-hue: var(--success);
+         --feedback-state-ink: var(--success-foreground);
+     }
+ 
+@@ -160,7 +160,7 @@ const props = withDefaults(
+     }
+ 
+     .feedback-mark[data-state="warning"] {
+-        --feedback-state-color: var(--warning);
++        --feedback-state-hue: var(--warning);
+         --feedback-state-ink: var(--warning-foreground);
+     }
+ 
+@@ -205,7 +205,7 @@ const props = withDefaults(
+     }
+ 
+     .feedback-mark[data-state="online"] {
+-        --feedback-state-color: var(--success);
++        --feedback-state-hue: var(--success);
+         --feedback-state-ink: var(--success-foreground);
+     }
+ 
+@@ -229,7 +229,7 @@ const props = withDefaults(
+        enumerated in the union, and `active` fell through to the unhandled default for
+        two majors — which is exactly why the default now paints `unknown`. */
+     .feedback-mark[data-state="active"] {
+-        --feedback-state-color: var(--info);
++        --feedback-state-hue: var(--info);
+         --feedback-state-ink: var(--info-foreground);
+     }
+ 
+diff --git a/tests/styles/mark-register.test.ts b/tests/styles/mark-register.test.ts
+index a0e4143..b275795 100644
+--- a/tests/styles/mark-register.test.ts
++++ b/tests/styles/mark-register.test.ts
+@@ -178,7 +178,7 @@ describe("BK #87 · the inert-mark register", () => {
+         expect(css).not.toMatch(/border-radius:\s*50%/);
+         // The unhandled default paints the UNKNOWN mark, never a live one.
+         expect(css).toMatch(
+-            /\.feedback-mark\s*\{[^}]*--feedback-state-color:\s*var\(--muted-foreground\)/,
++            /\.feedback-mark\s*\{[^}]*--feedback-state-hue:\s*var\(--muted-foreground\)/,
+         );
+     });
+ 

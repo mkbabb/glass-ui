@@ -1,0 +1,61 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+== cure5 route,throws,bound,hold,press,place,fade 22:13:56
+route cure5 webkit: 40/40
+throws cure5 webkit: 16/16
+bound cure5 webkit: 8/8
+hold cure5 webkit: 8/8
+press cure5 webkit: 2/2
+place cure5 webkit: 10/10
+fade cure5 webkit: 4/4
+GREEN
+== merged5 route,throws,bound,hold,press,place,fade,fields 22:16:28
+route merged5 webkit: 40/40
+throws merged5 webkit: 16/16
+bound merged5 webkit: 8/8
+hold merged5 webkit: 8/8
+press merged5 webkit: 2/2
+place merged5 webkit: 10/10
+fade merged5 webkit: 4/4
+fields merged5 webkit: 4/4
+GREEN
+== base4 route,throws,bound 22:19:01
+route base4 webkit: 0/40
+   2x [forward 1440 light | back 1440 dark] the group's box travels (20 places)
+   6x [back 1440 light | forward 1440 dark] the group's box travels (21 places)
+   8x [no order 1440 light | no direction 1440 light] does not come from a side; the group's box travels (21 places)
+   8x [no windows 1440 light | one window 1440 light] does not come from a side
+   4x [forward rtl 1440 light | forward rtl 1440 dark] comes from the wrong side; the group's box travels (21 places)
+   6x [-1 over 1 at 120 ms | 1 over -1 at 120 ms] does not slide; slides 0 px at most; the group's box travels
+   3x [-1 over 1 at 300 ms | 1 over -1 at 300 ms] the group's box travels
+   3x [-1 over 1 at 300 ms rtl | 1 over -1 at 300 ms rtl] comes from the wrong side; the group's box travels
+throws base4 webkit: 4/16
+   2x [sheet light | sheet dark] passes its rest by 90.0 px
+   2x [tabs at its last stop, 0 px light | tabs at its last stop and past it, 30 px light] goes 13.6 px on past its rest
+   1x [tabs at its last stop and past it, 60 px light] goes 13.1 px on past its rest
+   1x [sheet at its last stop, 40 px light] goes 38.0 px on past its rest
+   1x [sheet at its last stop, 58 px light] goes 58.2 px on past its rest
+   1x [tabs at its last stop, 0 px dark] goes 13.2 px on past its rest
+   1x [tabs at its last stop and past it, 30 px dark] goes 13.3 px on past its rest
+   1x [tabs at its last stop and past it, 60 px dark] goes 13.0 px on past its rest
+   1x [sheet at its last stop, 40 px dark] goes 40.2 px on past its rest
+   1x [sheet at its last stop, 58 px dark] goes 58.3 px on past its rest
+bound base4 webkit: 4/8
+   4x [reaching it light | a release the page stops light] not held at its bound: {"held":false,"h":40,"v":8,"marks":0}
+RED 56
+== cure4 route,throws,bound 22:20:57
+route cure4 webkit: 28/40
+   12x [-1 over 1 at 120 ms | -1 over 1 at 300 ms] does not slide; slides 0 px at most; the group's box travels
+throws cure4 webkit: 6/16
+   2x [tabs at its last stop, 0 px light | tabs at its last stop and past it, 30 px dark] goes 12.4 px on past its rest
+   1x [tabs at its last stop and past it, 30 px light] goes 12.3 px on past its rest
+   1x [tabs at its last stop and past it, 60 px light] goes 12.1 px on past its rest
+   2x [sheet at its last stop, 40 px light | sheet at its last stop, 40 px dark] goes 36.8 px on past its rest
+   1x [sheet at its last stop, 58 px light] goes 53.6 px on past its rest
+   1x [tabs at its last stop, 0 px dark] goes 12.6 px on past its rest
+   1x [tabs at its last stop and past it, 60 px dark] goes 13.5 px on past its rest
+   1x [sheet at its last stop, 58 px dark] goes 53.5 px on past its rest
+bound cure4 webkit: 6/8
+   2x [a release the page stops light | a release the page stops dark] stays after the hand: {"held":true,"h":42.4,"v":8,"marks":0}
+RED 24
+== end 22:23:06

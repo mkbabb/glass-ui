@@ -1,0 +1,1924 @@
+diff --git a/src/components/accordion/Accordion.vue b/src/components/accordion/Accordion.vue
+index 0e52794..97e0780 100644
+--- a/src/components/accordion/Accordion.vue
++++ b/src/components/accordion/Accordion.vue
+@@ -3,6 +3,7 @@ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import { AccordionRoot as RekaAccordionRoot } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import type { SelectionMode } from "../_shared/selection";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export type AccordionValue<TMode extends SelectionMode = SelectionMode> =
+     TMode extends "single" ? string | undefined : string[];
+@@ -84,6 +85,8 @@ function outputValue(value: unknown): AccordionValue<TMode> {
+ function updateModelValue(value: unknown): void {
+     emit("update:modelValue", outputValue(value));
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/accordion/AccordionTrigger.vue b/src/components/accordion/AccordionTrigger.vue
+index 58203e3..5ec36af 100644
+--- a/src/components/accordion/AccordionTrigger.vue
++++ b/src/components/accordion/AccordionTrigger.vue
+@@ -40,6 +40,7 @@ const forwardedAttrs = computed(() => {
+ <template>
+     <RekaAccordionHeader as="h3" data-slot="accordion-header" class="disclosure-header">
+         <RekaAccordionTrigger
++            data-engagement="disclosed"
+             v-bind="forwardedAttrs"
+             as="button"
+             data-slot="accordion-trigger"
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index 364d840..26f4c39 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -250,6 +250,7 @@ defineExpose({
+       identical across every medium with no way to tell from the picture.
+     -->
+     <div
++        data-engagement="ambient"
+         class="aurora-root h-full w-full overflow-hidden"
+         :data-aurora-substrate="resolvedRenderMode"
+         :data-aurora-settled="api.isSettled.value ? '' : undefined"
+diff --git a/src/components/blob/Blob.vue b/src/components/blob/Blob.vue
+index ef64abc..c3be76e 100644
+--- a/src/components/blob/Blob.vue
++++ b/src/components/blob/Blob.vue
+@@ -9,6 +9,7 @@ import { useBlobMood } from "./composables/useBlobMood";
+ import { useBlobPointer } from "./composables/useBlobPointer";
+ import { useBlobSatellites } from "./composables/useBlobSatellites";
+ import { useMetaballRenderer } from "./composables/useMetaballRenderer";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * Blob — a gooey metaball creature on a WebGPU/WebGL2 canvas.
+@@ -302,10 +303,12 @@ defineExpose({
+     settledFrame: renderer.settledFrame,
+     rendererStatus: renderer.rendererStatus,
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+-    <div ref="wrapperRef" class="goo-blob-wrapper" :style="{ '--blob-color': color }">
++    <div data-engagement="ambient" ref="wrapperRef" class="goo-blob-wrapper" :style="{ '--blob-color': color }">
+         <canvas
+             ref="canvasRef"
+             class="goo-blob-canvas"
+@@ -318,6 +321,7 @@ defineExpose({
+         <button
+             v-if="hasPressSurface"
+             ref="hitLayerRef"
++            data-engagement="pressed"
+             type="button"
+             class="goo-blob-hit"
+             :aria-label="pressLabel"
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index d74a281..062ed9f 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -33,6 +33,7 @@ import DotRing from "../_shared/feedback/DotRing.vue";
+ import { asElement } from "../../composables/motion/core/asElement";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useBarShape } from "../_shared/shape/useBarShape";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
+ export type ButtonSize = Extract<Size, "xs" | "sm" | "md" | "lg">;
+@@ -172,10 +173,13 @@ function guardDisabledActivation(event: MouseEvent): void {
+     event.preventDefault();
+     event.stopImmediatePropagation();
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+     <Primitive
++        data-engagement="pressed"
+         :ref="captureHost"
+         :as="as"
+         :as-child="asChild"
+diff --git a/src/components/card/Card.vue b/src/components/card/Card.vue
+index 75f09cd..11d89fc 100644
+--- a/src/components/card/Card.vue
++++ b/src/components/card/Card.vue
+@@ -63,6 +63,7 @@ const selectable = computed(() => props.selected !== undefined);
+ 
+ <template>
+     <Surface
++        :data-engagement="selectable ? 'chosen' : undefined"
+         v-bind="$attrs"
+         data-slot="card"
+         :tier="tier"
+diff --git a/src/components/carousel/Carousel.vue b/src/components/carousel/Carousel.vue
+index 61da580..273498e 100644
+--- a/src/components/carousel/Carousel.vue
++++ b/src/components/carousel/Carousel.vue
+@@ -31,6 +31,7 @@ defineExpose({ deck: context.deck });
+ 
+ <template>
+     <div
++        data-engagement="dragged"
+         data-slot="carousel"
+         :data-orientation="orientation"
+         :class="cn('relative', props.class)"
+diff --git a/src/components/checkbox/Checkbox.vue b/src/components/checkbox/Checkbox.vue
+index 9480e93..d78b1b6 100644
+--- a/src/components/checkbox/Checkbox.vue
++++ b/src/components/checkbox/Checkbox.vue
+@@ -5,6 +5,9 @@ import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from "reka-ui";
+ import { type ControlProps, controlStateAttrs } from "../_shared/control";
+ import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
+ import type { CheckedState, SelectionValue } from "../_shared/selection";
++import { installPress } from "../../composables/motion/engage/engageMarks";
++
++installPress();
+ 
+ export interface CheckboxProps extends PrimitiveProps, FormFieldProps, ControlProps {
+     modelValue?: CheckedState;
+@@ -32,6 +35,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
+          it replaces bled 14px past a 16px box in every direction and made the rect
+          lie. `invalid` is stamped by the ONE shared grammar; `state` is Reka's. -->
+     <CheckboxRoot
++        data-engagement="chosen"
+         v-slot="{ state }"
+         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
+         data-slot="checkbox"
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 7673229..666969c 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -11,6 +11,7 @@ import { cn } from "../_shared/class-names";
+ import { useAccentTone } from "../../composables/color/useAccentTone";
+ import { chipVariants } from "./chipVariants";
+ import type { ChipMode, ChipProps } from "./types";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ name: "Chip", inheritAttrs: false });
+ 
+@@ -89,10 +90,13 @@ watchEffect(() => {
+         );
+     }
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+     <Toggle
++        data-engagement="chosen"
+         v-if="mode === 'selectable'"
+         v-bind="controlAttrs"
+         :model-value="modelValue"
+@@ -108,6 +112,7 @@ watchEffect(() => {
+         <slot />
+     </Toggle>
+     <button
++        data-engagement="pressed"
+         v-else-if="mode === 'action'"
+         v-bind="controlAttrs"
+         type="button"
+@@ -132,6 +137,7 @@ watchEffect(() => {
+     >
+         <span class="glass-chip__content"><slot /></span>
+         <button
++            data-engagement="pressed"
+             type="button"
+             class="glass-chip__remove focus-ring"
+             :aria-label="removeLabel"
+diff --git a/src/components/collapsible/Collapsible.vue b/src/components/collapsible/Collapsible.vue
+index 4bfbe0d..6f6d9d5 100644
+--- a/src/components/collapsible/Collapsible.vue
++++ b/src/components/collapsible/Collapsible.vue
+@@ -3,6 +3,7 @@ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import { CollapsibleRoot as RekaCollapsibleRoot } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { provideDisclosureIds } from "../_shared/disclosure/disclosure-context";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export interface CollapsibleProps {
+     /** Controlled disclosure state. */
+@@ -47,6 +48,8 @@ const forwardedAttrs = computed(() => {
+     } = attrs;
+     return forwarded;
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/collapsible/CollapsibleTrigger.vue b/src/components/collapsible/CollapsibleTrigger.vue
+index 1f708eb..76f311d 100644
+--- a/src/components/collapsible/CollapsibleTrigger.vue
++++ b/src/components/collapsible/CollapsibleTrigger.vue
+@@ -28,6 +28,7 @@ const forwardedAttrs = computed(() => {
+ 
+ <template>
+     <RekaCollapsibleTrigger
++        data-engagement="disclosed"
+         v-bind="forwardedAttrs"
+         as="button"
+         :as-child="asChild"
+diff --git a/src/components/command/Command.vue b/src/components/command/Command.vue
+index 606e89f..33ba3a9 100644
+--- a/src/components/command/Command.vue
++++ b/src/components/command/Command.vue
+@@ -6,6 +6,7 @@ import type { ComboboxValue } from "../_shared/selection";
+ import { isSelectionValue } from "../_shared/selection";
+ import type { CommandEmits, CommandProps } from "./types";
+ import { CommandRankScope } from "./rank";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /* TWO REPAIRS, ONE SHAPE.
+  *
+@@ -84,6 +85,8 @@ function updateModelValue(value: unknown): void {
+     }
+     emit("update:modelValue", value as ComboboxValue);
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -94,6 +97,7 @@ function updateModelValue(value: unknown): void {
+        The host owns the material now; a standalone `<Command>` composes a rung
+        itself (`class="glass-floating"`), which is one word and one owner. -->
+     <RekaComboboxRoot
++        data-engagement="field"
+         v-bind="rootProps"
+         data-slot="command"
+         :data-surface="props.surface"
+diff --git a/src/components/command/CommandItem.vue b/src/components/command/CommandItem.vue
+index 5324f7d..6eba164 100644
+--- a/src/components/command/CommandItem.vue
++++ b/src/components/command/CommandItem.vue
+@@ -110,6 +110,7 @@ function handleSelect(event: CommandSelectEvent) {
+ 
+ <template>
+     <RekaComboboxItem
++        data-engagement="pressed"
+         v-show="!unmatched || row.leave.value"
+         ref="itemRef"
+         v-bind="forwardedAttrs"
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index 97753c5..b7e8d89 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -8,6 +8,7 @@ import {
+     provideConfiguratorSize,
+     type ConfiguratorSize,
+ } from "./size";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * Scroll behavior for the controls column.
+@@ -363,6 +364,8 @@ const containerStyle = computed(() => {
+ // scroll-state mask — sharp at rest, feathered while overflowing). `scrollMode`
+ // thus selects the wrapper element, not a class.
+ const controlsScrolls = computed(() => props.scrollMode !== "never");
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -414,6 +417,7 @@ const controlsScrolls = computed(() => props.scrollMode !== "never");
+                     <button
+                         v-for="p in presets"
+                         :key="p.key"
++                        data-engagement="chosen"
+                         type="button"
+                         data-preset-tile
+                         :data-active="p.key === activePreset || undefined"
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index c6328b2..67b58e7 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -3,6 +3,7 @@ import "./styles.css";
+ import { computed, useId, useSlots, type HTMLAttributes } from "vue";
+ import { cn } from "../_shared/class-names";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
+@@ -96,6 +97,8 @@ const stateAttr = computed(() => (open.value ? "open" : "closed"));
+ const showActions = computed(
+     () => !!slots.actions && (props.actionsWhen === "always" || !!open.value),
+ );
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -128,6 +131,7 @@ const showActions = computed(
+              hit area. Tab order is toggle → actions. -->
+         <div data-slot="configurator-layer-header" class="configurator-layer-header">
+         <button
++            data-engagement="disclosed"
+             type="button"
+             data-slot="configurator-layer-trigger"
+             :class="
+diff --git a/src/components/configurator/ConfiguratorRow.vue b/src/components/configurator/ConfiguratorRow.vue
+index 45cb18e..c128e3b 100644
+--- a/src/components/configurator/ConfiguratorRow.vue
++++ b/src/components/configurator/ConfiguratorRow.vue
+@@ -5,6 +5,7 @@ import { RotateCcw } from "@lucide/vue";
+ import { Label } from "../label";
+ import { cn } from "../_shared/class-names";
+ import { useOptionalConfiguratorSize, type ConfiguratorSize } from "./size";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * <ConfiguratorRow> — labeled control row for a single field inside a
+@@ -112,6 +113,8 @@ const injectedSize = useOptionalConfiguratorSize();
+ const resolvedSize = computed<ConfiguratorSize | undefined>(
+     () => props.size ?? injectedSize?.value ?? undefined,
+ );
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -154,6 +157,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+             </div>
+             <button
+                 v-if="canReset"
++                data-engagement="pressed"
+                 type="button"
+                 data-slot="configurator-reset"
+                 class="tap-squish transition-control focus-ring inline-flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground/60"
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+index b199578..233f303 100644
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -5,6 +5,7 @@ import { useConstellation } from "./composables/useConstellation";
+ import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
+ import { cn } from "../_shared/class-names";
+ import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
+ 
+@@ -92,10 +93,13 @@ watch(expose.rendererStatus, (status) => emit("rendererStatus", status), {
+     flush: "sync",
+ });
+ defineExpose(expose);
++
++installPress();
+ </script>
+ 
+ <template>
+     <div
++        :data-engagement="interactive ? 'pressed' : 'ambient'"
+         ref="hostRef"
+         :class="cn('constellation', props.class)"
+         :role="interactive ? 'button' : undefined"
+diff --git a/src/components/dark-mode-toggle/DarkModeToggle.vue b/src/components/dark-mode-toggle/DarkModeToggle.vue
+index c75f3b1..584bb7d 100644
+--- a/src/components/dark-mode-toggle/DarkModeToggle.vue
++++ b/src/components/dark-mode-toggle/DarkModeToggle.vue
+@@ -3,6 +3,7 @@ import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
+ import { useGlobalDark } from "../../composables/dark";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { cn } from "../_shared/class-names";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ inheritAttrs: false });
+ 
+@@ -37,10 +38,13 @@ const forwardedAttrs = computed(() => {
+ });
+ 
+ watchEffect(() => setDisableTransitions(props.disableTransitions));
++
++installPress();
+ </script>
+ 
+ <template>
+     <button
++        data-engagement="chosen"
+         ref="button"
+         type="button"
+         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"
+diff --git a/src/components/data-table/DataTable.vue b/src/components/data-table/DataTable.vue
+index d656ad1..0f9b6f3 100644
+--- a/src/components/data-table/DataTable.vue
++++ b/src/components/data-table/DataTable.vue
+@@ -34,6 +34,7 @@ import { useDataTableResponsive } from "./composables/useDataTableResponsive";
+ import { useDataTableFit } from "./composables/useDataTableFit";
+ import { cn } from "../_shared/class-names";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ const props = withDefaults(defineProps<DataTableProps<T>>(), {
+     status: "ready",
+@@ -328,6 +329,7 @@ function rowInteraction(entry: RowEntry<T>): Record<string, unknown> {
+     return {
+         class: "data-table-row-interactive",
+         "aria-selected": selected,
++        "data-engagement": "chosen",
+         "data-state": selected ? "selected" : undefined,
+         onClick: (event: MouseEvent) => onRowClick(event, entry),
+     };
+@@ -349,6 +351,8 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+         : {};
+     return mergeProps(attrs, rowInteraction(entry), roving);
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -522,6 +526,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
+                             <FoldClip :size="foldContent(col, 'head')">
+                                 <button
+                                     v-if="col.sortable"
++                                    data-engagement="pressed"
+                                     type="button"
+                                     class="data-table-sort focus-ring"
+                                     @click="toggleSort(col)"
+diff --git a/src/components/deck/DeckStage.vue b/src/components/deck/DeckStage.vue
+index 4c6731d..3ca5a27 100644
+--- a/src/components/deck/DeckStage.vue
++++ b/src/components/deck/DeckStage.vue
+@@ -64,6 +64,7 @@ const styles = computed(() => ({
+ 
+ <template>
+     <div
++        data-engagement="dragged"
+         data-slot="deck-stage"
+         :data-register="register"
+         :data-axis="deck.axis.value"
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 4308400..be77eaa 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -40,6 +40,7 @@ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
+ import { warnTitleBeside } from "../_shared/overlay/title";
+ import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
+ import type { DismissableContentEmits } from "../_shared/interaction";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * The DISMISSAL GRAMMAR — one axis, three rungs, and every "confirm dialog" and "gate"
+@@ -469,6 +470,8 @@ const contentClass = computed(() =>
+         props.class,
+     ),
+ );
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -485,6 +488,7 @@ const contentClass = computed(() =>
+             :layer="layer.index.value"
+         />
+         <RekaDialogContent
++            data-engagement="presented"
+             v-bind="{
+                 ...forwardedToContent,
+                 ...$attrs,
+@@ -523,7 +527,7 @@ const contentClass = computed(() =>
+                  is this surface's only icon, and a static import put the whole icon module
+                  in the boot graph of every consumer that mounts a Dialog — including the
+                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
+-            <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
++            <RekaDialogClose v-if="closeVisible" data-engagement="pressed" data-slot="dialog-close">
+                 <svg
+                     class="size-(--ui-glyph)"
+                     viewBox="0 0 24 24"
+diff --git a/src/components/dialog/ModalOverlay.vue b/src/components/dialog/ModalOverlay.vue
+index e770e00..c87794a 100644
+--- a/src/components/dialog/ModalOverlay.vue
++++ b/src/components/dialog/ModalOverlay.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { computed, type HTMLAttributes } from "vue";
+ import { Presence } from "reka-ui";
++import { engagedMark } from "../../composables/motion/engage/engageMarks";
+ import { cn } from "../_shared/class-names";
+ import { scrimZ } from "../_shared/overlay/modal-layers";
+ import ModalScrim from "./ModalScrim.vue";
+@@ -150,8 +151,8 @@ const veilStyle = computed(() => ({
+     </Presence>
+     <span
+         v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
++        :data-engaged="engagedMark(true)"
+         class="glass-focus-veil"
+-        data-engaged
+         aria-hidden="true"
+         :style="veilStyle"
+     />
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index a48899a..87e8198 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -29,6 +29,7 @@
+                         :label="expandLabel"
+                     >
+                         <button
++                            data-engagement="disclosed"
+                             type="button"
+                             data-part="trigger"
+                             data-control-target
+@@ -51,6 +52,7 @@
+                             :fullscreen="true"
+                         >
+                             <button
++                                data-engagement="disclosed"
+                                 type="button"
+                                 data-part="trigger"
+                                 data-control-target
+@@ -81,6 +83,7 @@ import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay
+ import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
+ import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ inheritAttrs: false });
+ 
+@@ -425,6 +428,8 @@ onUnmounted(() => {
+     unregEsc = null;
+     syncRootOverflowLock(false);
+ });
++
++installPress();
+ </script>
+ 
+ <style src="./styles.css"></style>
+diff --git a/src/components/fourier-field/FourierField.vue b/src/components/fourier-field/FourierField.vue
+index a87fd3f..c1a13b4 100644
+--- a/src/components/fourier-field/FourierField.vue
++++ b/src/components/fourier-field/FourierField.vue
+@@ -234,6 +234,7 @@ defineExpose({
+ 
+ <template>
+     <div
++        :data-engagement="props.interactive ? 'held' : 'ambient'"
+         ref="hostRef"
+         class="fourier-field"
+         :class="{ 'fourier-field--interactive': props.interactive }"
+diff --git a/src/components/input/Input.vue b/src/components/input/Input.vue
+index 4b6b149..001e75a 100644
+--- a/src/components/input/Input.vue
++++ b/src/components/input/Input.vue
+@@ -31,6 +31,7 @@ const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs
+ 
+ <template>
+     <input
++        data-engagement="field"
+         v-bind="forwardedAttrs"
+         v-model="modelValue"
+         :type="props.type"
+diff --git a/src/components/menu/ContextMenu.vue b/src/components/menu/ContextMenu.vue
+index fe893ae..7f3d763 100644
+--- a/src/components/menu/ContextMenu.vue
++++ b/src/components/menu/ContextMenu.vue
+@@ -20,6 +20,7 @@ export interface ContextMenuEmits {
+ import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
+ import { provideMenuFamily } from "./context";
+ import { CONTEXT_MENU_FAMILY } from "./family-context";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ name: "ContextMenu", inheritAttrs: false });
+ 
+@@ -35,6 +36,8 @@ defineSlots<{ default?: () => unknown }>();
+    The parts are the shared menu family; this root hands them reka's ContextMenu
+    primitives. */
+ provideMenuFamily(CONTEXT_MENU_FAMILY);
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/menu/DropdownMenu.vue b/src/components/menu/DropdownMenu.vue
+index 1f4abef..3155c3e 100644
+--- a/src/components/menu/DropdownMenu.vue
++++ b/src/components/menu/DropdownMenu.vue
+@@ -24,6 +24,7 @@ export interface DropdownMenuEmits {
+ import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
+ import { provideMenuFamily } from "./context";
+ import { CLICK_MENU_FAMILY } from "./family-click";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ name: "DropdownMenu", inheritAttrs: false });
+ 
+@@ -45,6 +46,8 @@ defineSlots<{ default?: () => unknown }>();
+ /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
+    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
+ provideMenuFamily(CLICK_MENU_FAMILY);
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/menu/DropdownMenuCheckboxItem.vue b/src/components/menu/DropdownMenuCheckboxItem.vue
+index 0c14470..0f628d5 100644
+--- a/src/components/menu/DropdownMenuCheckboxItem.vue
++++ b/src/components/menu/DropdownMenuCheckboxItem.vue
+@@ -35,6 +35,7 @@ const ItemIndicatorComp = useMenuPart("ItemIndicator");
+ 
+ <template>
+     <component
++        data-engagement="chosen"
+         :is="CheckboxItemComp"
+         v-bind="forwardedAttrs"
+         as="div"
+diff --git a/src/components/menu/DropdownMenuItem.vue b/src/components/menu/DropdownMenuItem.vue
+index 316d653..59da60e 100644
+--- a/src/components/menu/DropdownMenuItem.vue
++++ b/src/components/menu/DropdownMenuItem.vue
+@@ -41,6 +41,7 @@ function onSelect(event: Event): void {
+ 
+ <template>
+     <component
++        data-engagement="pressed"
+         :is="ItemComp"
+         v-bind="forwardedAttrs"
+         as="div"
+diff --git a/src/components/menu/DropdownMenuRadioItem.vue b/src/components/menu/DropdownMenuRadioItem.vue
+index 7414539..afa7cfb 100644
+--- a/src/components/menu/DropdownMenuRadioItem.vue
++++ b/src/components/menu/DropdownMenuRadioItem.vue
+@@ -32,6 +32,7 @@ const ItemIndicatorComp = useMenuPart("ItemIndicator");
+ 
+ <template>
+     <component
++        data-engagement="chosen"
+         :is="RadioItemComp"
+         v-bind="forwardedAttrs"
+         as="div"
+diff --git a/src/components/menu/DropdownMenuSubTrigger.vue b/src/components/menu/DropdownMenuSubTrigger.vue
+index 75f2661..2d77608 100644
+--- a/src/components/menu/DropdownMenuSubTrigger.vue
++++ b/src/components/menu/DropdownMenuSubTrigger.vue
+@@ -25,6 +25,7 @@ const SubTriggerComp = useMenuPart("SubTrigger");
+ 
+ <template>
+     <component
++        data-engagement="disclosed"
+         :is="SubTriggerComp"
+         v-bind="forwardedAttrs"
+         as="div"
+diff --git a/src/components/menu/DropdownMenuTrigger.vue b/src/components/menu/DropdownMenuTrigger.vue
+index 0dffe18..a8173ed 100644
+--- a/src/components/menu/DropdownMenuTrigger.vue
++++ b/src/components/menu/DropdownMenuTrigger.vue
+@@ -64,6 +64,7 @@ function onClickCapture(event: MouseEvent): void {
+ 
+ <template>
+     <component
++        data-engagement="disclosed"
+         :is="TriggerComp"
+         v-bind="forwardedAttrs"
+         as="button"
+diff --git a/src/components/number-field/NumberField.vue b/src/components/number-field/NumberField.vue
+index 07987b3..7d9c570 100644
+--- a/src/components/number-field/NumberField.vue
++++ b/src/components/number-field/NumberField.vue
+@@ -1,6 +1,7 @@
+ <script setup lang="ts">
+ import { NumberFieldRoot, useForwardPropsEmits } from "reka-ui";
+-import { computed, type HTMLAttributes, provide, useAttrs } from "vue";
++import { computed, type HTMLAttributes, onScopeDispose, provide, ref, useAttrs } from "vue";
++import { heldMark, isDisabled } from "../../composables/motion/engage/engageMarks";
+ import { cn } from "../_shared/class-names";
+ import type { ControlSize } from "../_shared/control";
+ import { useFieldControlState } from "../_shared/field/control";
+@@ -46,7 +47,32 @@ const size = computed(() => props.size);
+ // widget that carries the role — the spinbutton. They travel down the context and
+ // land on NumberFieldInput, which is also the element a screen reader's forms mode
+ // stops on. The root keeps only the forwarded attrs a caller aimed at it.
+-provide(numberFieldContextKey, { ariaInvalid, required, size });
++// A pressed step button holds the field until the hand leaves, wherever it leaves, and a
++// step that reaches its bound under the hand keeps it. A button with nothing left to step
++// is disabled, by itself or by a fieldset, and holds nothing.
++const holding = ref(false);
++// Heard on the way down, so a page that stops the release still lets go. A `blur` is the
++// window's own: on the way down every field's would come too.
++const ENDS = [
++    ["pointerup", true],
++    ["pointercancel", true],
++    ["blur", false],
++] as const;
++function release(): void {
++    holding.value = false;
++    for (const [type, down] of ENDS) window.removeEventListener(type, release, down);
++}
++function hold(event: PointerEvent): void {
++    if (event.button !== 0 || props.readonly) return;
++    if (isDisabled(event.currentTarget as Element)) return;
++    holding.value = true;
++    for (const [type, down] of ENDS) window.addEventListener(type, release, down);
++}
++onScopeDispose(() => {
++    if (holding.value) release();
++});
++
++provide(numberFieldContextKey, { ariaInvalid, required, size, hold });
+ 
+ const forwarded = useForwardPropsEmits(delegatedProps, emits);
+ const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }));
+@@ -54,6 +80,8 @@ const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }
+ 
+ <template>
+     <NumberFieldRoot
++        data-engagement="held"
++        :data-held="heldMark(holding)"
+         data-slot="number-field"
+         v-bind="bindings"
+         :class="cn('number-field', props.class)"
+diff --git a/src/components/number-field/NumberFieldStep.vue b/src/components/number-field/NumberFieldStep.vue
+index 43194f7..e2f2295 100644
+--- a/src/components/number-field/NumberFieldStep.vue
++++ b/src/components/number-field/NumberFieldStep.vue
+@@ -52,6 +52,7 @@ const glyph = computed(() => (props.direction === "increment" ? Plus : Minus));
+             emphasis="secondary"
+             :size="context.size.value"
+             iconOnly
++            @pointerdown="context.hold"
+             :class="
+                 cn(
+                     'number-field__step',
+diff --git a/src/components/number-field/context.ts b/src/components/number-field/context.ts
+index 832ef34..c8a9aea 100644
+--- a/src/components/number-field/context.ts
++++ b/src/components/number-field/context.ts
+@@ -7,6 +7,8 @@ export interface NumberFieldContext {
+     /** The one size rung, threaded to the input AND the steppers so the stepper
+      *  box and the field height cannot disagree. */
+     size: ComputedRef<ControlSize>;
++    /** A step button is pressed: the field is held until the hand leaves. */
++    hold: (event: PointerEvent) => void;
+ }
+ 
+ export const numberFieldContextKey: InjectionKey<NumberFieldContext> = Symbol(
+diff --git a/src/components/number-field/styles.css b/src/components/number-field/styles.css
+index c15f496..f704ff2 100644
+--- a/src/components/number-field/styles.css
++++ b/src/components/number-field/styles.css
+@@ -9,6 +9,19 @@
+         align-items: center;
+     }
+ 
++    /* Held by a step button, the field grows on its height alone, and comes back when the
++       hand leaves. The wait keeps a tap still. */
++    @media (prefers-reduced-motion: no-preference) {
++        .number-field {
++            transition: scale var(--spring-dock-duration) var(--spring-dock);
++        }
++
++        .number-field[data-held] {
++            scale: 1 1.06;
++            transition-delay: 120ms;
++        }
++    }
++
+     .number-field > * {
+         grid-row: 1;
+     }
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index d2cad5c..2b4e263 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -6,6 +6,7 @@ import { deepActive } from "../_shared/focus";
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
+ import { usePagerWorm } from "./worm";
++import { installPress, showPressOn } from "../../composables/motion/engage/engageMarks";
+ 
+ /* PagerDots — the ONE position-dot rail, and the survivor of the fold.
+    Both registers compose it: the carousel's dots and the deck's group pager are
+@@ -124,8 +125,10 @@ const neckEl = ref<HTMLElement | null>(null);
+ // per-index dot element map (keyed by member index, NOT render position).
+ const dotEls = new Map<number, HTMLButtonElement>();
+ function setDot(i: number, el: Element | null): void {
+-    if (el) dotEls.set(i, el as HTMLButtonElement);
+-    else dotEls.delete(i);
++    if (!el) return void dotEls.delete(i);
++    dotEls.set(i, el as HTMLButtonElement);
++    // The button is a clear target; the pip is what the eye presses, so it takes the mark.
++    showPressOn(el, () => bedDotEls.get(i));
+ }
+ // the crisp bed pips — the worm's geometry memo measures this grid.
+ const bedDotEls = new Map<number, HTMLElement>();
+@@ -286,7 +289,6 @@ function cancelNamePress(): void {
+     namePressFrom = null;
+ }
+ function onDotDown(i: number, event: PointerEvent): void {
+-    pressIndex.value = i;
+     pressNamed = false;
+     cancelNamePress();
+     if (!named.value || event.pointerType === "mouse") return;
+@@ -303,7 +305,6 @@ function onDotMove(event: PointerEvent): void {
+     if (moved > NAME_PRESS_SLOP_PX) cancelNamePress();
+ }
+ function onDotEnd(event: PointerEvent): void {
+-    releasePress();
+     cancelNamePress();
+     if (pressNamed) nameIndex.value = null;
+     if (event.type === "pointercancel") pressNamed = false;
+@@ -315,13 +316,9 @@ onBeforeUnmount(cancelNamePress);
+ 
+ // The hand's state, held where the paint is. The pips live in the bed layer and
+ // the pointer is over a button in a different layer, so no CSS selector relates
+-// them; two integers do. Before this, rest, hover and press computed
++// them: an integer does for the hover, and the press mark is shown on the pip. Before this, rest, hover and press computed
+ // byte-identical on a rail whose own README promised a hover.
+ const hoverIndex = ref<number | null>(null);
+-const pressIndex = ref<number | null>(null);
+-function releasePress(): void {
+-    pressIndex.value = null;
+-}
+ 
+ // ── THE ROVING-TABINDEX CONTRACT — the library's ONE paging key table ────────
+ // Exactly one tab stop; axis-derived arrows; Home/End; PageUp/PageDown; digit
+@@ -414,6 +411,8 @@ const liveMessage = computed(() => {
+     const name = props.slideLabel?.(activeIndex.value);
+     return name ? `${base}: ${name}` : base;
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -448,7 +447,6 @@ const liveMessage = computed(() => {
+                     :style="{ '--pip-rank': pipRank(i) }"
+                     :data-active="i === activeIndex ? '' : undefined"
+                     :data-hover="i === hoverIndex ? '' : undefined"
+-                    :data-press="i === pressIndex ? '' : undefined"
+                     :data-edge="
+                         (i === shown[0] && win.clippedStart) ||
+                         (i === shown[shown.length - 1] && win.clippedEnd)
+@@ -479,6 +477,7 @@ const liveMessage = computed(() => {
+                 >
+                     <component :is="named ? TooltipTrigger : Bare" as-child>
+                         <button
++                            data-engagement="chosen"
+                             :ref="(el) => setDot(i, el as Element | null)"
+                             type="button"
+                             :role="pattern === 'group' ? undefined : 'tab'"
+diff --git a/src/components/popover/Popover.vue b/src/components/popover/Popover.vue
+index a17dfbe..635ae50 100644
+--- a/src/components/popover/Popover.vue
++++ b/src/components/popover/Popover.vue
+@@ -7,6 +7,7 @@ import {
+ import type { Trigger } from "../_shared/axes";
+ import { useDockParticipation } from "../_shared/overlay";
+ import { providePopoverUnion } from "./popoverContext";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export type PopoverTriggerMode = Extract<Trigger, "click" | "hover">;
+ 
+@@ -103,6 +104,8 @@ useDockParticipation({
+         if (resolvedOpen.value) updateOpen(false);
+     },
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index 515e9f1..98f9085 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -310,6 +310,7 @@ const onEscapeKeyDown = useLayerEscape({
+             v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
+         />
+         <component
++            data-engagement="presented"
+             :is="ContentComp"
+             ref="contentRef"
+             v-bind="{
+diff --git a/src/components/popover/PopoverTrigger.vue b/src/components/popover/PopoverTrigger.vue
+index 825395e..456497a 100644
+--- a/src/components/popover/PopoverTrigger.vue
++++ b/src/components/popover/PopoverTrigger.vue
+@@ -43,6 +43,7 @@ const controls = computed(() =>
+ 
+ <template>
+     <RekaHoverCardTrigger
++        data-engagement="disclosed"
+         v-if="usesHoverRoot"
+         v-bind="forwardedAttrs"
+         as="button"
+@@ -53,6 +54,7 @@ const controls = computed(() =>
+     </RekaHoverCardTrigger>
+ 
+     <RekaPopoverTrigger
++        data-engagement="disclosed"
+         v-else
+         v-bind="forwardedAttrs"
+         as="button"
+diff --git a/src/components/radio-group/RadioGroup.vue b/src/components/radio-group/RadioGroup.vue
+index 52a28e0..d37eefd 100644
+--- a/src/components/radio-group/RadioGroup.vue
++++ b/src/components/radio-group/RadioGroup.vue
+@@ -27,6 +27,7 @@ import { computed } from "vue";
+ import { RadioGroupRoot, useForwardProps } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { controlStateAttrs } from "../_shared/control";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ const props = withDefaults(defineProps<RadioGroupProps>(), {
+     orientation: "vertical",
+@@ -66,6 +67,8 @@ const forwarded = useForwardProps(delegatedProps);
+ function updateModelValue(value: unknown): void {
+     emit("update:modelValue", value as SelectionValue);
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/radio-group/RadioGroupItem.vue b/src/components/radio-group/RadioGroupItem.vue
+index 6d0c21d..098d142 100644
+--- a/src/components/radio-group/RadioGroupItem.vue
++++ b/src/components/radio-group/RadioGroupItem.vue
+@@ -34,6 +34,7 @@ const forwardedProps = useForwardProps(delegatedProps);
+          gap 0 the in-flow seat reproduces the shipped 44px pitch exactly — 18 + 26 =
+          44 — so the group keeps its rhythm and the overlap becomes impossible. -->
+     <RadioGroupItem
++        data-engagement="chosen"
+         data-slot="radio-group-item"
+         v-bind="forwardedProps"
+         :class="cn('control-bit tap-squish', props.class)"
+diff --git a/src/components/select/Select.vue b/src/components/select/Select.vue
+index b602ea7..a341f39 100644
+--- a/src/components/select/Select.vue
++++ b/src/components/select/Select.vue
+@@ -23,6 +23,7 @@ export interface SelectEmits {
+ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
+ import { isSelectionValue } from "../_shared/selection";
+ import { provideSelectOpenInput } from "./openInput";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ defineOptions({ name: "Select", inheritAttrs: false });
+ 
+@@ -37,6 +38,8 @@ function updateModelValue(value: unknown): void {
+     }
+     emit("update:modelValue", value);
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/select/SelectItem.vue b/src/components/select/SelectItem.vue
+index b9ee7d6..a85f3d3 100644
+--- a/src/components/select/SelectItem.vue
++++ b/src/components/select/SelectItem.vue
+@@ -60,6 +60,7 @@ const indicator = computed<MenuRowIndicator>(() =>
+ 
+ <template>
+     <RekaSelectItem
++        data-engagement="chosen"
+         v-bind="forwardedAttrs"
+         :value="props.value"
+         :disabled="props.disabled"
+diff --git a/src/components/select/SelectScrollButton.vue b/src/components/select/SelectScrollButton.vue
+index e5e9c15..692cfd7 100644
+--- a/src/components/select/SelectScrollButton.vue
++++ b/src/components/select/SelectScrollButton.vue
+@@ -42,6 +42,7 @@ const rootClass = computed(() =>
+ <template>
+     <RekaSelectScrollUpButton
+         v-if="props.direction === 'up'"
++        data-engagement="pressed"
+         v-bind="forwardedAttrs"
+         :class="rootClass"
+     >
+@@ -49,7 +50,12 @@ const rootClass = computed(() =>
+             <ChevronUp class="h-4 w-4" />
+         </slot>
+     </RekaSelectScrollUpButton>
+-    <RekaSelectScrollDownButton v-else v-bind="forwardedAttrs" :class="rootClass">
++    <RekaSelectScrollDownButton
++        v-else
++        data-engagement="pressed"
++        v-bind="forwardedAttrs"
++        :class="rootClass"
++    >
+         <slot>
+             <ChevronDown class="h-4 w-4" />
+         </slot>
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 613c25e..57016bd 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -53,6 +53,7 @@ const forwardedAttrs = computed(() => {
+        without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+        target on a phone. -->
+     <RekaSelectTrigger
++        data-engagement="disclosed"
+         data-slot="select-trigger"
+         data-control-target
+         v-bind="forwardedAttrs"
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index d68368c..aa26044 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -39,6 +39,7 @@ import {
+ import { useSheetSlide } from "./detents/use";
+ import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
+ import type { DismissableContentEmits } from "../_shared/interaction";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export interface SheetContentProps {
+     forceMount?: boolean;
+@@ -540,6 +541,8 @@ const contentStyle = computed<CSSProperties>(() => ({
+     ...(springStyle.value ?? {}),
+     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
+ }));
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -557,6 +560,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+              site's fade of `--sheet-fade` here takes the frost with the plate. -->
+         <div v-if="present" data-slot="sheet" style="display: contents">
+             <RekaDialogContent
++                data-engagement="presented"
+                 v-bind="{
+                     ...forwardedToContent,
+                     ...$attrs,
+@@ -605,7 +609,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+ 
+                      DOM-FIRST, as on the plate: authored ahead of the content so tab order,
+                      DOM order and the family's one contract agree. -->
+-                <RekaDialogClose data-slot="dialog-close">
++                <RekaDialogClose data-engagement="pressed" data-slot="dialog-close">
+                     <svg
+                         class="size-(--ui-glyph)"
+                         viewBox="0 0 24 24"
+@@ -627,6 +631,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                      plate-wide, which is a plate reacting to nothing. -->
+                 <div
+                     v-if="detented"
++                    data-engagement="dragged"
+                     data-slot="sheet-detent-handle"
+                     role="slider"
+                     tabindex="0"
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3242aa3..1cb7a67 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -42,6 +42,7 @@ import {
+     useForwardPropsEmits,
+ } from "reka-ui";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
++import { heldMark } from "../../composables/motion/engage/engageMarks";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+ import { useDockHold } from "../dock/composables/useDockHold";
+@@ -1717,6 +1718,7 @@ try {
+ 
+ <template>
+     <SliderRoot
++        data-engagement="held"
+         v-slot="{ modelValue: values }"
+         data-slot="slider"
+         ref="sliderRootRef"
+@@ -1732,7 +1734,7 @@ try {
+         :data-motion-count="pressMotions > 2 ? pressMotions : undefined"
+         :data-size="s"
+         :data-invalid="props.invalid || undefined"
+-        :data-held="isHeld || undefined"
++        :data-held="heldMark(isHeld)"
+         :data-inverted="props.inverted || undefined"
+         :data-motion="motionAxis.dataMotion.value"
+         :data-touch="touched || undefined"
+diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
+index 577463a..b769200 100644
+--- a/src/components/sortable-list/SortableHandle.vue
++++ b/src/components/sortable-list/SortableHandle.vue
+@@ -23,6 +23,7 @@ const accessibleLabel = computed(
+          `touch-action: none`), composed here rather than forked — the register's home
+          move out of `tabs/styles/` is W-TABS's, and this component only consumes it. -->
+     <button
++        data-engagement="dragged"
+         v-bind="attrs"
+         :type="type"
+         class="sortable-handle glass-drag-grabbable"
+diff --git a/src/components/sortable-list/SortableList.vue b/src/components/sortable-list/SortableList.vue
+index 1c2001d..4c8a0c1 100644
+--- a/src/components/sortable-list/SortableList.vue
++++ b/src/components/sortable-list/SortableList.vue
+@@ -64,6 +64,7 @@ defineExpose({
+ 
+ <template>
+     <ul
++        data-engagement="dragged"
+         :ref="sortable.container.ref"
+         class="sortable-list"
+         v-bind="{ ...attrs, ...sortable.container.dataAttrs }"
+diff --git a/src/components/switch/Switch.vue b/src/components/switch/Switch.vue
+index aecb2fa..fee849f 100644
+--- a/src/components/switch/Switch.vue
++++ b/src/components/switch/Switch.vue
+@@ -5,6 +5,9 @@ import { cn } from "../_shared/class-names";
+ import { type ControlProps, controlStateAttrs } from "../_shared/control";
+ import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
+ import type { SelectionValue } from "../_shared/selection";
++import { installPress } from "../../composables/motion/engage/engageMarks";
++
++installPress();
+ 
+ export interface SwitchProps extends PrimitiveProps, FormFieldProps, ControlProps {
+     modelValue?: boolean;
+@@ -41,6 +44,7 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
+          pad against a 1px perimeter is symmetric at rest AND checked, and always
+          was; the refuted "fix" to 48 × 24 / pad 2 is what would have broken it. -->
+     <SwitchRoot
++        data-engagement="chosen"
+         data-slot="switch"
+         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
+         :class="cn('switch control-bit tap-squish', props.class)"
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 3d2839d..59d5e0e 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -33,6 +33,7 @@ import { useStripReading } from "./composables/useStripOverflow";
+ import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
+ // Motion weight is the sole drag-enrichment axis.
+ import { useMotionAxis } from "../_shared/useMotionAxis";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
+     variant: "pill",
+@@ -160,6 +161,8 @@ function onMobileUpdate(value: unknown) {
+     const hit = props.options.find((option) => option.value === value);
+     if (hit) model.value = hit.value;
+ }
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -280,6 +283,7 @@ function onMobileUpdate(value: unknown) {
+                  attributes themselves are untouched. -->
+             <template v-for="(option, idx) in stripOptions" :key="option.value">
+                 <button
++                    data-engagement="chosen"
+                     type="button"
+                     :ref="
+                         (el) => {
+diff --git a/src/components/textarea/Textarea.vue b/src/components/textarea/Textarea.vue
+index 1b14fe2..7aa7c7a 100644
+--- a/src/components/textarea/Textarea.vue
++++ b/src/components/textarea/Textarea.vue
+@@ -42,6 +42,7 @@ const rowsStyle = computed(() => {
+ 
+ <template>
+     <textarea
++        data-engagement="field"
+         v-bind="forwardedAttrs"
+         v-model="modelValue"
+         :disabled="props.disabled"
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index d21fed5..03ec533 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -6,6 +6,7 @@ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+ import { useSpring } from "../../composables/motion/spring/useSpring";
+ import { accentFor, aggregate, fillFor, layout } from "./geometry";
+ import type { TimelineProps, TimelineSegment } from "./types";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /**
+  * <Timeline> — ONE normalized reporting axis.
+@@ -288,6 +289,8 @@ function onMarkLeave(seg: TimelineSegment): void {
+ }
+ 
+ defineExpose({ value });
++
++installPress();
+ </script>
+ 
+ <template>
+@@ -339,6 +342,7 @@ defineExpose({ value });
+                 :style="{ '--tl-at': String(spans[i]?.at ?? 0), '--tl-accent': accentOf(seg, i) }"
+             >
+                 <button
++                    data-engagement="pressed"
+                     :ref="(el) => { if (el) markRefs[i] = el as HTMLButtonElement; }"
+                     type="button"
+                     class="tl__mark"
+diff --git a/src/components/toast/Toast.vue b/src/components/toast/Toast.vue
+index 72211bc..a39b129 100644
+--- a/src/components/toast/Toast.vue
++++ b/src/components/toast/Toast.vue
+@@ -95,6 +95,7 @@ const leave = useLeaveFinished({
+ 
+ <template>
+     <ToastRoot
++        data-engagement="presented"
+         data-slot="toast"
+         :data-tone="tone"
+         :data-surface="surface"
+diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
+index 5ec8595..631b94c 100644
+--- a/src/components/toast/ToastAction.vue
++++ b/src/components/toast/ToastAction.vue
+@@ -13,6 +13,7 @@ const props = defineProps<ToastActionProps>();
+ 
+ <template>
+     <RekaToastAction
++        data-engagement="pressed"
+         :alt-text="props.altText"
+         :class="
+             cn(
+diff --git a/src/components/toast/ToastClose.vue b/src/components/toast/ToastClose.vue
+index 94c13ec..9aaac4f 100644
+--- a/src/components/toast/ToastClose.vue
++++ b/src/components/toast/ToastClose.vue
+@@ -25,6 +25,7 @@ const ariaLabel = computed(
+ 
+ <template>
+     <RekaToastClose
++        data-engagement="pressed"
+         :aria-label="ariaLabel"
+         :class="
+             cn(
+diff --git a/src/components/toast/Toaster.vue b/src/components/toast/Toaster.vue
+index 04aada8..9b6694d 100644
+--- a/src/components/toast/Toaster.vue
++++ b/src/components/toast/Toaster.vue
+@@ -7,6 +7,7 @@ import ToastTitle from "./ToastTitle.vue";
+ import ToastDescription from "./ToastDescription.vue";
+ import { useToastQueue, removeToast } from "./use-toast";
+ import { cn } from "../_shared/class-names";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export type ToasterPosition =
+     | "top-left"
+@@ -91,6 +92,8 @@ const viewportClass = computed(() => {
+     const [direction, edge] = VIEWPORT_ANCHOR[props.position];
+     return cn(VIEWPORT_BASE, direction, VIEWPORT_PAD, edge, VIEWPORT_WIDTH);
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/toggle-group/ToggleGroup.vue b/src/components/toggle-group/ToggleGroup.vue
+index c7c7399..67d96a8 100644
+--- a/src/components/toggle-group/ToggleGroup.vue
++++ b/src/components/toggle-group/ToggleGroup.vue
+@@ -10,6 +10,7 @@ import {
+ import type { SelectionMode, SelectionValue } from "../_shared/selection";
+ import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
+ import { provideToggleGroupContext, type ToggleItemEntry } from "./context";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ /* THE SELECTION ROW. `<ToggleGroup>` is an unbounded, WRAPPING row of individually
+  * bounded pills; `<SegmentedTabs>` is the segmented CONTROL — a bounded strip with a
+@@ -139,6 +140,8 @@ provideToggleGroupContext({
+     select: (entry) => selection.select(entry.value, ordered.value.indexOf(entry)),
+     disabled: computed(() => props.disabled ?? false),
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/components/toggle-group/ToggleGroupItem.vue b/src/components/toggle-group/ToggleGroupItem.vue
+index 035608d..38d1943 100644
+--- a/src/components/toggle-group/ToggleGroupItem.vue
++++ b/src/components/toggle-group/ToggleGroupItem.vue
+@@ -78,6 +78,7 @@ const isDisabled = computed(() => entry.disabled());
+ 
+ <template>
+     <button
++        data-engagement="chosen"
+         ref="el"
+         type="button"
+         data-slot="toggle-group-item"
+diff --git a/src/components/tooltip/TooltipContent.vue b/src/components/tooltip/TooltipContent.vue
+index 7f629ed..224cbda 100644
+--- a/src/components/tooltip/TooltipContent.vue
++++ b/src/components/tooltip/TooltipContent.vue
+@@ -212,6 +212,7 @@ const contentAttrs = computed(() =>
+            trigger (WCAG 1.4.13): the rendered text is the announcement, and an
+            icon-only trigger labels ITSELF. -->
+         <RekaTooltipContent
++            data-engagement="presented"
+             v-bind="{
+                 ...placementProps,
+                 ...forwardedAttrs,
+diff --git a/src/components/tooltip/TooltipTrigger.vue b/src/components/tooltip/TooltipTrigger.vue
+index c7ad9c9..d71d1da 100644
+--- a/src/components/tooltip/TooltipTrigger.vue
++++ b/src/components/tooltip/TooltipTrigger.vue
+@@ -2,6 +2,7 @@
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+ import { TooltipTrigger as RekaTooltipTrigger } from "reka-ui";
+ import type { PrimitiveProps } from "../_shared/primitive";
++import { installPress } from "../../composables/motion/engage/engageMarks";
+ 
+ export interface TooltipTriggerProps {
+     /** Merge trigger behavior into one interactive child. */
+@@ -19,8 +20,10 @@ defineSlots<{ default?: () => unknown }>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const { as: _as, reference: _reference, ...forwarded } = attrs;
+-    return props.asChild ? forwarded : { ...forwarded, type: "button" };
++    return props.asChild ? forwarded : { "data-engagement": "pressed", ...forwarded, type: "button" };
+ });
++
++installPress();
+ </script>
+ 
+ <template>
+diff --git a/src/composables/motion/engage/engageClasses.ts b/src/composables/motion/engage/engageClasses.ts
+new file mode 100644
+index 0000000..171b4c9
+--- /dev/null
++++ b/src/composables/motion/engage/engageClasses.ts
+@@ -0,0 +1,89 @@
++// What each component is to a hand: every directory under `src/components/` declares one of
++// nine classes, and what it renders carries it as `data-engagement`: the root, or the part
++// that is pressed on its own (a trigger, an item, a tab). A static part carries no mark.
++
++/** The nine classes. */
++export type EngageClass =
++    | "pressed"
++    | "chosen"
++    | "held"
++    | "dragged"
++    | "disclosed"
++    | "presented"
++    | "field"
++    | "ambient"
++    | "static";
++
++/** What each class answers with. A press shows on the first three rows' own parts. */
++export const ENGAGE_CLASSES: Readonly<Record<EngageClass, string>> = {
++    pressed: "a command: its tone deepens while the press lasts",
++    chosen: "a state: the state's own mark changes",
++    disclosed: "a trigger: what it opens appears",
++    held: "a value under the hand: it stays engaged until the hand leaves",
++    dragged: "a body that follows the hand and settles without passing its rest",
++    presented: "a surface that arrives over the page",
++    field: "text entry: the caret and the focus ring answer",
++    ambient: "a picture that moves by itself and takes no press",
++    static: "nobody presses it: it reports, labels or lays out",
++} as const;
++
++/** Each directory's class. */
++export const ENGAGE_MEMBERS = {
++    accordion: "disclosed",
++    alert: "static",
++    aurora: "ambient",
++    avatar: "static",
++    badge: "static",
++    blob: "ambient",
++    button: "pressed",
++    card: "static",
++    carousel: "dragged",
++    checkbox: "chosen",
++    chip: "chosen",
++    collapsible: "disclosed",
++    command: "field",
++    configurator: "static",
++    constellation: "ambient",
++    "dark-mode-toggle": "chosen",
++    "data-table": "static",
++    deck: "dragged",
++    dialog: "presented",
++    dock: "held",
++    "dot-ring": "static",
++    easing: "static",
++    "expandable-container": "disclosed",
++    "fading-scroll": "static",
++    "fourier-field": "ambient",
++    handmark: "static",
++    "infinite-scroll": "static",
++    input: "field",
++    label: "static",
++    "labeled-field": "static",
++    menu: "disclosed",
++    metric: "static",
++    "music-staff": "static",
++    "number-field": "held",
++    "pager-dots": "chosen",
++    popover: "disclosed",
++    progress: "static",
++    "radio-group": "chosen",
++    "scroll-progress-rim": "static",
++    select: "disclosed",
++    separator: "static",
++    sheet: "presented",
++    skeleton: "static",
++    slider: "held",
++    "sortable-list": "dragged",
++    "status-dot": "static",
++    surface: "static",
++    switch: "chosen",
++    table: "static",
++    tabs: "chosen",
++    "text-mark": "static",
++    textarea: "field",
++    timeline: "static",
++    toast: "presented",
++    "toggle-group": "chosen",
++    tooltip: "presented",
++    typewriter: "static",
++} as const satisfies Readonly<Record<string, EngageClass>>;
+diff --git a/src/composables/motion/engage/engageMarks.ts b/src/composables/motion/engage/engageMarks.ts
+new file mode 100644
+index 0000000..ed753a5
+--- /dev/null
++++ b/src/composables/motion/engage/engageMarks.ts
+@@ -0,0 +1,98 @@
++// The one owner of the three engagement attributes. A component says that it is held or
++// engaged and binds the value it gets; the press is read from the document.
++//
++//   data-press    the part under a primary press, by pointer or by key
++//   data-held     a control whose value the hand is holding
++//   data-engaged  a surface engaged for as long as it shows
++
++/** `:data-held` for a control the hand holds. */
++export const heldMark = (held: boolean): true | undefined => held || undefined;
++
++/** `:data-engaged` for a surface engaged for as long as it shows. */
++export const engagedMark = (engaged: boolean): "" | undefined => (engaged ? "" : undefined);
++
++/** Whether a control takes no press: by its own state, or by a fieldset around it. */
++export const isDisabled = (el: Element): boolean =>
++    el.matches(':disabled, [data-disabled], [aria-disabled="true"]');
++
++const shownOn = new WeakMap<Element, () => Element | undefined>();
++
++/** Shows a control's press on the part that draws it (a pager's pip for its clear target),
++ *  in place of the control. */
++export function showPressOn(control: Element, part: () => Element | undefined): void {
++    shownOn.set(control, part);
++}
++
++const PRESS_ATTR = "data-press";
++/** A press shows for at least this long, so a tap is seen. */
++const PRESS_FLOOR_MS = 120;
++const PRESSABLE =
++    '[data-engagement="pressed"], [data-engagement="chosen"], [data-engagement="disclosed"]';
++/** Where a press stops: a part that says what it is, or a site's own control. */
++const ANSWERS =
++    "[data-engagement], a[href], button, input, select, textarea, summary, [contenteditable]";
++
++let installed = false;
++let marked: Element | null = null;
++let since = 0;
++let timer: ReturnType<typeof setTimeout> | undefined;
++
++function lift(): void {
++    clearTimeout(timer);
++    marked?.removeAttribute(PRESS_ATTR);
++    marked = null;
++}
++
++function release(): void {
++    if (!marked) return;
++    clearTimeout(timer);
++    timer = setTimeout(lift, Math.max(0, PRESS_FLOOR_MS - (performance.now() - since)));
++}
++
++function press(el: Element | undefined): void {
++    lift();
++    if (!el?.matches(PRESSABLE) || isDisabled(el)) return;
++    const part = shownOn.get(el)?.() ?? el;
++    // A site's own mark of this name stays the site's.
++    if (part.hasAttribute(PRESS_ATTR)) return;
++    marked = part;
++    since = performance.now();
++    part.setAttribute(PRESS_ATTR, "");
++}
++
++const answers = (node: EventTarget): node is Element =>
++    node instanceof Element && node.matches(ANSWERS);
++
++/**
++ * Starts the press mark. One set of passive listeners on the document serves every control,
++ * however many ask.
++ */
++export function installPress(): void {
++    if (installed || typeof document === "undefined") return;
++    installed = true;
++    const passive = { capture: true, passive: true } as const;
++    document.addEventListener(
++        "pointerdown",
++        (event) => {
++            if (!event.isPrimary || event.button !== 0) return;
++            // The nearest part that answers takes the press: a field inside a pressable
++            // row is not a press on the row.
++            press(event.composedPath().find(answers));
++        },
++        passive,
++    );
++    document.addEventListener(
++        "keydown",
++        (event) => {
++            if (event.repeat || (event.key !== " " && event.key !== "Enter")) return;
++            // A key acts on the focused element alone.
++            const [target] = event.composedPath();
++            press(target instanceof Element ? target : undefined);
++        },
++        passive,
++    );
++    for (const type of ["pointerup", "pointercancel", "keyup"] as const) {
++        document.addEventListener(type, release, passive);
++    }
++    window.addEventListener("blur", lift);
++}
+diff --git a/tests/composables/motion/engage-marks.test.ts b/tests/composables/motion/engage-marks.test.ts
+new file mode 100644
+index 0000000..e737df1
+--- /dev/null
++++ b/tests/composables/motion/engage-marks.test.ts
+@@ -0,0 +1,194 @@
++// The press mark: one on the part under a primary press, by pointer or key, lifted after it.
++import { mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { h, nextTick } from "vue";
++import { Card } from "@glass/components/card";
++import { ExpandableContainer } from "@glass/components/expandable-container";
++import { Input } from "@glass/components/input";
++import { NumberField, NumberFieldInput, NumberFieldStep } from "@glass/components/number-field";
++import { PagerDots } from "@glass/components/pager-dots";
++import { Tooltip, TooltipProvider, TooltipTrigger } from "@glass/components/tooltip";
++import {
++    engagedMark,
++    heldMark,
++    installPress,
++    isDisabled,
++    showPressOn,
++} from "@glass/composables/motion/engage/engageMarks";
++
++const marked = () => [...document.querySelectorAll("[data-press]")].map((e) => e.id);
++const point = (type: string, target: Element, init: Record<string, unknown> = {}) => {
++    const event = new MouseEvent(type, { bubbles: true, composed: true, button: 0, ...init });
++    Object.defineProperty(event, "isPrimary", { value: init.isPrimary ?? true });
++    target.dispatchEvent(event);
++};
++const el = (id: string) => document.getElementById(id)!;
++
++beforeEach(() => {
++    vi.useFakeTimers();
++    installPress();
++    installPress();
++    document.body.innerHTML = `
++        <div id="row" data-engagement="chosen"><button id="act" data-engagement="pressed"><i id="glyph"></i></button><input id="field"></div>
++        <button id="off" data-engagement="pressed" disabled></button>
++        <div id="still" data-engagement="static"></div>
++        <div id="tile" data-engagement="chosen"><p id="words"></p><a id="link" href="#x"></a><select id="own"></select></div>`;
++});
++afterEach(() => {
++    window.dispatchEvent(new Event("blur"));
++    vi.useRealTimers();
++});
++
++describe("the press mark", () => {
++    it("marks the innermost pressable part and lifts after its floor", () => {
++        point("pointerdown", el("glyph"));
++        expect(marked()).toEqual(["act"]);
++        point("pointerup", el("glyph"));
++        expect(marked()).toEqual(["act"]);
++        vi.advanceTimersByTime(130);
++        expect(marked()).toEqual([]);
++    });
++
++    it("marks nothing for a disabled or a static part, a second pointer or another button", () => {
++        point("pointerdown", el("off"));
++        point("pointerdown", el("still"));
++        point("pointerdown", el("act"), { isPrimary: false });
++        point("pointerdown", el("act"), { button: 2 });
++        expect(marked()).toEqual([]);
++    });
++
++    it("stops at the first part that answers, a site's own controls included", () => {
++        for (const id of ["field", "link", "own"]) {
++            point("pointerdown", el(id));
++            expect(marked(), id).toEqual([]);
++        }
++        point("pointerdown", el("words"));
++        expect(marked()).toEqual(["tile"]);
++    });
++
++    it("shows on the part that draws the control, once", () => {
++        showPressOn(el("act"), () => el("glyph"));
++        point("pointerdown", el("act"));
++        expect(marked()).toEqual(["glyph"]);
++    });
++
++    it("leaves a mark a site wrote on its own control", () => {
++        el("act").setAttribute("data-press", "own");
++        point("pointerdown", el("act"));
++        point("pointerup", el("act"));
++        vi.advanceTimersByTime(130);
++        expect(el("act").getAttribute("data-press")).toBe("own");
++    });
++
++    it("takes Space and Enter on the focused part alone", () => {
++        el("field").dispatchEvent(new KeyboardEvent("keydown", { key: " ", bubbles: true }));
++        expect(marked()).toEqual([]);
++        el("act").dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true }));
++        expect(marked()).toEqual(["act"]);
++        el("act").dispatchEvent(new KeyboardEvent("keyup", { key: "Enter", bubbles: true }));
++        vi.advanceTimersByTime(130);
++        expect(marked()).toEqual([]);
++    });
++
++    it("lifts at once when the window loses focus", () => {
++        point("pointerdown", el("act"));
++        window.dispatchEvent(new Event("blur"));
++        expect(marked()).toEqual([]);
++    });
++});
++
++it("a control is disabled by any of its three spellings", () => {
++    document.body.innerHTML = `<button id="a" disabled></button><i id="b" data-disabled></i><i id="c" aria-disabled="true"></i><i id="d" aria-disabled="false"></i>`;
++    expect(["a", "b", "c", "d"].map((id) => isDisabled(el(id)))).toEqual([true, true, true, false]);
++});
++
++it("the held and engaged marks are present or absent, never false", () => {
++    expect([heldMark(true), heldMark(false)]).toEqual([true, undefined]);
++    expect([engagedMark(true), engagedMark(false)]).toEqual(["", undefined]);
++});
++
++describe("the press mark on glass's own parts", () => {
++    const wrappers: { unmount(): void }[] = [];
++    const show = (...args: Parameters<typeof mount>) => {
++        const wrapper = mount(args[0] as never, { attachTo: document.body, ...(args[1] as object) });
++        wrappers.push(wrapper);
++        return wrapper;
++    };
++    const seen = () => [...document.querySelectorAll("[data-press]")];
++    afterEach(() => {
++        for (const wrapper of wrappers.splice(0)) wrapper.unmount();
++    });
++
++    it("a press on an ExpandableContainer's text or field marks nothing, and its button itself", () => {
++        const wrapper = show(ExpandableContainer, {
++            slots: { default: () => [h("p", "Words"), h(Input, { "aria-label": "Name" })] },
++        });
++        for (const part of ["p", "input"]) {
++            point("pointerdown", wrapper.find(part).element);
++            expect(seen(), part).toEqual([]);
++        }
++        const button = wrapper.find('[data-mode="expand"]').element;
++        point("pointerdown", button);
++        expect(seen()).toEqual([button]);
++    });
++
++    it("a press on a field in a selectable Card marks nothing, and its text the Card", () => {
++        const wrapper = show(Card, {
++            props: { selected: false },
++            slots: { default: () => [h("p", "Words"), h(Input, { "aria-label": "Name" })] },
++        });
++        point("pointerdown", wrapper.find("input").element);
++        expect(seen()).toEqual([]);
++        point("pointerdown", wrapper.find("p").element);
++        expect(seen()).toEqual([wrapper.element]);
++    });
++
++    it("a pager dot shows one mark, on its pip", () => {
++        const wrapper = show(PagerDots, { props: { count: 4, active: 0 } });
++        point("pointerdown", wrapper.findAll(".pager-dot")[2]!.element);
++        expect(seen()).toEqual([wrapper.findAll(".goo-dot")[2]!.element]);
++    });
++
++    it("a hint's own button says it is pressed, and a site's button keeps its class", () => {
++        const wrapper = show(TooltipProvider, {
++            slots: {
++                default: () => [
++                    h(Tooltip, () => h(TooltipTrigger, { id: "own-hint" }, () => "?")),
++                    h(Tooltip, () =>
++                        h(TooltipTrigger, { asChild: true }, () =>
++                            h("button", { id: "site-hint", "data-engagement": "chosen" }),
++                        ),
++                    ),
++                ],
++            },
++        });
++        expect(wrapper.find("#own-hint").attributes("data-engagement")).toBe("pressed");
++        expect(wrapper.find("#site-hint").attributes("data-engagement")).toBe("chosen");
++    });
++
++    it("a NumberField is held by a live step alone, until the hand leaves", async () => {
++        const at = async (props: Record<string, unknown>) => {
++            const wrapper = show(NumberField, {
++                props: { min: 0, max: 5, ...props },
++                slots: {
++                    default: () => [
++                        h(NumberFieldInput, { "aria-label": "Count" }),
++                        h(NumberFieldStep, { direction: "increment" }),
++                    ],
++                },
++            });
++            await nextTick();
++            const field = wrapper.find('[data-slot="number-field"]').element;
++            point("pointerdown", wrapper.find('[data-slot="increment"]').element);
++            await nextTick();
++            const held = field.hasAttribute("data-held");
++            window.dispatchEvent(new Event("pointerup"));
++            await nextTick();
++            return [held, field.hasAttribute("data-held")];
++        };
++        expect(await at({ modelValue: 2 })).toEqual([true, false]);
++        expect(await at({ modelValue: 5 })).toEqual([false, false]);
++        expect(await at({ modelValue: 2, disabled: true })).toEqual([false, false]);
++        expect(await at({ modelValue: 2, readonly: true })).toEqual([false, false]);
++    });
++});
+diff --git a/tests/styles/engage-ladder.test.ts b/tests/styles/engage-ladder.test.ts
+index 00d727e..df4d93b 100644
+--- a/tests/styles/engage-ladder.test.ts
++++ b/tests/styles/engage-ladder.test.ts
+@@ -16,18 +16,10 @@
+ // that the two channels' exit asymmetries are ruled rather than colliding, and that
+ // the shared interactive seat answers inside the budget it publishes.
+ //
+-// THE CENSUS ARM IS `it.fails`, AND THE LATCH IS THE POINT. G-ENGAGE-RUNG's seat text
+-// is a claim about all 63 components, and this cut builds the shared vocabulary rather
+-// than retrofitting 63 components — those are the component rows (#28/#29/#30,
+-// #79-#88, #31-#42). A latch that must be hand-flipped would be a second state to keep
+-// true; `it.fails` is self-flipping in the correct direction — the day the last
+-// component row lands its rung, this case FAILS with "expected to fail but passed" and
+-// forces the seat GREEN. The born-RED figures were measured on a pristine
+-// `git archive HEAD` tree (HEAD `c381cec2`, before any byte of this cut) and are
+-// banked at the row's RECORD.md §BORN-RED.
+-
+ import { readFileSync, readdirSync, statSync } from "node:fs";
+-import { join } from "node:path";
++import { join, relative } from "node:path";
++import { parse } from "vue/compiler-sfc";
++import type { ElementNode, SimpleExpressionNode } from "@vue/compiler-core";
+ import { describe, expect, it } from "vitest";
+ 
+ import {
+@@ -44,6 +36,7 @@ import {
+     ACKNOWLEDGE_WINDOW_MS,
+     engageAttackT90Ms,
+ } from "@glass/composables/motion/engage/engageEnvelopes";
++import { ENGAGE_CLASSES, ENGAGE_MEMBERS } from "@glass/composables/motion/engage/engageClasses";
+ import { SPRING_PRESETS } from "@glass/composables/motion/spring/springPresets";
+ 
+ const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
+@@ -107,54 +100,107 @@ function readDirText(dir: string, out: string[] = []): string[] {
+     return out;
+ }
+ 
+-/**
+- * THE CENSUS DETECTOR, stated so the figure re-derives (the J-10 law). A component
+- * implements a rung BEYOND hover when its own `*.vue|*.ts|*.css` bytes carry a press
+- * (`:active`), a hold (`[data-held]`), an engagement (`data-engaged`), or when it
+- * composes one of the two SHARED ladder recipes that carry those rungs from the token
+- * set (`tap-squish` / `interactive-item`), or reads an `--engage-*` clock directly.
+- * Hover alone never counts — the seat text says "beyond hover" and this is that word
+- * made executable.
+- *
+- * `:active` MATCHES IN CSS PSEUDO-CLASS CONTEXT ONLY — the lookahead requires a
+- * selector-continuation character after it. A bare `/:active/` scores a Vue prop
+- * binding (`:active="isActive(…)"`) and a prose mention (`v-model:active`) as press
+- * rungs, and both are sole-match false positives that inflate ADOPTION — the one
+- * direction a born-RED census may never be wrong in.
+- */
+-const RUNG_BEYOND_HOVER =
+-    /:active(?=[\s,){:.#[>+~])|\[data-held\]|data-engaged|tap-squish|interactive-item|--engage-/;
+-
+-const withRung = COMPONENT_DIRS.filter((name) =>
+-    readDirText(join(COMPONENTS, name)).some((text) => RUNG_BEYOND_HOVER.test(text)),
+-);
+-
+-describe("G-ENGAGE-RUNG — every interactive component implements a rung beyond hover", () => {
+-    // BORN-RED AND STILL RED. This is the seat's own claim and it is the honest state
+-    // of the library: the vocabulary now exists, the components have not adopted it.
+-    // `it.fails` flips the moment they do — see the header.
+-    it.fails("every component directory carries a rung beyond hover", () => {
+-        expect(withRung).toEqual(COMPONENT_DIRS);
++const walkVue = (dir: string): string[] =>
++    readdirSync(dir).flatMap((entry) => {
++        const path = join(dir, entry);
++        return statSync(path).isDirectory() ? walkVue(path) : path.endsWith(".vue") ? [path] : [];
+     });
+ 
+-    it("the census is measurable, and its denominator is the directory count", () => {
+-        // No figure is frozen here — freezing "63" would be a second authority that
+-        // drifts the next time a component lands. What IS asserted is that the
+-        // detector discriminates.
+-        //
+-        // DISCRIMINATION IS ASSERTED ON THE DETECTOR, NOT ON THE CENSUS. Asserting
+-        // `withRung.length < COMPONENT_DIRS.length` reads as the same claim and is not:
+-        // it forbids the row's own GOAL state, so the day the last component row lands
+-        // its rung this plain `it` REDs the suite on success and the `it.fails` census
+-        // above can never self-flip. A gate may not make the win a failure.
+-        expect(COMPONENT_DIRS.length).toBeGreaterThan(0);
+-        expect(withRung.length).toBeGreaterThan(0);
+-        expect(withRung.length).toBeLessThanOrEqual(COMPONENT_DIRS.length);
+-        expect(RUNG_BEYOND_HOVER.test("<div class='x' @click='go'>hover only</div>")).toBe(
+-            false,
++/** The headless kit's parts a hand presses or drives. */
++const KIT_PART =
++    /(?:Trigger|Close|Toggle|Action|Scroll(?:Up|Down)Button|CheckboxRoot|SwitchRoot|SliderRoot|(?:RadioGroup|Select|Combobox|Menu)Item)$/;
++const DRIVEN = /\b(?:button|tab|option|menuitem\w*|switch|checkbox|radio|slider)\b/;
++
++/** The tags in a component's template that a hand can press or drive and that carry no class,
++ *  or call themselves a picture. A part under an `as-child` parent takes that parent's. */
++function unmarked(source: string): string[] {
++    const { descriptor } = parse(source);
++    const kit = new Map<string, string>();
++    for (const list of source.matchAll(/import \{([^}]*)\} from "reka-ui"/g)) {
++        for (const name of list[1]!.split(",")) {
++            const [from, as] = name.replace("type ", "").trim().split(" as ");
++            if (from) kit.set(as ?? from, from);
++        }
++    }
++    const out: string[] = [];
++    const visit = (node: { type: number }, given: boolean): void => {
++        const el = node as ElementNode;
++        let takes = false;
++        if (el.type === 1) {
++            const attrs = new Map(
++                el.props.map((p) =>
++                    p.type === 6
++                        ? [p.name, p.value?.content ?? ""]
++                        : [(p.arg as SimpleExpressionNode)?.content, (p.exp as SimpleExpressionNode)?.content ?? ""],
++                ),
++            );
++            const says = attrs.get("data-engagement");
++            const driven =
++                /^(?:button|input|select|textarea|summary)$/.test(el.tag) ||
++                KIT_PART.test(kit.get(el.tag) ?? "") ||
++                /(?:Item|Trigger)Comp$/.test(attrs.get("is") ?? "") ||
++                DRIVEN.test(attrs.get("role") ?? "");
++            if (driven && (says === undefined ? !given : says === "ambient")) out.push(el.tag);
++            takes = says !== undefined && attrs.has("as-child");
++        }
++        for (const child of el.children ?? []) visit(child, takes || (given && el.tag === "Slot"));
++    };
++    for (const node of descriptor.template?.ast?.children ?? []) visit(node, false);
++    return out;
++}
++
++describe("every component declares what it is to a hand", () => {
++    it("the table names every directory under src/components, and no other", () => {
++        expect(Object.keys(ENGAGE_MEMBERS).sort()).toEqual([...COMPONENT_DIRS].sort());
++        for (const cls of Object.values(ENGAGE_MEMBERS)) expect(ENGAGE_CLASSES[cls]).toBeTruthy();
++    });
++
++    it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
++        // The dock stamps with its own redesign. A static directory can hold a part of another
++        // class (a selectable Card, a timeline's marks), never the word itself.
++        const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
++        const bare = Object.entries(ENGAGE_MEMBERS)
++            .filter(([name, cls]) => name !== "dock" && cls !== "static")
++            .filter(([name, cls]) => !new RegExp(`data-engagement="[^"]*\\b${cls}\\b`).test(text(name)))
++            .map(([name]) => name);
++        expect(bare).toEqual([]);
++        const loud = COMPONENT_DIRS.filter((name) => /data-engagement="[^"]*static/.test(text(name)));
++        expect(loud).toEqual([]);
++    });
++
++    it("every part a hand can press or drive says what it is", () => {
++        const bare = walkVue(COMPONENTS).flatMap((file) =>
++            file.includes("/dock/") ? [] : unmarked(readFileSync(file, "utf8")).map((tag) => `${relative(COMPONENTS, file)} ${tag}`),
++        );
++        // A hint's trigger marks its own button in the script, and leaves a site's alone.
++        expect(bare).toEqual(["tooltip/TooltipTrigger.vue RekaTooltipTrigger"]);
++        // The reader finds a planted button, a planted part of the headless kit, and a pressable
++        // element that says it is a picture.
++        expect(unmarked(`<template><p><button /></p></template>`)).toEqual(["button"]);
++        expect(
++            unmarked(
++                `<script setup lang="ts">import { DialogClose as X } from "reka-ui";</script><template><X /></template>`,
++            ),
++        ).toEqual(["X"]);
++        expect(
++            unmarked(
++                `<template><div data-engagement="ambient" :role="on ? 'button' : undefined" /></template>`,
++            ),
++        ).toEqual(["div"]);
++        expect(unmarked(`<template><button data-engagement="pressed" /></template>`)).toEqual([]);
++    });
++
++    it("the marks have one owner", () => {
++        const writes =
++            /(?<![\w-]):?data-(?:held|engaged|press)="(?!(?:held|engaged)Mark\()|setAttribute\("data-(?:held|engaged|press)"/;
++        const seen = COMPONENT_DIRS.filter((name) => name !== "dock").filter((name) =>
++            readDirText(join(COMPONENTS, name)).some((text) => writes.test(text)),
+         );
+-        expect(RUNG_BEYOND_HOVER.test(':active="isActive(option.value)"')).toBe(false);
+-        expect(RUNG_BEYOND_HOVER.test(".x:active { scale: 1; }")).toBe(true);
++        expect(seen).toEqual([]);
++        // The detector finds a planted writer, bound or bare.
++        expect(writes.test(':data-held="isHeld"')).toBe(true);
++        expect(writes.test(':data-held="heldMark(isHeld)"')).toBe(false);
++        expect(writes.test(':data-pressed="down"')).toBe(false);
+     });
+ 
+     it("the shared token set the seat refers to is REACHABLE, not notional", () => {

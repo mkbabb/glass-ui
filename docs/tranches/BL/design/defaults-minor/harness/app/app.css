@@ -1,0 +1,10 @@
+@import "../demo/demo.css";
+@source "./*.vue";
+@source "../src/components/**/index.ts";
+@font-face { font-family: "Plus Jakarta Sans"; font-weight: 200 800; font-display: block; src: url("../src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2") format("woff2"); }
+@font-face { font-family: "Fira Code"; font-weight: 300 700; font-display: block; src: url("../src/fonts/fira-code/fira-code-latin.woff2") format("woff2"); }
+body { margin: 0; }
+.w { padding: 24px; display: grid; gap: 20px; justify-items: start; }
+.w > .row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.ink { background: repeating-linear-gradient(90deg, oklch(0.72 0.12 85) 0 6px, oklch(0.96 0.03 90) 6px 28px); padding: 60px; min-height: 420px; }
+.dark .ink { background: repeating-linear-gradient(90deg, oklch(0.62 0.1 85) 0 6px, oklch(0.2 0.02 60) 6px 28px); }

@@ -1,0 +1,4 @@
+// glyph.mjs <label>: the mark's own drawing (tick, ring, bar) against the fill it stands on.
+import { F, run, cell } from "../lib.mjs";
+const label = process.argv[2];
+await run(process.argv[3] ?? "chromium", `${F}/trees/out/${label}`, async (b, u) => { for (const theme of ["light", "dark"]) console.log(label, theme, JSON.stringify(await cell(b, u, { scene: "status", theme }, (p) => p.evaluate(() => { const o = {}; for (const s of ["online", "success", "warning", "error"]) { const m = document.querySelector(`[data-dot="${s}-lg"] .feedback-mark`), c = getComputedStyle(m); const probe = document.createElement("i"); m.append(probe); probe.style.color = "var(--feedback-state-ink)"; const ink = srgb(getComputedStyle(probe).color), fill = srgb(c.color); probe.remove(); o[s] = { ink: ink.slice(0, 3).join(), fill: fill.slice(0, 3).join(), ratio: ratio(ink, fill) }; } return o; })))); });

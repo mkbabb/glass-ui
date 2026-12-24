@@ -1,0 +1,610 @@
+diff --git a/src/composables/motion/route/routeGrammar.ts b/src/composables/motion/route/routeGrammar.ts
+index 45ccf0b..c14d912 100644
+--- a/src/composables/motion/route/routeGrammar.ts
++++ b/src/composables/motion/route/routeGrammar.ts
+@@ -28,10 +28,10 @@
+ //             rest, so it rides the patient row that does, not `panel`, whose rebound is
+ //             kept for the spatial morphs the owner ruled.
+ //
+-//   lateral   `dock` — the coordinated travel. A sibling swap is a card travelling in
+-//             over the one it replaces, which is dock's job by name (BK ⊕⁴¹ made the
+-//             same ruling for #48's member travel). The page does not fade and the world
+-//             does not move.
++//   lateral   `bloom` — a page arrives, so it rides the entrance's row. The arriving card
++//             slides in whole from its side on the page clock (`--route-page-clock`) and
++//             the one it replaces recedes in place on the page's exit clock. The page does
++//             not fade and the world does not move.
+ //
+ //   collapse  NO SPRING. MOTION-CANON §7: an exit takes `--ease-in`, a bezier, always —
+ //             "an exit must not overshoot past gone" — and the codex measures the return
+@@ -104,13 +104,13 @@ export const ROUTE_GRAMMAR: readonly RouteNavRow[] = [
+     },
+     {
+         nav: "lateral",
+-        foreground: "dock",
++        foreground: "bloom",
+         ease: null,
+         world: null,
+         clock: "duration",
+         worldWaitsForForeground: false,
+         comment:
+-            "Sibling to sibling — an opaque card swap: the departing card recedes in place, the arriving card slides in from the destination's side above it, and nothing else moves or fades.",
++            "Sibling to sibling — an opaque card swap: the arriving card slides in from the destination's side on the page clock, the departing card recedes in place under it on the exit clock, and nothing else moves or fades.",
+     },
+     {
+         nav: "collapse",
+diff --git a/src/composables/motion/route/useRouteTransition.ts b/src/composables/motion/route/useRouteTransition.ts
+index 521263c..a3c229b 100644
+--- a/src/composables/motion/route/useRouteTransition.ts
++++ b/src/composables/motion/route/useRouteTransition.ts
+@@ -15,6 +15,10 @@
+ // it sets either, and clears them again on `finished` whatever the outcome. A caller
+ // cannot leak a name, and a caller cannot name two cells.
+ //
++// ONE CROSSING OWNS THE PAGE. A crossing begun while another runs skips it, and the skipped
++// one finishes a moment later. So the new call first takes back all the old one wrote, and
++// from then on the old one writes and clears nothing.
++//
+ // THE LABEL IS ITS OWN NAME, AND THAT IS THE WHOLE OF "LABEL-DROPS-FIRST". I4 measures the
+ // tapped icon inhaling "its label already gone". A label inside the window's snapshot
+ // cannot leave before the window it is painted into, so the label is lifted into its own
+@@ -39,6 +43,17 @@ export const ROUTE_WINDOW_ATTR = "data-route-window";
+ export const ROUTE_LABEL_ATTR = "data-route-label";
+ /** The root property the `lateral` class reads its swap direction from. */
+ export const ROUTE_DIRECTION_PROP = "--route-direction";
++/** On the root while a `lateral` crossing moves the page itself. */
++const ROUTE_PAGE_ATTR = "data-route-page";
++/** On the root once the old window's place is written: its box then stands still. */
++const ROUTE_PLACED_ATTR = "data-route-placed";
++/** Where the old window stood, in px from the new one's left and top, and its width as a
++ *  share of the new one's (`view-transition.css`). */
++const WINDOW_BOX_PROPS = [
++    "--route-window-dx",
++    "--route-window-dy",
++    "--route-window-share",
++] as const;
+ 
+ export interface RouteTransitionOptions {
+     /** Which grammar class this navigation is. */
+@@ -55,13 +70,23 @@ export interface RouteTransitionOptions {
+      * callback — the last moment before the new state is snapshotted.
+      */
+     target?: () => HTMLElement | null;
+-    /** `lateral` only: +1 forward, −1 back, 0 unknown (the arriving card does not travel). */
++    /**
++     * `lateral` only: +1 forward, from the inline end; −1 back, from the inline start.
++     * 0 and unset come in as forward does.
++     */
+     direction?: number;
++    /**
++     * `lateral` only: with no `source`, slide the page itself. Off, a crossing with no
++     * window cuts the page, for a site that names and moves its own parts. A `source`
++     * whose destination has no window slides the page whatever this says.
++     */
++    page?: boolean;
+ }
+ 
+ /** Everything this helper wrote, so the cleanup is a list rather than a guess. */
+ interface NamedElement {
+     readonly el: HTMLElement;
++    readonly name: string;
+     readonly previous: string;
+ }
+ 
+@@ -74,9 +99,12 @@ function nameElement(el: HTMLElement | null | undefined, name: string): NamedEle
+     if (!el) return [];
+     const previous = el.style.getPropertyValue(VT_NAME_PROP);
+     el.style.setProperty(VT_NAME_PROP, name);
+-    return [{ el, previous }];
++    return [{ el, name, previous }];
+ }
+ 
++/** Takes back what the running crossing wrote, or null when none runs. */
++let takeBack: (() => void) | null = null;
++
+ function labelOf(source: HTMLElement | null | undefined): HTMLElement | null {
+     return source?.querySelector<HTMLElement>(`[${ROUTE_LABEL_ATTR}]`) ?? null;
+ }
+@@ -105,15 +133,32 @@ function prefersReducedMotion(): boolean {
+ export function routeTransition(options: RouteTransitionOptions): {
+     finished: Promise<void>;
+ } {
+-    const { nav, mutate, source, target, direction } = options;
++    const { nav, mutate, source, target, direction, page = false } = options;
+ 
+     const root =
+         typeof document === "undefined" ? null : document.documentElement;
+-    // A stale name from an interrupted predecessor is the silent-skip case, so the sweep
+-    // runs unconditionally rather than only over what this call is about to write.
++    takeBack?.();
++    // A stale name is the silent-skip case, so the sweep runs unconditionally rather than
++    // only over what this call is about to write.
+     sweepStaleNames();
+ 
+     const named: NamedElement[] = [];
++    const release = (): void => {
++        if (takeBack !== release) return;
++        takeBack = null;
++        // Last written first: a window that is both source and destination was named twice.
++        for (const { el, name, previous } of named.reverse()) {
++            if (el.style.getPropertyValue(VT_NAME_PROP) !== name) continue;
++            if (previous) el.style.setProperty(VT_NAME_PROP, previous);
++            else el.style.removeProperty(VT_NAME_PROP);
++        }
++        for (const prop of [ROUTE_DIRECTION_PROP, ...WINDOW_BOX_PROPS]) {
++            root?.style.removeProperty(prop);
++        }
++        root?.removeAttribute(ROUTE_PAGE_ATTR);
++        root?.removeAttribute(ROUTE_PLACED_ATTR);
++    };
++    takeBack = release;
+     let sourceNamed = false;
+     // UNDER REDUCE MOTION NOTHING IS NAMED. The sheet's reduced rule holds every group at
+     // its new box, so a named window's old picture would be drawn at the destination's
+@@ -129,9 +174,12 @@ export function routeTransition(options: RouteTransitionOptions): {
+         root.style.setProperty(ROUTE_DIRECTION_PROP, String(Math.sign(direction)));
+     }
+ 
++    const lateral = nav === "lateral" && !prefersReducedMotion();
+     const update = async (): Promise<void> => {
++        const from = lateral && sourceNamed ? source?.getBoundingClientRect() : undefined;
+         await mutate();
+-        if (nav === "route") return;
++        // A later crossing owns the page by now.
++        if (nav === "route" || takeBack !== release) return;
+         // A NAME IS ONLY WORTH WRITING IF IT COMPLETES A PAIR. The old state is already
+         // captured, so `sourceNamed` is settled fact by now: if nothing in it carried the
+         // window name there is no pair to complete, and a lone new half is not a
+@@ -144,24 +192,34 @@ export function routeTransition(options: RouteTransitionOptions): {
+         // The mirror — a source that resolved and a destination that did not — is not
+         // JS's to fix: the name is inside a snapshot the runtime already took. That half
+         // is conserved in the sheet, by the `:only-child` forks in `view-transition.css`.
+-        if (!sourceNamed) return;
++        if (!sourceNamed) {
++            if (lateral && page) root?.setAttribute(ROUTE_PAGE_ATTR, "");
++            return;
++        }
+         // Naming the destination here hands the runtime a matched pair, which is what
+         // makes the group interpolate a rect instead of cross-fading two unrelated
+         // snapshots.
+-        named.push(...nameElement(target?.() ?? null, ROUTE_WINDOW_NAME));
++        const arrived = target?.() ?? null;
++        named.push(...nameElement(arrived, ROUTE_WINDOW_NAME));
++        if (!root || !from) return;
++        if (!arrived) {
++            root.setAttribute(ROUTE_PAGE_ATTR, "");
++            return;
++        }
++        const to = arrived.getBoundingClientRect();
++        if (to.width === 0) return;
++        const box = [
++            `${from.left - to.left}px`,
++            `${from.top - to.top}px`,
++            `${from.width / to.width}`,
++        ];
++        WINDOW_BOX_PROPS.forEach((prop, i) => root.style.setProperty(prop, box[i]!));
++        root.setAttribute(ROUTE_PLACED_ATTR, "");
+     };
+ 
+     const { finished } = startViewTransition(update, { types: [nav] });
+ 
+-    return {
+-        finished: finished.then(() => {
+-            for (const { el, previous } of named) {
+-                if (previous) el.style.setProperty(VT_NAME_PROP, previous);
+-                else el.style.removeProperty(VT_NAME_PROP);
+-            }
+-            root?.style.removeProperty(ROUTE_DIRECTION_PROP);
+-        }),
+-    };
++    return { finished: finished.then(release) };
+ }
+ 
+ /**
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index befc0bc..db83d25 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -20,8 +20,8 @@
+    stated nowhere here.
+    | register        | spring row | scale-from | blur  | rise  |
+    |-----------------|------------|------------|-------|-------|
+-   | enter-overlay   | bloom      | 0.94       | 6px   | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest. Blur is the dominant overlay channel.
+-   | enter-menu      | present    | 0.96       | 2px   | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
++   | enter-overlay   | bloom      | 0.94       | 0     | 0.5rem|  Dialog/Sheet/Popover — the .glass-reveal DEFAULT: an entrance, so it rides a row that lands without passing its rest.
++   | enter-menu      | present    | 0.96       | 0     | 0.5rem|  dropdown/select/combobox/command — the anchored materialization, born from its anchor and landing dead.
+    | enter-tooltip   | (bezier)   | 0.97       | 0     | 0     |  tooltip/hover-card — an annotation has no mass, so it takes `--ease-out-expo`, not a spring.
+ 
+    Toast rides `enter-overlay` too (F20 parity) — the same spring/scale/exit contract
+@@ -32,7 +32,7 @@
+    |-----------------|------------|------------------------|
+    | route           | present    | duration               |  the chrome-only cut: nothing is continuous, so the whole transition is the alpha-conserving root cross-fade.
+    | zoom            | bloom      | duration               |  forward into the tapped cell: a room-sized growth that lands without passing its rest.
+-   | lateral         | dock       | duration               |  sibling to sibling: an opaque card swap; the world does not move.
++   | lateral         | bloom      | duration               |  sibling to sibling: the arriving card slides in whole from its side on the page clock, and the leaving one recedes behind it on the page's exit clock; the world does not move.
+    | collapse        | (bezier)   | bloom exit-duration    |  back out: `--ease-in`, never a spring, on the exit reader of the row it reverses.
+ 
+    This block is a MIRROR of `composables/motion/route/routeGrammar.ts`, not a second
+@@ -70,15 +70,15 @@
+     --enter-overlay-spring: var(--spring-bloom);
+     --enter-overlay-clock: var(--spring-bloom-duration);
+     --enter-overlay-scale: 0.94;
+-    /* Blur is the dominant overlay channel — 4px → 6px. */
+-    --enter-overlay-blur: 6px;
++    /* A surface enters sharp. */
++    --enter-overlay-blur: 0px;
+     --enter-overlay-slide: 0.5rem;
+ 
+     /* ── enter-menu — dropdown / select / combobox / command ── */
+     --enter-menu-spring: var(--spring-present);
+     --enter-menu-clock: var(--spring-present-duration);
+     --enter-menu-scale: 0.96;
+-    --enter-menu-blur: 2px;
++    --enter-menu-blur: 0px;
+     --enter-menu-slide: 0.5rem;
+ 
+     /* ── enter-tooltip — tooltip / hover-card (NO overshoot, fastest) ──
+@@ -100,8 +100,13 @@
+     --route-route-clock: var(--spring-present-duration);
+     --route-zoom-spring: var(--spring-bloom);
+     --route-zoom-clock: var(--spring-bloom-duration);
+-    --route-lateral-spring: var(--spring-dock);
+-    --route-lateral-clock: var(--spring-dock-duration);
++    /* The page's two clocks. A crossing between siblings starts and ends on the first, and
++       what leaves goes on the second. A site that carries a part of its own across reads
++       them, so the crossing has one end. */
++    --route-page-clock: var(--route-lateral-clock);
++    --route-page-exit-clock: var(--spring-bloom-exit-duration);
++    --route-lateral-spring: var(--spring-bloom);
++    --route-lateral-clock: var(--spring-bloom-duration);
+     /* An exit is never a spring (§7), and it rides the exit reader of the row it
+        reverses — `zoom`'s — so a recede cannot outlast the arrival it undoes. */
+     --route-collapse-spring: var(--ease-in);
+@@ -141,12 +146,12 @@
+     --route-world-dim: 0.55;
+     --route-world-travel: calc(var(--route-parallax) * 100lvb);
+     /* The lateral card swap. The departing card recedes in place: it shrinks to
+-       `--route-card-recede`, and that is its one motion. The arriving card travels
+-       `--route-card-travel` from the destination's side and grows from
+-       `--route-card-enter-scale`. Nothing fades. */
++       `--route-card-recede`, and that is its one motion. The arriving card is opaque and travels
++       `--route-card-travel` from the destination's side at its own size
++       (`--route-card-enter-scale`), its one motion. */
+     --route-card-recede: 0.94;
+     --route-card-travel: min(6rem, 24vw);
+-    --route-card-enter-scale: 0.98;
++    --route-card-enter-scale: 1;
+ 
+     /* ── Named exit clock ──
+        The overlay register's recede reads the exit clock DERIVED from the row it
+@@ -199,6 +204,13 @@
+     --engage-signal-decay-release: 220ms;
+ }
+ 
++/* Forward is the inline end, so a right-to-left page mirrors a lateral crossing. */
++@layer components {
++    :root:dir(rtl) {
++        --route-inline-sign: -1;
++    }
++}
++
+ /* Under Reduce Motion a release is a fade like any other, so it runs 150 ms or less. The
+    attacks and the press drain are shorter already. A site's own unlayered `:root`
+    declaration still wins. */
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index 1e82300..09b574f 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -81,7 +81,7 @@
+      *
+      *   route     nothing is continuous — the whole transition is the root cross-fade.
+      *   zoom      forward into the tapped cell: inhale, extent morph, world recedes.
+-     *   lateral   sibling to sibling: an opaque card swap, signed by the direction.
++     *   lateral   sibling to sibling: an opaque card swap, always from a side.
+      *   collapse  back out: ease-in, opacity cut at the last tenth, world recovers last.
+      *
+      * ALPHA IS CONSERVED IN EVERY CLASS THAT FADES, and that is the whole of G-NO-FLASH. The root pair
+@@ -173,6 +173,22 @@
+         animation: none;
+         mix-blend-mode: normal;
+     }
++    /* A crossing with no window in it moves the page itself, when `routeTransition` marks
++       the root: the same slide and the same recede, on the root pair. The ground behind
++       the two pages is the page's own. */
++    html[data-route-page]:active-view-transition-type(lateral)::view-transition {
++        background: var(--background);
++    }
++    html[data-route-page]:active-view-transition-type(lateral)::view-transition-old(root) {
++        animation: gl-route-card-recede var(--route-page-exit-clock)
++            var(--route-lateral-spring) both;
++        mix-blend-mode: normal;
++        opacity: 1;
++    }
++    html[data-route-page]:active-view-transition-type(lateral)::view-transition-new(root) {
++        animation: gl-route-card-enter var(--route-lateral-clock)
++            var(--route-lateral-spring) both;
++    }
+ 
+     /* ── The window — the ONE element that participates. The group carries the rect, so the
+        extent morph is the group's animation and nothing else's. A zoom rides `bloom`, an
+@@ -199,10 +215,18 @@
+         animation-duration: var(--route-zoom-clock);
+         animation-timing-function: var(--route-zoom-spring);
+     }
++    /* Between two boxes of different sizes the group carries both cards along a diagonal,
++       which reads as an arrival from a corner. `routeTransition` writes where the old card
++       stood; the box then stands still at the new place, and the old picture is laid where
++       it was painted. A crossing run without it has no such place to read, so its box
++       travels, on the crossing's clock. */
+     html:active-view-transition-type(lateral)::view-transition-group(gl-route-window) {
+         animation-duration: var(--route-lateral-clock);
+         animation-timing-function: var(--route-lateral-spring);
+     }
++    html[data-route-placed]:active-view-transition-type(lateral)::view-transition-group(gl-route-window) {
++        animation-name: none;
++    }
+     html:active-view-transition-type(collapse)::view-transition-group(gl-route-window) {
+         animation-duration: var(--route-collapse-clock);
+         animation-timing-function: var(--route-collapse-spring);
+@@ -225,11 +249,10 @@
+ 
+     /* lateral — THE CARD SWAP. Both halves stay opaque and the new card is stacked
+        above the old (the image pair's own order), so there is no cross-fade to
+-       conserve: the departing card recedes in place (it shrinks a little, sinks a little
+-       and dims), and the arriving card slides in from the side the destination lies on,
+-       `--route-direction` (+1 forward, −1 back, 0 unknown: scale and recede only). The
+-       group still carries the rect, so a change of size between the two cards animates
+-       on the same spring. One spring drives the group and both halves. */
++       conserve. The arriving card slides in from the side the destination lies on, on the
++       page clock; the departing card recedes in place under it, on the exit clock.
++       `--route-direction` signs the slide: −1 comes from the inline start, and +1, 0 and
++       unset from the inline end, so a crossing always has a side. */
+     html:active-view-transition-type(lateral)::view-transition-old(gl-route-window),
+     html:active-view-transition-type(lateral)::view-transition-new(gl-route-window) {
+         animation-duration: var(--route-lateral-clock);
+@@ -237,8 +260,16 @@
+         animation-fill-mode: both;
+         mix-blend-mode: normal;
+     }
++    /* The place is in px from the box's left and top, so the picture is laid from there in
++       either writing direction. */
++    html[data-route-placed]:active-view-transition-type(lateral)::view-transition-old(gl-route-window) {
++        inset: 0 auto auto 0;
++        inline-size: calc(100% * var(--route-window-share));
++        translate: var(--route-window-dx) var(--route-window-dy);
++    }
+     html:active-view-transition-type(lateral)::view-transition-old(gl-route-window) {
+         animation-name: gl-route-card-recede;
++        animation-duration: var(--route-page-exit-clock);
+     }
+     html:active-view-transition-type(lateral)::view-transition-new(gl-route-window) {
+         animation-name: gl-route-card-enter;
+@@ -415,8 +446,8 @@
+ }
+ 
+ /* THE CARD SWAP — the lateral pair. The departing card recedes in place by scale alone;
+- * the arriving card travels in from the destination's side and grows the last 2% to
+- * full size. At `--route-direction: 0` the arrival has no travel. */
++ * the arriving card travels in from its side at its own size. The sign is the direction's,
++ * and +1 where the direction is 0 or unset: d + 1 − |d|. */
+ @keyframes gl-route-card-recede {
+     to {
+         scale: var(--route-card-recede);
+@@ -425,7 +456,13 @@
+ @keyframes gl-route-card-enter {
+     from {
+         scale: var(--route-card-enter-scale);
+-        translate: calc(var(--route-direction, 0) * var(--route-card-travel)) 0;
++        translate: calc(
++                (
++                        var(--route-direction, 1) + 1 -
++                            max(var(--route-direction, 1), -1 * var(--route-direction, 1))
++                    ) * var(--route-inline-sign, 1) * var(--route-card-travel)
++            )
++            0;
+     }
+ }
+ 
+diff --git a/tests/composables/useRouteTransition.test.ts b/tests/composables/useRouteTransition.test.ts
+index ab043c0..e0fdad0 100644
+--- a/tests/composables/useRouteTransition.test.ts
++++ b/tests/composables/useRouteTransition.test.ts
+@@ -231,6 +231,150 @@ describe("routeTransition — the lateral push's sign", () => {
+     });
+ });
+ 
++describe("routeTransition — where a lateral crossing's cards stand", () => {
++    const root = document.documentElement;
++    const at = (el: Element, x: number, y: number, width: number) => {
++        el.getBoundingClientRect = () => new DOMRect(x, y, width, 100);
++    };
++    const read = () => ({
++        page: root.hasAttribute("data-route-page"),
++        dx: root.style.getPropertyValue("--route-window-dx"),
++        dy: root.style.getPropertyValue("--route-window-dy"),
++        share: root.style.getPropertyValue("--route-window-share"),
++    });
++    const CLEAR = { page: false, dx: "", dy: "", share: "" };
++
++    /** What the root carries when the update callback has run, and after the end. */
++    async function crossing(options: { page?: boolean; source: boolean; target: boolean }) {
++        let during = CLEAR;
++        docMut.startViewTransition = ((arg: unknown) => {
++            const update = typeof arg === "function" ? arg : (arg as { update: () => unknown }).update;
++            const done = Promise.resolve(update()).then(() => {
++                during = read();
++            });
++            return { finished: done, ready: done, updateCallbackDone: done, skipTransition() {} };
++        }) as typeof docMut.startViewTransition;
++        document.body.innerHTML = `<article id="a"></article><article id="b"></article>`;
++        const [a, b] = document.querySelectorAll<HTMLElement>("article");
++        at(a!, 10, 40, 300);
++        at(b!, 110, 20, 600);
++        await routeTransition({
++            nav: "lateral",
++            direction: 1,
++            page: options.page,
++            source: options.source ? a : null,
++            target: () => (options.target ? b! : null),
++            mutate: () => {},
++        }).finished;
++        return { during, after: read() };
++    }
++
++    it("writes the old window's place against the new one, and clears it", async () => {
++        const { during, after } = await crossing({ source: true, target: true });
++        expect(during).toEqual({ page: false, dx: "-100px", dy: "20px", share: "0.5" });
++        expect(after).toEqual(CLEAR);
++    });
++
++    it("moves the page where there is no window and the site asks", async () => {
++        const asked = await crossing({ page: true, source: false, target: false });
++        expect(asked.during.page).toBe(true);
++        expect(asked.after).toEqual(CLEAR);
++        const unasked = await crossing({ source: false, target: false });
++        expect(unasked.during).toEqual(CLEAR);
++    });
++
++    it("moves the page where the destination has no window", async () => {
++        const { during } = await crossing({ source: true, target: false });
++        expect(during.page).toBe(true);
++    });
++});
++
++describe("routeTransition — a crossing begun before the last one ends", () => {
++    const root = document.documentElement;
++    const nav = "lateral" as const;
++
++    /** The engine's shape: each update runs in its own task, and a crossing that a later one
++     *  skips finishes once its update has run. */
++    function stubEngine() {
++        const runs: { update: () => Promise<void>; end: () => void }[] = [];
++        docMut.startViewTransition = ((arg: unknown) => {
++            const update = typeof arg === "function" ? arg : (arg as { update: () => unknown }).update;
++            let end = () => {};
++            const finished = new Promise<void>((resolve) => (end = resolve));
++            runs.push({ update: async () => void (await update()), end });
++            return { finished };
++        }) as typeof docMut.startViewTransition;
++        return runs;
++    }
++    const cards = () => {
++        document.body.innerHTML = `<article id="a"></article><article id="b"></article>`;
++        const [a, b] = document.querySelectorAll<HTMLElement>("article");
++        for (const el of [a!, b!]) el.getBoundingClientRect = () => new DOMRect(0, 0, 300, 100);
++        return [a!, b!] as const;
++    };
++    const direction = () => root.style.getPropertyValue(ROUTE_DIRECTION_PROP);
++    const placed = () => root.hasAttribute("data-route-placed");
++
++    it("keeps its side, its names and its place when the first finishes under it", async () => {
++        const runs = stubEngine();
++        const [a, b] = cards();
++        const first = routeTransition({ nav, direction: 1, source: a, target: () => b, mutate: () => {} });
++        await runs[0]!.update();
++        expect([direction(), nameOf(b), placed()]).toEqual(["1", ROUTE_WINDOW_NAME, true]);
++
++        // The arriving card of the first is the leaving card of the second.
++        const second = routeTransition({ nav, direction: -1, source: b, target: () => a, mutate: () => {} });
++        expect([nameOf(a), nameOf(b), placed()]).toEqual(["", ROUTE_WINDOW_NAME, false]);
++        runs[0]!.end();
++        await first.finished;
++        expect([direction(), nameOf(b)]).toEqual(["-1", ROUTE_WINDOW_NAME]);
++
++        await runs[1]!.update();
++        expect([direction(), nameOf(a), placed()]).toEqual(["-1", ROUTE_WINDOW_NAME, true]);
++        runs[1]!.end();
++        await second.finished;
++        expect([direction(), nameOf(a), nameOf(b), placed()]).toEqual(["", "", "", false]);
++    });
++
++    it("writes nothing for the first when its update runs after the second began", async () => {
++        const runs = stubEngine();
++        const [a, b] = cards();
++        const mutate = vi.fn();
++        const first = routeTransition({ nav, direction: 1, source: a, target: () => b, mutate });
++        routeTransition({ nav, direction: -1, page: true, mutate: () => {} });
++        await runs[0]!.update();
++        expect(mutate).toHaveBeenCalledTimes(1);
++        expect([nameOf(a), nameOf(b), placed()]).toEqual(["", "", false]);
++        await runs[1]!.update();
++        runs[0]!.end();
++        await first.finished;
++        expect(root.hasAttribute("data-route-page")).toBe(true);
++        runs[1]!.end();
++        await new Promise((resolve) => setTimeout(resolve));
++        expect(root.hasAttribute("data-route-page")).toBe(false);
++    });
++
++    it("gives a site its own name back when it is interrupted, and leaves a later one alone", async () => {
++        const runs = stubEngine();
++        const [a, b] = cards();
++        a.style.setProperty("view-transition-name", "consumer-owned");
++        routeTransition({ nav, source: a, mutate: () => {} });
++        routeTransition({ nav, source: b, mutate: () => {} });
++        expect(nameOf(a)).toBe("consumer-owned");
++        b.style.setProperty("view-transition-name", "written-since");
++        runs[1]!.end();
++        await new Promise((resolve) => setTimeout(resolve));
++        expect(nameOf(b)).toBe("written-since");
++    });
++
++    it("clears a window that is both the source and the destination", async () => {
++        stubNativeTransition();
++        const [a] = cards();
++        await routeTransition({ nav, source: a, target: () => a, mutate: () => {} }).finished;
++        expect(nameOf(a)).toBe("");
++    });
++});
++
+ describe("routeTransition — the substrate's fallbacks still apply", () => {
+     it("runs the mutation with no snapshot when the API is absent", async () => {
+         delete docMut.startViewTransition;
+diff --git a/tests/styles/route-motion.test.ts b/tests/styles/route-motion.test.ts
+index b777825..055e56a 100644
+--- a/tests/styles/route-motion.test.ts
++++ b/tests/styles/route-motion.test.ts
+@@ -562,6 +562,7 @@ describe("the route grammar — lateral is an opaque card swap", () => {
+             (rule) =>
+                 typesOf(rule.selector).includes("lateral") &&
+                 rule.selector.includes(pseudo) &&
++                !rule.selector.includes("[data-route-page]") &&
+                 !rule.selector.includes(":only-child"),
+         );
+     const namesOf = (pseudo: string) =>
+@@ -592,10 +593,15 @@ describe("the route grammar — lateral is an opaque card swap", () => {
+             "gl-route-card-enter",
+         ]);
+         const enter = keyframes.get("gl-route-card-enter")?.toString() ?? "";
+-        expect(enter).toMatch(/translate:\s*calc\(var\(--route-direction, 0\) \* var\(--route-card-travel\)\)/);
++        // The sign is the direction's, +1 where it is 0 or unset, and mirrored by the
++        // page's own direction; never a second axis.
++        const from = enter.replace(/\s+/g, " ");
++        expect(from).toMatch(
++            /translate: calc\( \( var\(--route-direction, 1\) \+ 1 - max\(var\(--route-direction, 1\), -1 \* var\(--route-direction, 1\)\) \) \* var\(--route-inline-sign, 1\) \* var\(--route-card-travel\) \) 0/,
++        );
+     });
+ 
+-    it("stacks both cards opaque on one spring with the group", () => {
++    it("stacks both cards opaque on one spring, and the group's box does not travel", () => {
+         const pair = lateral("::view-transition-old(gl-route-window)").find(
+             (rule) => declOf(rule, "mix-blend-mode") !== null,
+         );
+@@ -604,10 +610,14 @@ describe("the route grammar — lateral is an opaque card swap", () => {
+             "var(--route-lateral-spring)",
+         );
+         const group = lateral("::view-transition-group(gl-route-window)").find(
+-            (rule) => declOf(rule, "animation-timing-function") !== null,
++            (rule) => declOf(rule, "animation-name") !== null,
+         );
+-        expect(group && declOf(group, "animation-timing-function")).toBe(
+-            "var(--route-lateral-spring)",
++        expect(group && declOf(group, "animation-name")).toBe("none");
++        const leaving = lateral("::view-transition-old(gl-route-window)").find(
++            (rule) => declOf(rule, "animation-name") !== null,
++        );
++        expect(leaving && declOf(leaving, "animation-duration")).toBe(
++            "var(--route-page-exit-clock)",
+         );
+     });
+ 

@@ -1,0 +1,64 @@
+## The witness
+
+`harness/build.sh <label>` builds the scenes page over the tree as it stands, into `trees/out/<label>`. Each line prints passes and cells, and exits 1 on a failure. A group list can replace `all`.
+
+```
+harness/build.sh cure5
+~/.claude/guard/guarded --timeout 25 -- node harness/witness.mjs cure5 chromium all
+~/.claude/guard/guarded --timeout 25 -- node harness/witness.mjs merged6 chromium states states    # the plant: must fail
+harness/webkit.sh cure5 all
+~/.claude/guard/guarded --exclusive webkit --timeout 40 -- bash harness/webkit-queue.sh   # round 3's reads, one hold of the lock
+harness/table.py                       # this table, from the readings
+npm run demo:dist:build && npx vitest run --config vitest.browser.config.ts tests/styles/radius-budget.browser.test.ts
+harness/merge.sh                       # branch `try`: the tag, the lanes ahead, this patch
+python3 harness/patches.py             # cure.patch and rows/
+```
+
+The page's frames come from `frames.mjs`, `frames2.mjs`, `frames3.mjs` and `extras.mjs`. Unless named, a group runs light and dark, 1440 and 390.
+
+| group | gate | cells | 11.4.0, Chromium | cure, Chromium | merged, Chromium | 11.4.0, WebKit | cure, WebKit | merged, WebKit |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+@@TABLE@@
+
+The cure and the merged tree were read whole in Chromium in round 3 (`cure5`, `merged6`). 11.4.0 was read again there for `throws`, `route`, `bound` and `hold`; its other cells are round 1's and 2's, from the same tag.
+
+**Round 2's cure fails round 3's cells** (Chromium, label `cure4`): `throws` 6 of 16, `route` 28 of 40, `bound` 6 of 8.
+
+**Round 1's cure fails the new cells** (Chromium, label `r1`): `parts` 2 of 20, `bound` 2 of 6, `place` 2 of 10, with the critic's own numbers (40 to 42.4 px; a card at x 1096 painted from 1376; one at 320 by 200 painted at 600 by 375).
+
+`place` and `fade` pass on 11.4.0: they hold what it did right. `throws` fails there on the Sheet, the sortable row, and the tabs let go at their last stop. `fields` and `states` fail on the cure alone, because the field skin and the plates' alpha are material-minor's, ahead in the order; on the cure alone `states` fails only for those plates and, in dark, a ToggleGroup hover fill that material-minor adds.
+
+@@WEBKIT@@
+
+E-12's forced-colours arms were not run: this patch adds no `::after` and no forced-colours rule. Three directories have no `roots` cell of their own (`tooltip`, `deck`, `blob` don't mount bare in the scene); the unit test reads their stamp.
+
+**Unit and types.** The full suite fails 28 of 3,529 on the cure (21:37), and every one also fails on the base, by name. All but the boot ceiling are files a tree without `docs/` lacks. The base failed the ceiling for want of a demo build, so that is no reading of 11.4.0's size. Types pass for `src` and the tests on both trees. On the merged tree the composables, components and styles folders fail 2 of 3,238 (22:29), both for want of `docs/`.
+
+## On the lanes ahead
+
+material-minor (20:36:08) and a11y-minor (22:17:30) apply clean over the tag; `upkeep-minor` and `parts-minor` have no folder yet. Mine doesn't pass `--check` over the two. With `--3way` six files overlap: `ConfiguratorLayer`, `NumberField`, `number-field/context.ts`, `RadioGroup`, `SelectLabel`, `SelectTrigger`. `harness/union.py` settles them, and `cure-on-lanes.patch` (197,686 B, 22:23:21) is the result, over tag, material-minor, a11y-minor in that order. It gives the tree the merged Chromium column was read on. Four want both sides. `SelectLabel` takes a11y-minor's size and my weight and ink. **`NumberField` must keep one `provide`**, with a11y-minor's `name` and my `hold`: two would drop the name.
+
+tile-minor (19:55:27) is behind and applies over the merged tree with `--3way` and no conflict.
+
+If either lane ahead moves again, run `harness/merge.sh`. In a file it doesn't know, it keeps both sides of an overlap, so read each file it prints.
+
+## Bytes
+
+| | 11.4.0 | cure |
+| --- | --- | --- |
+| all CSS in `dist`, gzip | 210,282 | 210,543 |
+| all JS in `dist`, gzip | 414,365 | 417,708 |
+| the demo's boot JS | 563,793 | 567,294 |
+
+**The boot ceiling is red.** `tests/gates/boot-graph.test.ts` allows 564,224 B. In round 1 the two lanes ahead read 565,930 without me, so the ceiling isn't moved in this patch: the landing rebinds it once for the whole minor. My share is 3.5 KB: the route's window places, the press mark and the landing.
+
+## For the landing and the inbound list
+
+- **A fast drop in a SortableList lands on the wrong slot.** The ghost measures its slot while the rows still move, so a drop made within a few frames of the last swap flew to 511 px where the slot is about 562, then the row appears in place. It is in 11.4.0 and not a row here.
+- **StatusDot's error is 2.91:1 on the page in light**, under 3:1 for a graphic, in 11.4.0 too. The value is `--destructive`'s, so it belongs with the colour rows.
+- **EasingPicker prints "PREVIEW" in capitals** beside its Preview button.
+- **For restraint-1200:** the legs and tokens of `.liquid-enter`, `.is-cel`, the press scales, the hover scale on Timeline's marks and the pager's dots, and the gradients the owner doesn't keep. A press on a pager is on the pip (`.goo-dot[data-press]`), not on its button.
+
+## Sites
+
+`SITES.md`, thirteen letters, read at: daraksha `33b37e7`, value.js `8d68b2a4f`, keyframes.js `d1265c38`, fourier-analysis `fdee343`, atlas `be90b8da`, sci-report `6944eca90`, gaggle `3890dbe9` and `fde26852`, Home Assistant `25a98cb52` (`apx/fix7`), `b99314b1e` (master) and `2de4f020e`, slides `3cec2cb`, wedding `2f4d9c9` (`notes-1223`), speedtest `4af04ba0`, parkway `cc8e18a`, gregg's working tree. The refs were listed by commit time and every letter read again on 23 December from 21:19; `sites-census.txt` has each site's uses. gaggle puts its own `data-press` on a row and the invitation on its dock, which is why a site's own mark is left alone. No site was built on the patch.

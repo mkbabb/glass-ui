@@ -1,0 +1,388 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 3331418..677e8a1 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -795,7 +795,7 @@ The matching `.text-display-mega`, `.text-display-hero`,
+ `.text-display-audacious` utilities mirror the `.text-display-5`
+ shape: `font-family: var(--font-display)` (Plus Jakarta Sans
+ through the `--font-stack-display` bridge), `font-weight:
+-var(--type-weight-display)` (`--font-display-weight`, 600),
++var(--type-weight-display)` (`--font-display-weight`, 400),
+ `font-optical-sizing: auto`, no `font-variation-settings`
+ (`src/styles/typography/semantic.css:37-46`). A consumer that
+ rebrands `--font-display` in its `@theme` gets its stack at the
+@@ -845,7 +845,7 @@ the tokens but want a smaller ceiling can reset them locally:
+ | `--font-serif`          | ~~Computer Modern Serif → Georgia fallback~~ `var(--font-stack-text)`, Plus Jakarta Sans (`theme/bridges.css:88`); math is `--font-serif-math`, `serif` (`theme/literals.css:118`) | ~~Body, prose, headings, math~~ [2026-09-22 · O-23/O-32 R2 — 0 `var(--font-serif)` readers in `src/` at HEAD; body, prose and headings read `--font-text`, math is the Tailwind-minted `font-serif-math` utility over `--font-serif-math` (`theme/literals.css:118`).] |
+ | `--font-sans`           | ~~`var(--font-brand-sans)`~~ `var(--font-stack-sans)` → `var(--font-stack-text)` (`theme/bridges.css:89`; `tokens/scheme-motion.css:51`) | System sans fallback (rarely direct)                |
+ | `--font-mono`           | ~~Fira Code → Fira Mono → monospace~~ `"Fira Code", "Fira Code Fallback", "Fira Mono", monospace` (`tokens/scheme-motion.css:52`) | Code, monospace, admin labels                       |
+-| `--font-display-weight` | ~~400~~ 600 (`typography/scale.css:165`; `--type-weight-display` reads it at :166) | Display utility weight default                      |
++| `--font-display-weight` | 400 (`typography/scale.css:165`; `--type-weight-display` reads it at :166) | Display utility weight default                      |
+ 
+ ```css
+ /* theme/bridges.css:86-90 — @theme inline */
+@@ -865,7 +865,7 @@ the tokens but want a smaller ceiling can reset them locally:
+ --font-serif-math: serif;
+ 
+ /* typography/scale.css:165 */
+---font-display-weight: 600;
++--font-display-weight: 400;
+ ```
+ 
+ Override these through the bridges' own seam: re-declare `--font-display` /
+@@ -899,18 +899,18 @@ its size is `--dock-label-size` when set, else `--dock-control-size` (fallback
+ 
+ | Class                     | Font                  | Size                                             | Weight                           | Line                       | Tracking                         | Other                                                    |
+ | ------------------------- | --------------------- | ------------------------------------------------ | -------------------------------- | -------------------------- | -------------------------------- | -------------------------------------------------------- |
+-| `.text-display-audacious` | display (`:37`)       | `--type-display-audacious`                       | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-audacious` | display (`:37`)       | `--type-display-audacious`                       | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+ | `.text-hero`              | display (`:55`)       | `--text-hero-size` → `--type-display-audacious` | 300                              | `--text-hero-leading` → 0.84 | `--text-hero-tracking` → −0.03em | `ss01`/`tnum`/`lnum`, tabular lining nums, `inline-block`, `nowrap` |
+-| `.text-display-hero`      | display (`:73`)       | `--type-display-hero`                            | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display-mega`      | display (`:83`)       | `--type-display-mega`                            | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display-5`         | display (`:93`)       | `--type-display-5`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display-4`         | display (`:103`)      | `--type-display-4`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display-3`         | display (`:113`)      | `--type-display-3`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display-2`         | display (`:123`)      | `--type-display-2`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-display`           | display (`:133`)      | `--type-display-1`                               | `--type-weight-display` (600)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
+-| `.text-title`             | text (`:146`)         | `--type-title`                                   | `--type-weight-title` (700)      | `--type-leading-heading` (1.2) | `--type-tracking-tight` (−0.025em) | `text-wrap: balance`                                     |
+-| `.text-heading`           | text (`:155`)         | `--type-heading`                                 | `--type-weight-heading` (700)    | `--type-leading-heading` (1.2) | —                                | `text-wrap: balance`                                     |
+-| `.text-subheading`        | text (`:163`)         | `--type-subheading`                              | 600                              | `--type-leading-body` (1.5) | —                                | `text-wrap: balance`                                     |
++| `.text-display-hero`      | display (`:73`)       | `--type-display-hero`                            | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-mega`      | display (`:83`)       | `--type-display-mega`                            | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-5`         | display (`:93`)       | `--type-display-5`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-4`         | display (`:103`)      | `--type-display-4`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-3`         | display (`:113`)      | `--type-display-3`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display-2`         | display (`:123`)      | `--type-display-2`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-display`           | display (`:133`)      | `--type-display-1`                               | `--type-weight-display` (400)    | `--type-leading-display` (1.05) | `--type-tracking-display` (−0.015em) | `font-optical-sizing: auto`, `text-wrap: balance`        |
++| `.text-title`             | text (`:146`)         | `--type-title`                                   | `--type-weight-title` (400)      | `--type-leading-heading` (1.2) | `--type-tracking-tight` (−0.025em) | `text-wrap: balance`                                     |
++| `.text-heading`           | text (`:155`)         | `--type-heading`                                 | `--type-weight-heading` (400)    | `--type-leading-heading` (1.2) | —                                | `text-wrap: balance`                                     |
++| `.text-subheading`        | text (`:163`)         | `--type-subheading`                              | 400                              | `--type-leading-body` (1.5) | —                                | `text-wrap: balance`                                     |
+ | `.text-prose`             | text (`:199`)         | `--type-prose`                                   | 400                              | `--type-leading-prose` (1.618) | —                             | `text-wrap: pretty`                                      |
+ | `.text-body`              | text (`:209`)         | `--type-body`                                    | 400                              | `--type-leading-body` (1.5) | —                                | `text-wrap: pretty`                                      |
+ | `.text-small`             | text (`:217`)         | `--type-small`                                   | 400                              | `--type-leading-small` (1.4) | —                               | —                                                        |
+@@ -981,7 +981,7 @@ changes intent paint; it does not mint a second variant or surface axis.
+ 
+ ### `Badge` CVA component
+ 
+-Pill primitive for inline metadata, status chips, and count indicators. CVA root composes `focus-ring inline-flex items-center rounded-full border font-semibold transition-colors`; the `variant` axis paints fill+border and the `size` axis governs typography + padding.
++Pill primitive for inline metadata, status chips, and count indicators. CVA root composes `focus-ring inline-flex items-center rounded-full border font-medium transition-colors`; the `variant` axis paints fill+border and the `size` axis governs typography + padding.
+ 
+ ### Variants
+ 
+@@ -1521,7 +1521,7 @@ Reusable sets in `transitions.css`. Each defines enter/leave-active + enter-from
+ | `dropdown`     | Opacity + translateY + scale         | 300 ms `--spring-snappy` | 100 ms opacity-only      | Dropdown menus               |
+ | `tab-fade`     | Opacity                              | 200 ms `--ease-standard` | 200 ms `--ease-standard` | Tab content swap             |
+ | `pane-swap`    | Opacity + translateX (mode="out-in") | 300 ms `--spring-smooth` | 300 ms `--ease-out`      | Pane content swap            |
+-| `metric-swap`  | Opacity + translateY + scale(0.95)   | 300 ms `--spring-smooth` | 200 ms `--ease-standard` | Metric value crossfade       |
++| `metric-swap`  | Opacity + translateY                 | 300 ms `--spring-smooth` | 200 ms `--ease-standard` | Metric value crossfade       |
+ | `pane-slide`   | Opacity + max-height                 | 550 ms `--spring-gentle` | 550 ms `--ease-out`      | Collapsible panes            |
+ | `pane-left`    | translateX(−110%) + rotate(−2°)      | 450 ms `--spring-snappy` | 300 ms `--ease-out`      | Left pane nav                |
+ | `pane-right`   | translateX(110%) + rotate(2°)        | 450 ms `--spring-snappy` | 300 ms `--ease-out`      | Right pane nav               |
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index ba7c62e..27a37a8 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -78,7 +78,7 @@
+         color: var(--foreground);
+         background: transparent;
+         font: inherit;
+-        font-weight: 600;
++        font-weight: 400;
+         text-align: start;
+         cursor: pointer;
+         transition:
+diff --git a/src/components/alert/AlertTitle.vue b/src/components/alert/AlertTitle.vue
+index c189299..a4e49ea 100644
+--- a/src/components/alert/AlertTitle.vue
++++ b/src/components/alert/AlertTitle.vue
+@@ -17,8 +17,8 @@ const props = defineProps<{
+          not a ladder. Reading both steps off the content scale pins it at 1.143 at the
+          floor and 1.134 at 1440 — the ≈1.13 content step — at BOTH pointer classes.
+ 
+-         A direct size bind rather than the `text-body` utility, because that utility
+-         also declares `font-weight: 400` and would collide with the weight below.
++         The title is regular weight: the content step above is what tells it from the
++         description.
+ 
+          No `line-clamp-1`: a truncated title is a lost sentence on a surface whose whole
+          job is to say one thing once. It was inherited, not designed, and it is struck —
+@@ -28,7 +28,7 @@ const props = defineProps<{
+         data-slot="alert-title"
+         :class="
+             cn(
+-                'col-start-2 min-h-4 text-[length:var(--type-body)] font-semibold tracking-tight',
++                'col-start-2 min-h-4 text-[length:var(--type-body)] font-normal tracking-tight',
+                 props.class,
+             )
+         "
+diff --git a/src/components/avatar/styles.css b/src/components/avatar/styles.css
+index 879f1dd..6cc84b4 100644
+--- a/src/components/avatar/styles.css
++++ b/src/components/avatar/styles.css
+@@ -94,7 +94,7 @@
+         place-items: center;
+         background: color-mix(in srgb, var(--secondary) 82%, transparent);
+         font-size: var(--type-caption);
+-        font-weight: var(--font-weight-semibold);
++        font-weight: 500;
+         letter-spacing: var(--tracking-tight);
+         line-height: 1;
+         user-select: none;
+diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
+index 8ec8b5b..ac9526a 100644
+--- a/src/components/badge/index.ts
++++ b/src/components/badge/index.ts
+@@ -44,7 +44,7 @@ export { default as Badge } from "./Badge.vue";
+ // afford. The request series is 4/8 · 6/12 · 8/12 on the spacing
+ // series, off `--ui-scale`.
+ const BASE =
+-    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
++    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-medium whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
+ const VARIANT = {
+     default: "bg-primary text-primary-foreground",
+     secondary: "bg-secondary text-secondary-foreground",
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 09f75fe..a04253b 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -4,8 +4,7 @@
+    ONE OWNER PER CHANNEL, KEYED ON ONE ATTRIBUTE. This file declares no
+    `backdrop-filter` and no bare `--glass-capsule-fill`: the material is
+    `.glass-capsule`'s, and every rule here re-points a RUNG the register already
+-   reads. `[data-emphasis]` owns the plate (which rung, how thick, how heavy the
+-   label); `[data-tone]` owns the HUE and nothing else; `[data-size]` owns the box.
++   reads. `[data-emphasis]` owns the plate (which rung, how thick); `[data-tone]` owns the HUE and nothing else; `[data-size]` owns the box.
+    A cell is the product of the three and no rule keys on two of them at once —
+    which is how the HEAD form ended up with a primary-destructive and a
+    secondary-destructive that were pixel-identical modulo one font-weight.
+@@ -185,7 +184,6 @@
+        the token table still proves it holds. */
+     .button[data-emphasis="primary"] {
+         --glass-depth: var(--glass-depth-content);
+-        font-weight: 600;
+     }
+ 
+     .button[data-emphasis="secondary"] {
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 6cdea36..ea10dd8 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -228,7 +228,7 @@
+     .card-title {
+         min-width: 0;
+         font-size: var(--type-card-title);
+-        font-weight: var(--font-weight-semibold);
++        font-weight: 400;
+         line-height: var(--type-leading-body);
+         letter-spacing: var(--tracking-tight);
+         overflow-wrap: anywhere;
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 3fc2783..41cffa9 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -8,7 +8,7 @@
+  * this file is where the classes that CONSUME them paint.
+  *
+  * ~~Cascade rung: imported AFTER utilities.css so the `.configurator-section-label`
+- * size/weight wins over the base `text-small font-semibold` utility register, and
++ * size/weight wins over the base `text-small` utility register, and
+  * the `.configurator-presets` block-padding override wins over the `py-2`
+  * Tailwind utility on the preset-row wrapper.~~ [2026-09-22 · BK register wave
+  * 10-1 — the sheet is in `@layer components` at 10.0.0, below `utilities`, so it
+@@ -83,7 +83,7 @@
+ 
+     /* 1. Section register — the <ConfiguratorLayer> header label reads as a SECTION
+      *    (√φ subheading, 20.4px / 600), NOT a row. Replaces the flat
+-     *    `text-small font-semibold text-foreground` span (D6-3: "section labels read
++     *    `text-small text-foreground` span (D6-3: "section labels read
+      *    flat + undifferentiated"). The two tokens are retunable on the cascade so a
+      *    host can scale the whole section register from one override. */
+     .configurator-section-label {
+diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
+index 600dbbe..9db1041 100644
+--- a/src/components/data-table/styles.css
++++ b/src/components/data-table/styles.css
+@@ -198,7 +198,7 @@
+     }
+ 
+     .data-table-card-title {
+-        font-weight: 600;
++        font-weight: 400;
+     }
+ 
+     .data-table-card-fields {
+diff --git a/src/components/metric/styles.css b/src/components/metric/styles.css
+index dfec224..c4766a0 100644
+--- a/src/components/metric/styles.css
++++ b/src/components/metric/styles.css
+@@ -12,6 +12,10 @@
+    a metric label IS the annotation on a value). Every other size is a canonical
+    `--type-*` series rung. Nothing here invents a scale.
+ 
++   ONE VOICE. The label is sentence case at regular weight, the value, unit and
++   delta share the text face at regular weight with tabular figures, and the unit
++   sits at the reading's gap whatever the value's length.
++
+    ONE INK. The loading plate reads `--ink-seam` off the one-ink ladder, not
+    `--surface-tint-15` (a brand-overlay token on a different axis entirely).
+ 
+@@ -45,9 +49,6 @@
+ 
+     .metric__label {
+         font-size: var(--control-label);
+-        font-weight: 550;
+-        letter-spacing: var(--type-tracking-wide);
+-        text-transform: uppercase;
+     }
+ 
+     .metric__context {
+@@ -64,11 +65,10 @@
+     }
+ 
+     .metric__value {
+-        min-inline-size: 3ch;
+         overflow-wrap: anywhere;
+-        font-family: var(--font-mono);
++        font-family: var(--font-text);
+         font-size: var(--type-prose);
+-        font-weight: 650;
++        font-weight: 400;
+         font-variant-numeric: tabular-nums lining-nums;
+         letter-spacing: var(--type-tracking-tight);
+         line-height: 1;
+@@ -77,7 +77,7 @@
+     .metric__unit {
+         flex: none;
+         color: var(--muted-foreground);
+-        font-family: var(--font-mono);
++        font-family: var(--font-text);
+         font-size: var(--type-caption);
+         line-height: 1;
+     }
+@@ -95,7 +95,7 @@
+     .metric__delta {
+         flex: none;
+         color: var(--foreground);
+-        font-family: var(--font-mono);
++        font-family: var(--font-text);
+         font-size: var(--type-caption);
+         font-variant-numeric: tabular-nums lining-nums;
+         line-height: 1;
+@@ -119,6 +119,7 @@
+     }
+ 
+     .metric[data-loading] .metric__value {
++        min-inline-size: 3ch;
+         color: transparent;
+         border-radius: var(--radius-mark);
+         background: color-mix(
+diff --git a/src/components/select/SelectLabel.vue b/src/components/select/SelectLabel.vue
+index 3a968a2..b3e5358 100644
+--- a/src/components/select/SelectLabel.vue
++++ b/src/components/select/SelectLabel.vue
+@@ -35,7 +35,7 @@ const forwardedAttrs = computed(() => {
+         v-bind="forwardedAttrs"
+         :class="
+             cn(
+-                'py-1 ps-7 pe-2 text-[length:max(14px,var(--dropdown-text-secondary))] font-semibold',
++                'py-1 ps-7 pe-2 text-[length:max(14px,var(--dropdown-text-secondary))] font-normal text-muted-foreground',
+                 props.class,
+             )
+         "
+diff --git a/src/components/toast/ToastTitle.vue b/src/components/toast/ToastTitle.vue
+index 42133c2..4e6760a 100644
+--- a/src/components/toast/ToastTitle.vue
++++ b/src/components/toast/ToastTitle.vue
+@@ -11,7 +11,7 @@ const props = defineProps<ToastTitleProps>();
+ </script>
+ 
+ <template>
+-    <RekaToastTitle :class="cn('text-small font-semibold', props.class)">
++    <RekaToastTitle :class="cn('text-body', props.class)">
+         <slot />
+     </RekaToastTitle>
+ </template>
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35..e9d68f9 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -358,7 +358,7 @@
+         padding: 0.375rem 0.5rem;
+         color: var(--muted-foreground);
+         font-size: var(--dropdown-text-secondary);
+-        font-weight: 600;
++        font-weight: 400;
+     }
+ 
+     .menu__label[data-inset] {
+diff --git a/src/styles/tokens/sizing-config.css b/src/styles/tokens/sizing-config.css
+index f43842a..9df02fb 100644
+--- a/src/styles/tokens/sizing-config.css
++++ b/src/styles/tokens/sizing-config.css
+@@ -30,15 +30,15 @@
+        the per-row CADENCE, not the section/label/preset register).
+ 
+        1. Section register — the <ConfiguratorLayer> label reads as a SECTION,
+-          not a row: the φ HEADING rung at weight 600, NOT a
+-          flat `text-small font-semibold`. Widened from the √φ subheading (20.4px)
++          not a row: the φ HEADING rung at regular weight, NOT a
++          flat `text-small`. Widened from the √φ subheading (20.4px)
+           to the φ heading (25.9px) — the F10 ladder was too NARROW: the section
+           sat ~4px over the field labels (text-small 14px), so section and row read
+           two-level flat. At heading the ladder reads section (25.9) ≫ row label
+-          (14) ≫ token (11) — three clearly-separated rungs, weight FROM SIZE (the
+-          weight stays 600, not a mono stamp). */
++          (14) ≫ token (11) — three clearly-separated rungs, told apart by size
++          alone. */
+     --configurator-section-size: var(--type-heading);    /* 25.9px — φ section rung (F10 widen) */
+-    --configurator-section-weight: 600;                   /* the heading weight */
++    --configurator-section-weight: 400;                   /* the heading weight */
+ 
+     /* The SINGLE-COLUMN stage-row FLOOR. Below `lg` the
+        Configurator stacks stage-over-aside; a percentage stage height against
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index fdea39a..441b105 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -160,14 +160,14 @@
+        The three emphatic registers each hard-coded their font-weight literal, so a
+        consumer tuning the bold-letterform character (a lighter title, a heavier
+        display) had to fork every @utility. These name the weight the way the size
+-       ladder names --type-*: the semantic.css utilities read them; the literals are
+-       byte-identical defaults (display 600, heading/title 700). The public
++       ladder names --type-*: the semantic.css utilities read them. All three rest at
++       regular: a title is told from its text by its size. The public
+        --font-display-weight knob feeds the canonical internal display register so a
+        consumer override reaches every display utility without a utility fork. */
+-    --font-display-weight: 600;
++    --font-display-weight: 400;
+     --type-weight-display: var(--font-display-weight);
+-    --type-weight-heading: 700;
+-    --type-weight-title: 700;
++    --type-weight-heading: 400;
++    --type-weight-title: 400;
+ 
+     /* Line heights & letter spacing live at tokens.css §0 as the canonical
+        --type-leading-* / --type-tracking-* rungs. theme.css bridges them
+diff --git a/src/styles/typography/semantic.css b/src/styles/typography/semantic.css
+index 2411931..4555074 100644
+--- a/src/styles/typography/semantic.css
++++ b/src/styles/typography/semantic.css
+@@ -210,15 +210,13 @@
+     font-family: var(--font-text);
+     font-size: var(--type-subheading);
+     line-height: var(--type-leading-body);
+-    font-weight: 600;
++    font-weight: 400;
+     text-wrap-style: balance;
+ }
+ 
+ /* Canonical dock control label register — text labels INSIDE
+-   `.dock-tab-button` (Start, Next, Submit, …) that want an emphatic character
+-   without `.text-heading`'s `font-weight: 700` (which reads as literal bold in
+-   a dock pill). Weight 400 — Plus Jakarta reads heavier than its numeric weight
+-   at pill size, so regular is the not-bold register.
++   `.dock-tab-button` (Start, Next, Submit, …). Weight 400: Plus Jakarta reads
++   heavier than its numeric weight at pill size.
+ 
+    The label TRACKS the control height by ratio (the
+    dock-oversize chronic close): the font is a PROPORTION of the

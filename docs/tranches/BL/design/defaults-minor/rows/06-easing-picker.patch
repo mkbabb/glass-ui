@@ -1,0 +1,208 @@
+diff --git a/src/components/easing/EasingPicker.vue b/src/components/easing/EasingPicker.vue
+index 1aab93e..a64854b 100644
+--- a/src/components/easing/EasingPicker.vue
++++ b/src/components/easing/EasingPicker.vue
+@@ -2,11 +2,8 @@
+ // `<EasingPicker>` — the curve EDITOR: `<EasingCurve>` plus a handle overlay, one
+ // control row, and a `v-model` carrying the authored curve.
+ //
+-// ONE EDITOR, TWO STROKES. The active mode is drawn in full ink and the other mode's
+-// curve is held back as a ghost, so both readings sit in the SAME frame instead of in
+-// two panels that used to render 9% apart while the page invited comparison. There is
+-// exactly ONE plot, ONE print of the literal, and ONE column: the second panel was
+-// where the void lived, and it no longer exists to hold one.
++// ONE EDITOR, ONE STROKE. The plot draws the mode being edited and nothing else: one
++// plot, one print of the literal, one column.
+ //
+ // The frame is constant (`VIEW_BOX`) and the overlay shares it, so the two SVGs map
+ // pixel-for-pixel by construction — no measured sync, no CTM that moves under a
+@@ -40,7 +37,7 @@ import { SegmentedTabs, type SegmentedTabOption } from "../tabs";
+ import { useClipboard } from "../../composables/dom/useClipboard";
+ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import EasingCurve, { type EasingStroke } from "./EasingCurve.vue";
+-import { useEasingPicker, type EasingPickerValue, type JumpTerm } from "./usePicker";
++import { presetPathD, useEasingPicker, type EasingPickerValue, type JumpTerm } from "./usePicker";
+ import {
+     COPY_ATTEMPT_TIMEOUT_MS,
+     COPY_FEEDBACK_MS,
+@@ -64,6 +61,8 @@ const props = withDefaults(
+         initial?: Partial<EasingPickerValue>;
+         /** Show the playback transport and its travelling dot (default true). */
+         playback?: boolean;
++        /** Show the preset list (default true). Turn it off beside a gallery of your own. */
++        presets?: boolean;
+         /** A11y label for the plot. */
+         label?: string;
+         /** The material the editor sits on. */
+@@ -73,6 +72,7 @@ const props = withDefaults(
+     {
+         initial: undefined,
+         playback: true,
++        presets: true,
+         label: "Easing curve",
+         surface: "card",
+         class: undefined,
+@@ -171,20 +171,10 @@ function applyModel(next: EasingPickerValue | undefined): void {
+ watch(model, applyModel, { deep: true, immediate: true });
+ 
+ // ── the plot ──────────────────────────────────────────────────────────────────
+-// Both curves, always. The active one is the subject; the other is the same page's
+-// other reading, held back — which is what a side-by-side comparison was for, minus
+-// the second frame that never agreed with the first.
+-const strokes = computed<EasingStroke[]>(() =>
+-    mode.value === "steps"
+-        ? [
+-              { d: bezierPathD.value, tone: "ghost" },
+-              { d: stepPathD.value, tone: "ink" },
+-          ]
+-        : [
+-              { d: stepPathD.value, tone: "ghost" },
+-              { d: bezierPathD.value, tone: "ink" },
+-          ],
+-);
++// The curve being edited, alone: a second mode's line is not part of this one.
++const strokes = computed<EasingStroke[]>(() => [
++    { d: mode.value === "steps" ? stepPathD.value : bezierPathD.value, tone: "ink" },
++]);
+ 
+ const travel = computed<number | null>(() =>
+     props.playback && playbackState.value !== "idle" ? easingFn.value(progress.value) : null,
+@@ -495,6 +485,7 @@ onUnmounted(() => {
+                     ]"
+                     stroke-width="2"
+                     vector-effect="non-scaling-stroke"
++                    data-engagement="dragged"
+                     data-press-armed=""
+                     :data-pressed="dragIndex === index ? '' : undefined"
+                     role="slider"
+@@ -527,7 +518,10 @@ onUnmounted(() => {
+                 class="shrink-0"
+             />
+ 
+-            <div v-if="mode === 'bezier'" class="flex min-w-40 flex-1 items-center">
++            <div
++                v-if="mode === 'bezier' && props.presets"
++                class="flex min-w-40 flex-1 items-center"
++            >
+                 <Select
+                     :model-value="preset"
+                     @update:model-value="(v) => selectPreset(String(v))"
+@@ -544,7 +538,24 @@ onUnmounted(() => {
+                             Custom
+                         </SelectItem>
+                         <SelectItem v-for="name in presetNames" :key="name" :value="name">
+-                            {{ name }}
++                            <span class="inline-flex items-center gap-2">
++                                <svg
++                                    data-slot="easing-preview"
++                                    class="size-5 shrink-0 overflow-visible"
++                                    :viewBox="VIEW_BOX"
++                                    fill="none"
++                                    aria-hidden="true"
++                                >
++                                    <path
++                                        :d="presetPathD(name)"
++                                        stroke="currentColor"
++                                        stroke-width="1.5"
++                                        stroke-linecap="round"
++                                        vector-effect="non-scaling-stroke"
++                                    />
++                                </svg>
++                                {{ name }}
++                            </span>
+                         </SelectItem>
+                     </SelectContent>
+                 </Select>
+@@ -553,7 +564,7 @@ onUnmounted(() => {
+             <!-- Once the Slider is at its floor, the term Select shrinks from its 9rem and
+                  its value ends in the trigger's ellipsis, so the row fits its 10rem floor
+                  on one line and the picker keeps one height in both modes. -->
+-            <div v-else class="flex min-w-40 flex-1 items-center gap-2">
++            <div v-else-if="mode === 'steps'" class="flex min-w-40 flex-1 items-center gap-2">
+                 <Slider
+                     v-model="stepsModel"
+                     :min="STEP_COUNT_MIN"
+diff --git a/src/components/easing/README.md b/src/components/easing/README.md
+index 27b5e87..5cda807 100644
+--- a/src/components/easing/README.md
++++ b/src/components/easing/README.md
+@@ -26,10 +26,11 @@ interface EasingPickerValue {
+ }
+ ```
+ 
+-`<EasingPicker>` takes four props — `initial` (any subset of the payload above),
+-`playback`, `label`, `surface` — plus `class`. The mode is chosen **in** the editor,
+-not by the parent: a segmented control switches which curve the handles edit, and the
+-other mode's curve stays on screen as a ghost.
++`<EasingPicker>` takes five props — `initial` (any subset of the payload above),
++`playback`, `presets`, `label`, `surface` — plus `class`. The mode is chosen **in** the
++editor, not by the parent: a segmented control switches which curve is drawn and edited.
++Each preset is listed beside a small drawing of its curve; `:presets="false"` leaves the
++list out, for a page whose own gallery is the selector.
+ 
+ ### Drive a preview from external progress
+ 
+diff --git a/src/components/easing/usePicker.ts b/src/components/easing/usePicker.ts
+index 88d0ef3..529fdce 100644
+--- a/src/components/easing/usePicker.ts
++++ b/src/components/easing/usePicker.ts
+@@ -105,7 +105,7 @@ export interface UseEasingPickerReturn {
+     term: Ref<JumpTerm>;
+     terms: readonly JumpTerm[];
+     // ── the curves (the REAL value.js twins) ─────────────────────────────────────
+-    /** The bezier callable, live in both modes (the ghost stroke reads it). */
++    /** The bezier callable, live in both modes (a host can read either). */
+     bezierFn: ComputedRef<EasingFn>;
+     /** The staircase callable, live in both modes. */
+     stepFn: ComputedRef<EasingFn>;
+@@ -151,6 +151,14 @@ function catalogueName(points: BezierPoints): string | undefined {
+     );
+ }
+ 
++/** A curve's path in the plot's SVG space, from its four numbers. */
++const curvePathD = ([x1, y1, x2, y2]: readonly number[]): string =>
++    `M 0 1 C ${coord(x1!)} ${coord(SVG_FLIP(y1!))}, ${coord(x2!)} ${coord(SVG_FLIP(y2!))}, 1 0`;
++
++/** A catalogue preset's path, for the drawing beside its name. */
++export const presetPathD = (name: string): string =>
++    curvePathD(bezierPresets[name as keyof typeof bezierPresets]);
++
+ /** SVG-space leader anchors: handle 0 leaves the curve's start, handle 1 its end. */
+ const LEADER_ANCHORS: readonly CurvePoint[] = [
+     { x: 0, y: 1 },
+@@ -354,10 +362,7 @@ export function useEasingPicker(
+         ),
+     );
+ 
+-    const bezierPathD = computed(() => {
+-        const [c1, c2] = handlesSvg.value;
+-        return `M 0 1 C ${coord(c1!.x)} ${coord(c1!.y)}, ${coord(c2!.x)} ${coord(c2!.y)}, 1 0`;
+-    });
++    const bezierPathD = computed(() => curvePathD(points.value));
+ 
+     const stepPathD = computed(() => {
+         const n = steps.value;
+diff --git a/tests/components/easing.contract.test.ts b/tests/components/easing.contract.test.ts
+index 8cc22dc..0b7a373 100644
+--- a/tests/components/easing.contract.test.ts
++++ b/tests/components/easing.contract.test.ts
+@@ -705,17 +705,8 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
+         expect(ink().classes()).toContain("[clip-path:inset(-60%_104%_-60%_-2%)]");
+         // The UN-draw is instant; only the DRAW carries the clock.
+         expect(ink().classes()).toContain("duration-0");
+-        // The GHOST is the other reading held back; a ghost that swept itself in
+-        // would be announcing something it is deliberately not saying.
+-        const ghost = wrapper
+-            .get('[data-slot="easing-curve-stroke"][data-tone="ghost"]')
+-            .classes()
+-            .join(" ");
+-        expect(ghost).not.toContain("[clip-path:");
+-        // …and it carries no CLOCK either: a transition-property on an element with
+-        // nothing to interpolate is the dead declaration this lane refused a
+-        // `container-type` for.
+-        expect(ghost).not.toContain("transition-");
++        // One stroke: the mode being edited draws, and no second mode sits behind it.
++        expect(wrapper.findAll('[data-slot="easing-curve-stroke"]')).toHaveLength(1);
+         // The dashoffset arm is REFUSED on measurement, not on taste: every stroke in
+         // this lane carries `vector-effect`, and Chrome does not gate the paint by
+         // `stroke-dashoffset` under it (§11). A dead mechanism is worse than none.
