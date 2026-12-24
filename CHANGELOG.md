@@ -26,6 +26,8 @@ A patch on 11.4.0. Nothing is removed or renamed.
   engine, from the frame the change paints. A run your page scrolled away from its current
   seat keeps the seat it was left on, where a resize of the run used to bring the current
   seat back.
+  Several seats share the rest at each end of a run. There a narrower port, a phone turned
+  upright, say, centres the current seat if it is one of them, or else the seat with focus.
 
 ### Slider
 
