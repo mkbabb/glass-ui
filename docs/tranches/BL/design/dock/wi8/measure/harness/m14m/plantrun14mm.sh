@@ -216,6 +216,8 @@ else
   else bash "$H/m14/build14m.sh" wpage "$K" plant13 >> "$tmp" 2>&1; brc=$?; OD="$T/wdist-plant13"; fi
   echo "build rc=$brc" >> "$tmp"
   st="$(cat "$OD/plant14.txt" 2>/dev/null)"; sn="$(echo "$st" | awk '{print $2}')"; ss="$(echo "$st" | awk '{print $3}')"
+  # the resumed measure (2026-12-23): a build the guard refused is a refusal of the item, so the queue stops on it
+  if [ "$brc" = 75 ]; then echo "guard REFUSED (the build)" >> "$tmp"; CLEAN_REF="$CLEAN_REF" python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1; mv "$tmp" "$log"; trap - EXIT; exit 75; fi
   if [ "$brc" != 0 ] || [ "$sn" != "$K" ] || [ -z "$ss" ] || [ "$ss" -lt "$t0b" ]; then
     echo "NOT READ: the build of $K did not finish (rc $brc; its stamp reads '${st:-none}', built from $t0b), so no cell reads it (RU-401)" >> "$tmp"
     CLEAN_REF="$CLEAN_REF" python3 "$H/pm/clean.py" "$T" >> "$tmp" 2>&1; mv "$tmp" "$log"; trap - EXIT; exit 0

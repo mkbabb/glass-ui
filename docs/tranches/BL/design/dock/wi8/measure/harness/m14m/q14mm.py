@@ -104,6 +104,8 @@ def void(done, name, span):
 log(f"spool {sp} up (pid {os.getpid()})")
 while True:
     if os.path.exists(os.path.join(sp, "STOP")): log("stopped (STOP)"); break
+    # the resumed measure (2026-12-23): Q14_UNTIL (epoch seconds) ends this sitting before its next item (wkhold14mr.sh)
+    if time.time() > float(os.environ.get("Q14_UNTIL", "inf")): log("the sitting ends (Q14_UNTIL)"); break
     items = sorted(f for f in os.listdir(sp) if f.endswith(".item"))
     if not items:
         if os.path.exists(os.path.join(sp, "END")): log("spool empty, END"); break
