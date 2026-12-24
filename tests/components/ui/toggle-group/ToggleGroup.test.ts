@@ -336,9 +336,10 @@ describe("W-TOGGLE-ROW — the selection row", () => {
     it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
-        // the fill is the background colour, so a site's own replaces it
+        // the fill is the background colour, so a site's own replaces it; a site's
+        // `--toggle-tint` stands in for the ink
         expect(on).toContain("--_on-fill: 20%;");
-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--foreground) calc(var(--_on-fill) + var(--_on-step)) );");
+        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
         expect(on).not.toContain("--control-surface-fill");
         expect(on).toContain("color: var(--_on-ink);");
         // the rim is the register's on rim, a registered colour (control-surfaces.css)

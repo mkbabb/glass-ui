@@ -100,6 +100,15 @@
        showed was decided by bundle order. `box-shadow` is the ring's property here,
        and the resting rim's; a selected state does not get to spend it.
 
+       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the
+       on-state's three channels: the fill at 20%, the rim at 55%, and the words.
+       The words keep the tint's hue. Their lightness is bounded, and so is their chroma,
+       because a saturated colour reads darker or lighter than its OKLCH lightness says
+       and leaves sRGB near either end. Both bounds are solved over every tint on the
+       hovered fill (tests/styles/material-bound.test.ts): 4.5:1 on the page's field fill,
+       and seated in a Popover over any ground. Unset, all three are the page's ink. It
+       paints nothing on an item that is off.
+
        THE FILL IS THE BACKGROUND COLOUR, the wash mixed over the field fill, so a site's
        own `background-color` on a pressed item replaces it, as it always has, and the
        hover's own rule replaces the hover's. Hovered, the wash takes 4 points more. The
@@ -121,23 +130,23 @@
         --_on-fill: 20%;
         --_on-step: 0%;
         --_on-ink: oklch(
-            from var(--foreground) min(l, 0.36) min(c, 0.14) h / 1
+            from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
         );
         /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
         --_on-rim: oklch(
-            from var(--foreground) min(l, 0.27) min(c, 0.14) h / 1
+            from var(--toggle-tint, var(--foreground)) min(l, 0.27) min(c, 0.14) h / 1
         );
         background-color: color-mix(
             in oklab,
             var(--control-surface-bg, var(--input-on-glass)),
-            var(--foreground) calc(var(--_on-fill) + var(--_on-step))
+            var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
         );
         color: var(--_on-ink);
     }
 
     :where(.dark) .toggle-group__item[data-state="on"] {
         --_on-ink: oklch(
-            from var(--foreground) max(l, 0.9) min(c, 0.1) h / 1
+            from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
         );
         --_on-rim: var(--_on-ink);
     }
@@ -147,7 +156,7 @@
     :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
         --_on-fill: 15%;
         --_on-ink: oklch(
-            from var(--foreground) max(l, 0.94) min(c, 0.08) h / 1
+            from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
         );
     }
 

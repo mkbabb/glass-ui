@@ -89,6 +89,59 @@ describe("the error red holds on a dark plate at the bound, over white", () => {
     });
 });
 
+// `--toggle-tint` takes any colour (components/toggle-group/styles.css), so its words are
+// read here over a grid of every tint, on the hovered fill, on the page's field fill and
+// seated in a plate at the bound over the worst ground.
+type Lch = [number, number, number];
+const toLch = (c: Rgb): Lch => {
+    const [r, g, b] = c.map(decode);
+    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
+    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
+    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
+    const x = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
+    const y = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
+    return [
+        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
+        Math.hypot(x, y),
+        (Math.atan2(y, x) * 180) / Math.PI,
+    ];
+};
+const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const step = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
+const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
+    const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
+    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
+});
+const [light, darkPage, darkSeat] = arms;
+const steps = [0, 51, 102, 153, 204, 255];
+const tints = steps.flatMap((r) => steps.flatMap((g) => steps.map((b) => [r / 255, g / 255, b / 255] as Rgb)));
+const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
+    const [l, c, h] = toLch(tint);
+    return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
+};
+/** The lowest contrast of any tint's words on its hovered fill over `ground`. */
+const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
+    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + step, ground))));
+
+describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
+    it("declares three arms: light, dark, and seated in dark", () => {
+        expect(arms).toHaveLength(3);
+        expect(darkPage.selector).toContain(":where(.dark)");
+        expect(darkSeat.selector).toContain("[data-seats]");
+        expect(step).toBeGreaterThan(0);
+    });
+    it("light: on the page, and seated over black", () => {
+        expect(worst(light, rgb(read(onGlass, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
+        expect(worst(light, plate)).toBeGreaterThanOrEqual(4.5);
+    });
+    it("dark: on the page, and seated over white", () => {
+        expect(worst(darkPage, rgb(read(dark, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
+        expect(worst(darkSeat, plate)).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
 // A rung is arithmetic resolved where it is declared, so a `.dark` element below the light arm
 // declares the sums again. It stands in two places: under a light page's root, and in a shadow
 // root, where `:root` matches nothing and the host carries the light arm.
