@@ -420,52 +420,9 @@ const outerLeavingLayer = ref<string | null>(null);
    attribute had just dirtied, and the leaving face's rectangle does not depend on it. */
 // The carrier reads the face that shows from mount (its line walk), not from the first posture change.
 onMounted(() => body.postureFaces(fullEl.value, summaryEl.value));
-/* A DOCK IN A ROW. A dock with a sibling beside it on its line keeps its folded box in its
-   row and opens over the row from the edge it rests against, so nothing beside it moves.
-   Its folded width and used inline margins are read as the open starts, before any write
-   of the open's; which side it grows to is read in the first resize the open makes, where
-   the layout is fresh and a host's own lift keyed on `data-morphing` has already taken the
-   dock out of its row; the growth then comes off that side's margin in every resize, before
-   the frame paints, and the carrier reads the root where that write moved it, so the glass
-   keeps the place it painted and travels from there. A dock alone in its row, centred, fixed
-   or over the page grows as before. The next fold or open puts the margins back. */
-let over: { w: number; s: number; e: number; side?: "start" | "end" | null } | null = null;
-const inFlow = (e: Element) => !/absolute|fixed/.test(getComputedStyle(e).position);
-function sideOf(el: HTMLElement): "start" | "end" | null {
-    for (let item: HTMLElement = el, p = el.parentElement; p && p !== document.body; item = p, p = p.parentElement) {
-        if (!inFlow(item)) return null;
-        const r = item.getBoundingClientRect();
-        const line = [...p.children].filter((c) => c !== item && inFlow(c) && c.getBoundingClientRect().width > 0).map((c) => c.getBoundingClientRect());
-        if (!line.length) continue;
-        const left = line.some((b) => b.bottom > r.top + 1 && b.top < r.bottom - 1 && b.right <= r.left + 1);
-        const right = line.some((b) => b.bottom > r.top + 1 && b.top < r.bottom - 1 && b.left >= r.right - 1);
-        if (left === right) return left ? (el.dataset.anchor === "end" ? "start" : "end") : null;
-        return left !== (getComputedStyle(item).direction === "rtl") ? "start" : "end";
-    }
-    return null;
-}
-const overRo = typeof ResizeObserver === "function" ? new ResizeObserver(() => {
-    const el = dockEl.value;
-    if (!el || !over) return;
-    // Its own width, never the row's squeeze of it, before the growth is read.
-    if (over.side === undefined && (over.side = sideOf(el))) Object.assign(el.style, { zIndex: "1", flexShrink: "0" });
-    if (!over.side) return;
-    const g = Math.max(0, el.getBoundingClientRect().width - over.w);
-    Object.assign(el.style, { marginInlineStart: `${over.s - (over.side === "start" ? g : 0)}px`, marginInlineEnd: `${over.e - (over.side === "end" ? g : 0)}px` });
-    body.sync("row");
-}) : null;
-onMounted(() => dockEl.value && overRo?.observe(dockEl.value));
-onBeforeUnmount(() => overRo?.disconnect());
 watch(
     visualExpanded,
     (open) => {
-        const el = dockEl.value;
-        if (el && over?.side) for (const k of ["z-index", "flex-shrink", "margin-inline-start", "margin-inline-end"]) el.style.removeProperty(k);
-        over = null;
-        if (open && el && orientation.value !== "vertical") {
-            const cs = getComputedStyle(el);
-            over = { w: el.getBoundingClientRect().width, s: Number.parseFloat(cs.marginInlineStart) || 0, e: Number.parseFloat(cs.marginInlineEnd) || 0 };
-        }
         readSummaryAtArm();
         const leave = open ? summaryEl.value : fullEl.value;
         const enter = open ? fullEl.value : summaryEl.value;

@@ -116,11 +116,10 @@ it. Use it where a page carries many docks (one per figure). Under it, a dock op
 without a press folds on the idle window only where the window is armed: one window after
 mount for a dock mounted `"open"`, and a short grace and one window after the `release()`
 that lets its last hold go. `expand()` arms the idle window, and `keepOpen()` holds the dock open.
-A dock with something beside it on its line in the page's flow keeps its folded box in its
-row and opens over the row from the edge it rests against, so nothing beside it moves while
-it opens or folds; it paints over its neighbours while open. A dock alone in its row,
-centred in its wrapper, fixed, or over the page grows as before. A host that lifts its own
-dock out of the row on `data-morphing` keeps its lift: the dock reads its row after it.
+
+An open dock takes its open width in its row, so something beside it on its line moves. To
+hold the row still, position the dock absolutely in a holder the size of its folded box,
+against the edge it grows from, or reserve its open width.
 
 `anchor` is a hook for your own CSS: a value other than `center` is written to the root as
 `data-anchor`, and that is all it does. It does not move the dock or change its morph.

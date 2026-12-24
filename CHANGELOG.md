@@ -50,10 +50,6 @@ These defaults change how a page looks or answers without you doing anything:
   one mounted open and one `expand()` opened keep the six-second idle window (three for
   `ControlsDock`). `expand()` now arms that window: a dock it opened with no pointer on it
   used never to fold.
-- **A dock in a row opens over it.** A dock with something beside it on its line keeps its
-  folded box in the row and opens over its neighbours from the edge it rests against, so
-  nothing beside it moves. A dock alone in its row, centred, fixed or over the page grows as
-  before.
 - **Each plate casts the dock's shadow.** A dock with a capsule casts from its two plates and
   no longer from its root, which drew a pale band beside the glass where the run sheds. Put
   a host shadow on `--shadow-dock-override`, not on `.glass-dock`; flatten a dock with
