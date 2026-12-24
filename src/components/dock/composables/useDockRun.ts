@@ -167,9 +167,10 @@ function isDeclaredSeat(child: HTMLElement): boolean {
     return child.hasAttribute(DOCK_SEAT_ATTR);
 }
 
-/** The seats the run roves, in document order. */
+/** The seats the run roves, in document order. A seat the host makes `inert` takes no focus,
+ *  so it holds no stop and the arrows pass over it. */
 function declaredSeatsOf(run: HTMLElement): HTMLElement[] {
-    return seatsOf(run).filter(isDeclaredSeat);
+    return seatsOf(run).filter((seat) => isDeclaredSeat(seat) && !seat.hasAttribute("inert"));
 }
 
 /**
@@ -1155,7 +1156,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     function feedsRun(run: HTMLElement, record: MutationRecord): boolean {
         if (record.type !== "attributes") return true;
-        if (record.attributeName === "aria-current" || record.attributeName === DOCK_SEAT_ATTR)
+        if (["aria-current", DOCK_SEAT_ATTR, "inert"].includes(record.attributeName!))
             return true;
         const target = record.target as HTMLElement;
         // R-13: a layer group's face changing re-derives that row's stop.
@@ -1179,7 +1180,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "aria-hidden", "tabindex"],
+            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "inert", "aria-hidden", "tabindex"],
         });
         syncRoving();
     }
@@ -1253,7 +1254,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             childList: true,
             subtree: true,
             attributes: true,
-            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "aria-hidden", "tabindex", "class"],
+            attributeFilter: ["aria-current", DOCK_SEAT_ATTR, "inert", "aria-hidden", "tabindex", "class"],
         });
     });
 

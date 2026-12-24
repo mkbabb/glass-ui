@@ -7,11 +7,9 @@ state machine, and one motion spine. Import the family from `@mkbabb/glass-ui/do
 <GlassDock orientation="horizontal" :collapse="false">
   <DockControl aria-label="Home"><Home /></DockControl>
   <DockSeparator />
-  <div class="contents" role="group" aria-label="View controls">
-    <DockControl v-for="view in views" :key="view.id" :active="view.id === active">
-      <component :is="view.icon" />
-    </DockControl>
-  </div>
+  <DockControl v-for="view in views" :key="view.id" :aria-label="view.name" :active="view.id === active">
+    <component :is="view.icon" />
+  </DockControl>
 </GlassDock>
 ```
 

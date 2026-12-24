@@ -593,6 +593,37 @@ describe("G-DOCK-REACH — the anchor is the seat's centred snap position", () =
         w.unmount();
     });
 
+    /** A seat the host makes `inert` takes no focus: the arrows pass over it, Home and End stop
+     *  at the seats around it, and it holds no Tab stop until it is live again. Plant: with
+     *  the `inert` test out of `declaredSeatsOf`, the arrow asks the inert seat for focus and
+     *  the focus is lost (null for "2"). */
+    it("the arrows pass over an inert seat, and it holds no stop", async () => {
+        const w = dockWithSeats(1);
+        await nextTick();
+        const seats = w.findAll("[data-seat]");
+        const stop = () => seats.filter((s) => s.attributes("tabindex") === "0" && s.attributes("inert") === undefined).map((s) => s.attributes("data-seat"));
+        const press = async (from: number, key: string) => {
+            const e = new KeyboardEvent("keydown", { key, bubbles: true, cancelable: true });
+            seats[from]!.element.dispatchEvent(e);
+            await nextTick();
+            return document.activeElement?.getAttribute("data-seat");
+        };
+        expect(stop()).toEqual(["1"]);
+        for (const i of [1, 3]) seats[i]!.element.setAttribute("inert", "");
+        await nextTick();
+        expect(stop()).toEqual(["0"]);
+        expect(await press(0, "ArrowRight")).toBe("2");
+        expect(await press(2, "ArrowLeft")).toBe("0");
+        expect(await press(0, "End")).toBe("2");
+        for (const i of [1, 3]) seats[i]!.element.removeAttribute("inert");
+        await nextTick();
+        expect(await press(2, "ArrowRight")).toBe("3");
+        expect(await press(3, "ArrowLeft")).toBe("2");
+        expect(await press(2, "ArrowLeft")).toBe("1");
+        expect(seats.filter((s) => s.attributes("tabindex") === "0")).toHaveLength(1);
+        w.unmount();
+    });
+
     /** A vertical dock takes the other arrow pair, or its tab order reads across the wrong axis. */
     it("a vertical dock answers the block-axis arrows", async () => {
         const w = mount(GlassDock, {
