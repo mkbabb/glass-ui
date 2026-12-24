@@ -601,6 +601,61 @@ test.describe("10.1.3 · 390 · a touch press with no tap, then focus", () => {
     });
 });
 
+// The hover after Escape, in any engine, with no swipe before it. Escape folds the dock
+// and hands focus to its folded face, where the reader sees it. The hover then opens the
+// dock and the folded face goes inert, so the engine drops that focus to <body>. The drop
+// is the dock's own move, not focus leaving the dock: on this touch screen, which has no
+// hover to hold it, the dock is still open a second later. The open moves no focus, so in
+// no frame does a seat show a ring or open its hint. RED on 11.4.0 in Chromium and WebKit
+// (the dock folded 0.4 s after the hover); RED once the open handed focus to a seat,
+// which drew its ring and opened its hint beside a pointer resting on another seat.
+test.describe("10.1.3 · 390 · touch · Escape, then hover", () => {
+    test.use({ viewport: { width: 390, height: 844 }, hasTouch: true });
+    test("D-1 (critique-2) · after Escape a hover expands the dock, which stays open and moves no focus", async ({
+        page,
+    }) => {
+        await open(page, "right", "anchored", "&tips=1");
+        const dock = page.locator(".glass-dock");
+        const s = mid(await rect(page, SUMMARY));
+        await page.touchscreen.tap(s.x, s.y);
+        await page.waitForTimeout(1300);
+        await expect(dock, "the summary tap expanded the dock").toHaveClass(/expanded/);
+        await page.locator('[data-witness="Equation"]').focus();
+        await page.keyboard.press("Escape");
+        await page.waitForTimeout(1300);
+        await expect(dock, "Escape collapsed the dock").toHaveClass(/collapsed/);
+        await expect(dock.locator(".dock-layer--summary"), "Escape left focus on the folded face").toBeFocused();
+        await page.mouse.move(4, 700);
+        const h = mid(await rect(page, SUMMARY));
+        // Every seat that showed a ring or a hint, in any frame for a second after the hover.
+        // The folded face's own ring, Escape's, is no seat's.
+        const shown = page.evaluate(
+            () =>
+                new Promise<string[]>((resolve) => {
+                    const seen = new Set<string>();
+                    const t0 = performance.now();
+                    const tick = () =>
+                        requestAnimationFrame(() => {
+                            const ring = document.querySelector(".glass-dock :focus-visible:not(.dock-layer--summary)");
+                            if (ring) seen.add(`ring ${ring.getAttribute("data-witness") ?? ring.tagName}`);
+                            for (const tip of document.querySelectorAll("[data-tip]"))
+                                if (tip.getClientRects().length > 0) seen.add(`hint ${tip.getAttribute("data-tip")}`);
+                            if (performance.now() - t0 < 1000) tick();
+                            else resolve([...seen]);
+                        });
+                    tick();
+                }),
+        );
+        await page.mouse.move(h.x, h.y, { steps: 3 });
+        expect(await shown, "no seat showed a ring or a hint").toEqual([]);
+        await expect(dock, "the hover expanded the dock").toHaveClass(/expanded/);
+        expect(
+            await dock.locator(".dock-run").evaluate((el) => el.contains(document.activeElement)),
+            "the open moved no focus into the run",
+        ).toBe(false);
+    });
+});
+
 // ── critique-4 (round 4) ─────────────────────────────────────────────────────────────
 
 // D-1: nothing the dock paints shows outside its plate during a morph. The layers lay
