@@ -744,14 +744,14 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // bracket's third column, the figure §3b floors.
             {
                 file: LIGHT_TOKENS,
-                claim: "over --card 3.30",
+                claim: "over --card 3.36",
                 ink: "var(--success)",
                 surface: "var(--card)",
                 arm: "light",
             },
             {
                 file: LIGHT_TOKENS,
-                claim: "over --card 3.27",
+                claim: "over --card 3.33",
                 ink: "var(--warning)",
                 surface: "var(--card)",
                 arm: "light",
@@ -856,7 +856,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             },
             {
                 file: LIGHT_DARK,
-                claim: "6.69 over `--card`",
+                claim: "6.82 over `--card`",
                 ink: "var(--destructive)",
                 surface: "var(--card)",
                 arm: "light",
@@ -868,7 +868,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // rungs state no figure at all now; §6 measures all thirteen directly.
             {
                 file: LIGHT_TOKENS,
-                claim: "O-20 B-7: 5.02:1",
+                claim: "O-20 B-7: 5.12:1",
                 ink: "var(--section-color-5)",
                 surface: "var(--card)",
                 arm: "light",
@@ -891,7 +891,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
             // could be held against, so it is struck and not enrolled.
             {
                 file: LIGHT_TOKENS,
-                claim: "computes 1.87:1 on --card",
+                claim: "computes 1.90:1 on --card",
                 ink: "var(--border)",
                 surface: "var(--card)",
                 arm: "light",

@@ -19,7 +19,7 @@ export const semanticTokens = {
     ],
     material: [
         "--glass-level", "--glass-depth", "--glass-accent", "--glass-accent-strength",
-        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step",
+        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step", "--glass-bound",
         "--glass-saturate",
     ],
     type: [

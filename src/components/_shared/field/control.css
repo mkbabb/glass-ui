@@ -45,8 +45,8 @@
         --field-control-height: var(--control-h-md);
 
         /* ── THE ONE INK ──
-           A control's own edge is the PERIMETER rung (`--ink-perimeter`, 0.48 —
-           tokens/color-radius.css §1.2, the 3.0:1 rung landed by #68). HEAD wrote
+           A control's own edge is the PERIMETER rung (`--ink-perimeter`, 0.55 —
+           tokens/color-radius.css §1.2, the 3:1 rung). HEAD wrote
            1.5px at 0.05, a composited boundary mass of 0.075 against the 0.48 the
            ladder rules — 6.4× short, and a HALF-PIXEL stroke on top of it. One
            rung, one width: −0.5px of stroke buys 6.4× of mass. */
@@ -71,8 +71,9 @@
             );
 
         /* ── THE FILL ──
-           The shared control REST register handle. It resolves `--input-on-glass`,
-           which is OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
+           The shared control REST register, `--input-on-glass`, which a Select trigger
+           paints too (glass/control-surfaces.css), so the two are one surface. It is
+           OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
            `backdrop-filter` below is currently inert and the field sits ~6 L
            ABOVE the page where A10 rules a recess. SEAM, NOT A WORKAROUND: the
            token's transmissive re-anchor is #22 W-FROST's cut and is the second

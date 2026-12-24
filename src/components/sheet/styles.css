@@ -272,12 +272,8 @@
      * warm ink at the two joins, and only on the detented arm — a plain sheet has nothing
      * pinned and earns no line.
      *
-     * THE INK IS α 0.08, the spec's own figure (CWT-2 §3.4), spelled as TWO veil steps.
-     * `--glass-veil-step` is 0.04 and it is the register the whole plate ladder is built
-     * from (`glass.css:58` — every rung is `base ± n·step`), so `calc(step * 2)` mints
-     * nothing and stays true if the register ever moves. A bare `var(--glass-veil-step)`
-     * halved the spec silently, which is a divergence with no record; parsimony never
-     * required it, because the doubling is as token-pure as the single. */
+     * THE INK is the in-content rule, `--ink-seam` (0.08), in the page's ink: the light
+     * veil is the card, which would draw a cream line on cream. */
     :where(
         [data-slot="sheet-content"][data-detents]
             > [data-slot="sheet-content-region"]
@@ -294,7 +290,7 @@
         overflow: hidden;
         padding-block-end: var(--space-body);
         border-block-end: var(--sheet-seam-width) solid
-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
     }
 
     :where(
@@ -304,7 +300,7 @@
     ) {
         padding-block-start: var(--space-body);
         border-block-start: var(--sheet-seam-width) solid
-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
+            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
     }
 
     /* THE ✕ GUTTER — the same reservation the plate makes, on the surface that is not the
@@ -551,6 +547,9 @@
     }
 
     :where([data-slot="glass-graded-halo"]) {
+        /* The shade the band grades: the scrim's ink at the overlay plate's weight in
+           light, whose plate is the card and would draw a glow, and that plate in dark. */
+        --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
         position: fixed;
         position-anchor: --glass-sheet-edge;
         top: anchor(top);
@@ -562,10 +561,10 @@
         pointer-events: none;
         background: linear-gradient(
             var(--sheet-edge-direction),
-            color-mix(in oklab, var(--glass-plate-overlay) 10%, transparent) 0,
-            color-mix(in oklab, var(--glass-plate-overlay) 16%, transparent) 40px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 120px,
-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 100%
+            color-mix(in oklab, var(--_halo-ink) 10%, transparent) 0,
+            color-mix(in oklab, var(--_halo-ink) 16%, transparent) 40px,
+            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
+            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
         );
         backdrop-filter: blur(calc(34px * var(--glass-level)))
             saturate(var(--glass-saturate));
@@ -579,6 +578,9 @@
     }
 
     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
+    :where(.dark [data-slot="glass-graded-halo"]) {
+        --_halo-ink: var(--glass-plate-overlay);
+    }
     :where([data-slot="glass-graded-halo"][data-modal="false"]) {
         z-index: calc(var(--z-dock) - 2);
     }

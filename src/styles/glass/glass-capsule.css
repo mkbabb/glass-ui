@@ -48,13 +48,18 @@
            re-point the rung (quiet/loud/selected — the buttons' triplet, the dock
            selected pill) WITHOUT forking the register. The resolved fill is named once,
            `--glass-capsule-rest`, so a rule that derives from it (the glass Button's
-           dark hover) reads it instead of spelling it again inside a `color-mix()`. */
+           hover) reads it instead of spelling it again inside a `color-mix()`. A
+           component whose own default differs names it `--_glass-capsule-own`, which
+           leaves the hook unset: a host's fill, set on the capsule or above it, wins. */
         --glass-capsule-rest: var(
             --glass-capsule-fill,
-            color-mix(
-                in oklab,
-                var(--glass-veil),
-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+            var(
+                --_glass-capsule-own,
+                color-mix(
+                    in oklab,
+                    var(--glass-veil),
+                    var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
+                )
             )
         );
         background: var(--glass-capsule-rest);
@@ -81,12 +86,18 @@
        recess is static (a sunken channel does not pulse — never a @keyframes
        target; `proof:no-layout-animation` holds). */
     .glass-capsule-track {
-        background: var(--glass-plate-quiet);
+        /* A well is drawn in ink: the light plate is the card, and a card on a card sinks
+           nothing. In dark the quiet plate is an ink already. */
+        background: color-mix(in oklab, var(--foreground) 8%, transparent);
         backdrop-filter: var(--glass-blur-quiet);
         box-shadow:
             var(--glass-rim-top),
             var(--glass-rim-bottom),
             inset 0 1px 2px var(--tab-track-recess-ink);
+    }
+
+    :where(.dark) .glass-capsule-track {
+        background: var(--glass-plate-quiet);
     }
 
     /* ── SEATED: a control in a plate draws no plate of its own ──
@@ -102,11 +113,10 @@
         backdrop-filter: none;
         box-shadow: none;
     }
-    /* The seat moves the perimeter rung (tokens/color-radius.css): 0.48 holds 3:1 on
-       the page and reads under it against a light glass plate, so a seat carries 0.55,
-       and every edge in it that reads the rung moves with it: a field's, a Select
-       trigger's, a selected tab's or toggle item's, a checkbox's, a radio's, a
-       switch's. */
+    /* The seat states the perimeter rung it was measured at, 0.55 (3:1 against a
+       glass plate), so a theme that lowers the page's rung does not lower its edges: a
+       field's, a Select trigger's, a selected tab's or toggle item's, a checkbox's, a
+       radio's, a switch's. */
     :is([data-seats], .glass-dock) {
         --ink-perimeter: 0.55;
     }

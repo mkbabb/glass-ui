@@ -142,7 +142,7 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
     });
 
     it("never writes a BARE plate token into the capsule's fill", () => {
-        const writes = live(STYLES).match(/--glass-capsule-fill:[\s\S]*?;/g) ?? [];
+        const writes = live(STYLES).match(/--(?:glass-capsule-fill|_glass-capsule-own):[\s\S]*?;/g) ?? [];
         expect(writes.length).toBeGreaterThan(0);
         for (const write of writes) {
             // Every write COMPOSES over `--glass-veil` — the element-composed plate,
@@ -329,7 +329,7 @@ describe("Button §5 STATE — three states that differ", () => {
             return css.slice(open);
         });
         expect(prm).toHaveLength(2);
-        const press = prm.filter((block) => /--glass-veil-rung:/.test(block));
+        const press = prm.filter((block) => /--_button-hover-step/.test(block));
         expect(press).toHaveLength(1);
         expect(press[0]).not.toMatch(/transition/);
         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);

@@ -115,9 +115,16 @@
        THE PAIR IS A RATIO, NOT AN ALPHA, so the band holds on a host that is not a
        plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
        in glass/veil.css), and a host that paints a tinted mix instead declares
-       `--glass-veil-rest: 1` and scales its strength by the rung. */
+       `--glass-veil-rest: 1` and scales its strength by the rung.
+
+       AND NEVER BELOW THE FLOOR, `--_glass-veil-floor` (tokens/glass.css): a held light
+       plate still carries words, so it keeps the bound, or its own rest alpha where a
+       site rests it lower. The dark arm sets no floor. */
     [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
-        --glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);
+        --glass-veil-rung: max(
+            var(--glass-veil-rest) * 0.6,
+            min(var(--glass-veil-rest), var(--_glass-veil-floor))
+        );
     }
 
     /* ── THE CARRIERS — filter-only, mounted on engage, gone on release ────────────

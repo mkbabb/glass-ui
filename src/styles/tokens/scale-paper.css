@@ -81,9 +81,10 @@
        • `--control-checked-bg` — the SELECTED glass-tinted fill. The recipe is minted
          ONCE here (the anti-paste bite: a second inline `color-mix(... --primary 88% ...)`
          literal on a checks atom reds — the recipe IS the token). Mirrors the
-         glass-`--primary` over the floating tier the Checkbox already speaks, so the ring
-         goes outline → filled glass disc (a real material step), warm-not-saturated. */
-    --control-checked-bg: color-mix(in srgb, var(--primary) 88%, var(--glass-plate-floating));
+         glass-`--primary` the Checkbox already speaks, so the ring goes outline → filled
+         glass disc (a real material step), warm-not-saturated. Its own alpha, 90%, is
+         what the mix with the floating plate gave it in both modes. */
+    --control-checked-bg: rgb(from var(--primary) r g b / 90%);
 
     /* ═══════════════════════════════════════════════
        §12 PAPER TEXTURES

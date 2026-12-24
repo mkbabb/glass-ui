@@ -272,17 +272,20 @@
     --paper-grain-opacity: 0.16;
 
     /* ── The veil's DARK arm ────────────────────────────────────────────────────
-       Two lines carry the whole dark ladder. The INK goes DEEPER (not lighter): a dark
-       plate that lifts toward cream flattens its own silhouette into the page, and the
-       rung must DIM in both modes for the ladder to be one ladder. The BASE moves +1
-       step — the measured dark resting delta — and every rung follows it, because the
-       rungs are arithmetic on the base.
+       The dark veil is an INK, near-black and warm: a dark plate that lifts toward cream
+       flattens its own silhouette into the page. The BASE is the measured dark resting
+       rung, and every rung follows it, because the rungs are arithmetic on the base; the
+       step is the light arm's.
 
        (The state veils are the exception, and they are governed elsewhere: a grasp or
        selection veil moves AWAY from the plate, which in dark means lighter. That is a
        STATE law, not the medium's.) */
     --glass-veil-ink:  oklch(0.17 0.03 70);
     --glass-veil-base: 0.18;
+    /* The bound (tokens/glass.css): over white the muted ink reads 4.9:1 and the plate
+       OKLab L 0.40. A higher base is the bound. */
+    --glass-bound: max(0.77, var(--glass-veil-base));
+    --_glass-veil-floor: 0;
 
     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a
@@ -299,6 +302,7 @@
     --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
     --dock-control-press-bg: color-mix(in oklab, var(--foreground) 11%, transparent);
     --dock-control-active-bg: color-mix(in oklab, var(--foreground) 14%, transparent);
+    --dock-layer-switcher-active: var(--glass-plate-floating);
 
     /* The surface-aware FOREGROUND register, DARK arm (the N13
        whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,

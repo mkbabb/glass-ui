@@ -527,9 +527,12 @@
         border-radius: var(--radius-control);
     }
     .configurator-preset-chip.is-active {
-        /* the selected rung — re-point the capsule fill toward the quiet glass-tint
-         * selected register via the documented override hook (NO new composite). */
-        --glass-capsule-fill: var(--glass-plate-quiet);
+        /* the selected rung, in ink, via the documented override hook (NO new composite). */
+        --glass-capsule-fill: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--fill-selected) * 100%),
+            transparent
+        );
     }
 
     /* 5. The SIDE FLIP — a data-attr, default RIGHT.

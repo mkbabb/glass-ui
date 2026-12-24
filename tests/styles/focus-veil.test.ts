@@ -152,13 +152,13 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
         expect(glassTokens).toMatch(/--glass-focus-veil-core-y:\s*13rem;/);
         expect(glassTokens).toMatch(/--glass-focus-veil-bloom:\s*7rem;/);
         expect(glassTokens).toMatch(
-            /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--glass-plate-overlay\) 50%, transparent\);/,
+            /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--overlay-scrim-ink\) 10%, transparent\);/,
         );
         // The retired private cohort leaves no alias behind (no backwards compat).
         expect(glassTokens).not.toContain("--glass-halo-");
     });
 
-    it("dims per-mode via a plain .dark arm — light ~50% / dark ~40%", () => {
+    it("dims per-mode via a plain .dark arm — light the scrim ink at 10%, dark the overlay plate at 40%", () => {
         expect(darkArm).toMatch(
             /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--glass-plate-overlay\) 40%, transparent\);/,
         );

@@ -144,8 +144,8 @@
            the light arm of the `--card` declaration below and color-radius.css]
            (LOCKSTEP color-radius.css --card) so the light glass plate reads
            warm-not-gray; the dark arm is UNCHANGED. */
-        --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
-        --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
+        --card:                       light-dark(hsl(30 85% 97%), hsl(26 22% 17%));
+        --popover:                    light-dark(hsl(30 85% 97%), hsl(26 22% 17%));
         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
 
         /* The chromatic dark --primary (legendre-violet house
@@ -172,7 +172,7 @@
            is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
            as an error line on a resting glass card. Cream ink reads 6.95:1 on the plate
            (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
-           as ink it reads 6.95 over the page / 6.69 over `--card`. Lockstep with the
+           as ink it reads 6.95 over the page / 6.82 over `--card`. Lockstep with the
            `.dark` fallback floor below (§2c) and with color-radius.css. */
         --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
@@ -221,8 +221,8 @@
         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
 
         /* Semantic UI accents */
-        --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
-        --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
+        --tier-featured: light-dark(oklch(0.500 0.103 84.2),  oklch(0.867 0.165 88.7));
+        --tier-saved:    light-dark(oklch(0.500 0.150 252.3), oklch(0.748 0.135 250.1));
         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));

@@ -100,7 +100,12 @@
        showed was decided by bundle order. `box-shadow` is the ring's property here,
        and the resting rim's; a selected state does not get to spend it.
 
-       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
+       THE FILL IS THE BACKGROUND COLOUR, the wash mixed over the field fill, so a site's
+       own `background-color` on a pressed item replaces it, as it always has, and the
+       hover's own rule replaces the hover's. Hovered, the wash takes 4 points more. The
+       register's hover wash, an image over the fill, stays clear on an item that is on.
+
+       0.20 and its hover step are the ONLY two fill literals in this sheet, both with a MARKED
        SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
        second look in dark, so the on-state also takes the register's on rim, 55% ink
        (glass/control-surfaces.css): the rim the register draws, never a border of its
@@ -110,21 +115,45 @@
        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
        arrives from the register: `.control-surface:hover:not(:disabled,
        [data-disabled])` reads `--control-surface-bg-hover`
-       (glass/control-surfaces.css:83-85), which mixes the resting plate 35% toward the
-       next rung AND carries the `[data-disabled]` guard the lane's old copied hover
-       rule was missing. Spelling 0.05 here would re-fork the register this cut spent
-       its whole budget composing. THE CAVEAT, and it is why RT-84N is open:
-       `--control-surface-bg` itself computes to `rgba(0, 0, 0, 0)` in light at HEAD,
-       so the register's rest fill — and by derivation the hover mix above it — is
-       carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
-       this lane's to patch locally with a literal. */
+       (glass/control-surfaces.css), an 8% wash of ink over the field fill, AND carries
+       the `[data-disabled]` guard the lane's old copied hover rule was missing. */
     .toggle-group__item[data-state="on"] {
-        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
-        color: var(--foreground);
+        --_on-fill: 20%;
+        --_on-step: 0%;
+        --_on-ink: oklch(
+            from var(--foreground) min(l, 0.36) min(c, 0.14) h / 1
+        );
+        /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
+        --_on-rim: oklch(
+            from var(--foreground) min(l, 0.27) min(c, 0.14) h / 1
+        );
+        background-color: color-mix(
+            in oklab,
+            var(--control-surface-bg, var(--input-on-glass)),
+            var(--foreground) calc(var(--_on-fill) + var(--_on-step))
+        );
+        color: var(--_on-ink);
+    }
+
+    :where(.dark) .toggle-group__item[data-state="on"] {
+        --_on-ink: oklch(
+            from var(--foreground) max(l, 0.9) min(c, 0.1) h / 1
+        );
+        --_on-rim: var(--_on-ink);
+    }
+
+    /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
+       fill is a quarter lighter and the words go nearer white. */
+    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
+        --_on-fill: 15%;
+        --_on-ink: oklch(
+            from var(--foreground) max(l, 0.94) min(c, 0.08) h / 1
+        );
     }
 
     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
-        background-color: color-mix(in oklab, var(--foreground) 24%, transparent);
+        --_on-step: 4%;
+        --control-surface-fill: transparent;
     }
 
     .toggle-group__item:disabled {

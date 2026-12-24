@@ -60,6 +60,31 @@
        rather than a second `border-radius` — one declaration paints, and the
        concentric relay (Law 1) still publishes the resolved corner + inset to
        nested cards instead of being bypassed. */
+    /* THE TEXT FLOOR. These plates stand over content the page does not control, so they
+       paint at the bound (tokens/glass.css) in both modes and their words, the muted
+       ones included, hold 4.5:1 over any ground. The firm plate has its own recipe
+       (glass/surface-axis.css). */
+    .glass-overlay-plate:where(:not([data-plate="firm"])),
+    [data-slot="select-content"]:where(:not([data-plate="firm"])) {
+        --glass-veil-tier: var(--glass-bound);
+    }
+
+    /* THE ERROR RED on these plates in dark. Over a bright ground the plate is a mid tone
+       and the page's red reads 3.3:1 on it, so what stands in the plate takes the red
+       lifted to 4.5:1 there, in its own hue: a site's red stays that site's, and one
+       already this light is left as it is. The words on a red fill go dark with it. The
+       plate holds the two colours and its children take them, since a property cannot read
+       its own inherited value. In light the page's red holds as it stands. */
+    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"])) {
+        --_plate-red: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
+        --_plate-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
+    }
+    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+        > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
+        --destructive: var(--_plate-red);
+        --destructive-foreground: var(--_plate-on-red);
+    }
+
     .glass-overlay-plate {
         --radius-ctx: var(--radius-card);
         --radius-inset: var(--overlay-pad);
@@ -382,16 +407,12 @@
     }
 
     /* ── The listbox plate ──────────────────────────────────────────────────
-       The overlay rung's veil with the capsule's warm floor over it — two flat
+       The veil at the bound (above) with the capsule's warm floor over it — two flat
        layers, both reading the ONE recipe. There is no adaptive-tint layer and no
-       `--select-plate-alpha` solidity knob: the veil already carries the earned
-       darken, and a second layer pushing the same plate the same way is the
-       double-writer the material law forbids. A menu that needs more body needs a
-       heavier RUNG. `prefers-reduced-transparency` reaches this plate through
+       `--select-plate-alpha` solidity knob: a second layer pushing the same plate the
+       same way is the double-writer the material law forbids. `prefers-reduced-transparency` reaches this plate through
        `--glass-level`, like every other. */
     [data-slot="select-content"] {
-        --glass-veil-tier: var(--glass-veil-overlay);
-
         /* An option is a list row, so it takes the row's rule (utilities/base.css): the
            control corner, never rounder than the list's corner less the inset the
            viewport pads by (4), and never under the floor. The list publishes both to the

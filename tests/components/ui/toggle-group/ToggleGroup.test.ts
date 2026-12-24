@@ -270,7 +270,9 @@ describe("W-TOGGLE-ROW — the selection row", () => {
             "backdrop-filter",
             "--glass-rim-",
             "--glass-bg-",
-            "--control-surface-",
+            "--control-surface-bg:",
+            "--control-surface-rim",
+            "--control-surface-blur",
             "--tab-",
         ]) {
             expect(
@@ -334,12 +336,19 @@ describe("W-TOGGLE-ROW — the selection row", () => {
     it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
         const css = withoutForcedColors(code(LANE_SHEET));
         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
+        // the fill is the background colour, so a site's own replaces it
+        expect(on).toContain("--_on-fill: 20%;");
+        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--foreground) calc(var(--_on-fill) + var(--_on-step)) );");
+        expect(on).not.toContain("--control-surface-fill");
+        expect(on).toContain("color: var(--_on-ink);");
         // the rim is the register's on rim, a registered colour (control-surfaces.css)
         const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
-        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent); }');
+        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
         expect(on).not.toContain("font-weight");
-        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
+        // dark lifts only the inks; the fill and the rim are the same rule in both themes
+        // (seated in a dark plate the fill steps down, tests/styles/material-bound.test.ts)
+        const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+        expect(dark.trim()).toMatch(/^--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
     });
 
     // A pick recolours fill, rim and label at once; the register the item composes
@@ -355,7 +364,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         // tweens in WebKit while the hover's fill is still moving
         expect(register).toMatch(/@property --control-surface-rim\s*\{\s*syntax: "<color>";/);
         const skin = readFileSync("src/styles/glass/defined.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
-        expect(skin).toContain(".control-surface { --glass-defined-plate: var(--control-surface-fill); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
+        expect(skin).toContain(".control-surface { background-color: var(--control-surface-bg, var(--input-on-glass)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
     });
 
     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {

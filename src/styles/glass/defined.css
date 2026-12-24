@@ -75,15 +75,19 @@
         border-color: var(--glass-border-defined);
     }
 
-    /* Per-family plate mapping — form controls read the shared
-       --control-surface-bg REST register; a control surface reads its registered fill,
-       which its hover moves, and paints this tier's rim through its registered rim,
-       which a selected state moves (glass/control-surfaces.css). */
+    /* Per-family plate mapping — the pill reads the shared REST fill
+       (glass/control-surfaces.css). A control surface needs no floor: its background colour is the field
+       fill, and its one image is the state's wash. It paints this tier's rim through its
+       registered rim, which a selected state moves (glass/control-surfaces.css). */
     .input-pill {
-        --glass-defined-plate: var(--control-surface-bg);
+        --glass-defined-plate: var(--control-surface-bg, var(--input-on-glass));
     }
     .control-surface {
-        --glass-defined-plate: var(--control-surface-fill);
+        background-color: var(--control-surface-bg, var(--input-on-glass));
+        background-image: linear-gradient(
+            var(--control-surface-fill),
+            var(--control-surface-fill)
+        );
         --control-surface-rim: var(--glass-border-defined);
         border-color: var(--control-surface-rim);
     }

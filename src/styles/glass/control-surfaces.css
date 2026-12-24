@@ -53,12 +53,12 @@
            the `glass-wash` gray — the no-gray control-family seam). The register reads
            the same `--glass-*` ladder, so `--glass-level`/the bright bucket retune
            the whole form family in lockstep (--control-surface-border defaults to the
-           `--glass-border-floating` 15%α rung, --control-surface-bg to `--glass-plate-quiet`,
+           `--glass-border-floating` rung, the fill to `--input-on-glass`,
            --control-surface-blur to `--glass-blur-quiet`). */
         border: 1.5px solid var(--control-surface-border);
-        background: var(--control-surface-bg);
+        background: var(--control-surface-bg, var(--input-on-glass));
         /* The control's REAL glass blur — the shared register's quiet-tier radius
-           (the same `--control-surface-blur` pairs with `--control-surface-bg`); the
+           (the same `--control-surface-blur` pairs with the fill); the
            `--glass-level` knob clarifies it in lockstep with every surface. */
         backdrop-filter: var(--control-surface-blur);
         padding: 0 calc(1rem * var(--ui-scale));
@@ -90,12 +90,13 @@
        lighter `glass-wash` gray before; this is the no-gray control-family seam).
        It carries the bg/border/blur ONLY (each control owns its own height/radius/
        padding/font), so a non-pill control composes `.control-surface` + its own
-       geometry. The hover lift brightens the fill one step toward the resting rung.
-       The fill is `--control-surface-fill`, a registered colour, and the hover moves
-       only it: it paints as the background colour here and as the plate layer of the
-       defined skin (glass/defined.css, which keeps this background colour
-       transparent), and either way the step tweens. A `background` shorthand on hover
-       would swap the skin's gradient image for a flat colour in one frame. The fill
+       geometry. The surface is the background colour, `--input-on-glass` read here, the
+       same fill the Input paints, unless `--control-surface-bg` names another; a state is
+       a wash of ink over it.
+       The wash is `--control-surface-fill`, a registered colour, clear at rest, and a
+       hover moves only it: it paints as the one image layer
+       (glass/defined.css), so the step tweens. A `background` shorthand on hover
+       would swap that image for a flat colour in one frame. The wash
        is a colour on the page's thread, so it rides the control family's release
        clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
        leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). A state that
@@ -106,8 +107,8 @@
        starts while the hover's fill is still moving, and tweens the registered colour.
        The Select trigger's `transition-control` lists the fill on the same clock. */
     .control-surface {
-        --control-surface-fill: var(--control-surface-bg);
-        background-color: var(--control-surface-fill);
+        --control-surface-fill: transparent;
+        background-color: var(--control-surface-bg, var(--input-on-glass));
         border: 1px solid var(--control-surface-border);
         backdrop-filter: var(--control-surface-blur);
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
@@ -129,9 +130,24 @@
             outline-color var(--duration-instant) var(--ease-standard);
     }
     /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
-       so the selection reads in dark as well as light. */
+       so the selection reads in dark as well as light. The ink is the item's own
+       (`--_on-rim`, toggle-group/styles.css). */
     .control-surface[data-state="on"] {
-        --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent);
+        --control-surface-rim: color-mix(
+            in oklab,
+            var(--_on-rim, var(--foreground)) 55%,
+            transparent
+        );
+    }
+    /* A field that is not a text box (a Select trigger, the Command field) draws the text
+       field's own edge, the perimeter ink (_shared/field/control.css). A toggle item is
+       not a field, and carries its on or off state here. */
+    .control-surface:not([data-state="on"], [data-state="off"]) {
+        --control-surface-rim: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--ink-perimeter) * 100%),
+            transparent
+        );
     }
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);
@@ -146,7 +162,7 @@
         --glass-floor-fill: transparent;
         --control-surface-rim: color-mix(
             in oklab,
-            var(--foreground) calc(var(--ink-perimeter) * 100%),
+            var(--_on-rim, var(--foreground)) calc(var(--ink-perimeter) * 100%),
             transparent
         );
         --glass-rim-top: 0 0 #0000;

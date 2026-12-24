@@ -1,0 +1,114 @@
+import { readFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+
+// The glass bound (tokens/glass.css, tokens/dark-arm.css) is a number solved from the inks:
+// the least alpha at which the muted ink a glass surface
+// rebinds holds 4.5:1 on a plate over the worst ground.
+// This solves it again from the declared colours, so a retune of a card, an ink or a bound
+// that breaks one fails here.
+const css = (file: string): string =>
+    readFileSync(`src/styles/tokens/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+const read = (source: string, token: string): string => {
+    const found = new RegExp(`${token}:\\s*([^;]+);`).exec(source)?.[1];
+    if (!found) throw new Error(`no ${token}`);
+    return found.trim();
+};
+type Rgb = [number, number, number];
+const encode = (c: number): number =>
+    Math.min(1, Math.max(0, c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055));
+const decode = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+
+/** `hsl(h s% l%)` or `oklch(L C h)` as sRGB, 0 to 1. */
+function rgb(value: string): Rgb {
+    const [a, b, c] = value.match(/-?[\d.]+/g)!.map(Number);
+    if (value.startsWith("hsl")) {
+        const [s, l] = [b / 100, c / 100];
+        const at = (n: number): number => {
+            const k = (n + a / 30) % 12;
+            return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
+        };
+        return [at(0), at(8), at(4)];
+    }
+    if (!value.startsWith("oklch")) throw new Error(`unread colour ${value}`);
+    const [x, y] = [b * Math.cos((c * Math.PI) / 180), b * Math.sin((c * Math.PI) / 180)];
+    const l = (a + 0.3963377774 * x + 0.2158037573 * y) ** 3;
+    const m = (a - 0.1055613458 * x - 0.0638541728 * y) ** 3;
+    const s = (a - 0.0894841775 * x - 1.291485548 * y) ** 3;
+    return [
+        encode(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
+        encode(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
+        encode(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
+    ];
+}
+const luminance = (c: Rgb): number =>
+    0.2126 * decode(c[0]) + 0.7152 * decode(c[1]) + 0.0722 * decode(c[2]);
+const contrast = (a: Rgb, b: Rgb): number => {
+    const [hi, lo] = [luminance(a), luminance(b)].sort((p, q) => q - p);
+    return (hi + 0.05) / (lo + 0.05);
+};
+const over = (veil: Rgb, alpha: number, ground: Rgb): Rgb =>
+    veil.map((v, i) => v * alpha + ground[i] * (1 - alpha)) as Rgb;
+
+const glass = css("glass.css");
+const colours = css("color-radius.css");
+const dark = css("dark-arm.css");
+const onGlass = css("on-glass-fg.css");
+
+/** The bound's own number, the first argument of its `max()`; a higher base lifts it. */
+const bound = (source: string): number => Number(/^max\(([\d.]+),/.exec(read(source, "--glass-bound"))![1]);
+
+describe("the glass bound holds the muted ink over any ground", () => {
+    it("light: the card at the bound over black", () => {
+        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
+        expect(contrast(rgb(read(onGlass, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it("dark: the ink at the bound over white", () => {
+        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
+        expect(contrast(rgb(read(dark, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
+describe("the error red holds on a dark plate at the bound, over white", () => {
+    const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+    const lift = (source: string, name: string): Rgb => {
+        const [, l, c] = new RegExp(`${name}: oklch\\(from [^)]*\\) max\\(l, ([\\d.]+)\\) min\\(c, ([\\d.]+)\\) h\\)`).exec(source)!;
+        const [L, C, h] = read(dark, "--destructive").match(/[\d.]+/g)!.map(Number);
+        return rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`);
+    };
+    const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
+    it("at rest", () => {
+        const red = lift(strip("src/styles/glass/overlay-plate.css"), "--_plate-red");
+        expect(contrast(red, plate)).toBeGreaterThanOrEqual(4.5);
+    });
+    it("on a highlighted row", () => {
+        const red = lift(strip("src/components/_shared/menu/menu.css"), "--destructive");
+        const fill = Number(read(colours, "--fill-selected"));
+        const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
+        expect(contrast(red, row)).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
+// A rung is arithmetic resolved where it is declared, so a `.dark` element below the light arm
+// declares the sums again. It stands in two places: under a light page's root, and in a shadow
+// root, where `:root` matches nothing and the host carries the light arm.
+describe("a dark section works its rungs out again", () => {
+    const [, selector, body] = /\n\s*([^{};]*\S)\s+\.dark \{([^}]*)\}/.exec(glass)!;
+    const sums = (source: string): string[] =>
+        [...source.matchAll(/(--glass-(?:veil|plate)-(?:wash|quiet|resting|floating|overlay|chassis|dock|crown|dialog|sheet)):\s*([^;]+);/g)].map(
+            ([, name, value]) => `${name}: ${value.replace(/\s+/g, " ")}`,
+        );
+    it("under a light page's root and under a shadow host, at no added weight", () => {
+        expect(selector).toBe(":where(:root:not(.dark), :host)");
+    });
+    it("declares every rung and plate colour the root does, as the root does", () => {
+        const root = sums(glass.slice(0, glass.indexOf(selector)));
+        expect(root).toHaveLength(17);
+        expect(sums(body)).toEqual(root);
+    });
+    it("a dock asks for no ceiling, on an element that is `.dark` too", () => {
+        const veil = readFileSync("src/styles/glass/veil.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+        const ceilings = [...veil.matchAll(/([^{}]+)\{\s*--_glass-plate-ceiling:\s*([\d.]+)/g)].map(([, s, v]) => [s.trim(), v]);
+        expect(ceilings).toEqual([[".dark", "0.215"], [".glass-dock", "1"]]);
+    });
+});

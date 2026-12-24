@@ -46,9 +46,14 @@
         --button-quiet-ink: var(--muted-foreground);
         --button-ink: var(--_button-plate-ink, var(--button-tone));
         --button-edge: transparent;
-        /* The glass plate's hover step, read by the hover and by the reduced-motion
-           press below, which steps on from it. */
-        --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
+        /* The glass plate's hover step toward the foreground; a press doubles it. */
+        --_button-hover-step: 12%;
+        /* Alpha a light plate gains while hovered, on top of that step. The plate is the
+           card already, so it gains none unless a site asks. */
+        --button-hover-veil: 0;
+        --_button-hover-rung: var(--button-hover-veil);
+        /* How much of the tone the destructive plate takes, against the shared strength. */
+        --_button-tone-weight: 1;
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
            the words, the edge, the lift and its opacity on the control clock and the ring
            on its own, so a hover, a press, a toggle and a disabled state fade there. No
@@ -193,6 +198,21 @@
         --glass-blur-floating: var(--glass-blur-quiet);
     }
 
+    /* In light the plate is the card at every rung, so the primary command stands out by
+       its warm floor: the theme's own capsule warm, a third darker, at a quarter of the
+       fill. It reads as a tan plate one clear step under the secondary's cream. It is the
+       capsule's own default and not the host's hook, so a fill set on the Button or on
+       anything round it still paints. A tone's fill, below, replaces it, and there the
+       primary stands out by nearly twice the tone. */
+    .button[data-emphasis="primary"]:where(:not(.dark *)) {
+        --_button-tone-weight: 1.8;
+        --_glass-capsule-own: color-mix(
+            in oklab,
+            var(--glass-veil),
+            oklch(from var(--glass-capsule-warm) calc(l * 0.63) c h) 24%
+        );
+    }
+
     /* ── Tone TINTS; it never replaces ────────────────────────────────────────
        The fill is the emphasis's own composed plate mixed toward the tone at the ONE
        shared strength — the identical seam a destructive Alert runs, so the two read as
@@ -231,7 +251,7 @@
         --glass-capsule-fill: color-mix(
             in oklab,
             var(--glass-veil),
-            var(--destructive) var(--feedback-tone-strength)
+            var(--destructive) calc(var(--feedback-tone-strength) * var(--_button-tone-weight))
         );
     }
 
@@ -250,6 +270,11 @@
         --button-accent: var(--button-quiet-ink);
         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
         --_button-plate-ink: var(--foreground);
+    }
+
+    :where(.dark) .button {
+        --_button-hover-step: 8%;
+        --_button-hover-rung: 0;
     }
 
     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
@@ -274,55 +299,23 @@
        and stays latched, painting a command as permanently pointed-at. The coarse
        answer is the press rung below, which every arm carries. */
     @media (hover: hover) {
-        /* The glass plate answers hover the way a dock seat does: its fill steps by the
-           dock seat's own hover tint (the seat goes from no fill to the resting plate,
-           `--glass-veil-resting` of veil ink), added to the plate's rung, so the earned
-           darken, the warm floor and a tone tint all ride along. The capsule's warm
-           floor takes 16% of the fill, which leaves the veil's share of the tint short
-           of the seat's, so the rung steps a tenth over it; the full share would
-           overshoot the seat over a bright page. It tweens on the button's
-           `background-color` leg; nothing follows the pointer. The step is named,
-           `--button-hover-veil` on `.button`, so the press below steps on from it. */
+        /* The glass plate answers hover by its fill, which steps toward the foreground: by
+           8% in dark, the dock seat's own dark hover (tokens/dark-arm.css), and by 12% in
+           light, the seat's light one (tokens/sizing.css). The step is one mix on the
+           capsule's rest fill (`--glass-capsule-rest`, glass/glass-capsule.css), so a
+           host's own fill, the warm floor and a tone tint all step with it, on the
+           tweened background-color. Neither endpoint is spelled as a `color-mix()`, and
+           only the fill holds one, which WebKit applies. Nothing follows the pointer. */
         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
                 :disabled,
                 [aria-disabled="true"],
                 [data-loading]
             ) {
-            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
-        }
-
-        /* A host that gives the plate its own fill (`--glass-capsule-fill`, a solid
-           primary) hides the veil's step, so that fill steps 8% toward the foreground, as
-           the dark plate's does below. With no host fill the mix is invalid and the plate
-           keeps the veil's step; the destructive tone's fill holds the veil and steps with it. */
-        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
-                [data-tone="destructive"]
-            ):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
-            --_button-host-hover: color-mix(
-                in oklab,
-                var(--glass-capsule-fill),
-                var(--foreground) 8%
-            );
-            background-color: var(--_button-host-hover, var(--glass-capsule-rest));
-        }
-
-        /* In dark a deeper veil reads as a hole, so the plate lifts toward the
-           foreground instead, by the 8% the dock seat's dark hover uses
-           (tokens/dark-arm.css). One mix on the capsule's rest fill
-           (`--glass-capsule-rest`, glass/glass-capsule.css), on the tweened
-           background-color. Neither endpoint is spelled as a `color-mix()`, and only the
-           fill holds one, which WebKit applies. */
-        .dark
-            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
-                :disabled,
-                [aria-disabled="true"],
-                [data-loading]
-            ) {
-            --glass-veil-rung: var(--glass-veil-rest);
+            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--foreground) 8%
+                var(--foreground) var(--_button-hover-step)
             );
         }
 
@@ -412,49 +405,19 @@
     }
 
     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
-       scale there), so the glass arms show it as a fill step past the hover, the way a
-       dock seat's press climbs past its hover. In light the plate takes the hover's step
-       and two rungs more of its veil ink, on a fine pointer and a coarse one alike: a
-       coarse pointer has no hover, and one rung over rest read 2 in oklab, under what an
-       eye takes for a press. In dark it lifts toward the foreground by 16%, twice the
-       hover's 8%: the dock seat's 11% press sits 3 points past that hover and read 1.6
-       to 2.4 past it, too small a step when no squish rides with it. A host fill hides
-       the veil, so in light that fill steps 16% toward the foreground, twice its hover's
-       8%. With no host fill `--glass-capsule-fill` is unset, the mix is invalid, and the
-       fallback paints the capsule's rest fill, so the veil's step shows: that is the
-       switch between the two. The dark arm comes after the dark hover arm, at the same
-       weight, so it wins while both match. */
+       scale there), so the glass arms show it as a fill step past the hover, twice the
+       hover's: a coarse pointer has no hover, and a smaller step reads 1.6 to 2.4 in
+       oklab past one, under what an eye takes for a press. */
     @media (prefers-reduced-motion: reduce) {
         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
                 :disabled,
                 [aria-disabled="true"]
             ) {
-            --glass-veil-rung: calc(
-                var(--glass-veil-rest) + var(--button-hover-veil) + 2 * var(--glass-veil-step)
-            );
-        }
-
-        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
-                [data-tone="destructive"]
-            ):active:not(:disabled, [aria-disabled="true"]) {
-            --_button-host-press: color-mix(
-                in oklab,
-                var(--glass-capsule-fill),
-                var(--foreground) 16%
-            );
-            background-color: var(--_button-host-press, var(--glass-capsule-rest));
-        }
-
-        .dark
-            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
-                :disabled,
-                [aria-disabled="true"]
-            ) {
-            --glass-veil-rung: var(--glass-veil-rest);
+            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
             background-color: color-mix(
                 in oklab,
                 var(--glass-capsule-rest),
-                var(--foreground) 16%
+                var(--foreground) calc(2 * var(--_button-hover-step))
             );
         }
 

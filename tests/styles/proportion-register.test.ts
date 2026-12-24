@@ -82,7 +82,7 @@ const tokenLayer = cssFiles("src/styles/tokens")
     .map((file) => strip(readFileSync(join(root, file), "utf8")))
     .join("\n");
 
-const INK = { seam: 0.08, edge: 0.16, perimeter: 0.48 } as const;
+const INK = { seam: 0.08, edge: 0.16, perimeter: 0.55 } as const;
 const FILL = { hover: 0.05, selected: 0.12 } as const;
 
 // §1.1: 4 · 8 · 12 · 20 · 32 · 52, named by RANK (see sizing.css for why not px and
@@ -120,21 +120,14 @@ describe("the CWT-2:1533 tranche-wide register — PROPORTION §6, the six ADDED
         expect(forked, "α rung is not a bare <number> — the ink has forked").toEqual([]);
     });
 
-    it("holds the §1.2 stroke ratio seam : edge : perimeter = 1 : 2 : 6, by computation", () => {
+    it("holds the stroke order: the edge is twice the seam, and the perimeter is past both", () => {
         const seam = num(decl(colorRadius, "--ink-seam"));
         const edge = num(decl(colorRadius, "--ink-edge"));
         const perimeter = num(decl(colorRadius, "--ink-perimeter"));
 
         expect(close(edge / seam, 2), `edge : seam = ${edge / seam}, not 2`).toBe(true);
-        expect(close(perimeter / seam, 6), `perimeter : seam = ${perimeter / seam}, not 6`).toBe(true);
-    });
-
-    it("holds the §1.2 indicator mass identity — 2px @ 0.24 == the 1px perimeter", () => {
-        // The indicator is a DERIVATION, not a member: the perimeter rung spread over
-        // 2px. Same ink mass, twice the height, because it must be findable along a
-        // 1288px run. This arm is why no seventh token is minted for it.
-        const perimeter = num(decl(colorRadius, "--ink-perimeter"));
-        expect(close(2 * 0.24, perimeter), `2px @ 0.24 = ${2 * 0.24}, not ${perimeter}`).toBe(true);
+        // The perimeter is set by 3:1 on the page and on a light plate, not by the ratio.
+        expect(perimeter).toBeGreaterThan(edge);
     });
 
     it("derives --control-label from --control-text at φ^(−1/4), minting no literal", () => {

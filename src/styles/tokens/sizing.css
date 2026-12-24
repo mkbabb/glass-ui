@@ -220,10 +220,12 @@
     /* Both legs point at NAMED glass tiers a measurable step above the dock's own
        composed substrate — a same-hue `--card` mix at an adjacent alpha is a sub-1%-ΔL
        no-op ("nothing on hover, something on click"). Hover wakes as the 65% plate;
-       active is the tier above it, a glass surface the substrate shows through rather
-       than a flat ink wash. A REGISTER change, not a magnitude knob. */
-    --dock-control-hover-bg: var(--glass-plate-resting);
-    --dock-control-active-bg: var(--glass-plate-floating);
+       active is the tier above it. In light the steps are the page's ink, at the weights
+       the plate colours gave them while the light veil was an ink; the plate is the card
+       now, and a card on a card shows no state. The dark arm has its own three
+       (tokens/dark-arm.css). */
+    --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 12%, transparent);
+    --dock-control-active-bg: color-mix(in oklab, var(--foreground) 16%, transparent);
 
     /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
        would fill it. The state light on a selected tile reads 22% instead. */
@@ -240,7 +242,7 @@
        derivation, where `--border` is a shadcn bridge the band walks off. */
     --dock-hairline: var(--surface-tint-15);
     --dock-layer-switcher-hover: color-mix(in srgb, var(--accent) 30%, transparent);
-    --dock-layer-switcher-active: var(--glass-plate-floating);
+    --dock-layer-switcher-active: color-mix(in oklab, var(--foreground) 16%, transparent);
     /* The switcher TAB is a compact square, distinct from the 40px dock CONTROL: at
        control size a 3-tab column stands ~140px tall, a giant pill of dead space.
        28px density-scaled keeps the switcher a compact column the indicator travels. */
@@ -274,13 +276,8 @@
     --dock-ring: var(--focus-ring-shadow);
 
     /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
-       scale-press so a press lands a brief glass-darken rather than scaling alone.
-       Auto-flips with `--foreground` / `--glass-plate-resting`. */
-    --dock-control-press-bg: color-mix(
-        in oklab,
-        var(--glass-plate-resting),
-        var(--foreground) 7%
-    );
+       scale-press so a press lands a brief glass-darken rather than scaling alone. */
+    --dock-control-press-bg: color-mix(in oklab, var(--foreground) 18%, transparent);
 
     /* Dock touch-target floor. The base tracks the desktop default; the
        `@media (pointer: coarse)` block in dock.css lifts it to the WCAG 2.5.5 floor. */

@@ -20,8 +20,17 @@ const css = sourceFiles(join(process.cwd(), "src"))
     .join("\n")
     .replace(/\/\*[\s\S]*?\*\//g, "");
 
+// Two registers hand a parent's private colour down: a plate its error red, a row its two
+// inks. Each is written on the parent and read only by what stands in it, so the pair of
+// declarations sits on two elements and closes no cycle on either.
+const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
+const perElement = css
+    .split(";")
+    .filter((declaration) => !HANDED_DOWN.test(declaration))
+    .join(";");
+
 const declarations = new Map<string, Set<string>>();
-for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+for (const match of perElement.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
     const refs = declarations.get(match[1]) ?? new Set<string>();
     for (const ref of match[2].matchAll(/var\(\s*(--[\w-]+)/g)) refs.add(ref[1]);
     declarations.set(match[1], refs);
