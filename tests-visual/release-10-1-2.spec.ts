@@ -856,3 +856,43 @@ test("O-101 · a rotation keeps a run a key took to its start, with its current 
     expect(after.offset, "after the rotation").toBe(0);
     expect(after.whole, "the focused seat is in view").toBe(true);
 });
+
+// A phone turns upright under a run whose focused seat shares the run's start or its end with
+// other seats, where the run is not on its current seat or has none. The focused seat comes to
+// the centre with its ring, whether the reader's keys took the run there or the focus moved
+// nothing. RED on a hold that asked only for the current seat and then kept the first seat of
+// the shared start or the last of the shared end, which cut the focused seat. At the start that
+// red is not steady: the engine's own re-snap can bring the seat back first, in some Chromium
+// runs and in Playwright WebKit 2370. GREEN on 11.4.0, except the start in Playwright WebKit
+// 2287, whose re-snap cuts the seat there.
+for (const [how, query, from, key, focused] of [
+    ["keys took to the run's end", "", 28, "ArrowRight", 33],
+    ["keys took to the run's end, away from its current seat", "&current=20", 28, "ArrowRight", 33],
+    ["a focus reached with no travel at the run's end", "", 33, null, 33],
+    ["keys took back to the run's start", "", 12, "ArrowLeft", 6],
+    ["keys took back to the run's start, away from its current seat", "&current=20", 12, "ArrowLeft", 6],
+] as const) {
+    test(`O-101 · a rotation centres a focused seat ${how} (844 to 390)`, async ({ page }) => {
+        await scrollScene(page, 844, 40, query);
+        if (key === null) {
+            await run(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+            await page.waitForTimeout(500);
+        }
+        await page.locator(`[data-witness="seat-${from}"]`).focus();
+        await page.waitForTimeout(800);
+        for (let i = from; key !== null && i !== focused; i += key === "ArrowRight" ? 1 : -1) {
+            await page.keyboard.press(key);
+            await page.waitForTimeout(350);
+        }
+        await page.waitForTimeout(900);
+        expect(await active(page), "the focused seat").toBe(`seat-${focused}`);
+        const before = await offCentre(page, focused);
+        expect(before.offset, "the run rests at that end").toBe(focused === 33 ? before.max : 0);
+        expect(Math.abs(before.off), "the seat cannot be centred there").toBeGreaterThan(5);
+        await page.setViewportSize(viewport(390));
+        await page.waitForTimeout(600);
+        const after = await offCentre(page, focused);
+        expect(Math.abs(after.off), "the focused seat's distance from the centre").toBeLessThanOrEqual(1);
+        expect(after.whole, "the focused seat is in view").toBe(true);
+    });
+}

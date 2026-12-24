@@ -499,16 +499,20 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
 
     /**
      * THE SEAT THE RUN RESTS ON, read for the hold once its travel has been still for a
-     * beat, with its snap position. Where several seats share that position it is the
-     * current seat, if that is one of them and the reader has not moved the run: a
-     * narrower port can centre it where a wider one could not. Otherwise it is the first
-     * of them at the run's start and the last at its far end, the seat that end keeps
-     * whole. An engine can keep the offset in whole pixels, so the run rests on a
+     * beat, with its snap position. Several seats share the position at each end of the
+     * run, and a narrower port can centre one that a wider port could not. So of the seats
+     * that share it, the run rests on the current seat, unless the reader moved the run
+     * away; or else on the seat that holds focus, which keeps its ring in view; or else on
+     * the first of them at the run's start and the last at its far end, the seat that end
+     * keeps whole. An engine can keep the offset in whole pixels, so the run rests on a
      * seat whose snap position lies within a pixel of it. A scroll that leaves the run
      * there (the hold's own write, an engine that kept the seat) changes nothing. One that
      * moves the run while the seat stays is travel, and the seat is read again once the run
      * is still. One that moves the run because the seat moved under it is the engine's
      * re-snap after a layout change, which can reach the run before the hold does.
+     *
+     * A focus can move between seats that share a position, and nothing travels: the seat
+     * is read again after each focus and each press in the run too.
      *
      * The read waits while the run is owned, so it comes within a beat of a glide landing,
      * a press lifting or a settle ending. Each can end with no scroll: a press held through
@@ -531,6 +535,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const rests = (seat: HTMLElement | null): seat is HTMLElement =>
             seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
         let seat = homeSeatOf(run);
+        if (!rests(seat)) seat = focusedSeatOf(run);
         if (!rests(seat)) seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
         if (!rests(seat)) return;
         resting = seat;
@@ -619,6 +624,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function lastSeatOf(run: HTMLElement): HTMLElement | null {
         const seats = [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)].filter(restsOn);
         return seats[seats.length - 1] ?? null;
+    }
+
+    /** The seat the run rests on that holds focus, or null. */
+    function focusedSeatOf(run: HTMLElement): HTMLElement | null {
+        const focused = deepActive();
+        const seats = [...run.querySelectorAll<HTMLElement>(SNAP_TARGETS)];
+        return seats.find((seat) => seat.contains(focused) && restsOn(seat)) ?? null;
     }
 
     /**
@@ -929,6 +941,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const ring = event.type === "focusin" && (event.target as Element).matches?.(":focus-visible") === true;
         const seat = seatHolding(run, event.target as Node);
         if (seat) reach(seat, ring);
+        readRestSoon();
     }
 
     /**
