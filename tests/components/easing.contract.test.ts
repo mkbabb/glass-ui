@@ -705,17 +705,8 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
         expect(ink().classes()).toContain("[clip-path:inset(-60%_104%_-60%_-2%)]");
         // The UN-draw is instant; only the DRAW carries the clock.
         expect(ink().classes()).toContain("duration-0");
-        // The GHOST is the other reading held back; a ghost that swept itself in
-        // would be announcing something it is deliberately not saying.
-        const ghost = wrapper
-            .get('[data-slot="easing-curve-stroke"][data-tone="ghost"]')
-            .classes()
-            .join(" ");
-        expect(ghost).not.toContain("[clip-path:");
-        // …and it carries no CLOCK either: a transition-property on an element with
-        // nothing to interpolate is the dead declaration this lane refused a
-        // `container-type` for.
-        expect(ghost).not.toContain("transition-");
+        // One stroke: the mode being edited draws, and no second mode sits behind it.
+        expect(wrapper.findAll('[data-slot="easing-curve-stroke"]')).toHaveLength(1);
         // The dashoffset arm is REFUSED on measurement, not on taste: every stroke in
         // this lane carries `vector-effect`, and Chrome does not gate the paint by
         // `stroke-dashoffset` under it (§11). A dead mechanism is worse than none.

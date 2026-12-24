@@ -105,7 +105,7 @@ export interface UseEasingPickerReturn {
     term: Ref<JumpTerm>;
     terms: readonly JumpTerm[];
     // ── the curves (the REAL value.js twins) ─────────────────────────────────────
-    /** The bezier callable, live in both modes (the ghost stroke reads it). */
+    /** The bezier callable, live in both modes (a host can read either). */
     bezierFn: ComputedRef<EasingFn>;
     /** The staircase callable, live in both modes. */
     stepFn: ComputedRef<EasingFn>;
@@ -150,6 +150,14 @@ function catalogueName(points: BezierPoints): string | undefined {
         ),
     );
 }
+
+/** A curve's path in the plot's SVG space, from its four numbers. */
+const curvePathD = ([x1, y1, x2, y2]: readonly number[]): string =>
+    `M 0 1 C ${coord(x1!)} ${coord(SVG_FLIP(y1!))}, ${coord(x2!)} ${coord(SVG_FLIP(y2!))}, 1 0`;
+
+/** A catalogue preset's path, for the drawing beside its name. */
+export const presetPathD = (name: string): string =>
+    curvePathD(bezierPresets[name as keyof typeof bezierPresets]);
 
 /** SVG-space leader anchors: handle 0 leaves the curve's start, handle 1 its end. */
 const LEADER_ANCHORS: readonly CurvePoint[] = [
@@ -354,10 +362,7 @@ export function useEasingPicker(
         ),
     );
 
-    const bezierPathD = computed(() => {
-        const [c1, c2] = handlesSvg.value;
-        return `M 0 1 C ${coord(c1!.x)} ${coord(c1!.y)}, ${coord(c2!.x)} ${coord(c2!.y)}, 1 0`;
-    });
+    const bezierPathD = computed(() => curvePathD(points.value));
 
     const stepPathD = computed(() => {
         const n = steps.value;
