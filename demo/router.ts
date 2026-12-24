@@ -97,7 +97,8 @@ export const router = createRouter({
 // The tab, the history list and a screen reader's page title name the page.
 const SITE = "Glass UI";
 router.afterEach((to, _from, failure) => {
-    if (failure) return;
+    // A server has no tab to name; the first navigation in the browser names it.
+    if (failure || import.meta.env.SSR) return;
     // A story's title holds its section too: two sections have a page called Navigation.
     document.title = [to.meta.title, to.meta.section, SITE].filter((part, i) => part && (i === 2 || part !== SITE)).join(" · ");
 });
@@ -122,4 +123,5 @@ router.beforeResolve(async (to) => {
     return true;
 });
 
-installRouteArrivals(router);
+// A server draws one page and crosses to none.
+if (!import.meta.env.SSR) installRouteArrivals(router);
