@@ -407,7 +407,7 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
 | `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
 | `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
 | `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
-| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields read the same bound at their element |
+| `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
 | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
 | `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
 | `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
