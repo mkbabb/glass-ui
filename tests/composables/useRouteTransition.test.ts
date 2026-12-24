@@ -134,6 +134,29 @@ describe("routeTransition — one window at a time", () => {
     });
 });
 
+describe("routeTransition — a right-to-left page is mirrored once, in the sheet", () => {
+    it("writes the direction it was given in either writing direction", async () => {
+        stubNativeTransition();
+        const root = document.documentElement;
+        const written: string[] = [];
+        for (const dir of ["ltr", "rtl"]) {
+            root.dir = dir;
+            root.style.direction = dir;
+            await routeTransition({
+                nav: "lateral",
+                direction: 1,
+                mutate: () => {
+                    written.push(root.style.getPropertyValue(ROUTE_DIRECTION_PROP));
+                },
+            }).finished;
+        }
+        root.removeAttribute("dir");
+        root.style.removeProperty("direction");
+
+        expect(written).toEqual(["1", "1"]);
+    });
+});
+
 describe("routeTransition — an unmatched window degrades to the root cross-fade", () => {
     // A NAMED half with no partner is not a transition, it is an extra layer. The runtime
     // composites it over the root pair under `plus-lighter`, so an arrival reaching α=1 on
