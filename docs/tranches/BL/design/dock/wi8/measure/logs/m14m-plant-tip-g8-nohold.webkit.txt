@@ -1,5 +1,7 @@
-== tip-g8-nohold [webkit] page demo 2026-12-22 05:26:49 (load { 11.86 10.01 9.23 })
--- webkit 05:26:50 (load { 11.86 10.01 9.23 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g8-nohold [webkit] page demo 2026-12-23 16:54:41 (load { 12.61 14.02 14.59 })
+-- webkit 16:54:41 (load { 12.61 14.02 14.59 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"menu":{"restsFolded":true,"opened":true,"menuOpened":true,"after72s":{"dockOpen":true,"menuOpen":true},"pass":true}}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:54:57

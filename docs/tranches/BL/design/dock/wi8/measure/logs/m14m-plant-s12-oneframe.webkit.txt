@@ -1,5 +1,40 @@
-== s12-oneframe [webkit] page demo 2026-12-22 06:02:19 (load { 3.48 3.52 4.21 })
+== s12-oneframe [webkit] page demo 2026-12-23 23:19:28 (load { 17.38 15.65 14.31 })
 OK   s12-oneframe
-build rc=75
-NOT READ: the build of s12-oneframe did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797937339), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT s12-oneframe 1798085969
 tree clean: 715 src files equal ae083394b
+-- webkit 23:19:38 (load { 16.78 15.57 14.30 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":125,"firstChange":236,"lastChange":866,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":212,"firstChange":69,"lastChange":1640,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":208,"firstChange":228,"lastChange":1620,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":263,"firstChange":231,"lastChange":2272,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+-- judge12 webkit
+p3-fold-pill-rm | wi8 | webkit | 1440-fine-light-rm | load 16.78/17.44 | f21-f22 13ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.08 | out 0px | first row: summary stays, 72.000 px off the plate's step | pass
+p3-fold-pill-rm | wi8 | webkit | 1440-fine-light-rm | load 16.78/17.44 | f73-f74 10ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.12 | out 0px | first row: full stays, 72.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | webkit | 1440-fine-light-rm | load 18.3/18.3 | f20-f21 23ms | L 72px first 100% max 100% last 72px; R 72px first 100% max 100% last 72px | op60 0.05 | out 0px | first row: summary stays, 72.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | webkit | 1440-fine-light-rm | load 18.3/18.3 | f78-f79 11ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.1 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | webkit | 1440-fine-light-rm | load 18.3/18.3 | f139-f140 13ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.05 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-rm | wi8 | webkit | 1440-fine-light-rm | load 18.3/18.3 | f200-f201 26ms | L 24px first 100% max 100% last 24px; R 24px first 100% max 100% last 24px | op60 0.04 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 18.76/18.76 | f19-f20 25ms | L 99.5px first 100% max 100% last 99.53px; R 99.5px first 100% max 100% last 99.53px; T 26px first 100% max 100% last 26px; B 26px first 100% max 100% last 26px | op60 0.08 | out 0px | first row: summary stays, 99.530 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 18.76/18.76 | f72-f73 21ms | L 6.1px first 100% max 100% last 6.09px; R 6.1px first 100% max 100% last 6.08px | op60 0.14 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 18.76/18.76 | f134-f146 129ms | L 5.4px first 5.4% max 5.4% last 5.4px; R 5.4px first 5.4% max 5.4% last 5.39px | op60 0.24 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 17.44/17.44 | f4-f5 23ms | T 17.8px first 100% max 100% last 17.75px; B 17.7px first 100% max 100% last 17.75px | op60 0.1 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 17.44/17.44 | f68-f69 10ms | L 6.6px first 100% max 100% last 6.64px; R 6.6px first 100% max 100% last 6.64px; T 26.6px first 100% max 100% last 26.62px; B 26.6px first 100% max 100% last 26.63px | op60 0.19 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 17.44/17.44 | f130-f141 121ms | L 7.4px first 70.5% max 70.5% last 2.17px; R 7.4px first 70.5% max 70.5% last 2.17px; T 17.8px first 66.7% max 66.7% last 8.88px; B 17.8px first 66.7% max 66.7% last 8.87px | op60 0.24 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: face#0 still fading 186 ms after third
+p3-fold-pill-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | whole {"row":73,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-seatset-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | ghost {"rows":43,"hidden":0} | join {"step":0.21,"cuts":0,"fades":"in 114ms out 100ms"} | whole {"row":262,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-swap-layers-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | pass
+p3-swap-xf-rm | webkit | 1440-fine-light-rm | curve 0 | held 0 | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-rm.wi8.webkit.1440-fine-light-rm.rows.json          webkit   rows  125  interval median 10 p90 12 max 17 ms  load 16.78,17.44  counts
+p3-seatset-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  263  interval median 10 p90 12 max 26 ms  load 18.3,18.3  counts
+p3-swap-layers-rm.wi8.webkit.1440-fine-light-rm.rows.json        webkit   rows  208  interval median 10 p90 12 max 27 ms  load 18.76,18.76  counts
+p3-swap-xf-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  212  interval median 10 p90 12 max 23 ms  load 17.44,17.44  counts
+clock10: 4 cells, 0 void
+== done 2026-12-23 23:20:03

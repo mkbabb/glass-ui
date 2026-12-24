@@ -1,5 +1,11 @@
-== tip-ru198-tab0 [webkit] page demo 2026-12-22 05:23:25 (load { 8.23 8.67 8.70 })
--- webkit 05:23:26 (load { 8.23 8.67 8.70 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.00M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ru198-tab0 [webkit] page demo 2026-12-23 16:04:11 (load { 25.11 18.04 18.13 })
+-- webkit 16:04:12 (load { 25.11 18.04 18.13 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 7 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 0.00 px (none) over 5 choices; marks past their seat 0 of 1 -> pass
+o427 w-ha&chev=ha: largest width change 28.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:28:04

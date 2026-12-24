@@ -1,5 +1,22 @@
-== g4-ghost [webkit] page demo 2026-12-22 05:28:44 (load { 8.44 10.01 9.37 })
+== g4-ghost [webkit] page demo 2026-12-23 16:59:24 (load { 10.62 12.62 13.86 })
 OK   g4-ghost
-build rc=75
-NOT READ: the build of g4-ghost did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797935325), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT g4-ghost 1798063165
 tree clean: 715 src files equal ae083394b
+-- webkit 16:59:33 (load { 10.95 12.63 13.85 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":334,"firstChange":219,"lastChange":2993,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":229,"firstChange":62,"lastChange":1935,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 13.60 RED (seat#3 glyph over seat#4 glyph, row 188) [741 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 15.26 RED (seat#5 glyph over seat#1 glyph, row 280) [1020 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | overlap 18 | ghost {"rows":35,"hidden":0} | join {"step":1,"cuts":1,"fades":"in 184ms out 10ms"} | whole {"row":228,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | FAIL: two seats overlap by 18.00 px (seat#3 over seat#4 row 188); joining seat steps 1.00 in 16.7 ms; joining seat cut in 1 rows; joining seat fade out 10ms (bound 75 ms)
+p3-seatset-fine | webkit | 1440-fine-light | curve 0.02 | held 0 | overlap 40 | ghost {"rows":143,"hidden":0} | join {"step":0.26,"cuts":1,"fades":"in 184ms out 13ms"} | whole {"row":333,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 40.00 px (seat#5 over seat#1 row 266); joining seat cut in 1 rows; joining seat fade out 13ms (bound 75 ms)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  229  interval median 10 p90 12 max 17 ms  load 9.95,9.95  counts
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  334  interval median 10 p90 12 max 21 ms  load 10.47,9.95  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 16:59:51

@@ -1,5 +1,11 @@
-== tip-mark [webkit] page demo 2026-12-22 05:41:32 (load { 3.83 4.93 6.47 })
--- webkit 05:41:33 (load { 3.83 4.93 6.47 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-mark [webkit] page demo 2026-12-23 19:01:01 (load { 7.37 5.61 6.42 })
+-- webkit 19:01:02 (load { 7.37 5.61 6.42 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"engine":"webkit","before":{"x":618.5,"w":40,"bg":"oklab(0 0 0 / 0.1)"},"firstPress":{"to":"w-std-library","markBefore":true,"after":[714.5,40],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":93,"first":618.5,"last":714.5,"travel":96,"between":23,"largestStep":8.81,"stepShare":0.092,"onSeat":true,"glides":true},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[762.5,40],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":186,"first":714.5,"last":762.5,"travel":48,"between":44,"largestStep":4.41,"stepShare":0.092,"onSeat":true,"glides":true}}
+mark demo rail -> Substrates: travel 48 px over 80 frames, 18 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 12.95 px (27.0 %), leg 194 ms -> pass | hard cell 4: last step 0.078 against the median 0.141, 0 back step(s) -> pass
+mark demo rail -> Forms: travel 96 px over 86 frames, 22 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 16.79 px (17.5 %), leg 215 ms -> pass | hard cell 4: last step 0.047 against the median 0.266, 0 back step(s) -> pass
+mark w-std -> w-std-library: travel 96 px over 94 frames, 23 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 15.07 px (15.7 %), leg 214 ms -> pass | hard cell 4: last step 0.125 against the median 0.359, 0 back step(s) -> pass
+mark w-std -> w-std-marks: travel 48 px over 93 frames, 22 between (glides), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 7.16 px (14.9 %), leg 213 ms -> pass | hard cell 4: last step 0.047 against the median 0.188, 0 back step(s) -> pass
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 19:01:24

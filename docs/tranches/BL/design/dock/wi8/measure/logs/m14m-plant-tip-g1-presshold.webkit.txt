@@ -1,5 +1,7 @@
-== tip-g1-presshold [webkit] page demo 2026-12-22 05:25:58 (load { 13.16 9.91 9.16 })
--- webkit 05:25:58 (load { 13.16 9.91 9.16 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g1-presshold [webkit] page demo 2026-12-23 16:51:27 (load { 18.47 16.16 15.39 })
+-- webkit 16:51:28 (load { 18.47 16.16 15.39 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"finger":{"how":"dispatched pointerdown/pointerup, pointerType touch (WebKit 2287 has no held touch in Playwright)","restsFolded":true,"opened":true,"foldedWhileHeld":false,"heldFoldAtMs":null,"foldAfterLiftMs":3006,"pass":true}}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:51:59

@@ -1,5 +1,24 @@
-== hc3 [webkit] page demo 2026-12-22 05:43:00 (load { 3.33 4.48 6.15 })
+== hc3 [webkit] page demo 2026-12-23 20:14:16 (load { 6.83 11.25 14.64 })
 OK   hc3
-build rc=75
-NOT READ: the build of hc3 did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797936181), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT hc3 1798074856
 tree clean: 715 src files equal ae083394b
+-- webkit 20:14:23 (load { 7.88 11.40 14.67 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":182,"firstChange":229,"lastChange":1424,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p10-edge-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":171,"firstChange":159,"lastChange":1335,"screencast":null,"consoleErrors":0}
+toolbar folded: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+toolbar open: 40 height steps, the plate's bottom off the root's by at most 0 px; forced layouts: Chromium's (not traced in this engine) -> pass
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p10-edge-390 webkit 390-fine-light r15-r51: fixed edge first row 0 px, largest 0 px at r15 -> pass | r14 t148 root 0.0+56.0 plate 0.0+56.0 (rest) | r15 t159 root 0.0+223.0 plate 0.0+56.0 | r16 t169 root 0.0+223.0 plate 0.0+59.3 | r17 t178 root 0.0+223.0 plate 0.0+66.5 | r18 t190 root 0.0+223.0 plate 0.0+80.1
+p10-edge-390 webkit 390-fine-light r93-r129: fixed edge first row 0 px, largest 0 px at r93 -> pass | r92 t945 root 0.0+223.0 plate 0.0+223.0 (rest) | r93 t959 root 0.0+56.0 plate 0.0+223.0 | r94 t965 root 0.0+56.0 plate 0.0+221.8 | r95 t975 root 0.0+56.0 plate 0.0+215.3 | r96 t986 root 0.0+56.0 plate 0.0+203.8
+p10-edge-fine webkit 1440-fine-light r22-r58: fixed edge first row 0 px, largest 167 px at r49 -> FAIL | r21 t218 root 477.8+56.0 plate 477.8+56.0 (rest) | r22 t228 root 310.8+223.0 plate 477.8+56.0 | r23 t238 root 310.8+223.0 plate 474.5+59.3 | r24 t248 root 310.8+223.0 plate 466.3+67.5 | r25 t258 root 310.8+223.0 plate 454.9+78.8
+p10-edge-fine webkit 1440-fine-light r102-r138: fixed edge first row 0 px, largest 167 px at r128 -> FAIL | r101 t1034 root 310.8+223.0 plate 310.8+223.0 (rest) | r102 t1044 root 477.8+56.0 plate 310.8+223.0 | r103 t1054 root 477.8+56.0 plate 314.0+219.8 | r104 t1064 root 477.8+56.0 plate 322.2+211.5 | r105 t1074 root 477.8+56.0 plate 333.6+200.2
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-edge-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  171  interval median 10 p90 12 max 14 ms  load 7.13,7.13  counts
+p10-edge-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  182  interval median 10 p90 12 max 13 ms  load 7.49,7.49  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 20:14:42

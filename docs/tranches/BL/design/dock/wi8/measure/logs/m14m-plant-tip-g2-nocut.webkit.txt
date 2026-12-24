@@ -1,5 +1,23 @@
-== tip-g2-nocut [webkit] page demo 2026-12-22 05:45:18 (load { 3.53 4.09 5.73 })
--- webkit 05:45:19 (load { 3.53 4.09 5.73 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g2-nocut [webkit] page demo 2026-12-23 20:19:03 (load { 6.49 8.53 12.40 })
+-- webkit 20:19:04 (load { 6.49 8.53 12.40 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":193,"firstChange":236,"lastChange":1544,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":461,"firstChange":217,"lastChange":4278,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 6.69/6.69 | f23-f49 266ms | L 76px first 2.7% max 9.6% last 0.17px; R 76px first 2.7% max 9.6% last 0.17px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 6.69/6.69 | f114-f140 265ms | L 76px first 1.9% max 10% last 0.16px; R 76px first 2% max 10% last 0.15px | op60 0.18 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f21-f47 266ms | L 74px first 2.3% max 8.7% last 0.13px; R 74px first 2.3% max 8.7% last 0.12px | op60 0.16 | out 0px | first row: summary leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f101-f127 264ms | L 25px first 2.8% max 8.3% last 0.03px; R 25px first 2.7% max 8.3% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f168-f194 266ms | L 25px first 1.6% max 9.5% last 0.05px; R 25px first 1.6% max 9.5% last 0.04px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f236-f262 265ms | L 74px first 1.9% max 9.9% last 0.14px; R 74px first 1.9% max 9.9% last 0.14px | op60 0.18 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f323-f349 265ms | L 23px first 2% max 9.1% last 0.05px; R 23px first 2% max 9.1% last 0.04px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 7.59/7.71 | f392-f419 270ms | L 23px first 0.5% max 9.9% last 0.02px; R 23px first 0.6% max 10% last 0.01px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  193  interval median 10 p90 12 max 15 ms  load 6.69,6.69  counts
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  461  interval median 10 p90 12 max 17 ms  load 7.59,7.71  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 20:19:20

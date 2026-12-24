@@ -1,5 +1,26 @@
-== ru273-squarefill [webkit] page demo 2026-12-22 05:55:37 (load { 3.59 3.73 4.69 })
+== ru273-squarefill [webkit] page demo 2026-12-23 21:41:18 (load { 13.42 13.84 11.71 })
 OK   ru273-squarefill
-build rc=75
-NOT READ: the build of ru273-squarefill did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797936938), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT ru273-squarefill 1798080079
 tree clean: 715 src files equal ae083394b
+-- webkit 21:41:28 (load { 13.20 13.78 11.71 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-flow-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":163,"firstChange":65,"lastChange":1245,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-layers-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":161,"firstChange":69,"lastChange":1233,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-color-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":144,"firstChange":67,"lastChange":1055,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-fold-seat-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":161,"firstChange":65,"lastChange":1245,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-fold-flow-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-layers-coarse | webkit | 390-coarse-light | curve 0.02 | held 0 | touch true | pass
+p3-fold-seat-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":83,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":343,"over":0,"room":374,"offset":0,"focused":false} | touch true | pass
+p3-swap-color-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | touch true | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-flow-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  163  interval median 10 p90 12 max 18 ms  load 13.27,13.27  counts
+p3-fold-layers-coarse.wi8.webkit.390-coarse-light.rows.json      webkit   rows  161  interval median 10 p90 12 max 14 ms  load 13.27,12.76  counts
+p3-fold-seat-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  161  interval median 10 p90 12 max 18 ms  load 12.38,12.38  counts
+p3-swap-color-coarse.wi8.webkit.390-coarse-light.rows.json       webkit   rows  144  interval median 10 p90 12 max 20 ms  load 12.76,12.76  counts
+clock10: 4 cells, 0 void
+== done 2026-12-23 21:41:50

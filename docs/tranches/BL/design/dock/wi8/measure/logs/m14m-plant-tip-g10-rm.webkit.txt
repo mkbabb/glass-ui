@@ -1,5 +1,25 @@
-== tip-g10-rm [webkit] page demo 2026-12-22 05:34:25 (load { 4.02 5.90 7.60 })
--- webkit 05:34:26 (load { 4.02 5.90 7.60 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.02M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g10-rm [webkit] page demo 2026-12-23 17:21:56 (load { 6.16 7.29 9.22 })
+-- webkit 17:21:56 (load { 6.16 7.29 9.22 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":134,"firstChange":241,"lastChange":946,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":209,"firstChange":73,"lastChange":1628,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.webkit.1440-fine-light-rm.rows.json","strips":[],"frames":209,"firstChange":228,"lastChange":1621,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge8 chromium
+-- judge8 webkit
+p3-fold-pill-rm | wi8 | webkit | 1440-fine-light-rm | load 6.16/5.99 | f23-f36 130ms | L 72px first 4.1% max 10.8% last 2.47px; R 72px first 4.1% max 10.8% last 2.47px | op60 0.12 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 13 frames
+p3-fold-pill-rm | wi8 | webkit | 1440-fine-light-rm | load 6.16/5.99 | f78-f92 137ms | L 72px first 1.7% max 9.8% last 0.77px; R 72px first 1.7% max 9.8% last 0.76px | op60 0.13 | out 0px | first row: full leaving 0.00 px | FAIL: geometry moves on 14 frames
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 6.95/6.95 | f20-f33 126ms | L 99.5px first 2.8% max 9.9% last 5.3px; R 99.5px first 2.8% max 9.9% last 5.29px; T 26px first 2.9% max 9.9% last 1.38px; B 26px first 2.9% max 9.9% last 1.37px | op60 0.16 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 13 frames
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 6.95/6.95 | f74-f87 128ms | L 6.1px first 3.1% max 10.8% last 0.28px; R 6.1px first 3.1% max 10.7% last 0.28px | op60 0.29 | out 0px | first row: full stays, 0.190 px off the plate's step | FAIL: geometry moves on 13 frames
+p3-swap-layers-rm | wi8 | webkit | 1440-fine-light-rm | load 6.95/6.95 | f135-f157 219ms | L 3.9px first 0.2% max 0.6% last 0.08px; R 3.9px first 0.2% max 0.6% last 0.08px | op60 0.28 | out 0px | first row: full stays, 0.160 px off the plate's step | FAIL: key2: geometry on 9 rows; third: geometry on 13 rows
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 5.99/5.99 | f5-f19 135ms | T 17.8px first 2.3% max 9.7% last 0.09px; B 17.7px first 2.3% max 9.7% last 0.1px | op60 0.24 | out 0px | first row: full stays, 0.410 px off the plate's step | FAIL: geometry moves on 14 frames
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 5.99/5.99 | f67-f80 127ms | L 6.6px first 3% max 10.1% last 0.44px; R 6.6px first 3% max 10.2% last 0.44px; T 26.6px first 2.9% max 10.2% last 1.76px; B 26.6px first 2.9% max 10.2% last 1.77px | op60 0.23 | out 0px | first row: full stays, 0.760 px off the plate's step | FAIL: geometry moves on 13 frames
+p3-swap-xf-rm | wi8 | webkit | 1440-fine-light-rm | load 5.99/5.99 | f129-f151 218ms | L 7.4px first 1.6% max 7.9% last 0.05px; R 7.4px first 1.8% max 7.9% last 0.04px; T 12.4px first 1.5% max 7.1% last 0.05px; B 12.4px first 1.5% max 7.2% last 0.04px | op60 0.26 | out 0px | first row: full stays, 0.400 px off the plate's step | FAIL: to3: geometry on 9 rows; third: geometry on 13 rows; face#0 still fading 181 ms after third
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-rm.wi8.webkit.1440-fine-light-rm.rows.json          webkit   rows  134  interval median 10 p90 12 max 18 ms  load 6.16,5.99  counts
+p3-swap-layers-rm.wi8.webkit.1440-fine-light-rm.rows.json        webkit   rows  209  interval median 10 p90 12 max 27 ms  load 6.95,6.95  counts
+p3-swap-xf-rm.wi8.webkit.1440-fine-light-rm.rows.json            webkit   rows  209  interval median 10 p90 12 max 23 ms  load 5.99,5.99  counts
+clock10: 3 cells, 0 void
+== done 2026-12-23 17:22:12

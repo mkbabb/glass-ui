@@ -1,5 +1,17 @@
-== tip-g9-scope [webkit] page demo 2026-12-22 05:33:34 (load { 3.59 6.23 7.82 })
--- webkit 05:33:35 (load { 3.59 6.23 7.82 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.02M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g9-scope [webkit] page demo 2026-12-23 17:20:05 (load { 7.98 7.79 9.64 })
+-- webkit 17:20:05 (load { 7.66 7.73 9.61 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":190,"firstChange":229,"lastChange":1534,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":192,"firstChange":239,"lastChange":1546,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- op9 chromium
+-- op9 webkit
+p3-fold-pill-fine webkit 1440-fine-light: sample interval 10.00 ms (190 rows) | op60 0.17 at summary f27, shortest fade 74.3 ms | op60 0.16 at full f116, shortest fade 75.3 ms | root --dock-expand-t: 190 rows, largest 60 Hz move 0.091 at 279 ms, travels 0.02-0.98 204.5, 204.9 ms -> root clause pass
+p9-tiers-fine webkit 1440-fine-light: sample interval 10.00 ms (192 rows) | op60 0.18 at summary f28, shortest fade 74.8 ms | op60 0.16 at full f116, shortest fade 78.9 ms | root --dock-expand-t: 192 rows, largest 60 Hz move 0.100 at 287 ms, travels 0.02-0.98 204.2, 204.2 ms -> root clause pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  190  interval median 10 p90 12 max 13 ms  load 7.66,7.69  counts
+p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  192  interval median 10 p90 12 max 13 ms  load 7.69,7.69  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 17:20:19

@@ -1,5 +1,7 @@
-== tip-ru297-second [webkit] page wpage 2026-12-22 05:57:09 (load { 3.06 3.55 4.53 })
--- webkit 05:57:09 (load { 3.06 3.55 4.53 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.04M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ru297-second [webkit] page wpage 2026-12-23 21:49:16 (load { 9.98 9.67 10.37 })
+-- webkit 21:49:17 (load { 9.98 9.67 10.37 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+webkit st second: 29 offset writes over 29 frames, 0 by the second writer; frames with two writers by name 0, frames with two or more writes 0 -> one writer
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 21:49:25

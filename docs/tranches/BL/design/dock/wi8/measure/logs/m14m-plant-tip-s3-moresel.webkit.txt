@@ -1,5 +1,21 @@
-== tip-s3-moresel [webkit] page demo 2026-12-22 05:40:42 (load { 4.13 5.16 6.64 })
--- webkit 05:40:43 (load { 4.13 5.16 6.64 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s3-moresel [webkit] page demo 2026-12-23 18:59:37 (load { 4.10 4.82 6.26 })
+-- webkit 18:59:38 (load { 4.10 4.82 6.26 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+light want 1 level 1 ok
+dark want 0.7 level 0.7 ok
+rt-light want 0 level undefined FAIL
+rt-dark want 0 level undefined FAIL
+contrast-more want 0.3 level 0.3 ok
+contrast-more-dark want 0.3 level 0.3 ok
+static want 0 level 0 ok
+static-more want 0 level 0 ok
+static-more-dark want 0 level 0 ok
+dock-dark-in-light want 0.7 level 0.7 ok
+dock-dark-in-light-rt want 0 level undefined FAIL
+recipe-dark want 0.7 level 0.7 ok
+recipe-dark-rt want 0 level undefined FAIL
+recipe-dark-more want 0.3 level 0.3 ok
+level10: {"cells":10,"ok":10,"fail":[]}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 18:59:47

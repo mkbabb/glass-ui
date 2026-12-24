@@ -1,5 +1,7 @@
-== tip-xf-outguard [webkit] page demo 2026-12-22 05:41:07 (load { 4.06 5.07 6.57 })
--- webkit 05:41:08 (load { 4.06 5.07 6.57 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-xf-outguard [webkit] page demo 2026-12-23 19:00:20 (load { 5.85 5.14 6.30 })
+-- webkit 19:00:20 (load { 5.85 5.14 6.30 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+xfout: rest host 205 px, reserve 187px (faces 42, 187); to long: host 205..205 over 90 frames, reserve 187px | to short: host 205..205 over 89 frames, reserve 187px; largest change 0.00 px -> pass
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 19:00:29

@@ -1,5 +1,17 @@
-== tip-g4-ghost [webkit] page demo 2026-12-22 05:28:32 (load { 9.52 10.26 9.45 })
--- webkit 05:28:32 (load { 9.52 10.26 9.45 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g4-ghost [webkit] page demo 2026-12-23 16:58:58 (load { 10.80 12.81 13.97 })
+-- webkit 16:58:58 (load { 10.80 12.81 13.97 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":347,"firstChange":217,"lastChange":3133,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":238,"firstChange":65,"lastChange":2012,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-seatset-coarse.wi8.webkit.390-coarse-light | ink overlap 0.00 GREEN [748 glyph readings] | carriage held 0.00 GREEN over 3 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [968 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-seatset-coarse | webkit | 390-coarse-light | curve 0.01 | held 0 | ghost {"rows":8,"hidden":0} | join {"step":0.31,"cuts":0,"fades":"in 194ms out 82ms"} | whole {"row":237,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":216,"over":0,"room":374,"offset":0,"focused":false} | touch true | pass
+p3-seatset-fine | webkit | 1440-fine-light | curve 0 | held 0 | ghost {"rows":32,"hidden":0} | join {"step":0.3,"cuts":0,"fades":"in 184ms out 92ms"} | whole {"row":346,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seatset-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  238  interval median 10 p90 12 max 13 ms  load 10.56,10.56  counts
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  347  interval median 10 p90 12 max 19 ms  load 11.13,10.56  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 16:59:15

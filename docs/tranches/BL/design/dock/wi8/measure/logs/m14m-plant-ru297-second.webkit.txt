@@ -1,5 +1,12 @@
-== ru297-second [webkit] page wpage 2026-12-22 05:57:21 (load { 3.21 3.57 4.52 })
+== ru297-second [webkit] page wpage 2026-12-23 21:49:36 (load { 9.46 9.57 10.32 })
 OK   ru297-second
-build rc=75
-NOT READ: the build of ru297-second did not finish (rc 75; its stamp reads 'BUILT s14-capcorner 1797933774', built from 1797937041), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT ru297-second 1798080577
 tree clean: 715 src files equal ae083394b
+-- webkit 21:49:43 (load { 9.91 9.66 10.34 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+webkit st second: 57 offset writes over 29 frames, 0 by the second writer; frames with two writers by name 0, frames with two or more writes 28 -> RED
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 21:49:52

@@ -1,5 +1,31 @@
-== g3-hold [webkit] page demo 2026-12-22 05:30:00 (load { 5.71 8.81 8.97 })
+== g3-hold [webkit] page demo 2026-12-23 17:02:02 (load { 9.86 11.48 13.18 })
 OK   g3-hold
-build rc=75
-NOT READ: the build of g3-hold did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797935401), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT g3-hold 1798063323
 tree clean: 715 src files equal ae083394b
+-- webkit 17:02:10 (load { 9.88 11.43 13.14 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":203,"firstChange":210,"lastChange":1557,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":216,"lastChange":1754,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":122,"firstChange":213,"lastChange":742,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+-- judge12 webkit
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 11.12/11.12 | f20-f46 265ms | L 72px first 1.6% max 10% last 0.16px; R 72px first 1.6% max 10% last 0.15px | op60 0.18 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-25-ptr | wi8 | webkit | 1440-fine-light | load 11.12/11.12 | f99-f139 409ms | L 60.6px first 2.3% max 9.2% last 0.09px; R 60.6px first 2.3% max 9.2% last 0.1px | op60 0.17 | out 72px | first row: full stays, 1.670 px off the plate's step | FAIL: L leaves its path 82 ms after reverse-25; L reverses 90 ms after reverse-25 (bound 40 ms; 9 rows against 4, largest row gap 1.2 rows); R leaves its path 82 ms after reverse-25; R reverses 90 ms after reverse-25 (bound 40 ms; 9 rows against 4, largest row gap 1.2 rows); a region's clip is off its lane in 8 region-rows, up to 72.01 px (layers f112); staying face full moves 0.00,0.00 px in the first row, 1.670 px off the plate's start edge (bound 0.05) (+1)
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 11.83/11.83 | f20-f47 273ms | L 72px first 1.3% max 9.2% last 0.03px; R 72px first 1.3% max 9.2% last 0.03px | op60 0.2 | out 0px | first row: summary leaving 0.00 px | pass
+p3-rev-fold-50-ptr | wi8 | webkit | 1440-fine-light | load 11.83/11.83 | f112-f155 439ms | L 65.4px first 2.3% max 9.1% last 0.03px; R 65.4px first 2.3% max 9.1% last 0.03px | op60 0.17 | out 72px | first row: full stays, 1.670 px off the plate's step | FAIL: L reverses 81 ms after reverse-50 (bound 31 ms; 8 rows against 4, largest row gap 1.2 rows); R reverses 81 ms after reverse-50 (bound 31 ms; 8 rows against 4, largest row gap 1.2 rows); a region's clip is off its lane in 8 region-rows, up to 72.01 px (layers f125); staying face full moves 0.00,0.00 px in the first row, 1.670 px off the plate's start edge (bound 0.05); content 72.0 px outside the plate (layers f125)
+p3-rev-unfold-50-out | wi8 | webkit | 1440-fine-light | load 11.83/11.69 | f20-f63 436ms | L 65.1px first 0.5% max 8.9% last 0.05px; R 65.1px first 0.5% max 8.9% last 0.04px | op60 0.16 | out 0px | first row: summary stays, 0.370 px off the plate's step | FAIL: L reverses 84 ms after reverse-50 (bound 31 ms; 8 rows against 4, largest row gap 1.3 rows); R reverses 84 ms after reverse-50 (bound 31 ms; 8 rows against 4, largest row gap 1.3 rows); a region's clip is off its lane in 8 region-rows, up to 72.00 px (layers f33); a seat that meets its lane is hidden in 19 unit-rows (seat#0 f29 meets its lane by 40.0 px); staying face summary moves 0.00,0.00 px in the first row, 0.370 px off the plate's start edge (bound 0.05)
+m14m-plant-g3-hold webkit p3-rev-fold-25-ptr: summary riding: over its bound by 33.46 px at row 113 (+88 ms, the plate +1.00, opacity 0.71); full returning: over its bound by 15.05 px at row 105 (+6 ms, the plate +6.55, opacity 0.28) -> RED
+m14m-plant-g3-hold webkit p3-rev-fold-50-ptr: summary leaving (held as built): over its bound by 66.63 px at row 121 (+7 ms, the plate +5.31, opacity 0.32); full returning: within -> RED
+m14m-plant-g3-hold webkit p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): over its bound by 66.94 px at row 29 (+2 ms, the plate -4.98, opacity 0.27) -> RED
+a cell over the restated G-3
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  203  interval median 10 p90 12 max 14 ms  load 11.12,11.12  counts
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  221  interval median 10 p90 12 max 18 ms  load 11.83,11.83  counts
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows  122  interval median 10 p90 12 max 15 ms  load 11.83,11.69  counts
+clock10: 3 cells, 0 void
+== done 2026-12-23 17:02:35

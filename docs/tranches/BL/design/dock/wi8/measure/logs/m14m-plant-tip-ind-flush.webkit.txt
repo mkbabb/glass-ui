@@ -1,5 +1,9 @@
-== tip-ind-flush [webkit] page demo 2026-12-22 05:24:16 (load { 7.69 8.50 8.64 })
--- webkit 05:24:17 (load { 7.71 8.49 8.64 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.00M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ind-flush [webkit] page demo 2026-12-23 16:47:15 (load { 8.19 9.14 13.30 })
+-- webkit 16:47:16 (load { 8.19 9.14 13.30 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+indic w-flow unfold: 90 frames, the indicator shows on 74; first shown x 678.89 w 28, rest x 661.13 w 28; 0 shown frames off the rest -> pass; the drawer and scaled-parent forms: not built
+indscale w-indscale: the indicator shows on 57 frames, first dx -0.01 dw -0.01, rest dx -0.01 dw -0.01; 0 shown frames off its rest -> pass
+drawer w-drawer: the strip mounts at 37 ms; the indicator shows on 86 frames, first dx 0 dw 0 (w 111.33), rest dx 0 dw 0; 0 shown frames off its rest (gaps 10/21.0) -> pass
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:47:28

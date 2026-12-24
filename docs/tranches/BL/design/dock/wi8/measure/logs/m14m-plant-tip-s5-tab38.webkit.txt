@@ -1,5 +1,13 @@
-== tip-s5-tab38 [webkit] page demo 2026-12-22 05:36:57 (load { 9.44 6.29 7.40 })
--- webkit 05:36:57 (load { 9.44 6.29 7.40 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.02M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s5-tab38 [webkit] page demo 2026-12-23 18:29:46 (load { 12.60 11.60 10.06 })
+-- webkit 18:29:47 (load { 12.31 11.56 10.05 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+trigger 1440 [["w-trigr-h-start","persistent",66.25,40,40,true],["w-trigr-h-run","run",40,40,40,true],["w-trigr-h-pop","run",48.59,40,40,true],["w-trigr-h-end","persistent-end",63.03,40,40,true],["w-trigr-v-start","persistent",54.19,40,40,true],["w-trigr-v-run","run",54.19,40,40,true],["w-trigr-v-run2","run",54.19,40,40,true]]
+tab seat 1440 [["Home",40,40,true],["Image",40,40,true],["Picture",40,40,true]]
+controls glyph 1440 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+trigger 390 [["w-trigr-h-start","persistent",61.45,44,44,true],["w-trigr-h-run","run",44,44,44,true],["w-trigr-h-pop","run",45,44,44,true],["w-trigr-h-end","persistent-end",58.69,44,44,true],["w-trigr-v-start","persistent",49.77,44,44,true],["w-trigr-v-run","run",49.77,44,44,true],["w-trigr-v-run2","run",49.77,44,44,true]]
+tab seat 390 [["Home",44,44,true],["Image",44,44,true],["Picture",44,44,true]]
+controls glyph 390 {"posture":"folded","lh":44,"glyph":[22,22]} {"posture":"open","lh":44,"seats":[["Table",22,22],["Filter",22,22],["Palette",22,22],["Panel",22,22]]} want 22 true true
+summary {"trigger":{"reads":14,"fail":[]},"tab seat":{"reads":6,"fail":[]},"controls glyph":{"reads":2,"fail":[]}}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 18:30:08

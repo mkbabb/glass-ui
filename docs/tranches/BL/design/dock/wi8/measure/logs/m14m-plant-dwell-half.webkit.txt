@@ -1,5 +1,19 @@
-== dwell-half [webkit] page demo 2026-12-22 05:24:03 (load { 8.19 8.62 8.68 })
+== dwell-half [webkit] page demo 2026-12-23 16:46:02 (load { 7.91 9.50 13.81 })
 OK   dwell-half
-build rc=75
-NOT READ: the build of dwell-half did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797935044), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT dwell-half 1798062363
 tree clean: 715 src files equal ae083394b
+-- webkit 16:46:11 (load { 7.77 9.42 13.73 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":1206,"pass":false}}
+waits hover: folds 1204 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> FAIL
+waits focus: folds 1 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame undefined ms) -> FAIL
+waits expand: folds 3000 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> FAIL
+waits ctl-hover: folds 1206 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> FAIL
+waits press: folds 3003 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> FAIL
+waits ctl-press: folds 1503 ms after its cause ends (the ruling's window 3000 to 3000 + 120 + one frame 10 ms) -> FAIL
+waits mount: folds 2992 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> FAIL
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:47:06

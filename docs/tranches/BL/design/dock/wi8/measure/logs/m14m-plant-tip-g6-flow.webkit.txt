@@ -1,5 +1,18 @@
-== tip-g6-flow [webkit] page demo 2026-12-22 05:30:13 (load { 5.46 8.60 8.89 })
--- webkit 05:30:14 (load { 5.46 8.60 8.89 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g6-flow [webkit] page demo 2026-12-23 17:02:44 (load { 10.89 11.58 13.14 })
+-- webkit 17:02:44 (load { 10.89 11.58 13.14 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-hover-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":965,"firstChange":211,"lastChange":8996,"screencast":null,"consoleErrors":0}
+{"cell":"390-fine-light","rows":"p4-hover-390.wi8.webkit.390-fine-light.rows.json","strips":[],"frames":964,"firstChange":217,"lastChange":8980,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p4-hover-key.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":324,"firstChange":73,"lastChange":3010,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+pass p3-hover-fine.wi8.webkit.1440-fine-light.rows.json: rows 865, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-390.wi8.webkit.390-fine-light.rows.json: rows 866, largest box change 0.00 px (-), folded rows 0
+pass p4-hover-key.wi8.webkit.1440-fine-light.rows.json: rows 238, largest box change 0.00 px (-), folded rows 0
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-hover-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  965  interval median 10 p90 12 max 15 ms  load 10.82,11.92  counts
+p4-hover-390.wi8.webkit.390-fine-light.rows.json                 webkit   rows  964  interval median 10 p90 12 max 17 ms  load 11.2,10.55  counts
+p4-hover-key.wi8.webkit.1440-fine-light.rows.json                webkit   rows  324  interval median 10 p90 12 max 17 ms  load 10.18,9.69  counts
+clock10: 3 cells, 0 void
+== done 2026-12-23 17:03:22

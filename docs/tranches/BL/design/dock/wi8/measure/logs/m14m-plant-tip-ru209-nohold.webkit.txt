@@ -1,5 +1,36 @@
-== tip-ru209-nohold [webkit] page demo 2026-12-22 05:47:26 (load { 3.27 3.85 5.41 })
--- webkit 05:47:26 (load { 3.27 3.85 5.41 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ru209-nohold [webkit] page demo 2026-12-23 20:23:45 (load { 6.15 7.98 11.14 })
+-- webkit 20:23:46 (load { 6.15 7.98 11.14 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-swap-color-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":141,"firstChange":64,"lastChange":1039,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-swap-return-15.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":91,"firstChange":60,"lastChange":408,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":334,"firstChange":209,"lastChange":2976,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":458,"firstChange":213,"lastChange":4262,"screencast":null,"consoleErrors":0}
+vpane w-vpane fold: the pane's cross start moves 0 px in the fold's first frame (bound 0.5); across the frames it shows it spans 0 px -> pass
+vpane w-vpane fold: over the 9 frames the pane paints at 0.1 or more, its cross start is at most 0 px off its rest (at +43 ms, opacity 1; bound 0.5; largest row gap 13 ms) -> pass
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f20-f47 273ms | L 74px first 1% max 9.1% last 0.06px; R 74px first 1% max 9.1% last 0.06px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f99-f125 265ms | L 25px first 2.4% max 9.9% last 0.05px; R 25px first 2.4% max 9.9% last 0.04px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f167-f193 264ms | L 25px first 1.6% max 10% last 0.05px; R 25px first 1.6% max 9.9% last 0.04px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f235-f261 266ms | L 74px first 1.6% max 9.4% last 0.17px; R 74px first 1.6% max 9.4% last 0.17px | op60 0.17 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f322-f348 266ms | L 23px first 2.4% max 9.6% last 0.05px; R 23px first 2.3% max 9.6% last 0.04px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 5.81/5.81 | f390-f416 266ms | L 23px first 2.4% max 10.7% last 0.03px; R 23px first 2.3% max 10.7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.020 px off the plate's step | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 6.13/5.96 | f20-f46 265ms | L 72px first 2% max 9.5% last 0.14px; R 72px first 1.9% max 9.5% last 0.14px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 6.13/5.96 | f100-f126 265ms | L 24px first 2% max 8.3% last 0.05px; R 24px first 2% max 8.3% last 0.04px | op60 0.15 | out 0px | first row: full stays, 0.000 px off the plate's step | pass
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 6.13/5.96 | f189-f215 265ms | L 24px first 2% max 10% last 0.05px; R 24px first 2% max 10% last 0.04px | op60 0 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: first row 92 ms after remove (bound 34 ms)
+p3-seatset-fine | wi8 | webkit | 1440-fine-light | load 6.13/5.96 | f265-f291 269ms | L 24px first 2.3% max 8.4% last 0.03px; R 24px first 2.3% max 8.4% last 0.03px | op60 0.14 | out 0px | first row: full stays, 0.000 px off the plate's step | FAIL: first row 87 ms after route (bound 34 ms)
+p3-swap-color-fine | wi8 | webkit | 1440-fine-light | load 6.15/6.13 | f5-f30 260ms | L 14px first 5.2% max 8.9% last 0.05px; R 14px first 5.3% max 8.9% last 0.04px | op60 0.16 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-color-fine | wi8 | webkit | 1440-fine-light | load 6.15/6.13 | f73-f99 266ms | L 14px first 2.8% max 8.7% last 0.02px; R 14px first 2.8% max 8.7% last 0.01px | op60 0.24 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-swap-return-15 | wi8 | webkit | 1440-fine-light | load 6.13/6.13 | f5-f37 326ms | T 5.9px first 2% max 8.7% last 0.03px; B 5.9px first 2% max 8.7% last 0.03px | op60 0.16 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [857 glyph readings] | carriage held 0.00 GREEN over 6 windows
+p3-seatset-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [927 glyph readings] | carriage held 0.00 GREEN over 4 windows
+p3-swap-color-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 2 windows
+p3-swap-return-15.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [0 glyph readings] | carriage held 0.00 GREEN over 1 windows
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  458  interval median 10 p90 12 max 15 ms  load 5.81,5.81  counts
+p3-seatset-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  334  interval median 10 p90 12 max 14 ms  load 6.13,5.96  counts
+p3-swap-color-fine.wi8.webkit.1440-fine-light.rows.json          webkit   rows  141  interval median 10 p90 12 max 19 ms  load 6.15,6.13  counts
+p3-swap-return-15.wi8.webkit.1440-fine-light.rows.json           webkit   rows   91  interval median 10 p90 12 max 17 ms  load 6.13,6.13  counts
+clock10: 4 cells, 0 void
+== done 2026-12-23 20:24:17

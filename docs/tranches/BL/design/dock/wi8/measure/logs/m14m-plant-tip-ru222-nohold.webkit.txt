@@ -1,5 +1,16 @@
-== tip-ru222-nohold [webkit] page wpage 2026-12-22 05:51:37 (load { 4.41 4.20 5.15 })
--- webkit 05:51:37 (load { 4.41 4.20 5.15 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.04M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ru222-nohold [webkit] page wpage 2026-12-23 20:46:07 (load { 8.02 7.83 8.41 })
+-- webkit 20:46:07 (load { 8.02 7.83 8.41 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+pressglide st: the page's glide to page 12; page 5 read nearest the port's middle 60 ms in, page 6 under the pointer at the down, page 6 at the up; the pressed seat moved 0.26 px under the button (the first seat 0.36 px over 30 frames); current after the lift 6 -> held, chosen (gaps 10/13)
+   cause: the seat's box read at 2226 ms; under the pointer at the down {"t":2237,"seat":6,"seatLeft":181.14,"el":"a.dock-icon-button","pageLeft":133.14}, at the up {"t":2542,"seat":6,"seatLeft":181.4,"el":"a.dock-icon-button","pageLeft":181.4}
+   events: pointerdown/capture@2239 seat 6 a.dock-icon-button cur 12 | pointerdown/bubble@2240 seat 6 cur 12 | pointerup/capture@2544 seat 6 a.dock-icon-button cur 12 | pointerup/bubble@2545 seat 6 cur 12 | click/capture@2545 seat 6 a.dock-icon-button cur 12 | click/bubble@2552 seat 6 prevented cur 6
+pressglide st shadow: the page's glide to page 12; page 4 read nearest the port's middle 60 ms in, page 6 under the pointer at the down, page 6 at the up; the pressed seat moved 0.25 px under the button (the first seat 0.35 px over 30 frames); current after the lift 6 -> held, chosen (gaps 10/19)
+   cause: the seat's box read at 2205 ms; under the pointer at the down {"t":2220,"seat":6,"seatLeft":174.15,"el":"a.dock-icon-button","pageLeft":78.15}, at the up {"t":2526,"seat":6,"seatLeft":174.4,"el":"a.dock-icon-button","pageLeft":174.4}
+   events: pointerdown/capture@2222 seat 6 a.dock-icon-button cur 12 | pointerdown/bubble@2222 seat 6 cur 12 | pointerup/capture@2527 seat 6 a.dock-icon-button cur 12 | pointerup/bubble@2528 seat 6 cur 12 | click/capture@2528 seat 6 a.dock-icon-button cur 12 | click/bubble@2535 seat 6 prevented cur 6
+press st: page 2 at 106.50 down, 106.40 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+press st shadow: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 20:46:40

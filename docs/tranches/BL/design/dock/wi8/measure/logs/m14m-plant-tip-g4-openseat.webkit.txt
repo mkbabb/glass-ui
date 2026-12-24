@@ -1,5 +1,16 @@
-== tip-g4-openseat [webkit] page demo 2026-12-22 05:41:58 (load { 3.47 4.76 6.37 })
--- webkit 05:41:58 (load { 3.47 4.76 6.37 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g4-openseat [webkit] page demo 2026-12-23 20:11:02 (load { 8.82 14.94 16.52 })
+-- webkit 20:11:02 (load { 8.82 14.94 16.52 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-seat-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":335,"firstChange":223,"lastChange":2891,"screencast":null,"consoleErrors":0}
+o427 w-seat: largest width change 0.00 px (none) over 5 choices -> pass
+o427 w-trigr: largest width change 0.00 px (none) over 7 choices; marks past their seat 0 of 3 -> pass
+o427 w-ha: largest width change 0.00 px (none) over 5 choices; marks past their seat 0 of 1 -> pass
+o427 w-ha&chev=ha: largest width change 28.60 px (w-ha-rooms after rooms) over 5 choices; marks past their seat 0 of 1 -> FAIL
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-seat-fine | webkit | 1440-fine-light | curve 0 | held 0 | whole {"row":334,"fits":true,"whole":5,"of":5,"partial":[],"absent":0,"ext":319,"over":0,"room":1424,"offset":0,"focused":false} | openSeat 0 | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-seat-fine.wi8.webkit.1440-fine-light.rows.json                webkit   rows  335  interval median 10 p90 12 max 17 ms  load 8.51,8.31  counts
+clock10: 1 cells, 0 void
+== done 2026-12-23 20:11:46

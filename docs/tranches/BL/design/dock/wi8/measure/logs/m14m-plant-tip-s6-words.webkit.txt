@@ -1,5 +1,13 @@
-== tip-s6-words [webkit] page demo 2026-12-22 05:28:57 (load { 7.38 9.70 9.27 })
--- webkit 05:28:57 (load { 7.38 9.70 9.27 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s6-words [webkit] page demo 2026-12-23 17:00:00 (load { 10.53 12.32 13.69 })
+-- webkit 17:00:00 (load { 10.53 12.32 13.69 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":191,"firstChange":368,"lastChange":1448,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p6-words-fine.wi8.webkit.1440-fine-light | ink overlap 0.00 GREEN [1131 glyph readings] | carriage held 0.33 GREEN over 2 windows
+p6-words-fine | webkit | 1440-fine-light | curve 0 | held 93.32 | whole {"row":190,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: a unit moves 93.32 px in the window's first row (seat#1 row 114)
+-- the WebKit row clock (RU-196: printed, judged by class)
+p6-words-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  191  interval median 10 p90 12 max 18 ms  load 10.53,10.41  counts
+clock10: 1 cells, 0 void
+== done 2026-12-23 17:00:10

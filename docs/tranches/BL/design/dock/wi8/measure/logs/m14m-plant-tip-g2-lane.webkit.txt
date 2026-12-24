@@ -1,5 +1,41 @@
-== tip-g2-lane [webkit] page demo 2026-12-22 05:28:06 (load { 13.01 10.90 9.64 })
--- webkit 05:28:07 (load { 12.61 10.85 9.63 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.01M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-g2-lane [webkit] page demo 2026-12-23 16:57:43 (load { 11.67 13.66 14.36 })
+-- webkit 16:57:43 (load { 11.67 13.66 14.36 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":192,"firstChange":233,"lastChange":1541,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":460,"firstChange":219,"lastChange":4290,"screencast":null,"consoleErrors":0}
+m14m-plant-tip-g2-lane w-persist light webkit: 28 frames, t 1.0000 0.9503 0.8378 0.7014 0.5645 0.4395 0.3323 0.2443 0.1747 0.1213 0.0815 0.0526 ...
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json: 6 travels, GREEN
+  travel 1 frame 2 (row 22): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 1 frame 3 (row 23): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 1 frame 4 (row 24): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 2 frame 2 (row 102): layers: inner none
+  travel 2 frame 3 (row 103): layers: inner none
+  travel 2 frame 4 (row 104): layers: inner none
+  travel 3 frame 2 (row 170): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 171): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 4 (row 172): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 4 frame 2 (row 238): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 3 (row 239): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 4 (row 240): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 5 frame 2 (row 326): layers: inner none
+  travel 5 frame 3 (row 327): layers: inner none
+  travel 5 frame 4 (row 328): layers: inner none
+  travel 6 frame 2 (row 394): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 395): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 4 (row 396): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 23): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 3 (row 24): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 4 (row 25): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 2 (row 114): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 115): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 116): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+lane10: 2 files, 0 RED
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  460  interval median 10 p90 12 max 13 ms  load 11.01,10.6  counts
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  192  interval median 10 p90 12 max 17 ms  load 11.62,11.62  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 16:58:06

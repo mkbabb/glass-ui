@@ -1,5 +1,15 @@
-== tip-s4-toggle08 [webkit] page demo 2026-12-22 05:39:27 (load { 5.22 5.58 6.92 })
--- webkit 05:39:27 (load { 5.22 5.58 6.92 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.02M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s4-toggle08 [webkit] page demo 2026-12-23 18:57:03 (load { 4.09 5.45 6.74 })
+-- webkit 18:57:03 (load { 4.09 5.45 6.74 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+w-segpair light folded folded seat 44 grid null segs [44,44] strip rgba(0, 0, 0, 0) none none ind oklab(0 0 0 / 0.72) 0px 0px 0px 1px inse none mark 1.253 hover undefined segOk true flat false
+w-segpair light open open seat 44 grid [44,44] segs [44,44] strip rgba(0, 0, 0, 0) none none ind oklab(0 0 0 / 0.72) 0px 0px 0px 1px inse none mark 1.253 hover 1.153 segOk true flat false
+w-segpair dark folded folded seat 44 grid null segs [44,44] strip rgba(0, 0, 0, 0) none none ind oklab(1 0 0 / 0.76) 0px 0px 0px 1px inse none mark 1.157 hover undefined segOk true flat false
+w-segpair dark open open seat 44 grid [44,44] segs [44,44] strip rgba(0, 0, 0, 0) none none ind oklab(1 0 0 / 0.76) 0px 0px 0px 1px inse none mark 1.157 hover 1.157 segOk true flat false
+active seat light [{"label":"Grid","shadow":"oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset","layers":1,"filter":"none"},{"label":"Draw","shadow":"oklab(0 0 0 / 0.72) 0px 0px 0px 1px inset","layers":1,"filter":"none"}]
+active seat dark [{"label":"Grid","shadow":"oklab(1 0 0 / 0.76) 0px 0px 0px 1px inset","layers":1,"filter":"none"},{"label":"Draw","shadow":"oklab(1 0 0 / 0.76) 0px 0px 0px 1px inset","layers":1,"filter":"none"}]
+catch-light light {"hovered":{"label":"Home","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0 0 0 / 0.065)"},"pressed":{"label":"People","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(0 0 0 / 0.065)"}} toggle {"opacity":"1","chain":1,"box":[40,40]}
+catch-light dark {"hovered":{"label":"Home","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(1 0 0 / 0.05)"},"pressed":{"label":"People","content":"none","bgImage":"none","opacity":"1","display":"block","hostBg":"oklab(1 0 0 / 0.05)"}} toggle {"opacity":"1","chain":1,"box":[40,40]}
+summary {"fail":["w-segpair light folded","w-segpair light open","w-segpair dark folded","w-segpair dark open"]}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 18:57:28

@@ -1,5 +1,21 @@
-== tip-ru190-snap [webkit] page demo 2026-12-22 05:46:10 (load { 3.42 4.00 5.61 })
--- webkit 05:46:11 (load { 3.42 4.00 5.61 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.03M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-ru190-snap [webkit] page demo 2026-12-23 20:21:12 (load { 9.18 9.09 12.08 })
+-- webkit 20:21:12 (load { 9.18 9.09 12.08 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-wide-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":164,"firstChange":75,"lastChange":1270,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":179,"firstChange":237,"lastChange":1401,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) enter plate.l: travel -167.0 px | law 7: largest 16.7 ms move 23.19 px (13.9 % of travel, bound 40 %) at 277 ms, leg 215 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.010 against the median of the three before 0.450, 0 step(s) against the travel after reaching the rest -> pass
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) enter plate.r: no travel (0.00 px)
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) outside plate.l: travel 167.0 px | law 7: largest 16.7 ms move 23.19 px (13.9 % of travel, bound 40 %) at 1082 ms, leg 213 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.050 against the median of the three before 0.470, 0 step(s) against the travel after reaching the rest -> pass
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) outside plate.r: no travel (0.00 px)
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) tap plate.l: travel -142.0 px | law 7: largest 16.7 ms move 19.70 px (13.9 % of travel, bound 40 %) at 114 ms, leg 216 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.230 against the median of the three before 0.490, 0 step(s) against the travel after reaching the rest -> pass
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) tap plate.r: travel 142.0 px | law 7: largest 16.7 ms move 19.70 px (13.9 % of travel, bound 40 %) at 114 ms, leg 216 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.240 against the median of the three before 0.480, 0 step(s) against the travel after reaching the rest -> pass
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) outside plate.l: travel 142.0 px | law 7: largest 16.7 ms move 19.69 px (13.9 % of travel, bound 40 %) at 930 ms, leg 216 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.230 against the median of the three before 0.500, 0 step(s) against the travel after reaching the rest -> pass
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) outside plate.r: travel -142.0 px | law 7: largest 16.7 ms move 19.70 px (13.9 % of travel, bound 40 %) at 930 ms, leg 216 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.240 against the median of the three before 0.500, 0 step(s) against the travel after reaching the rest -> pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-edge-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  179  interval median 10 p90 12 max 19 ms  load 9.33,8.82  counts
+p3-fold-wide-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  164  interval median 10 p90 12 max 22 ms  load 9.33,9.33  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 20:21:24

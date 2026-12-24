@@ -1,5 +1,59 @@
-== tip-s12-regionslate [webkit] page demo 2026-12-22 06:00:53 (load { 3.56 3.56 4.30 })
--- webkit 06:00:53 (load { 3.56 3.56 4.30 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.04M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s12-regionslate [webkit] page demo 2026-12-23 23:15:22 (load { 15.44 17.26 14.46 })
+-- webkit 23:15:22 (load { 15.44 17.26 14.46 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":191,"firstChange":230,"lastChange":1538,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":461,"firstChange":218,"lastChange":4289,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":192,"firstChange":233,"lastChange":1542,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 23): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 3 (row 24): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 4 (row 25): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 2 (row 114): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 115): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 116): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json: 6 travels, GREEN
+  travel 1 frame 2 (row 22): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 1 frame 3 (row 23): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 1 frame 4 (row 24): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 2 frame 2 (row 101): layers: inner none
+  travel 2 frame 3 (row 102): layers: inner none
+  travel 2 frame 4 (row 103): layers: inner none
+  travel 3 frame 2 (row 169): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 170): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 4 (row 171): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 4 frame 2 (row 238): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 3 (row 239): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 4 (row 240): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 5 frame 2 (row 326): layers: inner none
+  travel 5 frame 3 (row 327): layers: inner none
+  travel 5 frame 4 (row 328): layers: inner none
+  travel 6 frame 2 (row 394): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 395): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 4 (row 396): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 23): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 3 (row 24): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 1 frame 4 (row 25): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 2 (row 114): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 115): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 116): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+lane10: 3 files, 0 RED
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 16.47/15.47 | f22-f48 268ms | L 76px first 2.7% max 8.6% last 0.16px; R 76px first 2.7% max 8.6% last 0.15px | op60 0.16 | out 0px | first row: summary leaving 0.00 px | pass
+p3-fold-outlet-fine | wi8 | webkit | 1440-fine-light | load 16.47/15.47 | f113-f139 265ms | L 76px first 1.9% max 8.3% last 0.19px; R 76px first 2% max 8.3% last 0.19px | op60 0.15 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f21-f47 265ms | L 74px first 1.6% max 9.6% last 0.17px; R 74px first 1.6% max 9.6% last 0.17px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f100-f126 267ms | L 25px first 2.8% max 9.1% last 0.05px; R 25px first 2.7% max 9.2% last 0.04px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f168-f194 266ms | L 25px first 2.8% max 10% last 0.03px; R 25px first 2.8% max 10% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f237-f264 274ms | L 74px first 1.9% max 9.6% last 0.02px; R 74px first 1.9% max 9.6% last 0.01px | op60 0.17 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f325-f351 265ms | L 23px first 2% max 10.2% last 0.05px; R 23px first 2% max 10.2% last 0.04px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | webkit | 1440-fine-light | load 16.6/16.47 | f393-f419 265ms | L 23px first 1.6% max 8.7% last 0.05px; R 23px first 1.7% max 8.7% last 0.04px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p9-persist-fine | wi8 | webkit | 1440-fine-light | load 15.44/16.6 | f22-f48 266ms | L 76px first 1.6% max 9.2% last 0.14px; R 76px first 1.6% max 9.2% last 0.14px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | pass
+p9-persist-fine | wi8 | webkit | 1440-fine-light | load 15.44/16.6 | f113-f139 265ms | L 76px first 1.9% max 10% last 0.17px; R 76px first 2% max 10% last 0.17px | op60 0.18 | out 0px | first row: full leaving 0.00 px | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-outlet-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  192  interval median 10 p90 12 max 18 ms  load 16.47,15.47  counts
+p3-region-fine.wi8.webkit.1440-fine-light.rows.json              webkit   rows  461  interval median 10 p90 12 max 13 ms  load 16.6,16.47  counts
+p9-persist-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  191  interval median 10 p90 12 max 15 ms  load 15.44,16.6  counts
+clock10: 3 cells, 0 void
+== done 2026-12-23 23:15:43

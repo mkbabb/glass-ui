@@ -1,5 +1,22 @@
-== g9-scope [webkit] page demo 2026-12-22 05:33:47 (load { 3.40 6.06 7.73 })
+== g9-scope [webkit] page demo 2026-12-23 17:20:28 (load { 7.23 7.63 9.53 })
 OK   g9-scope
-build rc=75
-NOT READ: the build of g9-scope did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797935627), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT g9-scope 1798064429
 tree clean: 715 src files equal ae083394b
+-- webkit 17:20:37 (load { 7.99 7.77 9.56 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":192,"firstChange":236,"lastChange":1542,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":194,"firstChange":236,"lastChange":1549,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+-- op9 chromium
+-- op9 webkit
+p3-fold-pill-fine webkit 1440-fine-light: sample interval 10.00 ms (192 rows) | op60 0.17 at summary f26, shortest fade 74.7 ms | op60 0.17 at full f119, shortest fade 76.4 ms | root --dock-expand-t: 192 rows, largest 60 Hz move 1.000 at 224 ms, travels 0.02-0.98 10.6, 8.6 ms -> root clause FAIL
+p9-tiers-fine webkit 1440-fine-light: sample interval 10.00 ms (194 rows) | op60 0.17 at summary f25, shortest fade 77.1 ms | op60 0.17 at full f119, shortest fade 74.8 ms | root --dock-expand-t: 194 rows, largest 60 Hz move 1.000 at 221 ms, travels 0.02-0.98 13.4, 10.6 ms -> root clause FAIL
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-fold-pill-fine.wi8.webkit.1440-fine-light.rows.json           webkit   rows  192  interval median 10 p90 12 max 19 ms  load 8.23,8.23  counts
+p9-tiers-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  194  interval median 10 p90 12 max 16 ms  load 8.23,8.13  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 17:20:51

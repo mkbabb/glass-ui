@@ -1,5 +1,14 @@
-== tip-dwell-half [webkit] page demo 2026-12-22 05:23:51 (load { 7.87 8.58 8.67 })
--- webkit 05:23:51 (load { 7.87 8.58 8.67 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.00M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-dwell-half [webkit] page demo 2026-12-23 16:44:47 (load { 7.84 9.99 14.37 })
+-- webkit 16:44:48 (load { 7.84 9.99 14.37 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"k":{"seat":"search","opened":true,"openAtLeave":true,"foldAfterLeaveMs":2405,"pass":true}}
+waits hover: folds 2410 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> pass
+waits focus: folds 0 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame undefined ms) -> FAIL
+waits expand: folds 6000 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> pass
+waits ctl-hover: folds 2408 ms after its cause ends (the ruling's window 2400 to 2400 + 120 + one frame 10 ms) -> pass
+waits press: folds 6004 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> pass
+waits ctl-press: folds 3003 ms after its cause ends (the ruling's window 3000 to 3000 + 120 + one frame 10 ms) -> pass
+waits mount: folds 5989 ms after its cause ends (the ruling's window 6000 to 6000 + 120 + one frame 10 ms) -> FAIL
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+== done 2026-12-23 16:45:55

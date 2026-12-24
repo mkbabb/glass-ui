@@ -1,5 +1,19 @@
-== tip-s12-halt [webkit] page demo 2026-12-22 06:00:03 (load { 3.60 3.57 4.35 })
--- webkit 06:00:03 (load { 3.60 3.57 4.35 })
-[guarded] REFUSED: kernel zone data.kalloc.1024 at 20.04M (panics near 20.8M; heavy and browser runs stop at 20M, every run at 18M): reboot the Mac
-webkit rc=75
-guard REFUSED
+== tip-s12-halt [webkit] page demo 2026-12-23 23:12:51 (load { 15.52 16.86 13.71 })
+-- webkit 23:12:52 (load { 15.16 16.77 13.70 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":307,"firstChange":70,"lastChange":2608,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p11-seat-long-key.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":325,"firstChange":96,"lastChange":2935,"screencast":null,"consoleErrors":0}
+webkit rc=0
+tree clean: 715 src files equal ae083394b
+-- judge
+-- judge12 chromium
+-- judge12 webkit
+p11-seat-long-key | wi8 | webkit | 390-coarse-light | load 16.83/17 | f6-f31 268ms | L 106px first 4.2% max 7.6% last 0.17px; R 106px first 4.2% max 7.6% last 0.17px | op60 0.24 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 6 unit-rows (seat#5 f27 meets its lane by 1.4 px)
+p3-seat-long-coarse | wi8 | webkit | 390-coarse-light | load 15.16/16.83 | f6-f33 276ms | L 106px first 1.8% max 6.4% last 0.03px; R 106px first 1.8% max 6.5% last 0.03px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: a seat that meets its lane is hidden in 6 unit-rows (seat#5 f29 meets its lane by 2.1 px)
+p11-seat-long-key | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":324,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":256,"room":374,"offset":256,"focused":true,"leftover":[51,51]} | touch true | pass
+p3-seat-long-coarse | webkit | 390-coarse-light | curve 0 | held 0 | whole {"row":306,"fits":false,"whole":5,"of":10,"partial":[],"absent":5,"ext":374,"over":256,"room":374,"offset":50,"focused":false,"leftover":[51,51]} | touch true | openSeat 0 | pass
+-- the WebKit row clock (RU-196: printed, judged by class)
+p11-seat-long-key.wi8.webkit.390-coarse-light.rows.json          webkit   rows  325  interval median 10 p90 12 max 33 ms  load 16.83,17  counts
+p3-seat-long-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  307  interval median 10 p90 12 max 19 ms  load 15.16,16.83  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 23:13:12

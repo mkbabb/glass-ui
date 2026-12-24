@@ -1,5 +1,26 @@
-== ru190-snap [webkit] page demo 2026-12-22 05:46:22 (load { 3.47 3.99 5.57 })
+== ru190-snap [webkit] page demo 2026-12-23 20:21:33 (load { 8.69 8.99 11.98 })
 OK   ru190-snap
-build rc=75
-NOT READ: the build of ru190-snap did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797936383), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT ru190-snap 1798075293
 tree clean: 715 src files equal ae083394b
+-- webkit 20:21:40 (load { 8.37 8.91 11.91 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"390-coarse-light","rows":"p3-fold-wide-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":164,"firstChange":76,"lastChange":1280,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p10-edge-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":184,"firstChange":236,"lastChange":1462,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) enter plate.l: travel -167.0 px | law 7: largest 16.7 ms move 23.19 px (13.9 % of travel, bound 40 %) at 277 ms, leg 213 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.250 against the median of the three before 0.050, 7 step(s) against the travel after reaching the rest (0.030, 0.030, 0.050, 0.050, 0.030, 0.050, 0.250) -> FAIL
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) enter plate.r: no travel (0.00 px)
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) outside plate.l: travel 167.0 px | law 7: largest 16.7 ms move 23.20 px (13.9 % of travel, bound 40 %) at 1102 ms, leg 217 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.250 against the median of the three before 0.040, 8 step(s) against the travel after reaching the rest (-0.020, -0.010, -0.030, -0.050, -0.050, -0.030, -0.040, -0.250) -> FAIL
+p10-edge-fine webkit 1440-fine-light (rows 10.0 ms) outside plate.r: no travel (0.00 px)
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) tap plate.l: travel -142.0 px | law 7: largest 16.7 ms move 19.70 px (13.9 % of travel, bound 40 %) at 112 ms, leg 217 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.270 against the median of the three before 0.030, 5 step(s) against the travel after reaching the rest (0.040, 0.030, 0.030, 0.040, 0.270) -> FAIL
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) tap plate.r: travel 142.0 px | law 7: largest 16.7 ms move 19.70 px (13.9 % of travel, bound 40 %) at 112 ms, leg 217 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.260 against the median of the three before 0.030, 5 step(s) against the travel after reaching the rest (-0.020, -0.030, -0.030, -0.060, -0.260) -> FAIL
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) outside plate.l: travel 142.0 px | law 7: largest 16.7 ms move 19.72 px (13.9 % of travel, bound 40 %) at 932 ms, leg 215 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step -0.250 against the median of the three before 0.030, 6 step(s) against the travel after reaching the rest (-0.020, -0.050, -0.030, -0.030, -0.030, -0.250) -> FAIL
+p3-fold-wide-coarse webkit 390-coarse-light (rows 10.0 ms) outside plate.r: travel -142.0 px | law 7: largest 16.7 ms move 19.73 px (13.9 % of travel, bound 40 %) at 932 ms, leg 215 ms (bound 167), lands 0.00 px -> pass | hard cell 4: last step 0.250 against the median of the three before 0.030, 6 step(s) against the travel after reaching the rest (0.010, 0.040, 0.040, 0.030, 0.030, 0.250) -> FAIL
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-edge-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  184  interval median 10 p90 12 max 18 ms  load 8.98,8.98  counts
+p3-fold-wide-coarse.wi8.webkit.390-coarse-light.rows.json        webkit   rows  164  interval median 10 p90 12 max 26 ms  load 8.37,8.98  counts
+clock10: 2 cells, 0 void
+== done 2026-12-23 20:21:53

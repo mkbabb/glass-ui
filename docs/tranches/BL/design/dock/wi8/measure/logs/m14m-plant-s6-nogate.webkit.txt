@@ -1,5 +1,17 @@
-== s6-nogate [webkit] page demo 2026-12-22 05:31:16 (load { 4.72 7.88 8.60 })
+== s6-nogate [webkit] page demo 2026-12-23 17:05:51 (load { 12.41 11.20 12.61 })
 OK   s6-nogate
-build rc=75
-NOT READ: the build of s6-nogate did not finish (rc 75; its stamp reads 'BUILT ru190-segpress 1797934835', built from 1797935476), so no cell reads it (RU-401)
+build rc=0
+the build's stamp: BUILT s6-nogate 1798063552
 tree clean: 715 src files equal ae083394b
+-- webkit 17:05:59 (load { 13.18 11.38 12.67 })
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+{"cell":"1440-fine-light","rows":"p9-press-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":592,"firstChange":212,"lastChange":6038,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 715 src files equal ae083394b
+-- judge
+FAIL p9-press-fine.wi8.webkit.1440-fine-light.rows.json: presses read,search,library,marks,settings,home; rows 444 to the lift; largest box change 217.00 px (dock row 565 (press-home)); folded rows 6 (first 294 ms after its press); per press read 0.01, search 0.01, library 0.01, marks 0.00, settings 0.01, home 217.00
+-- the WebKit row clock (RU-196: printed, judged by class)
+p9-press-fine.wi8.webkit.1440-fine-light.rows.json               webkit   rows  592  interval median 10 p90 12 max 15 ms  load 12.52,12.08  counts
+clock10: 1 cells, 0 void
+== done 2026-12-23 17:06:14
