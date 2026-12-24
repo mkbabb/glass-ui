@@ -246,5 +246,25 @@
        (_shared/field/control.css). A class the site passes still wins. */
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
+
+        /* THE HEIGHT GIVES WAY TO THE WORDS. The trigger is as tall as its rung, or as a
+           height the site sets by class or by rule, and never shorter than the value it
+           holds, so text a reader has enlarged makes it taller. The block padding opens
+           only past a 30px line: at the shipped sizes the value is shorter than the
+           smallest rung, and the rung alone sets the height. */
+        block-size: var(--control-h-md);
+        min-block-size: fit-content;
+        padding-block: clamp(0px, 1lh - 30px, 0.25rem);
+    }
+    /* On touch the padding also makes one line the touch target's height, so the floor
+       above holds the target and still follows the words. */
+    @media (pointer: coarse) {
+        [data-slot="select-trigger"][data-control-target] {
+            min-block-size: fit-content;
+            padding-block: max(
+                clamp(0px, 1lh - 30px, 0.25rem),
+                (var(--touch-target, 2.75rem) - 1lh - 2px) / 2
+            );
+        }
     }
 }
