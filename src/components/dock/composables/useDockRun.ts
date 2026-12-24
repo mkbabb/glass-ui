@@ -500,8 +500,10 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     /**
      * THE SEAT THE RUN RESTS ON, read for the hold once its travel has been still for a
      * beat, with its snap position. Where several seats share that position it is the
-     * first of them at the run's start and the last at its far end, the seat that end
-     * keeps whole. An engine can keep the offset in whole pixels, so the run rests on a
+     * current seat, if that is one of them and the reader has not moved the run: a
+     * narrower port can centre it where a wider one could not. Otherwise it is the first
+     * of them at the run's start and the last at its far end, the seat that end keeps
+     * whole. An engine can keep the offset in whole pixels, so the run rests on a
      * seat whose snap position lies within a pixel of it. A scroll that leaves the run
      * there (the hold's own write, an engine that kept the seat) changes nothing. One that
      * moves the run while the seat stays is travel, and the seat is read again once the run
@@ -526,12 +528,13 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         const pos = scrollPos(run);
         const max = scrollMax(run);
-        const seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
-        const at = seat ? centreFor(run, seat) : NaN;
-        if (seat && Math.abs(at - pos) < 1) {
-            resting = seat;
-            restAt = at;
-        }
+        const rests = (seat: HTMLElement | null): seat is HTMLElement =>
+            seat !== null && Math.abs(centreFor(run, seat) - pos) < 1;
+        let seat = homeSeatOf(run);
+        if (!rests(seat)) seat = max >= 1 && Math.abs(pos) > max - 1 ? lastSeatOf(run) : nearestSeat(run);
+        if (!rests(seat)) return;
+        resting = seat;
+        restAt = centreFor(run, seat);
     }
 
     function readRestSoon(): void {
@@ -598,6 +601,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return null;
     }
 
+    /** The current seat, unless the reader moved the run away from it. */
+    const homeSeatOf = (run: HTMLElement): HTMLElement | null => (strayed ? null : currentSeatOf(run));
+
     /** The current seat last brought to the centre, and the run's posture at its last read. */
     let current: HTMLElement | null = null;
     let open = false;
@@ -629,6 +635,9 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         const seat = currentSeatOf(run);
         current = seat;
         strayed = false;
+        // The run sets out for its new current seat, whose rest is read anew even where no
+        // travel follows: the seat can share the snap position the run is already at.
+        if (seat || opening) restSoon();
         if (!isPort(run)) return;
         let target = seat;
         if (!target && opening) {
@@ -662,7 +671,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
     function hold(): boolean {
         const run = runEl.value;
         if (!run || !open || owned() || !isPort(run)) return false;
-        const seat = restingSeat() ?? (strayed ? null : currentSeatOf(run));
+        const seat = restingSeat() ?? homeSeatOf(run);
         if (!seat) return false;
         const to = centreFor(run, seat);
         if (seat === resting) restAt = to;
@@ -712,7 +721,6 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         }
         holdSnap(run, false);
         centreCurrent(shown, true);
-        restSoon();
     }
 
     /** A hand on the run takes it over: a running glide stops where it is, with the snap

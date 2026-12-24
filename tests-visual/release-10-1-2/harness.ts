@@ -210,13 +210,15 @@ const scenes: Record<string, Component> = {
 
     // An always-open dock whose run scrolls: `?n=` seats in a viewport-wide fixed host.
     // `?current=N` marks seat N `aria-current`. `window.__tick()` changes seat 1's text;
-    // `window.__grow(i)` widens seat i, seat 2 by default, or narrows it again.
+    // `window.__grow(i)` widens seat i, seat 2 by default, or narrows it again;
+    // `window.__current(i)` moves `aria-current` to seat i.
     scroll: defineComponent(() => {
         const n = Number(params.get("n") ?? 20);
-        const current = params.get("current");
+        const current = ref(params.get("current"));
         const label = ref("T");
         const wide = ref(new Set<number>());
         w.__tick = () => (label.value += "x");
+        w.__current = (seat: number) => (current.value = String(seat));
         w.__grow = (seat = 2) => {
             const next = new Set(wide.value);
             if (!next.delete(seat)) next.add(seat);
@@ -233,7 +235,7 @@ const scenes: Record<string, Component> = {
                             {
                                 "aria-label": `Seat ${i}`,
                                 "data-witness": `seat-${i}`,
-                                "aria-current": current === String(i) ? "page" : undefined,
+                                "aria-current": current.value === String(i) ? "page" : undefined,
                                 style: wide.value.has(i) ? "min-inline-size:80px" : undefined,
                             },
                             () => (i === 1 ? label.value : String.fromCharCode(65 + (i % 26))),

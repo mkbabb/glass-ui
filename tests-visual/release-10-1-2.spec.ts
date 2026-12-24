@@ -797,3 +797,62 @@ test("O-101 · a resize keeps a run resting where a wheel in a glide's tail left
     expect(after.centred, "after a seat resized").toBe(before.centred);
     expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
 });
+
+// A phone turns upright under a run whose current seat shares the run's start or its end with
+// the seats before or after it: too near that end to be centred at 844, it can be at 390, and
+// comes to the centre. RED on a hold that kept the first seat of the shared start, or the last
+// of the shared end; GREEN on 11.4.0. The same where the mark moved from seat 3 to seat 5,
+// which moves nothing at 844, so no travel says the rest changed: RED on a hold that read the
+// rest only after travel, GREEN on 11.4.0.
+/** The run's offset, its end, and how far the seat's centre is from the port's. */
+const offCentre = (page: Page, i: number) =>
+    run(page).evaluate((el, i) => {
+        const port = el.getBoundingClientRect();
+        const r = el.querySelector(`[data-witness="seat-${i}"]`)!.getBoundingClientRect();
+        return {
+            offset: el.scrollLeft,
+            max: el.scrollWidth - el.clientWidth,
+            off: (r.left + r.right) / 2 - (port.left + port.width / 2),
+            whole: r.left >= port.left - 0.5 && r.right <= port.right + 0.5,
+        };
+    }, i);
+
+for (const [where, opens, current] of [
+    ["the run's start", 5, 5],
+    ["the run's end", 34, 34],
+    ["the run's start, once the mark moves to it", 3, 5],
+] as const) {
+    test(`O-101 · a rotation centres a current seat that shares ${where} (844 to 390)`, async ({ page }) => {
+        await scrollScene(page, 844, 40, `&current=${opens}`);
+        if (opens !== current) {
+            await page.evaluate((i) => (window as unknown as { __current: (i: number) => void }).__current(i), current);
+            await page.waitForTimeout(600);
+        }
+        const before = await offCentre(page, current);
+        expect(before.offset, `the run rests at ${where}`).toBe(current === 34 ? before.max : 0);
+        expect(Math.abs(before.off), "the seat cannot be centred there").toBeGreaterThan(5);
+        await page.setViewportSize(viewport(390));
+        await page.waitForTimeout(600);
+        const after = await offCentre(page, current);
+        expect(Math.abs(after.off), "the current seat's distance from the centre").toBeLessThanOrEqual(1);
+    });
+}
+
+// The reader's key takes the run from its middle to its start, where the current seat shares
+// the start too. The run rests where the reader left it, and a rotation keeps it there, with
+// the focused seat in view. RED on a hold that takes the current seat of a shared start
+// whoever moved the run; GREEN on 11.4.0.
+test("O-101 · a rotation keeps a run a key took to its start, with its current seat there too (844 to 390)", async ({ page }) => {
+    await scrollScene(page, 844, 40, "&current=5");
+    await page.locator('[data-witness="seat-20"]').focus();
+    await page.waitForTimeout(900);
+    expect((await offCentre(page, 20)).offset, "the focus took the run off its start").toBeGreaterThan(0);
+    await page.keyboard.press("Home");
+    await page.waitForTimeout(1200);
+    expect((await offCentre(page, 0)).offset, "the key took the run to its start").toBe(0);
+    await page.setViewportSize(viewport(390));
+    await page.waitForTimeout(600);
+    const after = await offCentre(page, 0);
+    expect(after.offset, "after the rotation").toBe(0);
+    expect(after.whole, "the focused seat is in view").toBe(true);
+});
