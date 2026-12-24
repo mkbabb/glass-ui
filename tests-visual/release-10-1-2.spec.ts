@@ -529,10 +529,14 @@ for (const [from, to] of [
 // scrolled run where it is. Scene `scroll`: an always-open dock whose run scrolls, scrolled
 // to an interior rest, then one seat's text changes (a MutationObserver capture) and one
 // seat widens (a ResizeObserver capture). The text change leaves the offset; the resize
-// moves it only by the engine's own re-snap, never to the leading edge. RED on the
-// round-1 cure in WebKit (312 -> 24 at 390, 312 -> 0 at 1440); GREEN on 10.1.1.
+// moves it only forward, never to the leading edge. RED on the round-1 cure in WebKit
+// (312 -> 24 at 390, 312 -> 0 at 1440); GREEN on 10.1.1. At 393 the port is 377 px wide,
+// so each seat's snap position falls on a half pixel, which WebKit's whole-pixel offset
+// cannot meet exactly. RED on 11.4.0 in WebKit 2287, which re-snapped the run by place,
+// a seat back (317 -> 309 at 390, 316 -> 308 at 393); GREEN once the run holds its seat.
 for (const [width, n] of [
     [390, 20],
+    [393, 20],
     [1440, 60],
 ] as const) {
     test(`O-101 · a capture keeps a scrolled run's scroll position (${width})`, async ({ page }) => {
@@ -558,5 +562,165 @@ for (const [width, n] of [
         await frames2();
         await page.waitForTimeout(200);
         expect(await offset(), "after a seat resized").toBeGreaterThanOrEqual(at);
+    });
+}
+
+// The same resize under a run that rests on its current seat, and under one that rests at
+// its end. The current seat stays centred, and the end stays the end. RED on 11.4.0 in
+// WebKit 2287, which re-snaps by place and not by seat: the current seat's run came to
+// rest a seat back (seat 10 -> 9 at 390), and the end's run off its end (1456 -> 1464 at
+// 1440); GREEN in Chromium and WebKit 2370. Then the last seat widens under the run at its
+// end, where the last seats share the end's snap position: the run stays at the new end,
+// its last seat whole. RED on 11.4.0 in Chromium and WebKit, which kept the first seat
+// of that group and left the run short of the end (586 -> 605 against 626 at 390). Each
+// frame after the resize shows the run where it rests: a hold that waited for the
+// engine's scroll would come a frame late, and that frame would show the engine's re-snap.
+async function scrollScene(page: Page, width: number, n: number, query = ""): Promise<void> {
+    await page.setViewportSize(viewport(width));
+    await page.goto(`/tests-visual/release-10-1-2/harness.html?scene=scroll&n=${n}${query}`);
+    await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
+    await page.locator('[data-witness="seat-0"]').waitFor();
+    await page.waitForTimeout(900);
+}
+
+/** The run's offset, its end, and the seat nearest its centre. */
+const restOf = (page: Page) =>
+    run(page).evaluate((el) => {
+        const port = el.getBoundingClientRect();
+        const centre = port.left + port.width / 2;
+        const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
+        const gaps = seats.map((s) => {
+            const r = s.getBoundingClientRect();
+            return r.width > 0 ? Math.abs((r.left + r.right) / 2 - centre) : Infinity;
+        });
+        return { offset: el.scrollLeft, max: el.scrollWidth - el.clientWidth, centred: gaps.indexOf(Math.min(...gaps)) };
+    });
+
+/** Widen (or narrow again) or hide a seat of the scene, then read the run's offset in each
+ *  of the next `count` frames, after the frame's paint. */
+const framesAfter = (page: Page, act: { grow: number } | { hide: number }, count = 12) =>
+    page.evaluate(
+        ({ act, count }) =>
+            new Promise<number[]>((resolve) => {
+                const el = document.querySelector<HTMLElement>(".dock-run")!;
+                if ("grow" in act) (window as unknown as { __grow: (i: number) => void }).__grow(act.grow);
+                else document.querySelector<HTMLElement>(`[data-witness="seat-${act.hide}"]`)!.style.display = "none";
+                const out: number[] = [];
+                const tick = () =>
+                    requestAnimationFrame(() =>
+                        setTimeout(() => {
+                            out.push(el.scrollLeft);
+                            if (out.length < count) tick();
+                            else resolve(out);
+                        }, 0),
+                    );
+                tick();
+            }),
+        { act, count },
+    );
+
+const awayFrom = (frames: number[], offset: number) => frames.filter((f) => Math.abs(f - offset) > 0.5);
+
+for (const [width, n, current] of [
+    [390, 20, 10],
+    [1440, 60, 21],
+] as const) {
+    for (const [rest, grow] of [
+        ["its current seat", 2],
+        ["its end", 2],
+        ["its end as its last seat widens", n - 1],
+    ] as const) {
+        test(`O-101 · a resize keeps a run resting on ${rest} (${width})`, async ({ page }) => {
+            await scrollScene(page, width, n, rest === "its current seat" ? `&current=${current}` : "");
+            if (rest !== "its current seat") {
+                await run(page).evaluate((el) => el.scrollTo({ left: el.scrollWidth, behavior: "instant" }));
+                await page.waitForTimeout(400);
+            }
+            const before = await restOf(page);
+            if (rest === "its current seat") expect(before.centred, "the run rests on its current seat").toBe(current);
+            else expect(before.offset, "the run rests at its end").toBe(before.max);
+            const frames = await framesAfter(page, { grow });
+            await page.waitForTimeout(200);
+            const after = await restOf(page);
+            if (rest === "its current seat") expect(after.centred, "after a seat resized").toBe(current);
+            else expect(after.offset, "after a seat resized").toBe(after.max);
+            expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+        });
+    }
+}
+
+// Two resizes a beat apart under an interior rest with no current seat: seat 2 widens,
+// which lifts seat 3 off the run's start, and three frames later narrows again, which
+// puts it back. The hold's own scroll after the first leaves the run on the seat it rests
+// on, so the second is held too. A hold that read its own scroll as travel forgot the
+// seat, and WebKit 2287 then moved the run a seat on, by place.
+test("O-101 · a run keeps its seat through two resizes a beat apart (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const before = await restOf(page);
+    await framesAfter(page, { grow: 2 }, 3);
+    const frames = await framesAfter(page, { grow: 2 });
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.centred, "after the second resize").toBe(before.centred);
+    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+});
+
+// The page hides the seat the run rests on. The run can no longer rest there and keeps its
+// offset, as each engine does, rather than reading the hidden seat's empty box (which put
+// the run at its start). GREEN on 11.4.0.
+test("O-101 · a run keeps its offset when the seat it rests on is hidden (390)", async ({ page }) => {
+    await scrollScene(page, 390, 20);
+    await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+    await page.waitForTimeout(400);
+    const before = await restOf(page);
+    expect(before.offset, "the run rests inside its range").toBeGreaterThan(0);
+    const frames = await framesAfter(page, { hide: before.centred });
+    await page.waitForTimeout(200);
+    const after = await restOf(page);
+    expect(after.offset, "after the seat was hidden").toBe(before.offset);
+    expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
+});
+
+// The run comes to rest by its own glide, then seat 2 widens: one arrow key on from the
+// seat it rests on, two, or a press on the seat the port cuts. An engine that keeps the
+// offset in whole pixels fires no scroll in the glide's last frames, so the rest is read
+// where the glide lands. RED on 11.4.0 in WebKit 2287, and on a hold that read the rest
+// only a beat after a scroll: the run moved a seat back in one frame (365 -> 357 after one
+// key, 413 -> 405 after two, 173 -> 165 after the press).
+for (const how of ["one key", "two keys", "a press"] as const) {
+    test(`O-101 · a resize keeps a run resting where ${how} glided it (390)`, async ({ page }) => {
+        await scrollScene(page, 390, 20);
+        let to: number;
+        if (how === "a press") {
+            const cut = await run(page).evaluate((el) => {
+                const port = el.getBoundingClientRect();
+                const seats = [...el.querySelectorAll('[data-witness^="seat-"]')];
+                const i = seats.findIndex((s) => s.getBoundingClientRect().right > port.right + 1);
+                return { i, x: port.right - 6, y: (port.top + port.bottom) / 2 };
+            });
+            to = cut.i;
+            await page.mouse.click(cut.x, cut.y);
+        } else {
+            await run(page).evaluate((el) => el.scrollTo({ left: 300, behavior: "instant" }));
+            await page.waitForTimeout(500);
+            const from = (await restOf(page)).centred;
+            await page.locator(`[data-witness="seat-${from}"]`).focus();
+            await page.waitForTimeout(600);
+            await page.keyboard.press("ArrowRight");
+            if (how === "two keys") {
+                await page.waitForTimeout(80);
+                await page.keyboard.press("ArrowRight");
+            }
+            to = from + (how === "two keys" ? 2 : 1);
+        }
+        await page.waitForTimeout(1500);
+        expect((await restOf(page)).centred, `${how} glided the run to seat ${to}`).toBe(to);
+        const frames = await framesAfter(page, { grow: 2 });
+        await page.waitForTimeout(200);
+        const after = await restOf(page);
+        expect(after.centred, "after a seat resized").toBe(to);
+        expect(awayFrom(frames, after.offset), "frames that showed the run elsewhere").toEqual([]);
     });
 }
