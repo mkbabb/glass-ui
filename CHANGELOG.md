@@ -1,6 +1,6 @@
 # Changelog
 
-## 11.4.1 — 2026-12-23
+## 11.4.1 — 2026-12-24
 
 A patch on 11.4.0. Nothing is removed or renamed.
 
