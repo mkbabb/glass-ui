@@ -85,19 +85,14 @@
        the Progress fill carries `z-index: 1` over a z-indexless mark, so a
        passed checkpoint under an opaque fill was already occluded, while the
        liquid variant ghosted the same dot through its glass. One encoding, one
-       declared crossfade, on the coordinated-travel pair. */
+       declared crossfade, on the effect clock: 200 ms beside the fill's 210 ms travel,
+       and 150 ms under Reduce Motion, where the fill's length tweens as long. */
     .glass-value-mark[data-consumed] {
         opacity: 0;
     }
 
     .glass-value-mark {
-        transition: opacity var(--spring-dock-duration) var(--spring-dock);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        .glass-value-mark {
-            transition: none;
-        }
+        transition: opacity var(--duration-fast) var(--ease-standard);
     }
 
     /* The dot — centred on the zero-thickness line, direction-agnostic. */

@@ -30,7 +30,7 @@ const props = defineProps<
     } & WithClassAsProps
 >();
 
-const { deck, orientation, pattern } = useCarousel();
+const { deck, orientation, pattern, moving } = useCarousel();
 
 const state = computed(() => deck.stateFor(props.index));
 const active = computed(() => state.value === "active");
@@ -59,7 +59,7 @@ provideSlideContext({
     >
         <!-- The content node — the travel scale lives HERE, never on the snap area. -->
         <div class="carousel-item-content">
-            <slot :index="index" :active="active" />
+            <slot :index="index" :active="active" :moving="moving" />
         </div>
     </div>
 </template>

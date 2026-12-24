@@ -45,18 +45,14 @@
            `z-index: 1` fixed header paints over the strip whatever material it wears. */
         isolation: isolate;
         --bouncy-track-trim: 0.1875rem;
-        /* The pill reads the role-bearing `--radius-tab` (= `--radius-pill`, 1rem): on
-           a strip up to 32px tall it clamps to half-height, a true stadium end-cap; a
-           taller strip takes 16px corners. The TRACK corner is CONCENTRIC with the pill (Apple's
-           `.containerConcentric`): the pill radius + the trim inset, so a stadium pill
-           sits inside a near-stadium track. No breakpoint radius bump — a stadium does
-           not change radius across viewports (clean break, the 640px radius lines gone).
-           Under a coarse pointer a tab grows to `--control-floor` (44px); the radius
-           follows it to half that height, so the tab, the indicator and the track stay
-           capsules at the touch floor. On a fine pointer the floor is 0 and the radius is
-           `--radius-tab` as before. */
-        --bouncy-slider-radius: max(var(--radius-tab), calc(var(--control-floor) / 2));
+        /* A tab and the indicator read `--radius-tab`, the control corner, at every
+           pointer: under a coarse pointer a tab grows to `--control-floor` (44px) and
+           keeps the desktop tab's corner. The TRACK corner is CONCENTRIC with the tab
+           (Apple's `.containerConcentric`): the tab's corner plus the trim inset. */
+        --bouncy-slider-radius: var(--radius-tab);
         --bouncy-track-radius: calc(var(--bouncy-slider-radius) + var(--bouncy-track-trim));
+        /* The strip's padding, which the port's feather reads (below). */
+        --_strip-pad: var(--bouncy-track-trim);
         position: relative;
         display: inline-grid;
         grid-auto-flow: column;
@@ -118,13 +114,118 @@
         display: none;
     }
 
+    /* THE PORT. The indicator and the tabs sit in one inner box, laid out as the strip
+       laid them before it: a row of equal columns, a column on the vertical axis, a
+       spaced row for the underline. The strip keeps its own box and paint, sizes to the
+       port as it sized to the tabs, and scrolls; the port is not positioned, so the
+       indicator's containing block and each tab's offset parent are still the strip,
+       and no tab moves. */
+    .segmented-tabs__port {
+        display: grid;
+        grid-auto-flow: column;
+        grid-auto-columns: 1fr;
+    }
+
+    .segmented-tabs--vertical > .segmented-tabs__port {
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    /* THE EDGE OF A PANNING STRIP feathers each end that hides tabs, over
+       `--fade-scroll-width`, and only that end: `data-fade-start` and `data-fade-end`
+       come from `useStripOverflow`'s ends, so they change only when an end does, and the
+       ramp widens or narrows over the control clock. `--fade-scroll-width: 0` gives
+       the hard edge.
+
+       The feather is a mask on the port, never on the strip: a mask fades all of its
+       own box, so on the strip it faded the track's fill, rim and recess at the ends.
+       The port scrolls inside the strip, so its mask is one window the width of the
+       strip's scrollport (`--_strip-window`, the strip's reading) and the scroll moves it
+       by the strip's own timeline, keeping it over the scrollport. The port reaches
+       over the strip's trim on the block axis, so the mask clips where the scroller
+       already clips. The masked port is its own backdrop root, so the indicator's frost
+       samples none of the track while the feather is drawn.
+
+       The reading sets the port's attributes. `data-feather` holds from the first
+       overflowing reading until the ramps have closed after the strip stops
+       overflowing (the reader waits for the port's transitions of a custom property,
+       so the ramps are named here alone), so the feather narrows at that flip as at any other and a strip
+       that fits has no mask at rest; between, the strip no longer scrolls and the
+       window rests over the whole port. `data-rtl` is the direction the strip scrolls,
+       read from its computed `direction`, so a `dir` attribute and a CSS `direction`
+       draw alike. The port is not positioned, so `left` places nothing, but its
+       computed value follows the direction through `inset-inline-start`: when the
+       strip turns while it stands still, the transition on it runs, and SegmentedTabs
+       reads the direction again.
+
+       Where scroll-driven animation is missing (Safari before 26) the edge is hard, as
+       before 11.4.0. */
+    @supports (animation-timeline: scroll()) {
+        @keyframes segmented-port-window {
+            from {
+                mask-position: calc(0% - var(--_strip-pad)) 0;
+            }
+            to {
+                mask-position: calc(100% + var(--_strip-pad)) 0;
+            }
+        }
+
+        .segmented-tabs:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
+            margin-block: calc(-1 * var(--_strip-pad));
+            padding-block: var(--_strip-pad);
+            mask-image: linear-gradient(
+                to right,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            );
+            mask-size: var(--_strip-window) 100%;
+            mask-repeat: no-repeat;
+            mask-position: calc(0% - var(--_strip-pad)) 0;
+            left: 0;
+            inset-inline-start: 1px;
+            transition:
+                --fade-start var(--duration-control) var(--ease-standard),
+                --fade-end var(--duration-control) var(--ease-standard),
+                left 1ms;
+        }
+
+        .segmented-tabs[data-overflow]:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather] {
+            animation-name: segmented-port-window;
+            animation-timing-function: linear;
+            animation-fill-mode: both;
+            animation-timeline: scroll(nearest inline);
+        }
+
+        /* Where the strip scrolls from the right, its scroll runs from the port's right
+           end, so the window runs the other way and the start's ramp is on the right. */
+        .segmented-tabs:not(.segmented-tabs--vertical) > .segmented-tabs__port[data-feather][data-rtl] {
+            mask-image: linear-gradient(
+                to left,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            );
+            animation-direction: reverse;
+        }
+
+        .segmented-tabs__port[data-fade-start] {
+            --fade-start: var(--fade-scroll-width);
+        }
+
+        .segmented-tabs__port[data-fade-end] {
+            --fade-end: var(--fade-scroll-width);
+        }
+    }
+
     /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
        radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
-       concentric track follow it. Under a coarse pointer the bar keeps round ends: the
-       radius takes half the touch floor, as the stadium arm above does, so a 44 px tab
-       is a capsule and the strip round it (44 px and its trim, 50 px) is one too. */
+       concentric track follow it, under a coarse pointer too. */
     .segmented-tabs[data-shape="bar"]:not(.segmented-tabs--vertical) {
-        --bouncy-slider-radius: max(var(--radius-bar), calc(var(--control-floor) / 2));
+        --bouncy-slider-radius: var(--radius-bar);
     }
 
     /* ── The vertical orientation axis (the block stack) ── */
@@ -134,13 +235,9 @@
         grid-auto-flow: unset;
         grid-auto-columns: unset;
         align-items: stretch;
-        /* (Law 2 — capsule-vs-card). A COLUMN-STACK track cannot
-           wear the horizontal arm's `--radius-tab`: a multi-row box needs the bounded
-           strip corner. The vertical arm
-           re-binds the family radius var onto the BOUNDED `--radius-strip` (≈12px); the
-           shipped concentric track calc (`--bouncy-track-radius`, above) re-resolves the
-           track corner off it for free. The horizontal `.segmented-tabs` is byte-untouched
-           (its single-row pill stays a legal stadium — the pill-in-pill exemption). */
+        /* The vertical arm reads `--radius-strip`, the control corner bounded at 12 px;
+           the concentric track calc (`--bouncy-track-radius`, above) re-resolves the
+           track corner off it. */
         --bouncy-slider-radius: var(--radius-strip);
         /* Law 1 — the concentric relay. The vertical track is the concentric CONTAINER:
            it publishes its resolved outer radius as `--radius-ctx` + its trim inset as
@@ -164,9 +261,9 @@
 
     @media (min-width: 640px) {
         .segmented-tabs {
-            /* Only the trim (pad) axis bumps at the wider breakpoint; the
-               radius is the viewport-invariant stadium (--radius-tab), so the corner
-               track-radius re-resolves concentric off the bigger trim by construction. */
+            /* Only the trim (pad) axis bumps at the wider breakpoint; the tab's
+               corner is viewport-invariant (--radius-tab), so the track's corner
+               re-resolves concentric off the bigger trim by construction. */
             --bouncy-track-trim: 0.25rem;
         }
     }
@@ -187,6 +284,16 @@
        `.segmented-indicator` (0,1,0) wherever it sits, but it TIES the vertical arm
        directly above; coming after, it wins on order, which leaves that arm carrying
        only its genuine deltas instead of having to restate these. */
+    /* SEATED (glass/glass-capsule.css): the selected tab stands by a 1 px edge in the
+       perimeter ink, 3:1 against the plate, with no rim, recess or backdrop of its own.
+       The fill stays, as the mark under the label. In a dock the mark is the dock's
+       current seat, with the dock's own edge (dock/styles/dock.css). */
+    [data-seats] .segmented-tabs:not(.segmented-tabs--underline) .segmented-indicator {
+        backdrop-filter: none;
+        box-shadow: inset 0 0 0 1px
+            color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    }
+
     .segmented-tabs--underline .segmented-indicator {
         background: none;
         border-radius: 0;
@@ -321,8 +428,8 @@
         display: flex;
         grid-auto-flow: unset;
         grid-auto-columns: unset;
-        gap: 0.25rem;
         padding: 0;
+        --_strip-pad: 0px;
         background: none;
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
@@ -339,6 +446,11 @@
            read. Not a fallback for a dead primary — the ground and the mark are both
            always painted, and the ground never stands in for the mark. */
         border-block-end: 1px solid var(--border);
+    }
+
+    .segmented-tabs--underline > .segmented-tabs__port {
+        display: flex;
+        gap: 0.25rem;
     }
 
     /* Vertical underline = the leading-edge ink rail (the math-paper `border-l` read).

@@ -1,7 +1,7 @@
 // UseDragVelocity: the ONE honest velocity bridge.
 //
-// A drag that answers its own speed in CSS (the slider's loupe backs off during a fast
-// throw by `--flex-vel`; a site's own smear can read `--atom-drag-v`) needs a LIVE drag
+// A drag that answers its own speed in CSS (a site's own smear can read `--atom-drag-v`,
+// and anything that backs off during a fast throw `--flex-vel`) needs a LIVE drag
 // velocity as a CSS var. The renderer-side `usePointerVelocityField` is the WRONG
 // shape: it is a no-own-rAF PUSH-API physics model that returns JS refs
 // (`PointerVec2`) and emits NO CSS var, built for the WebGPU/Canvas viz family that
@@ -41,8 +41,8 @@ export interface UseDragVelocityParams {
      */
     host: () => HTMLElement | null;
     /**
-     * A SECOND element that receives the same two writes. A teleported organ (the
-     * slider's loupe) is out of the host's inheritance chain, so it cannot read the
+     * A SECOND element that receives the same two writes. A teleported organ (a layer
+     * moved to the body) is out of the host's inheritance chain, so it cannot read the
      * vars off an ancestor — and minting a second velocity pole for it would break the
      * one-owner law. One writer, two hosts.
      */
@@ -84,8 +84,9 @@ function prefersReducedMotion(): boolean {
 /**
  * The drag-window-gated velocity bridge — writes `--atom-drag-v` (0..1, bounded by a
  * saturating `tanh`) on the host while a pointer drag is live, and tears the rAF DOWN
- * on release (the no-idle-cost contract). The slider's loupe reads `--flex-vel`; any
- * pull-to-smear atom reads `--atom-drag-v`.
+ * on release (the no-idle-cost contract). Nothing in the library calls it since the
+ * Slider dropped its lens; a site's pull-to-smear reads `--atom-drag-v`, and anything that
+ * backs off during a fast throw reads `--flex-vel`.
  *
  * @example
  * ```ts
@@ -123,8 +124,8 @@ export function useDragVelocity(
     //   `--flex-vel` is the library's ONE REGISTERED velocity term (property-regs §18,
     //   `writeVelocityWeight`'s var). It is the same tanh, taken at the ratified
     //   V0 = 900 px/s pole through a τ = 100 ms one-pole, and it is NOT clamped — a
-    //   consumer that reads it wants the whole [0,1) range (the loupe's magnification
-    //   backs off across all of it). Two terms, never two engines.
+    //   consumer that reads it wants the whole [0,1) range, backing off across all of
+    //   it. Two terms, never two engines.
     const FLEX_V0 = 900;
     const FLEX_TAU_MS = 100;
     let flexSmoothed = 0;

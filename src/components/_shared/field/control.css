@@ -83,17 +83,15 @@
         --control-surface-bg: var(--input-on-glass);
 
         /* ── THE CLOCK ──
-           Liquid weight on every channel the field can change. `--spring-press`
-           is the house press curve (a `linear()` spring, not a bezier), on its own
-           clock `--spring-press-duration`. The invalid rung re-points BOTH below.
-           [2026-11-28 · 11.1.2] ~~"settling in `--duration-control` (0.12s)"~~ — a
-           curve replayed on another clock is a different curve; the press curve's
-           clock is the time its spring takes to come within 0.1 % (0.28s).
+           Liquid weight on every channel the field can change. Each channel is an
+           effect drawn on the page's thread (its fill, edge, shadow, ring and frost),
+           so it rides the effect clock, `--duration-fast` on `--ease-standard`: 200 ms,
+           five frames at 30 fps. The invalid rung re-points BOTH below.
            This register had NO transition, NO `:hover` and NO media query at all:
            the values were dropped when the pill register was re-homed and the
            de-animation shipped as a refactor. */
-        --field-control-duration: var(--spring-press-duration);
-        --field-control-ease: var(--spring-press);
+        --field-control-duration: var(--duration-fast);
+        --field-control-ease: var(--ease-standard);
 
         display: block;
         inline-size: 100%;
@@ -146,17 +144,15 @@
     }
 
     /* ── GEOMETRY, per kind ──
-       Two geometries, four shells, and the radius rungs are #23 W-RADIUS-ROLE's
-       to name: a single-line field keeps the stadium (`--radius-pill`, clamped by
-       the engine to half its own block-size), a multi-line box does not (a box is
-       not a stadium — `--radius-field`). This lane's spec drafted "10px
-       everywhere"; the landed 7-role spine — which §9 routes this exact question
-       to — ruled otherwise and deleted the third fork (a dialog-ancestry override
-       with a nine-line apologia) on the way. The spine wins; nothing here
-       re-litigates it. */
+       A single-line field and a multi-line box both read the control role, by the one
+       name, so a theme set on a subtree reaches both fields of a form. (`--radius-field`
+       is resolved at the root, so a subtree's `--radius-control` would not reach it.)
+       A field is bounded at the pill corner: a site that sets the control corner to the
+       stadium gets round-ended buttons and keeps its fields at 16 px, as 11.3 drew them,
+       rather than a capsule Textarea. */
     .field-control[data-kind="input"] {
         block-size: var(--field-control-height);
-        border-radius: var(--radius-pill);
+        border-radius: min(var(--radius-control), var(--radius-pill));
     }
 
     .field-control[data-kind="textarea"] {
@@ -187,10 +183,23 @@
             var(--field-rows, 2) * 1lh + 2 * (0.75rem * var(--ui-scale)) + 2px
         );
         max-block-size: var(--textarea-content-max);
-        border-radius: var(--radius-field);
+        border-radius: min(var(--radius-control), var(--radius-pill));
         padding-block: calc(0.75rem * var(--ui-scale));
         line-height: var(--type-leading-body);
         overflow: auto;
+    }
+
+    /* SEATED (glass/glass-capsule.css): a field in a plate is one edge and no fill, rim,
+       well or backdrop. The edge is its own perimeter ink, at the rung the seat carries,
+       3:1 against the plate. The state rules below (invalid, read-only, disabled) come
+       later and keep their inks. A field shown with neither a placeholder nor an icon
+       relies on this edge to be seen. */
+    :is([data-seats], .glass-dock) .field-control {
+        --control-surface-bg: transparent;
+        --glass-rim-top: 0 0 #0000;
+        --glass-rim-bottom: 0 0 #0000;
+        --control-edge-inner: 0 0 #0000;
+        backdrop-filter: none;
     }
 
     .field-control[data-size="sm"] {

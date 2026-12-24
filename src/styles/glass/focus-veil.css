@@ -172,4 +172,21 @@
             display: none;
         }
     }
+    /* The site's switch (glass/a11y-fallback.css) removes the veil as the brackets above
+       do, and keeps the mount law: no veil draws a backdrop filter under it, a modal's
+       included. One that is up when the switch flips fades on its out clock first and
+       then leaves the page; one mounted under the switch is never drawn. When the switch
+       clears, an engaged veil comes back from 0 on its in clock (`@starting-style`
+       above). A modal Dialog's veil follows its scrim's spring by an inline opacity and
+       `transition: none` while the scrim moves; the opacity and the clock here are
+       important, as the Sheet's halo's are, so a flip made while a modal opens or closes
+       fades the veil from where it stands. */
+    :where(:root[data-glass="opaque"]) .glass-focus-veil,
+    :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
+        opacity: 0 !important;
+        display: none;
+        transition:
+            opacity var(--duration-fast) var(--ease-standard),
+            display var(--duration-fast) allow-discrete !important;
+    }
 }

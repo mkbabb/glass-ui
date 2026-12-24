@@ -98,6 +98,14 @@
         }
     }
 
+    /* At level 0 the plate is solid, so it samples no backdrop: under reduced transparency
+       and the site's opaque switch, once the level has eased there. */
+    @container style(--glass-level: 0) {
+        .glass-dock .dock-plate {
+            backdrop-filter: none;
+        }
+    }
+
     .glass-dock[data-backdrop-mode="static"] {
         --glass-level: 0;
         --glass-backdrop-luma: 0;

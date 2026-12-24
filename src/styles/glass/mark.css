@@ -113,12 +113,6 @@
             scale var(--spring-press-duration) var(--spring-press);
     }
 
-    @media (prefers-reduced-motion: reduce) {
-        :where(.badge-atom, .feedback-mark) {
-            transition: none;
-        }
-    }
-
     /* (6) LAW: a floor a pad can eat is not a floor (A-22). The badge is the one
        member with a text box, so it is the one member that can eat its own
        floor. The rung states its legs as REQUESTS (the size class sets

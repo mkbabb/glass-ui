@@ -129,8 +129,8 @@ let last: { frame: number; step: number; glide: Animation | null } = {
 onMounted(listenForTheReader);
 
 /** Glide the ring from `by` (a fraction of the sweep) behind its value to its value. An
- *  engine that cannot read the stylesheet's curve (`linear()` came in Safari 17.2) glides
- *  on `ease-out`; one that refuses the glide draws the change in its frame. The glide
+ *  engine that cannot read the stylesheet's curve glides on `ease-out`; one that refuses
+ *  the glide draws the change in its frame. The glide
  *  fills backwards: an engine can draw the change's first frame at a time before the
  *  glide's start (WebKit does), and that frame then draws where the ring stood. */
 function glide(by: number): Animation | null {

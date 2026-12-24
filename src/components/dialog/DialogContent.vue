@@ -130,12 +130,16 @@ const dock = useDockParticipation({
     close: () => dialogRoot.onOpenChange(false),
 });
 
-// THE ORIGIN. With one, the plate grows out of its opener's rect and returns to it: the
-// frame lerps the plate's centre and size between that rect and its own resting box on the
-// mount position. Both rects are read at each edge, the opener's at the open and again at
-// the close (it keeps the open's rect if it has left the page), the plate's own once it is
-// laid out. Without one, the plate blooms in place. The rule and the frame are the ones
-// every surface with an origin reads (`_shared/overlay/origin.ts`).
+// THE ORIGIN. With one, the plate grows out of its opener's rect: the frame lerps the
+// plate's centre and size between that rect and its own resting box on the mount position.
+// The opener's rect is read at the open, the plate's own once it is laid out. Without one,
+// the plate blooms in place. The rule and the frame are the ones every surface with an
+// origin reads (`_shared/overlay/origin.ts`). The way out does not retrace it: the plate
+// fades where it stands (`frameAt` below).
+//
+// THE RESTING BOX is read for every plate, origin or not: the focus veil under a modal
+// plate centres and sizes its frost on it, so the one blur covers the whole plate wherever
+// it is seated (the command palette hangs from a fixed top).
 type Box = OriginBox;
 const origin = inject(DIALOG_ORIGIN, () => null);
 const from = shallowRef<Box | null>(null);
@@ -143,12 +147,14 @@ const rest = shallowRef<Box | null>(null);
 
 const readOrigin = (): Box | null => readOriginBox(origin());
 
-/** The plate's own box, without the frame this component writes on `transform`. */
+/** The plate's own box, without the frame and the squish this component writes. */
 function restRect(el: HTMLElement): Box | null {
-    const written = el.style.transform;
+    const { transform, scale } = el.style;
     el.style.transform = "none";
+    el.style.scale = "1";
     const rect = el.getBoundingClientRect();
-    el.style.transform = written;
+    el.style.transform = transform;
+    el.style.scale = scale;
     return rect.width >= 1 && rect.height >= 1 ? rect : null;
 }
 
@@ -168,44 +174,72 @@ const resolveContentEl = (): HTMLElement | null =>
         '[data-slot="dialog-content"]',
     ) as HTMLElement | null) ?? null;
 
-// Each edge is read in the flush the open changes in, before anything renders and before
-// the mount spring sees the open: the opener while the page under the plate is as it was,
-// the plate (on a close or a reopen) where its last frame stands.
+// The open is read in the flush it changes in, before anything renders and before the
+// mount spring sees it: the opener while the page under the plate is as it was, and on a
+// reopen the plate's resting box (it is still laid out). A close reads nothing: the plate
+// leaves where it is.
 watch(
     () => dialogRoot.open.value,
-    (open, was) => {
-        if (!open && was === undefined) return;
+    (open) => {
+        if (!open) return;
         const el = resolveContentEl();
-        const opener = readOrigin();
-        if (open || opener) from.value = opener;
-        rest.value = from.value && el ? restRect(el) : null;
+        from.value = readOrigin();
+        rest.value = el ? restRect(el) : null;
     },
     { flush: "pre", immediate: true },
 );
 
 // ONE mount spring per entrance. MOTION-CANON gives the MODAL a single row: the plate
-// presents in place. Grown from an origin it is the fired deploy, the panel row, whose one
-// rebound lands the grow; a plate that fills the room (half the viewport or more each way)
-// grows on `bloom`, the room-sized growth, which lands dead, since a rebound that size reads
-// as a wobble. The row is read at each open, from the rect the frame grows the plate from
-// (an opener that had left the page by the open gives none; one that leaves later keeps the
-// open's rect) and the box it grows into, never chosen by a consumer.
+// presents in place. Grown from an origin it rides `bloom`, at every size: an entrance
+// lands at its rest and never passes it, so the plate never grows past its own box. The
+// row is read at each open, from the rect the frame grows the plate from (an opener that
+// had left the page by the open gives none; one that leaves later keeps the open's rect),
+// never chosen by a consumer.
 // Grown from an origin, the entrance waits at the opener until the plate has a box to grow
 // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
 // meanwhile (the mount's lead), so the page shows that the press took.
 const teleportTarget = useTeleportTarget();
-const fillsRoom = (box: Box): boolean =>
-    box.width * 2 >= window.innerWidth && box.height * 2 >= window.innerHeight;
 const springMount = useSpringMount({
     open: dialogRoot.open,
-    preset: () =>
-        !from.value ? "present" : rest.value && fillsRoom(rest.value) ? "bloom" : "panel",
+    preset: () => (from.value ? "bloom" : "present"),
     hold: () => from.value !== null && rest.value === null,
     // The plate, or before it renders the layer it is drawn in: a Dialog opened by its `open`
     // with no trigger reads the clock there from its first open.
     within: () => resolveContentEl() ?? teleportTarget(),
 });
 const reducedMotion = useReducedMotion();
+
+// THE WAY OUT FADES WHERE IT STANDS. The frame (the plate's place and size) follows the
+// spring's position on a fresh entrance. A close holds it where it stands, and only the
+// opacity follows the exit, so the plate neither shrinks nor returns to its opener. A
+// reopen during the exit turns from that held frame and brings it home as the spring brings
+// the position home, in step and without the rebound, so a plate that never left its rest
+// does not pulse. A fresh open (the plate gone) grows from the opener again.
+const frameMode = shallowRef<"grow" | "held" | "turn">("grow");
+const heldFrame = shallowRef(0);
+const turnFrom = shallowRef(1);
+const frameAt = (p: number): number =>
+    frameMode.value === "grow"
+        ? p
+        : frameMode.value === "held"
+          ? heldFrame.value
+          : turnFrom.value > 0
+            ? heldFrame.value * Math.min(1, Math.max(0, p / turnFrom.value))
+            : 0;
+watch(
+    () => dialogRoot.open.value,
+    (open) => {
+        const p = springMount.position.value;
+        if (open && (!springMount.present.value || p >= 1)) {
+            frameMode.value = "grow";
+            return;
+        }
+        heldFrame.value = frameAt(p);
+        turnFrom.value = p;
+        frameMode.value = open ? "turn" : "held";
+    },
+    { flush: "sync" },
+);
 
 // In place, the plate squishes into its size on `scale:`. The centring rides `translate:`
 // (authored in styles.css so it survives motion="off"), each on its OWN longhand: a
@@ -224,6 +258,7 @@ const reducedMotion = useReducedMotion();
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
     const p = springMount.position.value; // 0 = mounted, 1 = dismissed
+    const frame = frameAt(p);
     // Under reduced motion the position is a fade's clock: the plate keeps its size and
     // its place, origin or not.
     if (reducedMotion.value)
@@ -233,7 +268,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
         if (!rest.value)
             return { transform: "none", scale: "1", opacity: "0", transition: PLATE_FADE };
         return {
-            transform: originFrame(from.value, rest.value, p),
+            transform: originFrame(from.value, rest.value, frame),
             transformOrigin: "50% 50%",
             scale: "1",
             opacity: String(1 - p),
@@ -242,7 +277,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     }
     return {
         transform: "none",
-        scale: String(1 - 0.05 * p),
+        scale: String(1 - 0.05 * frame),
         opacity: String(1 - p),
         transition: PLATE_FADE,
     };
@@ -298,43 +333,48 @@ const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.valu
 watch(
     [() => dialogRoot.open.value, contentAnchorEl],
     ([open]) => {
-        if (!open || !from.value || rest.value) return;
+        if (!open || rest.value) return;
         const el = resolveContentEl();
         if (el) rest.value = restRect(el);
     },
     { flush: "post" },
 );
-// Content that arrives after the open (an async body) grows the plate. It stays centred,
-// so its resting box keeps its centre and takes the new size from the observer's entry.
-// A plate first laid out at under a pixel (a host's body not yet rendered) is measured
-// here once it has a size, which lets its held entrance go. A box under a pixel is no box:
-// a plate whose body goes (a loading state swapped in) holds again at its opener.
+// The resting box follows the plate's size, read again where the plate is seated: content
+// that arrives after the open (an async body) grows the plate, and the palette's list
+// shrinks under the reader's typing below its fixed top. A plate first laid out at under a
+// pixel (a host's body not yet rendered) is measured here once it has a size, which lets
+// its held entrance go. A box under a pixel is no box: a plate whose body goes (a loading
+// state swapped in) holds again at its opener.
 const contentEl = computed(() => (contentAnchorEl.value ? resolveContentEl() : null));
 useResizeObserver(
     contentEl,
     (_rect, entry) => {
-        const box = rest.value;
         const size = entry.borderBoxSize?.[0];
         if (!size) return;
         if (size.inlineSize < 1 || size.blockSize < 1) {
-            if (box) rest.value = null;
+            rest.value = null;
             return;
         }
-        if (!box) {
-            const el = contentEl.value;
-            if (dialogRoot.open.value && from.value && el) rest.value = restRect(el);
-            return;
-        }
-        const cx = box.x + box.width / 2;
-        const cy = box.y + box.height / 2;
-        rest.value = {
-            x: cx - size.inlineSize / 2,
-            y: cy - size.blockSize / 2,
-            width: size.inlineSize,
-            height: size.blockSize,
-        };
+        const el = contentEl.value;
+        if (dialogRoot.open.value && el) rest.value = restRect(el);
     },
     { box: "border-box", rafBatch: false },
+);
+
+// A plate seated from a fixed top (the palette) moves when the viewport changes height,
+// and keeps its size, so the observer above does not see it: its box is read again then.
+watch(
+    () => dialogRoot.open.value,
+    (open, _was, onCleanup) => {
+        if (!open || typeof window === "undefined") return;
+        const reread = () => {
+            const el = contentEl.value;
+            if (el) rest.value = restRect(el);
+        };
+        window.addEventListener("resize", reread);
+        onCleanup(() => window.removeEventListener("resize", reread));
+    },
+    { immediate: true },
 );
 
 // THE REBUFF. `locked` refuses Esc and outside-press, and the refusal is PERCEPTIBLE:
@@ -410,18 +450,23 @@ const exitPress = useExitPress(
 // `@utility glass-plate`), so there is no second plate recipe and no double-named token.
 // `surface="opaque"` still reaches `--glass-level: 0` — the same machinery, zeroed.
 //
-// The room corner rides the relay, as the sheet's does: the floating rung paints
-// `var(--radius-ctx)`, which outranks the 24 px the stylesheet states at `:where()`
-// weight, so the plate published nothing and painted the card's 16. Publishing the
-// corner and the pad also lets a nested surface derive a corner concentric with it.
+// The surface corner rides the relay, as the sheet's does: the floating rung paints
+// `var(--radius-ctx)`, which outranks the corner the stylesheet states at `:where()`
+// weight. Publishing the corner and the pad also lets a nested surface derive a corner
+// concentric with it, down to the relay's floor.
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-3xl)",
+    "--radius-ctx": "var(--radius-surface)",
     "--radius-inset": "var(--space-family)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
+
+// What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
+const motionCount = computed(() =>
+    live.value ? (dialogRoot.modal.value ? 3 : 1) : undefined,
+);
 
 // Geometry is authored ONCE, in `dialog/styles.css`, off named space rungs — there is
 // no inline structural string left to disagree with it. What stays here is identity:
@@ -438,12 +483,13 @@ const contentClass = computed(() =>
 
 <template>
     <RekaDialogPortal :force-mount="contentForceMount">
-        <!-- `veil` is passed HERE and nowhere else: the centred plate sits inside the
-             focus veil's own fixed core, which is the only geometry that mask is true
-             for. `sheet/SheetContent.vue` composes the same scrim and passes none. -->
+        <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
+             veil's frost is centred and sized on the plate, wherever it is seated.
+             `sheet/SheetContent.vue` composes the same scrim and passes none. -->
         <ModalOverlay
             v-bind="dock.portalAttrs.value"
             veil
+            :veil-box="rest"
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
@@ -465,6 +511,8 @@ const contentClass = computed(() =>
             :data-surface="props.surface"
             :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
             data-slot="dialog-content"
+            :data-origin="from ? '' : undefined"
+            :data-motion-count="motionCount"
             @close-auto-focus="onCloseAutoFocus"
             :data-dismiss="props.dismiss"
             :data-rebuff="rebuffRung"
@@ -489,7 +537,7 @@ const contentClass = computed(() =>
                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
             <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
                 <svg
-                    class="w-4 h-4"
+                    class="size-(--ui-glyph)"
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="currentColor"

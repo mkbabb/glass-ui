@@ -46,10 +46,13 @@
        role axis) to tier (a prominence axis), and a `quiet` used as a presented
        card would then corner at control-10 against LAW B.
 
-       THE CLOCK: a material with no transition snaps between states. The house
-       idiom is the PAIR — `--spring-press` is a `linear()` EASING, so it needs
-       `--spring-press-duration` beside it; a bare `var(--spring-press)` in the
-       duration slot is invalid as written.
+       THE CLOCK: a material with no transition snaps between states. A rung's fill,
+       edge, frost and shadow are effects drawn on the page's thread, so they ride the
+       effect clock, `--duration-fast` on `--ease-standard`: 200 ms, which shows five
+       frames at 30 fps, and 150 ms under Reduce Motion, where a spring's clock is zero.
+       So a site that flips `data-glass="opaque"` at run time (glass/a11y-fallback.css)
+       sees each plate firm and its blur clear over that clock: a filter list
+       interpolates to `none` through its identity functions.
 
        Every rung is the SAME medium at a different THICKNESS. The plate paint comes
        from `@utility glass-plate` (glass/veil.css) — one recipe, composed at the
@@ -64,8 +67,10 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-wash);
         /* The rung border ink feeds the accent-composed
@@ -75,32 +80,24 @@
         box-shadow: var(--glass-material-rim), var(--glass-shadow-wash);
     }
 
-    /* SLIM under-shadow wiring (tokens.css §SLIM —
-       UNDER-SHADOW recipe rungs). Each tier composes its canonical
-       iOS Liquid Glass under-shadow (a 0.5px dark hairline along the
-       bottom edge reading as glass thickness) as a NON-INSET layer
-       PREPENDED to the existing `--glass-shadow-*` recipe — the under-
-       shadow lays the floor; the existing shadow stack lays the lift.
-         quiet   → `--glass-under-shadow-quiet`   (0 2px 8px -1px α0.04)
-         resting → `--glass-under-shadow-default` (0 4px 16px -2px α0.08)
-         floating→ `--glass-under-shadow-vivid`   (0 8px 32px -4px α0.12)
-       `.glass-wash` is the thinnest rung; `.glass-overlay` is modal-heavy
-       — neither composes an under-shadow rung (Y4/Y6/Y7 SLIM retention). */
+    /* ONE OUTER LAYER A SURFACE. Each tier draws its rim (inset legs) and its one
+       elevation layer, `--glass-shadow-<tier>`. The under-shadow rungs
+       (`--glass-under-shadow-*`) are no longer stacked under the lift: two outer
+       layers read as a halo. */
     .glass-quiet {
         position: relative;
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-quiet);
         --glass-border-rung: var(--glass-border-quiet);
         border: 1px solid var(--glass-border-accent);
-        box-shadow:
-            var(--glass-material-rim),
-            var(--glass-under-shadow-quiet),
-            var(--glass-shadow-quiet);
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-quiet);
     }
 
     .glass-resting {
@@ -108,23 +105,22 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-resting);
         --glass-border-rung: var(--glass-border-resting);
         border: 1px solid var(--glass-border-accent);
-        box-shadow:
-            var(--glass-material-rim),
-            var(--glass-under-shadow-default),
-            var(--glass-shadow-resting);
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-resting);
     }
 
     /* The floating tier carries the full-perimeter rim (the
        catch-light that "defines the silhouette", WWDC25 sess. 219). The rim now
        comes from the unified `--glass-material-rim` so it shares ONE source with the
        rest of the ladder; it rides INSIDE the box-shadow stack so it composes with the
-       under-shadow floor + the lift. */
+       lift. */
     .glass-floating {
         /* Engage the bright-backdrop bucket BY DEFAULT on the overlay band: a floating
            surface floats over WHATEVER the consumer painted (frequently a light/
@@ -137,16 +133,15 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-floating);
         --glass-border-rung: var(--glass-border-floating);
         border: 1px solid var(--glass-border-accent);
-        box-shadow:
-            var(--glass-material-rim),
-            var(--glass-under-shadow-vivid),
-            var(--glass-shadow-floating);
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
     }
 
     .glass-overlay {
@@ -157,8 +152,10 @@
         @apply glass-plate;
         border-radius: var(--radius-ctx);
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            border-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         backdrop-filter: var(--glass-blur-overlay);
         --glass-border-rung: var(--glass-border-overlay);

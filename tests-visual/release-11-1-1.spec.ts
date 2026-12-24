@@ -6,18 +6,21 @@
 //
 //   form   a Select seated in a GlassDock, closed by a pick of another item, a press
 //          outside, Escape, a press on its trigger and a press on the item already
-//          chosen, leaves in the form it opened in: on the phone the sheet keeps its full
-//          width, its side, its material (attribute, backdrop and fill) and its place on
-//          every frame of the exit, and moves only downward, no further in one frame than
-//          its own height; a DropdownMenu seated in the dock, closed by the same paths but
-//          the chosen item, keeps its material on every frame of its exit
-//   glass  on the phone a Select's sheet and a dock's DropdownMenu are glass (a backdrop
+//          chosen, leaves in the form it opened in, its material (attribute, backdrop and
+//          fill) on every frame of the exit: a short list (five options) at its field at
+//          both widths, holding its place; on the phone a long list (eight) as a sheet
+//          that keeps its full width, its side and its place, and moves only downward, no
+//          further in one frame than its own height; a DropdownMenu seated in the dock,
+//          closed by the same paths but the chosen item, keeps its material on every frame
+//          of its exit
+//   glass  on the phone a Select's list and a dock's DropdownMenu are glass (a backdrop
 //          blur, a fill that lets the ground through, no blur nested inside), and the
 //          highlighted row and a plain row read at 4.5:1 against every painted pixel
 //          behind their text over a busy ground, light and dark; under reduced
-//          transparency the plate is solid with no backdrop (Chromium, through CDP).
-//          Playwright WebKit paints no backdrop blur, so there the material is read from
-//          computed style and the contrast is recorded, not judged
+//          transparency (Chromium, through CDP) and under the opaque switch
+//          (`data-glass="opaque"`) the plate is solid with no backdrop. Playwright WebKit
+//          paints no backdrop blur, so there the material is read from computed style and
+//          the contrast is recorded, not judged
 import { expect, test, type Page } from "@playwright/test";
 import { exitOf, firstFrame, gotoReady, isPhone, lastBefore, markFilm, markTurn, press, pressOn, startFilm, stopFilm, worstFrameShare, type Film, type Frame } from "./release-11-1-1/film";
 
@@ -74,38 +77,46 @@ const dockSelect: Popup = {
 const dockMenu: Popup = { trigger: '[data-testid="x-menu"]', content: '[data-testid="x-menu-content"]', pick: '[data-testid="x-item-Share"]' };
 
 for (const route of routes) {
-    test(`form · a dock Select leaves in the form it opened in · ${route}`, async ({ page }, info) => {
-        const project = info.project.name;
-        test.skip(
-            project === "webkit-phone" && (route === "outside" || route === "trigger"),
-            "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
-        );
-        await openHarness(page);
-        const film = await filmClose(page, project, dockSelect, route);
-        const { rest, exit, gone } = exitOf(film);
-        expect(gone, "the surface unmounts after its exit").toBe(true);
-        if (isPhone(project)) expect(rest.form, "the phone Select opens as a sheet").toBe("sheet");
-        const report = exit.map((f) => ({ t: Math.round(f.t - film.mark), x: f.x, y: f.y, w: f.w, op: f.op, form: f.form, bf: f.bf, bg: f.bg }));
-        await info.attach("film", { body: JSON.stringify(report), contentType: "application/json" });
-        let prevY = rest.y!;
-        for (const f of exit) {
-            expect(f.form, `form on every exit frame ${JSON.stringify(report)}`).toBe(rest.form);
-            expect(f.surface, `material attribute on every exit frame`).toBe(rest.surface);
-            expect(f.bf, `backdrop on every exit frame ${JSON.stringify(report)}`).toBe(rest.bf);
-            expect(f.bg, `fill on every exit frame ${JSON.stringify(report)}`).toBe(rest.bg);
-            // The anchored form follows its trigger, whose label a pick rewrites; the sheet
-            // holds the screen's edge.
-            expect(Math.abs(f.x! - rest.x!), `x holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(isPhone(project) ? 1 : 12);
-            expect(Math.abs(f.w! - rest.w!), `width holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(1);
-            if (isPhone(project)) {
-                expect(f.y!, `the sheet never rises ${JSON.stringify(report)}`).toBeGreaterThanOrEqual(rest.y! - 1);
-                expect(f.y! - prevY, `one frame moves the sheet no further than its height ${JSON.stringify(report)}`).toBeLessThanOrEqual(rest.h!);
-            } else {
-                expect(Math.abs(f.y! - rest.y!), `the anchored plate stays at its trigger ${JSON.stringify(report)}`).toBeLessThanOrEqual(12);
+    // Restated in 11.4.0. The owner ruled on 2026-11-19 that a short list opens at its
+    // trigger and the bottom sheet is for a long one, so on a phone a Select of seven
+    // options or fewer opens at its field. The dock's five-option list is that short list at
+    // both widths; the same list with eight options (`?long=1`) still rises as a sheet on
+    // the phone, so the sheet's leave keeps its clauses there.
+    for (const list of ["short", "long"] as const) {
+        test(`form · a ${list === "long" ? "long " : ""}dock Select leaves in the form it opened in · ${route}`, async ({ page }, info) => {
+            const project = info.project.name;
+            test.skip(
+                project === "webkit-phone" && (route === "outside" || route === "trigger"),
+                "Playwright WebKit's touchscreen.tap reaches no outside-press listener, and a Select's trigger is outside its content; the route is read at 1440",
+            );
+            await openHarness(page, list === "long" ? "?long=1" : "");
+            const film = await filmClose(page, project, dockSelect, route);
+            const { rest, exit, gone } = exitOf(film);
+            expect(gone, "the surface unmounts after its exit").toBe(true);
+            const sheet = isPhone(project) && list === "long";
+            expect(rest.form, sheet ? "a long phone Select opens as a sheet" : "a short Select opens at its field").toBe(sheet ? "sheet" : null);
+            const report = exit.map((f) => ({ t: Math.round(f.t - film.mark), x: f.x, y: f.y, w: f.w, op: f.op, form: f.form, bf: f.bf, bg: f.bg }));
+            await info.attach("film", { body: JSON.stringify(report), contentType: "application/json" });
+            let prevY = rest.y!;
+            for (const f of exit) {
+                expect(f.form, `form on every exit frame ${JSON.stringify(report)}`).toBe(rest.form);
+                expect(f.surface, `material attribute on every exit frame`).toBe(rest.surface);
+                expect(f.bf, `backdrop on every exit frame ${JSON.stringify(report)}`).toBe(rest.bf);
+                expect(f.bg, `fill on every exit frame ${JSON.stringify(report)}`).toBe(rest.bg);
+                // The anchored form follows its trigger, whose label a pick rewrites; the sheet
+                // holds the screen's edge.
+                expect(Math.abs(f.x! - rest.x!), `x holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(sheet ? 1 : 12);
+                expect(Math.abs(f.w! - rest.w!), `width holds ${JSON.stringify(report)}`).toBeLessThanOrEqual(1);
+                if (sheet) {
+                    expect(f.y!, `the sheet never rises ${JSON.stringify(report)}`).toBeGreaterThanOrEqual(rest.y! - 1);
+                    expect(f.y! - prevY, `one frame moves the sheet no further than its height ${JSON.stringify(report)}`).toBeLessThanOrEqual(rest.h!);
+                } else {
+                    expect(Math.abs(f.y! - rest.y!), `the anchored plate stays at its trigger ${JSON.stringify(report)}`).toBeLessThanOrEqual(12);
+                }
+                prevY = f.y!;
             }
-            prevY = f.y!;
-        }
-    });
+        });
+    }
 
     test(`form · a dock DropdownMenu keeps its material through the exit · ${route}`, async ({ page }, info) => {
         const project = info.project.name;
@@ -132,11 +143,15 @@ for (const route of routes) {
 }
 
 // ── glass ──────────────────────────────────────────────────────────────────────────
-async function cdpReducedTransparency(page: Page): Promise<void> {
+/** Emulates reduced transparency until the returned call lifts it. */
+async function cdpReducedTransparency(page: Page): Promise<() => Promise<void>> {
     const cdp = await page.context().newCDPSession(page);
     await cdp.send("Emulation.setEmulatedMedia", {
         features: [{ name: "prefers-reduced-transparency", value: "reduce" }],
     });
+    return async () => {
+        await cdp.send("Emulation.setEmulatedMedia", { features: [] });
+    };
 }
 
 type Plate = { bf: string; alpha: number; nested: string[] };
@@ -247,17 +262,43 @@ for (const c of glassCases) {
         });
     }
 
-    test(`glass · a phone ${c.name} is solid under reduced transparency`, async ({ page }, info) => {
+    test(`glass · a phone ${c.name} is solid under reduced transparency and the opaque switch`, async ({ page }, info) => {
         const project = info.project.name;
-        test.skip(project !== "chromium-phone", "reduced transparency is emulated through Chromium's CDP");
-        await cdpReducedTransparency(page);
+        test.skip(!isPhone(project), "the firm plate is the phone form's");
+        const solid = async () => {
+            await pressOn(page, project, c.trigger);
+            await page.locator(`${c.content}[data-state="open"]`).waitFor();
+            await page.waitForTimeout(700);
+            return readPlate(page, c.content);
+        };
+        // Reduced transparency is emulated through Chromium's CDP; WebKit reads the switch alone.
+        let reduced: Plate | null = null;
+        if (project.startsWith("chromium")) {
+            const lift = await cdpReducedTransparency(page);
+            await openHarness(page);
+            reduced = await solid();
+            await lift();
+        }
+        // Set as the root element appears: WebKit runs an init script before it exists.
+        await page.addInitScript(() => {
+            const set = () => document.documentElement?.setAttribute("data-glass", "opaque");
+            if (document.documentElement) set();
+            else
+                new MutationObserver((_, o) => {
+                    if (!document.documentElement) return;
+                    set();
+                    o.disconnect();
+                }).observe(document, { childList: true });
+        });
         await openHarness(page);
-        await pressOn(page, project, c.trigger);
-        await page.locator(`${c.content}[data-state="open"]`).waitFor();
-        await page.waitForTimeout(700);
-        const plate = await readPlate(page, c.content);
-        expect(plate.bf).toBe("none");
-        expect(plate.alpha).toBe(1);
+        const opaque = await solid();
+        await info.attach("solid", { body: JSON.stringify({ reduced, opaque }), contentType: "application/json" });
+        if (reduced) {
+            expect(reduced.bf, "reduced transparency: no backdrop").toBe("none");
+            expect(reduced.alpha, "reduced transparency: a solid fill").toBe(1);
+        }
+        expect(opaque.bf, "the opaque switch: no backdrop").toBe("none");
+        expect(opaque.alpha, "the opaque switch: a solid fill").toBe(1);
     });
 }
 

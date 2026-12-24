@@ -70,7 +70,9 @@
         inset: 0;
         z-index: var(--deck-z-ground);
         pointer-events: none;
-        transition: opacity var(--spring-world-duration) var(--spring-world);
+        /* A fade, on the effect clock beside the turn's world spring: 550 ms, and 150 ms
+           under Reduce Motion, where the turn's own clock is zero. */
+        transition: opacity var(--duration-panel) var(--ease-standard);
     }
 
     /* ── THE STRIP — the members' container, in one of two registers ────────── */

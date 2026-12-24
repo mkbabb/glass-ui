@@ -64,6 +64,15 @@ export * from "./number/useAnimatedNumber";
 // `useAnimatedNumber`.
 export * from "./number/useAnimatedNumberMap";
 
+// The settle player: a body that carries a speed plays its row's spring as keyframes
+// keyframes.js samples from its own position and speed, on `element.animate()`.
+export {
+    playSpring,
+    type PlaySpringOptions,
+    type SpringPlayback,
+    type SpringPlayProperty,
+} from "./spring/playSpring";
+
 // The semantic spring register is Glass-owned pure data. Engine primitives stay
 // at their authority: consumers import them directly from @mkbabb/keyframes.js.
 export {

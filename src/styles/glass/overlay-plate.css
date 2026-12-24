@@ -116,11 +116,10 @@
        `[--overlay-pad-inline:…]` mints and every √φ block multiplier that rode
        them are gone (block = inline per role — the ~20px popover pad and the ~5px
        hint pad they produced were sub-pixel theatre). The corner is
-       `--radius-panel`; the `--radius-tooltip → --radius-lg → --radius`
-       0.625rem shadcn chain died with it. [2026-09-22 · O-23 L-6: the type is the
-       caption rung, size AND leading—`--tooltip-text` with `--type-leading-caption`,
-       the pairing `@utility text-caption` applies; the size alone let the chip ride
-       body's 1.5.]
+       `--radius-panel`, the surface role, so the overlay family has one corner. The
+       type is the caption rung, size and leading: `--tooltip-text` with
+       `--type-leading-caption`, the pairing `@utility text-caption` applies; the size
+       alone let the chip ride body's 1.5.
 
        THE BLOCK CEILING is the menu arm's, verbatim, and for the same reason: a hint
        long enough to outgrow the viewport had nothing stopping it, because the base
@@ -148,6 +147,59 @@
             var(--reka-popper-available-height, var(--overlay-max-block))
         );
         overflow-y: auto;
+    }
+
+    /* A HINT TAKES NO POINTER unless it must (`data-hoverable`, TooltipContent.vue): one
+       whose text reaches the cap above, so its tail scrolls, and one that covers another
+       hint's trigger. Its popper wrapper takes none either. `!important` beats the
+       `pointer-events: auto` reka writes on the plate above a page a modal holds. */
+    .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable]),
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable])
+        ) {
+        pointer-events: none !important;
+    }
+
+    /* A hint that takes the pointer owns the gap to its trigger (`--_hint-gap`, its
+       `sideOffset`, written by TooltipContent), so a pointer crossing the gap toward it
+       never lands on another trigger the gap leaves showing: in a column of rows closer
+       than the gap, the next row's edge. The bridge is the popper wrapper's: over it the
+       pointer is on no trigger and inside reka's grace area, so the hint stays open.
+       `data-side` is physical, so the bridge's sides are too, in either direction. */
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable]
+        )::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+    }
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="top"]
+        )::before {
+        top: 100%;
+        bottom: auto;
+        height: var(--_hint-gap, 0px);
+    }
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="bottom"]
+        )::before {
+        top: auto;
+        bottom: 100%;
+        height: var(--_hint-gap, 0px);
+    }
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="left"]
+        )::before {
+        left: 100%;
+        right: auto;
+        width: var(--_hint-gap, 0px);
+    }
+    [data-reka-popper-content-wrapper]:has(
+            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="right"]
+        )::before {
+        left: auto;
+        right: 100%;
+        width: var(--_hint-gap, 0px);
     }
 
     /* ── The menu family's INTERIOR ─────────────────────────────────────────
@@ -340,15 +392,18 @@
     [data-slot="select-content"] {
         --glass-veil-tier: var(--glass-veil-overlay);
 
-        /* THE INSET IS THE LAW'S ONE INPUT. A rounded box inside a rounded box is
-           concentric only when outer = inner + inset — so the option corner is not
-           a taste, it is `--radius-card` (16) minus the inset the viewport actually
-           pads by (4), and it is written as that subtraction so retuning either end
-           keeps the two concentric instead of silently breaking them. The former
-           hand-set 10 implied an inset of 6 the same listbox never had. */
+        /* An option is a list row, so it takes the row's rule (utilities/base.css): the
+           control corner, never rounder than the list's corner less the inset the
+           viewport pads by (4), and never under the floor. The list publishes both to the
+           relay, so the option reads them as a menu's or a Command's row does: 6 px by
+           default, and a theme that rounds its controls cannot round an option past
+           its list. */
         --overlay-viewport-inset: 4px;
-        --overlay-option-radius: calc(
-            var(--radius-card) - var(--overlay-viewport-inset)
+        --radius-ctx: var(--radius-card);
+        --radius-inset: var(--overlay-viewport-inset);
+        --overlay-option-radius: min(
+            var(--radius-control),
+            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
         );
         background-image: linear-gradient(
             color-mix(
@@ -375,10 +430,8 @@
                 transparent
             );
 
-        /* The static cartoon under-stamp beneath the floating stack. */
-        box-shadow:
-            var(--glass-material-rim), var(--glass-under-shadow-vivid),
-            var(--glass-shadow-floating), var(--shadow-cartoon-lg);
+        /* The rim and the floating tier's one outer layer, as every anchored plate. */
+        box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
 
         /* THE COLLISION BOUND is the sizing law above (U/B7 D-3): the room reka
            measured below or above the trigger, less the 16px collision padding it

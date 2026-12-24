@@ -544,7 +544,7 @@ const CONGEAL_TIER =
 
 const contentStyle = computed<CSSProperties>(() => ({
     "--glass-veil-tier": detented.value ? CONGEAL_TIER : "var(--glass-veil-dialog)",
-    "--radius-ctx": "var(--radius-3xl)",
+    "--radius-ctx": "var(--radius-surface)",
     "--radius-inset": "var(--space-family)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
@@ -619,7 +619,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                      DOM order and the family's one contract agree. -->
                 <RekaDialogClose data-slot="dialog-close">
                     <svg
-                        class="w-4 h-4"
+                        class="size-(--ui-glyph)"
                         viewBox="0 0 24 24"
                         fill="none"
                         stroke="currentColor"

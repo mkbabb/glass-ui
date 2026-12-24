@@ -86,6 +86,30 @@ describe("ModalOverlay", () => {
         wrapper.unmount();
     });
 
+    // The veil follows the scrim's spring only while the scrim moves. At rest (1) its
+    // opacity and its clocks are the sheet's, so the site's opaque switch fades it out and
+    // back rather than an inline `transition: none` stepping it in one frame.
+    it("hands the veil the scrim's alpha only while the scrim moves", async () => {
+        const alpha = ref(0.6);
+        const wrapper = mount(
+            defineComponent({
+                setup: () => () =>
+                    h(DialogRoot, { open: true }, () =>
+                        h(ModalOverlay, { veil: true, opacity: alpha.value, forceMount: true }),
+                    ),
+            }),
+            { attachTo: document.body },
+        );
+        mounted.push(wrapper);
+        const veil = () => document.querySelector(".glass-focus-veil") as HTMLElement;
+        expect(veil().style.opacity).toBe("0.6");
+        expect(veil().style.transition).toBe("none");
+        alpha.value = 1;
+        await nextTick();
+        expect(veil().style.opacity).toBe("");
+        expect(veil().style.transition).toBe("");
+    });
+
     // The COMPOSITION half of the geometry claim. Its negative twin — a side sheet
     // paints no veil — is `tests/components/sheet/sheet-graded-edge.test.ts`.
     it("is asked for the veil by the CENTRED plate", async () => {
@@ -237,10 +261,14 @@ describe("ModalOverlay", () => {
         expect(scrimClock).toBe("var(--duration-normal) var(--ease-standard)");
         const legs = css.match(/--_plate-fade:([^;]*);/)?.[1] ?? "";
         const named = legs.split(",").map((leg) => leg.trim().split(/\s+/));
+        // The edge and the frost ride with them, so a site's runtime `data-glass="opaque"`
+        // firms the plate over the same clock.
         expect(named.map(([property]) => property)).toEqual([
             "--glass-level",
             "--_plate-muted",
             "--_plate-muted-strong",
+            "border-color",
+            "backdrop-filter",
         ]);
         for (const [, ...clock] of named) expect(clock.join(" ")).toBe(scrimClock);
         // The carriers interpolate: registered colours, each the sheet's own.
@@ -306,8 +334,14 @@ describe("ModalOverlay", () => {
         expect(rule).toMatch(
             /transition:\s*background-color var\(--duration-normal\) var\(--ease-standard\)/,
         );
-        // Reduce Motion keeps it: a carve past the reduced-motion layer's zero clock.
-        const reduced = css.match(/@media \(prefers-reduced-motion: reduce\)\s*\{[\s\S]*?:where\(\[data-slot="modal-scrim"\]\)\s*\{([^}]*)\}/)?.[1] ?? "";
-        expect(reduced).toMatch(/transition-duration:\s*var\(--duration-normal\) !important/);
+        // Reduce Motion keeps it with no carve of its own: the normal clock is held to
+        // 150 ms there, so the fade runs and moves nothing.
+        expect(css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"))).not.toContain("modal-scrim");
+        const motion = readFileSync(
+            resolve(__dirname, "../../../src/styles/tokens/scheme-motion.css"),
+            "utf8",
+        ).replace(/\/\*[\s\S]*?\*\//g, "");
+        const reducedTokens = motion.slice(motion.indexOf("@media (prefers-reduced-motion: reduce)"));
+        expect(reducedTokens).toMatch(/--duration-normal:\s*0\.15s;/);
     });
 });

@@ -132,10 +132,8 @@ export interface CanvasLifecycleOptions {
      * moment it FIRST becomes visible (a dedicated one-shot IntersectionObserver — NOT
      * at `arm()`, which a content-skipped, below-fold viz would burn on an invisible
      * paint). The CANVAS-targeted CSS `@keyframes substrate-reveal-bloom` (`viz-reveal.css`)
-     * then lifts `filter: brightness()/saturate()` to the keyframe's lit peak (its 55%
-     * stop, on a monotone `--ease-out` — opacity clamps at 1.0, only `filter:
-     * brightness` can exceed the settle), and settles to the canvas's own no-resting-filter rest — a FIELD bloom
-     * (the canvas rect stays `scale(1)`, no box-zoom gutter). The `revealFired` guard
+     * then fades the canvas in from transparent, `opacity` alone on a monotone
+     * `--ease-out` (the canvas rect stays `scale(1)`, no box-zoom gutter). The `revealFired` guard
      * keeps it ONE-SHOT: an IO/CV re-reveal of an already-seen viz is a silent re-attach
      * → ZERO second bloom on scroll-off-and-back. PRM → the leaf skips the attr AND the
      * CSS animation sits inside `@media (prefers-reduced-motion: no-preference)`, so the

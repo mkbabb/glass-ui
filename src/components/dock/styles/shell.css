@@ -77,7 +77,7 @@
            travels, on a clock of 150 ms or less. The folded face's content fade takes it
            too (GlassDock.vue). */
         --dock-fade-reduced: 0.14s;
-        /* The big-dock card-shell radius (default --radius-dock-card = --radius-3xl). */
+        /* The big-dock card-shell radius (default --radius-dock-card = --radius-surface). */
         --dock-card-radius: var(--radius-dock-card);
         position: relative;
         /* The explicit local stack contains the L0 plate's negative z-index without
@@ -300,6 +300,7 @@
            fade, interaction polish, not posture chrome. Nothing in the dock transitions
            `scale`. */
         transition:
+            --glass-level var(--dock-motion-fast),
             box-shadow var(--dock-motion-standard),
             transform var(--dock-motion-resize);
     }
@@ -357,16 +358,15 @@
         border-radius: var(--radius-card);
     }
 
-    /* The big-dock CARD shell — a FINITE concentric radius above 2xl, below pill. It
-       rests at that corner folded and open (the owner's order of 2026-12-15). */
+    /* The big-dock CARD shell rests at its own finite corner folded and open. */
     .glass-dock:not(.vertical).shape-card {
         border-radius: var(--dock-card-radius);
     }
 
     /* The big-dock IS the one squircle surface (the rounded-vs-squircle
        policy: cards/pills/panels stay round, big-docks + the like → superellipse).
-       The squircle reads markedly better at the large `--radius-dock-card` (24px)
-       shell — an `@supports`-gated ENHANCEMENT only (Chrome 139+, no FF/Safari 2026).
+       The squircle reads at a large `--dock-card-radius`: an `@supports`-gated
+       ENHANCEMENT only (Chrome 139+, no FF/Safari 2026).
        The `border-radius` arc is the cross-engine CONTRACT; the squircle is the
        better tier (NOT a degraded fallback). The shape is now the tokenized
        `var(--corner-shape-bigdock)` (theme.css) so it is as overridable as the

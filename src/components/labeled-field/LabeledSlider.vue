@@ -6,7 +6,12 @@ import type { LabeledSliderProps } from "./types";
 
 defineOptions({ name: "LabeledSlider" });
 
-const props = defineProps<LabeledSliderProps>();
+/* The Slider's own defaults, restated: a boolean the wrapper declares and leaves unset
+   reaches the Slider as `false`, so each one whose default is not `false` is given here. */
+const props = withDefaults(defineProps<LabeledSliderProps>(), {
+    knob: undefined,
+    expand: true,
+});
 const emit = defineEmits<{ "update:modelValue": [value: number] }>();
 
 const controlProps = computed(() => {

@@ -25,10 +25,11 @@
 //            keep scale 1 and their width on every frame of the hold, and the held
 //            control's fill differs from its fill at rest, a quarter of its crop or more
 //            changing colour
-//   still    a Slider holds still: its root, track, fill, the fill's press plate and
-//            thumb change on a zero clock, and with the mouse its fill takes no
-//            transform through a held press and its release, and its press plate holds
-//            three runs of one value, rest, pressed, rest, with no value between
+//   still    a Slider changes nothing in one frame and nothing past the short clock: each
+//            leg of its root, track, fill, the fill's press plate and thumb runs 150 ms
+//            or less, and with the mouse its fill takes no transform through a held
+//            press and its release, and its press plate's ink fades from rest to the
+//            press and back, through values between
 import { expect, test, type CDPSession, type Page } from "@playwright/test";
 import { PNG } from "pngjs";
 import { firstFrame, gotoReady, isPhone, lastBefore, markFilm, press, pressOn, startFilm, stopFilm, type Film, type Frame } from "./release-11-1-1/film";
@@ -479,13 +480,13 @@ test("press · a pressed control shows its press by colour, not by size, under r
     }
 });
 
-test("still · a Slider holds still under reduced motion", async ({ page }, info) => {
+test("still · a Slider changes nothing in one frame under reduced motion", async ({ page }, info) => {
     const project = info.project.name;
     await open(page, REDUCE);
     const root = '[data-testid="r-slider"] .glass-slider';
-    // Each part's clock as its legs, property and duration. A focus ring's ink fades under
-    // reduced motion as well, since a colour fade moves nothing, so the outline-color leg is
-    // the one leg allowed a clock; every other leg changes on a zero clock.
+    // Each part's clock as its legs, property and duration. Under reduced motion every leg
+    // runs 150 ms or less: a colour fades, a step's travel is the value's own length on the
+    // short clock, and a value the hand or a clock writes lands with it (a zero clock).
     const clocks = await page.locator(root).evaluate((el) => {
         const read = (part: Element | null, pseudo?: string) => {
             if (!part) return "absent";
@@ -499,18 +500,18 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
         const fill = el.querySelector(".slider-range");
         return { root: read(el), track: read(el.querySelector(".slider-track")), fill: read(fill), plate: read(fill, "::before"), thumb: read(el.querySelector(".slider-thumb")) };
     });
-    const zero = (d: string) =>
+    const short = (d: string) =>
         d !== "absent" &&
         d.split(",").every((leg) => {
-            const [property, duration] = leg.trim().split(" ");
-            return property === "outline-color" || parseFloat(duration) === 0;
+            const duration = leg.trim().split(" ")[1] ?? "";
+            return parseFloat(duration) * (duration.endsWith("ms") ? 0.001 : 1) <= 0.15;
         });
     // A held press and its release, filmed on the fill from rest to rest. The fill keeps
     // its shape, so its transform is none on every frame, and the press shows in its ink:
     // the plate laid over it, its `::before`'s background colour. The ink is judged by the
     // order of the values it holds, with no mark on the input: the frames fall into runs
-    // of one value each, and a still press is three runs, rest, pressed, rest. A held
-    // press needs a mouse; at the phone form the clocks are the read.
+    // of one value each, from rest to the press through values between, held, and back to
+    // rest. A held press needs a mouse; at the phone form the clocks are the read.
     let runs: { value: string; frames: number }[] | null = null;
     let transforms: string[] | null = null;
     if (!isPhone(project)) {
@@ -549,11 +550,16 @@ test("still · a Slider holds still under reduced motion", async ({ page }, info
     }
     const at = JSON.stringify({ clocks, transforms, runs });
     await info.attach("still", { body: at, contentType: "application/json" });
-    for (const [part, d] of Object.entries(clocks)) expect(zero(d), `the ${part} changes on a zero clock ${at}`).toBe(true);
+    for (const [part, d] of Object.entries(clocks)) expect(short(d), `the ${part} runs 150 ms or less ${at}`).toBe(true);
     if (runs) {
         expect(transforms, `the fill takes no transform on any frame ${at}`).toEqual(["none"]);
-        expect(runs.length, `the fill's ink holds rest, then the press, then rest, and no value between ${at}`).toBe(3);
-        expect(runs[1].value, `the press reached the fill's ink ${at}`).not.toBe(runs[0].value);
-        expect(runs[2].value, `the release returned the fill's ink to rest ${at}`).toBe(runs[0].value);
+        const rest = runs[0].value;
+        const held = runs.reduce((a, b) => (b.value !== rest && b.frames > a.frames ? b : a), runs[0]);
+        const heldAt = runs.indexOf(held);
+        expect(runs.length, `the fill's ink passes through values between ${at}`).toBeGreaterThan(3);
+        expect(held.value, `the press reached the fill's ink and held there ${at}`).not.toBe(rest);
+        expect(heldAt, `the ink fades in before it holds ${at}`).toBeGreaterThan(1);
+        expect(runs.length - 1 - heldAt, `the ink fades out after it holds ${at}`).toBeGreaterThan(1);
+        expect(runs[runs.length - 1].value, `the release returned the fill's ink to rest ${at}`).toBe(rest);
     }
 });

@@ -60,10 +60,9 @@ export interface DockProps {
      *                 stadium and the big-dock shell. Bound to the role, never to a
      *                 literal rung.
      *   `"pill"`    — the stadium silhouette, bounded by `--radius-dock`.
-     *   `"card"`    — a finite concentric big-dock shell
-     *                 radius (`--dock-card-radius`, default `--radius-3xl`)
-     *                 ABOVE 2xl, below pill — does NOT collapse to a stadium.
-     *                 Folded it rests at the same corner. The
+     *   `"card"`    — the big-dock shell's own corner (`--dock-card-radius`,
+     *                 default `--radius-dock-card`, the surface corner), folded
+     *                 and open. The
      *                 squircle policy applies `corner-shape:
      *                 var(--corner-shape-bigdock)` here under `@supports
      *                 (corner-shape: superellipse(2))` — the big-dock is the ONE

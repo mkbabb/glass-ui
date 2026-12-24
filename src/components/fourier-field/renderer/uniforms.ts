@@ -19,7 +19,7 @@ import {
     FOURIER_TAIL_CHROMA_FLOOR,
     MAX_FOURIER_STOPS,
 } from "../constants";
-import type { BasisComponent } from "../math";
+import type { BasisComponent } from "@mkbabb/fourier";
 import type { MintedSpectrum } from "./mint";
 
 /** One phasor lane in the storage buffer: (re, im, index, _pad). */

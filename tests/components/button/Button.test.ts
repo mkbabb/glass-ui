@@ -395,8 +395,8 @@ describe("Button §5 RUNG — four boxes, one derived pad, one gap pair, three f
             expect(decl).not.toMatch(/calc\(/);
             expect(decl).toMatch(/var\(--space-(residue|atom|body)\)/);
         }
-        // (d) the corner and the pad read the SAME rung token.
-        expect(base![1]).toMatch(/border-radius:\s*calc\(var\(--button-size\)\s*\/\s*2\)/);
+        // (d) the corner reads the control role; the pad reads the rung token.
+        expect(base![1]).toMatch(/border-radius:\s*var\(--radius-control\)/);
         expect(base![1].match(/padding-inline:\s*([^;]+);/)![1]).toContain("var(--button-size)");
     });
 

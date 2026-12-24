@@ -20,18 +20,38 @@
  * fallback — no CSS counterpart is needed because a non-supporting engine simply
  * never generates the `::view-transition*` pseudo tree.
  *
- * Reduced-motion: `animation: none` on every VT pseudo. The native swap still
- * runs (state mutates instantly), just without motion — the correct PRM degrade.
+ * Reduced motion: every view transition becomes a cross-fade. Each group lands where it
+ * ends, so nothing travels, and each pair of snapshots fades across on 150 ms or less with
+ * its alpha conserved, whatever the transition's type. `routeTransition()` names no window
+ * there, so a route change is the root pair alone and no picture is drawn at another
+ * box's size. The rule sits in the `reduced-motion` layer, after every rule here, so it
+ * needs no `!important` and a site's own unlayered rule still wins.
  */
 
-@layer components {
+@layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
-        ::view-transition-group(*),
+        ::view-transition-group(*) {
+            animation-name: none;
+        }
         ::view-transition-old(*),
         ::view-transition-new(*) {
-            animation: none !important;
+            animation-duration: var(--duration-fast);
+            animation-timing-function: linear;
+            animation-delay: 0s;
+            animation-fill-mode: both;
+            mix-blend-mode: plus-lighter;
+            opacity: 1;
+        }
+        ::view-transition-old(*) {
+            animation-name: gl-vt-route-out;
+        }
+        ::view-transition-new(*) {
+            animation-name: gl-vt-route-in;
         }
     }
+}
+
+@layer components {
 
     /* ONE CLOCK for every view transition the route grammar does not type: the root's
      * cross-fade and each named group (a `gl-list-item` row's included) ride the same
@@ -155,8 +175,8 @@
     }
 
     /* ── The window — the ONE element that participates. The group carries the rect, so the
-       extent morph is the group's animation and nothing else's; `panel`'s intrinsic mid-clock
-       peak is what makes the arrival read as a landing bloom rather than as a slide.
+       extent morph is the group's animation and nothing else's. A zoom rides `bloom`, an
+       entrance's row, so the arrival lands on its rect without passing it.
 
        REVEALED BY CLIP (§9.6, and §9.5's "stops at the content column's gutter"). A snapshot
        is laid out at the group's inline size with its own natural aspect, so a tall page

@@ -256,9 +256,8 @@ const showActions = computed(
  * Under reduced motion the row does not travel and the body does not cut. Opening,
  * the row takes its new height at once and the body fades in at it; closing, the body
  * fades where it stands and the row gives up its height when the fade has run. The
- * fade's clock is `!important` because the reduced-motion layer zeroes every normal
- * clock; the row's change is a zero-length transition held by a delay, which that
- * layer leaves alone.
+ * fade's clock is `!important`, so no other layered rule replaces it; the row's change
+ * is a zero-length transition held by a delay.
  */
 @layer components {
     .configurator-layer-region {

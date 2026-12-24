@@ -23,9 +23,9 @@ import type { DockPortalAttrs } from "./participation";
 export type OverlayRole = "hint" | "menu" | "panel";
 
 /**
- * Role → the motion register it binds. `panel` reads `overlay` because that row
- * IS the panel row (`--enter-overlay-*`, the `--spring-panel` arrival); the name
- * on the attribute is the register's, the name in the API is the surface's.
+ * Role → the motion register it binds. `panel` reads `overlay`, the register a
+ * presented body enters on (`--enter-overlay-*`); the name on the attribute is the
+ * register's, the name in the API is the surface's.
  */
 const ROLE_REVEAL: Record<OverlayRole, "tooltip" | "menu" | "overlay"> = {
     hint: "tooltip",

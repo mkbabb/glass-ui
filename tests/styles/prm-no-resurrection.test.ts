@@ -11,8 +11,10 @@
 //
 // The producer contract: a global PRM fallback SUPPRESSES motion; it may not create
 // transition eligibility, re-enable a de-animated receiver, or attach a nonzero clock
-// to a receiver that authored none. The KISS safe default is an INSTANT wildcard —
-// `transition-duration: 0s`, NO minted `transition-property` list. Any retained
+// to a receiver that authored none. The wildcard sets NO transition clock and mints NO
+// `transition-property` list: a receiver that authored no transition keeps the initial
+// zero clock, and the clocks glass's own legs read are zero (spatial) or held at 150 ms
+// (effects) under reduce, in the token sheets. Any retained
 // nonzero PRM transition is a narrow, explicit, producer-owned authorization that
 // outranks the fallback NOT by specificity (both are `!important`) but by cascade
 // LAYER — it is `!important` inside `@layer components`, and per CSS Cascade L5 a
@@ -139,15 +141,27 @@ describe("PRM no-resurrection — the global fallback is instant (FM W3 / Q-PRM-
     });
 
     // MUTATION 3 — ATTACH A CLOCK TO AN UN-AUTHORED HOVER/FOCUS COLOUR CHANGE.
-    // The universal fallback's transition-duration must be a genuine ZERO clock (`0s`),
-    // not a forensically-visible 0.01ms nor 0.1s — either would clock an un-authored
-    // colour change on an element that authored no transition.
-    it("mutation[unauthored-hover-focus-clock]: the universal transition-duration is exactly zero", () => {
+    // The universal rule declares no transition clock at all: any value it set (0.01ms,
+    // 0.1s, or a zero that cuts every authored fade) would reach every element. A receiver
+    // that authored no transition keeps the initial zero clock.
+    it("mutation[unauthored-hover-focus-clock]: the universal rule sets no transition clock", () => {
         const durations = universalRules.flatMap((r) =>
             declValues(r.body, "transition-duration"),
         );
-        expect(durations.length).toBeGreaterThan(0);
-        for (const v of durations) expect(v).toMatch(/^0s?$/);
+        expect(universalRules.length).toBeGreaterThan(0);
+        expect(durations).toEqual([]);
+    });
+
+    it("zeroes every spring clock and holds every effect clock at 150 ms under reduce", () => {
+        const spring = prmBlock(read("src/styles/tokens/scheme-spring.css"));
+        for (const row of ["press", "present", "dock", "panel", "bloom", "world"]) {
+            expect(spring).toMatch(new RegExp(`--spring-${row}-settle:\\s*0s;`));
+        }
+        expect(spring).toMatch(/--transition-liquid-spatial-duration:\s*0s;/);
+        const motion = prmBlock(read("src/styles/tokens/scheme-motion.css"));
+        for (const clock of ["fast", "normal", "slow", "panel"]) {
+            expect(motion).toMatch(new RegExp(`--duration-${clock}:\\s*0\\.15s;`));
+        }
     });
 
     it("still snaps animation to a single endpoint frame (motion IS suppressed)", () => {

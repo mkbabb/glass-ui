@@ -1,13 +1,12 @@
 /* slider/styles.css — THE ONE SLIDER LANE.
  *
- * The scrubber's geometry, its affordance and the loupe. The SFC ships no <style>
- * block: one file authors every slider pixel.
+ * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
+ * <style> block: one file authors every slider pixel.
  *
- * UNLAYERED ON PURPOSE. `track-well.css` and `liquid-fill.css` are `@layer
- * components` registers this recipe composes; an unlayered rule outranks a layered
- * one whatever the specificity, which is how the component's sizing and state legs
- * win over the shared groove and fill without an `!important` anywhere. Keep this
- * import outside every `@layer` block.
+ * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
+ * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
+ * which is how the component's sizing and state legs win over the shared groove
+ * without an `!important` anywhere. Keep this import outside every `@layer` block.
  */
 
 /* The slider's ONE public paint input, DECLARED rather than described. It takes a full
@@ -32,7 +31,7 @@
        touch-action governs only touch and pen, so a mouse is unchanged. */
     touch-action: pan-y;
     user-select: none;
-    transition: color var(--duration-fast) var(--ease-standard);
+    transition: color var(--slider-fade) var(--ease-standard);
 }
 
 .glass-slider[data-orientation="vertical"] {
@@ -81,11 +80,22 @@
     --slider-thumb-size: var(--slider-thumb-size-lg);
 }
 
-/* ONE RADIUS, derived: half the band's height, read by the track, the fill and the thumb,
-   so every end is a circle of the band's own height. `--radius-pill` (1rem) cannot draw
-   a capsule above 32px and reshapes a fill narrower than it is tall. */
+/* THE ROOT HOLDS ITS BOX. Its body (the track and the thumbs) floats above the page while
+   the slider is in use (THE EXPANDED VIEW, below), and the root keeps the band's own
+   size meanwhile, so nothing beside it moves. */
+.glass-slider:not([data-orientation="vertical"]) {
+    min-block-size: var(--slider-track-height, 0.375rem);
+}
+
+/* ONE CORNER, the band's, read by the track, the fill and the thumb: half the band's
+   height by default, so every end is a circle of the band's own height. `--radius-pill`
+   (1rem) cannot draw a capsule above 32px and reshapes a fill narrower than it is tall.
+   Geometry reads the band's half height (`--slider-half`), never the corner, so a corner
+   ruled apart from the height changes only the corners. The grown ground's corner is its
+   own token (`--slider-body-radius`, THE EXPANDED VIEW). */
 .glass-slider {
-    --slider-radius: calc(var(--slider-track-height, 0.375rem) / 2);
+    --slider-half: calc(var(--slider-track-height, 0.375rem) / 2);
+    --slider-radius: var(--slider-half);
 }
 
 .glass-slider .slider-track,
@@ -147,8 +157,7 @@
     }
 
     .glass-slider .slider-thumb::after {
-        --slider-end-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop));
-        --slider-end-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop));
+        --slider-end-shift: calc(var(--slider-p, 0) * var(--slider-end-slop));
         content: "";
         position: absolute;
     }
@@ -159,14 +168,16 @@
 
     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
     .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
-        left: var(--slider-end-back);
-        right: var(--slider-end-on);
+        left: 0;
+        right: calc(-1 * var(--slider-end-slop));
+        translate: calc(-1 * var(--slider-end-shift)) 0;
     }
 
     .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
-        right: var(--slider-end-back);
-        left: var(--slider-end-on);
+        right: 0;
+        left: calc(-1 * var(--slider-end-slop));
+        translate: var(--slider-end-shift) 0;
     }
 
     .glass-slider[data-orientation="vertical"] .slider-thumb::after {
@@ -174,13 +185,15 @@
     }
 
     .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
-        bottom: var(--slider-end-back);
-        top: var(--slider-end-on);
+        bottom: 0;
+        top: calc(-1 * var(--slider-end-slop));
+        translate: 0 var(--slider-end-shift);
     }
 
     .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        top: var(--slider-end-back);
-        bottom: var(--slider-end-on);
+        top: 0;
+        bottom: calc(-1 * var(--slider-end-slop));
+        translate: 0 calc(-1 * var(--slider-end-shift));
     }
 }
 
@@ -193,67 +206,123 @@
     width: 100%;
     flex-grow: 1;
     height: var(--slider-track-height, 0.375rem);
-    background: var(--glass-slider-track-background, var(--muted-medium));
+    background: var(--slider-ground);
+    /* The groove's top inset line is not drawn: the band is one flat ground, and the
+       grown ground round it carries no seam. */
+    box-shadow: none;
     transition:
-        background var(--duration-fast) var(--ease-standard),
-        border-color var(--duration-fast) var(--ease-standard),
+        border-color var(--slider-fade) var(--ease-standard),
         outline-color var(--duration-instant) var(--ease-standard);
 }
 
-/* The fill COMPOSES `.glass-liquid-fill`; this bridges the slider's one consumer
-   colour input onto the register's tint knob. `--slider-fill-ink` is the library's
-   default under it, read by the fill and the loupe's fill alike.
-   THE DARK DEFAULT IS A CALM INK. The warm capsule floor's dark peer
-   (`oklch(0.42 0.06 75)`) is a floor, not a value: laid on a dark dock plate as a fill
-   it read as a brown stain. On the dark canvas the fill is the foreground's own ink at a
-   quiet strength, neutral and below the thumb's light, so the value reads without an
-   over-lit colour. A consumer's `--slider-range-bg` still wins in both themes. */
-.glass-slider,
-.glass-loupe {
-    --slider-fill-ink: var(--glass-capsule-warm);
+/* THE EMPTY TRACK READS. Its default ground is the slider's own ink, `currentColor`, at
+   the strength that holds 3:1 against a light warm ground (the page and the card), so
+   the track's extent is seen at the minimum, where the fill is one disc. In dark the
+   ink reads at a lower strength, which keeps the fill 3:1 against the track it rides.
+   A site's `--glass-slider-track-background` still wins, and the grown ground reads the
+   same value (`--slider-ground`). */
+.glass-slider {
+    --slider-track-ink: color-mix(in oklab, currentColor 50%, oklch(0 0 0 / 0));
+    --slider-ground: var(--glass-slider-track-background, var(--slider-track-ink));
 }
 
-.dark .glass-slider,
-.dark .glass-loupe {
-    --slider-fill-ink: color-mix(in oklab, var(--foreground) 22%, transparent);
+.dark .glass-slider {
+    --slider-track-ink: color-mix(in oklab, currentColor 16%, oklch(0 0 0 / 0));
+}
+
+/* THE FILL IS THE ACCENT. Its default colour is the library's control accent,
+   `--accent-color` (the colour native controls take), at full strength in both themes,
+   painted flat: no rim, no blur, no shadow. `--slider-range-bg` still wins, so a fill
+   that takes its subject's colour keeps it. `--slider-fill` is the one name the fill,
+   and its press plate read. */
+.glass-slider {
+    --slider-fill-ink: var(--accent-color);
+    --slider-fill: var(--slider-range-bg, var(--slider-fill-ink));
 }
 
 .slider-range {
     position: absolute;
     height: 100%;
-    --liquid-fill-tint: var(--slider-range-bg, var(--slider-fill-ink));
+    background: var(--slider-fill);
 }
 
-/* THE LANE — the range's containing block (Slider.vue). On the scrubber it is the track
-   less one thumb diameter, anchored at the edge the fill grows from, and the range
-   reaches one diameter past its far end with a negative margin on its leading edge. reka
-   writes the range's two offsets as percentages of this box, so the fill is
-   `d + p·(track − d)`: one thumb diameter at min, the whole track at max, and its
-   leading end always the thumb's trailing edge (`contain` alignment puts the thumb at
-   `p·(track − d)`). A fill of `p·track` with no thumb would paint a bare track at the
-   minimum and an inert full bar at the maximum. The spectrum's range paints no fill,
-   so its lane is the whole track.
-   THE MARKS RIDE THE SAME LANE. A value mark is the thumb's CENTRE at that value,
-   `d/2 + p·(track − d)`, so the marks register (`glass/value-marks.css`, `inset: 0`)
-   is inset by half a diameter at both ends of the main axis: its `p·box` lands on that
-   centre, inverted and RTL included (the inset is symmetric). The inset is the
-   register's own `--value-mark-inset`, set here on the slider's own selector: a rule
-   naming `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
-   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`). At
-   `inset: 0` a mark would sit at `p·track`, up to half a diameter off the thumb, and a
-   mark near min would already lie under the fill at min. */
-.slider-lane {
-    position: absolute;
-    inset: 0;
+/* THE VALUE NEVER REACHES LAYOUT. The template writes each value as a fraction:
+   `--slider-p` on each thumb and on the root (the upper end), `--slider-p0` on the root
+   (the lower end of a range, 0 with one thumb). The root is a size container on its
+   travel axis, so `100cqi` (`100cqb` vertical) is the track's length W, and
+   `--slider-travel` is W − H, the distance between the two end caps' centres. Every part
+   a value moves rides `translate`, so a playing scrubber writes no layout per frame.
+   - The thumb is held at the travel's start and moves by `p·(W − H)`. reka writes the
+     thumb's place as an inline offset; the rules below hold that offset at the start, and
+     reka's own centring transform is `none` through its variable.
+   - The fill is a capsule as long as the track, moved by `(p − p0 − 1)·(W − H)` inside
+     the lane, which clips it to its round ends, so its end cap lands on the thumb's
+     centre: the fill is `H + p·(W − H)` long, one disc at the minimum.
+   - The lane is the fill's window. It moves by `p0·(W − H)`, so with two thumbs the
+     fill's start is a cap on the lower thumb's centre.
+   - THE CAP IS DRAWN SHORT. A cap that is exactly the thumb's circle shares its
+     antialiased edge, and the fill's colour shows as a line round a thumb of another
+     colour, so each cap that ends under a thumb is drawn 0.25px short along the line.
+   - `--slider-sign` mirrors the start (inverted, RTL, and vertical from the bottom);
+     `--slider-axis-x` and `--slider-axis-y` pick the axis.
+   THE MARKS. A mark is the thumb's centre at that value, so the marks register
+   (`glass/value-marks.css`) is inset by H/2 at both ends, through its own
+   `--value-mark-inset`, set on the slider's own selector: a rule naming
+   `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
+   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
+   A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
+   a press on the track away from the thumb) travels on the present spring, which comes
+   to rest without passing it, so a step to an end never runs past the track (under
+   Reduce Motion, on the short clock with no spring), and so does a value written from
+   outside after a moment's quiet (a preset, a reset, a typed number). A dragged value
+   lands on the frame it arrives. The component marks the root for exactly the one value
+   change the step makes (`data-travel`, Slider.vue).
+   A VALUE WRITTEN SOONER GLIDES at its own pace: the component writes the glide's
+   length and curve on the root with the value (`--slider-step-duration`,
+   `--slider-step-curve`). A site rule that sets `transition` on the thumb or the fill
+   replaces their lists below, so it keeps the travel and the glide only if it lists
+   `translate var(--slider-step-duration) var(--slider-step-curve)`. */
+.glass-slider {
+    container-type: inline-size;
+    --slider-sign: 1;
+    --slider-axis-x: 1;
+    --slider-axis-y: 0;
+    --slider-travel: calc(100cqi - var(--slider-track-height, 0.375rem));
+    --slider-step-duration: 0s;
+    --slider-step-curve: var(--spring-present);
+    --slider-fade: var(--duration-fast);
+    --slider-press-clock: var(--duration-fast) var(--ease-standard);
+    --slider-tuck: 0.25px;
+    --slider-tuck0: 0px;
+    --value-mark-inset: var(--slider-half);
+}
+
+.glass-slider[data-range] {
+    --slider-tuck0: var(--slider-tuck);
+}
+
+.glass-slider[data-inverted]:not(:dir(rtl)),
+.glass-slider:dir(rtl):not([data-inverted]) {
+    --slider-sign: -1;
+}
+
+.glass-slider[data-orientation="vertical"] {
+    container-type: size;
+    --slider-sign: -1;
+    --slider-axis-x: 0;
+    --slider-axis-y: 1;
+    --slider-travel: calc(100cqb - var(--slider-track-height, 0.375rem));
+}
+
+.glass-slider[data-orientation="vertical"][data-inverted] {
+    --slider-sign: 1;
+}
+
+.glass-slider[data-travel] {
+    --slider-step-duration: var(--spring-present-duration);
 }
 
 .glass-slider:not([data-variant="spectrum"]) {
-    --slider-lane-cut: var(--slider-track-height, 0.375rem);
-    /* THE FILL ENDS AS THE THUMB: its end cap is the thumb's circle, drawn 0.25px short
-       along the line, inside the thumb, so the two antialiased edges never coincide and
-       the fill's colour shows no line round a thumb of another colour. */
-    --slider-cap-reach: calc(var(--slider-lane-cut) - 0.25px);
-    --value-mark-inset: calc(var(--slider-lane-cut) / 2);
     /* A mark is a graphic a hand aims at, so it owes 3:1 on the track: the shared 34 %
        dot read 2.1:1 there in light and 2.7:1 in dark, and the full ink reads 13:1 and
        up in both. It is the register's default here, so a site's `--value-mark-color`
@@ -261,113 +330,110 @@
     --_value-mark-default: var(--foreground);
 }
 
-.glass-slider:not([data-variant="spectrum"]):not([data-orientation="vertical"]) {
-    & .slider-lane {
-        inset-inline-end: var(--slider-lane-cut);
-    }
-    & .slider-range {
-        margin-inline-end: calc(-1 * var(--slider-cap-reach));
-    }
-    &[data-inverted] .slider-lane {
-        inset-inline: var(--slider-lane-cut) 0;
-    }
-    &[data-inverted] .slider-range {
-        margin-inline: calc(-1 * var(--slider-cap-reach)) 0;
-    }
+.slider-lane {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    border-radius: var(--slider-radius);
+    --slider-shift: calc(
+        var(--slider-sign) * (var(--slider-p0, 0) * var(--slider-travel) + var(--slider-tuck0))
+    );
+    translate: calc(var(--slider-axis-x) * var(--slider-shift))
+        calc(var(--slider-axis-y) * var(--slider-shift));
+    transition: translate var(--slider-step-duration) var(--slider-step-curve);
 }
 
-.glass-slider[data-orientation="vertical"]:not([data-variant="spectrum"]) {
-    & .slider-lane {
-        inset-block-start: var(--slider-lane-cut);
-    }
-    & .slider-range {
-        margin-block-start: calc(-1 * var(--slider-cap-reach));
-    }
-    &[data-inverted] .slider-lane {
-        inset-block: 0 var(--slider-lane-cut);
-    }
-    &[data-inverted] .slider-range {
-        margin-block: 0 calc(-1 * var(--slider-cap-reach));
-    }
+.glass-slider:not([data-variant="spectrum"]) .slider-range {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    --slider-shift: calc(
+        var(--slider-sign) *
+            (
+                (var(--slider-p, 0) - var(--slider-p0, 0) - 1) * var(--slider-travel) -
+                    var(--slider-tuck) - var(--slider-tuck0)
+            )
+    );
+    translate: calc(var(--slider-axis-x) * var(--slider-shift))
+        calc(var(--slider-axis-y) * var(--slider-shift));
+    /* A site that changes the fill colour (a range that leaves its bound under the hand)
+       sees it ease on the fast clock. */
+    transition:
+        translate var(--slider-step-duration) var(--slider-step-curve),
+        background-color var(--slider-fade) var(--ease-standard);
 }
 
-/* THE INTEGRATED THUMB. The scrubber is ONE continuous glass segment and its handle is
-   the fill's leading end: a disc of the band's height on both axes, concentric with the
-   fill's end cap and, at 0 and at 100, with the track's end, centred on the cross axis
-   by the root's own `align-items: center`. It is the same object at
-   min, mid and max, so the value's end is visible at both extremes. It paints the page's
-   ink, `--foreground`, over `--shadow-sm`: a disc of the band's height covers the fill
-   whole at the minimum, so the thumb itself is the value's mark there, and the ink is
-   the one tone that stands apart from the light fill and the track in light and from
-   the quiet fill and the track in dark. A site recolours it with `--slider-thumb-bg`, as
-   it recolours the fill with `--slider-range-bg`. Keyboard
-   focus does not ring it — it ribbons the TRACK, below. The thumb is always painted:
-   without it, both extremes lose the handle. */
+/* THE THUMB IS THE GRAB BOX, AND THE FILL'S END IS THE GRIP. reka's thumb node is a box
+   of the band's height on both axes, concentric with the fill's end cap and, at 0 and at
+   100, with the track's end, centred on the cross axis by the root's own
+   `align-items: center`. On a slider with a fill it paints nothing: a single value is
+   thumbless by default, so the fill's capped end is what the hand takes, at the minimum
+   one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
+   below. */
 .slider-thumb {
     display: block;
     width: var(--slider-track-height, 0.375rem);
     height: var(--slider-track-height, 0.375rem);
     border: none;
-    background: var(--slider-thumb-bg, var(--foreground));
-    box-shadow: var(--shadow-sm);
-    /* The ring a hover or a hold draws on the thumb tweens on the fast clock. */
+    background: none;
+    /* A step's travel rides the present spring; the ring a hover or a hold draws on the
+       thumb tweens on the fast clock. */
     transition:
-        transform var(--spring-press-duration) var(--spring-press),
-        box-shadow var(--duration-fast) var(--ease-standard),
+        translate var(--slider-step-duration) var(--slider-step-curve),
+        box-shadow var(--slider-fade) var(--ease-standard),
         outline-color var(--duration-instant) var(--ease-standard);
 }
 
-/* THE THUMB IS PLACED FROM ONE RECTANGLE, the root's. reka places it at `p%` of the
-   root plus an offset from the thumb's own measured size, and the size is read after the
-   first paint, so the thumb at either end moved on its second frame and the page logged
-   a layout shift. Its start edge is set here instead, `p·(W − H)` from the root's start
-   (`--slider-p` is the value's fraction, written per thumb; H is the thumb's own
-   diameter), which is the place reka settles on, from the first frame. reka writes one
-   edge, the start of the travel, so the same edge is the one set. */
+/* THE KNOB. A range draws one at each end, and a single value draws one when its site
+   sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
+   on it is the thumb's and reka's grab box never changes. It paints the page's colour,
+   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
+   on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
+   the fill with `--slider-range-bg`. */
+.slider-knob {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: var(--slider-thumb-bg, var(--background));
+    box-shadow: var(--shadow-sm);
+    pointer-events: none;
+}
+
+/* THE THUMB IS HELD AT THE TRAVEL'S START and moves by `translate` (above). reka places
+   it at `p%` of the root plus an offset from its own measured size, read after the first
+   paint, so a thumb left to reka moved on its second frame and wrote layout on every
+   value. Its offset is held at the start instead, in the edge reka writes. */
 .glass-slider .slider-thumb {
     --reka-slider-thumb-transform: none;
-    --slider-thumb-at: calc(var(--slider-p, 0) * (100% - var(--slider-track-height, 0.375rem)));
+    --slider-shift: calc(var(--slider-sign) * var(--slider-p, 0) * var(--slider-travel));
+    translate: calc(var(--slider-axis-x) * var(--slider-shift))
+        calc(var(--slider-axis-y) * var(--slider-shift));
 }
 
-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb,
-.glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb {
-    left: var(--slider-thumb-at) !important;
+.glass-slider:not([data-orientation="vertical"]) .slider-thumb {
+    left: 0 !important;
+    right: auto !important;
 }
 
-.glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb,
-.glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb {
-    right: var(--slider-thumb-at) !important;
+.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted])) .slider-thumb {
+    left: auto !important;
+    right: 0 !important;
 }
 
-.glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb {
-    bottom: var(--slider-thumb-at) !important;
+.glass-slider[data-orientation="vertical"] .slider-thumb {
+    top: auto !important;
+    bottom: 0 !important;
 }
 
 .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb {
-    top: var(--slider-thumb-at) !important;
+    top: 0 !important;
+    bottom: auto !important;
 }
 
 /* The track carries the keyboard ring (below), so the UA outline is suppressed in the
    same breath — the ring is beside it, on the track. */
 .glass-slider:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
     outline: none;
-}
-
-/* THE APPROACH AFFORDANCE. The warm glass DENSIFIES as the pointer nears it: the fill's
-   tint strength walks 88% → 100%, a registered percentage (`liquid-fill.css`) that the
-   fill's transition list below tweens. It declares no `box-shadow`, so the register's rim and
-   under-shadow persist by construction rather than by remembering to re-inline a leg.
-   STATE LEGS ON `.slider-range` RIDE TINT OR INSET SHADOW — an outer shadow here is a
-   dead channel, clipped on three edges by the well's `overflow: hidden`.
-   HOVER ONLY, where the pointer hovers. A mouse that holds the slider is over it, so its
-   held fill keeps this strength. A touch has no approach, but a tap leaves the slider
-   `:hover` until the next tap lands elsewhere, so on a screen that does not hover the
-   rule is off and the fill stays at the rest strength; on one that does, a slider a finger
-   pressed last (`data-touch`) waits for a mouse or pen to move over it. */
-@media (hover: hover) {
-    .glass-slider:not([data-variant="spectrum"]):not([data-touch]):hover .slider-range {
-        --liquid-fill-strength: 100%;
-    }
 }
 
 /* Keyboard focus rings the TRACK, not the thumb. `:focus-visible` and not
@@ -397,58 +463,52 @@
     outline-offset: 2px;
 }
 
-/* THE FILL HOLDS ITS SHAPE UNDER THE HAND. Its end is the thumb's circle (the cap
-   above), so the fill is never scaled: a held fill that widened and squashed ran its
-   end past the thumb and off the finger. The tint rides along: a range that leaves its
-   bound under the hand changes ink. */
-.glass-slider[data-held] .slider-range,
-.glass-slider:active .slider-range {
-    transition: --liquid-fill-paint var(--duration-fast) var(--ease-standard);
-}
-
-/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take the press plate
-   of a Dialog's close button, the page's ink at `--fill-selected`, laid over their paint on
-   a `::before` and eased on the press clock both ways. The two plates move as one, so a
-   thumb a site paints in the fill's colour stays the fill's end on every frame, and the
-   thumb's own background is never touched. A thumb takes its plate where it paints its
-   colour (the mask): glass's own thumb names none and is the ink already, and a
-   translucent thumb takes a share, since the fill's plate shows through it. The fill's
-   plate is masked whole, so both plates blend by the same path to the last bit. The plates
-   follow `data-held`, which a mouse's main button sets at the press and a finger once its
-   slide starts, and which a disabled slider never takes. Under forced colours the system
-   colours stand, with no plate. */
+/* THE HAND SHOWS IN THE INK. While held, the fill and the thumb each take a press plate
+   of their own ink moved toward the middle of the lightness scale, laid over their paint
+   on a `::before` and eased both ways on the press clock, `--duration-fast` (200 ms), a
+   page-thread fade's, not the press spring's 120 ms: a dark fill (the accent in
+   light) lightens and a light one darkens, so the press shows on any fill a site gives,
+   in that fill's own hue. The shift is `--fill-selected` times 2.5 of the way to the
+   middle. The two plates move as one, so a knob a site paints in the fill's colour
+   stays the fill's end on every frame, and the knob's own background is never touched.
+   A knob takes its plate where it paints its colour (the mask): glass's own knob names
+   none, and a translucent knob takes a share, since the fill's plate shows through it. The fill's plate is masked whole, so both plates blend by the same path to
+   the last bit. The plates follow `data-held`, which a mouse's main button sets at the
+   press and a finger once its slide starts, and which a disabled slider never takes.
+   Under forced colours the system colours stand, with no plate. */
 @media not (forced-colors: active) {
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
+    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-knob)::before {
         content: "";
         position: absolute;
         inset: 0;
         border-radius: inherit;
         mask-image: linear-gradient(#000, #000);
-        transition: background-color var(--spring-press-duration) var(--spring-press);
+        transition: background-color var(--slider-press-clock);
     }
 
-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb::before {
+    .glass-slider:not([data-variant="spectrum"]) .slider-knob::before {
         mask-image: linear-gradient(
             var(--slider-thumb-bg, transparent),
             var(--slider-thumb-bg, transparent)
         );
     }
 
-    .glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before {
-        background-color: color-mix(
-            in oklab,
-            var(--foreground) calc(var(--fill-selected) * 100%),
-            transparent
+    .glass-slider:not([data-variant="spectrum"]) {
+        --slider-press-shift: calc(var(--fill-selected) * 2.5);
+    }
+
+    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before {
+        background-color: oklch(
+            from var(--slider-fill) calc(l + (0.5 - l) * var(--slider-press-shift)) c h
         );
     }
-}
 
-/* THE RELEASE. The approach strength and the tint ease home on the fast clock. */
-.glass-slider:not(:active):not([data-held]) .slider-range {
-    transition:
-        --liquid-fill-strength var(--duration-fast) var(--ease-standard),
-        --liquid-fill-paint var(--duration-fast) var(--ease-standard),
-        box-shadow var(--duration-fast) var(--ease-standard);
+    .glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before {
+        background-color: oklch(
+            from var(--slider-thumb-bg, var(--slider-fill))
+                calc(l + (0.5 - l) * var(--slider-press-shift)) c h
+        );
+    }
 }
 
 /* The disabled register dims the scrubber's whole value: the fill and the disc
@@ -473,12 +533,12 @@
    The track's background is a consumer-supplied ramp, the range is transparent — the
    gradient itself IS the fill — and the thumb is a slim squircle spanning the full
    track height, a ring of the band's height under the same law as the scrubber's disc.
-   Its fallback is `--secondary`, not the scrubber's `--muted-medium`.
+   Its fallback is `--secondary`, not the scrubber's ink.
    The range carries NO fill class at all (bound conditionally in the template): it has
    no glass to reset, so there is no `backdrop-filter` to cancel and no prefixed-only
    reset the build can drop while the unprefixed one is emitted away. */
-.glass-slider[data-variant="spectrum"] .slider-track {
-    background: var(--glass-slider-track-background, var(--secondary));
+.glass-slider[data-variant="spectrum"] {
+    --slider-ground: var(--glass-slider-track-background, var(--secondary));
 }
 
 .glass-slider[data-variant="spectrum"] .slider-thumb {
@@ -524,6 +584,412 @@
     height: auto;
 }
 
+/* ════════════════════════════════════════════════════════════════════════
+   THE EXPANDED VIEW (`expand`, on by default). While a slider is in use (a press, Tab,
+   or a resting mouse after 120 ms), its body, the track and the thumbs, floats above the
+   page in the top layer, on the root's content box (Slider.vue), and the
+   track's own ground grows out of the band around the fill: shell ⊃ fill ⊃ knob on one
+   centre line, nothing added and nothing stacked. Floating, it takes no layout space and
+   adds nothing to any scroller's scrollable width. It carries the clip of each scroll port
+   and clipping group it is drawn in, let out by its growth (`--slider-body-clip`,
+   Slider.vue). The root's box never changes, so no neighbour moves.
+   · g is `--slider-expand-outset` (0.5rem), never more than two thirds of the band.
+   · THE GROUND is the shell, g out from the track on every side, its corner
+     `--slider-body-radius` (the band's corner plus g, concentric), painting the
+     track's ground (`--slider-ground`). It shows only while the body floats, from the
+     band's own capsule, and `--slider-open` says how far it is
+     open: g/2 under a resting mouse (a hover edge moves 4 px), g on a press or Tab. One
+     leg, `clip-path`, over `--duration-fast` (200 ms) on `--ease-out`, one clock both
+     ways: a page-thread clip is an effect of 200 ms at most, and a spring curve rides
+     only its own clock. While the shell paints the ground the track paints none, so the band's
+     ground never doubles.
+   · An image ground (a ramp, a checker) stays on the band's box, so a value keeps its
+     colour, and its ring is clear (`data-image-ground`, read when the body floats).
+   · THE FILL does not change.
+   · A KNOB grows by `scale` to the band plus g, concentric with the ground and g/2
+     inside its edge: every knob on a press, the focused end's under Tab, never on a
+     hover. A range's focused end rings outside its grown knob, so Tab still shows
+     which end the keys move.
+   · IT TAKES THE DRAG. While in use the margin past the root takes the pointer out to
+     the grown edge, so a press or a drag up to g past an end still steers the value;
+     when use ends it takes none at once, and the neighbours under it are reachable while
+     it folds. Over the root's own box the page's hit test answers, so a layer of the
+     page over the slider keeps its presses.
+   · THE FOCUS RING is the track's outline at offset g, the grown ground's edge, so as
+     Tab arrives and leaves it fades where it stands and never moves.
+   · A masked group's mask is carried onto the floating body, mapped from the group's
+     box, as its opacity and filters are. A blend cannot be carried, so a slider inside a
+     blended group stays in the page and its ground does not grow there.
+   · REDUCE MOTION: the ground does not grow. It shows at g by an opacity fade in place
+     and leaves the same way; the track keeps its own ground, and the shell is the ring
+     alone, its band cut out by an even-odd path, so the band's paint never changes. A
+     knob holds its size.
+   ════════════════════════════════════════════════════════════════════════ */
+.glass-slider[data-expand] {
+    --slider-g: min(
+        var(--slider-expand-outset, 0.5rem),
+        calc(var(--slider-track-height, 0.375rem) * 2 / 3)
+    );
+    --slider-open-k: 0;
+    --slider-open: calc(var(--slider-g) * var(--slider-open-k));
+    --slider-body-radius: calc(var(--slider-radius) + var(--slider-g));
+    --slider-grow-delay: 0s;
+}
+
+.glass-slider[data-expand][data-hover] {
+    --slider-open-k: 0.5;
+    --slider-grow-delay: 120ms;
+}
+
+.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key]) {
+    --slider-open-k: 1;
+    --slider-grow-delay: 0s;
+}
+
+/* The body: the track and the thumbs, in the root's box. The popover sheet's own rules
+   are undone in the page's flow, where it rests. */
+.slider-body {
+    position: relative;
+    display: flex;
+    flex: 1 1 auto;
+    align-self: stretch;
+    align-items: center;
+    min-inline-size: 0;
+    inset: auto;
+    inline-size: auto;
+    block-size: auto;
+    margin: 0;
+    border: 0;
+    padding: 0;
+    overflow: visible;
+    color: inherit;
+    background: none;
+}
+
+.glass-slider[data-orientation="vertical"] .slider-body {
+    flex-direction: column;
+}
+
+/* Floating, the body lies on the root's content box. Where the engine anchors, it is
+   anchored to the root, so the engine keeps it there through a scroll on the thread that
+   scrolls; the frame loop (Slider.vue) writes the rest of the way as `translate` and
+   `scale`, and where the engine does not anchor, the whole place. It carries what the page
+   composites the slider through: its ancestors' opacity, filters and masks, so a dimmed,
+   fading or feathered group dims, fades or feathers it as it did in the page, and
+   floating and landing change nothing on their own frame; and the clip of each port it
+   sits in, let out by its growth (`--slider-body-clip`). It takes no pointer: the page's
+   hit test answers at the root's box, and the margin past it reaches out (below). */
+.slider-body:popover-open {
+    position: fixed;
+    inset: 0 auto auto 0;
+    inline-size: var(--slider-body-w);
+    block-size: var(--slider-body-h);
+    translate: var(--slider-body-x) var(--slider-body-y);
+    scale: var(--slider-body-scale, 1);
+    transform-origin: 0 0;
+    isolation: isolate;
+    opacity: var(--slider-body-opacity, 1);
+    filter: var(--slider-body-filter, none);
+    clip-path: var(--slider-body-clip, none);
+    pointer-events: none;
+}
+
+@supports (anchor-name: --a) {
+    .slider-body:popover-open:not([data-placed]) {
+        inset: anchor(top) auto auto anchor(left);
+        position-visibility: always;
+    }
+}
+
+/* A mask paints only inside its element's border box (WebKit draws no `no-clip`), so a body
+   carrying its ancestors' masks takes a clear border round its content box, room for the
+   grown ground and the readout; Slider.vue places the content box where it was. Under
+   forced colours a clear border would be drawn, so the body keeps its own colours and its
+   children take the system's. */
+.slider-body:popover-open[data-masked] {
+    box-sizing: content-box;
+    border: 8rem solid transparent;
+    forced-color-adjust: none;
+}
+
+.slider-body:popover-open[data-masked] > * {
+    forced-color-adjust: auto;
+}
+
+/* For the one read that finds the thumb under a press that reached the root. */
+.slider-body:popover-open[data-probe] .slider-thumb {
+    pointer-events: auto;
+}
+
+.slider-shell {
+    display: none;
+}
+
+.slider-body:popover-open > .slider-shell {
+    display: block;
+    position: absolute;
+    z-index: -1;
+    inset-inline: calc(-1 * var(--slider-g));
+    inset-block: calc(50% - var(--slider-half) - var(--slider-g));
+    padding: var(--slider-g);
+    border-radius: var(--slider-body-radius);
+    background: var(--slider-ground);
+    clip-path: inset(
+        calc(var(--slider-g) - var(--slider-open))
+        round calc(
+            var(--slider-radius) +
+                (var(--slider-body-radius) - var(--slider-radius)) * var(--slider-open-k)
+        )
+    );
+    transition: clip-path var(--duration-fast) var(--ease-out) var(--slider-grow-delay);
+}
+
+/* THE MARGIN'S REACH: the grown ground with the root's box cut out (`--slider-reach`,
+   Slider.vue), inside the ground's own clip. It takes the press and the drag while the
+   slider is in use, and none once use ends, or where the page has a layer over the root
+   beside it (`data-reach-off`). */
+.slider-body:popover-open > .slider-shell::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    clip-path: var(--slider-reach, inset(50%));
+}
+
+@starting-style {
+    .slider-body:popover-open > .slider-shell {
+        clip-path: inset(var(--slider-g) round var(--slider-radius));
+    }
+}
+
+.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-shell {
+    inset-inline: calc(50% - var(--slider-half) - var(--slider-g));
+    inset-block: calc(-1 * var(--slider-g));
+}
+
+.glass-slider[data-image-ground] .slider-body:popover-open > .slider-shell {
+    background-origin: content-box;
+    background-clip: content-box;
+}
+
+.glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover]):not([data-reach-off])
+    .slider-body:popover-open
+    > .slider-shell::before {
+    pointer-events: auto;
+}
+
+.slider-body:popover-open .slider-track {
+    background: none;
+}
+
+.glass-slider[data-expand] .slider-knob {
+    transition: scale var(--duration-fast) var(--ease-out);
+}
+
+.glass-slider[data-expand]:is([data-held], [data-pressed]) .slider-knob,
+.glass-slider[data-expand][data-focus-key] .slider-thumb:focus-visible > .slider-knob {
+    scale: calc(
+        (var(--slider-track-height, 0.375rem) + var(--slider-g)) /
+            var(--slider-track-height, 0.375rem)
+    );
+}
+
+/* At the focus rules' own weight, and after them, so each ring rests and shows where it
+   stands: the track's at g, the grown ground's edge, and a range end's 2 px clear of its
+   grown knob, which reaches g/2 past the thumb's box. */
+.glass-slider[data-expand]:not([data-variant="spectrum"]) .slider-track {
+    outline-offset: max(2px, var(--slider-g));
+}
+
+.glass-slider[data-expand][data-range]:not([data-variant="spectrum"]) .slider-thumb {
+    outline-offset: max(2px, calc(var(--slider-g) / 2 + 2px));
+}
+
+/* Reduce Motion, by the system or by `motion`: the ring fades in place at g. */
+@media (prefers-reduced-motion: reduce) {
+    .glass-slider[data-expand] .slider-body:popover-open > .slider-shell {
+        clip-path: var(--slider-ring) !important;
+        opacity: 0;
+        transition: opacity var(--duration-instant) var(--ease-standard) !important;
+    }
+    .glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover])
+        .slider-body:popover-open
+        > .slider-shell {
+        opacity: 1;
+    }
+    .glass-slider[data-expand] .slider-body:popover-open .slider-track {
+        background: var(--slider-ground) !important;
+    }
+    .glass-slider[data-expand] .slider-knob {
+        scale: 1 !important;
+    }
+}
+
+.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"])
+    .slider-body:popover-open
+    > .slider-shell {
+    clip-path: var(--slider-ring) !important;
+    opacity: 0;
+    transition: opacity var(--duration-instant) var(--ease-standard) !important;
+}
+
+.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]):is(
+        [data-held],
+        [data-pressed],
+        [data-focus-key],
+        [data-hover]
+    )
+    .slider-body:popover-open
+    > .slider-shell {
+    opacity: 1;
+}
+
+.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"])
+    .slider-body:popover-open
+    .slider-track {
+    background: var(--slider-ground) !important;
+}
+
+.glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]) .slider-knob {
+    scale: 1 !important;
+}
+
+/* The fade's start, at the in-use rule's own weight, so it is the one a shown shell
+   starts from. */
+@media (prefers-reduced-motion: reduce) {
+    @starting-style {
+        .glass-slider[data-expand]:is([data-held], [data-pressed], [data-focus-key], [data-hover])
+            .slider-body:popover-open
+            > .slider-shell {
+            opacity: 0;
+        }
+    }
+}
+
+@starting-style {
+    .glass-slider[data-expand]:is([data-motion="reduced"], [data-motion="off"]):is(
+            [data-held],
+            [data-pressed],
+            [data-focus-key],
+            [data-hover]
+        )
+        .slider-body:popover-open
+        > .slider-shell {
+        opacity: 0;
+    }
+}
+
+/* THE READOUT, the value said while held: when a site gives `valueText`, a small capsule
+   above the thumb being changed, riding it by the same fraction. It shows while held or
+   under Tab, never on a hover, and only while the body floats, so no plate's clip cuts
+   it. It enters from 0.9 with its fade and leaves by fading at scale 1; the scale is
+   reset only once it is clear. It rides inside the slider's own box, so at either end it
+   stops at the band's end rather than crossing it. Wider than the band, it stands centred
+   on the slider and is held inside the slider's row and the screen (`--slider-room-start`
+   and `--slider-room-end`, the room Slider.vue reads beside the band while the body
+   floats), so it never leaves the screen. Where the screen's edge cuts the slider, that
+   side's room is less than none, and any readout stops at the screen's edge. Its box is
+   a fixed size in `ch`, the widest text it has shown, and contained, so a text change is
+   laid out inside it alone.
+   It is `aria-hidden`: the thumb already says the same string as `aria-valuetext`. */
+.slider-readout {
+    display: none;
+}
+
+.slider-body:popover-open > .slider-readout {
+    --slider-readout-w: calc(var(--slider-readout-ch, 4) * 1ch + 1rem);
+    --slider-readout-len: var(--slider-readout-w);
+    /* The room the band leaves the readout (the band's length less the readout's), which
+       is negative when the readout is wider. The readout's start along the track: its
+       centre on the thumb's, held between the band's two ends; where it is wider than the
+       band, centred on the band; then held inside the room beside the band. */
+    --slider-spare: calc(
+        var(--slider-travel) + var(--slider-track-height, 0.375rem) - var(--slider-readout-len)
+    );
+    --slider-ride: calc(
+        var(--slider-sign) *
+            clamp(
+                -1 * var(--slider-room-start, 0px),
+                clamp(
+                    min(0px, var(--slider-spare) / 2),
+                    var(--slider-half) + var(--slider-pa, 0) * var(--slider-travel) -
+                        var(--slider-readout-len) / 2,
+                    max(var(--slider-spare), var(--slider-spare) / 2)
+                ),
+                var(--slider-spare) + var(--slider-room-end, 0px)
+            )
+    );
+    display: block;
+    position: absolute;
+    left: 0;
+    bottom: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
+    box-sizing: border-box;
+    inline-size: var(--slider-readout-w);
+    block-size: 1.5rem;
+    contain: layout size;
+    border-radius: var(--radius-mark);
+    background: color-mix(in oklab, currentColor 6%, var(--card));
+    color: var(--foreground);
+    box-shadow: var(--shadow-sm);
+    font: 500 0.75rem / 1.5rem var(--font-sans, system-ui);
+    font-variant-numeric: tabular-nums;
+    text-align: center;
+    white-space: nowrap;
+    pointer-events: none;
+    translate: calc(var(--slider-axis-x) * var(--slider-ride))
+        calc(var(--slider-axis-y) * var(--slider-ride));
+    transform-origin: 50% 100%;
+    opacity: 0;
+    scale: 0.9;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        scale 0s linear var(--duration-fast),
+        translate var(--slider-step-duration) var(--slider-step-curve);
+}
+
+.glass-slider:not([data-orientation="vertical"]):is([data-inverted]:not(:dir(rtl)), :dir(rtl):not([data-inverted]))
+    .slider-body:popover-open
+    > .slider-readout {
+    left: auto;
+    right: 0;
+}
+
+.glass-slider[data-orientation="vertical"] .slider-body:popover-open > .slider-readout {
+    --slider-readout-len: 1.5rem;
+    left: calc(50% + var(--slider-half) + var(--slider-g) * 1.5);
+    bottom: 0;
+    transform-origin: 0 50%;
+}
+
+.glass-slider[data-orientation="vertical"][data-inverted] .slider-body:popover-open > .slider-readout {
+    top: 0;
+    bottom: auto;
+}
+
+.glass-slider[data-expand]:is([data-held], [data-focus-key]) .slider-body:popover-open > .slider-readout {
+    opacity: 1;
+    scale: 1;
+    transition:
+        opacity var(--duration-fast) var(--ease-standard),
+        scale var(--duration-fast) var(--ease-out),
+        translate var(--slider-step-duration) var(--slider-step-curve);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .slider-body:popover-open > .slider-readout {
+        scale: 1 !important;
+        transition:
+            opacity var(--duration-instant) var(--ease-standard),
+            translate var(--slider-step-duration) var(--slider-step-curve) !important;
+    }
+}
+
+.glass-slider:is([data-motion="reduced"], [data-motion="off"]) .slider-body:popover-open > .slider-readout {
+    scale: 1 !important;
+    transition:
+        opacity var(--duration-instant) var(--ease-standard),
+        translate var(--slider-step-duration) var(--slider-step-curve) !important;
+}
+
 /* Forced colours: the material band flattens, so the value must survive in system ink
    alone. The track becomes the system field, the fill the system highlight, and the
    spectrum handle keeps a CanvasText edge — the binary-triad form. */
@@ -535,7 +1001,7 @@
     .slider-range {
         background: Highlight;
     }
-    .glass-slider:not([data-variant="spectrum"]) .slider-thumb {
+    .slider-knob {
         forced-color-adjust: none;
         background: Canvas;
         border: 1px solid CanvasText;
@@ -547,175 +1013,43 @@
     }
     /* Under forced colours each ring is the system's `Highlight`: the focused track,
        the focused spectrum thumb and a range's focused end. The thumbs opt out of
-       forced colours, so their ink is not swapped for a system colour on its own. */
+       forced colours, so their ink is not swapped for a system colour on its own. Each
+       ring stands where the rules above place it, so a grown knob never covers one. */
     .glass-slider:not([data-variant="spectrum"]):has(:focus-visible) .slider-track,
     .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible,
     .glass-slider[data-range]:not([data-variant="spectrum"]) .slider-thumb:focus-visible {
         outline: var(--focus-ring-width) solid Highlight;
-        outline-offset: 2px;
     }
-    .glass-loupe {
+    .slider-body:popover-open > :is(.slider-shell, .slider-readout) {
         background: Canvas;
         border: 1px solid CanvasText;
     }
 }
 
-/* ════════════════════════════════════════════════════════════════════════
-   THE LOUPE — the lens organ over the scrub site.
-
-   While the hand is on the control the value point is under the finger, which is
-   exactly where it cannot be read. The loupe raises a magnified window of the track
-   ABOVE the finger and keeps the point under it CENTRED.
-
-   THE CONSTRUCTION, and why each piece is the shape it is:
-   · The lens content is laid out ONCE at `--s: 3` and transformed DOWN by `k / 3`.
-     `k` never reaches 3, so the matrix is always a downscale — text and gradients
-     resolve from a larger box instead of being interpolated up out of a smaller one,
-     and no layout re-scale happens per frame.
-   · REGISTRATION IS EXACT BY CONSTRUCTION, not by tuning. A content point at `x` in
-     track coordinates sits at `3x` in the clone; the matrix takes it to `k·x`; the
-     translate is `LENS/2 − k·x`. The two cancel and the point lands dead centre at
-     every `k`.
-   · `k` runs INVERSE to speed — magnified at rest where the precision read is wanted,
-     backing off during a fast throw where it would only smear. It reads `--flex-vel`,
-     the ONE registered velocity term (`writeVelocityWeight`), never a second pole.
-   · The clone carries NO material rung: content is never frosted. The housing is the
-     only glass, and it clips its content, so the lens sits outside every glass stack.
-   ════════════════════════════════════════════════════════════════════════ */
-
-.glass-loupe {
-    /* The k-band. K_MAX at rest, K_MIN at speed, both below the 3× layout scale. */
-    --loupe-k-max: 2.6;
-    --loupe-k-min: 1.15;
-    --loupe-k: calc(
-        var(--loupe-k-max) - (var(--loupe-k-max) - var(--loupe-k-min)) *
-            var(--flex-vel, 0)
-    );
-    /* THE INHERITING MIRROR OF THE ONE TERM, and why it has to exist. `--flex-vel` is
-       `@property`-registered `inherits: false` (property-regs.css §18) — load-bearing,
-       because a per-frame write must invalidate ONE element and never a subtree. The
-       velocity writer therefore reaches the LENS and nothing under it, so a descendant
-       that writes `var(--flex-vel)` reads the registered INITIAL VALUE 0, not the live
-       term, and not even its own fallback. `--loupe-k` above is safe by construction —
-       an unregistered custom property substitutes its `var()`s on the element that
-       DECLARES it, so the lens's live value is baked in before the clone inherits it —
-       and this is that same substitution, published under a name, for the one channel
-       the clone reads directly. Never a second velocity pole; the same measurement,
-       carried one level down. */
-    --loupe-vel: var(--flex-vel, 0);
-    --loupe-span: calc(var(--slider-track-height, 1.25rem) * 6);
-    position: fixed;
-    z-index: calc(var(--z-overlay) - 1);
-    inline-size: var(--loupe-span);
-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--loupe-k-max));
-    inset-block-start: var(--loupe-top, 0);
-    inset-inline-start: var(--loupe-left, 0);
-    /* The raise: a `present` spring from a 0.13 seed anchored on the well's centre. The
-       seed is a RATIFIED CONSTANT, written as one — nothing declares `--loupe-scale`
-       anywhere, and this file's own opening law is that a knob whose only declaration is
-       a fallback is a literal wearing a token's name. */
-    translate: -50% -100%;
-    scale: 0.13;
-    transform-origin: 50% 100%;
-    transition:
-        scale var(--spring-present-duration) var(--spring-present),
-        opacity calc(var(--duration-fast) * var(--motion-tempo)) var(--ease-standard);
-    opacity: 0;
-    overflow: hidden;
-    border-radius: var(--radius-pill);
-    pointer-events: none;
-    /* The HOUSING is the only material here, and it is the ONE plate recipe composed
-       at the element (`glass-plate`, on the template) — this rule authors geometry
-       only. The rim reads the lens curvature; the fringe is its dispersion edge. */
-    box-shadow:
-        var(--glass-material-rim),
-        var(--glass-under-shadow-quiet);
-}
-
-.glass-loupe[data-engaged] {
-    scale: 1;
-    opacity: 1;
-}
-
-/* The exit is the entry's own shorter rung — the library's ratified exit clock, not a
-   second literal. */
-.glass-loupe:not([data-engaged]) {
-    transition:
-        scale var(--spring-present-exit-duration) var(--ease-standard),
-        opacity var(--spring-present-exit-duration) var(--ease-standard);
-}
-
-.glass-loupe-clone {
-    --s: 3;
-    position: absolute;
-    inset-block-start: 50%;
-    inset-inline-start: 0;
-    inline-size: calc(var(--loupe-track-w, 0px) * var(--s));
-    block-size: calc(var(--slider-track-height, 1.25rem) * var(--s));
-    border-radius: calc(var(--radius-pill) * var(--s));
-    overflow: hidden;
-    background: var(--glass-slider-track-background, var(--muted-medium));
-    transform: translate(
-            calc(var(--loupe-span) / 2 - var(--loupe-k) * var(--loupe-x, 0px)),
-            -50%
-        )
-        scale(calc(var(--loupe-k) / var(--s)));
-    transform-origin: 0 50%;
-    /* The focus PULL: the lens resolves blur → sharp as the hand settles, coupled to
-       the same velocity term the magnification reads — through the lens's inheriting
-       mirror, because the registered term itself does not cross into this element. */
-    filter: blur(calc(var(--loupe-vel, 0) * 0.75px));
-    transition: filter var(--duration-normal) var(--ease-standard);
-}
-
-/* THE LOUPE IS SCRUBBER-ONLY, and the code says so in ONE place: it mounts off
-   `veiled`, which opens only for the scrubber, so the spectrum never raises a lens and
-   this sheet carries no spectrum arm for it. */
-
-.glass-loupe-fill {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 0;
-    inline-size: var(--loupe-fill-w, 0px);
-    background: var(--slider-range-bg, var(--slider-fill-ink));
-}
-
-/* The value mark is PURE SIGNAL — full-strength ink on the housing's own axis, never
-   clipped by its housing. */
-.glass-loupe-mark {
-    position: absolute;
-    inset-block: 0;
-    inset-inline-start: 50%;
-    inline-size: 2px;
-    translate: -50% 0;
-    background: var(--foreground);
-    opacity: 0.24;
-}
-
-/* Under reduced motion the slider is still: every part changes on a zero clock, so the
-   press, the release's follow-through and the loupe land at once. Glass's reduced-motion
-   fallback (`utilities/a11y-overrides.css`) is a layered rule, and this sheet is
-   unlayered, so it cannot reach the transitions above; each rule that sets one is named
-   again here, after it and at its own specificity. */
+/* Under Reduce Motion nothing lands in one frame and nothing slides past a short clock.
+   A step's travel is the value's own length, so it still tweens, over 100 ms on an
+   ease-out with no spring; every colour the slider changes (its ink, the press plate, a
+   site's fill colour, the spectrum's ring) fades on the same clock. Glass's
+   reduced-motion fallback (`utilities/a11y-overrides.css`) is a layered rule, and this
+   sheet is unlayered, so it cannot reach the transitions above: the clocks are set here,
+   by the system's setting or by `motion`. */
 @media (prefers-reduced-motion: reduce) {
-    .glass-slider,
-    .slider-track,
-    .slider-thumb,
-    .glass-slider[data-held] .slider-range,
-    .glass-slider:active .slider-range,
-    .glass-slider:not(:active):not([data-held]) .slider-range,
-    .glass-slider:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before,
-    .glass-loupe,
-    .glass-loupe:not([data-engaged]),
-    .glass-loupe-clone {
-        transition-duration: 0s;
+    .glass-slider {
+        --slider-step-curve: var(--ease-out);
+        --slider-fade: var(--duration-instant);
+        --slider-press-clock: var(--duration-instant) var(--ease-standard);
     }
-    /* A ring's ink still fades: it moves nothing. */
-    .slider-track,
-    .slider-thumb {
-        transition: outline-color var(--duration-instant) var(--ease-standard);
+    .glass-slider[data-travel] {
+        --slider-step-duration: var(--duration-instant);
     }
-    .glass-loupe-clone {
-        filter: none;
-    }
+}
+
+.glass-slider:is([data-motion="reduced"], [data-motion="off"]) {
+    --slider-step-curve: var(--ease-out);
+    --slider-fade: var(--duration-instant);
+    --slider-press-clock: var(--duration-instant) var(--ease-standard);
+}
+
+.glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
+    --slider-step-duration: var(--duration-instant);
 }

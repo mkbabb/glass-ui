@@ -62,8 +62,8 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 ```
 
 A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
-`--slider-thumb-bg` the scrubber's thumb (`--foreground` when unset). Set either on the Slider
-or on any ancestor.
+`--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
+single value draws only with `knob`. Set either on the Slider or on any ancestor.
 
 The fonts come in two optional entries. `styles/font-files` declares Plus
 Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
@@ -221,6 +221,10 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
 | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
 | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
 
+**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55 where the page carries 0.48, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+
+**The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface solid, a dock included, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+
 Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radius-card` + offset card shadow) and `.glass-pill` (resting + pill radius + press feedback). Commands use `<Button>` so geometry, semantics, focus, and press behavior retain one owner. See [`docs/canon/glass-system.md`](./docs/canon/glass-system.md) for the adaptive-legibility axes (`--glass-tint-*`, `--glass-accent`, the dark transmissive-material arm).
 
 ## Design Tokens
@@ -248,7 +252,7 @@ Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--sha
 | `--shadow-color` | the colour every elevation shadow mixes from |
 | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
 | `--glass-shadow-capsule` | capsule chrome (dock controls, segmented pills); it defaults to the floating tier |
-| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under a glass surface |
+| `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
 | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
 | `--shadow-dock`, `--shadow-dock-collapsed` | the dock's glow, open and collapsed |
 | `--shadow-dock-override` | unset by default; set it on a dock to replace both dock shadows with one value |

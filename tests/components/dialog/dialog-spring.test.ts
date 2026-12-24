@@ -62,7 +62,7 @@ describe("DialogContent — spring entrance", () => {
             mounted.push(mountDialog());
             expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
             mounted.push(mountDialog({}, { origin: new DOMRect(10, 10, 40, 40) }));
-            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("panel");
+            expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("bloom");
             // An opener that has left the page gives no rect, so the plate presents in place.
             mounted.push(mountDialog({}, { origin: document.createElement("button") }));
             expect(toValue(spy.mock.calls.at(-1)![0].preset)).toBe("present");
@@ -72,9 +72,10 @@ describe("DialogContent — spring entrance", () => {
         }
     });
 
-    it("grows a plate that fills the room on bloom, and a smaller one on the panel row", async () => {
+    it("grows a plate from its origin on bloom at every size, so it never passes its box", async () => {
         const spy = vi.spyOn(springMountModule, "useSpringMount");
-        // jsdom's viewport is 1024 × 768: the room is half of it or more each way.
+        // jsdom's viewport is 1024 × 768: a small plate, one that fills the room, and a wide
+        // short one.
         let box = { x: 312, y: 234, width: 400, height: 300 };
         vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockImplementation(function (
             this: HTMLElement,
@@ -93,12 +94,11 @@ describe("DialogContent — spring entrance", () => {
             return row;
         };
         try {
-            expect(await rowOnce()).toBe("panel");
+            expect(await rowOnce()).toBe("bloom");
             box = { x: 62, y: 34, width: 900, height: 700 };
             expect(await rowOnce()).toBe("bloom");
-            // Wide but short is not the room.
             box = { x: 12, y: 234, width: 1000, height: 300 };
-            expect(await rowOnce()).toBe("panel");
+            expect(await rowOnce()).toBe("bloom");
         } finally {
             vi.restoreAllMocks();
         }

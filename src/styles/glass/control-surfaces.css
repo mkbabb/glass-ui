@@ -39,7 +39,8 @@
            the field height WITHOUT a recipe fork — ONE substitution rung, the
            cohort is still the source. */
         height: var(--control-pill-h, var(--control-h-md));
-        border-radius: var(--radius-pill);
+        /* A field: the control corner, bounded at the pill (_shared/field/control.css). */
+        border-radius: min(var(--radius-control), var(--radius-pill));
         /* The resting field edge reads as an enclosed control at rest
            (~15%α — ~2× an 8% glass-wash floor, which vanishes on cream). The
            `:focus-visible` accent ring + the `:user-invalid`/`[aria-invalid]`
@@ -109,12 +110,15 @@
         background-color: var(--control-surface-fill);
         border: 1px solid var(--control-surface-border);
         backdrop-filter: var(--control-surface-blur);
-        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
+           and the lift's among them (glass/defined.css). */
         --_transition-reduced:
             --control-surface-fill var(--duration-control) var(--ease-standard),
             --control-surface-rim var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         transition:
             --control-surface-fill var(--engage-control-engage-release)
@@ -131,6 +135,26 @@
     }
     .control-surface:hover:not(:disabled, [data-disabled]) {
         --control-surface-fill: var(--control-surface-bg-hover);
+    }
+
+    /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
+       or backdrop of its own, and its hover still steps the fill. Its edge is the
+       perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
+       trigger's always, a toggle item's while on (it keeps its fill), none while off. */
+    :is([data-seats], .glass-dock) .control-surface {
+        --control-surface-bg: transparent;
+        --glass-floor-fill: transparent;
+        --control-surface-rim: color-mix(
+            in oklab,
+            var(--foreground) calc(var(--ink-perimeter) * 100%),
+            transparent
+        );
+        --glass-rim-top: 0 0 #0000;
+        --glass-rim-bottom: 0 0 #0000;
+        backdrop-filter: none;
+    }
+    :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
+        --control-surface-rim: transparent;
     }
 
     /* Keyboard-focus ring only. Was bare `:focus` (showed the
@@ -199,5 +223,11 @@
        surface. */
     .glass-wash[role="combobox"] {
         border-color: var(--surface-tint-15);
+    }
+
+    /* The Select trigger is a field: the control corner, bounded at the pill
+       (_shared/field/control.css). A class the site passes still wins. */
+    [data-slot="select-trigger"] {
+        border-radius: min(var(--radius-control), var(--radius-pill));
     }
 }

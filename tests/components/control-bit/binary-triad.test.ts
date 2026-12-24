@@ -173,7 +173,7 @@ describe("W-CONTROL-BIT — the binary triad", () => {
          * not a disc) rode bundler ordering rather than the cascade. The register's own
          * fallback idiom removes the tie: the ROLE declares or it does not, and the
          * face's `var()` fallback is the disc every non-declaring member wears. */
-        expect(checkbox).toContain("--control-bit-radius: var(--radius-md)"); // 6 = 0.30 × 20
+        expect(checkbox).toContain("--control-bit-radius: var(--radius-mark)"); // 4, the mark role
         expect(register).toContain(
             "border-radius: var(--control-bit-radius, var(--radius-pill))",
         );

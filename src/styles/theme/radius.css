@@ -12,59 +12,65 @@
 
 /* ═══════════════════════════════════════════════════════════════════════════
    RADIUS ROLE CANON — the single source (iOS-27 codex law 4: radius as a
-   concentrically-nested ROLE grammar). One authoritative role→token→shape table;
-   the band's siblings cite THIS, not scattered inline comments.
+   concentrically-nested ROLE grammar). Three roles, each one token a theme sets;
+   every alias below reads one of them.
 
-   Role                            Token             Value    Shape       Grammar
-   ─ icon / single tap-target      --radius-circle   50%      round       single tap-target
-   ─ control / field / mode / cta  --radius-control  1rem     round       a stadium up to 32px tall,
-                                                                          a 16px corner above
-   ─ wrapping or wide control      --radius-bar      12px     round       Button, ToggleGroupItem,
-                                                                          SegmentedTabs past their
-                                                                          rung (data-shape="bar")
-   ─ multi-line field / stepper    --radius-field    16px     soft-rect   a box is not a stadium
-   ─ content card / popover        --radius-card     16px     squircle@lg content container (R28-40)
-   ─ alert                         --radius-card     16px     round       a presented plate — the
-                                   (rounded-card)                         same rank as the card,
-                                                                          never shadcn's rounded-lg
-   ─ toast                         --radius-card     16px     round       floats ABOVE the card
-                                   (rounded-card)                         band; never LESS rounded
-                                                                          than what it floats over
-   ─ dialog / sheet surface        --radius-3xl      24px     round       the ROOM role. PROPORTION
-                                                                          :233 binds room to
-                                                                          "dialog, sheet, drawer"
-                                                                          BY NAME, and room = 1.5 ×
-                                                                          card with r − pad = 4 IS
-                                                                          the consistency F48 asked
-                                                                          for. The surfaces read the
-                                                                          rung directly; the
-                                                                          `--radius-dialog` ALIAS
-                                                                          still binds card and its
-                                                                          re-point is the batched
-                                                                          roster cut's
-   ─ card corner="room"           --radius-3xl      24px     round       a card over the page is
-                                                                          a room, as a dialog is
-   ─ panel / configurator          --radius-panel    12px     squircle    group box, not a pill
-   ─ dock shape="rounded"          --radius-card     16px     round       a plate silhouette; a
-                                                                          ROLE bind, not a rung
-   ─ sheet / bigdock               --radius-3xl      24px     squircle    large glass overlay
-   ─ slider track                  --radius-pill     capsule  round       tall capsule
-   ─ media tile (skeleton/avatar/  --radius-media    10px     soft-rect   media/tile surface —
-     command)                      (= --radius)                           NOT the Input pill
+   Role       Token              Value   Reads            On
+   ─ mark     --radius-mark      4px     --radius-sm      a badge (a count or a tag), the
+                                                          keycap, the checkbox's box, the
+                                                          Metric's loading bar, the
+                                                          Slider's readout, the relay's
+                                                          floor
+   ─ control  --radius-control   6px     --radius-md      Button (its icon arm too),
+                                                          ToggleGroup item, a SegmentedTabs
+                                                          tab and indicator, Input,
+                                                          Textarea, SelectTrigger, the
+                                                          Command field, the Chip's
+                                                          `rounded` and `icon` shapes,
+                                                          `.glass-capsule`, `.input-pill`
+   ─ surface  --radius-surface   10px    --radius         card, the room card, dialog,
+                                                          sheet, popover, menu, select,
+                                                          hint, toast, a table's card,
+                                                          panel, a media tile, the Chip's
+                                                          `cell` shape
 
-   RADIUS SCALES WITH SIZE (U/B7, the owner's order of 2026-10-19: "this pill is too
-   rounded to be that large"). `--radius-pill` is `1rem`. The engine clamps a radius to
-   half the box's shorter side, so a box 32px tall or less still renders a full
-   stadium, and a 44px bar renders 16px corners. A circle is `--radius-circle` (50%),
-   never the pill.
+   The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`,
+   `--radius-bar` and `--radius-strip` read `--radius-control` (the last three
+   bounded); `--radius-badge` and
+   `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
+   `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
+   `--radius-card`. A theme sets the three role tokens and reaches every corner
+   except a value named for the round shape. `--radius-control: var(--radius-stadium)`
+   at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
+   the Dialog's close button draws half its own height, and a field (Input, Textarea,
+   the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
+   it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+   (`--radius-strip`) are bounded at `--radius-xl`, so they keep 11.3's 12 px rather
+   than round ends. A menu row and a Select option stay within their plate
+   (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
+   corners: a full pill only on a control 32 px tall or less.
 
-   THE BUTTON STADIUM BOUND. A stadium is `h/2` OF THE CONTROL RUNG, not of the box.
-   A radius larger than half the box is clamped by the engine to half the ACTUAL
-   block-size, so a control whose label wraps grows a balloon — the curvature tracks
-   the content instead of the control. Any control that can wrap resolves its corner against its
-   own control rung (`.button` → `calc(var(--button-size) / 2)`, where --button-size
-   IS `--control-h-{xs,sm,md,lg}`); single-line is byte-identical to the stadium it
-   replaces, and wrapped/multi-line keeps single-line curvature.
+   ROUND STAYS ROUND where the shape is the meaning: `--radius-pill`,
+   `--radius-circle` and `--radius-stadium` keep their values for true capsules (the
+   Slider's band and its grown ground, the scroll-progress rim, pager dots, the
+   status dot, the timeline, scrollbars, a sheet's grip, avatars with
+   `shape="circle"`).
+
+   ONE TEST FOR A PUBLIC VALUE NAMED FOR A SHAPE. A value whose name names a shape,
+   and whose own documentation defines it by that shape, means that shape: it keeps
+   it, and a new shape for it waits for a major (the Chip's and the dock's
+   `shape="pill"`, Avatar's `shape="circle"`). A value named for a material, a role or
+   a content means that, and its corner is one of its looks, which a minor may move
+   (`.glass-capsule`, SegmentedTabs' `variant="pill"`, the Chip's `icon` and `cell`,
+   Avatar's `shape="square"`, which reads `--radius-media`).
+
+   DOCKS. A dock's corner is set by its `shape`, and each shape's rest reads its own
+   token: `pill` the stadium, bounded by `--radius-dock`; `rounded` `--radius-card`;
+   `card` `--radius-dock-card`. A pill dock's scrolled edge cuts to `--radius-card`.
+
+   `--radius-pill` is `1rem`. The engine clamps a radius to half the box's shorter
+   side, so a box 32px tall or less renders a full stadium and a 44px box renders
+   16px corners. A circle is `--radius-circle` (50%), never the pill.
 
    THE NESTING LAW (boundary-sharing, not an absolute silhouette ban). Concentric
    subtraction applies when two painted surfaces SHARE A BOUNDARY: an inner plate
@@ -99,21 +105,14 @@
    control.css`, imported through a Vue SFC `<style src>`, NOT the index.css
    Tailwind cascade) vanished from runtime :root and ~~TagsInput/~~Textarea/dialog
    fields fell back to 0px instead of the ruled 16px. [2026-08-09 · BK #66 CLOSE · RT-18A] the
-   tags-input reader is deleted; `_shared/field/control.css:184` is the sole
-   surviving `var(--radius-field)` reader and the `static` keyword still carries it. Static keeps the whole
-   canon present so a receiver's `var(--radius-field)` always resolves. */
+   tags-input reader is deleted; glass's own fields now draw their bound at the element,
+   so no glass file reads `var(--radius-field)`. Sites read it for their own tiles, and
+   `static` keeps the whole canon present so a receiver's `var(--radius-field)` always
+   resolves. */
 @theme static {
-    /* THE ROOT OF THE LADDER, and its provenance stated once. `0.625rem` (10px) is
-       shadcn's literal default, carried verbatim; it is the CONTROL rung — a box you
-       type in, press, or read as an annotation, ≈0.25 × h at h=40. Five names
-       collapse onto it (`--radius-lg`, `--radius-media`, `--radius-button`,
-       and the root itself), which is why the value is
-       declared HERE exactly once and every one of them is a `var()` alias — retuning
-       the control corner is a one-line act. NOTE the shadcn inheritance in the NAME,
-       not the value: `--radius-lg` is 10px here, where Tailwind's own `lg` rung is
-       8px. The de-shadcn RENAME of this root is a public-surface act (it sits in
-       `tokens/manifest.ts`) and is routed to the export owner; the VALUE and its role
-       are ratified as they stand. */
+    /* THE ROOT OF THE LADDER. `0.625rem` (10px) is shadcn's literal default, carried
+       verbatim; it is the SURFACE rung (`--radius-surface`). `--radius-lg` also reads
+       it, so `--radius-lg` is 10px here where Tailwind's own `lg` rung is 8px. */
     --radius: 0.625rem;
     --radius-xs: 4px;
     --radius-sm: 4px;
@@ -132,74 +131,49 @@
        `50%` draws an oval). The dock in every posture. */
     --radius-stadium: calc(infinity * 1px);
 
+    /* The three roles (the canon above). A theme sets these three. */
+    --radius-mark:    var(--radius-sm);
+    --radius-surface: var(--radius);
+
     /* Semantic radius aliases — plain @theme (not inline; see header note).
        Value-identical siblings (e.g. --radius-card + --radius-dialog) would
        collapse + drop a rounded-* utility under inline; plain mints each
        alias's own var. */
     --radius-lg:      var(--radius);
-    --radius-card:    var(--radius-2xl);
-    --radius-panel:   var(--radius-xl);
+    --radius-card:    var(--radius-surface);
+    --radius-panel:   var(--radius-surface);
     /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
        label, a box taller than its rung, or wider than 20rem) carries
-       `data-shape="bar"` and takes this corner (U/B7 G1-7). */
-    --radius-bar:     var(--radius-panel);
-    /* The dialog SURFACE is a ROOM (24), not a card — `dialog/styles.css` and
-       `sheet/styles.css` read the room rung directly. This ALIAS still binds card, and
-       moving it is not W-DIALOG's byte: two active register seats state the card bind by
-       predicate, so the re-point is the batched roster cut's (W-GATE-COLLAPSE), routed
-       with grounds. Until then the alias governs its other readers (the configurator
-       relay, the demo preset knob, the radii story) and the modal surfaces do not. */
+       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
+       so a control that rounds its ends does not round a bar into a capsule. */
+    --radius-bar:     min(var(--radius-control), var(--radius-xl));
+    /* The dialog's corner follows the card's. */
     --radius-dialog:  var(--radius-card);
-    /* Media-tile corner rung (Skeleton / Avatar-square / Command input). This is
-       the true role of the rung formerly misnamed `--radius-input`: its consumers
-       are media/tile surfaces, NOT the Input — which reads `--radius-pill` (the
-       stadium) per `_shared/field/control.css`. Renamed clean-break (no
-       legacy alias) so retuning tile rounding never silently reshapes the Input. */
-    --radius-media:   var(--radius);
-    --radius-button:  var(--radius);
-    /* Form-radius unification. `--radius-field` is the non-pill field
-       rung the multi-line / stepper form atoms (Textarea, NumberFieldInput)
-       resolve so a multi-line box stops inheriting the stadium pill;
-       single-line controls (Input, SelectTrigger) keep the pill — INCLUDING inside a
-       dialog: the former modal-scoped `field/control.css` override was the operative
-       producer of the concentric inversion and is deleted. `--radius-control`
-       is the semantic control-corner rung that retires the raw `rounded-sm` (4px)
-       on Checkbox + base Tabs onto a softer, named radius. One geometry language
-       across the form family — token + class only, no new primitive. */
-    --radius-field:   var(--radius-2xl);
-    /* (Law 2 — capsule-vs-card) — the BOUNDED strip rung a
-       COLUMN-STACK variant of a stadium base re-binds onto. A multi-row segmented
-       track cannot wear the pill rung, which is a 16px corner on a tall box. ≈12px sits between
-       --radius-control (the stadium pill) and --radius-card (1rem) — a soft
-       rounded-rect, never a stadium. The vertical SegmentedTabs track reads it;
-       the shipped concentric track calc re-resolves the corner off it for free. */
-    --radius-strip:   0.75rem;
-    /* The small-inline-control corner rung is a STADIUM, not a
-       fixed small px. A fixed `--radius-md` (6px) reads SQUARE on a 16-24px control
-       (6px on a 16px box = 0.38-of-height — a rounded-rect, not a pill); the iOS-27
-       small-control silhouette is a near-stadium pill where the radius SCALES with the
-       control (clamped to half-height by the engine, so a 16px control reads an
-       8px-radius pill — soft at every size). This retires the raw
-       `rounded-sm` (4px) on Checkbox + base Tabs AND the small-control square class in
-       ONE rung. The `card` toggle TILE keeps `--radius-card` (the large glass surface
-       keeps its 1rem squircle — only the small inline controls re-round). The corner-
-       SHAPE squircle axis reads at LARGE radius only (ROUND set = card+pill for small),
-       so the small pills stay ROUND (no regression). */
-    --radius-control: var(--radius-pill);
-    --radius-badge:   var(--radius-pill);
+    /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
+    --radius-media:   var(--radius-surface);
+    --radius-button:  var(--radius-control);
+    /* The field corner: the control corner, bounded at the pill, as glass's own fields
+       draw it at their element (_shared/field/control.css). */
+    --radius-field:   min(var(--radius-control), var(--radius-pill));
+    /* The vertical SegmentedTabs strip's corner: the control corner, bounded at
+       12 px as the bar is; the concentric track calc re-resolves the track's corner
+       off it. */
+    --radius-strip:   min(var(--radius-control), var(--radius-xl));
+    /* The control role: a finite corner on every control at every height, the
+       touch floor included. A badge is a count or a tag, so it reads the mark role. */
+    --radius-control: var(--radius-md);
+    --radius-badge:   var(--radius-mark);
     /* The dock rests as a capsule: its corner is half its cross extent in every
        posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
        the morph between postures changes no silhouette. A host that wants the bar
        corner sets `--radius-dock: 1rem` on itself. */
     --radius-dock:    var(--radius-stadium);
-    /* The segmented-control register. On a strip up to 32px tall the pill rung
-       clamps to half-height (a true end-cap); a taller strip takes 16px corners. The
-       value.js DESIGN.md idiom: the role-bearing pill token, NOT a hand-rolled
-       `rounded-full`. A consumer retunes the tab geometry via `:root { --radius-tab }`. */
-    --radius-tab:     var(--radius-pill);
-    /* The big-dock card shell's default (comfortable-density) radius.
-       The density-scaled --dock-card-radius (dock.css) resolves through this. */
-    --radius-dock-card: var(--radius-3xl);
+    /* A SegmentedTabs tab and its indicator. A consumer retunes the tab geometry
+       via `:root { --radius-tab }`. */
+    --radius-tab:     var(--radius-control);
+    /* A `shape="card"` dock's corner, the surface rung (`--dock-card-radius` on a dock
+       reads it). */
+    --radius-dock-card: var(--radius-surface);
     /* `--radius-tooltip` IS DELETED — clean break, no alias (#89 W-OVERLAY,
        D-14). It aliased `--radius-lg` → `--radius`, the raw 0.625rem shadcn
        root, so the family carried THREE corners: menu/panel 16, plate 12, hint
@@ -220,9 +194,9 @@
        is Chrome-only / non-Baseline — BOOKED, never a masking fallback. These are
        the DEFAULT (root) channel values a container overrides per-scope: the
        identity default `--radius-inset: 0px` makes an un-nested card read
-       `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (4px) is the
-       minimum a nested corner never rounds below. */
-    --radius-floor:   var(--radius-xs);
+       `--radius-ctx` (= --radius-card) unchanged, and `--radius-floor` (the mark
+       role, 4px) is the minimum a nested corner never rounds below. */
+    --radius-floor:   var(--radius-mark);
     --radius-ctx:     var(--radius-card);
     --radius-inset:   0px;
 

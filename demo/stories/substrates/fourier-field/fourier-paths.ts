@@ -1,20 +1,15 @@
 // The curated shape-trace path library for the foreground Fourier studio
 // studio. Each entry is a closed point set in a centered
 // unit box (x,y ∈ roughly [-0.5, 0.5]; y grows DOWNWARD, screen convention) fed
-// through `dftFromPoints` — the forward DFT — to produce the SAME-engine spectrum
-// that `partialSumAt`, `positionsAt` reconstruct. This is `dftFromPoints`'s
-// Studio consumer face: the forward
-// transform gains a rendered consumer beyond its E1 easter-egg use, and the ℱ
-// wordmark is drawn by its own Fourier epicycles.
+// through `spectrumOf`, `@mkbabb/fourier`'s forward transform, to produce the
+// spectrum the field reconstructs, so the ℱ wordmark is drawn by its own Fourier
+// epicycles.
 //
 // The ℱ wordmark reuses the hand-traced glyph the redraw egg already ships
 // (./fGlyphPoints.ts — colocated with this, its ONE consumer, at the eggs delete) — one source of truth for the brand outline. The
 // heart + star are authored here as their own closed parametric curves.
 
-import {
-    dftFromPoints,
-    type BasisComponent,
-} from "@glass/components/fourier-field";
+import { spectrumOf, toComponents, type BasisComponent } from "@mkbabb/fourier";
 import { fGlyphPoints } from "./fGlyphPoints";
 
 /** A curated trace source: a label + the closed point set + its DFT spectrum. */
@@ -26,9 +21,9 @@ export interface FourierShape {
     /** The closed outline, centered unit box, resampled uniformly by arc length. */
     readonly points: readonly [number, number][];
     /**
-     * The forward-DFT spectrum the SAME engine (`partialSumAt`/`positionsAt`)
-     * reconstructs. Frequencies are already in epicycle order (0, +1, -1, +2, …);
-     * the DC (index 0) term is the centroid (≈0 since the outlines are centered).
+     * The forward transform's spectrum, every harmonic to Nyquist, in frequency
+     * order (0, +1, -1, +2, …); the DC (index 0) term is the centroid (≈0 since
+     * the outlines are centered).
      */
     readonly spectrum: BasisComponent[];
 }
@@ -127,16 +122,21 @@ function starPoints(points = 5, samples = 256): [number, number][] {
 
 /**
  * Build a {@link FourierShape} from a label and closed point set. This is the sole
- * forward-DFT call site and each shape is memoized at module load.
+ * forward-transform call site and each shape is memoized at module load. The
+ * package lists components by amplitude; the shape keeps them in frequency order.
  */
 function makeShape(key: string, label: string, points: [number, number][]): FourierShape {
-    return { key, label, points, spectrum: dftFromPoints(points) };
+    const flat = Float64Array.from(points.flat());
+    const spectrum = toComponents(spectrumOf(flat, points.length / 2)).sort(
+        (a, b) => Math.abs(a.index) - Math.abs(b.index) || b.index - a.index,
+    );
+    return { key, label, points, spectrum };
 }
 
 /**
  * The curated trace library — the ℱ wordmark (the brand mark, reused from the
- * redraw egg), a heart, and a 5-point star. Each carries its forward-DFT spectrum
- * ready for the studio's `partialSumAt`/`positionsAt` reconstruction.
+ * redraw egg), a heart, and a 5-point star. Each carries its spectrum, ready for
+ * the field's mint.
  */
 export const FOURIER_SHAPES: readonly FourierShape[] = [
     makeShape("f-mark", "ℱ wordmark", fGlyphPoints(160)),

@@ -261,6 +261,8 @@
     .glass-dock {
         pointer-events: none;
         --glass-level: var(--glass-level-dock);
+        /* The site's opaque switch eases the level here; a theme's turn lands with the page. */
+        transition: --glass-level var(--dock-motion-fast);
         --dock-control-hover-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--dock-hover-step), transparent);
         --dock-control-active-bg: color-mix(in oklab, var(--dock-fg-on-aurora, var(--foreground)) var(--_dock-current-step, 10%), transparent);
         --glass-capsule-fill: var(--dock-control-active-bg);
@@ -283,13 +285,13 @@
     }
 
     /* A seat follows the dock's corner across its padding, never under the control corner
-       (`--radius-md` until the control rung is named): a rounded square in a rounded or card
+       (`--radius-control`): a rounded square in a rounded or card
        dock, a circle in a pill, where the seat's own half-size default stands. */
     .glass-dock.shape-rounded {
-        --_dock-seat-corner: max(var(--radius-md), calc(var(--radius-card) - var(--dock-padding-block)));
+        --_dock-seat-corner: max(var(--radius-control), calc(var(--radius-card) - var(--dock-padding-block)));
     }
     .glass-dock.shape-card {
-        --_dock-seat-corner: max(var(--radius-md), calc(var(--dock-card-radius) - var(--dock-padding-block)));
+        --_dock-seat-corner: max(var(--radius-control), calc(var(--dock-card-radius) - var(--dock-padding-block)));
     }
 
     /* Inside a dock a press is the seat's press scale and 2 % of the ink over its own

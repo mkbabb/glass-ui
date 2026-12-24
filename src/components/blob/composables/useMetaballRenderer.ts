@@ -48,12 +48,10 @@ interface UseMetaballRendererOptions {
     easeConfig?: (nowMs: number, easeMs: number) => boolean;
     /**
      * Reveal-bloom consumer door, paired with `AuroraRuntimeOptions.revealBloom`.
-     * chromatic runtimes). The one-shot cold-first-VISIBLE `filter`-bloom
+     * chromatic runtimes). The one-shot cold-first-VISIBLE opacity fade
      * (`data-substrate-reveal` → `@keyframes substrate-reveal-bloom`). Defaults
-     * `true` — the blob keeps a materialize entrance, but the keyframe is now
-     * PALETTE-HONEST (brightness/saturate never dip below 1, viz-reveal.css), so it
-     * never transits a `brightness<1`/`saturate<1` gray veil over
-     * the chromatic field. A consumer or arrival-sync host
+     * `true` — the blob keeps a materialize entrance, a fade alone, which never
+     * lifts or dims the chromatic field. A consumer or arrival-sync host
      * opts out with `false`.
      */
     revealBloom?: boolean;
@@ -168,10 +166,8 @@ export function useMetaballRenderer(
             // One lifecycle owns the IO warm-band park.
             composeIntersectionPark: true,
             intersectionRootMargin: "200px",
-            // Blob keeps reveal bloom enabled for its materialize entrance,
-            // but the `substrate-reveal-bloom` keyframe is now PALETTE-HONEST (no
-            // brightness<1/saturate<1 veil over the chromatic field — viz-reveal.css).
-            // A consumer opts out via `revealBloom: false`.
+            // Blob keeps the reveal enabled for its materialize entrance, an opacity
+            // fade alone (viz-reveal.css). A consumer opts out via `revealBloom: false`.
             revealBloom: options.revealBloom ?? true,
             contextAttrs: {
                 alpha: true,

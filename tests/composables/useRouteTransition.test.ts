@@ -244,3 +244,39 @@ describe("routeTransition — the substrate's fallbacks still apply", () => {
         expect(nameOf(source)).toBe("");
     });
 });
+
+describe("routeTransition — under Reduce Motion nothing is named", () => {
+    // The sheet's reduced rule holds every group at its new box. A named window's old
+    // picture would then be drawn at the destination's size while it fades, so the
+    // mechanism names nothing there and the root pair carries the cross-fade.
+    it("names neither the window nor its label, on either side, and still runs the transition", async () => {
+        stubNativeTransition();
+        const original = window.matchMedia;
+        window.matchMedia = ((query: string) => ({
+            matches: query.includes("prefers-reduced-motion"),
+            media: query,
+            addEventListener: () => {},
+            removeEventListener: () => {},
+        })) as unknown as typeof window.matchMedia;
+        try {
+            document.body.innerHTML = `<a id="cell"><span data-route-label>Forms</span></a><article id="page"></article>`;
+            const source = document.querySelector<HTMLElement>("#cell")!;
+            const label = document.querySelector<HTMLElement>("[data-route-label]")!;
+            const target = document.querySelector<HTMLElement>("#page")!;
+            const seen: string[] = [];
+            const mutate = vi.fn(() => {
+                seen.push(nameOf(source), nameOf(label));
+            });
+
+            const { finished } = routeTransition({ nav: "zoom", source, target: () => target, mutate });
+            await Promise.resolve();
+            seen.push(nameOf(target));
+            await finished;
+
+            expect(mutate).toHaveBeenCalledTimes(1);
+            expect(seen).toEqual(["", "", ""]);
+        } finally {
+            window.matchMedia = original;
+        }
+    });
+});

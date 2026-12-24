@@ -111,7 +111,8 @@
     }
 
     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
-       Below 30rem a Select's sheet and a dock's menu cover much of the page, so they
+       Below 30rem a Select's list (its sheet, or a short list at its field) and a dock's
+       menu stand over much of the page, so they
        wear the overlay rung's ink and blur on a plate firmed toward the card: still
        glass, tinted by what is behind it, with every line on it at 4.5:1 over a busy
        ground in both schemes, the muted ones included. Its level is 0.25 of glass's,
@@ -178,6 +179,13 @@
             backdrop-filter: none;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css): the root qualifier adds no
+       weight, so the twin ranks as the bracket above does. Its blur is the overlay
+       rung's, which the switch thins and then sets to `none` from `<body>`; the level is
+       its own, so it firms in the flip's frame. */
+    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
+        --glass-level: 0;
+    }
 
     /* ── static — the plate that samples no backdrop (the `backdropMode` axis) ──
        A plate in the page flow over a still field: nothing passes behind it but the
@@ -234,6 +242,6 @@
         );
         box-shadow: inset 0 1px 2px
             color-mix(in srgb, var(--foreground) 8%, transparent);
-        border-radius: var(--radius-md);
+        border-radius: var(--radius-control);
     }
 }

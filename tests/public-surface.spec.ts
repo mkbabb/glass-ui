@@ -395,8 +395,13 @@ const subpathRuntimeExports = [
     { subpath: "motion-core", surface: MotionCore, name: "useReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "readReducedMotion" },
     { subpath: "motion-core", surface: MotionCore, name: "useIntersectionPause" },
+    // The two-way scroll latch: the headless observer and the directive.
+    { subpath: "motion-core", surface: MotionCore, name: "useScrollLatch" },
+    { subpath: "motion-core", surface: MotionCore, name: "vLatch" },
     // The INP-under-load lever. Engine-free (`/motion-core`).
     { subpath: "motion-core", surface: MotionCore, name: "useYieldToMain" },
+    // The strip's overflow reading, each end apart, with its pan.
+    { subpath: "motion-core", surface: MotionCore, name: "useStripOverflow" },
     { subpath: "motion-core", surface: MotionCore, name: "yieldToMain" },
     { subpath: "motion", surface: Motion, name: "DAMPING" },
     { subpath: "motion", surface: Motion, name: "SNAP_THRESHOLD" },
@@ -646,7 +651,7 @@ describe("Row 8 package falsifiers", () => {
     it("keeps the required peer and CSS manifest contract", () => {
         const manifest = JSON.parse(readFileSync("package.json", "utf8"));
         const lock = JSON.parse(readFileSync("package-lock.json", "utf8"));
-        expect(manifest.peerDependencies["@mkbabb/keyframes.js"]).toBe("^6.0.0");
+        expect(manifest.peerDependencies["@mkbabb/keyframes.js"]).toBe("^6.6.1");
         expect(manifest.peerDependenciesMeta).not.toHaveProperty("@mkbabb/keyframes.js");
         // [2026-08-25] The pencil peer is RETIRED: the hand voice derives its own
         // geometry from five closed-form laws, so the one subpath that named this peer

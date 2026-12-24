@@ -1,7 +1,7 @@
 /* tokens/scheme-motion.css
    §-1 color-scheme · §0 font · §1 duration · §2.W/§2.X motion-weight + cartoon-punch ·
    §2.A ambient-motion · §2.B/§2.C · §3 z-index.
-   The §2 EASING block (spring linear() curves + per-spring duration clocks +
+   The §2 EASING block (spring curves + per-spring duration clocks +
    goo-flow curves + cubic-bezier cores/aliases) live in the adjacent
    scheme-spring.css to hold the no-god-module 500-line bound; it @imports
    IMMEDIATELY AFTER this file (same :root cascade slot).
@@ -139,14 +139,14 @@
     --motion-weight: 0.618;
 
     /* ═══════════════════════════════════════════════
-       §2.X — the loud register, capped at panel
+       §2.X — the loud register, which glass no longer reads
 
-       `--ease-cartoon-punch` names the loud arrival (a selectable chip, the slider's
-       release, the cartoon cast) but rides the panel spring: nothing in glass
-       overshoots past panel (about 4%). The former hand-shaped linear() (a dip below
-       zero, then a 1.22 peak) is cut. A line that plays it takes the panel's own
-       clock, `--spring-panel-duration`: over a shorter length the curve runs faster
-       than its spring. Under reduced motion it re-aliases to `--ease-standard`
+       `--ease-cartoon-punch` is the panel spring under another name, and it passes its
+       target. A control or an entrance never does, so glass reads it nowhere: what it
+       eased now rides the present spring. It stays declared for a site's own lines; a
+       site's own spatial morph that should keep the panel spring's overshoot reads
+       `--spring-panel` on `--spring-panel-duration`, and an entrance reads
+       `--spring-bloom`. Under reduced motion it re-aliases to `--ease-standard`
        (below). */
     --ease-cartoon-punch: var(--spring-panel);
 
@@ -269,6 +269,13 @@
     :root {
         --motion-weight: 0;
         --ease-cartoon-punch: var(--ease-standard);
+        /* The effect clocks: a fade or a colour change on one of these keeps running, on
+           150 ms or less. The spatial clocks are 0s (scheme-spring.css), so nothing on them
+           travels; the two below 150 ms keep their lengths. */
+        --duration-fast: 0.15s;
+        --duration-normal: 0.15s;
+        --duration-slow: 0.15s;
+        --duration-panel: 0.15s;
         /* The interactive-spatial DEFAULT loses its
            overshoot under reduce (the vestibular floor). The re-alias is homed in
            scheme-spring.css BESIDE its base `--transition-liquid-spatial: var(--spring-*)`

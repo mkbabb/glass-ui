@@ -386,23 +386,6 @@
     }
 
     /* Under reduced motion the light still fades, centred and still, as it is an opacity:
-       its clock is `!important`, since the reduced-motion layer comes later and zeroes
-       every normal one. */
-    @media (prefers-reduced-motion: reduce) {
-        .glass-specular-track::before,
-        :is(
-                .glass-wash,
-                .glass-quiet,
-                .glass-resting,
-                .glass-floating,
-                .glass-overlay,
-                .dock-icon-button,
-                .dock-tab-button,
-                .dock-select-trigger,
-                .dock-dropdown-trigger,
-                :where(.button.glass-capsule)
-            )::before {
-            transition-duration: 150ms !important;
-        }
-    }
+       its legs ride the fast and normal clocks, which reduced motion holds to 150 ms
+       (tokens/scheme-motion.css). */
 }

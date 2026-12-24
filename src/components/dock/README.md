@@ -184,7 +184,10 @@ A plate outside a dock that should read as the dock's, such as a neck between tw
 or a bare plate, applies the `glass-plate` utility with
 `--glass-veil-tier: var(--glass-veil-dock)` and `--glass-level: var(--glass-level-dock)`.
 The dock's level is 1 in light and 0.7 in dark, and it falls to 0 under reduced
-transparency and 0.3 under more contrast, so the plate follows the dock in each.
+transparency and the site's opaque switch and to 0.3 under more contrast, so the plate
+follows the dock in each. At level 0 the dock's plate is solid and samples no backdrop.
+`data-glass="opaque"` on `<html>` turns every dock solid with the page's other glass; set or
+cleared while the page is shown, it eases.
 
 A selected seat's fill is a step of the dock's ink: 10 % in light, and in dark a hovered
 seat's fill, 5 %, the strongest step at which every selected name reads 4.5:1 or more,
@@ -271,8 +274,8 @@ default); `shape="card"` rests on `--dock-card-radius` the same way. `shape="pil
 capsule: its corner is half its cross extent in every posture and through the morph,
 bounded by `--radius-dock` (the stadium), and a host sets `--radius-dock: 1rem` for the bar
 corner. A seat follows the dock's corner across its padding, never under the control corner
-(`--radius-md`): the dock's corner less `--dock-padding-block`, 8 px in a 16 px rounded dock
-at the comfortable padding, a circle in a pill. A Select trigger, a segmented control and a
+(`--radius-control`): the dock's corner less `--dock-padding-block`, so 6 px in a 10 px dock
+and a circle in a pill. A Select trigger, a segmented control and a
 trigger seated in a dock take the same corner, and `--dock-control-radius` on the dock sets
 it for all of them. Each persistent region keeps `--dock-layer-gap` toward the run, in both
 orientations. A host may read `--dock-expand-t` (0 folded, 1 open) for paint, never to size,

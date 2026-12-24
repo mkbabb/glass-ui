@@ -26,7 +26,7 @@ export interface UseStaggerOptions {
      * Delay between consecutive reveals.
      *
      * Default: `cascadeStaggerMs(items)`, the 80ms `--motion-stagger-default`
-     * tightened so the whole cascade starts inside one `panel` duration (a long
+     * tightened so the whole cascade starts inside one `bloom` duration (a long
      * series spaces closer; three items keep 80ms). The CSS twin is the
      * `.viz-*` entrance register's `--viz-stagger`, so a JS-driven cascade and a
      * CSS-driven one on the same surface stay in lockstep.

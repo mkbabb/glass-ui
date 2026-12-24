@@ -1,7 +1,7 @@
 // THE MINT — the one pipeline every spectrum enters and the one place a term count is
 // decided. Run ONCE per source/seed, never per frame and never on an N edit.
 //
-//   points → dftFromPoints → hoist DC (the fit anchor) → sort by |c| descending
+//   points → the forward transform → hoist DC (the fit anchor) → sort by |c| descending
 //     → paint-floor: keep a term iff it MOVES THE CURVE by at least half a device pixel
 //       at the reference stage
 //     → emit; the loop bound is the emitted array's length
@@ -18,7 +18,7 @@
 // diagonal, is at least `FOURIER_PAINT_FLOOR_PX` device pixels — i.e. iff a reader could
 // see it. The floor keys to PAINT, never to the largest coefficient.
 
-import { comp, partialSumAt, type BasisComponent } from "../math";
+import { evaluateAt, fromComponents, type BasisComponent } from "@mkbabb/fourier";
 
 /**
  * The reference stage diagonal in device px — the derivation is on the line above. Every
@@ -61,12 +61,32 @@ function boundCurve(terms: readonly BasisComponent[]): {
     maxX: number;
     maxY: number;
 } {
+    // A spectrum holds one coefficient per frequency, so terms that share an index add, as
+    // the GPU's sum adds them.
+    const byIndex = new Map<number, BasisComponent>();
+    for (const c of terms) {
+        const p = byIndex.get(c.index);
+        if (!p) {
+            byIndex.set(c.index, c);
+            continue;
+        }
+        const re = p.coefficient[0] + c.coefficient[0];
+        const im = p.coefficient[1] + c.coefficient[1];
+        const amplitude = Math.hypot(re, im);
+        const phase = Math.atan2(im, re);
+        byIndex.set(c.index, { index: c.index, coefficient: [re, im], amplitude, phase });
+    }
+    const spectrum = fromComponents([...byIndex.values()]);
+    // Every other slot of the spectrum is zero and the evaluator walks by amplitude, so its
+    // first `byIndex.size` vectors carry the whole sum: the walk costs the terms, not the
+    // highest index.
+    const n = byIndex.size;
     let minX = Infinity;
     let minY = Infinity;
     let maxX = -Infinity;
     let maxY = -Infinity;
     for (let i = 0; i < FIT_SAMPLES; i++) {
-        const [x, y] = partialSumAt(terms, i / FIT_SAMPLES);
+        const [x, y] = evaluateAt(spectrum, i / FIT_SAMPLES, n);
         if (x < minX) minX = x;
         if (y < minY) minY = y;
         if (x > maxX) maxX = x;
@@ -98,7 +118,12 @@ export function mintSpectrum(raw: readonly BasisComponent[]): MintedSpectrum {
         .sort((a, b) => b.amplitude - a.amplitude);
 
     if (ordered.length === 0) {
-        const only = comp(1, 0.5, 0);
+        const only: BasisComponent = {
+            index: 1,
+            coefficient: [0.5, 0],
+            amplitude: 0.5,
+            phase: 0,
+        };
         return finalize([only], dc);
     }
 

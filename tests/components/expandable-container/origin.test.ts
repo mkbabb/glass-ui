@@ -58,6 +58,8 @@ describe("the shared origin rule", () => {
         // Centres (200, 390) and (640, 360); sizes a quarter each way.
         expect(originFrame(from, rest, 1)).toBe("translate(-440px, 30px) scale(0.25, 0.25)");
         expect(originFrame(from, rest, 0.5)).toBe("translate(-220px, 15px) scale(0.625, 0.625)");
+        // A spring that peaks past its rest draws the surface at its own box, never larger.
+        expect(originFrame(from, rest, -0.0015)).toBe(originFrame(from, rest, 0));
     });
 });
 

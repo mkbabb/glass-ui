@@ -19,6 +19,8 @@
  *   .smooth-scroll  — the native scroll-behavior: smooth opt-in (PRM-gated,
  *                     zero runtime — a smooth-scroll under reduce is a vestibular
  *                     concern, so the smooth interpolation is dropped under PRM).
+ *   [data-latch]    — the two-way scroll latch's hidden state (`v-latch`); an
+ *                     observer writes it, so it is not bound to the scroll.
  *
  * THE DISCIPLINE (mirrors scroll-driven.css EXACTLY — the exemplary outer-gate):
  * the whole register sits under `@media (prefers-reduced-motion: no-preference)`
@@ -42,15 +44,11 @@
  * The liquid-weight scroll tokens.
  *
  * The `--ease-scroll-spring` is the compositor spring-scrub the cascade rides
- * (ZERO JS), golden-proportioned (1/φ family). The cartoon-punch deps
- * (`--motion-weight`/`--ease-cartoon-punch`/`--shadow-cartoon-md`) SHIP today and are
- * consumed via `var(…, fallback)` so the recipes stay GREEN. */
+ * (ZERO JS), golden-proportioned (1/φ family). */
 :root {
     /* The spring-shaped compositor cascade ease — `--spring-world`, the row that
-       owns substrate travel and scroll choreography (a `springLinearStops`
-       `linear()` stop-set), which SHIPS unconditionally. The Safari `--ease-out` degrade
-       arm was COLLAPSED — both targets parse
-       `linear()`, so the spring twin is the sole source. */
+       owns substrate travel and scroll choreography (a single cubic-bezier), which
+       SHIPS unconditionally: every target engine takes it, so it is the sole source. */
     --ease-scroll-spring: var(--spring-world);
 }
 
@@ -104,8 +102,8 @@
                    a scrubbed spring, which is correct here as the linear progress map).
 
                    The easing is the spring-shaped
-                   `--ease-scroll-spring` (a `springLinearStops` `linear()` twin of
-                   `--spring-world`) — each card's scroll-scrubbed entrance reads with
+                   `--ease-scroll-spring` (an alias of `--spring-world`) — each card's
+                   scroll-scrubbed entrance reads with
                    spring WEIGHT, ZERO JS (the platform carries it on the compositor);
                    the row is critically damped, because a world that overshoots reads
                    as an earthquake. The
@@ -178,6 +176,38 @@
     @media (prefers-reduced-motion: no-preference) {
         .smooth-scroll {
             scroll-behavior: smooth;
+        }
+    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+ * [data-latch] — the two-way scroll latch (`v-latch`, `useScrollLatch`).
+ *
+ * An observer writes each unit's state, `in` or `out`, when it flips; this hides a
+ * unit that is out and takes the pointer from it and from every box in it, its own and
+ * its descendants' `::before` and `::after` included, so the part of it still on screen
+ * (less than a quarter at the foot, less than the line under the bar at the top) is
+ * neither seen nor hovered nor pressed. Its motion is the directive's, played on the
+ * element from the value on screen. Under Reduce Motion, in print and in forced colours
+ * no unit is hidden.
+ *
+ * In `@layer components` with the register's other reveals, so a site's own `opacity`
+ * on a unit, unlayered or in `utilities`, shows it while it is out. The pointer rule is
+ * `!important`, so no normal `pointer-events` declaration of a site's, on the unit or in
+ * it, keeps a unit that is out live; a unit that must stay live is not latched.
+ * ─────────────────────────────────────────────────────────────────────────── */
+@media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+    @layer components {
+        [data-latch="out"] {
+            opacity: 0;
+        }
+        [data-latch="out"],
+        [data-latch="out"]::before,
+        [data-latch="out"]::after,
+        [data-latch="out"] *,
+        [data-latch="out"] *::before,
+        [data-latch="out"] *::after {
+            pointer-events: none !important;
         }
     }
 }
