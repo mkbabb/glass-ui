@@ -22,6 +22,11 @@ const limits = (el: HTMLElement) =>
         (el.querySelector("glass-hit") as HTMLElement).style.getPropertyValue(`--_hit-${side}`),
     );
 const settle = () => vi.advanceTimersByTime(100);
+function touch(clientX: number, clientY: number): Event {
+    const down = new Event("touchstart");
+    Object.defineProperty(down, "changedTouches", { value: [{ clientX, clientY }] });
+    return down;
+}
 
 beforeEach(() => {
     vi.useFakeTimers();
@@ -37,8 +42,8 @@ beforeEach(() => {
     const real = getComputedStyle;
     // The shared rule carries a 44px target; every other box is static and cuts nothing.
     vi.stubGlobal("getComputedStyle", (el: Element) => {
-        const { position, overflowX, pointerEvents } = real(el);
-        return { scrollMarginTop: "44px", zIndex: "auto", position, pointerEvents, overflowX: overflowX || "visible" };
+        const { clipPath, position, overflowX, pointerEvents, visibility } = real(el);
+        return { scrollMarginTop: "44px", zIndex: "auto", position, pointerEvents, visibility, clipPath: clipPath || "none", overflowX: overflowX || "visible" };
     });
 });
 afterEach(() => {
@@ -102,9 +107,7 @@ describe("a touch area beside a neighbour", () => {
             late.getBoundingClientRect = () => new DOMRect(32, y, 28, 28);
             document.body.append(late);
         }
-        const down = new Event("touchstart");
-        Object.defineProperty(down, "changedTouches", { value: [{ clientX: 30, clientY: 14 }] });
-        window.dispatchEvent(down);
+        window.dispatchEvent(touch(30, 14));
         expect(limits(near)[1]).toBe("-3px");
         expect(limits(far)[1]).toBe("");
     });
@@ -120,5 +123,25 @@ describe("a touch area beside a neighbour", () => {
         document.elementsFromPoint = () => [document.body];
         settle();
         expect(limits(foot)[0]).toBe("");
+    });
+
+    it.each([
+        ["hidden", (el: HTMLElement) => (el.style.visibility = "hidden")],
+        ["clipped away", (el: HTMLElement) => (el.style.clipPath = "inset(50%)")],
+        ["inert", (el: HTMLElement) => el.setAttribute("inert", "")],
+        ["in an inert box", (el: HTMLElement) => el.parentElement!.setAttribute("inert", "")],
+    ])("isn't stopped by a neighbour that is %s", (_, hide) => {
+        const one = control([0, 0, 28, 28]);
+        const box = document.createElement("div");
+        const two = control([32, 0, 28, 28]);
+        document.body.append(box);
+        box.append(two);
+        document.elementsFromPoint = () => [document.body];
+        settle();
+        // Two controls in one layer are not hit tested, so a drawn one counts.
+        expect(limits(one)[1]).toBe("-3px");
+        hide(two);
+        window.dispatchEvent(touch(30, 14));
+        expect(limits(one)[1]).toBe("");
     });
 });

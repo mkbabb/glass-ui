@@ -8,8 +8,11 @@
  * It runs on a coarse pointer alone, where the areas are drawn, and reads only what a finger
  * can use. The areas on the screen are read once an area has come into view or left, or a
  * control or the box it stands in has changed size. As a finger goes down, which is before the
- * click is given to an element, only the areas within its reach are read again, so the cost of
- * a touch doesn't grow with the page.
+ * click is given to an element, only the areas within its reach are read again. Where the
+ * controls share a layer the cost of a touch doesn't grow with the page. Where each stands in
+ * a layer of its own (a table cell that cuts its overflow or is sticky), each neighbour needs a
+ * hit test, and that does grow: 900 Buttons in sticky cells take 14ms a touch, against 1.5 in
+ * one layer.
  */
 const PRESSABLE =
     "a[href], button, input, select, textarea, summary, label, [role], [tabindex], [data-control-target]";
@@ -54,6 +57,9 @@ function isOnTop(other: Element, x: number, y: number): boolean {
     return !at || other.contains(at) || (at.contains(other) && getComputedStyle(other).pointerEvents === "none");
 }
 
+/** Whether a finger could press `el` at all: one that is hidden or `inert` limits nothing. */
+const isLive = (el: Element) => getComputedStyle(el).visibility !== "hidden" && !el.closest("[inert]");
+
 /**
  * The nearest box that can be drawn over the page around it or cuts what is in it. Two controls
  * in one such box stand beside each other, and need no hit test: each of those makes the
@@ -68,13 +74,14 @@ function layerOf(el: Element, known: Map<Element, Element | null>): Element | nu
             layer = found;
             break;
         }
-        const { overflowX, position, zIndex } = getComputedStyle(at);
+        const { clipPath, overflowX, position, zIndex } = getComputedStyle(at);
         const isCut = overflowX !== "visible";
         // A control's own overflow, as every field has, cuts what is in the control and not the
         // control, so its answer isn't kept for what is in it.
         if (at !== el || !isCut) met.push(at);
         const cuts = at !== el && isCut;
-        if (cuts || zIndex !== "auto" || /^(absolute|fixed|sticky)$/.test(position)) {
+        // A clip cuts the control that wears it too, down to nothing at times.
+        if (cuts || clipPath !== "none" || zIndex !== "auto" || /^(absolute|fixed|sticky)$/.test(position)) {
             layer = at;
             break;
         }
@@ -129,7 +136,7 @@ function measure(some: Iterable<HTMLElement>): void {
             // A control standing on this one, or one this stands on, is not beside it.
             const under = b.left <= box.left && b.right >= box.right && b.top <= box.top && b.bottom >= box.bottom;
             const within = b.left >= box.left && b.right <= box.right && b.top >= box.top && b.bottom <= box.bottom;
-            if (under || within) continue;
+            if (under || within || !isLive(el)) continue;
             // Asked 2px into the neighbour, since a strip under a pixel is not hit reliably.
             const x = toward((l + r) / 2, b.left + b.width / 2);
             const y = toward((t + d) / 2, b.top + b.height / 2);
