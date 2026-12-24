@@ -137,18 +137,24 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
        above the stacked gap because a horizontal seam needs more air than a vertical one,
        and a rung below `--space-family`, which is what separates sibling FIELDS. */
     .labeled-field[data-layout="horizontal"] {
-        grid-template-columns: minmax(8rem, 0.382fr) minmax(0, 1fr);
-        gap: var(--space-body);
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--space-atom) var(--space-body);
         align-items: start;
     }
 
-    @media (max-width: 36rem) {
-        .labeled-field[data-layout="horizontal"] {
-            grid-template-columns: minmax(0, 1fr);
-            /* Collapsed to the stacked layout, it returns to the stacked rung — the same
-               token the default arm declares, not a second decision about spacing. */
-            gap: var(--space-atom);
-        }
+    /* The field stacks by its own width, wherever it sits: under 36rem each column asks for
+       more than a line and takes one, and from 36rem up neither asks for any and the two
+       share the line. A container query would do the same and cost the field its content
+       width, so a popover sized to its fields would close on them. */
+    .labeled-field[data-layout="horizontal"] > * {
+        flex: 1 1 calc((36rem - 100%) * 999);
+        max-inline-size: 100%;
+    }
+
+    .labeled-field[data-layout="horizontal"] > .labeled-field-copy {
+        flex-grow: 0.382;
+        min-inline-size: 8rem;
     }
 }
 </style>

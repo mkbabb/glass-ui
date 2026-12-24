@@ -24,8 +24,8 @@ without styling the control.
 </LabeledField>
 ```
 
-`layout="horizontal"` places label copy beside the control and returns to document-order stacking
-on narrow viewports. The default layout is stacked. No mode adds a divider, control paint, hidden
+`layout="horizontal"` places label copy beside the control, and stacks them in document order when
+the field itself is narrower than 36rem, in a wide window as in a narrow one. The default layout is stacked. No mode adds a divider, control paint, hidden
 label, tooltip trigger, or trailing action.
 
 `LabeledInput`, `LabeledSlider`, and `LabeledSwitch` are thin typed adapters for their respective
