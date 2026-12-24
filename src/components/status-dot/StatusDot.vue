@@ -85,7 +85,15 @@ const props = withDefaults(
        dashed unknown mark, which is the honest thing for a state the component has
        never been taught. */
     .feedback-mark {
-        --feedback-state-color: var(--muted-foreground);
+        /* A good or a waiting state is quiet: its hue mixed into the muted ink, so the mark
+           never outshouts the words beside it. `--feedback-state-strength: 100%` on the mark
+           or above it paints the hue whole. An error keeps its full hue. */
+        --feedback-state-hue: var(--muted-foreground);
+        --feedback-state-color: color-mix(
+            in oklab,
+            var(--feedback-state-hue) var(--feedback-state-strength, 35%),
+            var(--muted-foreground)
+        );
         --feedback-state-ink: var(--background);
         position: relative;
         display: inline-grid;
@@ -123,14 +131,6 @@ const props = withDefaults(
 
     /* ── The seven explicit states — seven distinct silhouettes ──────────────────── */
 
-    .feedback-mark[data-state="unknown"] {
-        --feedback-state-color: var(--muted-foreground);
-    }
-
-    .feedback-mark[data-state="idle"] {
-        --feedback-state-color: var(--muted-foreground);
-    }
-
     .feedback-mark[data-state="idle"]::before {
         border-style: solid;
     }
@@ -140,7 +140,7 @@ const props = withDefaults(
     }
 
     .feedback-mark[data-state="success"] {
-        --feedback-state-color: var(--success);
+        --feedback-state-hue: var(--success);
         --feedback-state-ink: var(--success-foreground);
     }
 
@@ -160,7 +160,7 @@ const props = withDefaults(
     }
 
     .feedback-mark[data-state="warning"] {
-        --feedback-state-color: var(--warning);
+        --feedback-state-hue: var(--warning);
         --feedback-state-ink: var(--warning-foreground);
     }
 
@@ -205,7 +205,7 @@ const props = withDefaults(
     }
 
     .feedback-mark[data-state="online"] {
-        --feedback-state-color: var(--success);
+        --feedback-state-hue: var(--success);
         --feedback-state-ink: var(--success-foreground);
     }
 
@@ -229,7 +229,7 @@ const props = withDefaults(
        enumerated in the union, and `active` fell through to the unhandled default for
        two majors — which is exactly why the default now paints `unknown`. */
     .feedback-mark[data-state="active"] {
-        --feedback-state-color: var(--info);
+        --feedback-state-hue: var(--info);
         --feedback-state-ink: var(--info-foreground);
     }
 

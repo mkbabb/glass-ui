@@ -178,7 +178,7 @@ describe("BK #87 · the inert-mark register", () => {
         expect(css).not.toMatch(/border-radius:\s*50%/);
         // The unhandled default paints the UNKNOWN mark, never a live one.
         expect(css).toMatch(
-            /\.feedback-mark\s*\{[^}]*--feedback-state-color:\s*var\(--muted-foreground\)/,
+            /\.feedback-mark\s*\{[^}]*--feedback-state-hue:\s*var\(--muted-foreground\)/,
         );
     });
 
