@@ -150,6 +150,30 @@ describe("closed content can be found", () => {
         expect(document.activeElement).toBe(document.querySelector("[data-slot=collapsible-trigger]"));
     });
 
+    // The browser focuses the field a link names right after it has said `beforematch`.
+    it("a link to a field in a region closed before leaves the focus on the field", async () => {
+        const { open, region } = collapsible({}, {}, () => h("input", {}));
+        open.value = true;
+        await frames();
+        open.value = false;
+        await frames();
+        found(region());
+        region().querySelector("input")!.focus();
+        await frames();
+        expect(open.value).toBe(true);
+        expect(document.activeElement).toBe(region().querySelector("input"));
+    });
+
+    it("a link to a field in a region its page holds shut gives the focus to the trigger", async () => {
+        const { region } = collapsible({ "onUpdate:open": () => {} }, {}, () => h("input", {}));
+        await frames();
+        found(region());
+        region().querySelector("input")!.focus();
+        await frames();
+        expect(region().hasAttribute("hidden")).toBe(true);
+        expect(document.activeElement).toBe(document.querySelector("[data-slot=collapsible-trigger]"));
+    });
+
     it("among a menu's or a Command's rows it leaves the page whatever it is asked", async () => {
         const Rows = defineComponent((_, { slots }) => { provideRowList(); return () => slots.default?.(); });
         mount(defineComponent(() => () => h(Rows, {}, () => h(Collapsible, { unmountOnHide: false }, () => h(CollapsibleContent, { "data-c": "" }, () => "pelican")))), { attachTo: document.body });

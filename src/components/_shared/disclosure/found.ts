@@ -110,6 +110,9 @@ export function useFoundRegion(region: FoundRegion): {
         // Ahead of reka's own listener on the same element, which would toggle the region.
         if (!opens) event.stopImmediatePropagation();
         if (event.target === el) {
+            // A link's target takes the focus next, and the region opens a frame later: the
+            // focus is no longer one that stepped into a closing region.
+            closing?.abort();
             found.value = opens;
             // On the element at once: the browser scrolls before the next render.
             if (opens) el.setAttribute("data-found", "true");
@@ -118,6 +121,7 @@ export function useFoundRegion(region: FoundRegion): {
                 requestAnimationFrame(() => {
                     if (region.open()) return;
                     found.value = false;
+                    handFocusOver(el, region.trigger());
                     el.setAttribute("hidden", "until-found");
                 });
             });
