@@ -664,14 +664,13 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
         expect(cn("rounded", "rounded-full")).toBe("rounded-full");
     });
 
-    it("keeps per-corner longhands DISJOINT from the shorthand", () => {
-        // a side/corner utility writes different longhands — collapsing them into
-        // one bucket would eat the shorthand and square three corners
+    it("keeps a side beside the shorthand before it, and drops a corner the side covers", () => {
+        // a side after the shorthand writes two of its four corners, so both stay; a side
+        // after one of its own corners writes that corner again
         expect(cn("rounded-card", "rounded-t-none")).toBe("rounded-card rounded-t-none");
         expect(cn("rounded-t-card", "rounded-t-none")).toBe("rounded-t-none");
-        expect(cn("rounded-tl-card", "rounded-t-none")).toBe(
-            "rounded-tl-card rounded-t-none",
-        );
+        expect(cn("rounded-tl-card", "rounded-t-none")).toBe("rounded-t-none");
+        expect(cn("rounded-t-none", "rounded-tl-card")).toBe("rounded-t-none rounded-tl-card");
         expect(cn("rounded-b-dialog", "rounded-b-card")).toBe("rounded-b-card");
     });
 
