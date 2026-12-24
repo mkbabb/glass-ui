@@ -196,19 +196,26 @@
         --glass-blur-floating: var(--glass-blur-quiet);
     }
 
-    /* In light the plate is the card at every rung, so the primary command stands out by
-       its warm floor: the theme's own capsule warm, a third darker, at a quarter of the
-       fill. It reads as a tan plate one clear step under the secondary's cream. It is the
-       capsule's own default and not the host's hook, so a fill set on the Button or on
-       anything round it still paints. A tone's fill, below, replaces it, and there the
-       primary stands out by nearly twice the tone. */
+    /* The primary command stands off the page at least as far as the secondary does, by its
+       warm floor. In light the plate is the card at every rung and the secondary stands off a
+       tan page by being lighter, so the primary goes the other way and further: the theme's
+       own capsule warm, a fifth darker, at over half of the fill, a honey plate on the page
+       and on a card. In dark both plates are the page's own ink, and the warm at half the
+       fill lifts the primary clear of the ground. It is the capsule's own default and not the
+       host's hook, so a fill set on the Button or on anything round it still paints. A tone's
+       fill, below, replaces it, and there the primary stands out by nearly twice the tone in
+       light. */
     .button[data-emphasis="primary"]:where(:not(.dark *)) {
         --_button-tone-weight: 1.8;
         --_glass-capsule-own: color-mix(
             in oklab,
             var(--glass-veil),
-            oklch(from var(--glass-capsule-warm) calc(l * 0.63) c h) 24%
+            oklch(from var(--glass-capsule-warm) calc(l * 0.78) c h) 58%
         );
+    }
+
+    .button[data-emphasis="primary"]:where(.dark *) {
+        --_glass-capsule-own: color-mix(in oklab, var(--glass-veil), var(--glass-capsule-warm) 50%);
     }
 
     /* ── Tone TINTS; it never replaces ────────────────────────────────────────
