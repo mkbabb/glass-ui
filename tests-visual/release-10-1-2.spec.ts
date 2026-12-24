@@ -772,20 +772,24 @@ test("O-101 · a resize keeps a run resting where a wheel in a glide's tail left
     await page.locator(`[data-witness="seat-${from}"]`).focus();
     await page.waitForTimeout(600);
     await page.keyboard.press("ArrowRight");
-    // The glide's tail: the offset is at its target and the glide still holds the snap.
-    await page.waitForFunction(
+    // The glide's tail: the offset is at its target and the glide still holds the snap. Under
+    // Reduce Motion the glide is 150 ms and can land in the frame that reaches the target.
+    const held = await page.waitForFunction(
         (one) => {
             const el = document.querySelector<HTMLElement>(".dock-run")!;
-            return Math.abs(el.scrollLeft - one) < 1 && el.style.scrollSnapType === "none";
+            if (Math.abs(el.scrollLeft - one) >= 1) return null;
+            return el.style.scrollSnapType === "none" ? "the glide" : "nothing";
         },
         at.one,
         { polling: "raf" },
     );
+    const reduced = await page.evaluate(() => matchMedia("(prefers-reduced-motion: reduce)").matches);
+    if (!reduced) expect(await held.jsonValue(), "what held the run as the wheel came").toBe("the glide");
     await page.mouse.wheel(Math.round(at.two - at.one), 0);
     await page.waitForTimeout(1200);
     const before = await restOf(page);
-    // Under Reduce Motion the glide is 150 ms, and the wheel can reach the run once it has
-    // landed; the engine's own snap then takes the wheel, and the run still rests on a seat.
+    // A wheel that reached a landed run is taken by the engine's own snap, and the run still
+    // rests on a seat.
     expect(before.centred, "the wheel took the run on").toBeGreaterThan(from + 1);
     const frames = await framesAfter(page, { grow: 2 });
     await page.waitForTimeout(200);
