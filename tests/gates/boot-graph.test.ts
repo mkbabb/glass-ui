@@ -279,8 +279,27 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 552 KiB = 565,248 B, 542 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-24 · 11.5.0, the six lanes] 552 -> 564 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of 11.4.1 and of the branch as each lane left it:
+//    564,706 B in 59 files, then 577,025 B in 66, 11,777 B past 552 KiB. The 12,319 B are:
+//      · upkeep +2,240, the class merge by families, the theme a crossing keeps, and the one
+//        reader that lets a hydrating part repeat the server's render;
+//      · material +386, the boot shell's paint and the check for a page with no GPU;
+//      · accessibility +4,236, the demo's titles and its one owner of an arrival, and the Tab
+//        loop past what it can't reach, in three files more;
+//      · defaults +3,488, the mark a press leaves on a control and the part it says it is, in
+//        two files more;
+//      · parts +1,956, the page's direction, read where a part is mounted, in one file more;
+//      · tile +12, and the landing's own cures +1.
+//    The shell mounts two docks, a menu and a hint at boot, and all of it is how they answer
+//    from the first press, so it can't leave the boot.
+//
+//    SO: the byte ceiling is rebound to 564 KiB = 577,536 B, 511 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 552 * 1024;
+const MAX_EAGER_JS_BYTES = 564 * 1024;
 
 export interface BootGraphViolation {
     file: string;
