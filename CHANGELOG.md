@@ -1,6 +1,31 @@
 # Changelog
 
-## Unreleased
+## 12.0.0 — Unreleased
+
+A major: the dock is rebuilt, and names it no longer needs are gone with no alias. Each is
+listed under Removed.
+
+### Removed
+
+- **`DockBackgroundToggle`**, with its `paused`, `pauseLabel`, `playLabel` and
+  `update:paused`. Wire any button to the background's `pause()` and `resume()`; in a dock, a
+  `DockControl` with `aria-pressed`.
+- **`GlassDock`'s `#search` slot and `useDockSearch`.** A dock that turns into a search bar
+  takes the bar as one more face of a `DockCrossfade`: mount it before its first opening, and
+  keep the capsule's seats while it is up.
+- **`useDockContext`, `provideDockContext` and `DOCK_CONTEXT_KEY`** leave
+  `@mkbabb/glass-ui/dock`; `useOptionalDockContext` stays. `useDockCtaReceive` leaves it too
+  and stays on `@mkbabb/glass-ui/motion`.
+- **`graspHeld`** is no longer exposed on a `GlassDock` ref. The root still carries
+  `data-held` while a press holds a control in the dock.
+- **`DockControl`'s `as` and `asChild` props.** The host is a `button`. A host tag passed as
+  an attribute (`as="a"` with an `href`) still reaches it.
+- **`DockLayerGroup`'s `orientation`, `switcherPosition` and `motion`**, and the switcher's
+  drag: the group takes its dock's axis, the switcher leads, and a click or a key chooses.
+- **`DockSeparator`'s `anchor`.**
+- **`data-fading` on the dock's root.** Under Reduce Motion a dock's glass eases like any
+  other fold, and `data-morphing` says so.
+- **`--dock-search-shrink-start` and `--dock-search-shrink-end`**, which nothing read.
 
 These defaults change how a page looks or answers without you doing anything:
 
@@ -16,8 +41,20 @@ These defaults change how a page looks or answers without you doing anything:
 
 ### Dock
 
-- **A dock rests on a finite corner by default.** `GlassDock`'s `shape` defaults to
-  `rounded`, which rests at `--radius-card`; a dock that wants the stadium asks for
+- **One spring carries the dock.** A fold, an open, a layer's turn and a change of the seats
+  move the glass, its seats and the run's scroll on one clock, and a turn made on the way goes
+  back from where it stands. Under Reduce Motion the same moves ease in under 130 ms with no
+  spring, and seats that would cross fade instead. A dock whose place on the page has changed since it
+  last moved opens from where it stands.
+- **`data-morphing` marks a fold or an open**, as before. A change of the seats glides too and
+  sets no mark.
+- **`ControlsDock` and `DockOutlet` are new.** `ControlsDock` is a corner dock for a few action
+  seats, with `label`, `corner` and `within`. `DockOutlet` puts a component's seats into a
+  `region` of the dock whose `id` is its `to`, from anywhere in the page. `GlassDock` takes a `#rim` slot, drawn
+  on its plate.
+- **A dock rests on a 10 px corner by default.** `GlassDock`'s `shape` defaults to
+  `rounded`, which rests at `--radius-card`, and `card` rests on the surface corner,
+  `--radius-surface`; a dock that wants the stadium asks for
   `shape="pill"`. `rounded` and `card` now rest folded at the corner they rest at open:
   the folded circle and the two-cell bar corner are gone, and a card no longer returns to
   a pill as it folds. A one-row pill's capsule is bounded by `--radius-dock` again, as its
@@ -34,13 +71,15 @@ These defaults change how a page looks or answers without you doing anything:
   with `aria-pressed` alone draw none; a word toggle, whose state shows in no glyph, passes
   `active` beside `aria-pressed` to draw it while on. `--dock-active-shadow` replaces it, and
   `none` takes it off; it no longer has a declared default. A segmented control in a dock
-  draws that edge in place of 11.3.1's, and no recess.
+  draws that edge in place of its own, and no recess. A segmented control's mark, in a dock or
+  out of one, now lands on whole device pixels, so its edge is one full line on a screen at
+  scale 1.
 - **In dark a dock's selected seat takes a hovered seat's fill** (5 % of the dock's ink, where
   it took 10 %), so every selected name reads 4.5:1 or more, resting and pressed; its edge
   tells it from a hovered seat. Light keeps 10 %. A dock that sets `--dock-control-active-bg`
   keeps its own fill.
 - **A dock's seats follow its corner.** A seat's corner is the dock's less its block padding,
-  never under `--radius-md`: rounded squares in a rounded or card dock, circles in a pill. A
+  never under `--radius-control`: 6 px squares in a 10 px dock, circles in a pill. A
   Select trigger, a segmented control and a trigger seated in a dock take the same corner.
   `--dock-control-radius` still sets it.
 - **Hovers in a dock fade in 120 ms**, the control clock, where they took 200, and the current
@@ -62,6 +101,9 @@ These defaults change how a page looks or answers without you doing anything:
   long press is aimed, and lands on the seat as in 11.2.1.
 - **A navigation run's plate sits on its seat to the fraction of a pixel.** It read whole
   pixels, so on a seat whose width is not whole it stood up to a pixel off its words.
+- **The opaque switch reaches docks.** With `data-glass="opaque"` on `<html>` a dock's plate is
+  solid and samples no backdrop, in light and dark, and it eases as the switch turns.
+- **The arrow keys pass over an inert seat**, and it holds no Tab stop until it is live again.
 - **Under forced colours the dock is opaque** with every other surface.
 
 ### Dark mode
