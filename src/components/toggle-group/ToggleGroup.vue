@@ -124,6 +124,17 @@ const selection = useSelectionGroup<{ value: SelectionValue; disabled: boolean }
      * only one that never reads the style.] */
 });
 
+/* The group's keys are its items' alone. A Slider or a field standing beside an item, or a
+ * control inside one, keeps its own arrows, Home, End, Enter and Space. */
+function onKeydown(e: KeyboardEvent) {
+    if (!ordered.value.some((entry) => entry.el === e.target)) return;
+    /* A keyed move reorders the items without mounting one, and inside a wrapper it does not
+     * update this group either, so the order is read off the page when a key arrives. */
+    const sorted = domSorted(entries.value);
+    if (sorted.some((entry, at) => entry !== ordered.value[at])) entries.value = sorted;
+    selection.onKeydown(e);
+}
+
 provideToggleGroupContext({
     register(entry) {
         entries.value.push(entry);
@@ -154,7 +165,7 @@ installPress();
         :data-size="props.size"
         :data-orientation="props.orientation"
         v-bind="controlStateAttrs(props.invalid)"
-        @keydown="selection.onKeydown"
+        @keydown="onKeydown"
     >
         <slot />
     </div>

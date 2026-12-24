@@ -155,6 +155,68 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         wrapper.unmount();
     });
 
+    /* The items may be the slot of a component inside the group, which a move redraws
+     * without redrawing the group. */
+    const LIST = '<ToggleGroupItem v-for="v in order" :key="v" :value="v">{{ v }}</ToggleGroupItem>';
+    const seats = {
+        "in the group": LIST,
+        "in a wrapper component": `<Wrapper>${LIST}</Wrapper>`,
+        "in a TransitionGroup": `<TransitionGroup tag="div">${LIST}</TransitionGroup>`,
+    };
+    for (const [seat, list] of Object.entries(seats))
+        for (const type of ["single", "multiple"] as const)
+            it(`after a keyed reorder ${seat} the keys walk the new order, ${type}`, async () => {
+                const order = ref(["one", "two", "three"]);
+                const model = ref<string | string[]>(type === "single" ? "one" : []);
+                const wrapper = mount(
+                    defineComponent({
+                        components: {
+                            ToggleGroup,
+                            ToggleGroupItem,
+                            Wrapper: defineComponent({ template: "<div><slot /></div>" }),
+                        },
+                        setup: () => ({ order, model, type }),
+                        template: `<ToggleGroup :type="type" v-model="model">${list}</ToggleGroup>`,
+                    }),
+                    { attachTo: document.body, global: { stubs: { TransitionGroup: false } } },
+                );
+                await nextTick();
+                order.value = ["two", "one", "three"];
+                await nextTick();
+                const items = wrapper.findAll("button");
+                expect(items.map((b) => b.text())).toEqual(["two", "one", "three"]);
+                items[0]!.element.focus();
+                for (const [key, at] of [["ArrowRight", 1], ["ArrowRight", 2], ["Home", 0], ["End", 2]] as const) {
+                    await wrapper.get("button:focus").trigger("keydown", { key });
+                    await nextTick();
+                    expect(document.activeElement).toBe(items[at]!.element);
+                    // One tab stop, on the item the key reached.
+                    expect(wrapper.findAll('button[tabindex="0"]').map((b) => b.element)).toEqual([items[at]!.element]);
+                }
+                expect(model.value).toEqual(type === "single" ? "three" : []);
+                wrapper.unmount();
+            });
+
+    it("a control beside an item keeps its own keys", async () => {
+        const wrapper = mount(ToggleGroup, {
+            props: { type: "single", modelValue: "a" },
+            slots: {
+                default:
+                    '<ToggleGroupItem value="a">A</ToggleGroupItem><input data-beside /><ToggleGroupItem value="b">B</ToggleGroupItem>',
+            },
+            global: { components: { ToggleGroupItem } },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const beside = wrapper.get<HTMLInputElement>("[data-beside]");
+        beside.element.focus();
+        for (const key of ["ArrowRight", "ArrowDown", "Home", "End"])
+            await beside.trigger("keydown", { key });
+        expect(document.activeElement).toBe(beside.element);
+        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+        wrapper.unmount();
+    });
+
     it("G-TOGGLE-ROLE · the group stamps its own orientation and one invalid grammar", () => {
         const wrapper = mount(ToggleGroup, {
             props: { type: "single", orientation: "vertical", invalid: true },
