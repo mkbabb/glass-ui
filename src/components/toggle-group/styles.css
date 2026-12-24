@@ -44,8 +44,12 @@
     }
 
     /* A group with a form leaves its focus ring's room itself, so a scroll port or a
-       `contain: paint` box around the row cuts no ring and no site pads for one. */
+       `contain: paint` box around the row cuts no ring and no site pads for one. The reach
+       is worked out here again, so an offset set on the group or on anything around it
+       moves the room with the ring. */
     .toggle-group[data-shape] {
+        --focus-ring-reach: calc(var(--focus-ring-width) + var(--focus-ring-offset));
+
         padding: var(--focus-ring-reach);
     }
 

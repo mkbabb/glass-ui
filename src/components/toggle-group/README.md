@@ -54,3 +54,7 @@ The Slider keeps its own arrow keys.
 A focus ring stands `--focus-ring-reach` past its control (4px). A group with a `shape`
 pads itself by that much, so a scrolling or clipping box around it cuts no ring. A host of
 your own that clips can read the same token.
+
+The group follows a `--focus-ring-offset` you set on it or on anything around it. The token
+itself follows the one on `:root`. Where you set an offset on part of a page, a clipping host
+of your own there pads itself by `calc(var(--focus-ring-width) + var(--focus-ring-offset))`.
