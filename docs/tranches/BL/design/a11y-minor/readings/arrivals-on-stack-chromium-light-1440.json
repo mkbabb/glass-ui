@@ -1,0 +1,184 @@
+{
+ "at": "Thu Dec 24 2026 02:25:57 GMT-0500 (Eastern Standard Time)",
+ "build": "on-stack",
+ "eng": "chromium",
+ "theme": "light",
+ "width": 1440,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "a link, Back, Forward: one focus move and one announcement each, after the transition",
+   "pass": true,
+   "d": {
+    "/forms": [
+     true,
+     {
+      "path": "/forms",
+      "title": "Forms · Glass UI",
+      "h1": "Forms",
+      "fin": [
+       3157
+      ],
+      "foc": [
+       3157
+      ],
+      "said": [
+       [
+        "Forms",
+        3163
+       ]
+      ],
+      "at": "MAIN"
+     }
+    ],
+    "/forms/slider": [
+     true,
+     {
+      "path": "/forms/slider",
+      "title": "Slider · Forms · Glass UI",
+      "h1": "Slider",
+      "fin": [
+       5607
+      ],
+      "foc": [
+       5607
+      ],
+      "said": [
+       [
+        "Slider",
+        5607
+       ]
+      ],
+      "at": "MAIN"
+     }
+    ],
+    "back": [
+     true,
+     {
+      "path": "/forms",
+      "title": "Forms · Glass UI",
+      "h1": "Forms",
+      "fin": [
+       8105
+      ],
+      "foc": [
+       8105
+      ],
+      "said": [
+       [
+        "Forms",
+        8105
+       ]
+      ],
+      "at": "MAIN"
+     }
+    ],
+    "fwd": [
+     true,
+     {
+      "path": "/forms/slider",
+      "title": "Slider · Forms · Glass UI",
+      "h1": "Slider",
+      "fin": [
+       10796
+      ],
+      "foc": [
+       10796
+      ],
+      "said": [
+       [
+        "Slider",
+        10797
+       ]
+      ],
+      "at": "MAIN"
+     }
+    ]
+   }
+  },
+  {
+   "id": "two arrivals in quick turn: only the last one is announced and takes focus",
+   "pass": true,
+   "d": {
+    "path": "/forms/slider",
+    "title": "Slider · Forms · Glass UI",
+    "h1": "Slider",
+    "fin": [
+     1735,
+     1796,
+     2500
+    ],
+    "foc": [
+     2501
+    ],
+    "said": [
+     [
+      "Slider",
+      2502
+     ]
+    ],
+    "at": "MAIN"
+   }
+  },
+  {
+   "id": "reduced motion: the same one and one",
+   "pass": true,
+   "d": {
+    "path": "/forms/slider",
+    "title": "Slider · Forms · Glass UI",
+    "h1": "Slider",
+    "fin": [
+     1893
+    ],
+    "foc": [
+     1893
+    ],
+    "said": [
+     [
+      "Slider",
+      1897
+     ]
+    ],
+    "at": "MAIN"
+   }
+  },
+  {
+   "id": "focus a person moved during the turn stays",
+   "pass": true,
+   "d": {
+    "path": "/forms/slider",
+    "title": "Slider · Forms · Glass UI",
+    "h1": "Slider",
+    "fin": [
+     2338
+    ],
+    "foc": [],
+    "said": [
+     [
+      "Slider",
+      2339
+     ]
+    ],
+    "at": "A"
+   }
+  },
+  {
+   "id": "an unknown page has a title",
+   "pass": true,
+   "d": "Page not found · Glass UI"
+  },
+  {
+   "id": "every page has a title of its own, on a first load",
+   "pass": true,
+   "d": {
+    "pages": 80,
+    "titles": 80,
+    "bad": [],
+    "badN": 0,
+    "dup": [],
+    "axeN": 0,
+    "axe": {}
+   }
+  }
+ ]
+}

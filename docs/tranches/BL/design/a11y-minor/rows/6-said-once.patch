@@ -1,0 +1,729 @@
+diff --git a/src/components/carousel/CarouselPager.vue b/src/components/carousel/CarouselPager.vue
+index 9142a33..9efb3ce 100644
+--- a/src/components/carousel/CarouselPager.vue
++++ b/src/components/carousel/CarouselPager.vue
+@@ -3,6 +3,7 @@ import { computed } from "vue";
+ import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp } from "@lucide/vue";
+ import { cn } from "../_shared/class-names";
+ import { Button } from "../button";
++import { useStepAnnouncer } from "../deck/announcer";
+ import { useCarousel } from "./useCarousel";
+ import type { WithClassAsProps } from "./types";
+ 
+@@ -24,6 +25,10 @@ const props = withDefaults(
+ );
+ 
+ const { deck, orientation } = useCarousel();
++const announces = useStepAnnouncer(
++    () => ({ count: deck.total.value, index: deck.index.value }),
++    () => props.showCounter && deck.total.value > 0,
++);
+ 
+ const PrevIcon = computed(() =>
+     orientation === "vertical" ? ChevronUp : ChevronLeft,
+@@ -57,13 +62,13 @@ const NextIcon = computed(() =>
+             <component :is="PrevIcon" class="size-4" aria-hidden="true" />
+         </Button>
+ 
+-        <!-- The counter announces. It shares the rail's glass pill chassis and adds
+-             only the mono caption + tabular figures. -->
++        <!-- The counter announces, unless another part of the carousel does. It shares the
++             rail's glass pill chassis and adds only the mono caption + tabular figures. -->
+         <span
+             v-if="showCounter && deck.total.value > 0"
+             data-slot="carousel-pager-counter"
+-            role="status"
+-            aria-live="polite"
++            :role="announces ? 'status' : undefined"
++            :aria-live="announces ? 'polite' : undefined"
+             class="glass-pager-ring text-mono-caption tabular-nums"
+         >
+             {{ deck.index.value + 1 }} / {{ deck.total.value }}
+diff --git a/src/components/carousel/useCarousel.ts b/src/components/carousel/useCarousel.ts
+index 9dd1195..f36bccc 100644
+--- a/src/components/carousel/useCarousel.ts
++++ b/src/components/carousel/useCarousel.ts
+@@ -1,5 +1,6 @@
+ import { inject, provide, ref, watch, type InjectionKey, type Ref } from "vue";
+ import { useDeck, useDeckSnap, type DeckCore } from "../deck";
++import { provideStepAnnouncer } from "../deck/announcer";
+ import type { CarouselContext, CarouselEmits, CarouselProps } from "./types";
+ 
+ /* The carousel's provide/inject, over the substrate.
+@@ -75,6 +76,7 @@ export function useProvideCarousel(
+     };
+ 
+     provide(CAROUSEL, context);
++    provideStepAnnouncer();
+     return context;
+ }
+ 
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 7a3e80c..5b995d5 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -1,9 +1,9 @@
+ import { joinClassValues, type ClassValue } from "../_shared/class-names";
+ 
+ const BASE =
+-    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans select-none";
++    "glass-chip glass-capsule accent-tone inline-flex items-center justify-center font-sans";
+ const INTERACTIVE =
+-    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
++    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer select-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-disabled";
+ const SIZE = {
+     xs: "gap-0.5 px-1 py-0.5 text-micro",
+     sm: "gap-1 px-2.5 py-1 text-caption",
+diff --git a/src/components/command/CommandInput.vue b/src/components/command/CommandInput.vue
+index 317b8b0..4bb061e 100644
+--- a/src/components/command/CommandInput.vue
++++ b/src/components/command/CommandInput.vue
+@@ -1,7 +1,7 @@
+ <script setup lang="ts">
+-import { computed, inject, onBeforeUnmount, useAttrs, watch } from "vue";
++import { computed, inject, onBeforeUnmount, useAttrs, useId, watch } from "vue";
+ import { Search } from "@lucide/vue";
+-import { ComboboxInput as RekaComboboxInput, injectDialogRootContext } from "reka-ui";
++import { ComboboxInput as RekaComboboxInput, injectComboboxRootContext, injectDialogRootContext } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import type {
+@@ -24,6 +24,11 @@ const forwardedAttrs = computed(() => ({
+     placeholder: props.placeholder,
+ }));
+ 
++/* The field names the list it drives (`aria-controls`) from its first render. reka makes the
++   list's id as the list mounts, after the field has drawn, and tells the field nothing. */
++const comboboxRoot = injectComboboxRootContext(null);
++if (comboboxRoot) comboboxRoot.contentId ||= `command-list-${useId()}`;
++
+ /* A palette inside a dialog keeps its query through the dialog's exit. reka writes the
+    query as the palette closes (a pick writes the picked value, and every close resets
+    it), so rows that follow the query would change while the plate fades. Once the dialog
+diff --git a/src/components/command/CommandList.vue b/src/components/command/CommandList.vue
+index ea37b47..6741c35 100644
+--- a/src/components/command/CommandList.vue
++++ b/src/components/command/CommandList.vue
+@@ -48,6 +48,27 @@ const leaving = computed(() => (dialogRoot ? !dialogRoot.open.value : false));
+    no focus moved, and no scroll but its own. */
+ const listRef = ref();
+ const comboboxRoot = injectComboboxRootContext(null);
++
++/* THE PAGE STAYS READABLE BESIDE THE LIST. reka marks everything outside an open combobox
++   `aria-hidden`, and an inline palette is open for as long as it is on the page, so a
++   screen reader lost the rest of the page. A dialog that holds a palette hides the page
++   itself. reka's list watches the root's element for this and only this; given one that is
++   not a ref, it hides nothing, and every other reader of the element still has it. */
++if (comboboxRoot) {
++    const root = comboboxRoot.parentElement;
++    comboboxRoot.parentElement = {
++        get value() {
++            return root.value;
++        },
++    } as typeof root;
++}
++
++/* The list is named by its field, unless the site names it. */
++const listName = computed(() => {
++    if (attrs["aria-label"] || attrs["aria-labelledby"]) return undefined;
++    const input = comboboxRoot?.inputElement.value;
++    return input?.getAttribute("aria-label") || input?.labels?.[0]?.textContent?.trim() || input?.placeholder || undefined;
++});
+ const onEscapeKeyDown = useLayerEscape({
+     open: () => comboboxRoot?.open.value ?? false,
+     element: () => unrefElement(listRef),
+@@ -83,6 +104,7 @@ function revealChecked(list: HTMLElement): void {
+        node between a listbox and its options is a node the a11y tree has to walk. -->
+     <RekaComboboxContent
+         ref="listRef"
++        :aria-label="listName"
+         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
+         data-slot="command-list"
+         data-fade-start
+diff --git a/src/components/deck/DeckStage.vue b/src/components/deck/DeckStage.vue
+index 4c6731d..c470120 100644
+--- a/src/components/deck/DeckStage.vue
++++ b/src/components/deck/DeckStage.vue
+@@ -3,6 +3,7 @@ import "./styles/index.css";
+ import type { HTMLAttributes } from "vue";
+ import { computed, ref } from "vue";
+ import { cn } from "../_shared/class-names";
++import { provideStepAnnouncer, useStepAnnouncer } from "./announcer";
+ import { provideDeck } from "./slideContext";
+ import { useDeckSnap } from "./composables/useDeckSnap";
+ import type { DeckCore } from "./composables/useDeck";
+@@ -51,6 +52,11 @@ const props = withDefaults(
+ const stripEl = ref<HTMLElement | null>(null);
+ 
+ provideDeck(props.deck);
++const announces = useStepAnnouncer(
++    () => ({ count: props.deck.total.value, index: props.deck.index.value }),
++    undefined,
++    provideStepAnnouncer(),
++);
+ 
+ // The travel arm is the snap register's, and only the snap register's.
+ if (props.register === "snap") {
+@@ -89,7 +95,7 @@ const styles = computed(() => ({
+ 
+         <!-- The step announcement's DOM host. The core computed it and nothing
+              rendered it; every consumer re-authored this paragraph. -->
+-        <p class="sr-only" aria-live="polite" aria-atomic="true">
++        <p v-if="announces" class="sr-only" aria-live="polite" aria-atomic="true">
+             {{ deck.liveMessage.value }}
+         </p>
+     </div>
+diff --git a/src/components/deck/announcer.ts b/src/components/deck/announcer.ts
+new file mode 100644
+index 0000000..bfdb89d
+--- /dev/null
++++ b/src/components/deck/announcer.ts
+@@ -0,0 +1,73 @@
++// One voice a sequence. A stage, a rail of dots and a counter can each say "Slide 3 of 8",
++// and a page often shows two of them over one sequence, so each step was read twice. The
++// sequence's root provides the roll; the first speaker on it says the step and the others
++// keep quiet. A part outside any sequence speaks for itself, and so does one that turns out
++// to follow another: a rail of photos on a slide, whose count is its own or whose step has
++// once differed from the first speaker's.
++
++import {
++    computed,
++    inject,
++    onBeforeUnmount,
++    provide,
++    shallowReactive,
++    shallowRef,
++    watch,
++    type ComputedRef,
++    type InjectionKey,
++} from "vue";
++
++/** What a speaker follows: how many members, and which one it is on. */
++export interface Step {
++    count: number;
++    index: number;
++}
++
++type Roll = Map<symbol, () => Step>;
++
++const ROLL: InjectionKey<Roll> = Symbol("glass-step-announcer");
++
++/** Provide the sequence's roll (its root). A sequence inside another keeps its own. */
++export function provideStepAnnouncer(): Roll {
++    const roll: Roll = shallowReactive(new Map());
++    provide(ROLL, roll);
++    return roll;
++}
++
++/**
++ * Whether this part says the step. `step` is what it follows, `wants` whether it would
++ * speak at all.
++ */
++export function useStepAnnouncer(
++    step: () => Step,
++    wants: () => boolean = () => true,
++    roll: Roll | null = inject(ROLL, null),
++): ComputedRef<boolean> {
++    const me = Symbol();
++    /** The speakers this part has been seen out of step with: each follows another sequence. */
++    const others = shallowRef<ReadonlySet<symbol>>(new Set());
++    watch(wants, (next) => (next ? roll?.set(me, step) : roll?.delete(me)), {
++        immediate: true,
++        flush: "sync",
++    });
++    onBeforeUnmount(() => roll?.delete(me));
++
++    /** The speakers ahead of this one that count what it counts. */
++    const ahead = computed(() => {
++        const before: [symbol, () => Step][] = [];
++        for (const [who, theirs] of roll ?? []) {
++            if (who === me) break;
++            if (theirs().count === step().count) before.push([who, theirs]);
++        }
++        return before;
++    });
++    // Read once the page has settled: a rail's step comes to it through its parent's render.
++    watch(
++        () => ahead.value.filter(([, theirs]) => theirs().index !== step().index).map(([who]) => who),
++        (apart) => {
++            if (apart.some((who) => !others.value.has(who))) others.value = new Set([...others.value, ...apart]);
++        },
++        { immediate: true, flush: "post" },
++    );
++    return computed(() => wants() && ahead.value.every(([who]) => others.value.has(who)));
++}
+diff --git a/src/components/number-field/NumberField.vue b/src/components/number-field/NumberField.vue
+index d0532fd..a6dc194 100644
+--- a/src/components/number-field/NumberField.vue
++++ b/src/components/number-field/NumberField.vue
+@@ -68,7 +68,11 @@ const size = computed(() => props.size);
+ // widget that carries the role — the spinbutton. They travel down the context and
+ // land on NumberFieldInput, which is also the element a screen reader's forms mode
+ // stops on. The root keeps only the forwarded attrs a caller aimed at it.
+-provide(numberFieldContextKey, { ariaInvalid, required, size });
++const name = computed(() => ({
++    "aria-label": attrs["aria-label"] as string | undefined,
++    "aria-labelledby": attrs["aria-labelledby"] as string | undefined,
++}));
++provide(numberFieldContextKey, { ariaInvalid, required, size, name });
+ 
+ const forwarded = useForwardProps(delegatedProps);
+ const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }));
+diff --git a/src/components/number-field/NumberFieldInput.vue b/src/components/number-field/NumberFieldInput.vue
+index 784f28a..4e85713 100644
+--- a/src/components/number-field/NumberFieldInput.vue
++++ b/src/components/number-field/NumberFieldInput.vue
+@@ -4,7 +4,7 @@ export default { inheritAttrs: false };
+ 
+ <script setup lang="ts">
+ import { injectNumberFieldRootContext, NumberFieldInput } from "reka-ui";
+-import { computed, inject } from "vue";
++import { computed, inject, useAttrs } from "vue";
+ import { cn } from "../_shared/class-names";
+ import { isAriaInvalid } from "../_shared/field/control";
+ import { numberFieldContextKey } from "./context";
+@@ -14,6 +14,13 @@ import { numberFieldContextKey } from "./context";
+ // was theatre standing next to a real guard.
+ const context = inject(numberFieldContextKey)!;
+ const root = injectNumberFieldRootContext();
++/* `aria-label` on the NumberField names its group, and a person tabs to the input, so the
++   input takes the same name. One a `<label for>` can reach (it has an `id`), or that the
++   site names itself, keeps its own. */
++const attrs = useAttrs();
++const name = computed(() =>
++    attrs.id || attrs["aria-label"] || attrs["aria-labelledby"] ? {} : context.name.value,
++);
+ const state = computed(() =>
+     root.disabled.value
+         ? "disabled"
+@@ -27,7 +34,7 @@ const state = computed(() =>
+ 
+ <template>
+     <NumberFieldInput
+-        v-bind="$attrs"
++        v-bind="{ ...name, ...$attrs }"
+         data-slot="input"
+         data-kind="input"
+         :data-size="context.size.value"
+diff --git a/src/components/number-field/context.ts b/src/components/number-field/context.ts
+index 832ef34..deae331 100644
+--- a/src/components/number-field/context.ts
++++ b/src/components/number-field/context.ts
+@@ -7,6 +7,8 @@ export interface NumberFieldContext {
+     /** The one size rung, threaded to the input AND the steppers so the stepper
+      *  box and the field height cannot disagree. */
+     size: ComputedRef<ControlSize>;
++    /** The name the site gave the field, for an input it did not name. */
++    name: ComputedRef<Pick<AriaAttributes, "aria-label" | "aria-labelledby">>;
+ }
+ 
+ export const numberFieldContextKey: InjectionKey<NumberFieldContext> = Symbol(
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index d2cad5c..faa795b 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -5,6 +5,7 @@ import { cn } from "../_shared/class-names";
+ import { deepActive } from "../_shared/focus";
+ import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../tooltip";
+ import { sequenceWindow, type SequenceWindowPolicy } from "../deck";
++import { useStepAnnouncer } from "../deck/announcer";
+ import { usePagerWorm } from "./worm";
+ 
+ /* PagerDots — the ONE position-dot rail, and the survivor of the fold.
+@@ -68,7 +69,8 @@ export interface PagerDotsProps {
+      * without it a dot is "Go to slide 3" and the rail announces "Slide 3 of 8".
+      */
+     slideLabel?: (index: number) => string;
+-    /** Announce the step in an owned polite region. Default true. */
++    /** Announce the step in an owned polite region. Default true. Inside a Carousel or a
++     *  DeckStage one part announces for all, so the rail is quiet where another speaks. */
+     announce?: boolean;
+     /** Accessible name for the rail group. */
+     ariaLabel?: string;
+@@ -409,6 +411,10 @@ function onKeydown(e: KeyboardEvent): void {
+ // THE ANNOUNCER, rehomed. The deck's headless core computed this string and
+ // nothing rendered it, while the carousel route's one live region sat empty. The
+ // rail owns the count, the active index and the accessible name; it owns this.
++const announces = useStepAnnouncer(
++    () => ({ count: count.value, index: activeIndex.value }),
++    () => props.announce,
++);
+ const liveMessage = computed(() => {
+     const base = `Slide ${activeIndex.value + 1} of ${count.value}`;
+     const name = props.slideLabel?.(activeIndex.value);
+@@ -529,14 +535,15 @@ const liveMessage = computed(() => {
+             /></span>
+         </span>
+ 
+-        <!-- The step announcement's owned region. -->
++        <!-- The step announcement's owned region. It stays, empty, while another part
++             speaks, since a region that arrives with its words is not read. -->
+         <span
+             v-if="announce"
+             class="sr-only"
+             role="status"
+             aria-live="polite"
+             aria-atomic="true"
+-            >{{ liveMessage }}</span
++            ><template v-if="announces">{{ liveMessage }}</template></span
+         >
+     </div>
+ </template>
+diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
+index d156450..d7f66fd 100644
+--- a/src/components/sortable-list/styles.css
++++ b/src/components/sortable-list/styles.css
+@@ -71,6 +71,13 @@
+            directions, so the transition is unconditional and the controller only ever
+            writes (or clears) a transform. Compositor-only. */
+         transition: transform var(--spring-dock-duration) var(--spring-dock);
++    }
++
++    /* Text a person can read they can also select, so only what starts a drag keeps the
++       selection off: the grip, a row with no grip (all of it drags), a lifted row. */
++    .sortable-item :where([data-sortable-handle]),
++    .sortable-item:not(:has([data-sortable-handle])),
++    .sortable-item[data-sortable-lifted] {
+         user-select: none;
+         -webkit-user-select: none;
+     }
+diff --git a/src/components/typewriter/TypewriterText.vue b/src/components/typewriter/TypewriterText.vue
+index ffaed6f..c47ae9b 100644
+--- a/src/components/typewriter/TypewriterText.vue
++++ b/src/components/typewriter/TypewriterText.vue
+@@ -1,44 +1,27 @@
+ <template>
+-    <span class="tw-root">
+-        <!-- Assistive technology gets one complete phrase, never partial glyph frames. -->
+-        <span class="sr-only tw-accessible">{{ accessibleText }}</span>
+-
+-        <!-- These hidden settled candidates alone size the inline grid. Word rotation
+-             therefore reserves the largest settled phrase before any typing begins. -->
++    <span class="tw-root" :data-settled="settled ? '' : undefined">
++        <!-- In word rotation these hidden candidates size the inline grid, so it holds the
++             largest settled phrase before any typing begins. -->
+         <span
+             v-for="(reservedText, index) in reservedTexts"
+             :key="`${index}:${reservedText}`"
+             class="tw-reserve"
+             aria-hidden="true"
++            >{{ reservedText }}</span
+         >
+-            {{ reservedText }}
+-        </span>
+-
+-        <span class="tw-visual" aria-hidden="true">
+-            <span>{{ leadingText }}</span>
+-            <span v-if="tailChar !== null" class="tw-tail">
+-                {{ tailChar }}
+-                <span
+-                    v-if="cursorVisible"
+-                    class="tw-cursor"
+-                    :class="{
+-                        'tw-cursor--blink':
+-                            cursorBlink && !typewriter.isTyping.value,
+-                    }"
+-                >
+-                    |
+-                </span>
+-            </span>
+-            <span
+-                v-else-if="cursorVisible"
+-                class="tw-cursor"
+-                :class="{
+-                    'tw-cursor--blink': cursorBlink && !typewriter.isTyping.value,
+-                }"
+-            >
+-                |
+-            </span>
+-        </span>
++
++        <!-- THE PHRASE IS IN THE PAGE ONCE, whole from the start: a screen reader, a find, a
++             copy and a translation all read this one. It is drawn once the typing settles;
++             until then the frame below draws the typed part over it. -->
++        <span :key="accessibleText" class="tw-accessible">{{ accessibleText }}</span>
++
++        <!-- The typed part and the cursor are generated content, so neither is text. -->
++        <span
++            class="tw-visual"
++            aria-hidden="true"
++            :data-typed="displayText"
++            :data-cursor="cursorVisible ? (cursorBlink && !typewriter.isTyping.value ? 'blink' : 'still') : undefined"
++        ></span>
+     </span>
+ </template>
+ 
+@@ -46,7 +29,6 @@
+ import { watch, onMounted, onUnmounted, computed } from "vue";
+ import { useTypewriter } from "./composables/useTypewriter";
+ import type { TypewriterWord } from "./types";
+-import { splitGraphemes } from "./utils/graphemes";
+ 
+ interface Props {
+     /** Single text to type. Use this OR `words`, not both. */
+@@ -116,18 +98,10 @@ const accessibleText = computed(() =>
+ );
+ 
+ const reservedTexts = computed(() =>
+-    props.words && props.words.length > 0
+-        ? props.words.map((word) => word.text)
+-        : [props.text ?? ""],
++    props.words && props.words.length > 0 ? props.words.map((word) => word.text) : [],
+ );
+ 
+-const displayTextChars = computed(() => splitGraphemes(displayText.value));
+-const leadingText = computed(() => displayTextChars.value.slice(0, -1).join(""));
+-const tailChar = computed(() =>
+-    displayTextChars.value.length > 0
+-        ? displayTextChars.value[displayTextChars.value.length - 1]
+-        : null,
+-);
++const settled = computed(() => displayText.value === accessibleText.value);
+ 
+ type TypewriterTimer = ReturnType<typeof setTimeout>;
+ 
+@@ -216,38 +190,53 @@ defineExpose({
+         vertical-align: baseline;
+     }
+ 
+-    .tw-reserve {
++    .tw-reserve,
++    .tw-accessible {
+         grid-area: 1 / 1;
+         min-width: 0;
+-        visibility: hidden;
+         white-space: pre-wrap;
+         overflow-wrap: anywhere;
++    }
++
++    .tw-reserve {
++        visibility: hidden;
+         pointer-events: none;
+     }
+ 
++    /* Transparent, never clipped or hidden: a reader, a find and a copy still have it. */
++    .tw-root:not([data-settled]) > .tw-accessible {
++        opacity: 0;
++    }
++
+     .tw-visual {
+         position: absolute;
+         inset: 0;
+         white-space: pre-wrap;
+         overflow-wrap: anywhere;
++        pointer-events: none;
++    }
++
++    .tw-visual::before {
++        content: attr(data-typed);
+     }
+ 
+-    .tw-tail {
+-        white-space: nowrap;
++    /* Settled, the phrase draws itself; the frame keeps its line for the cursor's place. */
++    .tw-root[data-settled] > .tw-visual::before {
++        visibility: hidden;
+     }
+ 
+-    .tw-cursor {
+-        display: inline-block;
++    .tw-visual[data-cursor]::after {
++        content: "|";
+         font-weight: 100;
+     }
+ 
+     /* Keyframe typewriter-blink lives in src/styles/animations.css */
+-    .tw-cursor--blink {
++    .tw-visual[data-cursor="blink"]::after {
+         animation: typewriter-blink 1.06s step-end infinite;
+     }
+ 
+     @media (prefers-reduced-motion: reduce) {
+-        .tw-cursor--blink {
++        .tw-visual[data-cursor="blink"]::after {
+             animation: none;
+         }
+     }
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35..58f2f96 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -149,6 +149,13 @@
+         overflow-y: auto;
+     }
+ 
++    /* THE HINT SAYS ITS TEXT ONCE. reka keeps a second copy inside the plate for the
++       trigger's `aria-describedby`; a description is read from an element that is not
++       drawn, and drawn it was read, copied and found a second time. */
++    [data-slot="tooltip-content"] > [role="tooltip"] {
++        display: none;
++    }
++
+     /* A HINT TAKES NO POINTER unless it must (`data-hoverable`, TooltipContent.vue): one
+        whose text reaches the cap above, so its tail scrolls, and one that covers another
+        hint's trigger. Its popper wrapper takes none either. `!important` beats the
+diff --git a/tests/components/custom/typewriter/TypewriterText.contract.test.ts b/tests/components/custom/typewriter/TypewriterText.contract.test.ts
+index f159da9..83183f1 100644
+--- a/tests/components/custom/typewriter/TypewriterText.contract.test.ts
++++ b/tests/components/custom/typewriter/TypewriterText.contract.test.ts
+@@ -33,14 +33,14 @@ describe("TypewriterText contract", () => {
+         });
+         await vi.runAllTimersAsync();
+ 
+-        expect(wrapper.get(".tw-visual").text()).toBe("plain text");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("plain text");
+         expect(wrapper.find(".tw-char--interactive").exists()).toBe(false);
+         expect(wrapper.emitted("start")).toHaveLength(1);
+         expect(wrapper.emitted("complete")).toHaveLength(1);
+ 
+         await wrapper.get(".tw-root").trigger("click");
+         await vi.runAllTimersAsync();
+-        expect(wrapper.get(".tw-visual").text()).toBe("plain text");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("plain text");
+     });
+ 
+     it("reveals and positions whole graphemes", async () => {
+diff --git a/tests/components/said-once.test.ts b/tests/components/said-once.test.ts
+new file mode 100644
+index 0000000..20306f0
+--- /dev/null
++++ b/tests/components/said-once.test.ts
+@@ -0,0 +1,101 @@
++// What a reader hears of a glass part, it hears once.
++import { mount } from "@vue/test-utils";
++import { readFileSync } from "node:fs";
++import { afterEach, describe, expect, it } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++import { Command, CommandInput, CommandItem, CommandList } from "@glass/components/command";
++import { provideStepAnnouncer, useStepAnnouncer } from "@glass/components/deck/announcer";
++import { NumberField, NumberFieldInput } from "@glass/components/number-field";
++import { Slider } from "@glass/components/slider";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++describe("one voice a sequence", () => {
++    const Speaker = defineComponent({
++        props: { count: { type: Number, required: true }, index: { type: Number, default: 0 }, wants: { type: Boolean, default: true } },
++        setup(props) {
++            const speaks = useStepAnnouncer(() => ({ count: props.count, index: props.index }), () => props.wants);
++            return () => h("i", {}, speaks.value ? "yes" : "no");
++        },
++    });
++    const Root = defineComponent((_, { slots }) => {
++        provideStepAnnouncer();
++        return () => h("div", {}, slots.default?.());
++    });
++    const said = (el: Element) => [...el.querySelectorAll("i")].map((i) => i.textContent);
++
++    it("the first speaker says the step; a rail that counts something else still speaks", async () => {
++        const first = ref(true);
++        const Host = defineComponent(() => () =>
++            h(Root, {}, () => [h(Speaker, { count: 8, wants: first.value }), h(Speaker, { count: 8 }), h(Speaker, { count: 3 })]));
++        const w = mount(Host);
++        expect(said(w.element)).toEqual(["yes", "no", "yes"]);
++        first.value = false;
++        await nextTick();
++        expect(said(w.element)).toEqual(["no", "yes", "yes"]);
++    });
++
++    it("a rail of the same count that steps by itself is another sequence, from then on", async () => {
++        const deck = ref(0);
++        const photo = ref(0);
++        const Host = defineComponent(() => () =>
++            h(Root, {}, () => [h(Speaker, { count: 3, index: deck.value }), h(Speaker, { count: 3, index: deck.value }), h(Speaker, { count: 3, index: photo.value })]));
++        const w = mount(Host);
++        deck.value = 1;
++        photo.value = 1;
++        await nextTick();
++        expect(said(w.element)).toEqual(["yes", "no", "no"]);
++        photo.value = 2;
++        await nextTick();
++        await nextTick();
++        expect(said(w.element)).toEqual(["yes", "no", "yes"]);
++        photo.value = 1;
++        await nextTick();
++        expect(said(w.element)).toEqual(["yes", "no", "yes"]);
++    });
++
++    it("a part outside any sequence speaks", () => {
++        const w = mount(defineComponent(() => () => h("div", {}, [h(Speaker, { count: 8 }), h(Speaker, { count: 8 })])));
++        expect(said(w.element)).toEqual(["yes", "yes"]);
++    });
++});
++
++it("a Slider's name is on its thumb, not on its root", async () => {
++    const w = mount(Slider, { props: { modelValue: [40] }, attrs: { "aria-label": "Zoom", id: "z", "data-x": "1" }, attachTo: document.body });
++    await nextTick();
++    expect(w.element.getAttribute("aria-label")).toBeNull();
++    expect(w.element.getAttribute("data-x")).toBe("1");
++    expect(w.get("[role=slider]").attributes("aria-label")).toBe("Zoom");
++    w.unmount();
++});
++
++it("an inline Command names its list by its field and leaves the page around it readable", async () => {
++    const Host = defineComponent(() => () =>
++        h("div", {}, [
++            h("p", { id: "beside" }, "beside"),
++            h(Command, {}, () => [h(CommandInput, { "aria-label": "Find a place" }), h(CommandList, {}, () => h(CommandItem, { value: "a" }, () => "A"))]),
++        ]));
++    mount(Host, { attachTo: document.body });
++    await new Promise((ok) => setTimeout(ok, 50));
++    expect(document.querySelector("#beside")?.closest("[aria-hidden=true]")).toBeNull();
++    const list = document.querySelector("[role=listbox]")!;
++    expect(document.querySelector("[role=combobox]")?.getAttribute("aria-controls")).toBe(list.id);
++    expect(list.getAttribute("aria-label")).toBe("Find a place");
++});
++
++it("a NumberField's name reaches the input a person tabs to, unless the input has its own", () => {
++    const field = (attrs: Record<string, unknown>) =>
++        mount(NumberField, { attrs: { "aria-label": "Quantity" }, slots: { default: () => h(NumberFieldInput, attrs) } })
++            .get("[role=spinbutton]")
++            .attributes("aria-label");
++    expect(field({})).toBe("Quantity");
++    expect(field({ "aria-label": "How many" })).toBe("How many");
++    expect(field({ id: "qty" })).toBeUndefined();
++});
++
++it("a hint's second copy, kept for the description, is not drawn", () => {
++    const css = readFileSync("src/styles/glass/overlay-plate.css", "utf8");
++    expect(css).toMatch(/\[data-slot="tooltip-content"\] > \[role="tooltip"\]\s*\{\s*display:\s*none;/);
++});
+diff --git a/tests/components/typewriter.contract.test.ts b/tests/components/typewriter.contract.test.ts
+index 2523396..119be0e 100644
+--- a/tests/components/typewriter.contract.test.ts
++++ b/tests/components/typewriter.contract.test.ts
+@@ -31,7 +31,7 @@ describe("Typewriter AT and geometry contract", () => {
+         expect(accessible[0].text()).toBe("Atlas words");
+         expect(accessible[0].attributes("aria-live")).toBeUndefined();
+         expect(wrapper.get(".tw-visual").attributes("aria-hidden")).toBe("true");
+-        expect(wrapper.get(".tw-visual").text()).not.toBe("Atlas words");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).not.toBe("Atlas words");
+     });
+ 
+     it("reserves every settled rotation phrase outside the accessibility tree", async () => {
+@@ -58,7 +58,7 @@ describe("Typewriter AT and geometry contract", () => {
+         await nextTick();
+ 
+         expect(wrapper.get(".tw-accessible").text()).toBe("Longer words");
+-        expect(wrapper.get(".tw-visual").text()).toBe("L");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("L");
+     });
+ 
+     it("seats a delayed start once when reduced motion arrives", async () => {
+@@ -84,12 +84,12 @@ describe("Typewriter AT and geometry contract", () => {
+             },
+         });
+ 
+-        expect(wrapper.get(".tw-visual").text()).toBe("");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("");
+         reduced = true;
+         listener?.({ matches: true } as MediaQueryListEvent);
+         await nextTick();
+ 
+-        expect(wrapper.get(".tw-visual").text()).toBe("Settled");
++        expect(wrapper.get(".tw-visual").attributes("data-typed")).toBe("Settled");
+         expect(wrapper.emitted("start")).toHaveLength(1);
+         expect(wrapper.emitted("complete")).toHaveLength(1);
+ 

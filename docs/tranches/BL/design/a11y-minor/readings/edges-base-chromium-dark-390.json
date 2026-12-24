@@ -1,0 +1,377 @@
+{
+ "at": "Wed Dec 23 2026 20:09:59 GMT-0500 (Eastern Standard Time)",
+ "build": "base",
+ "eng": "chromium",
+ "theme": "dark",
+ "width": 390,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends",
+   "pass": false,
+   "d": {
+    "a": {
+     "submits": [
+      {
+       "name": "x"
+      }
+     ],
+     "focus": "BUTTON",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "sent": [
+     {
+      "name": "x"
+     },
+     {
+      "name": "x"
+     }
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "the same after one open and close, and while the region is still closing",
+   "pass": false,
+   "d": {
+    "a": {
+     "submits": [
+      {
+       "name": "x"
+      }
+     ],
+     "focus": "BUTTON",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "b": {
+     "submits": [
+      {
+       "name": "x"
+      }
+     ],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    }
+   }
+  },
+  {
+   "id": "`checkValidity()` opens nothing",
+   "pass": false,
+   "d": {
+    "v": true,
+    "open": false,
+    "h": 0,
+    "hidden": ""
+   }
+  },
+  {
+   "id": "two items of a single Accordion fail: the first opens",
+   "pass": false,
+   "d": {
+    "a": {
+     "submits": [
+      {}
+     ],
+     "focus": "BUTTON",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "l": []
+   }
+  },
+  {
+   "id": "a required field in a closed ConfiguratorLayer",
+   "pass": false,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "BUTTON",
+     "seen": true,
+     "open": false,
+     "cfg": false
+    },
+    "l": [
+     "An invalid form control with name='c' is not focusable."
+    ]
+   }
+  },
+  {
+   "id": "a region its site holds shut shows the field, and the form then sends",
+   "pass": false,
+   "d": {
+    "a": {
+     "submits": [
+      {}
+     ],
+     "focus": "BUTTON",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "sent": [
+     {},
+     {}
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "a disabled region's fields stay out of the form",
+   "pass": true,
+   "d": {
+    "submits": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "BUTTON",
+    "seen": true,
+    "open": false,
+    "cfg": true
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (far)",
+   "pass": false,
+   "d": {
+    "error": "TimeoutError: page.waitForSelector: Timeout 30000ms exceeded."
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farsib)",
+   "pass": false,
+   "d": {
+    "error": "TimeoutError: page.waitForSelector: Timeout 30000ms exceeded."
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcoll)",
+   "pass": false,
+   "d": {
+    "error": "TimeoutError: page.waitForSelector: Timeout 30000ms exceeded."
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcfg)",
+   "pass": false,
+   "d": {
+    "fragment": {
+     "top": 3448,
+     "inView": false
+    },
+    "link": {
+     "top": 1347,
+     "inView": false
+    },
+    "plain": [
+     420,
+     0
+    ]
+   }
+  },
+  {
+   "id": "a reset gives the site's last value, where it equals the person's",
+   "pass": true,
+   "d": {
+    "on": false
+   }
+  },
+  {
+   "id": "a Slider's reset glides, as a value the site writes does",
+   "pass": false,
+   "d": {
+    "reset": {
+     "distinct": 1,
+     "first": 346,
+     "end": 346
+    },
+    "write": {
+     "distinct": 21,
+     "first": 346,
+     "end": 314
+    },
+    "v": [
+     90
+    ]
+   }
+  },
+  {
+   "id": "a layer that holds something always moving is findable once closed",
+   "pass": false,
+   "d": {
+    "hidden": null,
+    "inert": true,
+    "open": false
+   }
+  },
+  {
+   "id": "tabs in a closed Collapsible open with the marker on the chosen tab",
+   "pass": true,
+   "d": [
+    "0,0"
+   ]
+  },
+  {
+   "id": "a Table's caption and heads clear 4.5:1 on a plain page",
+   "pass": true,
+   "d": []
+  },
+  {
+   "id": "photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet",
+   "pass": false,
+   "d": {
+    "a": [
+     [
+      "photos",
+      "Slide 1 of 3"
+     ],
+     [
+      "steps",
+      "Slide 1 of 3"
+     ],
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "b": [
+     [
+      "photos",
+      "Slide 2 of 3"
+     ],
+     [
+      "steps",
+      "Slide 1 of 3"
+     ],
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "c": [
+     [
+      "photos",
+      "Slide 1 of 3"
+     ],
+     [
+      "steps",
+      "Slide 1 of 3"
+     ],
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "d": [
+     [
+      "photos",
+      "Slide 1 of 3"
+     ],
+     [
+      "steps",
+      "Slide 2 of 3"
+     ],
+     [
+      "stage",
+      "Slide 2 of 3: Step 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a Select's height at the usual text size, however it is set",
+   "pass": true,
+   "d": {
+    "plain": 40,
+    "xs": 28,
+    "css": 32,
+    "h8": 32,
+    "sm": 36,
+    "floor": 44,
+    "auto": 39,
+    "cssauto": 36
+   }
+  },
+  {
+   "id": "a Select on touch keeps 11.4.0's heights, and grows at 200 % text",
+   "pass": false,
+   "d": {
+    "a": {
+     "plain": {
+      "h": 50,
+      "cut": false
+     },
+     "xs": {
+      "h": 44,
+      "cut": false
+     },
+     "css": {
+      "h": 44,
+      "cut": false
+     },
+     "h8": {
+      "h": 44,
+      "cut": false
+     },
+     "sm": {
+      "h": 45,
+      "cut": false
+     },
+     "floor": {
+      "h": 50,
+      "cut": false
+     },
+     "auto": {
+      "h": 42,
+      "cut": false
+     },
+     "cssauto": {
+      "h": 36,
+      "cut": false
+     }
+    },
+    "b": {
+     "plain": {
+      "h": 50,
+      "cut": true
+     },
+     "xs": {
+      "h": 44,
+      "cut": true
+     },
+     "css": {
+      "h": 44,
+      "cut": true
+     },
+     "h8": {
+      "h": 44,
+      "cut": true
+     },
+     "sm": {
+      "h": 45,
+      "cut": true
+     },
+     "floor": {
+      "h": 50,
+      "cut": true
+     },
+     "auto": {
+      "h": 75.6,
+      "cut": false
+     },
+     "cssauto": {
+      "h": 59.6,
+      "cut": false
+     }
+    }
+   }
+  }
+ ]
+}

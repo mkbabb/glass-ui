@@ -1,0 +1,102 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/a11y-minor/trees/m
+
+ ❯ tests/styles/dissolve.test.ts (22 tests | 1 failed) 85ms
+     × owns the root's OWN reduced-motion exit — the material release and the fade survive 3ms
+ ❯ tests/components/easing.contract.test.ts (34 tests | 1 failed) 363ms
+     × keeps the plot's role='img' — the selector value.js reads 7ms
+ ❯ tests/components/fourier-field/FourierField.smoke.test.ts (0 test)
+(node:47361) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47359) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:47478) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts (4 tests | 1 failed) 9ms
+     × ships every backdrop-filter as an adjacent -webkit-/standard pair 3ms
+(node:48546) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/fourier-field/FourierField.smoke.test.ts [ tests/components/fourier-field/FourierField.smoke.test.ts ]
+Error: Failed to resolve import "@mkbabb/glass-ui/fourier-math" from "tests/components/fourier-field/FourierField.smoke.test.ts". Does the file exist?
+  Plugin: vite:import-analysis
+  File: /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/a11y-minor/trees/m/tests/components/fourier-field/FourierField.smoke.test.ts:18:29
+  15 |  import { readFileSync, readdirSync, statSync } from "node:fs";
+  16 |  import { join } from "node:path";
+  17 |  import * as fourierMath from "@mkbabb/glass-ui/fourier-math";
+     |                                ^
+  18 |  import { dftFromPoints, makeEllipticSpectrum, positionsAt } from "@mkbabb/glass-ui/fourier-math";
+  19 |  import { DEFAULT_FOURIER_CONFIG, FourierField, FOURIER_FIGURES, makeHarmonicFigure, mintSpectrum } from "@glass/compo...
+ ❯ TransformPluginContext._formatLog ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:30416:39
+ ❯ TransformPluginContext.error ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:30413:14
+ ❯ normalizeUrl ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:27438:18
+ ❯ ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:27506:30
+ ❯ TransformPluginContext.transform ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:27474:4
+ ❯ EnvironmentPluginContainer.transform ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:30201:14
+ ❯ loadAndTransform ../../../../../../../../.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:20124:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/components/easing.contract.test.ts > G-E10 SEAM+NO-META — one published seam, and no tranche archaeology > keeps the plot's role='img' — the selector value.js reads
+AssertionError: the consumer addendum this assertion cites must exist: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/components/easing.contract.test.ts:809:11
+    807|             ),
+    808|             "the consumer addendum this assertion cites must exist",
+    809|         ).toBe(true);
+       |           ^
+    810|     });
+    811|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/styles/backdrop-prefix-normalization.test.ts > G-GLASS-HAS-FROST arm (b) — the shipped dist bytes > ships every backdrop-filter as an adjacent -webkit-/standard pair
+AssertionError: dist/ is absent — run `npm run build` first; the dist arm is load-bearing and a skipped run is not a pass: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ tests/styles/backdrop-prefix-normalization.test.ts:152:34
+    150|     const buildHint = "dist/ is absent — run `npm run build` first; th…
+    151|     it("ships every backdrop-filter as an adjacent -webkit-/standard p…
+    152|         expect(built, buildHint).toBe(true);
+       |                                  ^
+    153|         const files = distCssFiles(DIST);
+    154|         expect(files.length).toBeGreaterThan(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
+Error: ENOENT: no such file or directory, open '/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/a11y-minor/trees/m/docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md'
+ ❯ read tests/styles/dissolve.test.ts:47:39
+     45|
+     46| const REPO_ROOT = process.cwd();
+     47| const read = (rel: string): string => readFileSync(join(REPO_ROOT, rel…
+       |                                       ^
+     48| const readStyle = (rel: string): string => read(join("src/styles", rel…
+     49|
+ ❯ tests/styles/dissolve.test.ts:494:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  4 failed | 374 passed | 4 skipped (382)
+      Tests  3 failed | 3191 passed | 3 expected fail | 14 skipped (3211)
+   Start at  18:21:01
+   Duration  119.99s (transform 5.11s, setup 12.40s, import 40.10s, tests 93.07s, environment 50.43s)
+

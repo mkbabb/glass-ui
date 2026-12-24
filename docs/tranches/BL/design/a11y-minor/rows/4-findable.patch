@@ -1,0 +1,1223 @@
+diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
+index ba7c62e..9e2f100 100644
+--- a/src/components/_shared/disclosure/disclosure.css
++++ b/src/components/_shared/disclosure/disclosure.css
+@@ -150,6 +150,33 @@
+         animation-name: none;
+     }
+ 
++    /* CLOSED AND STILL IN THE PAGE. The region rests as `hidden="until-found"`: the
++       browser skips its content for paint, focus and the accessibility tree and still
++       finds it, and a find opens the region. It leaves its parent's flow, so the parent's
++       `gap` does not count it, and its own padding, border and margin draw nothing; these
++       are `!important` because a site's utilities set them in a later layer. It keeps
++       a width, that of its nearest positioned ancestor or the window's, so a part inside that
++       measures itself has a line to measure; opening gives it the width of its own place.
++       Where the engine cannot find hidden content, the same rule still hides it. */
++    .disclosure-content[hidden="until-found" i] {
++        position: absolute !important;
++        content-visibility: hidden !important;
++        contain-intrinsic-inline-size: 100vw;
++        block-size: 0 !important;
++        min-block-size: 0 !important;
++        margin: 0 !important;
++        padding: 0 !important;
++        border-width: 0 !important;
++    }
++
++    /* OPENED BY A FIND OR A FAILED CHECK (`found.ts`). The browser scrolls to the words as it
++       shows them, so the region has its full height from that frame and fades in. */
++    .disclosure-content[data-found] {
++        animation-name: disclosure-fade-open;
++        animation-duration: var(--duration-control);
++        animation-timing-function: var(--ease-standard);
++    }
++
+     .disclosure-content-body {
+         padding: 0 0.25rem 1rem;
+     }
+diff --git a/src/components/_shared/disclosure/found.ts b/src/components/_shared/disclosure/found.ts
+new file mode 100644
+index 0000000..b34a835
+--- /dev/null
++++ b/src/components/_shared/disclosure/found.ts
+@@ -0,0 +1,167 @@
++import { ref, watch, type Ref } from "vue";
++
++export interface FoundRegion {
++    open: () => boolean;
++    /** Whether closed content stays in the page. Where it doesn't, only a find is heard. */
++    kept: () => boolean;
++    el: () => HTMLElement | null | undefined;
++    /** The trigger, or its id. */
++    trigger: () => HTMLElement | string | null;
++    disabled?: () => boolean;
++    /** Open the region through its model, as a press on its trigger would. */
++    show: () => void;
++}
++
++const HANDS = ["wheel", "touchstart", "pointerdown", "keydown"] as const;
++
++/**
++ * Keep a region where the browser has just scrolled it while the item that closes for it
++ * (a single Accordion's) gives up its height above. The browser's own anchoring loses part
++ * of a pixel a frame, and not every engine has it. A person who takes the page ends it, and
++ * a page that scrolls smoothly is still on its way, so it is left alone.
++ */
++function holdPlace(el: HTMLElement): void {
++    let port = el.parentElement;
++    while (port && !(/auto|scroll/.test(getComputedStyle(port).overflowY) && port.scrollHeight > port.clientHeight)) {
++        port = port.parentElement;
++    }
++    const scroller = (port ?? document.scrollingElement) as HTMLElement | null;
++    if (!scroller || getComputedStyle(scroller).scrollBehavior === "smooth") return;
++    const anchor = scroller.style.overflowAnchor;
++    const at = el.getBoundingClientRect().top;
++    const until = performance.now() + 1500;
++    let held = true;
++    const letGo = () => void (held = false);
++    for (const hand of HANDS) window.addEventListener(hand, letGo, { capture: true, passive: true });
++    scroller.style.overflowAnchor = "none";
++    let quiet = 0;
++    const frame = () => {
++        const closing = (document.getAnimations?.() ?? []).some(
++            (a) => (a as CSSAnimation).animationName === "disclosure-close" && a.playState === "running",
++        );
++        quiet = closing ? 0 : quiet + 1;
++        if (held) {
++            const moved = el.getBoundingClientRect().top - at;
++            if (Math.abs(moved) >= 0.5) scroller.scrollBy({ top: moved, behavior: "instant" });
++        }
++        if (held && quiet < 4 && performance.now() < until) return void requestAnimationFrame(frame);
++        scroller.style.overflowAnchor = anchor;
++        for (const hand of HANDS) window.removeEventListener(hand, letGo, { capture: true });
++    };
++    requestAnimationFrame(frame);
++}
++
++/**
++ * A control that is only hidden keeps the focus until the browser drops it to the page's body,
++ * which an overlay's focus scope never hears of. It goes to the region's trigger, and where
++ * that can't take it to the nearest box round the region that can, such as a Dialog.
++ */
++function handFocusOver(el: HTMLElement, trigger: HTMLElement | string | null): void {
++    const root = el.getRootNode() as Document | ShadowRoot;
++    if (!root.activeElement || !el.contains(root.activeElement)) return;
++    const first = typeof trigger === "string" ? root.getElementById?.(trigger) : trigger;
++    first?.focus({ preventScroll: true });
++    for (let to = el.parentElement; to && el.contains(root.activeElement); to = to.parentElement) {
++        to.focus({ preventScroll: true });
++    }
++}
++
++/**
++ * The browser reaches inside a closed region (`hidden="until-found"`) in two ways: a find, a
++ * link or a text fragment, which it announces with `beforematch`, and a form's failed check,
++ * which has to put focus on the field it failed on. Both open the region.
++ *
++ * `found` is true from that moment until the region closes. The sheets read it to open the
++ * region at its full height and fade it in: the browser scrolls to the words at once, and a
++ * height still growing would carry them out of view.
++ */
++export function useFoundRegion(region: FoundRegion): {
++    found: Readonly<Ref<boolean>>;
++    /** Whether the region should open; reka's own regions open themselves on it. */
++    onBeforematch: (event: Event) => boolean;
++    onInvalid: (event: Event) => void;
++} {
++    const found = ref(false);
++    let checking = false;
++    watch(region.open, (open) => void (open || (found.value = false)), { flush: "sync" });
++
++    // As the region closes, and for whoever steps into it on its way.
++    let closing: AbortController | undefined;
++    watch(
++        region.open,
++        (open) => {
++            closing?.abort();
++            const el = region.el();
++            if (open || !el || !region.kept()) return;
++            const over = () => handFocusOver(el, region.trigger());
++            over();
++            closing = new AbortController();
++            el.addEventListener("focusin", over, { signal: closing.signal });
++        },
++        { flush: "post" },
++    );
++
++    /* The event bubbles, so a region that holds the one found hears it too and is left as it
++       is. A region that stays closed after all, one that is disabled or that its site holds
++       shut, is hidden again: the browser has already shown it. */
++    function onBeforematch(event: Event): boolean {
++        const el = event.currentTarget as HTMLElement;
++        const opens = event.target === el && !region.disabled?.();
++        // Ahead of reka's own listener on the same element, which would toggle the region.
++        if (!opens) event.stopImmediatePropagation();
++        if (event.target === el) {
++            found.value = opens;
++            // On the element at once: the browser scrolls before the next render.
++            if (opens) el.setAttribute("data-found", "true");
++            requestAnimationFrame(() => {
++                if (opens) holdPlace(el);
++                requestAnimationFrame(() => {
++                    if (region.open()) return;
++                    found.value = false;
++                    el.setAttribute("hidden", "until-found");
++                });
++            });
++        }
++        return opens;
++    }
++
++    /* The browser gives focus to the first field that failed, and only to one it can reach,
++       as soon as every field has said so. The region is reachable for that long, and opens
++       if the focus came to it. A check that moves no focus (`checkValidity()`) opens
++       nothing. */
++    function onInvalid(event: Event): void {
++        const el = event.currentTarget as HTMLElement;
++        if (checking || region.open() || !region.kept()) return;
++        checking = true;
++        closing?.abort();
++        const hidden = el.getAttribute("hidden");
++        const inert = el.inert;
++        el.removeAttribute("hidden");
++        el.inert = false;
++        // WebKit asks whether a field can take focus of the last layout it made.
++        void el.offsetHeight;
++        const field = () => {
++            const at = (el.getRootNode() as Document | ShadowRoot).activeElement;
++            return at && el.contains(at) ? at : null;
++        };
++        requestAnimationFrame(() => {
++            checking = false;
++            if (region.open()) return;
++            if (!field()) {
++                if (hidden !== null) el.setAttribute("hidden", hidden);
++                el.inert = inert;
++                return;
++            }
++            found.value = true;
++            if (!region.disabled?.()) region.show();
++            requestAnimationFrame(() => {
++                field()?.scrollIntoView({ block: "nearest" });
++                // A region its site holds shut keeps the field in sight all the same: the
++                // form can't be sent without it.
++                if (!region.open()) found.value = false;
++            });
++        });
++    }
++
++    return { found, onBeforematch, onInvalid };
++}
+diff --git a/src/components/_shared/focus.ts b/src/components/_shared/focus.ts
+index bf84f22..b82b9b2 100644
+--- a/src/components/_shared/focus.ts
++++ b/src/components/_shared/focus.ts
+@@ -19,6 +19,15 @@ export const FOCUSABLE_SELECTOR = [
+     '[tabindex]:not([tabindex="-1"])',
+ ].join(", ");
+ 
++/**
++ * Whether it is on the page for a person to reach. False inside `display: none`, and inside a
++ * region the browser skips (`hidden="until-found"`), which computed `display` and `visibility`
++ * don't tell.
++ */
++export function shown(el: Element): boolean {
++    return el.checkVisibility?.({ visibilityProperty: true }) ?? true;
++}
++
+ /**
+  * The focused element, through open shadow roots. In a page whose glass sits in a shadow
+  * root, `document.activeElement` is that root's outermost host; this is the element inside
+diff --git a/src/components/_shared/menu/rowList.ts b/src/components/_shared/menu/rowList.ts
+new file mode 100644
+index 0000000..1e43305
+--- /dev/null
++++ b/src/components/_shared/menu/rowList.ts
+@@ -0,0 +1,16 @@
++import { inject, provide } from "vue";
++
++const rowListKey = Symbol("glass-row-list");
++
++/**
++ * A menu and a Command go from row to row by what is in the page, and Enter takes the row they
++ * stand on. A Collapsible or an Accordion among their rows leaves the page while closed,
++ * whatever it is asked.
++ */
++export function provideRowList(): void {
++    provide(rowListKey, true);
++}
++
++export function useInRowList(): boolean {
++    return inject(rowListKey, false);
++}
+diff --git a/src/components/_shared/overlay/index.ts b/src/components/_shared/overlay/index.ts
+index 65884da..2a29313 100644
+--- a/src/components/_shared/overlay/index.ts
++++ b/src/components/_shared/overlay/index.ts
+@@ -43,3 +43,4 @@ export {
+ } from "./root-scroll-lock";
+ export { useSheetWidth } from "./sheet-width";
+ export { useModalShortcutBarrier } from "./shortcuts";
++export { loopTab } from "./tab-loop";
+diff --git a/src/components/_shared/overlay/tab-loop.ts b/src/components/_shared/overlay/tab-loop.ts
+new file mode 100644
+index 0000000..7e029e7
+--- /dev/null
++++ b/src/components/_shared/overlay/tab-loop.ts
+@@ -0,0 +1,39 @@
++import { deepActive, shown } from "../focus";
++
++/** A mark in a chart takes focus as a button does. */
++type Stop = HTMLElement | SVGElement;
++
++/** Whether Tab can land on it: shown, and not in a region that is closed, inert or off. */
++function takesTab(el: Element): el is Stop {
++    if (!(el instanceof HTMLElement || el instanceof SVGElement) || el.tabIndex < 0) return false;
++    if (el.matches(":disabled") || el.closest("[inert]")) return false;
++    return shown(el);
++}
++
++function edge(container: Element, from: "first" | "last"): Stop | undefined {
++    const all = [...container.querySelectorAll("*")];
++    return (from === "first" ? all : all.reverse()).find(takesTab);
++}
++
++const answered = new WeakSet<Event>();
++
++/**
++ * Tab goes round inside an overlay: from its last stop to its first, and back. reka's focus
++ * scope does the same, but counts a control in a closed region as a stop, and focus can't
++ * land there, so at that edge Tab was lost. Put it on the overlay's own `keydown`. It works
++ * before or after reka's: once focus has gone round, neither finds it at the edge it left.
++ */
++export function loopTab(event: KeyboardEvent): void {
++    if (event.key !== "Tab" || event.altKey || event.ctrlKey || event.metaKey) return;
++    // One overlay drawn inside another: the inner one answers.
++    if (answered.has(event)) return;
++    answered.add(event);
++    const container = event.currentTarget as HTMLElement;
++    const at = deepActive();
++    if (!at || at !== edge(container, event.shiftKey ? "first" : "last")) return;
++    event.preventDefault();
++    const to = edge(container, event.shiftKey ? "last" : "first");
++    if (!to || to === at) return;
++    to.focus({ preventScroll: true });
++    if (to instanceof HTMLInputElement) to.select();
++}
+diff --git a/src/components/accordion/Accordion.vue b/src/components/accordion/Accordion.vue
+index 0e52794..6848fcc 100644
+--- a/src/components/accordion/Accordion.vue
++++ b/src/components/accordion/Accordion.vue
+@@ -18,6 +18,11 @@ export interface AccordionProps<TMode extends SelectionMode = SelectionMode> {
+     collapsible?: TMode extends "single" ? boolean : never;
+     /** Disable interaction for the complete disclosure group. */
+     disabled?: boolean;
++    /** Take each item's content out of the page while closed, as it does by default. Give it `false` and
++     *  closed content stays in the page, hidden: the browser's find, a link to a part of it
++     *  and a text fragment then open the item, and a form counts the fields in it. A disabled
++     *  item, which nothing can open, leaves the page either way. */
++    unmountOnHide?: boolean;
+     class?: HTMLAttributes["class"];
+ }
+ 
+@@ -31,7 +36,7 @@ export interface AccordionSlotProps<TMode extends SelectionMode = SelectionMode>
+ 
+ defineOptions({ name: "Accordion", inheritAttrs: false });
+ 
+-const props = defineProps<AccordionProps<TMode>>();
++const props = withDefaults(defineProps<AccordionProps<TMode>>(), { unmountOnHide: true });
+ const emit = defineEmits<AccordionEmits<TMode>>();
+ defineSlots<{ default?: (props: AccordionSlotProps<TMode>) => unknown }>();
+ 
+@@ -43,8 +48,6 @@ const forwardedAttrs = computed(() => {
+         "as-child": _asChildKebab,
+         dir: _dir,
+         orientation: _orientation,
+-        unmountOnHide: _unmountOnHide,
+-        "unmount-on-hide": _unmountOnHideKebab,
+         ...forwarded
+     } = attrs;
+     return forwarded;
+@@ -99,6 +102,7 @@ function updateModelValue(value: unknown): void {
+         :default-value="inputValue(defaultValue, 'defaultValue')"
+         :collapsible="type === 'single' ? collapsible : undefined"
+         :disabled="disabled ?? false"
++        :unmount-on-hide="unmountOnHide"
+         :class="cn('disclosure', props.class)"
+         @update:model-value="updateModelValue"
+     >
+diff --git a/src/components/accordion/AccordionContent.vue b/src/components/accordion/AccordionContent.vue
+index b49458c..c98b816 100644
+--- a/src/components/accordion/AccordionContent.vue
++++ b/src/components/accordion/AccordionContent.vue
+@@ -1,11 +1,16 @@
+ <script setup lang="ts">
+-import { computed, ref, useAttrs, watch, type HTMLAttributes } from "vue";
++import { computed, ref, toRef, useAttrs, watch, type HTMLAttributes, type Ref } from "vue";
+ import {
+     AccordionContent as RekaAccordionContent,
++    injectAccordionItemContext,
++    injectAccordionRootContext,
+     injectCollapsibleRootContext,
+ } from "reka-ui";
++import { unrefElement } from "@vueuse/core";
+ import { cn } from "../_shared/class-names";
+ import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
++import { useFoundRegion } from "../_shared/disclosure/found";
++import { useInRowList } from "../_shared/menu/rowList";
+ 
+ export interface AccordionContentProps {
+     /** Keep the region mounted while closed, for measurement or external animation. */
+@@ -22,7 +27,18 @@ defineSlots<{ default?: () => unknown }>();
+ 
+ const ids = useDisclosureIds();
+ const rootContext = injectCollapsibleRootContext();
++const accordion = injectAccordionRootContext();
++const item = injectAccordionItemContext();
+ rootContext.contentId = ids.content;
++// With `unmountOnHide` false a closed region rests hidden, out of the page's flow and off the
++// accessibility tree, force-mounted or not. A disabled one can't be opened by a find, nor by
++// a form that needs a field in it, so what it holds leaves the page unless it is force-mounted.
++const { unmountOnHide } = rootContext;
++const inRowList = useInRowList();
++const kept = computed(() => !unmountOnHide.value && !inRowList);
++rootContext.unmountOnHide = toRef(
++    () => !kept.value || (!props.forceMount && (rootContext.disabled?.value ?? false)),
++) as Ref<boolean>;
+ 
+ // The disclosure animates only on a state change after mount (disclosure.css
+ // `[data-armed]`): a region mounted in either state is already where it belongs.
+@@ -31,6 +47,16 @@ watch(rootContext.open, () => {
+     armed.value = true;
+ });
+ 
++const region = ref();
++const { found, onBeforematch, onInvalid } = useFoundRegion({
++    kept: () => kept.value,
++    el: () => unrefElement(region),
++    trigger: () => ids.trigger,
++    open: () => rootContext.open.value,
++    disabled: () => rootContext.disabled?.value ?? false,
++    show: () => accordion.changeModelValue(item.value.value),
++});
++
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const {
+@@ -49,10 +75,14 @@ const forwardedAttrs = computed(() => {
+         as="div"
+         data-slot="accordion-content"
+         data-disclosure="accordion"
+-        :force-mount="forceMount"
++        ref="region"
++        :force-mount="forceMount && !kept"
+         :id="ids.content"
+         :aria-labelledby="ids.trigger"
+         :data-armed="armed || undefined"
++        :data-found="found || undefined"
++        @beforematch="onBeforematch"
++        @invalid.capture="onInvalid"
+         class="disclosure-content"
+     >
+         <div :class="cn('disclosure-content-body', props.class)">
+diff --git a/src/components/accordion/AccordionItem.vue b/src/components/accordion/AccordionItem.vue
+index 0849a46..66eef93 100644
+--- a/src/components/accordion/AccordionItem.vue
++++ b/src/components/accordion/AccordionItem.vue
+@@ -1,13 +1,16 @@
+ <script setup lang="ts">
+ import { computed, useAttrs, type HTMLAttributes } from "vue";
+-import { AccordionItem as RekaAccordionItem } from "reka-ui";
++import { AccordionItem as RekaAccordionItem, injectAccordionRootContext } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { provideDisclosureIds } from "../_shared/disclosure/disclosure-context";
++import { useAccordionHeaders } from "./headers";
+ 
+ export interface AccordionItemProps {
+     /** Stable value represented by this item in the root model. */
+     value: string;
+     disabled?: boolean;
++    /** This item's own answer to the Accordion's `unmountOnHide`. */
++    unmountOnHide?: boolean;
+     class?: HTMLAttributes["class"];
+ }
+ 
+@@ -15,11 +18,15 @@ defineOptions({ name: "AccordionItem", inheritAttrs: false });
+ 
+ const props = withDefaults(defineProps<AccordionItemProps>(), {
+     disabled: false,
++    unmountOnHide: undefined,
+ });
+ defineSlots<{ default?: () => unknown }>();
+ 
+ provideDisclosureIds();
+ 
++const accordion = injectAccordionRootContext();
++useAccordionHeaders(accordion, () => !(props.unmountOnHide ?? accordion.unmountOnHide.value));
++
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const {
+@@ -29,8 +36,6 @@ const forwardedAttrs = computed(() => {
+         open: _open,
+         defaultOpen: _defaultOpen,
+         "default-open": _defaultOpenKebab,
+-        unmountOnHide: _unmountOnHide,
+-        "unmount-on-hide": _unmountOnHideKebab,
+         ...forwarded
+     } = attrs;
+     return forwarded;
+@@ -44,6 +49,7 @@ const forwardedAttrs = computed(() => {
+         data-slot="accordion-item"
+         :value="value"
+         :disabled="disabled"
++        :unmount-on-hide="unmountOnHide"
+         :class="cn('disclosure-item', props.class)"
+     >
+         <slot />
+diff --git a/src/components/accordion/README.md b/src/components/accordion/README.md
+index fe536b3..7c2e56e 100644
+--- a/src/components/accordion/README.md
++++ b/src/components/accordion/README.md
+@@ -7,6 +7,12 @@ by its trigger.
+   close), `"multiple"` any number. `v-model` holds the open value, or the open values.
+ - Each `AccordionItem` has a `value` and holds an `AccordionTrigger` and an
+   `AccordionContent`.
++- What a closed item holds leaves the page. Give `:unmount-on-hide="false"`, on the
++  `Accordion` or on one `AccordionItem`, and it stays, hidden: the browser's find, a link to
++  an `id` inside it and a text fragment then open the item through `v-model`, a form counts
++  the fields in it, and the arrow keys, Home and End go from header to header past whatever
++  the items hold. A disabled item, and one inside a menu or a Command's list, leaves the
++  page either way.
+ - The types `AccordionProps`, `AccordionEmits`, `AccordionSlotProps`, `AccordionValue`,
+   `AccordionItemProps`, `AccordionTriggerProps` and `AccordionContentProps` come from the
+   same door.
+diff --git a/src/components/accordion/headers.ts b/src/components/accordion/headers.ts
+new file mode 100644
+index 0000000..c1df39d
+--- /dev/null
++++ b/src/components/accordion/headers.ts
+@@ -0,0 +1,37 @@
++import { onScopeDispose } from "vue";
++import type { injectAccordionRootContext } from "reka-ui";
++import { shown } from "../_shared/focus";
++
++type Root = NonNullable<ReturnType<typeof injectAccordionRootContext>>;
++const accordions = new WeakMap<Root, Set<() => boolean>>();
++
++/**
++ * What the arrow keys, Home and End move among. reka asks the Accordion's element for every
++ * item of any collection in it, a RadioGroup's and a nested Accordion's included, and gives
++ * focus to the next one. Where closed content stays in the page that is often a control
++ * nobody can reach, and the key does nothing. So reka is answered with this Accordion's own
++ * headers as soon as one item keeps its content, and otherwise with what it asks for, less
++ * what can't be reached.
++ */
++export function useAccordionHeaders(root: Root, keepsContent: () => boolean): void {
++    let items = accordions.get(root);
++    if (!items) {
++        const all = (items = new Set());
++        accordions.set(root, all);
++        const { parentElement } = root;
++        const querySelectorAll = (asked: string): Element[] => {
++            const el = parentElement.value;
++            if (!el) return [];
++            const own = [...all].some((keeps) => keeps());
++            const found = [...el.querySelectorAll(own ? '[data-slot="accordion-trigger"]' : asked)];
++            return found.filter((at) => shown(at) && (!own || at.closest('[data-slot="accordion"]') === el));
++        };
++        root.parentElement = {
++            get value() {
++                return parentElement.value && { querySelectorAll };
++            },
++        } as unknown as typeof parentElement;
++    }
++    items.add(keepsContent);
++    onScopeDispose(() => items.delete(keepsContent));
++}
+diff --git a/src/components/collapsible/Collapsible.vue b/src/components/collapsible/Collapsible.vue
+index 4bfbe0d..f7b36b0 100644
+--- a/src/components/collapsible/Collapsible.vue
++++ b/src/components/collapsible/Collapsible.vue
+@@ -10,6 +10,11 @@ export interface CollapsibleProps {
+     /** Initial state for an uncontrolled disclosure. */
+     defaultOpen?: boolean;
+     disabled?: boolean;
++    /** Take the content out of the page while closed, as it does by default. Give it `false` and
++     *  closed content stays in the page, hidden: the browser's find, a link to a part of it
++     *  and a text fragment then open the region, and a form counts the fields in it. A disabled
++     *  region, which nothing can open, leaves the page either way. */
++    unmountOnHide?: boolean;
+     class?: HTMLAttributes["class"];
+ }
+ 
+@@ -27,6 +32,7 @@ const props = withDefaults(defineProps<CollapsibleProps>(), {
+     defaultOpen: false,
+     disabled: false,
+     open: undefined,
++    unmountOnHide: true,
+ });
+ const emit = defineEmits<CollapsibleEmits>();
+ defineSlots<{
+@@ -41,8 +47,6 @@ const forwardedAttrs = computed(() => {
+         as: _as,
+         asChild: _asChild,
+         "as-child": _asChildKebab,
+-        unmountOnHide: _unmountOnHide,
+-        "unmount-on-hide": _unmountOnHideKebab,
+         ...forwarded
+     } = attrs;
+     return forwarded;
+@@ -59,6 +63,7 @@ const forwardedAttrs = computed(() => {
+         :open="open"
+         :default-open="defaultOpen"
+         :disabled="disabled"
++        :unmount-on-hide="unmountOnHide"
+         :class="cn('disclosure', props.class)"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/collapsible/CollapsibleContent.vue b/src/components/collapsible/CollapsibleContent.vue
+index f7f154e..bf5a2ab 100644
+--- a/src/components/collapsible/CollapsibleContent.vue
++++ b/src/components/collapsible/CollapsibleContent.vue
+@@ -1,11 +1,14 @@
+ <script setup lang="ts">
+-import { computed, ref, useAttrs, watch, type HTMLAttributes } from "vue";
++import { computed, ref, toRef, useAttrs, watch, type HTMLAttributes, type Ref } from "vue";
+ import {
+     CollapsibleContent as RekaCollapsibleContent,
+     injectCollapsibleRootContext,
+ } from "reka-ui";
++import { unrefElement } from "@vueuse/core";
+ import { cn } from "../_shared/class-names";
+ import { useDisclosureIds } from "../_shared/disclosure/disclosure-context";
++import { useFoundRegion } from "../_shared/disclosure/found";
++import { useInRowList } from "../_shared/menu/rowList";
+ 
+ export interface CollapsibleContentProps {
+     /** Keep the region mounted while closed, for measurement or external animation. */
+@@ -23,6 +26,15 @@ defineSlots<{ default?: () => unknown }>();
+ const ids = useDisclosureIds();
+ const rootContext = injectCollapsibleRootContext();
+ rootContext.contentId = ids.content;
++// With `unmountOnHide` false a closed region rests hidden, out of the page's flow and off the
++// accessibility tree, force-mounted or not. A disabled one can't be opened by a find, nor by
++// a form that needs a field in it, so what it holds leaves the page unless it is force-mounted.
++const { unmountOnHide } = rootContext;
++const inRowList = useInRowList();
++const kept = computed(() => !unmountOnHide.value && !inRowList);
++rootContext.unmountOnHide = toRef(
++    () => !kept.value || (!props.forceMount && (rootContext.disabled?.value ?? false)),
++) as Ref<boolean>;
+ 
+ // The disclosure animates only on a state change after mount (disclosure.css
+ // `[data-armed]`): a region mounted in either state is already where it belongs.
+@@ -31,6 +43,16 @@ watch(rootContext.open, () => {
+     armed.value = true;
+ });
+ 
++const region = ref();
++const { found, onBeforematch, onInvalid } = useFoundRegion({
++    kept: () => kept.value,
++    el: () => unrefElement(region),
++    trigger: () => ids.trigger,
++    open: () => rootContext.open.value,
++    disabled: () => rootContext.disabled?.value ?? false,
++    show: () => rootContext.onOpenToggle(),
++});
++
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => {
+     const {
+@@ -49,11 +71,15 @@ const forwardedAttrs = computed(() => {
+         as="div"
+         data-slot="collapsible-content"
+         data-disclosure="collapsible"
+-        :force-mount="forceMount"
++        ref="region"
++        :force-mount="forceMount && !kept"
+         :id="ids.content"
+         role="region"
+         :aria-labelledby="ids.trigger"
+         :data-armed="armed || undefined"
++        :data-found="found || undefined"
++        @beforematch="onBeforematch"
++        @invalid.capture="onInvalid"
+         :class="cn('disclosure-content', props.class)"
+     >
+         <slot />
+diff --git a/src/components/command/CommandList.vue b/src/components/command/CommandList.vue
+index 0a06d58..ea37b47 100644
+--- a/src/components/command/CommandList.vue
++++ b/src/components/command/CommandList.vue
+@@ -7,6 +7,7 @@ import {
+     injectDialogRootContext,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
++import { provideRowList } from "../_shared/menu/rowList";
+ import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
+ import type { ComboboxListEmits } from "../_shared/selection";
+ import type { CommandListProps } from "./types";
+@@ -25,6 +26,7 @@ const props = withDefaults(defineProps<CommandListProps>(), { surface: "glass" }
+ const emit = defineEmits<ComboboxListEmits>();
+ const attrs = useAttrs();
+ const forwardedAttrs = computed(() => ({ ...attrs }));
++provideRowList();
+ 
+ /* The third stampless surface (with the hint and the submenu). A dock-anchored
+    command palette's own list read as foreign DOM to the dock's click-away, so
+diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
+index c6328b2..a0ef2b8 100644
+--- a/src/components/configurator/ConfiguratorLayer.vue
++++ b/src/components/configurator/ConfiguratorLayer.vue
+@@ -1,8 +1,9 @@
+ <script setup lang="ts">
+ import "./styles.css";
+-import { computed, useId, useSlots, type HTMLAttributes } from "vue";
++import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAttributes } from "vue";
+ import { cn } from "../_shared/class-names";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
++import { useFoundRegion } from "../_shared/disclosure/found";
+ 
+ /**
+  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
+@@ -54,6 +55,12 @@ const props = withDefaults(
+          * while the layer is expanded; `"always"` keeps it in the collapsed header too.
+          */
+         actionsWhen?: "open" | "always";
++        /**
++         * The closed body always stays in the page. Give `false`, its one value, and it can be
++         * reached there: the browser's find, a link to a part of it, a text fragment and a
++         * form's failed check then open the layer. Unset, a closed body is `inert`.
++         */
++        unmountOnHide?: false;
+         class?: HTMLAttributes["class"];
+         /** Body wrapper class override. */
+         bodyClass?: HTMLAttributes["class"];
+@@ -65,6 +72,7 @@ const props = withDefaults(
+         // withDefaults override is needed.
+         defaultOpen: true,
+         actionsWhen: "open",
++        unmountOnHide: undefined,
+     },
+ );
+ 
+@@ -93,6 +101,36 @@ function onToggle(): void {
+ 
+ const stateAttr = computed(() => (open.value ? "open" : "closed"));
+ 
++/* CLOSED, THE BODY CAN BE THE BROWSER'S TO FIND (`unmountOnHide` false). Once the row has
++   closed the body rests as `hidden="until-found"`: no focus, no accessibility tree, and a
++   find or a text fragment inside it opens the layer. While the row closes, where the engine
++   cannot find hidden content, and by default, `inert` keeps the body out of reach. */
++const kept = () => props.unmountOnHide === false;
++const findable = ref(false);
++const bodyRef = ref<HTMLElement | null>(null);
++const resting = ref(!open.value);
++watch(open, async (next) => {
++    resting.value = false;
++    if (next) return;
++    await nextTick();
++    // The row's own travel: what the body holds may never come to rest (a spinner).
++    const running = bodyRef.value?.getAnimations?.() ?? [];
++    await Promise.allSettled(running.map((animation) => animation.finished));
++    if (!open.value) resting.value = true;
++});
++onMounted(() => (findable.value = "onbeforematch" in HTMLElement.prototype));
++const hidden = computed(() => (kept() && findable.value && resting.value ? "until-found" : undefined));
++
++const show = () => void (open.value = true);
++const triggerRef = ref<HTMLElement | null>(null);
++const { found, onBeforematch, onInvalid } = useFoundRegion({
++    open: () => !!open.value,
++    kept,
++    el: () => bodyRef.value,
++    trigger: () => triggerRef.value,
++    show,
++});
++
+ const showActions = computed(
+     () => !!slots.actions && (props.actionsWhen === "always" || !!open.value),
+ );
+@@ -129,6 +167,7 @@ const showActions = computed(
+         <div data-slot="configurator-layer-header" class="configurator-layer-header">
+         <button
+             type="button"
++            ref="triggerRef"
+             data-slot="configurator-layer-trigger"
+             :class="
+                 cn(
+@@ -204,15 +243,20 @@ const showActions = computed(
+             `data-state` vocabulary so existing consumer CSS (chevron
+             rotate, etc.) keeps working.
+         -->
+-        <!-- inert pulls the collapsed subtree from tab order + a11y tree—the aria-hidden-focus closure -->
+         <div
+             :id="bodyId"
+             role="region"
+-            :aria-hidden="!open"
+-            :inert="!open || undefined"
++            :aria-label="label"
++            ref="bodyRef"
++            :hidden="hidden"
++            :aria-hidden="!open && !kept()"
++            :inert="(!open && !hidden) || undefined"
+             :data-state="stateAttr"
+             class="configurator-layer-region grid"
+             :style="{ gridTemplateRows: open ? 'minmax(0, 1fr)' : 'minmax(0, 0fr)' }"
++            :data-found="found || undefined"
++            @beforematch="onBeforematch($event) && show()"
++            @invalid.capture="onInvalid"
+         >
+             <div class="min-h-0 min-w-0 overflow-clip">
+                 <!-- The inter-row divider reads the
+@@ -259,10 +303,24 @@ const showActions = computed(
+  * fade's clock is `!important`, so no other layered rule replaces it; the row's change
+  * is a zero-length transition held by a delay.
+  */
++@keyframes configurator-layer-found {
++    from {
++        opacity: 0;
++    }
++}
+ @layer components {
+     .configurator-layer-region {
+         transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
+     }
++    /* Opened by a find or a failed check: at its full height at once, and faded in
++       (`_shared/disclosure/found.ts`). */
++    .configurator-layer-region[data-found] {
++        grid-template-rows: minmax(0, 1fr) !important;
++        transition: none;
++    }
++    .configurator-layer-region[data-found] > * {
++        animation: configurator-layer-found var(--duration-control) var(--ease-standard);
++    }
+     @media (prefers-reduced-motion: reduce) {
+         .configurator-layer-region {
+             transition: grid-template-rows 0s linear;
+diff --git a/src/components/dialog/DialogContent.vue b/src/components/dialog/DialogContent.vue
+index 4308400..74cf39d 100644
+--- a/src/components/dialog/DialogContent.vue
++++ b/src/components/dialog/DialogContent.vue
+@@ -31,6 +31,7 @@ import { deepActive } from "../_shared/focus";
+ import {
+     holdsFocus,
+     keepTriggerPress,
++    loopTab,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -502,6 +503,7 @@ const contentClass = computed(() =>
+             :data-origin="from ? '' : undefined"
+             :data-motion-count="motionCount"
+             @close-auto-focus="onCloseAutoFocus"
++            @keydown="loopTab"
+             :data-dismiss="props.dismiss"
+             :data-rebuff="rebuffRung"
+             :data-scroll="props.scroll ? '' : undefined"
+diff --git a/src/components/expandable-container/ExpandableContainer.vue b/src/components/expandable-container/ExpandableContainer.vue
+index a48899a..47310f8 100644
+--- a/src/components/expandable-container/ExpandableContainer.vue
++++ b/src/components/expandable-container/ExpandableContainer.vue
+@@ -21,6 +21,7 @@
+                 :aria-modal="open || undefined"
+                 :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
+                 v-bind="$attrs"
++                @keydown="open && loopTab($event)"
+             >
+                 <div class="expandable-container__chrome" :hidden="placed">
+                     <slot
+@@ -77,7 +78,7 @@ import { FocusScope } from "reka-ui";
+ import { registerShortcut } from "../../composables/keyboard";
+ import type { Surface } from "../_shared/axes";
+ import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+-import { acquireRootScrollLock, releaseRootScrollLock } from "../_shared/overlay";
++import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
+ import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
+ import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
+ import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+diff --git a/src/components/handmark/HandMark.vue b/src/components/handmark/HandMark.vue
+index d556f60..98ce775 100644
+--- a/src/components/handmark/HandMark.vue
++++ b/src/components/handmark/HandMark.vue
+@@ -14,6 +14,7 @@
+ -->
+ <script setup lang="ts">
+ import { computed, nextTick, onBeforeUnmount, onMounted, ref, useId, watch } from "vue";
++import { shown } from "../_shared/focus";
+ import { FRAME_MS } from "../../composables/motion/core/constants";
+ import {
+     BAND_HEIGHT,
+@@ -391,6 +392,7 @@ function watchEntry(el: HTMLElement): void {
+ }
+ 
+ let ro: ResizeObserver | null = null;
++let opened: ResizeObserver | null = null;
+ let motionQuery: MediaQueryList | null = null;
+ 
+ /** Turning reduced motion on (or printing) shows every mark complete, so it is drawn. */
+@@ -414,11 +416,25 @@ onMounted(() => {
+     if (typeof ResizeObserver !== "undefined" && root.value) {
+         ro = new ResizeObserver(() => measure());
+         ro.observe(root.value);
++        /* In a region that is closed and still in the page the lines are of another width, or
++           there are none to read, and an inline box tells its observer nothing. The block
++           round it does, as the region opens. */
++        if (!shown(root.value)) {
++            opened = new ResizeObserver(() => {
++                if (!root.value || !shown(root.value)) return;
++                opened?.disconnect();
++                measure();
++                // As on mount: the second reading has the first's frames for its origin.
++                void nextTick(measure);
++            });
++            opened.observe(blockScope(root.value));
++        }
+     }
+ });
+ 
+ onBeforeUnmount(() => {
+     ro?.disconnect();
++    opened?.disconnect();
+     motionQuery?.removeEventListener?.("change", onMotion);
+     seen?.disconnect();
+ });
+diff --git a/src/components/menu/DropdownMenuContent.vue b/src/components/menu/DropdownMenuContent.vue
+index 52f3f81..7eb19f1 100644
+--- a/src/components/menu/DropdownMenuContent.vue
++++ b/src/components/menu/DropdownMenuContent.vue
+@@ -2,6 +2,7 @@
+ import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+ import { unrefElement } from "@vueuse/core";
+ import { injectDropdownMenuRootContext } from "reka-ui";
++import { provideRowList } from "../_shared/menu/rowList";
+ import { useLeavingPopper } from "../_shared/overlay/leaving-popper";
+ import type {
+     FocusOutsideEvent,
+@@ -45,6 +46,7 @@ const emit = defineEmits<DropdownMenuContentEmits>();
+ defineSlots<{ default?: () => unknown }>();
+ 
+ const attrs = useAttrs();
++provideRowList();
+ const forwardedAttrs = computed(() => {
+     const { loop: _loop, ...forwarded } = attrs;
+     return forwarded;
+diff --git a/src/components/popover/PopoverContent.vue b/src/components/popover/PopoverContent.vue
+index 515e9f1..033ada4 100644
+--- a/src/components/popover/PopoverContent.vue
++++ b/src/components/popover/PopoverContent.vue
+@@ -14,6 +14,7 @@ import type {
+     PointerDownOutsideEvent,
+ } from "../_shared/interaction";
+ import {
++    loopTab,
+     outsideAttrs,
+     overlayContentAttrs,
+     restingAnchor,
+@@ -322,6 +323,7 @@ const onEscapeKeyDown = useLayerEscape({
+                 inert: usesHoverRoot ? undefined : leaving.inert.value,
+             }"
+             @escape-key-down="onEscapeKeyDown"
++            @keydown="usesHoverRoot || loopTab($event)"
+             @pointer-down-outside="onPointerDownOutside"
+             @focus-outside="emit('focusOutside', $event)"
+             @interact-outside="
+diff --git a/src/components/sheet/SheetContent.vue b/src/components/sheet/SheetContent.vue
+index d68368c..2751360 100644
+--- a/src/components/sheet/SheetContent.vue
++++ b/src/components/sheet/SheetContent.vue
+@@ -19,6 +19,7 @@ import { surfaceClass } from "../_shared/surface/resolve";
+ import {
+     holdsFocus,
+     keepTriggerPress,
++    loopTab,
+     returnFocusQuietly,
+     useExitPress,
+     useModalShortcutBarrier,
+@@ -573,6 +574,7 @@ const contentStyle = computed<CSSProperties>(() => ({
+                 :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
+                 data-slot="sheet-content"
+                 @close-auto-focus="onCloseAutoFocus"
++                @keydown="loopTab"
+                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
+                 @focus-outside="shadow.focusOutside"
+                 @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+diff --git a/tests/components/disclosure-found.test.ts b/tests/components/disclosure-found.test.ts
+new file mode 100644
+index 0000000..b274d00
+--- /dev/null
++++ b/tests/components/disclosure-found.test.ts
+@@ -0,0 +1,167 @@
++// With `unmountOnHide` false, closed content rests as `hidden="until-found"`: the browser finds
++// it, says `beforematch`, and the region opens through its own model. By default it leaves the page.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it } from "vitest";
++import { defineComponent, h, nextTick, ref } from "vue";
++import { provideRowList } from "@glass/components/_shared/menu/rowList";
++import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@glass/components/accordion";
++import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@glass/components/collapsible";
++import { ConfiguratorLayer } from "@glass/components/configurator";
++
++const frames = () => new Promise((ok) => setTimeout(ok, 60));
++const found = (el: Element) => el.dispatchEvent(new Event("beforematch", { bubbles: true }));
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++function collapsible(props: Record<string, unknown> = {}, content: Record<string, unknown> = {}, inner?: () => unknown) {
++    const open = ref(false);
++    const Host = defineComponent(() => () =>
++        h("div", {}, h(Collapsible, { open: open.value, "onUpdate:open": (v: boolean) => (open.value = v), unmountOnHide: false, ...props }, () => [
++            h(CollapsibleTrigger, {}, () => "Title"),
++            h(CollapsibleContent, { "data-c": "", ...content }, inner ?? (() => "pelican")),
++        ])));
++    const wrapper = mount(Host, { attachTo: document.body });
++    return { open, wrapper, region: () => document.querySelector<HTMLElement>("[data-c]")! };
++}
++
++describe("closed content can be found", () => {
++    it("a closed Collapsible keeps its content, hidden, and opens on a find", async () => {
++        const { open, region } = collapsible();
++        await frames();
++        expect(region().textContent).toContain("pelican");
++        expect(region().hasAttribute("hidden")).toBe(true);
++        found(region());
++        await frames();
++        expect(open.value).toBe(true);
++    });
++
++    it("by default it leaves the page, and a force-mounted region stays as it was", async () => {
++        const plain = collapsible({ unmountOnHide: undefined });
++        await frames();
++        expect(plain.region().textContent).not.toContain("pelican");
++        expect(plain.region().getAttribute("hidden")).toBe("");
++        plain.wrapper.unmount();
++        const { region } = collapsible({ unmountOnHide: undefined }, { forceMount: true });
++        await frames();
++        expect(region().textContent).toContain("pelican");
++        expect(region().hasAttribute("hidden")).toBe(false);
++    });
++
++    it("a force-mounted region rests hidden too", async () => {
++        const { region } = collapsible({}, { forceMount: true });
++        await frames();
++        expect(region().textContent).toContain("pelican");
++        expect(region().hasAttribute("hidden")).toBe(true);
++    });
++
++    it("a disabled region, which nothing can open, leaves the page while closed", async () => {
++        const { region } = collapsible({ disabled: true });
++        await frames();
++        expect(region().textContent).not.toContain("pelican");
++    });
++
++    it("a region opened by a find says so until it closes", async () => {
++        const { open, region } = collapsible();
++        await frames();
++        found(region());
++        await frames();
++        expect(region().hasAttribute("data-found")).toBe(true);
++        open.value = false;
++        await frames();
++        expect(region().hasAttribute("data-found")).toBe(false);
++    });
++
++    it("a failed check opens the region only where it moves focus into it", async () => {
++        const { open, region } = collapsible({}, {}, () => h("input", { required: true }));
++        await frames();
++        const field = region().querySelector("input")!;
++        field.dispatchEvent(new Event("invalid"));
++        await frames();
++        expect(open.value).toBe(false);
++        expect(region().hasAttribute("hidden")).toBe(true);
++        field.dispatchEvent(new Event("invalid"));
++        field.focus();
++        await frames();
++        expect(open.value).toBe(true);
++    });
++
++    it("a disabled region that is force-mounted stays shut, and hidden, on a find", async () => {
++        const { open, region } = collapsible({ disabled: true }, { forceMount: true });
++        await frames();
++        region().removeAttribute("hidden");
++        found(region());
++        await frames();
++        expect(open.value).toBe(false);
++        expect(region().hasAttribute("hidden")).toBe(true);
++    });
++
++    it("a find inside a nested region leaves the one that holds it as it was", async () => {
++        const { open, region } = collapsible({}, {}, () => h("p", { "data-n": "" }, "nested"));
++        open.value = true;
++        await frames();
++        found(region().querySelector("[data-n]")!);
++        await frames();
++        expect(open.value).toBe(true);
++    });
++
++    it("an Accordion opens the item, and one item can answer `unmountOnHide` for itself", async () => {
++        const at = ref<string | undefined>("a");
++        const Host = defineComponent(() => () =>
++            h(Accordion, { type: "single", modelValue: at.value, "onUpdate:modelValue": (v: string | string[] | undefined) => (at.value = v as string) }, () =>
++                ["a", "b", "c"].map((value) =>
++                    h(AccordionItem, { value, unmountOnHide: value === "b" ? false : undefined }, () => [
++                        h(AccordionTrigger, {}, () => value),
++                        h(AccordionContent, { [`data-${value}`]: "" }, () => `body ${value}`),
++                    ]))));
++        mount(Host, { attachTo: document.body });
++        await frames();
++        const b = document.querySelector("[data-b]")!;
++        expect(b.hasAttribute("hidden")).toBe(true);
++        expect(document.querySelector("[data-c]")?.textContent ?? "").not.toContain("body c");
++        found(b);
++        await frames();
++        expect(at.value).toBe("b");
++    });
++
++    it("the arrow keys go by an Accordion's own headers once an item keeps its content", async () => {
++        const inner = () => h("button", { "data-reka-collection-item": "", "data-in": "" }, "x");
++        for (const [keep, next] of [[false, "b"], [undefined, "in"]] as const) {
++            const wrapper = mount(defineComponent(() => () =>
++                h(Accordion, { type: "single", defaultValue: "a", unmountOnHide: keep }, () => ["a", "b"].map((value) =>
++                    h(AccordionItem, { value }, () => [h(AccordionTrigger, { [`data-${value}`]: "" }, () => value), h(AccordionContent, {}, inner)])))), { attachTo: document.body });
++            await frames();
++            const first = document.querySelector<HTMLElement>("[data-a]")!;
++            first.focus();
++            first.dispatchEvent(new KeyboardEvent("keydown", { key: "ArrowDown", bubbles: true }));
++            expect(document.activeElement?.hasAttribute(`data-${next}`)).toBe(true);
++            wrapper.unmount();
++        }
++    });
++
++    // Where no trigger can take it, the browser cells read that the overlay does.
++    it("a region that closes round the focus gives it to its trigger", async () => {
++        const { open, region } = collapsible({}, {}, () => h("button", {}, "Done"));
++        open.value = true;
++        await frames();
++        region().querySelector("button")!.focus();
++        open.value = false;
++        await nextTick();
++        expect(document.activeElement).toBe(document.querySelector("[data-slot=collapsible-trigger]"));
++    });
++
++    it("among a menu's or a Command's rows it leaves the page whatever it is asked", async () => {
++        const Rows = defineComponent((_, { slots }) => { provideRowList(); return () => slots.default?.(); });
++        mount(defineComponent(() => () => h(Rows, {}, () => h(Collapsible, { unmountOnHide: false }, () => h(CollapsibleContent, { "data-c": "" }, () => "pelican")))), { attachTo: document.body });
++        await frames();
++        expect(document.querySelector("[data-c]")!.textContent).not.toContain("pelican");
++    });
++
++    it("a ConfiguratorLayer is `inert` while closed, and findable only where it is asked", async () => {
++        const wrapper = mount(ConfiguratorLayer, { props: { label: "Layer", defaultOpen: false }, attachTo: document.body });
++        await frames();
++        const body = () => wrapper.get("[role=region]");
++        expect([body().attributes("inert"), body().attributes("aria-hidden"), body().attributes("hidden")]).toEqual(["", "true", undefined]);
++        wrapper.unmount();
++    });
++});
+diff --git a/tests/components/disclosure.public-contracts.test-d.ts b/tests/components/disclosure.public-contracts.test-d.ts
+index e54d8cc..78457b8 100644
+--- a/tests/components/disclosure.public-contracts.test-d.ts
++++ b/tests/components/disclosure.public-contracts.test-d.ts
+@@ -36,7 +36,7 @@ type AccordionContract = [
+     Assert<Lacks<"asChild", AccordionProps>>,
+     Assert<Lacks<"orientation", AccordionProps>>,
+     Assert<Lacks<"dir", AccordionProps>>,
+-    Assert<Lacks<"unmountOnHide", AccordionProps>>,
++    Assert<Has<"unmountOnHide", AccordionProps>>,
+     Assert<Has<"update:modelValue", AccordionEmits<"single">>>,
+     Assert<Equal<AccordionEmits<"multiple">["update:modelValue"][0], string[]>>,
+ ];
+@@ -46,7 +46,7 @@ type AccordionPartContracts = [
+     Assert<Has<"disabled", AccordionItemProps>>,
+     Assert<Lacks<"as", AccordionItemProps>>,
+     Assert<Lacks<"asChild", AccordionItemProps>>,
+-    Assert<Lacks<"unmountOnHide", AccordionItemProps>>,
++    Assert<Has<"unmountOnHide", AccordionItemProps>>,
+     Assert<Lacks<"as", AccordionTriggerProps>>,
+     Assert<Lacks<"asChild", AccordionTriggerProps>>,
+     Assert<Has<"forceMount", AccordionContentProps>>,
+@@ -60,7 +60,7 @@ type CollapsibleContract = [
+     Assert<Has<"disabled", CollapsibleProps>>,
+     Assert<Lacks<"as", CollapsibleProps>>,
+     Assert<Lacks<"asChild", CollapsibleProps>>,
+-    Assert<Lacks<"unmountOnHide", CollapsibleProps>>,
++    Assert<Has<"unmountOnHide", CollapsibleProps>>,
+     Assert<Has<"onUpdate:open", InstanceType<typeof Collapsible>["$props"]>>,
+     Assert<Has<"asChild", CollapsibleTriggerProps>>,
+     Assert<Lacks<"as", CollapsibleTriggerProps>>,
+diff --git a/tests/components/tab-loop.test.ts b/tests/components/tab-loop.test.ts
+new file mode 100644
+index 0000000..301b68c
+--- /dev/null
++++ b/tests/components/tab-loop.test.ts
+@@ -0,0 +1,67 @@
++// Tab goes round an overlay by the stops focus can reach: a control in a closed region isn't one.
++import { afterEach, beforeEach, describe, expect, it } from "vitest";
++import { loopTab } from "@glass/components/_shared/overlay";
++
++const checked = Object.getOwnPropertyDescriptor(Element.prototype, "checkVisibility");
++beforeEach(() => {
++    // The browser's own answer, for the one thing the sheet would tell it here.
++    Object.defineProperty(Element.prototype, "checkVisibility", {
++        configurable: true,
++        value(this: Element) {
++            return !this.closest("[hidden]");
++        },
++    });
++});
++afterEach(() => {
++    if (checked) Object.defineProperty(Element.prototype, "checkVisibility", checked);
++    else delete (Element.prototype as Partial<Element>).checkVisibility;
++    document.body.innerHTML = "";
++});
++
++function plate(html: string) {
++    const el = document.createElement("div");
++    el.innerHTML = html;
++    el.addEventListener("keydown", loopTab);
++    document.body.append(el);
++    const press = (from: string, init: KeyboardEventInit = {}) => {
++        el.querySelector<HTMLElement>(`#${from}`)!.focus();
++        const event = new KeyboardEvent("keydown", { key: "Tab", bubbles: true, cancelable: true, ...init });
++        document.activeElement!.dispatchEvent(event);
++        return { at: document.activeElement!.id, taken: event.defaultPrevented };
++    };
++    return { el, press };
++}
++
++const CLOSED = (id: string) => `<div hidden="until-found"><button id="${id}">x</button></div>`;
++
++describe("loopTab", () => {
++    it("passes over a closed region at either end", () => {
++        const { press } = plate(`${CLOSED("up")}<button id="a">a</button><button id="b">b</button>${CLOSED("down")}`);
++        expect(press("b")).toEqual({ at: "a", taken: true });
++        expect(press("a", { shiftKey: true })).toEqual({ at: "b", taken: true });
++    });
++
++    it("leaves every other press to the browser", () => {
++        const { press } = plate(`<button id="a">a</button><button id="b">b</button>`);
++        expect(press("a").taken).toBe(false);
++        expect(press("b", { shiftKey: true }).taken).toBe(false);
++        expect(press("b", { ctrlKey: true }).taken).toBe(false);
++    });
++
++    it("passes over an inert part and a disabled one, and stays where one stop is left", () => {
++        const { press } = plate(`<button id="a">a</button><div inert><button>x</button></div><button disabled>y</button>`);
++        expect(press("a")).toEqual({ at: "a", taken: true });
++    });
++
++    it("counts a focusable mark in a drawing", () => {
++        const { press } = plate(`<button id="a">a</button><svg><circle id="dot" tabindex="0" /></svg>`);
++        expect(press("dot").at).toBe("a");
++        expect(press("a", { shiftKey: true }).at).toBe("dot");
++    });
++
++    it("answers once, in the inner of two overlays", () => {
++        const { el, press } = plate(`<button id="a">a</button><div id="in"><button id="b">b</button></div>`);
++        el.querySelector("#in")!.addEventListener("keydown", (e) => loopTab(e as KeyboardEvent));
++        expect(press("b").at).toBe("b");
++    });
++});

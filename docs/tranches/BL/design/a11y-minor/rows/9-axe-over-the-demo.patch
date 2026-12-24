@@ -1,0 +1,297 @@
+diff --git a/demo/shell/BottomDock.vue b/demo/shell/BottomDock.vue
+index 13b087e..42e456a 100644
+--- a/demo/shell/BottomDock.vue
++++ b/demo/shell/BottomDock.vue
+@@ -73,7 +73,7 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
+             fit-content
+             collapse="closed"
+             :expand-on="coarse ? 'press' : 'hover'"
+-            collapsed-label="Pages in this section"
++            :collapsed-label="`${pageTitle}, pages in this section`"
+             class="demo-bottom-dock__shell"
+             data-testid="bottom-dock-collapsible"
+         >
+diff --git a/demo/stories/containers/accordion.stage.vue b/demo/stories/containers/accordion.stage.vue
+index 2d8add1..26b1c7f 100644
+--- a/demo/stories/containers/accordion.stage.vue
++++ b/demo/stories/containers/accordion.stage.vue
+@@ -41,6 +41,7 @@ const FAQ = [
+ 
+ <template>
+     <div class="accordion-stage">
++        <h2 class="sr-only">Questions</h2>
+         <StageSwap :swap-key="mode" class="accordion-stage-swap">
+             <Accordion v-if="mode === 'single'" type="single" collapsible default-value="ship">
+                 <AccordionItem v-for="item in FAQ" :key="item.id" :value="item.id">
+diff --git a/demo/stories/containers/dropdown-menu.vue b/demo/stories/containers/dropdown-menu.vue
+index 3ca3866..7a23df7 100644
+--- a/demo/stories/containers/dropdown-menu.vue
++++ b/demo/stories/containers/dropdown-menu.vue
+@@ -1,5 +1,6 @@
+ <script setup lang="ts">
+ import { ref } from "vue";
++import { ConfigProvider } from "reka-ui";
+ import StoryPage from "../../chassis/page/StoryPage.vue";
+ import StoryStage from "../../chassis/stage/StoryStage.vue";
+ import StoryVariants from "../../chassis/variants/StoryVariants.vue";
+@@ -37,7 +38,10 @@ const snippet = `<DropdownMenu>
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="tall">
+-                <MenuStage :mode="mode" open-on-load />
++                <!-- Drawn inside the page's `<main>`, since it is open before anyone asks. -->
++                <ConfigProvider teleport-to="#demo-main">
++                    <MenuStage :mode="mode" open-on-load />
++                </ConfigProvider>
+             </StoryStage>
+         </template>
+ 
+diff --git a/demo/stories/containers/tooltip.vue b/demo/stories/containers/tooltip.vue
+index c49983e..20ed0da 100644
+--- a/demo/stories/containers/tooltip.vue
++++ b/demo/stories/containers/tooltip.vue
+@@ -1,4 +1,5 @@
+ <script setup lang="ts">
++import { ConfigProvider } from "reka-ui";
+ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp } from "@lucide/vue";
+ import { Button } from "@glass/components/button";
+ import { Tooltip, TooltipContent, TooltipTrigger } from "@glass/components/tooltip";
+@@ -30,7 +31,10 @@ const snippet = `<TooltipProvider>
+     <StoryPage>
+         <template #stage>
+             <StoryStage size="fit">
+-                <TooltipStage open-on-load />
++                <!-- Drawn inside the page's `<main>`, since it is open before anyone asks. -->
++                <ConfigProvider teleport-to="#demo-main">
++                    <TooltipStage open-on-load />
++                </ConfigProvider>
+             </StoryStage>
+         </template>
+ 
+diff --git a/demo/stories/data/infinite-scroll.stage.vue b/demo/stories/data/infinite-scroll.stage.vue
+index 264696b..751ca10 100644
+--- a/demo/stories/data/infinite-scroll.stage.vue
++++ b/demo/stories/data/infinite-scroll.stage.vue
+@@ -46,6 +46,9 @@ void loadMore();
+ <template>
+     <InfiniteScroll
+         class="infinite-scroll-stage"
++        role="region"
++        aria-label="Activity"
++        tabindex="0"
+         :has-more="more"
+         :is-loading="loading"
+         :threshold="160"
+diff --git a/demo/stories/display/card.stage.vue b/demo/stories/display/card.stage.vue
+index ecedb52..d476193 100644
+--- a/demo/stories/display/card.stage.vue
++++ b/demo/stories/display/card.stage.vue
+@@ -28,7 +28,7 @@ const selected = defineModel<boolean>("selected", { default: false });
+                 @keydown.space.prevent="selected = !selected"
+             >
+                 <CardHeader>
+-                    <CardTitle>Weekly report</CardTitle>
++                    <CardTitle as="h2">Weekly report</CardTitle>
+                     <CardDescription>Seven days of activity across the team.</CardDescription>
+                 </CardHeader>
+                 <CardContent>Twelve reviews closed, three waiting on a reply.</CardContent>
+diff --git a/demo/stories/dock/action-row.stage.vue b/demo/stories/dock/action-row.stage.vue
+index e4731de..9652942 100644
+--- a/demo/stories/dock/action-row.stage.vue
++++ b/demo/stories/dock/action-row.stage.vue
+@@ -15,7 +15,7 @@ const formatted = ref(true);
+     <DockScene place="center">
+         <Card size="sm" class="pane">
+             <div class="pane-head">
+-                <CardTitle as="h3" class="text-body">card.css</CardTitle>
++                <CardTitle as="h2" class="text-body">card.css</CardTitle>
+                 <div class="pane-dock">
+                     <GlassDock :collapse="false" fit-content aria-label="Stylesheet actions">
+                         <DockControl shape="tab">Apply</DockControl>
+diff --git a/demo/stories/dock/figure-tools.stage.vue b/demo/stories/dock/figure-tools.stage.vue
+index 637a8c2..93d5957 100644
+--- a/demo/stories/dock/figure-tools.stage.vue
++++ b/demo/stories/dock/figure-tools.stage.vue
+@@ -31,7 +31,7 @@ const points = (values: readonly number[]): string => {
+     <div class="figures">
+         <Card v-for="f in FIGURES" :key="f" size="sm" class="figure">
+             <div class="figure-head">
+-                <CardTitle as="h3" class="figure-title text-body">{{ f }}</CardTitle>
++                <CardTitle as="h2" class="figure-title text-body">{{ f }}</CardTitle>
+                 <div class="figure-dock">
+                     <GlassDock
+                         collapse="closed"
+diff --git a/demo/stories/dock/nav.stage.vue b/demo/stories/dock/nav.stage.vue
+index 608fe5f..3ee4c6b 100644
+--- a/demo/stories/dock/nav.stage.vue
++++ b/demo/stories/dock/nav.stage.vue
+@@ -95,7 +95,7 @@ const label = (id: string) => PAGES.find((p) => p.id === id)?.label ?? "";
+                         aria-label="Site"
+                     >
+                         <DropdownMenu v-if="narrow">
+-                            <DockTrigger for="dropdown" aria-label="Pages">
++                            <DockTrigger for="dropdown" :aria-label="`Pages: ${label(page)}`">
+                                 <span class="text-small">{{ label(page) }}</span>
+                                 <ChevronDown class="h-3 w-3" aria-hidden="true" />
+                             </DockTrigger>
+diff --git a/demo/stories/feedback/skeleton.stage.vue b/demo/stories/feedback/skeleton.stage.vue
+index 04bcb7a..65098e5 100644
+--- a/demo/stories/feedback/skeleton.stage.vue
++++ b/demo/stories/feedback/skeleton.stage.vue
+@@ -5,7 +5,7 @@ import { Skeleton } from "@glass/components/skeleton";
+ </script>
+ 
+ <template>
+-    <div class="skeleton-stage" aria-busy="true" aria-label="Loading a post">
++    <div class="skeleton-stage" role="group" aria-busy="true" aria-label="Loading a post">
+         <div class="skeleton-stage-author">
+             <Skeleton shimmer class="size-12 shrink-0 rounded-full" />
+             <div class="skeleton-stage-lines">
+diff --git a/demo/stories/feedback/skeleton.vue b/demo/stories/feedback/skeleton.vue
+index 1eeec4b..02204be 100644
+--- a/demo/stories/feedback/skeleton.vue
++++ b/demo/stories/feedback/skeleton.vue
+@@ -12,7 +12,7 @@ import { Skeleton } from "@mkbabb/glass-ui";
+ <\/script>
+ 
+ <template>
+-    <div aria-busy="true" aria-label="Loading">
++    <div role="group" aria-busy="true" aria-label="Loading">
+         <Skeleton class="h-4 w-2/5" />
+         <Skeleton shimmer class="aspect-video w-full rounded-card" />
+     </div>
+@@ -30,19 +30,19 @@ import { Skeleton } from "@mkbabb/glass-ui";
+         <template #variants>
+             <StoryVariants>
+                 <StoryVariantRow label="Shapes">
+-                    <div class="skeleton-row-text" aria-busy="true" aria-label="Loading text">
++                    <div class="skeleton-row-text" role="group" aria-busy="true" aria-label="Loading text">
+                         <Skeleton class="h-4 w-full" />
+                         <Skeleton class="h-4 w-4/5" />
+                         <Skeleton class="h-4 w-3/5" />
+                     </div>
+-                    <div class="skeleton-row-avatar" aria-busy="true" aria-label="Loading a profile">
++                    <div class="skeleton-row-avatar" role="group" aria-busy="true" aria-label="Loading a profile">
+                         <Skeleton class="size-10 shrink-0 rounded-full" />
+                         <div class="skeleton-row-text">
+                             <Skeleton class="h-4 w-full" />
+                             <Skeleton class="h-3 w-3/5" />
+                         </div>
+                     </div>
+-                    <div class="skeleton-row-card" aria-busy="true" aria-label="Loading a card">
++                    <div class="skeleton-row-card" role="group" aria-busy="true" aria-label="Loading a card">
+                         <Skeleton class="aspect-[16/9] w-full rounded-card" />
+                         <Skeleton class="h-4 w-1/2" />
+                     </div>
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 805d38e..5cfd262 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -53,7 +53,7 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
+                         <Circle class="size-5" aria-hidden="true" />
+                         <span>Cell</span>
+                     </Chip>
+-                    <Chip shape="icon" aria-label="Icon">
++                    <Chip shape="icon" role="img" aria-label="Icon">
+                         <Sparkles class="size-4" aria-hidden="true" />
+                     </Chip>
+                 </StoryVariantRow>
+diff --git a/demo/stories/foundations/shadows.stage.vue b/demo/stories/foundations/shadows.stage.vue
+index 0c48407..29c01c4 100644
+--- a/demo/stories/foundations/shadows.stage.vue
++++ b/demo/stories/foundations/shadows.stage.vue
+@@ -13,7 +13,7 @@ const LEVELS = [
+     <div class="shadows-stage">
+         <Card v-for="l in LEVELS" :key="l.tier" :tier="l.tier" size="sm" class="shadows-card">
+             <CardHeader>
+-                <CardTitle as="h3">{{ l.title }}</CardTitle>
++                <CardTitle as="h2">{{ l.title }}</CardTitle>
+             </CardHeader>
+         </Card>
+     </div>
+diff --git a/demo/stories/motion/deck.stage.vue b/demo/stories/motion/deck.stage.vue
+index 5d2b645..bece261 100644
+--- a/demo/stories/motion/deck.stage.vue
++++ b/demo/stories/motion/deck.stage.vue
+@@ -42,7 +42,7 @@ onMounted(() => {
+                 class="deck-demo-slide glass-floating"
+             >
+                 <span class="deck-demo-count">{{ String(i + 1).padStart(2, "0") }}</span>
+-                <h3 class="deck-demo-title">{{ s.title }}</h3>
++                <h2 class="deck-demo-title">{{ s.title }}</h2>
+             </DeckSlide>
+         </DeckStage>
+ 
+diff --git a/demo/stories/navigation/toc-tracking.stage.vue b/demo/stories/navigation/toc-tracking.stage.vue
+index d89608e..df561a3 100644
+--- a/demo/stories/navigation/toc-tracking.stage.vue
++++ b/demo/stories/navigation/toc-tracking.stage.vue
+@@ -105,9 +105,15 @@ useClickDelegate({
+             </template>
+         </nav>
+ 
+-        <div ref="scrollContainer" class="toc-stage-doc glass-resting">
++        <div
++            ref="scrollContainer"
++            class="toc-stage-doc glass-resting"
++            role="region"
++            aria-label="Document"
++            tabindex="0"
++        >
+             <section v-for="root in visibleSections" :id="root.id" :key="root.id" class="toc-stage-chapter">
+-                <h3 class="toc-stage-heading">{{ root.title }}</h3>
++                <h2 class="toc-stage-heading">{{ root.title }}</h2>
+                 <Skeleton class="toc-stage-figure" />
+                 <section
+                     v-for="(child, j) in root.children"
+@@ -115,7 +121,7 @@ useClickDelegate({
+                     :key="child.id"
+                     class="toc-stage-part"
+                 >
+-                    <h4 class="toc-stage-subheading">{{ child.title }}</h4>
++                    <h3 class="toc-stage-subheading">{{ child.title }}</h3>
+                     <Skeleton
+                         v-for="(w, k) in LINES[j]"
+                         :key="k"
+diff --git a/src/components/metric/styles.css b/src/components/metric/styles.css
+index dfec224..97bc5ba 100644
+--- a/src/components/metric/styles.css
++++ b/src/components/metric/styles.css
+@@ -144,6 +144,11 @@
+         gap: 0.375rem;
+     }
+ 
++    /* The page's muted ink reads 4.36:1 on this wash; the next rung clears 4.5. */
++    .metric[data-posture="cell"] :is(.metric__label, .metric__context) {
++        color: var(--muted-foreground-strong);
++    }
++
+     /* ── The two layout composers — placement only, zero visual authority ──────── */
+     .metric-stack {
+         container: metric-stack / inline-size;
+diff --git a/src/components/table/TableCaption.vue b/src/components/table/TableCaption.vue
+index a81543b..e9a0e8b 100644
+--- a/src/components/table/TableCaption.vue
++++ b/src/components/table/TableCaption.vue
+@@ -8,7 +8,7 @@ const props = defineProps<{
+ </script>
+ 
+ <template>
+-    <caption :class="cn('mt-4 text-small text-muted-foreground', props.class)">
++    <caption :class="cn('mt-4 text-small text-muted-foreground-strong', props.class)">
+         <slot />
+     </caption>
+ </template>
+diff --git a/src/components/table/TableHead.vue b/src/components/table/TableHead.vue
+index f3ddada..d518f57 100644
+--- a/src/components/table/TableHead.vue
++++ b/src/components/table/TableHead.vue
+@@ -11,7 +11,7 @@ const props = defineProps<{
+     <th
+         :class="
+             cn(
+-                'table-head text-left data-[align=center]:text-center data-[align=right]:text-right align-middle font-medium text-muted-foreground [&:has([role=checkbox])]:pr-0',
++                'table-head text-left data-[align=center]:text-center data-[align=right]:text-right align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pr-0',
+                 props.class,
+             )
+         "

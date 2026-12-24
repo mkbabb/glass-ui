@@ -1,0 +1,12 @@
+diff --git a/src/components/_shared/disclosure/found.ts b/src/components/_shared/disclosure/found.ts
+index b34a835..0e27945 100644
+--- a/src/components/_shared/disclosure/found.ts
++++ b/src/components/_shared/disclosure/found.ts
+@@ -110,6 +110,7 @@ export function useFoundRegion(region: FoundRegion): {
+         // Ahead of reka's own listener on the same element, which would toggle the region.
+         if (!opens) event.stopImmediatePropagation();
+         if (event.target === el) {
++            closing?.abort();
+             found.value = opens;
+             // On the element at once: the browser scrolls before the next render.
+             if (opens) el.setAttribute("data-found", "true");

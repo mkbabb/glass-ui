@@ -1,0 +1,165 @@
+{
+ "at": "Wed Dec 23 2026 20:53:41 GMT-0500 (Eastern Standard Time)",
+ "build": "cure",
+ "eng": "chromium",
+ "theme": "light",
+ "width": 1440,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    },
+    "sent": [
+     {
+      "name": "x",
+      "note": "kept",
+      "email": "a@b.c"
+     }
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "the same after one open and close, and while the region is still closing",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    },
+    "b": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    }
+   }
+  },
+  {
+   "id": "a required field in a closed ConfiguratorLayer",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "C",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "l": []
+   }
+  },
+  {
+   "id": "a region its site holds shut shows the field, and the form then sends",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "A",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "sent": [
+     {
+      "a": "v"
+     }
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (far)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 448,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farsib)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 449,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcoll)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 448,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcfg)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 447,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "a layer that holds something always moving is findable once closed",
+   "pass": true,
+   "d": {
+    "hidden": "until-found",
+    "inert": false,
+    "open": false
+   }
+  }
+ ]
+}

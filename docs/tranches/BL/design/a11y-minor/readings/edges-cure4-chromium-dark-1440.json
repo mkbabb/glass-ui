@@ -1,0 +1,373 @@
+{
+ "at": "Thu Dec 24 2026 02:10:11 GMT-0500 (Eastern Standard Time)",
+ "build": "cure4",
+ "eng": "chromium",
+ "theme": "dark",
+ "width": 1440,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    },
+    "sent": [
+     {
+      "name": "x",
+      "note": "kept",
+      "email": "a@b.c"
+     }
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "the same after one open and close, and while the region is still closing",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    },
+    "b": {
+     "submits": [],
+     "focus": "Email",
+     "seen": true,
+     "open": true,
+     "cfg": true
+    }
+   }
+  },
+  {
+   "id": "`checkValidity()` opens nothing",
+   "pass": true,
+   "d": {
+    "v": false,
+    "open": false,
+    "h": 0,
+    "hidden": "until-found"
+   }
+  },
+  {
+   "id": "two items of a single Accordion fail: the first opens",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "Agree",
+     "seen": true,
+     "open": false,
+     "acc": "one",
+     "cfg": true
+    },
+    "l": []
+   }
+  },
+  {
+   "id": "a required field in a closed ConfiguratorLayer",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "C",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "l": []
+   }
+  },
+  {
+   "id": "a region its site holds shut shows the field, and the form then sends",
+   "pass": true,
+   "d": {
+    "a": {
+     "submits": [],
+     "focus": "A",
+     "seen": true,
+     "open": false,
+     "cfg": true
+    },
+    "sent": [
+     {
+      "a": "v"
+     }
+    ],
+    "l": []
+   }
+  },
+  {
+   "id": "a disabled region's fields stay out of the form",
+   "pass": true,
+   "d": {
+    "submits": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "BUTTON",
+    "seen": true,
+    "open": false,
+    "cfg": true
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (far)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 448,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farsib)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 449,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcoll)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 448,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "long closed text rests in view, by a text fragment and by a link (farcfg)",
+   "pass": true,
+   "d": {
+    "fragment": {
+     "top": 447,
+     "inView": true
+    },
+    "link": {
+     "top": 0,
+     "inView": true
+    },
+    "plain": [
+     447,
+     0
+    ]
+   }
+  },
+  {
+   "id": "a reset gives the site's last value, where it equals the person's",
+   "pass": true,
+   "d": {
+    "on": false
+   }
+  },
+  {
+   "id": "a Slider's reset glides, as a value the site writes does",
+   "pass": true,
+   "d": {
+    "reset": {
+     "distinct": 27,
+     "first": 724,
+     "end": 164
+    },
+    "write": {
+     "distinct": 25,
+     "first": 174,
+     "end": 654
+    },
+    "v": [
+     90
+    ]
+   }
+  },
+  {
+   "id": "a layer that holds something always moving is findable once closed",
+   "pass": true,
+   "d": {
+    "hidden": "until-found",
+    "inert": false,
+    "open": false
+   }
+  },
+  {
+   "id": "tabs in a closed Collapsible open with the marker on the chosen tab",
+   "pass": true,
+   "d": [
+    "0,0"
+   ]
+  },
+  {
+   "id": "a Table's caption and heads clear 4.5:1 on a plain page",
+   "pass": true,
+   "d": []
+  },
+  {
+   "id": "photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet",
+   "pass": true,
+   "d": {
+    "a": [
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "b": [
+     [
+      "photos",
+      "Slide 2 of 3"
+     ],
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "c": [
+     [
+      "photos",
+      "Slide 1 of 3"
+     ],
+     [
+      "stage",
+      "Slide 1 of 3: Step 0"
+     ]
+    ],
+    "d": [
+     [
+      "photos",
+      "Slide 1 of 3"
+     ],
+     [
+      "stage",
+      "Slide 2 of 3: Step 1"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a Select's height at the usual text size, however it is set",
+   "pass": true,
+   "d": {
+    "plain": 40,
+    "xs": 28,
+    "css": 32,
+    "h8": 32,
+    "sm": 36,
+    "floor": 44,
+    "auto": 32,
+    "cssauto": 36
+   }
+  },
+  {
+   "id": "a Select on touch keeps 11.4.0's heights, and grows at 200 % text",
+   "pass": true,
+   "d": {
+    "a": {
+     "plain": {
+      "h": 50,
+      "cut": false
+     },
+     "xs": {
+      "h": 44,
+      "cut": false
+     },
+     "css": {
+      "h": 44,
+      "cut": false
+     },
+     "h8": {
+      "h": 44,
+      "cut": false
+     },
+     "sm": {
+      "h": 45,
+      "cut": false
+     },
+     "floor": {
+      "h": 50,
+      "cut": false
+     },
+     "auto": {
+      "h": 44,
+      "cut": false
+     },
+     "cssauto": {
+      "h": 36,
+      "cut": false
+     }
+    },
+    "b": {
+     "plain": {
+      "h": 67.6,
+      "cut": false
+     },
+     "xs": {
+      "h": 67.6,
+      "cut": false
+     },
+     "css": {
+      "h": 67.6,
+      "cut": false
+     },
+     "h8": {
+      "h": 67.6,
+      "cut": false
+     },
+     "sm": {
+      "h": 67.6,
+      "cut": false
+     },
+     "floor": {
+      "h": 50,
+      "cut": true
+     },
+     "auto": {
+      "h": 67.6,
+      "cut": false
+     },
+     "cssauto": {
+      "h": 59.6,
+      "cut": false
+     }
+    }
+   }
+  }
+ ]
+}

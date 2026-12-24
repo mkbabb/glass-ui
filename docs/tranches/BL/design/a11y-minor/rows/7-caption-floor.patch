@@ -1,0 +1,140 @@
+diff --git a/src/components/select/SelectLabel.vue b/src/components/select/SelectLabel.vue
+index 3a968a2..4238d20 100644
+--- a/src/components/select/SelectLabel.vue
++++ b/src/components/select/SelectLabel.vue
+@@ -25,9 +25,8 @@ const forwardedAttrs = computed(() => {
+ <template>
+     <!-- The section label reads the family SECONDARY rung
+        (`--dropdown-text-secondary`), resolving the witness-2 scale contradiction (the
+-       label role now matches the Command group-heading scale family-wide), and is
+-       never under 14 px: a reader reads it to find a row, and the rung's own floor is
+-       12 px on a fine pointer.
++       label role now matches the Command group-heading scale family-wide), which is
++       never under 14 px.
+        Its inline inset IS the option gutter — `ps-7`, the same 28px the indicator
+        arm of `rowClass` reserves — so a heading and the rows beneath it share one
+        text edge. The former `pl-8` was a fourth number nobody could derive. -->
+@@ -35,7 +34,7 @@ const forwardedAttrs = computed(() => {
+         v-bind="forwardedAttrs"
+         :class="
+             cn(
+-                'py-1 ps-7 pe-2 text-[length:max(14px,var(--dropdown-text-secondary))] font-semibold',
++                'py-1 ps-7 pe-2 text-[length:var(--dropdown-text-secondary)] font-semibold',
+                 props.class,
+             )
+         "
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 28d1479..1485e80 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -39,13 +39,11 @@
+     }
+ }
+ 
+-/* THE CAPTION STEP FLOORS AT 14PX on touch at every width (the coarse block above), and
+-   below 768px whatever the pointer (here): its fluid rung reads 12.0px at 320, 12.2px at 390
+-   and 13.0px at 767, and nothing readable goes under 14px on a phone or in a narrow window.
+-   A mouse window 768px or wider keeps the fluid step. The `-sm` rung is the caption step
+-   (times `--ui-scale`, 1 under a mouse), so it floors with it; the micro step under it keeps
+-   its 11px. The touch floor stays inside the coarse block so that a page which inlines that
+-   block ahead of the sheet (a critical-CSS slice) carries every touch token with it. */
++/* THE CAPTION STEP FLOORS AT 14PX everywhere (tokens/sizing.css). It is said again for touch
++   (the coarse block above) and here for a narrow window, whatever the pointer: a site may
++   lower the base for its wide mouse windows, and nothing readable goes under 14px on a
++   phone. The `-sm` rung is the caption step (times `--ui-scale`, 1 under a mouse), so it
++   floors with it; the micro step under it keeps its 11px. */
+ @media (width < 768px) {
+     :root {
+         --type-caption-floor: 0.875rem;
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index eb4e402..c60e7ec 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -48,10 +48,11 @@
+        while the `-sm` control rung keeps its ratio for every non-field reader. */
+     --field-text-floor: 0px;
+     /* THE CAPTION FLOOR: the least size the caption step (`--type-caption`,
+-       typography/scale.css) paints. 12px in a mouse window 768px or wider; light-dark.css
+-       lifts it to 14px on touch (its coarse block) and below 768px (its width block).
+-       Declared here, ahead of those arms, so their value is the one those screens read. */
+-    --type-caption-floor: 0.75rem;
++       typography/scale.css) paints, 14px under every pointer and at every width. The fluid
++       step alone read 13.5px at 1024 and 12.9px at 768 under a mouse. light-dark.css
++       states it again for touch and for windows under 768px, so a site that lowers this one
++       for its wide mouse windows keeps 14px on a phone. */
++    --type-caption-floor: 0.875rem;
+     /* The control-GLYPH cohort — the glyph grows WITH the box. The un-sized-`<svg>`
+        CVA rule reads these via `size-[var(--ui-glyph)]`, keeping the
+        `:not([class*=size-])` host-sized-icon escape intact. */
+@@ -79,7 +80,7 @@
+     --icon-label-gap: 0.25rem;
+ 
+     --dropdown-text:           var(--control-text);
+-    --dropdown-text-secondary: var(--control-text-sm);
++    --dropdown-text-secondary: max(0.875rem, var(--control-text-sm));
+     --dropdown-input-height:   var(--control-h-md);
+ 
+     /* Search-family magnitude rungs: ALIASES onto the cohorts above, never a parallel
+diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
+index fdea39a..bdd1faf 100644
+--- a/src/styles/typography/scale.css
++++ b/src/styles/typography/scale.css
+@@ -100,7 +100,7 @@
+         var(--type-caption-floor),
+         0.71rem + 0.21vw,
+         1rem
+-    ); /* 12px floor, 14px on touch and below 768px (tokens/sizing.css) — --control-text-sm source */
++    ); /* 14px floor (tokens/sizing.css) — --control-text-sm source */
+     --type-small: clamp(
+         0.875rem,
+         0.8rem + 0.25vw,
+diff --git a/tests/components/select/group-label.test.ts b/tests/components/select/group-label.test.ts
+index 9c447eb..605fb70 100644
+--- a/tests/components/select/group-label.test.ts
++++ b/tests/components/select/group-label.test.ts
+@@ -2,6 +2,7 @@
+ // 14 px: the rung's own floor is 12 px on a fine pointer, and a reader reads the label to
+ // find a row. The class carries the floor; the browser's reading of the size at 1440,
+ // 1024, 768 and 390 px is the landing's.
++import { readFileSync } from "node:fs";
+ import { mount } from "@vue/test-utils";
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { defineComponent, h, nextTick } from "vue";
+@@ -28,7 +29,9 @@ describe("a Select's group label", () => {
+         for (let i = 0; i < 3; i++) await nextTick();
+         const label = [...document.querySelectorAll<HTMLElement>("[data-slot='select-content'] div")].find((el) => el.textContent === "Fruit");
+         expect(label).toBeDefined();
+-        expect(label!.className.split(/\s+/)).toContain("text-[length:max(14px,var(--dropdown-text-secondary))]");
++        expect(label!.className.split(/\s+/)).toContain("text-[length:var(--dropdown-text-secondary)]");
++        // The rung holds the floor for the whole family.
++        expect(readFileSync("src/styles/tokens/sizing.css", "utf8")).toMatch(/--dropdown-text-secondary:\s*max\(0\.875rem,/);
+         expect(label!.className).not.toMatch(/(^|\s)text-dropdown-secondary(\s|$)/);
+     });
+ });
+diff --git a/tests/styles/typography.test.ts b/tests/styles/typography.test.ts
+index 5c94c72..1519505 100644
+--- a/tests/styles/typography.test.ts
++++ b/tests/styles/typography.test.ts
+@@ -129,7 +129,8 @@ describe("italic is notation — the caption is upright, the math keeps its slan
+     });
+ });
+ 
+-/* The caption step's 14px floor has two arms in tokens/light-dark.css. The touch arm sits in
++/* The caption step's 14px floor stands in the base (tokens/sizing.css) and is said again in
++   two arms in tokens/light-dark.css, for a site that lowers the base. The touch arm sits in
+    the coarse block with every other touch token, so a page that inlines that block ahead of
+    the sheet (a critical-CSS slice that matches `@media (pointer: coarse)` exactly) still
+    floors a phone's captions; a combined `(pointer: coarse), (width < 768px)` query left such a
+@@ -139,6 +140,12 @@ describe("the caption floor's two arms", () => {
+     const rootIn = (prelude: string): string =>
+         tokens.match(new RegExp(`@media ${prelude}\\s*\\{\\s*:root\\s*\\{([^}]*)\\}`))?.[1] ?? "";
+ 
++    it("the base is 14px, and the menu family's second rung never reads below it", () => {
++        const sizing = readFileSync("src/styles/tokens/sizing.css", "utf8");
++        expect(sizing).toMatch(/--type-caption-floor:\s*0\.875rem/);
++        expect(sizing).toMatch(/--dropdown-text-secondary:\s*max\(0\.875rem,\s*var\(--control-text-sm\)\)/);
++    });
++
+     it("the coarse block carries the touch floor", () => {
+         expect(rootIn("\\(pointer: coarse\\)")).toMatch(/--type-caption-floor:\s*0\.875rem/);
+     });

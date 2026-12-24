@@ -1,0 +1,99 @@
+== atlas:u/o95-r12-atlas be90b8da 2026-12-22 03:27:51 -0500
+== sci-report:u/school-grades-sci 6944eca90 2026-12-22 04:15:10 -0500
+== sci-report:u/o95-r12-sci 0e29a45c0 2026-12-22 03:04:37 -0500
+== value.js:origin/master b447e4304 2026-11-29 19:10:53 -0500
+origin/master:demo/app/embed/EmbedApp.vue:59:            const flip = doc.startViewTransition(apply);
+== value.js:val-431 8d68b2a4f 2026-12-04 21:34:03 -0500
+val-431:demo/app/embed/EmbedApp.vue:59:            const flip = doc.startViewTransition(apply);
+== keyframes.js:origin/master fae4b7c4 2026-12-04 12:34:50 -0500
+origin/master:demo/app/App.vue:520:   from `startViewTransition()` until the transition ends, which covers the old
+origin/master:demo/app/dock/dockSwap.ts:1:import { viewTransitionRunning } from "@utils/viewTransition";
+origin/master:demo/app/embed/EmbedApp.vue:59:            const t = doc.startViewTransition(apply);
+origin/master:demo/app/hero/useBackdropLeave.ts:2:import { afterViewTransition, viewTransitionRunning } from "@utils/viewTransition";
+origin/master:demo/app/transition/useSceneTransition.ts:2:import { viewTransition, type ViewTransitionHandle } from "@mkbabb/keyframes.js";
+origin/master:demo/app/transition/useSceneTransition.ts:10: * OWN LIGHT `viewTransition` dispatch (`@mkbabb/keyframes.js`), not glass-ui's
+origin/master:demo/app/transition/useSceneTransition.ts:127:        const { ready, finished, backend } = viewTransition(async () => {
+origin/master:demo/components/instrument/pane/ControlsPaneWrapper.vue:372:import { afterViewTransition, viewTransitionRunning } from "@utils/viewTransition";
+origin/master:demo/components/instrument/shell/EditorShell.vue:117:import { viewTransitionRunning } from "@utils/viewTransition";
+origin/master:demo/styles/dock-swap.css:59:     @utils/viewTransition): the die and everything else the page draws run
+origin/master:src/animation/index.ts:136:// S.F1 View Transitions — the LIGHT dispatch (VT-a; p09). `viewTransition(mutate,
+origin/master:src/animation/index.ts:144:export { viewTransition } from "./orchestration/view-transition";
+origin/master:src/animation/orchestration/index.ts:52:export { viewTransition } from "./view-transition";
+origin/master:src/animation/orchestration/view-transition/index.ts:5: * `viewTransition(mutate, opts)` mutates the DOM behind a native View Transition
+origin/master:src/animation/orchestration/view-transition/index.ts:14:export { viewTransition } from "./view-transition";
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:2: * `viewTransition` — the LIGHT View-Transitions dispatch (S.F1 VT-a; p09).
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:21: * const vt = viewTransition(() => swapScene(next), {
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:36:/** Options for {@link viewTransition}. */
+origin/master:src/animation/orchestration/view-transition/view-transition.ts:187:export function viewTransition(
+origin/master:test/compile/view-transition-roundtrip.test.ts:118:                const vt = doc.startViewTransition({
+origin/master:test/orchestration/view-transition.test.ts:3: * LIGHT `viewTransition` dispatch's FALLBACK + IMMEDIATE paths (p09). jsdom ships
+origin/master:test/orchestration/view-transition.test.ts:10:import { viewTransition } from "../../src/animation/orchestration/view-transition";
+origin/master:test/orchestration/view-transition.test.ts:27:describe("S.F1 VT-a — viewTransition LIGHT dispatch (jsdom fallback + immediate)", () => {
+origin/master:test/orchestration/view-transition.test.ts:31:        const vt = viewTransition(() => {
+origin/master:test/orchestration/view-transition.test.ts:49:        const vt = viewTransition(
+origin/master:test/orchestration/view-transition.test.ts:64:        const vt = viewTransition(() => {}, {
+origin/master:test/orchestration/view-transition.test.ts:74:        const vt = viewTransition(() => {}, {
+origin/master:test/orchestration/view-transition.test.ts:104:        const vt = viewTransition(
+origin/master:test/orchestration/view-transition.test.ts:141:            const vt = viewTransition(
+origin/master:test/orchestration/view-transition.test.ts:175:            const vt = viewTransition(() => {}, { types: ["backward"] });
+== keyframes.js:kf662 d1265c38 2026-12-04 21:23:04 -0500
+kf662:demo/app/App.vue:520:   from `startViewTransition()` until the transition ends, which covers the old
+kf662:demo/app/dock/dockSwap.ts:1:import { viewTransitionRunning } from "@utils/viewTransition";
+kf662:demo/app/embed/EmbedApp.vue:59:            const t = doc.startViewTransition(apply);
+kf662:demo/app/hero/useBackdropLeave.ts:2:import { afterViewTransition, viewTransitionRunning } from "@utils/viewTransition";
+kf662:demo/app/transition/useSceneTransition.ts:2:import { viewTransition, type ViewTransitionHandle } from "@mkbabb/keyframes.js";
+kf662:demo/app/transition/useSceneTransition.ts:10: * OWN LIGHT `viewTransition` dispatch (`@mkbabb/keyframes.js`), not glass-ui's
+kf662:demo/app/transition/useSceneTransition.ts:127:        const { ready, finished, backend } = viewTransition(async () => {
+kf662:demo/components/instrument/pane/ControlsPaneWrapper.vue:372:import { afterViewTransition, viewTransitionRunning } from "@utils/viewTransition";
+kf662:demo/components/instrument/shell/EditorShell.vue:117:import { viewTransitionRunning } from "@utils/viewTransition";
+kf662:demo/styles/dock-swap.css:59:     @utils/viewTransition): the die and everything else the page draws run
+kf662:src/animation/index.ts:136:// S.F1 View Transitions — the LIGHT dispatch (VT-a; p09). `viewTransition(mutate,
+kf662:src/animation/index.ts:144:export { viewTransition } from "./orchestration/view-transition";
+kf662:src/animation/orchestration/index.ts:52:export { viewTransition } from "./view-transition";
+kf662:src/animation/orchestration/view-transition/index.ts:5: * `viewTransition(mutate, opts)` mutates the DOM behind a native View Transition
+kf662:src/animation/orchestration/view-transition/index.ts:14:export { viewTransition } from "./view-transition";
+kf662:src/animation/orchestration/view-transition/view-transition.ts:2: * `viewTransition` — the LIGHT View-Transitions dispatch (S.F1 VT-a; p09).
+kf662:src/animation/orchestration/view-transition/view-transition.ts:21: * const vt = viewTransition(() => swapScene(next), {
+kf662:src/animation/orchestration/view-transition/view-transition.ts:36:/** Options for {@link viewTransition}. */
+kf662:src/animation/orchestration/view-transition/view-transition.ts:187:export function viewTransition(
+kf662:test/compile/view-transition-roundtrip.test.ts:118:                const vt = doc.startViewTransition({
+kf662:test/orchestration/view-transition.test.ts:3: * LIGHT `viewTransition` dispatch's FALLBACK + IMMEDIATE paths (p09). jsdom ships
+kf662:test/orchestration/view-transition.test.ts:10:import { viewTransition } from "../../src/animation/orchestration/view-transition";
+kf662:test/orchestration/view-transition.test.ts:27:describe("S.F1 VT-a — viewTransition LIGHT dispatch (jsdom fallback + immediate)", () => {
+kf662:test/orchestration/view-transition.test.ts:31:        const vt = viewTransition(() => {
+kf662:test/orchestration/view-transition.test.ts:49:        const vt = viewTransition(
+kf662:test/orchestration/view-transition.test.ts:64:        const vt = viewTransition(() => {}, {
+kf662:test/orchestration/view-transition.test.ts:74:        const vt = viewTransition(() => {}, {
+kf662:test/orchestration/view-transition.test.ts:104:        const vt = viewTransition(
+kf662:test/orchestration/view-transition.test.ts:141:            const vt = viewTransition(
+kf662:test/orchestration/view-transition.test.ts:175:            const vt = viewTransition(() => {}, { types: ["backward"] });
+== fourier-analysis:origin/master 8fa4188 2026-11-28 21:25:19 -0500
+origin/master:web/e2e/o41-shell-context.spec.ts:118:                const vt = document.startViewTransition({ update: () => {}, types });
+origin/master:web/src/App.vue:209:                 under `routeTransition({ nav: "route" })` at the router seam
+origin/master:web/src/router/index.ts:15:// glass `routeTransition({ nav: "route" })`: glass opens the View Transition
+origin/master:web/src/router/index.ts:69:    void routeTransition({ nav: "route", mutate: () => swapped }).finished.then(() => {
+== fourier-analysis:f62g fdee343 2026-12-04 12:27:22 -0500
+f62g:web/e2e/o41-shell-context.spec.ts:118:                const vt = document.startViewTransition({ update: () => {}, types });
+f62g:web/src/App.vue:209:                 under `routeTransition({ nav: "route" })` at the router seam
+f62g:web/src/router/index.ts:15:// glass `routeTransition({ nav: "route" })`: glass opens the View Transition
+f62g:web/src/router/index.ts:69:    void routeTransition({ nav: "route", mutate: () => swapped }).finished.then(() => {
+== daraksha:origin/master 33b37e7 2026-12-14 15:04:46 -0500
+origin/master:src/shell/pageTransition.ts:82:            crossing = routeTransition({
+origin/master:src/veil/film/Layer.vue:547:    if (reduced()) await document.startViewTransition(change).finished.catch(() => {});
+origin/master:src/veil/film/Layer.vue:548:    else await startViewTransition(change).finished;
+== gaggle:tranche-c 3890dbe9 2026-12-21 21:46:47 -0500
+tranche-c:dashboard/src/App.vue:13:import { viewTransition } from "@mkbabb/keyframes.js";
+tranche-c:dashboard/src/App.vue:58:    viewTransition(async () => {
+== gaggle:site-r-w6 fde26852 2026-12-21 13:39:49 -0500
+site-r-w6:dashboard/src/report/page/dock/theme.ts:26:        const vt = doc.startViewTransition(async () => {
+== hassio-config:master b99314b1e 2026-12-23 19:01:32 -0500
+== slides:npig 3cec2cb 2026-11-09 13:04:06 -0500
+== wedding:notes-1223 35f3715 2026-12-23 19:35:30 -0500
+notes-1223:src/theme.ts:175:    const t = doc.startViewTransition(() => {
+== wedding:refine 4ca0f81 2026-12-23 18:02:13 -0500
+refine:src/theme.ts:175:    const t = doc.startViewTransition(() => {
+== speedtest:glass-10.1 4af04ba0 2026-11-15 17:17:46 -0500
+glass-10.1:src/composables/useAppNavigation.ts:196:        const { finished } = startViewTransition(
+== parkway:npig/v3 cc8e18a 2026-11-06 15:35:30 -0500
+== gregg (working tree)
+src/components/themeTurn.ts:65:    const vt = doc.startViewTransition(async () => {

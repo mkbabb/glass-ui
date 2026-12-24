@@ -1,0 +1,115 @@
+{
+ "at": "Wed Dec 23 2026 18:04:58 GMT-0500 (Eastern Standard Time)",
+ "build": "base",
+ "eng": "webkit",
+ "theme": "light",
+ "width": 1440,
+ "version": "26.5",
+ "rows": [
+  {
+   "id": "the settled typewriter is copied and found once, and the hit is what is painted",
+   "pass": false,
+   "d": {
+    "copy": "Typewriter says hello world\nTypewriter says hello world |",
+    "hits": [
+     [
+      94,
+      22,
+      "other"
+     ],
+     [
+      94,
+      22,
+      "visual"
+     ]
+    ],
+    "box": [
+     234.515625,
+     27.890625
+    ],
+    "ax": "- paragraph: Typewriter says hello world"
+   }
+  },
+  {
+   "id": "mid-typing, a reader has the whole phrase once and the eye has the typed part",
+   "pass": true,
+   "d": {
+    "ax": "- paragraph: Typewriter says hello world"
+   }
+  },
+  {
+   "id": "a translated page: the typewriter settles on its phrase",
+   "pass": false,
+   "d": {
+    "t": "Typewriter says hello worlT"
+   }
+  },
+  {
+   "id": "an open hint is copied, found and read once, and describes its trigger",
+   "pass": false,
+   "d": {
+    "copies": 2,
+    "finds": 2,
+    "by": "reka-tooltip-content-v-0-0",
+    "text": "Slanted text, Command I",
+    "desc": null,
+    "read": 1
+   }
+  },
+  {
+   "id": "a toast is announced once",
+   "pass": true,
+   "d": {
+    "said": [
+     [
+      "polite",
+      "SavedYour map is saved.",
+      1610
+     ]
+    ]
+   }
+  },
+  {
+   "id": "one step of a carousel with dots and a counter is announced once",
+   "pass": false,
+   "d": {
+    "said": [
+     [
+      "status",
+      "Slide 2 of 3",
+      1621
+     ],
+     [
+      "status",
+      "2 / 3",
+      1621
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a step of dots alone is announced once",
+   "pass": true,
+   "d": {
+    "said": [
+     [
+      "status",
+      "Slide 3 of 4",
+      1611
+     ]
+    ]
+   }
+  },
+  {
+   "id": "a row's label and a static chip can be selected; the handle still moves the row",
+   "pass": false,
+   "d": {
+    "c": "",
+    "sel": "",
+    "chip": "",
+    "during": "",
+    "order": "row-t2,row-t1"
+   }
+  }
+ ]
+}

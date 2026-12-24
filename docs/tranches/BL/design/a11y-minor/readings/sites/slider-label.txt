@@ -1,0 +1,310 @@
+== atlas:u/o95-r12-atlas be90b8da 2026-12-22 03:27:51 -0500
+u/o95-r12-atlas:src/filter/ui/FilterPanel.vue:294:            const first = [...row.querySelectorAll<HTMLElement>("button, [href], input, [role='slider'], [tabindex]")].find(
+u/o95-r12-atlas:src/filter/ui/drawer/seat-tab.ts:22:    'button:not([disabled]), [href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"]), [role="slider"]';
+u/o95-r12-atlas:src/interaction/click-away.ts:18:    "button, a[href], input, select, textarea, [role=button], [role=option], [role=tab], [role=slider], [role=switch], [role=menuitem], [data-figure-dock], [data-plate-doc
+u/o95-r12-atlas:src/platform/chrome/dock/composables/useDockStepper.ts:565:    const OWN_KEYS = "input,textarea,select,[contenteditable='true'],[role='listbox'],[role='menu'],[role='dialog'],[role='slider'],[role='spinbu
+u/o95-r12-atlas:tests/browser/filter/ui/RangeFacet.browser.spec.ts:64:        const thumbs = host.querySelectorAll<HTMLElement>("[role='slider']");
+u/o95-r12-atlas:tests/browser/filter/ui/RangeFacet.browser.spec.ts:79:        const thumbs = host.querySelectorAll<HTMLElement>("[role='slider']");
+== sci-report:u/school-grades-sci 6944eca90 2026-12-22 04:15:10 -0500
+u/school-grades-sci:dashboards/school-grades/year/docks/WhatIfDock.vue:90:    void nextTick(() => panel.value?.querySelector<HTMLElement>('[role="slider"], button, [tabindex="0"]')?.focus({ preventScroll: true }));
+u/school-grades-sci:dashboards/svf/tool/docks/ToolDocks.vue:110:    docksEl.value?.querySelector<HTMLElement>("button, [role=combobox], [role=slider], input")?.focus({ preventScroll: true });
+u/school-grades-sci:tests/browser/n30-scroll-9-demand-year-ends.browser.spec.ts:71:                    const ours = [root, ...root.querySelectorAll<HTMLElement>("*")].filter((e) => !e.closest("[data-slot=slider]"));
+u/school-grades-sci:tests/browser/n30-scroll-9-demand-year-ends.browser.spec.ts:79:                                if (d.closest("[data-slot=slider]")) continue;
+u/school-grades-sci:tests/browser/svf/nslp-ink.browser.spec.ts:66:    await page.locator("[data-filter-group=nslp] [role=slider]").nth(thumb).focus();
+u/school-grades-sci:tests/browser/svf/nslp-ink.browser.spec.ts:114:                const names = await page.locator("[data-filter-group=nslp] [role=slider]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label
+u/school-grades-sci:tests/browser/svf/tool-docks.browser.spec.ts:89:                        const controls = [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger], button, [role=slider]")]
+u/school-grades-sci:tests/browser/svf/tool-words.browser.spec.ts:49:                        const thumbs = [...group.querySelectorAll<HTMLElement>("[role=slider]")].map((t) => t.getAttribute("aria-valuetext") ?? "");
+u/school-grades-sci:tests/browser/svf/tool-words.browser.spec.ts:62:                await page.locator("[data-filter-group=nslp] [role=slider]").first().focus();
+u/school-grades-sci:tests/browser/usf-integrity/context.browser.spec.ts:41:                    ? [...p.querySelectorAll("button, [role=radio], [role=tab], [role=slider], label")].map((e) => (e.textContent ?? "").replace(
+== sci-report:u/o95-r12-sci 0e29a45c0 2026-12-22 03:04:37 -0500
+u/o95-r12-sci:dashboards/svf/tool/docks/ToolDocks.vue:110:    docksEl.value?.querySelector<HTMLElement>("button, [role=combobox], [role=slider], input")?.focus({ preventScroll: true });
+u/o95-r12-sci:tests/browser/n30-scroll-9-demand-year-ends.browser.spec.ts:71:                    const ours = [root, ...root.querySelectorAll<HTMLElement>("*")].filter((e) => !e.closest("[data-slot=slider]"));
+u/o95-r12-sci:tests/browser/n30-scroll-9-demand-year-ends.browser.spec.ts:79:                                if (d.closest("[data-slot=slider]")) continue;
+u/o95-r12-sci:tests/browser/svf/nslp-ink.browser.spec.ts:66:    await page.locator("[data-filter-group=nslp] [role=slider]").nth(thumb).focus();
+u/o95-r12-sci:tests/browser/svf/nslp-ink.browser.spec.ts:114:                const names = await page.locator("[data-filter-group=nslp] [role=slider]").evaluateAll((els) => els.map((e) => e.getAttribute("aria-label")));
+u/o95-r12-sci:tests/browser/svf/tool-docks.browser.spec.ts:89:                        const controls = [...d.querySelectorAll<HTMLElement>("[data-slot=select-trigger], button, [role=slider]")]
+u/o95-r12-sci:tests/browser/svf/tool-words.browser.spec.ts:49:                        const thumbs = [...group.querySelectorAll<HTMLElement>("[role=slider]")].map((t) => t.getAttribute("aria-valuetext") ?? "");
+u/o95-r12-sci:tests/browser/svf/tool-words.browser.spec.ts:62:                await page.locator("[data-filter-group=nslp] [role=slider]").first().focus();
+u/o95-r12-sci:tests/browser/usf-integrity/context.browser.spec.ts:41:                    ? [...p.querySelectorAll("button, [role=radio], [role=tab], [role=slider], label")].map((e) => (e.textContent ?? "").replace(/\s+/g
+u/o95-r12-sci:tests/unit/school-grades/range-filter.spec.ts:42:const thumbs = (w: VueWrapper) => w.findAll('[role="slider"]').map((t) => Number(t.attributes("aria-valuenow")));
+u/o95-r12-sci:tests/unit/school-grades/range-filter.spec.ts:78:        const low = w.findAll('[role="slider"]')[0]!;
+u/o95-r12-sci:tests/unit/school-grades/range-filter.spec.ts:203:        const high = w.findAll('[role="slider"]')[1]!;
+u/o95-r12-sci:tests/unit/school-grades/range-filter.spec.ts:234:        expect(row.findAll('[role="slider"]')).toHaveLength(2);
+== value.js:origin/master b447e4304 2026-11-29 19:10:53 -0500
+origin/master:demo/picker/controls/ComponentSliders/ComponentSliders.vue:261:// prop, so the demo sets it on the rendered `[role="slider"]` thumb directly —
+origin/master:demo/picker/controls/ComponentSliders/composables/useSliderAnnouncements.ts:9: * rendered `[role="slider"]` thumb, reactively, keyed to the same formatted
+origin/master:demo/picker/controls/ComponentSliders/composables/useSliderAnnouncements.ts:38:            const thumb = el?.querySelector('[role="slider"]');
+origin/master:demo/styles/foundation.css:470:[data-slot="slider"]:is([data-size="sm"], [data-size="lg"]) {
+origin/master:demo/styles/foundation.css:474:[data-slot="slider"][data-size="lg"] {
+origin/master:demo/styles/foundation.css:488:    [data-slot="slider"]:is([data-size="sm"], [data-size="lg"]) {
+origin/master:demo/styles/foundation.css:1044:            [role="slider"],
+origin/master:demo/styles/shell.css:783:    [role="slider"],
+origin/master:demo/styles/shell.css:789:    [data-slot="slider"],
+origin/master:demo/test/extract/extract-controls.test.ts:61:        const sliders = w.findAll('[role="slider"]');
+origin/master:demo/test/extract/extract-controls.test.ts:69:        for (const s of w.findAll('[role="slider"]')) expect(s.attributes("data-disabled") ?? s.attributes("aria-disabled")).toBeDefined();
+origin/master:demo/test/extract/extract-image-actions.test.ts:89:        const slider = w.get('[role="slider"]').element;
+origin/master:demo/test/generate/generate-rail.test.ts:67:        const slider = wrapper.get('[data-slot="slider"]');
+origin/master:demo/test/generate/generate-rail.test.ts:72:        expect(wrapper.findAll('[data-slot="slider"] .glass-value-mark')).toHaveLength(10);
+origin/master:demo/test/gradient/ss8-z3-cures.test.ts:84:        const handles = w.findAll('[role="slider"]');
+origin/master:demo/test/gradient/ss8-z3-cures.test.ts:99:        const handles = w.findAll('[role="slider"]');
+origin/master:demo/test/gradient/ss8-z3-cures.test.ts:107:        const after = w.findAll('[role="slider"]');
+origin/master:demo/workbenches/generate/GenerateControls.vue:492:    .generate-count :deep([data-slot="slider"]) {
+origin/master:e2e/smoke/a11y-control-targets.spec.ts:19: *   selector: button,[role=button],a[href],input,select,textarea,[role=tab],[role=slider],
+origin/master:e2e/smoke/a11y-control-targets.spec.ts:29: * selector list: glass-ui 7.0.0's Slider stamps `data-slot="slider"` on the range
+origin/master:e2e/smoke/a11y-control-targets.spec.ts:56:    "[role=slider]",
+origin/master:e2e/smoke/a11y-control-targets.spec.ts:223:                    const root = el.closest('[data-slot="slider"]');
+origin/master:e2e/smoke/c40-riders.spec.ts:49:    const sliders = page.locator(".pane-wrapper--inspector [role='slider']");
+origin/master:e2e/smoke/mobile/a11y-control-targets.spec.ts:41:    "[role=slider]",
+origin/master:e2e/smoke/mobile/a11y-control-targets.spec.ts:206:                    const root = el.closest('[data-slot="slider"]');
+origin/master:e2e/smoke/mobile/channel-console.spec.ts:24:            sliders: [...document.querySelectorAll('.channel-slider [role="slider"]')].map(label),
+origin/master:e2e/smoke/mobile/slider-band.spec.ts:29:    return thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+origin/master:e2e/smoke/mobile/touch-direction.spec.ts:59:    const thumb = page.locator('[role=slider][aria-label="L channel"]').first();
+origin/master:e2e/smoke/mobile/touch-direction.spec.ts:87:    const thumb = page.locator('[role=slider][aria-label="L channel"]').first();
+origin/master:e2e/smoke/mobile/touch-intent.spec.ts:117:            const root = thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+origin/master:e2e/smoke/mobile/touch-intent.spec.ts:140:    const root = thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+origin/master:e2e/smoke/oracles/o17-easing-composition.spec.ts:172:            '#easing-authoring-0 [data-slot="easing-handles"] circle[role="slider"]',
+origin/master:e2e/smoke/oracles/o17-easing-composition.spec.ts:267:        row.locator('#easing-authoring-0 [data-slot="easing-handles"] circle[role="slider"]'),
+origin/master:e2e/smoke/oracles/o29-scene-contracts.spec.ts:52:    'button, input, select, textarea, a[href], [role="button"], [role="slider"], [role="combobox"], [role="switch"], [role="tab"], [role="checkbox"], [role="
+origin/master:e2e/smoke/slider-thumb-fill.spec.ts:69:        const thumb = page.locator('.glass-slider:not([data-variant="spectrum"]) [role="slider"]').first();
+origin/master:e2e/smoke/ss8-z2-picker-cohort.spec.ts:133:        await page.locator(".pane-shell [role=slider]").first().focus();
+origin/master:e2e/smoke/ss8-z2-picker-cohort.spec.ts:204:        await expect(page.locator(".config-console [role=slider]").first()).toBeAttached({ timeout: 30_000 });
+origin/master:e2e/smoke/ss8-z2-picker-cohort.spec.ts:208:            const sliders = q(".config-console [role=slider]");
+origin/master:e2e/smoke/ss8-z2-picker-cohort.spec.ts:252:        const slider = page.locator(".config-console [role=slider]").first();
+origin/master:e2e/smoke/ss8-z2-picker-cohort.spec.ts:351:        await expect(page.locator(".config-console [role=slider]")).toHaveCount(31, { timeout: 30_000 });
+== value.js:val-431 8d68b2a4f 2026-12-04 21:34:03 -0500
+val-431:demo/picker/controls/ComponentSliders/ComponentSliders.vue:261:// prop, so the demo sets it on the rendered `[role="slider"]` thumb directly —
+val-431:demo/picker/controls/ComponentSliders/composables/useSliderAnnouncements.ts:9: * rendered `[role="slider"]` thumb, reactively, keyed to the same formatted
+val-431:demo/picker/controls/ComponentSliders/composables/useSliderAnnouncements.ts:38:            const thumb = el?.querySelector('[role="slider"]');
+val-431:demo/styles/foundation.css:470:[data-slot="slider"]:is([data-size="sm"], [data-size="lg"]) {
+val-431:demo/styles/foundation.css:474:[data-slot="slider"][data-size="lg"] {
+val-431:demo/styles/foundation.css:488:    [data-slot="slider"]:is([data-size="sm"], [data-size="lg"]) {
+val-431:demo/styles/foundation.css:1044:            [role="slider"],
+val-431:demo/styles/shell.css:783:    [role="slider"],
+val-431:demo/styles/shell.css:789:    [data-slot="slider"],
+val-431:demo/test/extract/extract-controls.test.ts:61:        const sliders = w.findAll('[role="slider"]');
+val-431:demo/test/extract/extract-controls.test.ts:69:        for (const s of w.findAll('[role="slider"]')) expect(s.attributes("data-disabled") ?? s.attributes("aria-disabled")).toBeDefined();
+val-431:demo/test/extract/extract-image-actions.test.ts:89:        const slider = w.get('[role="slider"]').element;
+val-431:demo/test/generate/generate-rail.test.ts:67:        const slider = wrapper.get('[data-slot="slider"]');
+val-431:demo/test/generate/generate-rail.test.ts:72:        expect(wrapper.findAll('[data-slot="slider"] .glass-value-mark')).toHaveLength(10);
+val-431:demo/test/gradient/ss8-z3-cures.test.ts:84:        const handles = w.findAll('[role="slider"]');
+val-431:demo/test/gradient/ss8-z3-cures.test.ts:99:        const handles = w.findAll('[role="slider"]');
+val-431:demo/test/gradient/ss8-z3-cures.test.ts:107:        const after = w.findAll('[role="slider"]');
+val-431:demo/workbenches/generate/GenerateControls.vue:492:    .generate-count :deep([data-slot="slider"]) {
+val-431:e2e/smoke/a11y-control-targets.spec.ts:19: *   selector: button,[role=button],a[href],input,select,textarea,[role=tab],[role=slider],
+val-431:e2e/smoke/a11y-control-targets.spec.ts:29: * selector list: glass-ui 7.0.0's Slider stamps `data-slot="slider"` on the range
+val-431:e2e/smoke/a11y-control-targets.spec.ts:56:    "[role=slider]",
+val-431:e2e/smoke/a11y-control-targets.spec.ts:223:                    const root = el.closest('[data-slot="slider"]');
+val-431:e2e/smoke/c40-riders.spec.ts:49:    const sliders = page.locator(".pane-wrapper--inspector [role='slider']");
+val-431:e2e/smoke/mobile/a11y-control-targets.spec.ts:41:    "[role=slider]",
+val-431:e2e/smoke/mobile/a11y-control-targets.spec.ts:206:                    const root = el.closest('[data-slot="slider"]');
+val-431:e2e/smoke/mobile/channel-console.spec.ts:24:            sliders: [...document.querySelectorAll('.channel-slider [role="slider"]')].map(label),
+val-431:e2e/smoke/mobile/slider-band.spec.ts:29:    return thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+val-431:e2e/smoke/mobile/touch-direction.spec.ts:59:    const thumb = page.locator('[role=slider][aria-label="L channel"]').first();
+val-431:e2e/smoke/mobile/touch-direction.spec.ts:87:    const thumb = page.locator('[role=slider][aria-label="L channel"]').first();
+val-431:e2e/smoke/mobile/touch-intent.spec.ts:117:            const root = thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+val-431:e2e/smoke/mobile/touch-intent.spec.ts:140:    const root = thumb.locator("xpath=ancestor::*[@data-slot='slider'][1]");
+val-431:e2e/smoke/oracles/o17-easing-composition.spec.ts:172:            '#easing-authoring-0 [data-slot="easing-handles"] circle[role="slider"]',
+val-431:e2e/smoke/oracles/o17-easing-composition.spec.ts:267:        row.locator('#easing-authoring-0 [data-slot="easing-handles"] circle[role="slider"]'),
+val-431:e2e/smoke/oracles/o29-scene-contracts.spec.ts:52:    'button, input, select, textarea, a[href], [role="button"], [role="slider"], [role="combobox"], [role="switch"], [role="tab"], [role="checkbox"], [role="menuit
+val-431:e2e/smoke/slider-thumb-fill.spec.ts:69:        const thumb = page.locator('.glass-slider:not([data-variant="spectrum"]) [role="slider"]').first();
+val-431:e2e/smoke/ss8-z2-picker-cohort.spec.ts:133:        await page.locator(".pane-shell [role=slider]").first().focus();
+val-431:e2e/smoke/ss8-z2-picker-cohort.spec.ts:204:        await expect(page.locator(".config-console [role=slider]").first()).toBeAttached({ timeout: 30_000 });
+val-431:e2e/smoke/ss8-z2-picker-cohort.spec.ts:208:            const sliders = q(".config-console [role=slider]");
+val-431:e2e/smoke/ss8-z2-picker-cohort.spec.ts:252:        const slider = page.locator(".config-console [role=slider]").first();
+val-431:e2e/smoke/ss8-z2-picker-cohort.spec.ts:351:        await expect(page.locator(".config-console [role=slider]")).toHaveCount(31, { timeout: 30_000 });
+== keyframes.js:origin/master fae4b7c4 2026-12-04 12:34:50 -0500
+origin/master:demo/scenes/spring/SpringPhysicsFacet.vue:466:.param-field [data-slot="slider"] {
+origin/master:demo/scenes/spring/SpringTarget.vue:638:    // exempt `div[role=slider]`. `preventDefault` alone never stopped the second
+origin/master:demo/styles/design-idioms.css:500:.param-row > .labeled-field [data-slot="slider"],
+origin/master:demo/styles/design-idioms.css:587:    [role="slider"],
+origin/master:test/demo/instrument/channel-options-render-edge.test.ts:431:            const thumb = wrapper.get("[role=slider]");
+origin/master:test/demo/instrument/lane-track-primitive.test.ts:95:    const host = column?.closest<HTMLElement>('[role="slider"]') ?? null;
+origin/master:test/demo/instrument/lane-track-primitive.test.ts:118:        const scrub = w.get('[role="slider"][aria-label="Playhead — scrub the animation"]');
+origin/master:test/demo/instrument/lane-track-primitive.test.ts:127:        const scrub = w.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+origin/master:test/demo/instrument/parked-pane-reads-nothing.test.ts:90:        const scrub = () => w.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+origin/master:test/demo/instrument/parked-pane-reads-nothing.test.ts:117:        expect(w.get('[role="slider"][aria-label="Scrub the sequence master clock"]').attributes("aria-valuetext")).toBe(
+origin/master:test/demo/instrument/playback-ribbon-contract.test.ts:9: * the Slider; every assertion reads the primitive's own thumb (`[role=slider]`).
+origin/master:test/demo/instrument/playback-ribbon-contract.test.ts:226:    const el = root.querySelector<HTMLElement>('[role="slider"]');
+origin/master:test/demo/instrument/playback-ribbon-contract.test.ts:227:    if (!el) throw new Error("no [role=slider] thumb in the mounted ribbon");
+origin/master:test/demo/instrument/playback-ribbon-contract.test.ts:366:        expect(wrapper.element.ownerDocument.querySelectorAll('[role="slider"]')).toHaveLength(1);
+origin/master:test/demo/instrument/sequence-lanes-retime.test.ts:64:    const host = column.closest<HTMLElement>('[role="slider"]')!;
+origin/master:test/demo/instrument/sequence-lanes-retime.test.ts:144:        for (const host of wrapper.findAll('[role="slider"]')) {
+origin/master:test/demo/instrument/sequence-scrubber-mount.test.ts:75:    const rail = wrapper.get('[role="slider"]');
+origin/master:test/demo/instrument/sfc-load.probe.test.ts:89:            expect(w.get('[role="slider"]').attributes("aria-label")).toBe("G10 probe scrub");
+origin/master:test/demo/instrument/timeline-is-the-channel.test.ts:161:    const host = column.closest<HTMLElement>('[role="slider"]')!;
+origin/master:test/demo/instrument/timeline-is-the-channel.test.ts:174:const track = (m: Mounted) => m.w.get('[role="slider"][aria-label="Playhead — scrub the animation"]');
+origin/master:test/demo/instrument/transport-follows-the-group.test.ts:59:        const time = () => el.querySelector('[role="slider"]')?.getAttribute("aria-valuenow");
+origin/master:test/demo/instrument/transport-phone-dock.test.ts:167:const timeSliders = () => document.querySelectorAll('[role="slider"][aria-label="Time"]');
+origin/master:test/demo/instrument/transport-phone-dock.test.ts:236:            'button, [role="slider"], [role="combobox"], select, input',
+origin/master:test/demo/scenes/amiga-w13x.test.ts:302:        const inert = [...canvas.querySelectorAll<HTMLElement>('[role="slider"]')].filter(
+origin/master:test/demo/scenes/matrix-editor.test.ts:169:        const slider = host.querySelector<HTMLElement>("[role=slider]");
+origin/master:test/demo/scenes/r4shared-subject-axes.test.ts:47:        expect(w.findAll('[role="slider"]')).toHaveLength(0);
+origin/master:test/demo/scenes/r4shared-subject-axes.test.ts:102:            const inert = [...box.querySelectorAll<HTMLElement>('[role="slider"]')].filter((s) => s.tabIndex < 0);
+origin/master:test/demo/scenes/sequence-instrument-truth.test.ts:84:            const rail = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+origin/master:test/demo/scenes/sequence-instrument-truth.test.ts:123:            const rail = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+origin/master:test/demo/scenes/sequence-stage-truth.test.ts:121:            expect(m.host.querySelectorAll('[role="slider"]').length).toBe(0); // G-W13V-s1 held
+origin/master:test/demo/scenes/sequence-timeline-pane.test.ts:94:            const handles = wrapper.findAll('[role="slider"][aria-label^="Re-time row"]');
+origin/master:test/demo/scenes/sequence-timeline-pane.test.ts:117:            const scrub = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+origin/master:test/demo/scenes/spring-heatmap-reversibility.test.ts:292:            const field = wrapper.get('[role="slider"]');
+origin/master:test/demo/scenes/spring-heatmap-reversibility.test.ts:347:            wrapper.get('[role="slider"]').element.dispatchEvent(e);
+origin/master:test/demo/scenes/spring-heatmap-reversibility.test.ts:383:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+origin/master:test/demo/scenes/spring-heatmap-reversibility.test.ts:425:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+origin/master:test/demo/scenes/spring-heatmap-reversibility.test.ts:623:                expect(cell.findAll('.progress-rail, .progress-ball, [role="slider"]')).toHaveLength(0);
+origin/master:test/demo/scenes/spring-solver-truth.test.ts:269:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+origin/master:test/demo/scenes/spring-solver-truth.test.ts:308:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+== keyframes.js:kf662 d1265c38 2026-12-04 21:23:04 -0500
+kf662:demo/scenes/spring/SpringPhysicsFacet.vue:466:.param-field [data-slot="slider"] {
+kf662:demo/scenes/spring/SpringTarget.vue:638:    // exempt `div[role=slider]`. `preventDefault` alone never stopped the second
+kf662:demo/styles/design-idioms.css:500:.param-row > .labeled-field [data-slot="slider"],
+kf662:demo/styles/design-idioms.css:587:    [role="slider"],
+kf662:test/demo/instrument/channel-options-render-edge.test.ts:431:            const thumb = wrapper.get("[role=slider]");
+kf662:test/demo/instrument/lane-track-primitive.test.ts:95:    const host = column?.closest<HTMLElement>('[role="slider"]') ?? null;
+kf662:test/demo/instrument/lane-track-primitive.test.ts:118:        const scrub = w.get('[role="slider"][aria-label="Playhead — scrub the animation"]');
+kf662:test/demo/instrument/lane-track-primitive.test.ts:127:        const scrub = w.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+kf662:test/demo/instrument/parked-pane-reads-nothing.test.ts:90:        const scrub = () => w.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+kf662:test/demo/instrument/parked-pane-reads-nothing.test.ts:117:        expect(w.get('[role="slider"][aria-label="Scrub the sequence master clock"]').attributes("aria-valuetext")).toBe(
+kf662:test/demo/instrument/playback-ribbon-contract.test.ts:9: * the Slider; every assertion reads the primitive's own thumb (`[role=slider]`).
+kf662:test/demo/instrument/playback-ribbon-contract.test.ts:226:    const el = root.querySelector<HTMLElement>('[role="slider"]');
+kf662:test/demo/instrument/playback-ribbon-contract.test.ts:227:    if (!el) throw new Error("no [role=slider] thumb in the mounted ribbon");
+kf662:test/demo/instrument/playback-ribbon-contract.test.ts:366:        expect(wrapper.element.ownerDocument.querySelectorAll('[role="slider"]')).toHaveLength(1);
+kf662:test/demo/instrument/sequence-lanes-retime.test.ts:64:    const host = column.closest<HTMLElement>('[role="slider"]')!;
+kf662:test/demo/instrument/sequence-lanes-retime.test.ts:144:        for (const host of wrapper.findAll('[role="slider"]')) {
+kf662:test/demo/instrument/sequence-scrubber-mount.test.ts:75:    const rail = wrapper.get('[role="slider"]');
+kf662:test/demo/instrument/sfc-load.probe.test.ts:89:            expect(w.get('[role="slider"]').attributes("aria-label")).toBe("G10 probe scrub");
+kf662:test/demo/instrument/timeline-is-the-channel.test.ts:161:    const host = column.closest<HTMLElement>('[role="slider"]')!;
+kf662:test/demo/instrument/timeline-is-the-channel.test.ts:174:const track = (m: Mounted) => m.w.get('[role="slider"][aria-label="Playhead — scrub the animation"]');
+kf662:test/demo/instrument/transport-follows-the-group.test.ts:59:        const time = () => el.querySelector('[role="slider"]')?.getAttribute("aria-valuenow");
+kf662:test/demo/instrument/transport-phone-dock.test.ts:167:const timeSliders = () => document.querySelectorAll('[role="slider"][aria-label="Time"]');
+kf662:test/demo/instrument/transport-phone-dock.test.ts:236:            'button, [role="slider"], [role="combobox"], select, input',
+kf662:test/demo/scenes/amiga-w13x.test.ts:302:        const inert = [...canvas.querySelectorAll<HTMLElement>('[role="slider"]')].filter(
+kf662:test/demo/scenes/matrix-editor.test.ts:169:        const slider = host.querySelector<HTMLElement>("[role=slider]");
+kf662:test/demo/scenes/r4shared-subject-axes.test.ts:47:        expect(w.findAll('[role="slider"]')).toHaveLength(0);
+kf662:test/demo/scenes/r4shared-subject-axes.test.ts:102:            const inert = [...box.querySelectorAll<HTMLElement>('[role="slider"]')].filter((s) => s.tabIndex < 0);
+kf662:test/demo/scenes/sequence-instrument-truth.test.ts:84:            const rail = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+kf662:test/demo/scenes/sequence-instrument-truth.test.ts:123:            const rail = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+kf662:test/demo/scenes/sequence-stage-truth.test.ts:121:            expect(m.host.querySelectorAll('[role="slider"]').length).toBe(0); // G-W13V-s1 held
+kf662:test/demo/scenes/sequence-timeline-pane.test.ts:94:            const handles = wrapper.findAll('[role="slider"][aria-label^="Re-time row"]');
+kf662:test/demo/scenes/sequence-timeline-pane.test.ts:117:            const scrub = wrapper.get('[role="slider"][aria-label="Scrub the sequence master clock"]');
+kf662:test/demo/scenes/spring-heatmap-reversibility.test.ts:292:            const field = wrapper.get('[role="slider"]');
+kf662:test/demo/scenes/spring-heatmap-reversibility.test.ts:347:            wrapper.get('[role="slider"]').element.dispatchEvent(e);
+kf662:test/demo/scenes/spring-heatmap-reversibility.test.ts:383:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+kf662:test/demo/scenes/spring-heatmap-reversibility.test.ts:425:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+kf662:test/demo/scenes/spring-heatmap-reversibility.test.ts:623:                expect(cell.findAll('.progress-rail, .progress-ball, [role="slider"]')).toHaveLength(0);
+kf662:test/demo/scenes/spring-solver-truth.test.ts:269:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+kf662:test/demo/scenes/spring-solver-truth.test.ts:308:            const el = wrapper.get('[role="slider"]').element as HTMLElement;
+== fourier-analysis:origin/master 8fa4188 2026-11-28 21:25:19 -0500
+origin/master:web/e2e/desk-scrub-run.spec.ts:35:                const slider = scrubRow.querySelector('[role="slider"]')!.closest(".timeline-slider") ?? scrubRow;
+origin/master:web/e2e/desk-scrub-run.spec.ts:155:            const slider = page.locator(".animation-dock [role=slider]").first();
+origin/master:web/e2e/f-w14-control-row.spec.ts:65:        const thumbs = [...document.querySelectorAll<HTMLElement>('[role="slider"]')].filter(
+origin/master:web/e2e/f-w14-control-row.spec.ts:76:                    row.parentElement.querySelectorAll('[role="slider"]').length === 1 &&
+origin/master:web/e2e/f-w14-uia.spec.ts:137:        const scrub = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+origin/master:web/e2e/f-w14-uia.spec.ts:183:        const bar = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+origin/master:web/e2e/f-w14-veil.spec.ts:113:                "button, input:not([type=file]), [role=slider], [role=spinbutton], [role=button], [role=radio], [role=switch]",
+origin/master:web/e2e/f-w14v-hold.spec.ts:48:        const bar = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+origin/master:web/e2e/f-w14v-u4.spec.ts:73:    const thumb = page.locator(".animation-dock [role=slider]").first();
+origin/master:web/e2e/fd14-morph-proportion.spec.ts:44:            const slider = await box(page, ".controls-column [role='slider']");
+origin/master:web/e2e/fixtures/stage-ink.ts:44:        const thumb = document.querySelector('.animation-dock [role="slider"][aria-label="Timeline"]');
+origin/master:web/e2e/fixtures/stage-ink.ts:65:                    const thumb = document.querySelector('.animation-dock [role="slider"][aria-label="Timeline"]');
+origin/master:web/e2e/float-dock-url.spec.ts:244:        const value = await page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first().getAttribute("aria-valuenow");
+origin/master:web/e2e/o41-stage-dock.spec.ts:143:        const slider = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]');
+origin/master:web/e2e/od19-p1-transport-docks.spec.ts:69:                return [...d.querySelectorAll("button, [role=slider]")]
+origin/master:web/e2e/od19-p2-sliders-caret.spec.ts:106:                const thumb = document.querySelector<HTMLElement>(".animation-dock .timeline-slider [role=slider]")!;
+origin/master:web/e2e/timeline-scrub.spec.ts:93:    const thumb = row.locator('[role="slider"]');
+origin/master:web/e2e/visualization-ux.spec.ts:321:        const controls = page.locator('[data-control-row] [role="slider"]');
+origin/master:web/src/components/shared/FourierTimeline.vue:179:    thumbEl.value = resolveHost()?.querySelector<HTMLElement>('[role="slider"]') ?? null;
+origin/master:web/src/style.css:796:[role="slider"],
+== fourier-analysis:f62g fdee343 2026-12-04 12:27:22 -0500
+f62g:web/e2e/desk-scrub-run.spec.ts:35:                const slider = scrubRow.querySelector('[role="slider"]')!.closest(".timeline-slider") ?? scrubRow;
+f62g:web/e2e/desk-scrub-run.spec.ts:155:            const slider = page.locator(".animation-dock [role=slider]").first();
+f62g:web/e2e/f-w14-control-row.spec.ts:65:        const thumbs = [...document.querySelectorAll<HTMLElement>('[role="slider"]')].filter(
+f62g:web/e2e/f-w14-control-row.spec.ts:76:                    row.parentElement.querySelectorAll('[role="slider"]').length === 1 &&
+f62g:web/e2e/f-w14-uia.spec.ts:137:        const scrub = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+f62g:web/e2e/f-w14-uia.spec.ts:183:        const bar = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+f62g:web/e2e/f-w14-veil.spec.ts:113:                "button, input:not([type=file]), [role=slider], [role=spinbutton], [role=button], [role=radio], [role=switch]",
+f62g:web/e2e/f-w14v-hold.spec.ts:48:        const bar = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first();
+f62g:web/e2e/f-w14v-u4.spec.ts:73:    const thumb = page.locator(".animation-dock [role=slider]").first();
+f62g:web/e2e/fd14-morph-proportion.spec.ts:44:            const slider = await box(page, ".controls-column [role='slider']");
+f62g:web/e2e/fixtures/stage-ink.ts:44:        const thumb = document.querySelector('.animation-dock [role="slider"][aria-label="Timeline"]');
+f62g:web/e2e/fixtures/stage-ink.ts:65:                    const thumb = document.querySelector('.animation-dock [role="slider"][aria-label="Timeline"]');
+f62g:web/e2e/float-dock-url.spec.ts:244:        const value = await page.locator('.animation-dock [role="slider"][aria-label="Timeline"]').first().getAttribute("aria-valuenow");
+f62g:web/e2e/o41-stage-dock.spec.ts:143:        const slider = page.locator('.animation-dock [role="slider"][aria-label="Timeline"]');
+f62g:web/e2e/od19-p1-transport-docks.spec.ts:69:                return [...d.querySelectorAll("button, [role=slider]")]
+f62g:web/e2e/od19-p2-sliders-caret.spec.ts:106:                const thumb = document.querySelector<HTMLElement>(".animation-dock .timeline-slider [role=slider]")!;
+f62g:web/e2e/timeline-scrub.spec.ts:93:    const thumb = row.locator('[role="slider"]');
+f62g:web/e2e/visualization-ux.spec.ts:321:        const controls = page.locator('[data-control-row] [role="slider"]');
+f62g:web/src/components/shared/FourierTimeline.vue:179:    thumbEl.value = resolveHost()?.querySelector<HTMLElement>('[role="slider"]') ?? null;
+f62g:web/src/style.css:824:[role="slider"],
+== daraksha:origin/master 33b37e7 2026-12-14 15:04:46 -0500
+origin/master:e2e/dock.spec.ts:865:    const slider = page.locator(".site-dock [role='slider']");
+origin/master:e2e/name.spec.ts:758:    const scrub = page.locator('.site-dock [role="slider"][aria-label="Time"]');
+origin/master:e2e/name.spec.ts:762:        const run = document.querySelector('.site-dock [role="slider"][aria-label="Time"]')!.closest(".scrub")!;
+origin/master:e2e/portraits.spec.ts:1358:    const terms = page.locator('.site-dock [role="slider"][aria-label="Terms"]');
+origin/master:e2e/portraits.spec.ts:1362:        const thumb = document.querySelector('.site-dock [role="slider"][aria-label="Terms"]')!;
+origin/master:e2e/smoke.spec.ts:337:        await expect(page.locator(".site-dock [role='slider']"), `${route} sliders`).toHaveCount(route === "/" ? 1 : 0);
+origin/master:e2e/smoke.spec.ts:1002:                const controls = [...document.querySelectorAll("button, a[href], [role='button'], [role='tab'], [role='slider'], input, select, textarea")]
+origin/master:e2e/state.spec.ts:104:        const now = Number(await page.locator('.site-dock [role="slider"][aria-label="Time"]').getAttribute("aria-valuenow"));
+origin/master:e2e/veil-drape.spec.ts:81:            const KEEP = "main :is(button, a[href], input, select, textarea, summary, [role='button'], [role='slider'], [role='tab'], [role='link'], [tabindex='0'])";
+origin/master:e2e/veil-ninth.spec.ts:67:        const controls = [...document.querySelectorAll("main :is(button, a[href], input, select, [role='button'], [role='slider'], [role='tab']), main .focal, main .controls-seat .
+origin/master:src/pages/PortraitsPage.vue:480:    if (t?.closest("input, textarea, [role='slider'], [role='dialog'], [contenteditable='true'], [data-slot='pager-dots']")) return;
+origin/master:src/styles.css:160::where(.site-dock, button, [role="slider"], [role="switch"], [role="tab"], canvas, .name-page .stage, .portrait, .ribbon, .chip) {
+origin/master:src/veil/film/Layer.vue:102:const KEEP_CLEAR = "main :is(button, a[href], input, select, textarea, summary, [role='button'], [role='slider'], [role='tab'], [role='link'], [tabindex='0'])";
+== gaggle:tranche-c 3890dbe9 2026-12-21 21:46:47 -0500
+== gaggle:site-r-w6 fde26852 2026-12-21 13:39:49 -0500
+site-r-w6:dashboard/proto/F3/App.vue:202:    if (t?.closest("input, textarea, [role=slider], [role=radiogroup], [role=group] button")) return;
+== hassio-config:master b99314b1e 2026-12-23 19:01:32 -0500
+master:tests/frontend/cards/glass-space/controls.component.ts:72:        const thumb = row?.querySelector<HTMLElement>("[role='slider']");
+master:tests/frontend/cards/glass-space/controls.component.ts:198:        const thumb = rail?.querySelector<HTMLElement>("[role='slider']");
+master:tests/frontend/cards/glass-space/controls.component.ts:257:        expect(all(card, ".climate [role='slider']")).toHaveLength(0);
+master:tests/frontend/cards/glass-space/controls.component.ts:267:            all(card, ".dial-knob[role='slider']").map((knob) => knob.getAttribute("aria-label"))
+master:tests/frontend/cards/glass-space/final.component.ts:333:        const knob = one(tab, ".dial-knob[role='slider']");
+master:tests/frontend/cards/glass-space/r9_fix1.component.ts:103:        expect(climate?.querySelectorAll("[role='slider']")).toHaveLength(0);
+master:tests/frontend/cards/glass-space/r9_fix1.component.ts:197:        expect(sheet.querySelectorAll(".dial-knob[role='slider']")).toHaveLength(2);
+master:tests/frontend/cards/glass-space/round2.component.ts:119:        expect(all(card, ".dial-knob[role='slider']")).toHaveLength(0);
+master:tests/frontend/cards/glass-space/space.component.ts:70:        const thumb = row.querySelector<HTMLElement>("[role='slider']");
+master:tests/frontend/cards/glass-space/space.component.ts:79:        const thumb = one<HTMLElement>(card, ".row[data-on] [role='slider']");
+master:tests/frontend/e2e/gates/inspect.ts:50:        '[role="slider"], [role="checkbox"], [role="tab"], [role="link"], [role="option"], ' +
+master:tests/frontend/e2e/witness/contained.ts:15:    "[role='slider'], [role='checkbox'], [role='tab'], .device";
+master:tests/frontend/e2e/witness/last_ten/cells.ts:234:        track: ".row-line[data-control='rail'] [role=slider]",
+master:tests/frontend/e2e/witness/last_ten/cells.ts:245:                first(lane, ".row-line[data-control='rail'] [role=slider]")
+master:tests/frontend/e2e/witness/r11/u7/rails_probe.ts:101:    await rail.locator("[role='slider']").first().focus();
+master:tests/frontend/e2e/witness/r12/board/u3_rows.ts:312:const RAIL = ".row .rail [role=slider]";
+master:tests/frontend/e2e/witness/r12/u8_reads.ts:121:            "[role=slider]"
+master:tests/frontend/e2e/witness/r12/u8_reads.ts:206:        "button, a[href], input, [role=slider], .cell-name, .tile-name, .room-title, .name-line"
+master:tests/frontend/e2e/witness/r12/u8_reads.ts:312:        const thumb = row.querySelector("[role=slider]");
+master:tests/frontend/e2e/witness/r13/regions.ts:44:        '[role="slider"], .glass-slider';
+master:tests/frontend/e2e/witness/r13/regions.ts:72:                element.matches('[role="slider"]') &&
+master:tests/frontend/e2e/witness/r14/u9_run.ts:320:            const thumb = rail.locator("[role=slider]");
+master:tests/frontend/e2e/witness/r14/u9_run.ts:323:                const t = (r.querySelector("[role=slider]") as HTMLElement).clientWidth;
+master:tests/frontend/e2e/witness/r15/dock_rule.ts:73:        const interactive = "button,a,input,select,textarea,[role=button],[role=slider],[tabindex]";
+master:tests/frontend/e2e/witness/r17/light_lane.ts:159:        const rail = sheet.locator(".rail[data-variant=spectrum] [role=slider]").first();
+master:tests/frontend/e2e/witness/r17/light_lane.ts:219:        const thumb = unset.locator("[role=slider]").first();
+master:tests/frontend/e2e/witness/u15_lanes.ts:209:                (await plate(0).locator("[role=slider]").count()) === 2,
+master:tests/frontend/e2e/witness/u15_lanes.ts:338:            (await card.locator("[role=slider]").count()) === 0 &&
+master:tests/frontend/e2e/witness/u15_lanes.ts:396:            const rails = await row.locator("[role=slider]").count();
+master:tests/frontend/unit/r14/lights.test.ts:340:    const thumb = (root: Element) => root.querySelector("[role=slider]");
+master:tests/frontend/unit/r17/light_modes.test.ts:71:const thumbOf = (rail: Element) => rail.querySelector<HTMLElement>("[role=slider]") as HTMLElement;
+master:tests/frontend/unit/thermo/grip.test.ts:69:    const knob = root.querySelector(".dial-knob[role=slider]");
+master:tests/frontend/unit/thermo/grip.test.ts:111:        expect(h.root.querySelector(".dial-knob[role=slider]")).toBeNull();
+master:tests/frontend/unit/thermo/grip.test.ts:115:        const knob = h.root.querySelector(".dial-knob[role=slider]");
+master:tests/frontend/unit/thermo/ring.test.ts:179:        expect(h.root.querySelectorAll('.dial [role="slider"]')).toHaveLength(2);
+master:tests/frontend/unit/tiles/air_rows.test.ts:139:        expect(root.querySelector(".slider, [role=slider]")).toBeNull();
+master:tests/frontend/unit/tiles/air_rows.test.ts:161:        expect(root.querySelector("[role=slider]")?.getAttribute("aria-valuenow")).toBe("50");
+master:tests/frontend/unit/tiles/air_rows.test.ts:168:        expect(root.querySelector("[role=slider]")).toBeNull();
+master:tests/frontend/unit/tiles/air_rows.test.ts:200:        expect(root.querySelector("[role=slider]")).not.toBeNull();
+master:tests/frontend/unit/tiles/u4_rows.test.ts:70:        const thumb = house.root.querySelector<HTMLElement>("[role=slider]");
+master:tests/frontend/unit/tiles/u4_rows.test.ts:83:        expect(house.root.querySelector("[role=slider]")?.getAttribute("aria-valuenow")).toBe("50");
+master:tests/frontend/unit/tiles/u4_rows.test.ts:131:        expect(house.root.querySelector("[role=slider], .inline-choices")).toBeNull();
+master:tests/frontend/unit/tiles/u4_rows.test.ts:164:        expect(house.root.querySelector("[role=slider]")).toBeNull();
+master:tests/frontend/unit/tiles/u4_s4.test.ts:40:    const rail = row?.querySelector<HTMLElement>("[role=slider]");
+master:tests/frontend/unit/tiles/u4_s4.test.ts:74:        const thumb = house.root.querySelector<HTMLElement>("[role=slider]");
+== slides:npig 3cec2cb 2026-11-09 13:04:06 -0500
+== wedding:notes-1223 35f3715 2026-12-23 19:35:30 -0500
+notes-1223:src/deck/Deck.vue:125:const TYPING = "input, textarea, select, [contenteditable], [role=group], [role=radiogroup], [role=tablist], [role=listbox], [role=menu], [role=slider], [role=dialog], .site-dock";
+notes-1223:src/deck/motion.ts:400:                    if (t.closest("input, textarea, select, [contenteditable], .lamp, [role=slider]")) return false;
+== wedding:refine 4ca0f81 2026-12-23 18:02:13 -0500
+refine:src/deck/Deck.vue:116:const TYPING = "input, textarea, select, [contenteditable], [role=group], [role=radiogroup], [role=tablist], [role=listbox], [role=menu], [role=slider], [role=dialog], .site-dock";
+refine:src/deck/motion.ts:640:            if ((e.target as Element).closest("input, textarea, select, [contenteditable], .lamp, [role=slider]")) return;
+== speedtest:glass-10.1 4af04ba0 2026-11-15 17:17:46 -0500
+== parkway:npig/v3 cc8e18a 2026-11-06 15:35:30 -0500
+npig/v3:src/components/board/useSheetGesture.ts:22:const OWN_GESTURE = "input:focus, textarea, select, input[type=range], [contenteditable=true], [role=slider], [data-sheet-gesture=own]";
+== gregg (working tree)

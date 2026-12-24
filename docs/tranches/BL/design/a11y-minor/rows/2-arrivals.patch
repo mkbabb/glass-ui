@@ -1,0 +1,361 @@
+diff --git a/demo/chassis/TransitionRouteLink.vue b/demo/chassis/TransitionRouteLink.vue
+index ec5d4fd..29f5fda 100644
+--- a/demo/chassis/TransitionRouteLink.vue
++++ b/demo/chassis/TransitionRouteLink.vue
+@@ -1,7 +1,6 @@
+ <script setup lang="ts">
+ import { computed } from "vue";
+ import { useRouter, type RouteLocationRaw } from "vue-router";
+-import { pushRoute } from "./routeTransition";
+ 
+ defineOptions({ inheritAttrs: false });
+ const props = defineProps<{ to: RouteLocationRaw }>();
+@@ -22,7 +21,7 @@ function onClick(event: MouseEvent): void {
+         return;
+     }
+     event.preventDefault();
+-    void pushRoute(router, props.to);
++    void router.push(props.to);
+ }
+ </script>
+ 
+diff --git a/demo/chassis/routeTransition.ts b/demo/chassis/routeTransition.ts
+index 819a696..799879a 100644
+--- a/demo/chassis/routeTransition.ts
++++ b/demo/chassis/routeTransition.ts
+@@ -1,5 +1,5 @@
+-import { nextTick } from "vue";
+-import type { RouteLocationRaw, Router } from "vue-router";
++import { nextTick, shallowRef, type ShallowRef } from "vue";
++import { START_LOCATION, type RouteLocationNormalized, type Router } from "vue-router";
+ import {
+     ROUTE_WINDOW_ATTR,
+     routeTransition,
+@@ -87,27 +87,49 @@ const windowFor = (key: string | null): HTMLElement | null =>
+               `[${ROUTE_WINDOW_ATTR}="${CSS.escape(key)}"]`,
+           );
+ 
+-/** Push a route under the typed grammar. */
+-export function pushRoute(router: Router, to: RouteLocationRaw): Promise<void> {
+-    const target = router.resolve(to);
+-    const from = router.currentRoute.value.path;
+-    if (target.fullPath === router.currentRoute.value.fullPath) {
+-        return Promise.resolve();
+-    }
++/** The page that has just arrived: written once its transition has finished. The shell
++ *  reads it to move focus and to announce, so each arrival does both once. */
++export const arrival: ShallowRef<RouteLocationNormalized | null> = shallowRef(null);
+ 
+-    const plan = planNav(from, target.path);
++/**
++ * Run every arrival, a link's, a key's or the browser's Back and Forward, under the typed
++ * grammar. The navigation waits in its last guard until the browser holds the picture of
++ * the page it leaves; the change itself is the transition's update.
++ */
++export function installRouteArrivals(router: Router): void {
++    const landing = new Map<RouteLocationNormalized, () => void>();
++    let latest = 0;
+ 
+-    return routeTransition({
+-        nav: plan.nav,
+-        source: windowFor(plan.sourceKey),
+-        target: () => windowFor(plan.targetKey),
+-        direction: plan.direction,
+-        mutate: async () => {
+-            await router.push(to);
+-            // The destination must be RENDERED before the runtime snapshots the new
+-            // state, otherwise `target()` resolves nothing and the window silently
+-            // degrades to a root cross-fade.
+-            await nextTick();
+-        },
+-    }).finished;
++    router.beforeResolve(async (to, from) => {
++        if (from === START_LOCATION || to.path === from.path) return;
++        const plan = planNav(from.path, to.path);
++        const landed = new Promise<void>((done) => landing.set(to, done));
++        const turn = ++latest;
++        await new Promise<void>((captured) => {
++            const { finished } = routeTransition({
++                nav: plan.nav,
++                source: windowFor(plan.sourceKey),
++                target: () => windowFor(plan.targetKey),
++                direction: plan.direction,
++                mutate: () => {
++                    captured();
++                    return landed;
++                },
++            });
++            void finished.then(() => {
++                // An arrival a later one replaced says nothing.
++                if (turn === latest && router.currentRoute.value.path === to.path) arrival.value = to;
++            });
++        });
++    });
++
++    // The destination must be rendered before the browser takes the new page's picture,
++    // else `target()` finds nothing and the window falls back to the page's cross-fade.
++    const land = async (to: RouteLocationNormalized) => {
++        await nextTick();
++        landing.get(to)?.();
++        landing.delete(to);
++    };
++    router.afterEach(land);
++    router.onError((_error, to) => void land(to));
+ }
+diff --git a/demo/chassis/useStoryNavigation.ts b/demo/chassis/useStoryNavigation.ts
+index 464d9ba..5cb61c9 100644
+--- a/demo/chassis/useStoryNavigation.ts
++++ b/demo/chassis/useStoryNavigation.ts
+@@ -6,7 +6,6 @@ import {
+     type Category,
+     type Story,
+ } from "../stories/manifest";
+-import { pushRoute } from "./routeTransition";
+ 
+ export interface CategoryStoryLocation {
+     kind: "category";
+@@ -45,14 +44,14 @@ export function useStoryNavigation() {
+     });
+ 
+     function goTo(categoryId: string, storyId: string): void {
+-        void pushRoute(router, `/${categoryId}/${storyId}`);
++        void router.push(`/${categoryId}/${storyId}`);
+     }
+ 
+     /** First story of a category (used by rail clicks + jump-to-category shortcuts). */
+     function firstOfCategory(categoryId: string): void {
+         const category = findCategory(categoryId);
+         if (!category || category.stories.length === 0) return;
+-        void pushRoute(router, `/${category.id}/${category.stories[0]!.id}`);
++        void router.push(`/${category.id}/${category.stories[0]!.id}`);
+     }
+ 
+     /** Every page on the site, in manifest order. */
+@@ -64,7 +63,7 @@ export function useStoryNavigation() {
+         const loc = current.value;
+         if (!loc || pages.length === 0) return;
+         const at = pages.indexOf(`/${loc.category.id}/${loc.story.id}`);
+-        void pushRoute(router, pages[(at + by + pages.length) % pages.length]!);
++        void router.push(pages[(at + by + pages.length) % pages.length]!);
+     }
+ 
+     function next(): void {
+diff --git a/demo/router.ts b/demo/router.ts
+index 33a4914..7ad04ac 100644
+--- a/demo/router.ts
++++ b/demo/router.ts
+@@ -7,6 +7,7 @@ import {
+     firstStoryPath,
+ } from "./stories/manifest";
+ import { loadCodeFace } from "./chassis/code/code-face";
++import { installRouteArrivals } from "./chassis/routeTransition";
+ 
+ /**
+  * Routes are derived from the manifest: `/`, a `/:category` section page per category
+@@ -108,9 +109,8 @@ router.beforeEach((to) => {
+     if (to.meta.codeFace) void loadCodeFace();
+ });
+ 
+-// Pre-resolve each lazy route chunk before the View Transition update callback so
+-// snapshot capture never includes an unresolved component. Warm chunks resolve
+-// synchronously after the first visit.
++// Load each lazy route chunk before the arrival's transition starts, so the page keeps
++// drawing while it loads and the new page's picture never holds an unresolved component.
+ router.beforeResolve(async (to) => {
+     const comps = to.matched
+         .map((r) => r.components?.default)
+@@ -120,3 +120,5 @@ router.beforeResolve(async (to) => {
+     await Promise.all(comps.map((c) => c().catch(() => undefined)));
+     return true;
+ });
++
++installRouteArrivals(router);
+diff --git a/demo/shell/AppShell.vue b/demo/shell/AppShell.vue
+index d00fc97..5d47432 100644
+--- a/demo/shell/AppShell.vue
++++ b/demo/shell/AppShell.vue
+@@ -22,6 +22,7 @@ import {
+     useRegisteredShortcuts,
+ } from "@glass/composables/keyboard";
+ import { useStoryNavigation } from "../chassis/useStoryNavigation";
++import { arrival } from "../chassis/routeTransition";
+ import { warmFieldHue } from "../chassis/hero/warm-field";
+ import {
+     shellAuroraConfig as buildShellAuroraConfig,
+@@ -85,32 +86,39 @@ function markPointerInput(): void {
+     pendingRouteInput = "pointer";
+ }
+ 
+-// The SR route-change announce. The atomic keyed swap
+-// has no skeleton `aria-busy`, so the live region is the only route-change signal AT
+-// receives; it also strands focus at <body>, so on settle we move focus into <main
+-// tabindex="-1"> (the new page's top).
++// The page's title, announced once it has arrived. The swap can strand focus at <body>,
++// so the same moment moves focus into <main tabindex="-1">, the new page's top.
+ const routeAnnounce = ref("");
+ 
+ // The ONE "put focus in the page body" act, shared by the two callers that need it:
+-// the route-settle watch below (which cures the atomic swap stranding focus at
++// the arrival watch below (which cures the atomic swap stranding focus at
+ // <body>) and the skip link (W1-E). Two mechanisms for one intent is how the shell
+ // ends up with two disagreeing definitions of "the top of the page".
+ function focusMain(): void {
+     mainEl.value?.focus({ preventScroll: true });
+ }
+ 
++let focusAtSwap: Element | null = null;
+ watch(
+     () => route.path,
+     () => {
+         mainEl.value?.scrollTo({ top: 0 });
+-        routeAnnounce.value = String(route.meta?.title ?? "");
++        routeAnnounce.value = "";
+         showRouteFocus.value = pendingRouteInput === "keyboard";
+         pendingRouteInput = null;
+-        void nextTick(focusMain);
++        void nextTick(() => (focusAtSwap = document.activeElement));
+     },
+ );
+ 
+-// THE SKIP LINK (A11Y W1-E). Its target is the SAME <main tabindex="-1"> the settle
++// One move of focus and one announcement an arrival, both once its transition has
++// finished: during it the page is a picture, and a focus ring or a reader would be on a
++// page still in motion. Focus a person has moved meanwhile stays where they put it.
++watch(arrival, (to) => {
++    routeAnnounce.value = String(to?.meta.title ?? "");
++    if (document.activeElement === focusAtSwap || document.activeElement === document.body) focusMain();
++});
++
++// THE SKIP LINK (A11Y W1-E). Its target is the SAME <main tabindex="-1"> the arrival
+ // watch focuses, reached through the same call — the href carries the semantic
+ // contract AT announces, the handler carries the move. The default is prevented
+ // because the native jump would write `#demo-main` into a history-mode SPA URL to
+@@ -221,7 +229,7 @@ onMounted(() => {
+         <!-- THE SKIP LINK (A11Y W1-E) — FIRST tabbable in the shell, and it has to be
+              first in the DOM to be first in the tab order. Without it a keyboard user
+              tabs the entire persistent SidebarDock on every first load; the
+-             route-settle focus move covers navigations and covers first load not at
++             arrival focus move covers navigations and covers first load not at
+              all, which is precisely when a visitor arrives. Hidden until focused (the
+              `sr-only` / `focus:not-sr-only` pair) so it costs the pointer user
+              nothing, then paints as a real control at the rail's own inset. -->
+@@ -254,7 +262,7 @@ onMounted(() => {
+         </nav>
+ 
+         <!-- `<main>` owns route scroll and runs the full height; `tabindex="-1"`
+-             lets the route-settle watch move focus here. -->
++             lets the arrival watch move focus here. -->
+         <main
+             id="demo-main"
+             ref="mainEl"
+@@ -262,10 +270,8 @@ onMounted(() => {
+             :data-route-focus="showRouteFocus ? 'keyboard' : null"
+             class="demo-main-scroller smooth-scroll relative min-h-0 min-w-0 overflow-y-auto"
+         >
+-            <!-- Screen-reader route-change announcement. The
+-                 atomic keyed swap has no skeleton `aria-busy`, so this polite live
+-                 region is the only route-change signal AT receives; the route-settle
+-                 watch writes the new page title. -->
++            <!-- The screen reader's word of a new page: the arrival watch writes its
++                 title here. -->
+             <p class="sr-only" aria-live="polite" role="status">
+                 {{ routeAnnounce }}
+             </p>
+diff --git a/tests/demo/route-transition.test.ts b/tests/demo/route-transition.test.ts
+index e074b09..c386dae 100644
+--- a/tests/demo/route-transition.test.ts
++++ b/tests/demo/route-transition.test.ts
+@@ -1,50 +1,65 @@
+ import { afterEach, describe, expect, it, vi } from "vitest";
+ import { createMemoryHistory, createRouter } from "vue-router";
+ 
+-import { pushRoute } from "../../demo/chassis/routeTransition";
++import { arrival, installRouteArrivals } from "../../demo/chassis/routeTransition";
+ 
+ const doc = document as unknown as { startViewTransition?: unknown };
+ 
+ function testRouter() {
+-    return createRouter({
++    const router = createRouter({
+         history: createMemoryHistory(),
+         routes: [
+             { path: "/dock/overview", component: { template: "<div />" } },
+             { path: "/dock/layers", component: { template: "<div />" } },
+         ],
+     });
++    installRouteArrivals(router);
++    return router;
+ }
+ 
+ afterEach(() => {
+     delete doc.startViewTransition;
++    arrival.value = null;
+     vi.restoreAllMocks();
+ });
+ 
+ describe("demo route transitions", () => {
+-    it("does not capture an unchanged route", async () => {
++    it("captures neither the first page nor an unchanged route", async () => {
+         const router = testRouter();
+-        await router.push("/dock/overview");
+         const native = vi.fn();
+         doc.startViewTransition = native;
+ 
+-        await pushRoute(router, "/dock/overview");
++        await router.push("/dock/overview");
++        await router.push("/dock/overview");
+ 
+         expect(native).not.toHaveBeenCalled();
+         expect(router.currentRoute.value.fullPath).toBe("/dock/overview");
+     });
+ 
+-    it("wraps a real route change in the native transition owner", async () => {
++    it("runs a push and a Back in the native transition, and says each arrival once it has finished", async () => {
+         const router = testRouter();
+         await router.push("/dock/overview");
+         vi.spyOn(CSS, "supports").mockReturnValue(false);
+-        const native = vi.fn((update: () => void | Promise<void>) => ({
+-            finished: Promise.resolve(update()),
+-        }));
++        const ends: (() => void)[] = [];
++        const native = vi.fn((update: () => void | Promise<void>) => {
++            const updateCallbackDone = Promise.resolve(update());
++            const finished = updateCallbackDone.then(() => new Promise<void>((end) => ends.push(end)));
++            return { finished, updateCallbackDone, ready: updateCallbackDone };
++        });
+         doc.startViewTransition = native;
+ 
+-        await pushRoute(router, "/dock/layers");
+-
++        await router.push("/dock/layers");
+         expect(native).toHaveBeenCalledTimes(1);
+         expect(router.currentRoute.value.fullPath).toBe("/dock/layers");
++        await vi.waitFor(() => expect(ends).toHaveLength(1));
++        expect(arrival.value).toBeNull();
++        ends[0]!();
++        await vi.waitFor(() => expect(arrival.value?.path).toBe("/dock/layers"));
++
++        router.back();
++        await vi.waitFor(() => expect(ends).toHaveLength(2));
++        expect(router.currentRoute.value.fullPath).toBe("/dock/overview");
++        ends[1]!();
++        await vi.waitFor(() => expect(arrival.value?.path).toBe("/dock/overview"));
+     });
+ });
+diff --git a/tests/demo/skip-link.a11y.test.ts b/tests/demo/skip-link.a11y.test.ts
+index 301d63b..5237d79 100644
+--- a/tests/demo/skip-link.a11y.test.ts
++++ b/tests/demo/skip-link.a11y.test.ts
+@@ -51,10 +51,10 @@ describe("W1-E — the shell offers a skip link before it offers the dock", () =
+ 
+     it("activation runs the shell's ONE focus-the-body path", () => {
+         // Two mechanisms for one intent is how a shell ends up with two disagreeing
+-        // definitions of "the top of the page"; the skip handler and the route-settle
++        // definitions of "the top of the page"; the skip handler and the arrival
+         // watch call the same function.
+         expect(appShell).toMatch(/function focusMain\(\)/);
+-        expect(appShell).toMatch(/void nextTick\(focusMain\)/);
++        expect(appShell).toMatch(/watch\(arrival,[\s\S]*?focusMain\(\)/);
+         expect(appShell).toMatch(/function onSkipToContent\(\)[\s\S]*?focusMain\(\)/);
+         expect(template).toMatch(/@click\.prevent="onSkipToContent"/);
+     });

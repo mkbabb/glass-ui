@@ -1,0 +1,61 @@
+== atlas:u/o95-r12-atlas be90b8da 2026-12-22 03:27:51 -0500
+u/o95-r12-atlas:src/charts/frame/PlateReading.vue:247:    --type-caption: max(0.875rem, var(--reading-caption));
+u/o95-r12-atlas:tests/browser/charts/readout/ReadoutFacts.floor.browser.spec.ts:31:        el.style.cssText = "width:400px;--type-caption:16px";
+u/o95-r12-atlas:tests/component/charts/check3-reading-caption-floor.spec.ts:15:        expect(style).toMatch(/\.viz-reading > \* \{\s*--type-caption: max\(0\.875rem, var\(--reading-caption\)\);\s*\}/);
+== sci-report:u/school-grades-sci 6944eca90 2026-12-22 04:15:10 -0500
+u/school-grades-sci:dashboards/eddiediff/tool/row/PlaceField.vue:1157:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/school-grades-sci:dashboards/school-grades/year/docks/SearchField.vue:328:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/school-grades-sci:dashboards/svf/tool/docks/SearchField.vue:397:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:19:    "@media (width<768px){:root{--type-caption-floor:.875rem}}" +
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:28:        const narrow = slice.indexOf("@media (width<768px){:root{--type-caption-floor:.875rem}}");
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:42:        const block = glass.match(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;\}\}/u)?.[0];
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:44:        expect(deriveCriticalCss(`:root{--type-caption-floor:.75rem}${block}`)).toMatch(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.8
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and
+u/school-grades-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:51:        expect(out).toContain("@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}");
+== sci-report:u/o95-r12-sci 0e29a45c0 2026-12-22 03:04:37 -0500
+u/o95-r12-sci:dashboards/eddiediff/tool/row/PlaceField.vue:1157:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/o95-r12-sci:dashboards/school-grades/year/docks/SearchField.vue:328:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/o95-r12-sci:dashboards/svf/tool/docks/SearchField.vue:397:    --dropdown-text-secondary: max(14px, var(--control-text-sm));
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:16:    ":root{--type-caption-floor:.75rem;--ui-scale:1}" +
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:18:    "@media (pointer:coarse){:root{--ui-scale:var(--ui-coarse-scale,1.5);--type-caption-floor:.875rem}}" +
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:19:    "@media (width<768px){:root{--type-caption-floor:.875rem}}" +
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:20:    "@media (width<768px){:root{--type-caption-floor:.875rem;--space-body:.5rem}}";
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:26:        const plain = slice.indexOf(":root{--type-caption-floor:.75rem;--ui-scale:1}");
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:28:        const narrow = slice.indexOf("@media (width<768px){:root{--type-caption-floor:.875rem}}");
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:42:        const block = glass.match(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;\}\}/u)?.[0];
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:44:        expect(deriveCriticalCss(`:root{--type-caption-floor:.75rem}${block}`)).toMatch(/@media \(width < 768px\)\{:root\{--type-caption-floor: 0\.875rem;
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:49:        const built = ":root{--type-caption-floor:.75rem}@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}@media not all and (min-
+u/o95-r12-sci:tests/unit/n7-critical-css-caption-floor.spec.ts:51:        expect(out).toContain("@media not all and (min-width:768px){:root{--type-caption-floor:.875rem}}");
+== value.js:origin/master b447e4304 2026-11-29 19:10:53 -0500
+== value.js:val-431 8d68b2a4f 2026-12-04 21:34:03 -0500
+== keyframes.js:origin/master fae4b7c4 2026-12-04 12:34:50 -0500
+== keyframes.js:kf662 d1265c38 2026-12-04 21:23:04 -0500
+== fourier-analysis:origin/master 8fa4188 2026-11-28 21:25:19 -0500
+== fourier-analysis:f62g fdee343 2026-12-04 12:27:22 -0500
+== daraksha:origin/master 33b37e7 2026-12-14 15:04:46 -0500
+== gaggle:tranche-c 3890dbe9 2026-12-21 21:46:47 -0500
+== gaggle:site-r-w6 fde26852 2026-12-21 13:39:49 -0500
+== hassio-config:master b99314b1e 2026-12-23 19:01:32 -0500
+master:frontend/src/styles/scale.css:30:    --type-caption-floor: 12px;
+master:frontend/src/styles/scale.css:97:        --type-caption-floor: 14px;
+master:frontend/src/styles/scale.css:104:        --type-caption-floor: 14px;
+master:frontend/src/styles/scale.css:110:    --type-caption: clamp(var(--type-caption-floor), 11.36px + 0.21vw, 16px);
+master:tests/frontend/e2e/witness/r11/u7/rails_probe.ts:250:            " --control-text-sm: 15px; --control-label: 15px; --type-small: 15px;" +
+master:tests/frontend/e2e/witness/r11/u7/rails_probe.ts:251:            " --type-caption: 15px; }"
+== slides:npig 3cec2cb 2026-11-09 13:04:06 -0500
+npig:src/styles/deck.css:214:    --type-caption:     clamp(11px, 0.9375cqi,   15px); /* 12px @1280; M footer floor */
+npig:src/styles/deck.css:688:        --type-caption:     clamp(14px, 0.9375cqi,   16px);  /* footer/caption 11→14 */
+== wedding:notes-1223 35f3715 2026-12-23 19:35:30 -0500
+notes-1223:admin/style.css:126:    --type-caption: 0.9375rem;
+notes-1223:admin/style.css:129:    --control-text-sm: 0.9375rem;
+== wedding:refine 4ca0f81 2026-12-23 18:02:13 -0500
+refine:admin/style.css:126:    --type-caption: 0.9375rem;
+refine:admin/style.css:129:    --control-text-sm: 0.9375rem;
+== speedtest:glass-10.1 4af04ba0 2026-11-15 17:17:46 -0500
+== parkway:npig/v3 cc8e18a 2026-11-06 15:35:30 -0500
+== gregg (working tree)
+dist/assets/index-gVlDl5Sz.css:1:.hero[data-v-19dfae64]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-19dfae64]{padding-top:clamp(var(--space-phi-5),6vh,var(--space-phi-6))}}.hero-statement[data-v

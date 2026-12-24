@@ -1,0 +1,160 @@
+{
+ "at": "Wed Dec 23 2026 18:05:30 GMT-0500 (Eastern Standard Time)",
+ "build": "base",
+ "eng": "webkit",
+ "theme": "light",
+ "width": 1440,
+ "version": "26.5",
+ "rows": [
+  {
+   "id": "find opens an Accordion item through its model",
+   "pass": false,
+   "d": {
+    "inDom": false,
+    "inView": false,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "find opens an item of a multiple Accordion through its model",
+   "pass": false,
+   "d": {
+    "inDom": false,
+    "inView": false,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "find opens a Collapsible through its model",
+   "pass": false,
+   "d": {
+    "inDom": false,
+    "inView": false,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "find opens a force-mounted Collapsible through its model",
+   "pass": false,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "find opens a ConfiguratorLayer through its model",
+   "pass": false,
+   "d": {
+    "inDom": true,
+    "inView": true,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "find opens a Collapsible inside an open one, which stays open through its model",
+   "pass": false,
+   "d": {
+    "inDom": false,
+    "inView": false,
+    "state": {
+     "acc": "a",
+     "many": [],
+     "coll": false,
+     "forced": false,
+     "cfg": false,
+     "lazy": false
+    }
+   }
+  },
+  {
+   "id": "a text fragment opens the item, in view",
+   "pass": false,
+   "d": {
+    "acc": "a",
+    "top": null,
+    "h": null
+   }
+  },
+  {
+   "id": "a link to a part inside opens the item, in view",
+   "pass": false,
+   "d": {
+    "acc": "a",
+    "top": null,
+    "h": null
+   }
+  },
+  {
+   "id": "closed regions take no space, no focus and are not in the accessibility tree",
+   "pass": false,
+   "d": {
+    "error": "Error: page.evaluate: TypeError: Argument 1 ('element') to Window.getComputedStyle must be an instance of Element"
+   }
+  },
+  {
+   "id": "unmount-on-hide takes the content out; a disabled or held region stays shut on a find",
+   "pass": false,
+   "d": {
+    "error": "Error: page.evaluate: TypeError: Argument 1 ('element') to Window.getComputedStyle must be an instance of Element"
+   }
+  },
+  {
+   "id": "open and close still travel: heights between 0 and full",
+   "pass": true,
+   "d": {
+    "coll": {
+     "full": 91.2,
+     "openMid": 18,
+     "closeMid": 19,
+     "end": 0,
+     "openStart": 2,
+     "over": 91.2
+    },
+    "cfg": {
+     "full": 79.8,
+     "openMid": 19,
+     "closeMid": 19,
+     "end": 0,
+     "openStart": 0,
+     "over": 79.8
+    }
+   }
+  }
+ ]
+}

@@ -1,0 +1,636 @@
+{
+ "at": "Thu Dec 24 2026 01:56:36 GMT-0500 (Eastern Standard Time)",
+ "build": "base",
+ "eng": "chromium",
+ "theme": "dark",
+ "width": 390,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "default: what a closed region is, and when its content mounts",
+   "pass": true,
+   "d": {
+    "a": {
+     "collc": [
+      "",
+      false,
+      "",
+      false,
+      null
+     ],
+     "accc": [
+      "",
+      false,
+      "",
+      false,
+      null
+     ],
+     "forcec": [
+      null,
+      true,
+      "inner",
+      false,
+      null
+     ],
+     "layer": [
+      null,
+      false,
+      "inner",
+      true,
+      "true"
+     ]
+    },
+    "n": 2,
+    "open": 3,
+    "again": [
+     "",
+     false,
+     "",
+     false,
+     null
+    ]
+   }
+  },
+  {
+   "id": "default: the Tab order past closed regions",
+   "pass": true,
+   "d": {
+    "f": "t2 t3 in BUTTON after",
+    "b": "BUTTON in t3 t2 t1"
+   }
+  },
+  {
+   "id": "keeps: what a closed region is, and the Tab order past it",
+   "pass": false,
+   "d": {
+    "a": {
+     "collc": [
+      "",
+      false,
+      "",
+      false,
+      null
+     ],
+     "accc": [
+      "",
+      false,
+      "",
+      false,
+      null
+     ],
+     "forcec": [
+      null,
+      true,
+      "inner",
+      false,
+      null
+     ],
+     "layer": [
+      null,
+      false,
+      "inner",
+      true,
+      "true"
+     ]
+    },
+    "f": "t2 t3 in BUTTON"
+   }
+  },
+  {
+   "id": "default: a form with a required field in a closed coll",
+   "pass": true,
+   "d": {
+    "held": [
+     "name"
+    ],
+    "sent": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "default: a form with a required field in a closed acc",
+   "pass": true,
+   "d": {
+    "held": [
+     "name"
+    ],
+    "sent": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "default: a form with a required field in a closed layer",
+   "pass": true,
+   "d": {
+    "held": [
+     "name",
+     "note",
+     "email"
+    ],
+    "sent": [],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "keeps: a form with a required field in a closed coll",
+   "pass": false,
+   "d": {
+    "held": [
+     "name"
+    ],
+    "sent": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "keeps: a form with a required field in a closed acc",
+   "pass": false,
+   "d": {
+    "held": [
+     "name"
+    ],
+    "sent": [
+     {
+      "name": "x"
+     }
+    ],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "keeps: a form with a required field in a closed layer",
+   "pass": false,
+   "d": {
+    "held": [
+     "name",
+     "note",
+     "email"
+    ],
+    "sent": [],
+    "focus": "send",
+    "open": "false"
+   }
+  },
+  {
+   "id": "default: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed",
+   "pass": true,
+   "d": {
+    "down": "t2 t3 t4 t1",
+    "up": "t3 t2 t1 t4",
+    "end": "t4",
+    "home": "t1"
+   }
+  },
+  {
+   "id": "default: the same with those items open",
+   "pass": true,
+   "d": {
+    "down": "ra rb t2 n1",
+    "up": "t3 n1 t2 rb",
+    "end": "t4",
+    "home": "t1"
+   }
+  },
+  {
+   "id": "keeps: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed",
+   "pass": true,
+   "d": {
+    "down": "t2 t3 t4 t1",
+    "up": "t3 t2 t1 t4",
+    "end": "t4",
+    "home": "t1"
+   }
+  },
+  {
+   "id": "keeps: the same with those items open",
+   "pass": false,
+   "d": {
+    "down": "ra rb t2 n1",
+    "up": "t3 n1 t2 rb",
+    "end": "t4",
+    "home": "t1",
+    "radio": "rb t4",
+    "nested": "t3"
+   }
+  },
+  {
+   "id": "keeps on two items of an Accordion that doesn't",
+   "pass": true,
+   "d": {
+    "down": "t2 t3 t4 t1",
+    "up": "t3 t2 t1 t4",
+    "end": "t4",
+    "home": "t1"
+   }
+  },
+  {
+   "id": "keeps in a Collapsible, inside an item of an Accordion that doesn't",
+   "pass": true,
+   "d": "t2 t1 t2 t1"
+  },
+  {
+   "id": "keeps: a coll last in a dialog closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog",
+    "tab": "close",
+    "edge": "close",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a acc last in a dialog closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog",
+    "tab": "close",
+    "edge": "close",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a layer last in a dialog closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY",
+    "tab": "outside",
+    "edge": "BODY",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a coll last in a sheet closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog",
+    "tab": "close",
+    "edge": "close",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a acc last in a sheet closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog",
+    "tab": "close",
+    "edge": "close",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a layer last in a sheet closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY",
+    "tab": "outside",
+    "edge": "BODY",
+    "back": "one"
+   }
+  },
+  {
+   "id": "keeps: a coll last in a popover closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY",
+    "tab": "SPAN",
+    "edge": "BODY",
+    "back": "open"
+   }
+  },
+  {
+   "id": "keeps: a acc last in a popover closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY",
+    "tab": "SPAN",
+    "edge": "BODY",
+    "back": "open"
+   }
+  },
+  {
+   "id": "keeps: a layer last in a popover closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY",
+    "tab": "SPAN",
+    "edge": "BODY",
+    "back": "open"
+   }
+  },
+  {
+   "id": "keeps: a coll last in a page closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "keeps: a acc last in a page closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "keeps: a layer last in a page closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "keeps: a coll last in a dialog-free closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY",
+    "tab": "outside",
+    "edge": "open",
+    "back": "outside"
+   }
+  },
+  {
+   "id": "keeps: a bare last in a dialog closes round the focus",
+   "pass": false,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog"
+   }
+  },
+  {
+   "id": "default: a coll last in a dialog closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog"
+   }
+  },
+  {
+   "id": "default: a acc last in a dialog closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog"
+   }
+  },
+  {
+   "id": "default: a coll last in a sheet closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog"
+   }
+  },
+  {
+   "id": "default: a acc last in a sheet closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done dialog dialog dialog dialog dialog"
+   }
+  },
+  {
+   "id": "default: a coll last in a popover closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a acc last in a popover closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a layer last in a dialog closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a layer last in a sheet closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a layer last in a popover closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a coll last in a page closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a acc last in a page closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "done BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "default: a layer last in a page closes round the focus",
+   "pass": true,
+   "d": {
+    "seen": "BODY BODY BODY BODY BODY BODY"
+   }
+  },
+  {
+   "id": "keeps: a person who steps into a region as it closes is put on its trigger",
+   "pass": false,
+   "d": {
+    "a": "done",
+    "b": "BODY"
+   }
+  },
+  {
+   "id": "keeps: focus the site moves itself stays where it put it",
+   "pass": true,
+   "d": "outside"
+  },
+  {
+   "id": "default: a menu's arrow keys, Home and End",
+   "pass": true,
+   "d": [
+    "i1",
+    "i2 i1 i2 i2",
+    "i2"
+   ]
+  },
+  {
+   "id": "default: a RadioGroup's arrow keys",
+   "pass": true,
+   "d": {
+    "d": "i2 i1 i2",
+    "v": "a"
+   }
+  },
+  {
+   "id": "default: a Select's arrow keys",
+   "pass": true,
+   "d": "i2 i1 i2"
+  },
+  {
+   "id": "default: a Command's arrow keys",
+   "pass": true,
+   "d": [
+    "i1",
+    "i2",
+    "i2",
+    "i1"
+   ]
+  },
+  {
+   "id": "default: the first focus of an expanded container and of a Dialog",
+   "pass": true,
+   "d": {
+    "e": "chrome",
+    "d": "close"
+   }
+  },
+  {
+   "id": "default: marks in a region are drawn once it opens",
+   "pass": true,
+   "d": {
+    "lines": [
+     [
+      66,
+      269
+     ],
+     [
+      24,
+      68
+     ]
+    ],
+    "marks": [
+     [
+      65,
+      278
+     ],
+     [
+      23,
+      71
+     ]
+    ],
+    "text": "rest"
+   }
+  },
+  {
+   "id": "default: a table in a region fits its columns to the room it opens in",
+   "pass": true,
+   "d": [
+    330,
+    330,
+    [
+     116,
+     81,
+     65,
+     74
+    ]
+   ]
+  },
+  {
+   "id": "keeps: a menu's arrow keys, Home and End",
+   "pass": true,
+   "d": [
+    "i1",
+    "i2 i1 i2 i2",
+    "i2"
+   ]
+  },
+  {
+   "id": "keeps: a RadioGroup's arrow keys",
+   "pass": true,
+   "d": {
+    "d": "i2 i1 i2",
+    "v": "b"
+   }
+  },
+  {
+   "id": "keeps: a Select's arrow keys",
+   "pass": true,
+   "d": "i2 i1 i2"
+  },
+  {
+   "id": "keeps: a Command's arrow keys",
+   "pass": true,
+   "d": [
+    "i1",
+    "i2",
+    "i2",
+    "i1"
+   ]
+  },
+  {
+   "id": "keeps: the first focus of an expanded container and of a Dialog",
+   "pass": true,
+   "d": {
+    "e": "chrome",
+    "d": "close"
+   }
+  },
+  {
+   "id": "keeps: marks in a region are drawn once it opens",
+   "pass": true,
+   "d": {
+    "lines": [
+     [
+      66,
+      269
+     ],
+     [
+      24,
+      68
+     ]
+    ],
+    "marks": [
+     [
+      65,
+      278
+     ],
+     [
+      23,
+      71
+     ]
+    ],
+    "text": "rest"
+   }
+  },
+  {
+   "id": "keeps: a table in a region fits its columns to the room it opens in",
+   "pass": true,
+   "d": [
+    330,
+    330,
+    [
+     116,
+     81,
+     65,
+     74
+    ]
+   ]
+  }
+ ]
+}

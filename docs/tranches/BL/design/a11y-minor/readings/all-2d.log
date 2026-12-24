@@ -1,0 +1,139 @@
+PASS a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"sent":[{"name":"x","note":"kept","email":"a@b.c"}],"l":[]}
+PASS the same after one open and close, and while the region is still closing {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"b":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true}}
+PASS `checkValidity()` opens nothing {"v":false,"open":false,"h":0,"hidden":"until-found"}
+PASS two items of a single Accordion fail: the first opens {"a":{"submits":[],"focus":"Agree","seen":true,"open":false,"acc":"one","cfg":true},"l":[]}
+PASS a required field in a closed ConfiguratorLayer {"a":{"submits":[],"focus":"C","seen":true,"open":false,"cfg":true},"l":[]}
+PASS a region its site holds shut shows the field, and the form then sends {"a":{"submits":[],"focus":"A","seen":true,"open":false,"cfg":true},"sent":[{"a":"v"}],"l":[]}
+PASS a disabled region's fields stay out of the form {"submits":[{"name":"x"}],"focus":"BUTTON","seen":true,"open":false,"cfg":true}
+PASS long closed text rests in view, by a text fragment and by a link (far) {"fragment":{"top":448,"inView":true},"link":{"top":0,"inView":true},"plain":[447,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farsib) {"fragment":{"top":449,"inView":true},"link":{"top":0,"inView":true},"plain":[447,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcoll) {"fragment":{"top":448,"inView":true},"link":{"top":0,"inView":true},"plain":[447,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcfg) {"fragment":{"top":447,"inView":true},"link":{"top":0,"inView":true},"plain":[447,0]}
+PASS a reset gives the site's last value, where it equals the person's {"on":false}
+PASS a Slider's reset glides, as a value the site writes does {"reset":{"distinct":28,"first":724,"end":164},"write":{"distinct":27,"first":169,"end":654},"v":[90]}
+PASS a layer that holds something always moving is findable once closed {"hidden":"until-found","inert":false,"open":false}
+PASS tabs in a closed Collapsible open with the marker on the chosen tab ["0,0"]
+PASS a Table's caption and heads clear 4.5:1 on a plain page []
+PASS photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet {"a":[["stage","Slide 1 of 3: Step 0"]],"b":[["photos","Slide 2 of 3"],["stage","Slide 1 of 3: Step 0"]],"c":[["photos","Slide 1 of 3"],["stage","Slide 1 of 3: Step 0"]],"d":[["photos","Slide 1 of 3"],["stage","Slide 2 of 3: Step 1"]]}
+PASS a Select's height at the usual text size, however it is set {"plain":40,"xs":28,"css":32,"h8":32,"sm":36,"floor":44,"auto":32,"cssauto":36}
+PASS a Select on touch keeps 11.4.0's heights, and grows at 200 % text {"a":{"plain":{"h":50,"cut":false},"xs":{"h":44,"cut":false},"css":{"h":44,"cut":false},"h8":{"h":44,"cut":false},"sm":{"h":45,"cut":false},"floor":{"h":50,"cut":false},"auto":{"h":44,"cut":false},"cssauto":{"h":36,"cut":false}},"b":{"plain":{"h":67.6,"cut":false},"xs":{"h":67.6,"cut":false},"css":{"h":67.6,"cut":false},"h8":{"h":67.6,"cut":false},"sm":{"h":67.6,"cut":false},"floor":{"h":50,"cut":true},"auto":{"h":67.6,"cut":false},"cssauto":{"h":59.6,"cut":false}}}
+19/19 edges on-material chromium light 1440
+PASS reset: the site's model, FormData and paint return to the value at mount {"filled":{"fruit":"plum","agree":true,"on":true,"plan":"team","vol":[42],"qty":9,"name":"hello","note":"changed","news":false,"lvl":6,"city":"Durham"},"bad":[]}
+PASS reset: controls that hold their own value {"bad":[]}
+PASS reset with nothing changed leaves every control as it was {"bad":[]}
+PASS reset: what the site writes in its own reset handler stands {"model":{"fruit":"apple","agree":false,"on":false,"plan":"solo","vol":[40],"qty":3,"name":"seeded","note":"first","news":true,"lvl":5,"city":"Raleigh"},"fd":{"fruit":"apple","plan":"solo","size":"","vol[0]":"40","qty":"3","name":"seeded","note":"first","news":"on","lvl[0]":"5","city":"Raleigh"}}
+PASS reset: a record that loads after mount is what a reset returns to {"edited":{"fruit":"plum","agree":false,"on":true,"plan":"team","vol":[71],"qty":8,"name":"x","note":"saved","news":false,"lvl":9,"city":"Cary"},"bad":[]}
+PASS a cancelled reset changes nothing {}
+PASS a disabled fieldset, at mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a disabled fieldset, after mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a blocked submit: every failing control says so and the first takes focus {"invalid":{"cb":"true","sw":"true","rq":"true","in":"true"},"quiet":{"rg":null,"sl":null,"ta":null},"focus":"cb","hidden":false,"submits":0,"after":[null,null,null,null],"sent":1}
+9/9 forms on-material chromium light 1440
+PASS find opens an Accordion item through its model {"inDom":true,"inView":true,"state":{"acc":"b","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens an item of a multiple Accordion through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":["m1"],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":true,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a force-mounted Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":true,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a ConfiguratorLayer through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":true,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible inside an open one, which stays open through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":true}}
+PASS a text fragment opens the item, in view {"acc":"b","top":188.71875,"h":24.609375}
+PASS a link to a part inside opens the item, in view {"acc":"b","top":188.71875,"h":24.609375}
+PASS closed regions take no space, no focus and are not in the accessibility tree {"b":{"collc":{"h":0,"hidden":"until-found","state":"closed","text":"pelican marmaladelin","cv":"hidden","d":"grid"},"forcedc":{"h":0,"hidden":"until-found","state":"closed","text":"cobalt lantern","cv":"hidden","d":"block"},"lazyc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"disc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"heldc":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}},"gap":0,"layer":{"h":0,"hidden":"until-found","inert":false},"leaked":[],"stops":["Sources","Heavy","Field","Outer","Inner fold","Held","After","WitnessFirstgr"]}
+PASS unmount-on-hide takes the content out; a disabled or held region stays shut on a find {"lazy":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"a":false,"d":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"h":true,"hb":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}}
+PASS open and close still travel: heights between 0 and full {"coll":{"full":91.2,"openMid":24,"closeMid":26,"end":0,"openStart":2,"over":91.2},"cfg":{"full":79.8,"openMid":25,"closeMid":25,"end":0,"openStart":0,"over":79.8}}
+11/11 find on-material chromium light 1440
+PASS the settled typewriter is copied and found once, and the hit is what is painted {"copy":"Typewriter says hello world\n","hits":[[93,23,"other"]],"box":[234.453125,27.90625],"ax":"- paragraph: Typewriter says hello world"}
+PASS mid-typing, a reader has the whole phrase once and the eye has the typed part {"ax":"- paragraph: Typewriter says hello world"}
+PASS a translated page: the typewriter settles on its phrase {"t":"Typewriter says hello world"}
+PASS an open hint is copied, found and read once, and describes its trigger {"copies":1,"finds":1,"by":"reka-tooltip-content-v-0-0","text":"Slanted text, Command I","desc":"Slanted text, Command I","read":1}
+PASS a toast is announced once {"said":[["polite","SavedYour map is saved.",1573]]}
+PASS one step of a carousel with dots and a counter is announced once {"said":[["status","Slide 2 of 3",1584]]}
+PASS a step of dots alone is announced once {"said":[["status","Slide 3 of 4",1577]]}
+PASS a row's label and a static chip can be selected; the handle still moves the row {"c":"Write the brief\nReview the gates","sel":"Review the gates","chip":"Static","during":"","order":"row-t2,row-t1"}
+8/8 text on-material chromium light 1440
+PASS Shift+F10 opens the region's menu at the element with focus, and Escape returns there {"m":{"open":true,"name":"Region actions","at":[118,120],"inside":true,"focus":"Copy"},"at":{"x":116.328125,"y":92.90625,"width":96.625,"height":27.90625},"back":"inner"}
+PASS Shift+F10 on the region itself opens it, and a row is picked by key {"m":{"open":true,"name":"Region actions","at":[26,145],"inside":true,"focus":"Copy"},"got":"cut"}
+PASS a disabled region, a dropdown's button and a plain F10 open nothing [["off","Shift+F10",false],["drop","Shift+F10",false],["inner","F10",false],["inner","Control+Shift+F10",false]]
+PASS a right press still opens the menu at the pointer, once {"open":true,"name":"Region actions","at":[86,79],"inside":true,"focus":"CopyCut"}
+PASS dlg: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Close"],"said":[],"role":"dialog","name":"Share"},"b":{"foc":["BUTTON:Dialog"],"back":"dlg"}}
+PASS sheet: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Close"],"said":[],"role":"dialog","name":"Filters"},"b":{"foc":["BUTTON:Sheet"],"back":"sheet"}}
+PASS pop: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Ok"],"said":[],"role":"dialog","name":"Layers"},"b":{"foc":["BUTTON:Popover"],"back":"pop"}}
+PASS drop: one move of focus in, one back, nothing said twice {"a":{"foc":["menuitem:Paste P"],"said":[],"role":"menu","name":"Drop"},"b":{"foc":["BUTTON:Drop"],"back":"drop"}}
+PASS slider targets are 24 px or more under a mouse, and add no width to the page {"sl-sm":{"box":[720,12],"band":24,"thumbs":[[24,24]],"wide":0},"sl-md":{"box":[720,20],"band":24,"thumbs":[[24,24]],"wide":0},"sl-lg":{"box":[720,28],"band":28,"thumbs":[[28,28]],"wide":0},"sl-range":{"box":[720,20],"band":24,"thumbs":[[24,24],[24,24]],"wide":0},"sl-spec":{"box":[720,12],"band":24,"thumbs":[[24,24]],"wide":0},"sl-vert":{"box":[20,192],"band":24,"thumbs":[[24,24]],"wide":0}}
+PASS slider targets are 44 px on touch, and add no width to the page {"sl-sm":{"box":[720,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-md":{"box":[720,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-lg":{"box":[720,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-range":{"box":[720,44],"band":44,"thumbs":[[44,44],[44,44]],"wide":0},"sl-spec":{"box":[720,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-vert":{"box":[44,192],"band":44,"thumbs":[[44,44]],"wide":0}}
+PASS a press 11 px off a small slider's band sets its value {"v":[60],"h":12}
+PASS a slider's name is on its thumbs alone {"r":[["sl-sm",null,["Size sm"]],["sl-md",null,["Size md"]],["sl-lg",null,["Size lg"]],["sl-range",null,["Years, from","Years, to"]],["sl-spec",null,["Hue"]],["sl-vert",null,["Tall"]]],"snap":["  - slider \"Size sm\"","  - slider \"Size md\"","  - slider \"Size lg\"","  - slider \"Years, from\"","  - slider \"Years, to\"","  - slider \"Hue\"","  - slider \"Tall\""],"ax":[]}
+PASS the caption family reads 14 px or more at 1440, 1024, 768 and 390 {"390":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"768":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"1024":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"1440":{"caption":14.38,"cshort":14.38,"group":14.38,"label":14.38,"shortcut":14.38},"selectLabel":{"slabel":14}}
+PASS a select's value is whole at 200 % text, and the trigger grows {"a":{"st":{"h":40,"w":224,"font":"16.4px","lh":"24.6px","clamp":"1","vh":24.6,"cut":true,"spill":false,"mark":false,"cls":"fit-content"},"st-class":{"h":32,"w":160,"font":"16.4px","lh":"24.6px","clamp":"1","vh":24.6,"cut":false,"spill":false,"mark":true,"cls":"32px"}},"b":{"st":{"h":206.8,"w":224,"font":"32.8px","lh":"49.2px","clamp":"10","vh":196.8,"cut":false,"spill":false,"mark":false,"cls":"fit-content"},"st-class":{"h":59.2,"w":160,"font":"32.8px","lh":"49.2px","clamp":"10","vh":49.2,"cut":false,"spill":false,"mark":true,"cls":"32px"}}}
+14/14 parts on-material chromium light 1440
+PASS a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"sent":[{"name":"x","note":"kept","email":"a@b.c"}],"l":[]}
+PASS the same after one open and close, and while the region is still closing {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"b":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true}}
+PASS `checkValidity()` opens nothing {"v":false,"open":false,"h":0,"hidden":"until-found"}
+PASS two items of a single Accordion fail: the first opens {"a":{"submits":[],"focus":"Agree","seen":true,"open":false,"acc":"one","cfg":true},"l":[]}
+PASS a required field in a closed ConfiguratorLayer {"a":{"submits":[],"focus":"C","seen":true,"open":false,"cfg":true},"l":[]}
+PASS a region its site holds shut shows the field, and the form then sends {"a":{"submits":[],"focus":"A","seen":true,"open":false,"cfg":true},"sent":[{"a":"v"}],"l":[]}
+PASS a disabled region's fields stay out of the form {"submits":[{"name":"x"}],"focus":"BUTTON","seen":true,"open":false,"cfg":true}
+PASS long closed text rests in view, by a text fragment and by a link (far) {"fragment":{"top":420,"inView":true},"link":{"top":0,"inView":true},"plain":[420,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farsib) {"fragment":{"top":420,"inView":true},"link":{"top":0,"inView":true},"plain":[420,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcoll) {"fragment":{"top":420,"inView":true},"link":{"top":0,"inView":true},"plain":[420,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcfg) {"fragment":{"top":421,"inView":true},"link":{"top":0,"inView":true},"plain":[420,0]}
+PASS a reset gives the site's last value, where it equals the person's {"on":false}
+PASS a Slider's reset glides, as a value the site writes does {"reset":{"distinct":28,"first":346,"end":88},"write":{"distinct":27,"first":93,"end":314},"v":[90]}
+PASS a layer that holds something always moving is findable once closed {"hidden":"until-found","inert":false,"open":false}
+PASS tabs in a closed Collapsible open with the marker on the chosen tab ["0,0"]
+PASS a Table's caption and heads clear 4.5:1 on a plain page []
+PASS photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet {"a":[["stage","Slide 1 of 3: Step 0"]],"b":[["photos","Slide 2 of 3"],["stage","Slide 1 of 3: Step 0"]],"c":[["photos","Slide 1 of 3"],["stage","Slide 1 of 3: Step 0"]],"d":[["photos","Slide 1 of 3"],["stage","Slide 2 of 3: Step 1"]]}
+PASS a Select's height at the usual text size, however it is set {"plain":40,"xs":28,"css":32,"h8":32,"sm":36,"floor":44,"auto":32,"cssauto":36}
+PASS a Select on touch keeps 11.4.0's heights, and grows at 200 % text {"a":{"plain":{"h":50,"cut":false},"xs":{"h":44,"cut":false},"css":{"h":44,"cut":false},"h8":{"h":44,"cut":false},"sm":{"h":45,"cut":false},"floor":{"h":50,"cut":false},"auto":{"h":44,"cut":false},"cssauto":{"h":36,"cut":false}},"b":{"plain":{"h":67.6,"cut":false},"xs":{"h":67.6,"cut":false},"css":{"h":67.6,"cut":false},"h8":{"h":67.6,"cut":false},"sm":{"h":67.6,"cut":false},"floor":{"h":50,"cut":true},"auto":{"h":67.6,"cut":false},"cssauto":{"h":59.6,"cut":false}}}
+19/19 edges on-material chromium dark 390
+PASS reset: the site's model, FormData and paint return to the value at mount {"filled":{"fruit":"plum","agree":true,"on":true,"plan":"team","vol":[42],"qty":9,"name":"hello","note":"changed","news":false,"lvl":6,"city":"Durham"},"bad":[]}
+PASS reset: controls that hold their own value {"bad":[]}
+PASS reset with nothing changed leaves every control as it was {"bad":[]}
+PASS reset: what the site writes in its own reset handler stands {"model":{"fruit":"apple","agree":false,"on":false,"plan":"solo","vol":[40],"qty":3,"name":"seeded","note":"first","news":true,"lvl":5,"city":"Raleigh"},"fd":{"fruit":"apple","plan":"solo","size":"","vol[0]":"40","qty":"3","name":"seeded","note":"first","news":"on","lvl[0]":"5","city":"Raleigh"}}
+PASS reset: a record that loads after mount is what a reset returns to {"edited":{"fruit":"plum","agree":false,"on":true,"plan":"team","vol":[71],"qty":8,"name":"x","note":"saved","news":false,"lvl":9,"city":"Cary"},"bad":[]}
+PASS a cancelled reset changes nothing {}
+PASS a disabled fieldset, at mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a disabled fieldset, after mount: no stop, no change, disabled paint; released, all work {"stops":[],"undisabled":[],"vol":[40],"stuck":[],"after":[41]}
+PASS a blocked submit: every failing control says so and the first takes focus {"invalid":{"cb":"true","sw":"true","rq":"true","in":"true"},"quiet":{"rg":null,"sl":null,"ta":null},"focus":"cb","hidden":false,"submits":0,"after":[null,null,null,null],"sent":1}
+9/9 forms on-material chromium dark 390
+PASS find opens an Accordion item through its model {"inDom":true,"inView":true,"state":{"acc":"b","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens an item of a multiple Accordion through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":["m1"],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":true,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a force-mounted Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":true,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a ConfiguratorLayer through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":true,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible inside an open one, which stays open through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":true}}
+PASS a text fragment opens the item, in view {"acc":"b","top":177,"h":21}
+PASS a link to a part inside opens the item, in view {"acc":"b","top":177,"h":21}
+PASS closed regions take no space, no focus and are not in the accessibility tree {"b":{"collc":{"h":0,"hidden":"until-found","state":"closed","text":"pelican marmaladelin","cv":"hidden","d":"grid"},"forcedc":{"h":0,"hidden":"until-found","state":"closed","text":"cobalt lantern","cv":"hidden","d":"block"},"lazyc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"disc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"heldc":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}},"gap":0,"layer":{"h":0,"hidden":"until-found","inert":false},"leaked":[],"stops":["Sources","Heavy","Field","Outer","Inner fold","Held","After","WitnessFirstgr"]}
+PASS unmount-on-hide takes the content out; a disabled or held region stays shut on a find {"lazy":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"a":false,"d":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"h":true,"hb":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}}
+PASS open and close still travel: heights between 0 and full {"coll":{"full":84,"openMid":24,"closeMid":25,"end":0,"openStart":2,"over":84},"cfg":{"full":72,"openMid":25,"closeMid":25,"end":0,"openStart":0,"over":72}}
+11/11 find on-material chromium dark 390
+PASS the settled typewriter is copied and found once, and the hit is what is painted {"copy":"Typewriter says hello world\n","hits":[[80,21,"other"]],"box":[201.5625,24],"ax":"- paragraph: Typewriter says hello world"}
+PASS mid-typing, a reader has the whole phrase once and the eye has the typed part {"ax":"- paragraph: Typewriter says hello world"}
+PASS a translated page: the typewriter settles on its phrase {"t":"Typewriter says hello world"}
+PASS an open hint is copied, found and read once, and describes its trigger {"copies":1,"finds":1,"by":"reka-tooltip-content-v-0-0","text":"Slanted text, Command I","desc":"Slanted text, Command I","read":1}
+PASS a toast is announced once {"said":[["polite","SavedYour map is saved.",1570]]}
+PASS one step of a carousel with dots and a counter is announced once {"said":[["status","Slide 2 of 3",1582]]}
+PASS a step of dots alone is announced once {"said":[["status","Slide 3 of 4",1575]]}
+PASS a row's label and a static chip can be selected; the handle still moves the row {"c":"Write the brief\nReview the gates","sel":"Review the gates","chip":"Static","during":"","order":"row-t2,row-t1"}
+8/8 text on-material chromium dark 390
+PASS Shift+F10 opens the region's menu at the element with focus, and Escape returns there {"m":{"open":true,"name":"Region actions","at":[108,113],"inside":true,"focus":"Copy"},"at":{"x":106.875,"y":89,"width":83.0625,"height":24},"back":"inner"}
+PASS Shift+F10 on the region itself opens it, and a row is picked by key {"m":{"open":true,"name":"Region actions","at":[26,138],"inside":true,"focus":"Copy"},"got":"cut"}
+PASS a disabled region, a dropdown's button and a plain F10 open nothing [["off","Shift+F10",false],["drop","Shift+F10",false],["inner","F10",false],["inner","Control+Shift+F10",false]]
+PASS a right press still opens the menu at the pointer, once {"open":true,"name":"Region actions","at":[86,76],"inside":true,"focus":"CopyCut"}
+PASS dlg: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Close"],"said":[],"role":"dialog","name":"Share"},"b":{"foc":["BUTTON:Dialog"],"back":"dlg"}}
+PASS sheet: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Close"],"said":[],"role":"dialog","name":"Filters"},"b":{"foc":["BUTTON:Sheet"],"back":"sheet"}}
+PASS pop: one move of focus in, one back, nothing said twice {"a":{"foc":["BUTTON:Ok"],"said":[],"role":"dialog","name":"Layers"},"b":{"foc":["BUTTON:Popover"],"back":"pop"}}
+PASS drop: one move of focus in, one back, nothing said twice {"a":{"foc":["menuitem:Paste P"],"said":[],"role":"menu","name":"Drop"},"b":{"foc":["BUTTON:Drop"],"back":"drop"}}
+PASS slider targets are 24 px or more under a mouse, and add no width to the page {"sl-sm":{"box":[342,12],"band":24,"thumbs":[[24,24]],"wide":0},"sl-md":{"box":[342,20],"band":24,"thumbs":[[24,24]],"wide":0},"sl-lg":{"box":[342,28],"band":28,"thumbs":[[28,28]],"wide":0},"sl-range":{"box":[342,20],"band":24,"thumbs":[[24,24],[24,24]],"wide":0},"sl-spec":{"box":[342,12],"band":24,"thumbs":[[24,24]],"wide":0},"sl-vert":{"box":[20,192],"band":24,"thumbs":[[24,24]],"wide":0}}
+PASS slider targets are 44 px on touch, and add no width to the page {"sl-sm":{"box":[342,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-md":{"box":[342,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-lg":{"box":[342,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-range":{"box":[342,44],"band":44,"thumbs":[[44,44],[44,44]],"wide":0},"sl-spec":{"box":[342,44],"band":44,"thumbs":[[44,44]],"wide":0},"sl-vert":{"box":[44,192],"band":44,"thumbs":[[44,44]],"wide":0}}
+PASS a press 11 px off a small slider's band sets its value {"v":[60],"h":12}
+PASS a slider's name is on its thumbs alone {"r":[["sl-sm",null,["Size sm"]],["sl-md",null,["Size md"]],["sl-lg",null,["Size lg"]],["sl-range",null,["Years, from","Years, to"]],["sl-spec",null,["Hue"]],["sl-vert",null,["Tall"]]],"snap":["  - slider \"Size sm\"","  - slider \"Size md\"","  - slider \"Size lg\"","  - slider \"Years, from\"","  - slider \"Years, to\"","  - slider \"Hue\"","  - slider \"Tall\""],"ax":[]}
+PASS the caption family reads 14 px or more at 1440, 1024, 768 and 390 {"390":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"768":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"1024":{"caption":14,"cshort":14,"group":14,"label":14,"shortcut":14},"1440":{"caption":14.38,"cshort":14.38,"group":14.38,"label":14.38,"shortcut":14.38},"selectLabel":{"slabel":14}}
+PASS a select's value is whole at 200 % text, and the trigger grows {"a":{"st":{"h":40,"w":224,"font":"14px","lh":"21px","clamp":"1","vh":21,"cut":true,"spill":false,"mark":false,"cls":"fit-content"},"st-class":{"h":32,"w":160,"font":"14px","lh":"21px","clamp":"1","vh":21,"cut":false,"spill":false,"mark":true,"cls":"32px"}},"b":{"st":{"h":178,"w":224,"font":"28px","lh":"42px","clamp":"10","vh":168,"cut":false,"spill":false,"mark":false,"cls":"fit-content"},"st-class":{"h":52,"w":160,"font":"28px","lh":"42px","clamp":"10","vh":42,"cut":false,"spill":false,"mark":true,"cls":"32px"}}}
+14/14 parts on-material chromium dark 390
+PASS a link, Back, Forward: one focus move and one announcement each, after the transition {"/forms":[true,{"path":"/forms","title":"Forms · Glass UI","h1":"Forms","fin":[2894],"foc":[2895],"said":[["Forms",2900]],"at":"MAIN"}],"/forms/slider":[true,{"path":"/forms/slider","title":"Slider · Forms · Glass UI","h1":"Slider","fin":[5379],"foc":[5379],"said":[["Slider",5380]],"at":"MAIN"}],"back":[true,{"path":"/forms","title":"Forms · Glass UI","h1":"Forms","fin":[7899],"foc":[7899],"said":[["Forms",7899]],"at":"MAIN"}],"fwd":[true,{"path":"/forms/slider","title":"Slider · Forms · Glass UI","h1":"Slider","fin":[10603],"foc":[10603],"said":[["Slider",10603]],"at":"MAIN"}]}
+PASS two arrivals in quick turn: only the last one is announced and takes focus {"path":"/forms/slider","title":"Slider · Forms · Glass UI","h1":"Slider","fin":[1724,1795,2485],"foc":[2486],"said":[["Slider",2486]],"at":"MAIN"}
+PASS reduced motion: the same one and one {"path":"/forms/slider","title":"Slider · Forms · Glass UI","h1":"Slider","fin":[1874],"foc":[1874],"said":[["Slider",1878]],"at":"MAIN"}
+PASS focus a person moved during the turn stays {"path":"/forms/slider","title":"Slider · Forms · Glass UI","h1":"Slider","fin":[2353],"foc":[],"said":[["Slider",2353]],"at":"A"}
+PASS an unknown page has a title "Page not found · Glass UI"
+PASS every page has a title of its own, on a first load {"pages":80,"titles":80,"bad":[],"badN":0,"dup":[],"axeN":0,"axe":{}}
+6/6 arrivals on-material chromium light 1440

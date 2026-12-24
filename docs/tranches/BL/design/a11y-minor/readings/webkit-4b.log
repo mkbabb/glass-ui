@@ -1,0 +1,182 @@
+Thu Dec 24 01:30:29 EST 2026
+[guarded] waiting for the 'webkit' lock
+PASS default: what a closed region is, and when its content mounts {"a":{"collc":["",false,"",false,null],"accc":["",false,"",false,null],"forcec":[null,true,"inner",false,null],"layer":[null,false,"inner",true,"true"]},"n":2,"open":3,"again":["",false,"",false,null]}
+PASS default: the Tab order past closed regions {"f":"t2 t3 in BUTTON after","b":"BUTTON in t3 t2 t1"}
+PASS keeps: what a closed region is, and the Tab order past it {"a":{"collc":["until-found",false,"inner",false,null],"accc":["until-found",false,"inner",false,null],"forcec":["until-found",false,"inner",false,null],"layer":["until-found",false,"inner",false,"false"]},"f":"t2 t3 BUTTON after"}
+PASS default: a form with a required field in a closed coll {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed acc {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"send","open":"false"}
+PASS keeps: a form with a required field in a closed coll {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed acc {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS default: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS default: the same with those items open {"down":"ra rb t2 n1","up":"t3 n1 t2 rb","end":"t4","home":"t1"}
+PASS keeps: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps: the same with those items open {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1","radio":"rb rb","nested":"n1"}
+PASS keeps on two items of an Accordion that doesn't {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps in a Collapsible, inside an item of an Accordion that doesn't "t2 t1 t2 t1"
+PASS keeps: a coll last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a acc last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a layer last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a coll last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a acc last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a layer last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a coll last in a dialog-free closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a bare last in a dialog closes round the focus {"seen":"dialog dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a dialog closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a sheet closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a popover closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a coll last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a page closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS keeps: a person who steps into a region as it closes is put on its trigger {"a":"t","b":"t"}
+PASS keeps: focus the site moves itself stays where it put it "outside"
+PASS default: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS default: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"b"}
+PASS default: a Select's arrow keys "i2 i1 i2"
+PASS default: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS default: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS default: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[73,261],[23,148]],"text":"rest"}
+PASS default: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+PASS keeps: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS keeps: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"b"}
+PASS keeps: a Select's arrow keys "i2 i1 i2"
+PASS keeps: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS keeps: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS keeps: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[73,261],[23,148]],"text":"rest"}
+PASS keeps: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+57/57 rest cure4 webkit light 1440
+PASS default: what a closed region is, and when its content mounts {"a":{"collc":["",false,"",false,null],"accc":["",false,"",false,null],"forcec":[null,true,"inner",false,null],"layer":[null,false,"inner",true,"true"]},"n":2,"open":3,"again":["",false,"",false,null]}
+PASS default: the Tab order past closed regions {"f":"t2 t3 in BUTTON after","b":"BUTTON in t3 t2 t1"}
+PASS keeps: what a closed region is, and the Tab order past it {"a":{"collc":["until-found",false,"inner",false,null],"accc":["until-found",false,"inner",false,null],"forcec":["until-found",false,"inner",false,null],"layer":["until-found",false,"inner",false,"false"]},"f":"t2 t3 BUTTON after"}
+PASS default: a form with a required field in a closed coll {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed acc {"held":["name"],"sent":[{"name":"x"}],"focus":"send","open":"false"}
+PASS default: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"send","open":"false"}
+PASS keeps: a form with a required field in a closed coll {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed acc {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS keeps: a form with a required field in a closed layer {"held":["name","note","email"],"sent":[],"focus":"Email","open":"true"}
+PASS default: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS default: the same with those items open {"down":"ra rb t2 n1","up":"t3 n1 t2 rb","end":"t4","home":"t1"}
+PASS keeps: Down, Up, Home and End over a RadioGroup and a nested Accordion, closed {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps: the same with those items open {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1","radio":"rb rb","nested":"n1"}
+PASS keeps on two items of an Accordion that doesn't {"down":"t2 t3 t4 t1","up":"t3 t2 t1 t4","end":"t4","home":"t1"}
+PASS keeps in a Collapsible, inside an item of an Accordion that doesn't "t2 t1 t2 t1"
+PASS keeps: a coll last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a dialog closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a acc last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a layer last in a sheet closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a coll last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a acc last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a layer last in a popover closes round the focus {"seen":"t t t t t t","tab":"one","edge":"one","back":"one"}
+PASS keeps: a coll last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a acc last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a layer last in a page closes round the focus {"seen":"t t t t t t"}
+PASS keeps: a coll last in a dialog-free closes round the focus {"seen":"t t t t t t","tab":"close","edge":"close","back":"one"}
+PASS keeps: a bare last in a dialog closes round the focus {"seen":"dialog dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a dialog closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a acc last in a sheet closes round the focus {"seen":"done dialog dialog dialog dialog dialog"}
+PASS default: a coll last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a popover closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a dialog closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a sheet closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a popover closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS default: a coll last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a acc last in a page closes round the focus {"seen":"done BODY BODY BODY BODY BODY"}
+PASS default: a layer last in a page closes round the focus {"seen":"BODY BODY BODY BODY BODY BODY"}
+PASS keeps: a person who steps into a region as it closes is put on its trigger {"a":"t","b":"t"}
+PASS keeps: focus the site moves itself stays where it put it "outside"
+PASS default: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS default: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"b"}
+PASS default: a Select's arrow keys "i2 i1 i2"
+PASS default: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS default: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS default: marks in a region are drawn once it opens {"lines":[[66,269],[24,68]],"marks":[[65,278],[23,71]],"text":"rest"}
+PASS default: a table in a region fits its columns to the room it opens in [330,330,[116,81,65,74]]
+PASS keeps: a menu's arrow keys, Home and End ["i1","i2 i1 i2 i2","i2"]
+PASS keeps: a RadioGroup's arrow keys {"d":"i2 i1 i2","v":"b"}
+PASS keeps: a Select's arrow keys "i2 i1 i2"
+PASS keeps: a Command's arrow keys ["i1","i2","i2","i1"]
+PASS keeps: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS keeps: marks in a region are drawn once it opens {"lines":[[66,269],[24,68]],"marks":[[65,278],[23,71]],"text":"rest"}
+PASS keeps: a table in a region fits its columns to the room it opens in [330,330,[116,81,65,74]]
+57/57 rest cure4 webkit dark 390
+PASS default: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS default: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[73,261],[23,148]],"text":"rest"}
+PASS default: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+PASS keeps: the first focus of an expanded container and of a Dialog {"e":"chrome","d":"close"}
+PASS keeps: marks in a region are drawn once it opens {"lines":[[74,253],[24,142]],"marks":[[73,261],[23,148]],"text":"rest"}
+PASS keeps: a table in a region fits its columns to the room it opens in [330,330,[131,89,70,81]]
+6/6 rest base webkit light 1440
+Thu Dec 24 02:01:17 EST 2026
+Thu Dec 24 02:01:17 EST 2026
+[guarded] waiting for the 'webkit' lock
+PASS a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"sent":[{"name":"x","note":"kept","email":"a@b.c"}],"l":[]}
+PASS the same after one open and close, and while the region is still closing {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"b":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true}}
+PASS `checkValidity()` opens nothing {"v":false,"open":false,"h":0,"hidden":"until-found"}
+PASS two items of a single Accordion fail: the first opens {"a":{"submits":[],"focus":"Agree","seen":true,"open":false,"acc":"one","cfg":true},"l":[]}
+PASS a required field in a closed ConfiguratorLayer {"a":{"submits":[],"focus":"C","seen":true,"open":false,"cfg":true},"l":[]}
+PASS a region its site holds shut shows the field, and the form then sends {"a":{"submits":[],"focus":"A","seen":true,"open":false,"cfg":true},"sent":[{"a":"v"}],"l":[]}
+PASS a disabled region's fields stay out of the form {"submits":[{"name":"x"}],"focus":"BODY","seen":true,"open":false,"cfg":true}
+PASS long closed text rests in view, by a text fragment and by a link (far) {"fragment":{"top":437,"inView":true},"link":{"top":0,"inView":true},"plain":[435,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farsib) {"fragment":{"top":438,"inView":true},"link":{"top":0,"inView":true},"plain":[435,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcoll) {"fragment":{"top":437,"inView":true},"link":{"top":0,"inView":true},"plain":[435,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcfg) {"fragment":{"top":436,"inView":true},"link":{"top":0,"inView":true},"plain":[435,0]}
+PASS a reset gives the site's last value, where it equals the person's {"on":false}
+PASS a Slider's reset glides, as a value the site writes does {"reset":{"distinct":21,"first":724,"end":164},"write":{"distinct":20,"first":195,"end":654},"v":[90]}
+PASS a layer that holds something always moving is findable once closed {"hidden":"until-found","inert":false,"open":false}
+PASS tabs in a closed Collapsible open with the marker on the chosen tab ["0,0"]
+PASS a Table's caption and heads clear 4.5:1 on a plain page []
+PASS photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet {"a":[["stage","Slide 1 of 3: Step 0"]],"b":[["photos","Slide 2 of 3"],["stage","Slide 1 of 3: Step 0"]],"c":[["photos","Slide 1 of 3"],["stage","Slide 1 of 3: Step 0"]],"d":[["photos","Slide 1 of 3"],["stage","Slide 2 of 3: Step 1"]]}
+PASS a Select's height at the usual text size, however it is set {"plain":40,"xs":28,"css":32,"h8":32,"sm":36,"floor":44,"auto":32,"cssauto":36}
+PASS a Select on touch keeps 11.4.0's heights, and grows at 200 % text {"a":{"plain":{"h":50,"cut":false},"xs":{"h":44,"cut":false},"css":{"h":44,"cut":false},"h8":{"h":44,"cut":false},"sm":{"h":45,"cut":false},"floor":{"h":50,"cut":false},"auto":{"h":44,"cut":false},"cssauto":{"h":36,"cut":false}},"b":{"plain":{"h":67.6,"cut":false},"xs":{"h":67.6,"cut":false},"css":{"h":67.6,"cut":false},"h8":{"h":67.6,"cut":false},"sm":{"h":67.6,"cut":false},"floor":{"h":50,"cut":true},"auto":{"h":67.6,"cut":false},"cssauto":{"h":59.6,"cut":false}}}
+19/19 edges cure4 webkit light 1440
+PASS a required field in a closed Collapsible: the region opens, the field takes focus in view, and the form then sends {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"sent":[{"name":"x","note":"kept","email":"a@b.c"}],"l":[]}
+PASS the same after one open and close, and while the region is still closing {"a":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true},"b":{"submits":[],"focus":"Email","seen":true,"open":true,"cfg":true}}
+PASS `checkValidity()` opens nothing {"v":false,"open":false,"h":0,"hidden":"until-found"}
+PASS two items of a single Accordion fail: the first opens {"a":{"submits":[],"focus":"Agree","seen":true,"open":false,"acc":"one","cfg":true},"l":[]}
+PASS a required field in a closed ConfiguratorLayer {"a":{"submits":[],"focus":"C","seen":true,"open":false,"cfg":true},"l":[]}
+PASS a region its site holds shut shows the field, and the form then sends {"a":{"submits":[],"focus":"A","seen":true,"open":false,"cfg":true},"sent":[{"a":"v"}],"l":[]}
+PASS a disabled region's fields stay out of the form {"submits":[{"name":"x"}],"focus":"BODY","seen":true,"open":false,"cfg":true}
+PASS long closed text rests in view, by a text fragment and by a link (far) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farsib) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcoll) {"fragment":{"top":411,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS long closed text rests in view, by a text fragment and by a link (farcfg) {"fragment":{"top":410,"inView":true},"link":{"top":0,"inView":true},"plain":[410,0]}
+PASS a reset gives the site's last value, where it equals the person's {"on":false}
+PASS a Slider's reset glides, as a value the site writes does {"reset":{"distinct":21,"first":346,"end":88},"write":{"distinct":20,"first":99,"end":314},"v":[90]}
+PASS a layer that holds something always moving is findable once closed {"hidden":"until-found","inert":false,"open":false}
+PASS tabs in a closed Collapsible open with the marker on the chosen tab ["0,0"]
+PASS a Table's caption and heads clear 4.5:1 on a plain page []
+PASS photos on a slide speak for themselves, where their count is the deck's; the deck's own rail stays quiet {"a":[["stage","Slide 1 of 3: Step 0"]],"b":[["photos","Slide 2 of 3"],["stage","Slide 1 of 3: Step 0"]],"c":[["photos","Slide 1 of 3"],["stage","Slide 1 of 3: Step 0"]],"d":[["photos","Slide 1 of 3"],["stage","Slide 2 of 3: Step 1"]]}
+PASS a Select's height at the usual text size, however it is set {"plain":40,"xs":28,"css":32,"h8":32,"sm":36,"floor":44,"auto":32,"cssauto":36}
+PASS a Select on touch keeps 11.4.0's heights, and grows at 200 % text {"a":{"plain":{"h":50,"cut":false},"xs":{"h":44,"cut":false},"css":{"h":44,"cut":false},"h8":{"h":44,"cut":false},"sm":{"h":45,"cut":false},"floor":{"h":50,"cut":false},"auto":{"h":44,"cut":false},"cssauto":{"h":36,"cut":false}},"b":{"plain":{"h":67.6,"cut":false},"xs":{"h":67.6,"cut":false},"css":{"h":67.6,"cut":false},"h8":{"h":67.6,"cut":false},"sm":{"h":67.6,"cut":false},"floor":{"h":50,"cut":true},"auto":{"h":67.6,"cut":false},"cssauto":{"h":59.6,"cut":false}}}
+19/19 edges cure4 webkit dark 390
+PASS find opens an Accordion item through its model {"inDom":true,"inView":true,"state":{"acc":"b","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens an item of a multiple Accordion through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":["m1"],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":true,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a force-mounted Collapsible through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":true,"cfg":false,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a ConfiguratorLayer through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":true,"lazy":false,"outer":true,"inner":false}}
+PASS find opens a Collapsible inside an open one, which stays open through its model {"inDom":true,"inView":true,"state":{"acc":"a","many":[],"coll":false,"forced":false,"cfg":false,"lazy":false,"outer":true,"inner":true}}
+PASS a text fragment opens the item, in view {"acc":"b","top":188.671875,"h":24.578125}
+PASS a link to a part inside opens the item, in view {"acc":"b","top":188.671875,"h":24.578125}
+PASS closed regions take no space, no focus and are not in the accessibility tree {"b":{"collc":{"h":0,"hidden":"until-found","state":"closed","text":"pelican marmaladelin","cv":"hidden","d":"grid"},"forcedc":{"h":0,"hidden":"until-found","state":"closed","text":"cobalt lantern","cv":"hidden","d":"block"},"lazyc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"disc":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"heldc":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}},"gap":0,"layer":{"h":0,"hidden":"until-found","inert":false},"leaked":[],"stops":["Sources","Heavy","Field","Outer","Inner fold","Held","After","WitnessFirstgr"]}
+PASS unmount-on-hide takes the content out; a disabled or held region stays shut on a find {"lazy":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"a":false,"d":{"h":0,"hidden":"","state":"closed","text":"","cv":"visible","d":"none"},"h":true,"hb":{"h":0,"hidden":"until-found","state":"closed","text":"violet anchor","cv":"hidden","d":"block"}}
+PASS open and close still travel: heights between 0 and full {"coll":{"full":91.2,"openMid":19,"closeMid":19,"end":0,"openStart":2,"over":91.2},"cfg":{"full":79.8,"openMid":19,"closeMid":19,"end":0,"openStart":0,"over":79.8}}
+11/11 find cure4 webkit light 1440
+Thu Dec 24 02:15:03 EST 2026
+ALLDONE

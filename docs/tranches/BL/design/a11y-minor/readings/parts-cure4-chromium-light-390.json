@@ -1,0 +1,524 @@
+{
+ "at": "Thu Dec 24 2026 02:38:39 GMT-0500 (Eastern Standard Time)",
+ "build": "cure4",
+ "eng": "chromium",
+ "theme": "light",
+ "width": 390,
+ "version": "149.0.7827.55",
+ "rows": [
+  {
+   "id": "Shift+F10 opens the region's menu at the element with focus, and Escape returns there",
+   "pass": true,
+   "d": {
+    "m": {
+     "open": true,
+     "name": "Region actions",
+     "at": [
+      108,
+      113
+     ],
+     "inside": true,
+     "focus": "Copy"
+    },
+    "at": {
+     "x": 106.875,
+     "y": 89,
+     "width": 83.0625,
+     "height": 24
+    },
+    "back": "inner"
+   }
+  },
+  {
+   "id": "Shift+F10 on the region itself opens it, and a row is picked by key",
+   "pass": true,
+   "d": {
+    "m": {
+     "open": true,
+     "name": "Region actions",
+     "at": [
+      26,
+      138
+     ],
+     "inside": true,
+     "focus": "Copy"
+    },
+    "got": "cut"
+   }
+  },
+  {
+   "id": "a disabled region, a dropdown's button and a plain F10 open nothing",
+   "pass": true,
+   "d": [
+    [
+     "off",
+     "Shift+F10",
+     false
+    ],
+    [
+     "drop",
+     "Shift+F10",
+     false
+    ],
+    [
+     "inner",
+     "F10",
+     false
+    ],
+    [
+     "inner",
+     "Control+Shift+F10",
+     false
+    ]
+   ]
+  },
+  {
+   "id": "a right press still opens the menu at the pointer, once",
+   "pass": true,
+   "d": {
+    "open": true,
+    "name": "Region actions",
+    "at": [
+     86,
+     76
+    ],
+    "inside": true,
+    "focus": "CopyCut"
+   }
+  },
+  {
+   "id": "dlg: one move of focus in, one back, nothing said twice",
+   "pass": true,
+   "d": {
+    "a": {
+     "foc": [
+      "BUTTON:Close"
+     ],
+     "said": [],
+     "role": "dialog",
+     "name": "Share"
+    },
+    "b": {
+     "foc": [
+      "BUTTON:Dialog"
+     ],
+     "back": "dlg"
+    }
+   }
+  },
+  {
+   "id": "sheet: one move of focus in, one back, nothing said twice",
+   "pass": true,
+   "d": {
+    "a": {
+     "foc": [
+      "BUTTON:Close"
+     ],
+     "said": [],
+     "role": "dialog",
+     "name": "Filters"
+    },
+    "b": {
+     "foc": [
+      "BUTTON:Sheet"
+     ],
+     "back": "sheet"
+    }
+   }
+  },
+  {
+   "id": "pop: one move of focus in, one back, nothing said twice",
+   "pass": true,
+   "d": {
+    "a": {
+     "foc": [
+      "BUTTON:Ok"
+     ],
+     "said": [],
+     "role": "dialog",
+     "name": "Layers"
+    },
+    "b": {
+     "foc": [
+      "BUTTON:Popover"
+     ],
+     "back": "pop"
+    }
+   }
+  },
+  {
+   "id": "drop: one move of focus in, one back, nothing said twice",
+   "pass": true,
+   "d": {
+    "a": {
+     "foc": [
+      "menuitem:Paste P"
+     ],
+     "said": [],
+     "role": "menu",
+     "name": "Drop"
+    },
+    "b": {
+     "foc": [
+      "BUTTON:Drop"
+     ],
+     "back": "drop"
+    }
+   }
+  },
+  {
+   "id": "slider targets are 24 px or more under a mouse, and add no width to the page",
+   "pass": true,
+   "d": {
+    "sl-sm": {
+     "box": [
+      342,
+      12
+     ],
+     "band": 24,
+     "thumbs": [
+      [
+       24,
+       24
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-md": {
+     "box": [
+      342,
+      20
+     ],
+     "band": 24,
+     "thumbs": [
+      [
+       24,
+       24
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-lg": {
+     "box": [
+      342,
+      28
+     ],
+     "band": 28,
+     "thumbs": [
+      [
+       28,
+       28
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-range": {
+     "box": [
+      342,
+      20
+     ],
+     "band": 24,
+     "thumbs": [
+      [
+       24,
+       24
+      ],
+      [
+       24,
+       24
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-spec": {
+     "box": [
+      342,
+      12
+     ],
+     "band": 24,
+     "thumbs": [
+      [
+       24,
+       24
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-vert": {
+     "box": [
+      20,
+      192
+     ],
+     "band": 24,
+     "thumbs": [
+      [
+       24,
+       24
+      ]
+     ],
+     "wide": 0
+    }
+   }
+  },
+  {
+   "id": "slider targets are 44 px on touch, and add no width to the page",
+   "pass": true,
+   "d": {
+    "sl-sm": {
+     "box": [
+      342,
+      44
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-md": {
+     "box": [
+      342,
+      44
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-lg": {
+     "box": [
+      342,
+      44
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-range": {
+     "box": [
+      342,
+      44
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ],
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-spec": {
+     "box": [
+      342,
+      44
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    },
+    "sl-vert": {
+     "box": [
+      44,
+      192
+     ],
+     "band": 44,
+     "thumbs": [
+      [
+       44,
+       44
+      ]
+     ],
+     "wide": 0
+    }
+   }
+  },
+  {
+   "id": "a press 11 px off a small slider's band sets its value",
+   "pass": true,
+   "d": {
+    "v": [
+     60
+    ],
+    "h": 12
+   }
+  },
+  {
+   "id": "a slider's name is on its thumbs alone",
+   "pass": true,
+   "d": {
+    "r": [
+     [
+      "sl-sm",
+      null,
+      [
+       "Size sm"
+      ]
+     ],
+     [
+      "sl-md",
+      null,
+      [
+       "Size md"
+      ]
+     ],
+     [
+      "sl-lg",
+      null,
+      [
+       "Size lg"
+      ]
+     ],
+     [
+      "sl-range",
+      null,
+      [
+       "Years, from",
+       "Years, to"
+      ]
+     ],
+     [
+      "sl-spec",
+      null,
+      [
+       "Hue"
+      ]
+     ],
+     [
+      "sl-vert",
+      null,
+      [
+       "Tall"
+      ]
+     ]
+    ],
+    "snap": [
+     "  - slider \"Size sm\"",
+     "  - slider \"Size md\"",
+     "  - slider \"Size lg\"",
+     "  - slider \"Years, from\"",
+     "  - slider \"Years, to\"",
+     "  - slider \"Hue\"",
+     "  - slider \"Tall\""
+    ],
+    "ax": []
+   }
+  },
+  {
+   "id": "the caption family reads 14 px or more at 1440, 1024, 768 and 390",
+   "pass": true,
+   "d": {
+    "390": {
+     "caption": 14,
+     "cshort": 14,
+     "group": 14,
+     "label": 14,
+     "shortcut": 14
+    },
+    "768": {
+     "caption": 14,
+     "cshort": 14,
+     "group": 14,
+     "label": 14,
+     "shortcut": 14
+    },
+    "1024": {
+     "caption": 14,
+     "cshort": 14,
+     "group": 14,
+     "label": 14,
+     "shortcut": 14
+    },
+    "1440": {
+     "caption": 14.38,
+     "cshort": 14.38,
+     "group": 14.38,
+     "label": 14.38,
+     "shortcut": 14.38
+    },
+    "selectLabel": {
+     "slabel": 14
+    }
+   }
+  },
+  {
+   "id": "a select's value is whole at 200 % text, and the trigger grows",
+   "pass": true,
+   "d": {
+    "a": {
+     "st": {
+      "h": 40,
+      "w": 224,
+      "font": "14px",
+      "lh": "21px",
+      "clamp": "1",
+      "vh": 21,
+      "cut": true,
+      "spill": false,
+      "mark": false,
+      "cls": "fit-content"
+     },
+     "st-class": {
+      "h": 32,
+      "w": 160,
+      "font": "14px",
+      "lh": "21px",
+      "clamp": "1",
+      "vh": 21,
+      "cut": false,
+      "spill": false,
+      "mark": true,
+      "cls": "32px"
+     }
+    },
+    "b": {
+     "st": {
+      "h": 178,
+      "w": 224,
+      "font": "28px",
+      "lh": "42px",
+      "clamp": "10",
+      "vh": 168,
+      "cut": false,
+      "spill": false,
+      "mark": false,
+      "cls": "fit-content"
+     },
+     "st-class": {
+      "h": 52,
+      "w": 160,
+      "font": "28px",
+      "lh": "42px",
+      "clamp": "10",
+      "vh": 42,
+      "cut": false,
+      "spill": false,
+      "mark": true,
+      "cls": "32px"
+     }
+    }
+   }
+  }
+ ]
+}

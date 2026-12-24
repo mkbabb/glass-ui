@@ -1,0 +1,1276 @@
+diff --git a/src/components/_shared/field/control.ts b/src/components/_shared/field/control.ts
+index 639ee44..6b6dea6 100644
+--- a/src/components/_shared/field/control.ts
++++ b/src/components/_shared/field/control.ts
+@@ -1,4 +1,4 @@
+-import { computed, type AriaAttributes } from "vue";
++import { computed, type AriaAttributes, type Ref } from "vue";
+ 
+ export type FieldControlState = "default" | "invalid" | "readonly" | "disabled";
+ 
+@@ -25,15 +25,17 @@ function resolveFieldControlState(
+ export function useFieldControlState(
+     props: { disabled?: boolean; invalid?: boolean; readonly?: boolean },
+     attrs: Record<string, unknown>,
++    /** What the form says of the field (`participation.ts`). */
++    form: { disabled?: Readonly<Ref<boolean>>; invalid?: Readonly<Ref<boolean>> } = {},
+ ) {
+     const ariaInvalid = computed<AriaAttributes["aria-invalid"]>(() =>
+-        props.invalid
++        props.invalid || form.invalid?.value
+             ? "true"
+             : (attrs["aria-invalid"] as AriaAttributes["aria-invalid"]),
+     );
+     const state = computed(() =>
+         resolveFieldControlState(
+-            Boolean(props.disabled),
++            Boolean(props.disabled) || form.disabled?.value === true,
+             Boolean(props.readonly),
+             isAriaInvalid(ariaInvalid.value),
+         ),
+diff --git a/src/components/_shared/field/participation.ts b/src/components/_shared/field/participation.ts
+new file mode 100644
+index 0000000..64f2378
+--- /dev/null
++++ b/src/components/_shared/field/participation.ts
+@@ -0,0 +1,288 @@
++import { nextTick, onBeforeUnmount, onMounted, ref, shallowRef, watch, type Ref } from "vue";
++
++/* A FIELD AND ITS FORM ARE ONE VALUE, READ IN BOTH DIRECTIONS. The library's fields paint
++   themselves and carry their value to the form through a hidden native control. The form
++   speaks to that control alone: a reset rewrites it, a disabled `<fieldset>` turns it off,
++   a blocked submit marks it and focuses it. These read each of those back, so the field a
++   person sees says the same. */
++
++type FormControl = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
++
++/** The field's own element: the one a person sees and focuses. */
++type Host = () => Element | null | undefined;
++
++/** The element a reka part renders, through the part's own `$el`. */
++export function partElement(part: unknown): HTMLElement | undefined {
++    const el = (part as { $el?: unknown } | null | undefined)?.$el;
++    return typeof HTMLElement !== "undefined" && el instanceof HTMLElement ? el : undefined;
++}
++
++/** Whether a `<fieldset>` turns this element off, by the platform's rule: any disabled one
++ *  around it, unless the element sits in that fieldset's first `<legend>`. */
++function fieldsetDisables(el: Element): boolean {
++    for (let set = el.closest("fieldset"); set; set = set.parentElement?.closest("fieldset") ?? null) {
++        if (set.disabled && !set.querySelector(":scope > legend")?.contains(el)) return true;
++    }
++    return false;
++}
++
++/** `true` while a disabled `<fieldset>` holds the field. The platform turns off only native
++ *  controls, so a field built from other elements asks here. */
++export function useFieldsetDisabled(host: Host): Readonly<Ref<boolean>> {
++    const disabled = ref(false);
++    let watcher: MutationObserver | undefined;
++    onMounted(() => {
++        const el = host();
++        if (!el?.closest("fieldset")) return;
++        const read = () => (disabled.value = fieldsetDisables(el));
++        watcher = new MutationObserver(read);
++        for (let set = el.closest("fieldset"); set; set = set.parentElement?.closest("fieldset") ?? null) {
++            watcher.observe(set, { attributes: true, attributeFilter: ["disabled"] });
++        }
++        read();
++    });
++    onBeforeUnmount(() => watcher?.disconnect());
++    return disabled;
++}
++
++interface ValueProps<T> {
++    readonly modelValue?: T | null;
++    readonly defaultValue?: T;
++}
++
++/**
++ * What a reset gives back: the value the site itself last gave the field, at mount or later
++ * (a saved record that loads). A value that answers the field's own change, as it was sent
++ * or tidied by the site on the way back, is the person's and is not kept here. A change is
++ * answered once, at once or late (a site that saves first); every value after is the site's.
++ */
++export function useGivenValue<T>(
++    source: () => T,
++    same: (a: T, b: T) => boolean = Object.is,
++) {
++    let given = source();
++    /** The change the site has not answered yet. */
++    let sent: { value: T } | undefined;
++    let answering = 0;
++    watch(
++        source,
++        (next) => {
++            if (answering === 0 && !(sent && same(next, sent.value))) given = next;
++            sent = undefined;
++        },
++        { flush: "sync" },
++    );
++    /** Send the field's own change through `write`. */
++    function change(value: T, write: (value: T) => void): void {
++        sent = { value };
++        answering += 1;
++        write(value);
++        void nextTick(() => (answering -= 1));
++    }
++    return { given: () => given, change };
++}
++
++/** The field's value: the site's while it gives one, the field's own otherwise. */
++export function useFieldValue<T>(props: ValueProps<T>, emit: (value: T) => void) {
++    const value = shallowRef(props.modelValue ?? props.defaultValue) as Ref<T | null | undefined>;
++    const { given, change } = useGivenValue(() => value.value);
++    watch(
++        () => props.modelValue,
++        (next) => (value.value = next),
++        { flush: "sync" },
++    );
++    function set(next: T): void {
++        change(next, () => {
++            if (props.modelValue === undefined) value.value = next;
++            emit(next);
++        });
++    }
++    return { value, set, initial: () => props.defaultValue ?? given() };
++}
++
++function formOf(el: Element): HTMLFormElement | null {
++    return (el as Partial<FormControl>).form ?? el.closest("form");
++}
++
++/** The native controls that carry a field to its form: the field itself when it is one,
++ *  else the hidden ones inside it, else the hidden one written next after it. */
++function carriers(host: Element, name: string | undefined): FormControl[] {
++    if (host.matches("input, textarea")) return [host as FormControl];
++    const form = formOf(host);
++    if (!form || !name) return [];
++    const hidden = ([...form.elements] as FormControl[]).filter(
++        (el) =>
++            el.getAttribute("aria-hidden") === "true" &&
++            (el.name === name || el.name.startsWith(`${name}[`)),
++    );
++    const within = hidden.filter((el) => host.contains(el));
++    if (within.length > 0) return within;
++    const next = hidden.find(
++        (el) => host.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING,
++    );
++    return next ? [next] : [];
++}
++
++/** Write a value to the control that carries it, as the field itself would have. */
++function carry(el: FormControl, value: unknown): void {
++    if (el.type === "checkbox") (el as HTMLInputElement).checked = value === true || value === "indeterminate";
++    else el.value = value == null ? "" : String(value);
++}
++
++function userInvalid(el: Element): boolean {
++    try {
++        return el.matches(":user-invalid");
++    } catch {
++        return false;
++    }
++}
++
++/** The attributes a control's validity is read from. */
++const RULES = [
++    "disabled", "max", "maxlength", "min", "minlength", "multiple",
++    "pattern", "readonly", "required", "step", "type",
++];
++
++/**
++ * Hear each change of the rules that decide whether these controls are valid: an attribute,
++ * a `<fieldset>` around one, a message from `setCustomValidity`, which the platform writes
++ * nowhere, and a hidden control drawn anew. Returns what stops it.
++ */
++function watchRules(controls: readonly FormControl[], host: Element, read: () => void): () => void {
++    const watcher = new MutationObserver(read);
++    const undo = controls.map((el) => {
++        watcher.observe(el, { attributes: true, attributeFilter: RULES });
++        for (let set = el.closest("fieldset"); set; set = set.parentElement?.closest("fieldset") ?? null) {
++            watcher.observe(set, { attributes: true, attributeFilter: ["disabled"] });
++        }
++        if (el !== host && el.parentNode) watcher.observe(el.parentNode, { childList: true });
++        const own = Object.hasOwn(el, "setCustomValidity");
++        const write = el.setCustomValidity;
++        const heard = (message: string) => {
++            write.call(el, message);
++            read();
++        };
++        el.setCustomValidity = heard;
++        return () => {
++            if (el.setCustomValidity !== heard) return;
++            if (own) el.setCustomValidity = write;
++            else delete (el as Partial<FormControl>).setCustomValidity;
++        };
++    });
++    return () => {
++        watcher.disconnect();
++        for (const put of undo) put();
++    };
++}
++
++export interface FormParticipationOptions<T> {
++    host: Host;
++    /** The field's form name; a field without one takes no part in the form's data. */
++    name: () => string | undefined;
++    value: () => T;
++    /** The value a reset gives back (`useGivenValue`), or the site's `defaultValue`. */
++    initial: () => T;
++    reset: (value: T) => void;
++    /** Where focus goes when the form sends it to the hidden control. */
++    focus?: () => HTMLElement | null | undefined;
++}
++
++/**
++ * The form's reset and its failed checks, on the field a person sees.
++ *
++ * - A reset gives the field `initial()` through its own model, one task later, once the
++ *   platform has rewritten its controls. A reset a handler cancels does nothing, and a
++ *   value the site writes in its own handler stands.
++ * - `invalid` is the platform's `:user-invalid`: a check that failed after the person
++ *   tried to submit, never on a field nobody has reached. From the first check on it is read
++ *   again as the control's rules change, so it goes the moment the field is valid.
++ */
++export function useFormParticipation<T>(options: FormParticipationOptions<T>): {
++    invalid: Readonly<Ref<boolean>>;
++} {
++    const invalid = ref(false);
++    let root: Node | undefined;
++    let live = false;
++
++    const own = (): FormControl[] => {
++        const host = options.host();
++        return host ? carriers(host, options.name()) : [];
++    };
++    let watched: FormControl[] = [];
++    let unwatch: (() => void) | undefined;
++    /** A marked field stays marked while its control fails. The platform's own mark goes with
++     *  the control when a part draws a new one, as a Select does once its options are read. */
++    function check(): void {
++        if (!live) return;
++        const controls = own();
++        invalid.value = controls.some(
++            (el) => userInvalid(el) || (invalid.value && el.willValidate && !el.validity.valid),
++        );
++        if (controls.length === watched.length && controls.every((el, i) => el === watched[i])) return;
++        unwatch?.();
++        watched = controls;
++        const host = options.host();
++        unwatch = host && controls.length > 0 ? watchRules(controls, host, check) : undefined;
++    }
++
++    function onReset(event: Event): void {
++        const host = options.host();
++        if (!host || event.target !== formOf(host)) return;
++        const before = options.value();
++        setTimeout(() => {
++            if (!live || event.defaultPrevented) return;
++            if (options.value() === before) options.reset(options.initial());
++            void nextTick(() => {
++                const value: unknown = options.value();
++                own().forEach((el, i) => carry(el, Array.isArray(value) ? value[i] : value));
++                invalid.value = false;
++                check();
++            });
++        });
++    }
++    function onInvalid(event: Event): void {
++        const target = event.target as FormControl;
++        if (target !== options.host() && target.getAttribute("aria-hidden") !== "true") return;
++        if (own().includes(target)) check();
++    }
++    // A form that is sent has passed its checks, whatever changed them.
++    function onSubmit(event: Event): void {
++        const host = options.host();
++        if (host && event.target === formOf(host)) check();
++    }
++    // A native field's check also runs as the person leaves it.
++    function onBlur(event: Event): void {
++        if (event.target === options.host()) check();
++    }
++    function onFocus(event: Event): void {
++        const target = event.target as FormControl;
++        if (target.getAttribute?.("aria-hidden") !== "true" || !own().includes(target)) return;
++        const host = options.host() as HTMLElement | null | undefined;
++        (options.focus?.() ?? host)?.focus();
++    }
++
++    onMounted(() => {
++        live = true;
++        root = options.host()?.getRootNode();
++        // Heard on the way down: `invalid`, `focus` and `blur` do not bubble, and a reset is read
++        // before the site's own handler writes.
++        root?.addEventListener("reset", onReset, true);
++        root?.addEventListener("invalid", onInvalid, true);
++        root?.addEventListener("submit", onSubmit, true);
++        root?.addEventListener("focus", onFocus, true);
++        root?.addEventListener("blur", onBlur, true);
++    });
++    onBeforeUnmount(() => {
++        live = false;
++        unwatch?.();
++        root?.removeEventListener("reset", onReset, true);
++        root?.removeEventListener("invalid", onInvalid, true);
++        root?.removeEventListener("submit", onSubmit, true);
++        root?.removeEventListener("focus", onFocus, true);
++        root?.removeEventListener("blur", onBlur, true);
++    });
++    // Once a check has failed, the next value answers it (the control is written first).
++    watch([options.value, options.name], () => invalid.value && void nextTick(check));
++
++    return { invalid };
++}
+diff --git a/src/components/checkbox/Checkbox.vue b/src/components/checkbox/Checkbox.vue
+index 9480e93..a703b30 100644
+--- a/src/components/checkbox/Checkbox.vue
++++ b/src/components/checkbox/Checkbox.vue
+@@ -1,8 +1,9 @@
+ <script setup lang="ts">
+ import { Check, Minus } from "@lucide/vue";
+-import { computed, type HTMLAttributes } from "vue";
+-import { CheckboxIndicator, CheckboxRoot, useForwardPropsEmits } from "reka-ui";
++import { computed, ref, type HTMLAttributes } from "vue";
++import { CheckboxIndicator, CheckboxRoot, useForwardProps } from "reka-ui";
+ import { type ControlProps, controlStateAttrs } from "../_shared/control";
++import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
+ import type { CheckedState, SelectionValue } from "../_shared/selection";
+ 
+@@ -14,15 +15,37 @@ export interface CheckboxProps extends PrimitiveProps, FormFieldProps, ControlPr
+     class?: HTMLAttributes["class"];
+ }
+ 
+-const props = defineProps<CheckboxProps>();
++const props = withDefaults(defineProps<CheckboxProps>(), {
++    modelValue: undefined,
++    defaultValue: undefined,
++});
+ const emit = defineEmits<{
+     "update:modelValue": [value: CheckedState];
+ }>();
+ const delegatedProps = computed(() => {
+-    const { class: _class, invalid: _invalid, ...delegated } = props;
++    const {
++        class: _class,
++        invalid: _invalid,
++        modelValue: _modelValue,
++        defaultValue: _defaultValue,
++        disabled: _disabled,
++        ...delegated
++    } = props;
+     return delegated;
+ });
+-const forwarded = useForwardPropsEmits(delegatedProps, emit);
++const forwarded = useForwardProps(delegatedProps);
++
++const rootRef = ref();
++const host = () => partElement(rootRef.value);
++const { value, set, initial } = useFieldValue<CheckedState>(props, (next) => emit("update:modelValue", next));
++const fieldsetDisabled = useFieldsetDisabled(host);
++const { invalid } = useFormParticipation<CheckedState>({
++    host,
++    name: () => props.name,
++    value: () => value.value ?? false,
++    initial: () => initial() ?? false,
++    reset: set,
++});
+ </script>
+ 
+ <template>
+@@ -33,10 +56,14 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
+          lie. `invalid` is stamped by the ONE shared grammar; `state` is Reka's. -->
+     <CheckboxRoot
+         v-slot="{ state }"
+-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
++        ref="rootRef"
++        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
++        :model-value="value"
++        :disabled="props.disabled || fieldsetDisabled"
+         data-slot="checkbox"
+         class="checkbox control-bit tap-squish"
+         :class="props.class"
++        @update:model-value="set($event as CheckedState)"
+     >
+         <span class="control-bit__face" aria-hidden="true">
+             <!-- FORCE-MOUNTED (D4): the indicator used to mount ON state, so the
+diff --git a/src/components/input/Input.vue b/src/components/input/Input.vue
+index 4b6b149..5afd016 100644
+--- a/src/components/input/Input.vue
++++ b/src/components/input/Input.vue
+@@ -1,7 +1,8 @@
+ <script setup lang="ts">
+-import { useAttrs } from "vue";
++import { computed, ref, useAttrs } from "vue";
+ import { cn } from "../_shared/class-names";
+ import { useFieldControlState } from "../_shared/field/control";
++import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
+ import type { InputProps } from "./types";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -26,13 +27,28 @@ const props = withDefaults(defineProps<InputProps>(), {
+ // pieces, one of which (`defaultValue`) had three demo callers and no other.
+ const modelValue = defineModel<string | number>({ default: "" });
+ const attrs = useAttrs();
+-const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs);
++const hostRef = ref<HTMLElement | null>(null);
++const { given, change } = useGivenValue(() => modelValue.value);
++const typed = computed({
++    get: () => modelValue.value,
++    set: (value) => change(value, (next) => (modelValue.value = next)),
++});
++const { invalid } = useFormParticipation({
++    host: () => hostRef.value,
++    name: () => attrs.name as string | undefined,
++    value: () => modelValue.value,
++    initial: given,
++    reset: (value) => (modelValue.value = value),
++});
++const disabled = useFieldsetDisabled(() => hostRef.value);
++const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs, { disabled, invalid });
+ </script>
+ 
+ <template>
+     <input
+         v-bind="forwardedAttrs"
+-        v-model="modelValue"
++        ref="hostRef"
++        v-model="typed"
+         :type="props.type"
+         :disabled="props.disabled"
+         :readonly="props.readonly"
+diff --git a/src/components/labeled-field/LabeledField.vue b/src/components/labeled-field/LabeledField.vue
+index fcc95e4..22fc40d 100644
+--- a/src/components/labeled-field/LabeledField.vue
++++ b/src/components/labeled-field/LabeledField.vue
+@@ -1,5 +1,6 @@
+ <script setup lang="ts">
+-import { computed, useId } from "vue";
++import { computed, ref, useId } from "vue";
++import { useFieldsetDisabled } from "../_shared/field/participation";
+ import { Label } from "../label";
+ import type { LabeledFieldProps, LabeledFieldSlotProps } from "./types";
+ 
+@@ -28,22 +29,27 @@ const describedBy = computed(() => [
+     errorMessageId.value,
+ ].filter(Boolean).join(" ") || undefined);
+ const required = computed(() => props.requirement === "required");
++// A disabled `<fieldset>` dims the label with the control it names.
++const rootRef = ref<HTMLElement | null>(null);
++const fieldsetDisabled = useFieldsetDisabled(() => rootRef.value);
++const off = computed(() => props.disabled || fieldsetDisabled.value);
+ </script>
+ 
+ <template>
+     <div
++        ref="rootRef"
+         class="labeled-field"
+         data-slot="labeled-field"
+         :data-layout="layout"
+         :data-invalid="invalid || undefined"
+-        :data-disabled="disabled || undefined"
++        :data-disabled="off || undefined"
+     >
+         <div class="labeled-field-copy">
+             <Label
+                 :id="labelId"
+                 :for="controlLabelable ? controlId : undefined"
+                 :requirement="requirement"
+-                :disabled="disabled"
++                :disabled="off"
+             >
+                 {{ label }}
+             </Label>
+@@ -58,7 +64,7 @@ const required = computed(() => props.requirement === "required");
+                 :described-by="describedBy"
+                 :error-id="errorMessageId"
+                 :invalid="invalid"
+-                :disabled="disabled"
++                :disabled="off"
+                 :required="required"
+             />
+             <p
+diff --git a/src/components/labeled-field/LabeledSwitch.vue b/src/components/labeled-field/LabeledSwitch.vue
+index fde2496..8334e06 100644
+--- a/src/components/labeled-field/LabeledSwitch.vue
++++ b/src/components/labeled-field/LabeledSwitch.vue
+@@ -13,6 +13,7 @@ defineOptions({ name: "LabeledSwitch" });
+  * `modelValue?: boolean`. */
+ const props = withDefaults(defineProps<LabeledSwitchProps>(), {
+     modelValue: undefined,
++    defaultValue: undefined,
+ });
+ const emit = defineEmits<{ "update:modelValue": [value: boolean] }>();
+ 
+diff --git a/src/components/number-field/NumberField.vue b/src/components/number-field/NumberField.vue
+index 07987b3..d0532fd 100644
+--- a/src/components/number-field/NumberField.vue
++++ b/src/components/number-field/NumberField.vue
+@@ -1,9 +1,10 @@
+ <script setup lang="ts">
+-import { NumberFieldRoot, useForwardPropsEmits } from "reka-ui";
+-import { computed, type HTMLAttributes, provide, useAttrs } from "vue";
++import { NumberFieldRoot, useForwardProps } from "reka-ui";
++import { computed, type HTMLAttributes, provide, ref, useAttrs } from "vue";
+ import { cn } from "../_shared/class-names";
+ import type { ControlSize } from "../_shared/control";
+ import { useFieldControlState } from "../_shared/field/control";
++import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
+ import { numberFieldContextKey } from "./context";
+ 
+@@ -34,10 +35,31 @@ const attrs = useAttrs();
+ defineOptions({ inheritAttrs: false });
+ 
+ const delegatedProps = computed(() => {
+-    const { class: _, invalid: __, size: ___, ...delegated } = props;
++    const {
++        class: _,
++        invalid: __,
++        size: ___,
++        modelValue: ____,
++        defaultValue: _____,
++        disabled: ______,
++        ...delegated
++    } = props;
+     return delegated;
+ });
+-const { ariaInvalid, forwardedAttrs } = useFieldControlState(props, attrs);
++
++const rootRef = ref();
++const host = () => partElement(rootRef.value);
++const { value: held, set, initial } = useFieldValue<number>(props, (next) => emits("update:modelValue", next));
++const fieldsetDisabled = useFieldsetDisabled(host);
++const { invalid } = useFormParticipation<number | null | undefined>({
++    host,
++    name: () => props.name,
++    value: () => held.value,
++    initial,
++    reset: (next) => set(next as number),
++    focus: () => host()?.querySelector<HTMLElement>('[role="spinbutton"]'),
++});
++const { ariaInvalid, forwardedAttrs } = useFieldControlState(props, attrs, { invalid });
+ const required = computed(() => props.required === true);
+ const size = computed(() => props.size);
+ 
+@@ -48,15 +70,19 @@ const size = computed(() => props.size);
+ // stops on. The root keeps only the forwarded attrs a caller aimed at it.
+ provide(numberFieldContextKey, { ariaInvalid, required, size });
+ 
+-const forwarded = useForwardPropsEmits(delegatedProps, emits);
++const forwarded = useForwardProps(delegatedProps);
+ const bindings = computed(() => ({ ...forwarded.value, ...forwardedAttrs.value }));
+ </script>
+ 
+ <template>
+     <NumberFieldRoot
+         data-slot="number-field"
++        ref="rootRef"
+         v-bind="bindings"
++        :model-value="held"
++        :disabled="props.disabled || fieldsetDisabled"
+         :class="cn('number-field', props.class)"
++        @update:model-value="set"
+     >
+         <slot />
+     </NumberFieldRoot>
+diff --git a/src/components/radio-group/RadioGroup.vue b/src/components/radio-group/RadioGroup.vue
+index 52a28e0..0552aea 100644
+--- a/src/components/radio-group/RadioGroup.vue
++++ b/src/components/radio-group/RadioGroup.vue
+@@ -23,10 +23,11 @@ export interface RadioGroupEmits {
+ </script>
+ 
+ <script setup lang="ts">
+-import { computed } from "vue";
++import { computed, ref } from "vue";
+ import { RadioGroupRoot, useForwardProps } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { controlStateAttrs } from "../_shared/control";
++import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ 
+ const props = withDefaults(defineProps<RadioGroupProps>(), {
+     orientation: "vertical",
+@@ -34,11 +35,33 @@ const props = withDefaults(defineProps<RadioGroupProps>(), {
+ const emit = defineEmits<RadioGroupEmits>();
+ 
+ const delegatedProps = computed(() => {
+-    const { class: _class, invalid: _invalid, ...delegated } = props;
++    const {
++        class: _class,
++        invalid: _invalid,
++        modelValue: _modelValue,
++        defaultValue: _defaultValue,
++        disabled: _disabled,
++        ...delegated
++    } = props;
+     return delegated;
+ });
+ const forwarded = useForwardProps(delegatedProps);
+ 
++const rootRef = ref();
++const host = () => partElement(rootRef.value);
++const { value, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));
++const fieldsetDisabled = useFieldsetDisabled(host);
++const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
++    host,
++    name: () => props.name,
++    value: () => value.value,
++    initial,
++    reset: (next) => set(next as SelectionValue),
++    focus: () =>
++        host()?.querySelector<HTMLElement>('[role="radio"][aria-checked="true"]') ??
++        host()?.querySelector<HTMLElement>('[role="radio"]:not(:disabled)'),
++});
++
+ /* THE RUNTIME THROW IS GONE (ADJ-5). It re-policed at RUNTIME a contract the TYPE
+  * surface already closes — `RadioGroupItemProps.value: SelectionValue` is the only
+  * entry point a value can arrive through — and converted inputs Reka itself
+@@ -63,15 +86,18 @@ const forwarded = useForwardProps(delegatedProps);
+  * defect table called it: it is the library's ONE grammar for the
+  * `SelectionValue`-over-`AcceptableValue` seam, live at `select/Select.vue` — and
+  * minting a third answer here is the very defect (D13) this lane exists to close. */
+-function updateModelValue(value: unknown): void {
+-    emit("update:modelValue", value as SelectionValue);
++function updateModelValue(next: unknown): void {
++    set(next as SelectionValue);
+ }
+ </script>
+ 
+ <template>
+     <RadioGroupRoot
+         data-slot="radio-group"
+-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
++        ref="rootRef"
++        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
++        :model-value="value"
++        :disabled="props.disabled || fieldsetDisabled"
+         :class="cn('radio-group', props.class)"
+         @update:model-value="updateModelValue"
+     >
+diff --git a/src/components/select/Select.vue b/src/components/select/Select.vue
+index b602ea7..8b9b210 100644
+--- a/src/components/select/Select.vue
++++ b/src/components/select/Select.vue
+@@ -20,7 +20,9 @@ export interface SelectEmits {
+ </script>
+ 
+ <script setup lang="ts">
++import { computed, watch } from "vue";
+ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
++import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ import { isSelectionValue } from "../_shared/selection";
+ import { provideSelectOpenInput } from "./openInput";
+ 
+@@ -28,14 +30,35 @@ defineOptions({ name: "Select", inheritAttrs: false });
+ 
+ const props = defineProps<SelectProps>();
+ const emit = defineEmits<SelectEmits>();
+-const forwarded = useForwardProps(props);
+-provideSelectOpenInput();
++const delegatedProps = computed(() => {
++    const {
++        modelValue: _modelValue,
++        defaultValue: _defaultValue,
++        disabled: _disabled,
++        ...delegated
++    } = props;
++    return delegated;
++});
++const forwarded = useForwardProps(delegatedProps);
++const field = provideSelectOpenInput();
++
++const host = () => field.trigger.value;
++const { value: chosen, set, initial } = useFieldValue<SelectionValue>(props, (next) => emit("update:modelValue", next));
++const fieldsetDisabled = useFieldsetDisabled(host);
++const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
++    host,
++    name: () => props.name,
++    value: () => chosen.value,
++    initial,
++    reset: (next) => set(next as SelectionValue),
++});
++watch(invalid, (next) => (field.invalid.value = next));
+ 
+ function updateModelValue(value: unknown): void {
+     if (!isSelectionValue(value)) {
+         throw new TypeError("[glass-ui] Select received a non-scalar value.");
+     }
+-    emit("update:modelValue", value);
++    set(value);
+ }
+ </script>
+ 
+@@ -43,6 +66,8 @@ function updateModelValue(value: unknown): void {
+     <RekaSelectRoot
+         data-slot="select"
+         v-bind="forwarded"
++        :model-value="chosen"
++        :disabled="props.disabled || fieldsetDisabled"
+         @update:model-value="updateModelValue"
+         @update:open="emit('update:open', $event)"
+     >
+diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
+index 613c25e..57c54a7 100644
+--- a/src/components/select/SelectTrigger.vue
++++ b/src/components/select/SelectTrigger.vue
+@@ -8,13 +8,14 @@ export interface SelectTriggerProps {
+ </script>
+ 
+ <script setup lang="ts">
+-import { computed, useAttrs } from "vue";
++import { computed, onBeforeUnmount, onMounted, ref, useAttrs } from "vue";
+ import {
+     injectSelectRootContext,
+     SelectIcon as RekaSelectIcon,
+     SelectTrigger as RekaSelectTrigger,
+ } from "reka-ui";
+ import { cn } from "../_shared/class-names";
++import { partElement } from "../_shared/field/participation";
+ import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import { injectSelectOpenInput } from "./openInput";
+@@ -33,8 +34,11 @@ const openInput = injectSelectOpenInput();
+ const selectRoot = injectSelectRootContext(null);
+ const forwardedAttrs = computed(() => {
+     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
+-    return forwarded;
++    return openInput?.invalid.value ? { ...forwarded, "aria-invalid": "true" } : forwarded;
+ });
++const triggerRef = ref();
++onMounted(() => openInput && (openInput.trigger.value = partElement(triggerRef.value)));
++onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
+ </script>
+ 
+ <template>
+@@ -53,6 +57,7 @@ const forwardedAttrs = computed(() => {
+        without it a trigger a host sets lower (a compact `h-8`) painted under the touch
+        target on a phone. -->
+     <RekaSelectTrigger
++        ref="triggerRef"
+         data-slot="select-trigger"
+         data-control-target
+         v-bind="forwardedAttrs"
+diff --git a/src/components/select/openInput.ts b/src/components/select/openInput.ts
+index 6d9f955..10ad6e8 100644
+--- a/src/components/select/openInput.ts
++++ b/src/components/select/openInput.ts
+@@ -1,4 +1,4 @@
+-import { inject, provide, ref, type InjectionKey, type Ref } from "vue";
++import { inject, provide, ref, shallowRef, type InjectionKey, type Ref } from "vue";
+ 
+ /* How the listbox was opened: by a pointer or from the keyboard.
+  *
+@@ -13,6 +13,10 @@ export type SelectOpenInput = "pointer" | "keyboard";
+ export interface SelectOpenInputContext {
+     readonly input: Readonly<Ref<SelectOpenInput>>;
+     mark: (input: SelectOpenInput) => void;
++    /** The trigger's element: the field a person sees, which the root reads its form from. */
++    readonly trigger: Ref<HTMLElement | undefined>;
++    /** Whether the form's own check failed (`_shared/field/participation.ts`). */
++    readonly invalid: Ref<boolean>;
+ }
+ 
+ const KEY: InjectionKey<SelectOpenInputContext> = Symbol("select-open-input");
+@@ -24,6 +28,8 @@ export function provideSelectOpenInput(): SelectOpenInputContext {
+         mark: (next) => {
+             input.value = next;
+         },
++        trigger: shallowRef(),
++        invalid: ref(false),
+     };
+     provide(KEY, context);
+     return context;
+diff --git a/src/components/slider/Slider.vue b/src/components/slider/Slider.vue
+index 3242aa3..b481146 100644
+--- a/src/components/slider/Slider.vue
++++ b/src/components/slider/Slider.vue
+@@ -45,6 +45,7 @@ import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+ import { frameStep } from "../../composables/motion/spring/exitClock";
+ import { useOptionalDockContext } from "../dock/composables/dockContext";
+ import { useDockHold } from "../dock/composables/useDockHold";
++import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
+ import { resolveValueMarks } from "../_shared/field/valueDomain";
+ import { deepActive } from "../_shared/focus";
+ import { useHoldToken } from "../_shared/overlay";
+@@ -117,6 +118,12 @@ const grabbed = ref(false);
+ const own = ref<number[]>([
+     ...(props.modelValue ?? props.defaultValue ?? [props.min ?? 0]),
+ ]);
++// What a reset gives back: the value the site last wrote, never an echo of the hand's.
++const { given, change } = useGivenValue<number[] | undefined>(
++    () => (props.modelValue ? [...props.modelValue] : undefined),
++    (a, b) => a?.join() === b?.join(),
++);
++const first = [...own.value];
+ watch(
+     () => props.modelValue,
+     (next) => {
+@@ -128,9 +135,9 @@ watch(
+     { deep: true },
+ );
+ 
+-const stream = useFrameCoalesce<number[]>((value) =>
+-    emits("update:modelValue", value),
+-);
++const send = (value: number[]): void =>
++    change(value, () => emits("update:modelValue", value));
++const stream = useFrameCoalesce<number[]>(send);
+ 
+ /** Outside a grab, return `own` to the model the consumer holds once the render that
+     carries it has run (the value just delivered, a declined step, or a clock's write). */
+@@ -147,10 +154,28 @@ function onRekaUpdate(next: number[] | undefined): void {
+         stream.push(next);
+         return;
+     }
+-    emits("update:modelValue", next);
++    send(next);
+     followModel();
+ }
+ 
++/* The form's own word: its reset, and a disabled `<fieldset>` round the slider, which the
++   platform does not apply to a part built from spans. */
++const fieldsetDisabled = useFieldsetDisabled(getRootEl);
++const isDisabled = computed(() => props.disabled || fieldsetDisabled.value);
++useFormParticipation<number[]>({
++    host: getRootEl,
++    name: () => props.name,
++    value: () => own.value,
++    initial: () => [...(props.defaultValue ?? given() ?? first)],
++    reset: (value) => {
++        // It glides, as any value set from outside the hand does.
++        if (value.join() !== own.value.join()) paceWrite();
++        own.value = value;
++        emits("update:modelValue", value);
++        followModel();
++    },
++});
++
+ function onRekaCommit(value: number[]): void {
+     stream.flush();
+     emits("valueCommit", value);
+@@ -162,7 +187,7 @@ function onRekaCommit(value: number[]): void {
+ let grabbedBy: number | null = null;
+ 
+ function onGrab(event: PointerEvent): void {
+-    if (props.disabled || event.button !== 0 || grabbed.value) return;
++    if (isDisabled.value || event.button !== 0 || grabbed.value) return;
+     // The hand's value lands under the finger, whatever a write from outside left gliding.
+     pace.value = null;
+     grabbed.value = true;
+@@ -291,10 +316,10 @@ function onPress(event: PointerEvent): void {
+     stopped.delete(event.pointerId);
+     leftToPage = false;
+     const finger = event.pointerType === "touch" || event.pointerType === "pen";
+-    if (replaying || !finger || props.disabled || !event.isTrusted) {
++    if (replaying || !finger || isDisabled.value || !event.isTrusted) {
+         // A press that reached the root under a floating thumb is that thumb's, so the
+         // thumb is grabbed where it is.
+-        const thumb = replaying || props.disabled ? null : nearestThumb(event);
++        const thumb = replaying || isDisabled.value ? null : nearestThumb(event);
+         if (thumb && !(event.target as Element).closest(".slider-thumb")) {
+             event.stopImmediatePropagation();
+             event.preventDefault();
+@@ -636,7 +661,7 @@ onBeforeUnmount(() => {
+ 
+ // A disabled slider takes no hold: a press on it changes nothing it shows or reports.
+ const { isHeld } = useDockHold(getRootEl, {
+-    enabled: () => !props.disabled && intent === null && !leftToPage,
++    enabled: () => !isDisabled.value && intent === null && !leftToPage,
+ });
+ 
+ /* THE EXPANDED VIEW (styles.css). While the slider is in use, its body (the track and the
+@@ -694,7 +719,7 @@ let fingerId: number | null = null;
+ const inUse = computed(
+     () =>
+         expandOn.value &&
+-        !props.disabled &&
++        !isDisabled.value &&
+         (isHeld.value || fingerDown.value || focusKey.value || hovered.value),
+ );
+ const bodyRef = useTemplateRef<HTMLElement>("bodyRef");
+@@ -1395,7 +1420,7 @@ function onFocusIn(event: FocusEvent): void {
+ 
+ function onKeyDownCapture(event: KeyboardEvent): void {
+     if (STEP_KEYS.has(event.key)) {
+-        if (!props.disabled) markTravel();
++        if (!isDisabled.value) markTravel();
+         focusKey.value = true;
+     }
+     const thumb = pressFocused;
+@@ -1510,7 +1535,7 @@ watch(
+ 
+ function onTravelPress(event: PointerEvent): void {
+     travelPressed = true;
+-    if (event.button > 0 || props.disabled) return;
++    if (event.button > 0 || isDisabled.value) return;
+     if ((event.target as Element | null)?.closest?.(".slider-thumb")) return;
+     markTravel();
+ }
+@@ -1738,6 +1763,7 @@ try {
+         :data-touch="touched || undefined"
+         :style="hostStyle"
+         v-bind="forwarded"
++        :disabled="isDisabled"
+         :model-value="own"
+         @update:model-value="onRekaUpdate"
+         @value-commit="onRekaCommit"
+diff --git a/src/components/switch/Switch.vue b/src/components/switch/Switch.vue
+index aecb2fa..1af5472 100644
+--- a/src/components/switch/Switch.vue
++++ b/src/components/switch/Switch.vue
+@@ -1,8 +1,9 @@
+ <script setup lang="ts">
+-import { computed, type HTMLAttributes } from "vue";
+-import { SwitchRoot, SwitchThumb, useForwardPropsEmits } from "reka-ui";
++import { computed, ref, type HTMLAttributes } from "vue";
++import { SwitchRoot, SwitchThumb, useForwardProps } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { type ControlProps, controlStateAttrs } from "../_shared/control";
++import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+ import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
+ import type { SelectionValue } from "../_shared/selection";
+ 
+@@ -14,7 +15,10 @@ export interface SwitchProps extends PrimitiveProps, FormFieldProps, ControlProp
+     class?: HTMLAttributes["class"];
+ }
+ 
+-const props = defineProps<SwitchProps>();
++const props = withDefaults(defineProps<SwitchProps>(), {
++    modelValue: undefined,
++    defaultValue: undefined,
++});
+ const emit = defineEmits<{
+     "update:modelValue": [value: boolean];
+ }>();
+@@ -27,10 +31,30 @@ const emit = defineEmits<{
+  * way. `String(2)` and `2` submit identically; the public surface simply stops
+  * pretending only one of them is allowed. */
+ const delegatedProps = computed(() => {
+-    const { class: _class, invalid: _invalid, value, ...delegated } = props;
++    const {
++        class: _class,
++        invalid: _invalid,
++        modelValue: _modelValue,
++        defaultValue: _defaultValue,
++        disabled: _disabled,
++        value,
++        ...delegated
++    } = props;
+     return { ...delegated, value: value === undefined ? undefined : String(value) };
+ });
+-const forwarded = useForwardPropsEmits(delegatedProps, emit);
++const forwarded = useForwardProps(delegatedProps);
++
++const rootRef = ref();
++const host = () => partElement(rootRef.value);
++const { value: checked, set, initial } = useFieldValue<boolean>(props, (next) => emit("update:modelValue", next));
++const fieldsetDisabled = useFieldsetDisabled(host);
++const { invalid } = useFormParticipation<boolean>({
++    host,
++    name: () => props.name,
++    value: () => checked.value ?? false,
++    initial: () => initial() ?? false,
++    reset: set,
++});
+ </script>
+ 
+ <template>
+@@ -42,8 +66,12 @@ const forwarded = useForwardPropsEmits(delegatedProps, emit);
+          was; the refuted "fix" to 48 × 24 / pad 2 is what would have broken it. -->
+     <SwitchRoot
+         data-slot="switch"
+-        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid) }"
++        ref="rootRef"
++        v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"
++        :model-value="checked"
++        :disabled="props.disabled || fieldsetDisabled"
+         :class="cn('switch control-bit tap-squish', props.class)"
++        @update:model-value="set($event as boolean)"
+     >
+         <span class="control-bit__face" aria-hidden="true">
+             <!-- The thumb IS the switch's mark and keeps its own translate channel;
+diff --git a/src/components/textarea/Textarea.vue b/src/components/textarea/Textarea.vue
+index 1b14fe2..f33c468 100644
+--- a/src/components/textarea/Textarea.vue
++++ b/src/components/textarea/Textarea.vue
+@@ -1,7 +1,8 @@
+ <script setup lang="ts">
+-import { computed, useAttrs } from "vue";
++import { computed, ref, useAttrs } from "vue";
+ import { cn } from "../_shared/class-names";
+ import { useFieldControlState } from "../_shared/field/control";
++import { useFieldsetDisabled, useFormParticipation, useGivenValue } from "../_shared/field/participation";
+ import type { TextareaProps } from "./types";
+ 
+ defineOptions({ inheritAttrs: false });
+@@ -21,7 +22,21 @@ const props = withDefaults(defineProps<TextareaProps>(), {
+ // pieces, one of which (`defaultValue`) had three demo callers and no other.
+ const modelValue = defineModel<string | number>({ default: "" });
+ const attrs = useAttrs();
+-const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs);
++const hostRef = ref<HTMLElement | null>(null);
++const { given, change } = useGivenValue(() => modelValue.value);
++const typed = computed({
++    get: () => modelValue.value,
++    set: (value) => change(value, (next) => (modelValue.value = next)),
++});
++const { invalid } = useFormParticipation({
++    host: () => hostRef.value,
++    name: () => attrs.name as string | undefined,
++    value: () => modelValue.value,
++    initial: given,
++    reset: (value) => (modelValue.value = value),
++});
++const disabled = useFieldsetDisabled(() => hostRef.value);
++const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs, { disabled, invalid });
+ 
+ // `rows` IS the growth floor — and the attribute alone cannot deliver it. Under
+ // `field-sizing: content` (the register's unconditional default) the engine sizes
+@@ -43,7 +58,8 @@ const rowsStyle = computed(() => {
+ <template>
+     <textarea
+         v-bind="forwardedAttrs"
+-        v-model="modelValue"
++        ref="hostRef"
++        v-model="typed"
+         :disabled="props.disabled"
+         :readonly="props.readonly"
+         data-slot="textarea"
+diff --git a/tests/components/field/marked.test.ts b/tests/components/field/marked.test.ts
+new file mode 100644
+index 0000000..9eb0c63
+--- /dev/null
++++ b/tests/components/field/marked.test.ts
+@@ -0,0 +1,60 @@
++// A field a blocked submit marked is read again when its rules change and when the form goes.
++import { flushPromises, mount } from "@vue/test-utils";
++import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, reactive } from "vue";
++import { Input } from "@glass/components/input";
++
++// happy-dom has no `:user-invalid`: here it is the platform's rule, once a check has failed.
++const asked = new WeakSet<Element>();
++beforeEach(() => {
++    const matches = Element.prototype.matches;
++    vi.spyOn(Element.prototype, "matches").mockImplementation(function (this: Element, s: string) {
++        const el = this as HTMLInputElement;
++        return s === ":user-invalid" ? asked.has(el) && el.willValidate && !el.validity.valid : matches.call(this, s);
++    });
++});
++afterEach(() => {
++    vi.restoreAllMocks();
++    document.body.innerHTML = "";
++});
++
++async function blocked(rules: Record<string, unknown>) {
++    const state = reactive({ rules });
++    const wrapper = mount(
++        defineComponent(() => () => h("form", {}, h(Input, { name: "field", "aria-label": "Field", ...state.rules }))),
++        { attachTo: document.body },
++    );
++    await flushPromises();
++    const input = wrapper.find("input").element as HTMLInputElement;
++    if (rules.title) input.setCustomValidity("Taken");
++    asked.add(input);
++    input.dispatchEvent(new Event("invalid"));
++    await flushPromises();
++    const marked = () => input.getAttribute("aria-invalid") === "true";
++    expect(marked()).toBe(true);
++    return { state, wrapper, input, marked };
++}
++
++describe("a marked field", () => {
++    it("is cleared as `required` goes, and marked again as it comes back", async () => {
++        const { state, marked } = await blocked({ required: true });
++        state.rules = {};
++        await vi.waitFor(() => expect(marked()).toBe(false));
++        state.rules = { required: true };
++        await vi.waitFor(() => expect(marked()).toBe(true));
++    });
++
++    it("is cleared as the site takes its own message back", async () => {
++        const { input, marked } = await blocked({ title: "own rule" });
++        input.setCustomValidity("");
++        await flushPromises();
++        expect(marked()).toBe(false);
++    });
++
++    it("leaves the element's own `setCustomValidity` as it found it", async () => {
++        const { input, wrapper } = await blocked({ required: true });
++        expect(Object.hasOwn(input, "setCustomValidity")).toBe(true);
++        wrapper.unmount();
++        expect(Object.hasOwn(input, "setCustomValidity")).toBe(false);
++    });
++});
+diff --git a/tests/components/field/participation.test.ts b/tests/components/field/participation.test.ts
+new file mode 100644
+index 0000000..4623646
+--- /dev/null
++++ b/tests/components/field/participation.test.ts
+@@ -0,0 +1,149 @@
++// A form's reset and a disabled `<fieldset>` reach every glass field: its value, the site's
++// model, what the form sends and what a person can press.
++import { flushPromises, mount } from "@vue/test-utils";
++import { afterAll, afterEach, beforeAll, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, reactive, type Component, type VNode } from "vue";
++import { Checkbox } from "@glass/components/checkbox";
++import { Input } from "@glass/components/input";
++import { NumberField, NumberFieldInput } from "@glass/components/number-field";
++import { RadioGroup, RadioGroupItem } from "@glass/components/radio-group";
++import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
++import { Slider } from "@glass/components/slider";
++import { Switch } from "@glass/components/switch";
++import { Textarea } from "@glass/components/textarea";
++
++// happy-dom keeps a MutationObserver's callback in a WeakRef, so a collection between two
++// lines ends the observer; a browser keeps it for as long as it observes.
++class Held<T extends object> {
++    constructor(private readonly held: T) {}
++    deref(): T {
++        return this.held;
++    }
++}
++beforeAll(() => void vi.stubGlobal("WeakRef", Held));
++afterAll(() => void vi.unstubAllGlobals());
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++const later = async () => {
++    await flushPromises();
++    await new Promise((ok) => setTimeout(ok, 20));
++    await flushPromises();
++};
++
++interface Case {
++    part: Component;
++    first: unknown;
++    next: unknown;
++    children?: () => VNode[];
++    control: string;
++}
++const CASES: Record<string, Case> = {
++    Checkbox: { part: Checkbox, first: false, next: true, control: "[role=checkbox]" },
++    Switch: { part: Switch, first: true, next: false, control: "[role=switch]" },
++    RadioGroup: {
++        part: RadioGroup, first: "a", next: "b", control: "[role=radio]",
++        children: () => ["a", "b"].map((value) => h(RadioGroupItem, { value, "aria-label": value })),
++    },
++    NumberField: { part: NumberField, first: 3, next: 9, control: "[role=spinbutton]", children: () => [h(NumberFieldInput)] },
++    Select: { part: Select, first: "a", next: "b", control: "[role=combobox]", children: () => [h(SelectTrigger, { "aria-label": "S" }, () => h(SelectValue))] },
++    Slider: { part: Slider, first: [40], next: [70], control: "[role=slider]" },
++    Input: { part: Input, first: "one", next: "two", control: "input" },
++    Textarea: { part: Textarea, first: "one", next: "two", control: "textarea" },
++};
++
++function form(c: Case, off = false) {
++    const state = reactive({ value: c.first, off, emitted: 0 });
++    const Host = defineComponent(() => () =>
++        h("form", {}, h("fieldset", { disabled: state.off }, h("div", {}, h(c.part, {
++            name: "field",
++            "aria-label": "Field",
++            modelValue: state.value,
++            "onUpdate:modelValue": (v: unknown) => { state.value = v; state.emitted += 1; },
++        }, c.children ? { default: c.children } : undefined)))));
++    const wrapper = mount(Host, { attachTo: document.body });
++    const el = wrapper.element as HTMLFormElement;
++    // happy-dom's `closest` and a control's `form` hand back two objects for one form, so the
++    // reset is sent as each; a field answers the one that is its own.
++    const reset = () => {
++        for (const target of [el, el.querySelector("fieldset")!.closest("form")]) {
++            const event = new Event("reset", { bubbles: true, cancelable: true });
++            Object.defineProperty(event, "target", { value: target });
++            el.dispatchEvent(event);
++        }
++    };
++    return { state, wrapper, el, reset };
++}
++
++describe("a form's reset reaches every glass field", () => {
++    for (const [name, c] of Object.entries(CASES)) {
++        it(`${name}: a person's change goes back to the value the site gave`, async () => {
++            const { state, wrapper, reset } = form(c);
++            await later();
++            // The part's own change, as a person makes it.
++            const part = wrapper.findComponent(c.part);
++            if (name === "Input" || name === "Textarea") await part.find(c.control).setValue(c.next);
++            else part.findComponent({ name: `${name}Root` }).vm.$emit("update:modelValue", c.next);
++            await later();
++            expect(state.value).toEqual(c.next);
++            reset();
++            await later();
++            expect(state.value).toEqual(c.first);
++        });
++
++        it(`${name}: a value the site loads later is the one a reset returns to`, async () => {
++            const { state, reset } = form(c);
++            await later();
++            state.value = c.next;
++            await later();
++            reset();
++            await later();
++            expect(state.value).toEqual(c.next);
++        });
++
++        it(`${name}: a value the site gives after the person's own, and equal to it, is the site's`, async () => {
++            const { state, wrapper, reset } = form(c);
++            await later();
++            const part = wrapper.findComponent(c.part);
++            if (name === "Input" || name === "Textarea") await part.find(c.control).setValue(c.next);
++            else part.findComponent({ name: `${name}Root` }).vm.$emit("update:modelValue", c.next);
++            await later();
++            for (const value of [c.first, c.next]) {
++                state.value = value;
++                await later();
++            }
++            reset();
++            await later();
++            expect(state.value).toEqual(c.next);
++        });
++
++        it(`${name}: a cancelled reset changes nothing`, async () => {
++            const { state, el, reset } = form(c);
++            await later();
++            el.addEventListener("reset", (e) => e.preventDefault());
++            const before = state.emitted;
++            reset();
++            await later();
++            expect(state.emitted).toBe(before);
++        });
++    }
++});
++
++describe("a disabled fieldset reaches every glass field", () => {
++    for (const [name, c] of Object.entries(CASES)) {
++        it(`${name}: says disabled while it is, and works again after`, async () => {
++            const { state, el } = form(c, true);
++            await later();
++            const said = () => {
++                for (let at = el.querySelector(c.control); at && at.tagName !== "FIELDSET"; at = at.parentElement) {
++                    if (at.hasAttribute("data-disabled") || at.getAttribute("data-state") === "disabled") return true;
++                }
++                return false;
++            };
++            await vi.waitFor(() => expect(said()).toBe(true));
++            state.off = false;
++            await vi.waitFor(() => expect(said()).toBe(false));
++        });
++    }
++});
+diff --git a/tests/components/select.contract.test.ts b/tests/components/select.contract.test.ts
+index fbf821a..7b8a02a 100644
+--- a/tests/components/select.contract.test.ts
++++ b/tests/components/select.contract.test.ts
+@@ -44,8 +44,9 @@ describe("Select product contract", () => {
+         const uncontrolled = shallowMount(Select, {
+             props: { defaultValue: "alpha", defaultOpen: true },
+         }).findComponent({ name: "SelectRoot" });
++        // The value a site leaves to the Select is kept by the Select, for a form's reset.
+         expect(uncontrolled.props()).toMatchObject({
+-            defaultValue: "alpha",
++            modelValue: "alpha",
+             defaultOpen: true,
+         });
+     });

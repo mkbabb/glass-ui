@@ -1,0 +1,248 @@
+{
+ "at": "Wed Dec 23 2026 18:05:52 GMT-0500 (Eastern Standard Time)",
+ "build": "base",
+ "eng": "webkit",
+ "theme": "light",
+ "width": 1440,
+ "version": "26.5",
+ "rows": [
+  {
+   "id": "reset: the site's model, FormData and paint return to the value at mount",
+   "pass": false,
+   "d": {
+    "filled": {
+     "fruit": "plum",
+     "agree": true,
+     "on": true,
+     "plan": "team",
+     "vol": [
+      42
+     ],
+     "qty": 9,
+     "name": "hello",
+     "note": "changed",
+     "news": false,
+     "lvl": 6,
+     "city": "Durham"
+    },
+    "bad": [
+     "model.fruit=\"plum\"",
+     "model.agree=true",
+     "model.on=true",
+     "model.plan=\"team\"",
+     "model.vol=[42]",
+     "model.qty=9",
+     "model.name=\"hello\"",
+     "model.note=\"changed\"",
+     "model.news=false",
+     "model.lvl=6",
+     "model.city=\"Durham\"",
+     "paint.fruit=\"Plum\"",
+     "paint.agree=\"checked\"",
+     "paint.on=\"checked\"",
+     "paint.plan=\"team\"",
+     "paint.vol=\"42\"",
+     "paint.qty=\"9\"",
+     "paint.note=\"\"",
+     "paint.news=\"unchecked\"",
+     "paint.lvl=\"6\"",
+     "paint.city=\"\"",
+     "fd.plan=\"team\"",
+     "fd.qty=\"9\"",
+     "fd.note=\"\"",
+     "fd.city=\"\"",
+     "fd.vol=42",
+     "fd.lvl=6",
+     "fd.agree=yes",
+     "fd.on=on",
+     "fd.news missing"
+    ],
+    "errs": [
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
+  {
+   "id": "reset: controls that hold their own value",
+   "pass": false,
+   "d": {
+    "bad": [
+     "paint.fruit=\"Plum\"",
+     "paint.agree=\"checked\"",
+     "paint.on=\"checked\"",
+     "paint.plan=\"team\"",
+     "paint.vol=\"42\"",
+     "paint.qty=\"9\"",
+     "paint.note=\"\"",
+     "paint.news=\"unchecked\"",
+     "paint.lvl=\"6\"",
+     "paint.city=\"\"",
+     "fd.plan=\"team\"",
+     "fd.qty=\"9\"",
+     "fd.note=\"\"",
+     "fd.city=\"\"",
+     "fd.vol=42",
+     "fd.lvl=6",
+     "fd.agree=yes",
+     "fd.on=on",
+     "fd.news missing"
+    ],
+    "errs": [
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
+  {
+   "id": "reset with nothing changed leaves every control as it was",
+   "pass": false,
+   "d": {
+    "bad": [
+     "paint.note=\"\"",
+     "paint.city=\"\"",
+     "fd.note=\"\"",
+     "fd.city=\"\""
+    ]
+   }
+  },
+  {
+   "id": "reset: what the site writes in its own reset handler stands",
+   "pass": false,
+   "d": {
+    "model": {
+     "fruit": "plum",
+     "agree": true,
+     "on": true,
+     "plan": "team",
+     "vol": [
+      42
+     ],
+     "qty": 9,
+     "name": "seeded",
+     "note": "changed",
+     "news": false,
+     "lvl": 6,
+     "city": "Durham"
+    },
+    "fd": {
+     "fruit": "apple",
+     "agree": "yes",
+     "on": "on",
+     "plan": "team",
+     "size": "",
+     "vol[0]": "42",
+     "qty": "9",
+     "name": "",
+     "note": "",
+     "lvl[0]": "6",
+     "city": ""
+    },
+    "errs": [
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
+  {
+   "id": "reset: a record that loads after mount is what a reset returns to",
+   "pass": false,
+   "d": {
+    "error": "Error: page.evaluate: ReferenceError: Can't find variable: __load"
+   }
+  },
+  {
+   "id": "a cancelled reset changes nothing",
+   "pass": true,
+   "d": {
+    "errs": [
+     "ResizeObserver loop completed with undelivered notifications."
+    ]
+   }
+  },
+  {
+   "id": "a disabled fieldset, at mount: no stop, no change, disabled paint; released, all work",
+   "pass": false,
+   "d": {
+    "stops": [
+     "rg",
+     "rq",
+     "slider"
+    ],
+    "undisabled": [
+     "strig",
+     "cb",
+     "sw",
+     "rg",
+     "sl",
+     "nfin",
+     "in",
+     "ta",
+     "city",
+     "lvl"
+    ],
+    "vol": [
+     91
+    ],
+    "stuck": [],
+    "after": [
+     92
+    ]
+   }
+  },
+  {
+   "id": "a disabled fieldset, after mount: no stop, no change, disabled paint; released, all work",
+   "pass": false,
+   "d": {
+    "stops": [
+     "rg",
+     "rq",
+     "slider"
+    ],
+    "undisabled": [
+     "strig",
+     "cb",
+     "sw",
+     "rg",
+     "sl",
+     "nfin",
+     "in",
+     "ta",
+     "city",
+     "lvl"
+    ],
+    "vol": [
+     91
+    ],
+    "stuck": [],
+    "after": [
+     92
+    ]
+   }
+  },
+  {
+   "id": "a blocked submit: every failing control says so and the first takes focus",
+   "pass": false,
+   "d": {
+    "invalid": {
+     "cb": null,
+     "sw": null,
+     "rq": null,
+     "in": null
+    },
+    "quiet": {
+     "rg": null,
+     "sl": null,
+     "ta": null
+    },
+    "focus": "INPUT",
+    "hidden": true,
+    "submits": 0,
+    "after": [
+     null,
+     null,
+     null,
+     null
+    ],
+    "sent": 0
+   }
+  }
+ ]
+}

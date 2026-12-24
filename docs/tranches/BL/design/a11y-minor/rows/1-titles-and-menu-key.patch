@@ -1,0 +1,178 @@
+diff --git a/demo/router.ts b/demo/router.ts
+index 595c209..33a4914 100644
+--- a/demo/router.ts
++++ b/demo/router.ts
+@@ -64,6 +64,7 @@ function buildRoutes(): RouteRecordRaw[] {
+                     categoryId: category.id,
+                     storyId: story.id,
+                     title: story.title,
++                    section: category.title,
+                     ownsCanvas: Boolean(story.canvas),
+                     codeFace: Boolean(story.codeFace),
+                 },
+@@ -77,6 +78,7 @@ function buildRoutes(): RouteRecordRaw[] {
+         path: "/:pathMatch(.*)*",
+         name: "not-found",
+         component: () => import("./shell/NotFound.vue"),
++        meta: { title: "Page not found" },
+     });
+ 
+     return routes;
+@@ -90,6 +92,14 @@ export const router = createRouter({
+     // owner is the AppShell watch.
+ });
+ 
++// The tab, the history list and a screen reader's page title name the page.
++const SITE = "Glass UI";
++router.afterEach((to, _from, failure) => {
++    if (failure) return;
++    // A story's title holds its section too: two sections have a page called Navigation.
++    document.title = [to.meta.title, to.meta.section, SITE].filter((part, i) => part && (i === 2 || part !== SITE)).join(" · ");
++});
++
+ // A page whose first screen sets the code face starts the face's load as the navigation
+ // starts, beside its chunks (on a first visit, as the app starts), so the face is in
+ // hand by the page's first text layout. Nothing waits for it: the face is `optional`,
+diff --git a/index.html b/index.html
+index 715cfe1..33ddb4f 100644
+--- a/index.html
++++ b/index.html
+@@ -23,7 +23,7 @@
+         <link rel="icon" href="/icons/favicon.svg" type="image/svg+xml" />
+         <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+         <link rel="manifest" href="/icons/manifest.webmanifest" />
+-        <title>glass-ui Feature Demo</title>
++        <title>Glass UI</title>
+ 
+         <!-- Brand faces (Plus Jakarta Sans + Fira Code) are the PUBLISHED
+              corpus — self-hosted woff2 from `src/fonts/` (the same binaries the
+diff --git a/src/components/menu/DropdownMenuTrigger.vue b/src/components/menu/DropdownMenuTrigger.vue
+index 0dffe18..d14a400 100644
+--- a/src/components/menu/DropdownMenuTrigger.vue
++++ b/src/components/menu/DropdownMenuTrigger.vue
+@@ -4,6 +4,7 @@ import { injectDropdownMenuRootContext } from "reka-ui";
+ import type { PrimitiveProps } from "../_shared/primitive";
+ import { fixedHostAttrs } from "../_shared/primitive";
+ import { cn } from "../_shared/class-names";
++import { isMac } from "../../composables/keyboard/useKeyboardShortcuts";
+ import { useMenuFamily } from "./context";
+ 
+ export type DropdownMenuTriggerAction = "click" | "pointerdown";
+@@ -53,6 +54,28 @@ function onPointerDown(event: PointerEvent): void {
+     if (root.open.value) event.preventDefault();
+ }
+ 
++/* A CONTEXT MENU OPENS FROM THE KEYBOARD. Shift+F10 is the key for it, and macOS sends no
++   `contextmenu` for it (nor for a PC keyboard's menu key), so the trigger sends the same
++   event the pointer does, at the foot of the element that has focus: the menu opens there,
++   and a handler the site has on `contextmenu` hears it too. */
++function onKeydown(event: KeyboardEvent): void {
++    if (family.trigger !== "context" || props.disabled || event.defaultPrevented) return;
++    const asks = (event.key === "F10" && event.shiftKey) || (isMac && event.key === "ContextMenu");
++    if (!asks || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
++    event.preventDefault();
++    const from = event.target as HTMLElement;
++    const box = from.getBoundingClientRect();
++    from.dispatchEvent(
++        new MouseEvent("contextmenu", {
++            bubbles: true,
++            cancelable: true,
++            composed: true,
++            clientX: box.left,
++            clientY: box.bottom,
++        }),
++    );
++}
++
+ function onClickCapture(event: MouseEvent): void {
+     if (!suppressTrailingClick) return;
+     suppressTrailingClick = false;
+@@ -71,6 +94,7 @@ function onClickCapture(event: MouseEvent): void {
+         :disabled="disabled"
+         :class="cn('menu__trigger', props.class)"
+         data-slot="menu-trigger"
++        @keydown="onKeydown"
+         @pointerdown.capture="onPointerDown"
+         @pointercancel.capture="suppressTrailingClick = false"
+         @click.capture="onClickCapture"
+diff --git a/tests-visual/served-app-sentinel.ts b/tests-visual/served-app-sentinel.ts
+index 6a7eaec..0cb1022 100644
+--- a/tests-visual/served-app-sentinel.ts
++++ b/tests-visual/served-app-sentinel.ts
+@@ -19,8 +19,8 @@
+ import { expect } from "@playwright/test";
+ import type { Page } from "@playwright/test";
+ 
+-/** The demo document title (demo/index.html) — the corroborating signal. */
+-export const DEMO_TITLE = "glass-ui Feature Demo";
++/** The site name every demo page title ends with (demo/router.ts) — the corroborating signal. */
++export const DEMO_TITLE = "Glass UI";
+ 
+ /**
+  * Assert the served page IS the glass-ui demo aurora surface. Throws a distinct,
+@@ -51,5 +51,5 @@ export async function assertServedDemoAurora(page: Page): Promise<void> {
+         title,
+         `served-app sentinel: the [data-aurora-atoms-surface] marker is present but the document ` +
+             `title is "${title}" (expected "${DEMO_TITLE}") — an unexpected served page`,
+-    ).toBe(DEMO_TITLE);
++    ).toContain(DEMO_TITLE);
+ }
+diff --git a/tests/components/menu/context-key.test.ts b/tests/components/menu/context-key.test.ts
+new file mode 100644
+index 0000000..7ba9e64
+--- /dev/null
++++ b/tests/components/menu/context-key.test.ts
+@@ -0,0 +1,53 @@
++// Shift+F10 is the keyboard's right press: it opens the context menu of the part that has
++// focus, through the same `contextmenu` event.
++import { mount } from "@vue/test-utils";
++import { afterEach, describe, expect, it, vi } from "vitest";
++import { defineComponent, h, nextTick } from "vue";
++import { ContextMenu, DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuTrigger } from "@glass/components/menu";
++
++afterEach(() => {
++    document.body.innerHTML = "";
++});
++
++function region(root: typeof ContextMenu | typeof DropdownMenu, props: Record<string, unknown> = {}) {
++    const heard = vi.fn();
++    const Host = defineComponent(() => () =>
++        h("div", { onContextmenu: heard }, h(root as never, {}, () => [
++            h(DropdownMenuTrigger, { asChild: true, ...props }, () => h("div", { tabindex: 0 }, [h("button", { id: "in" }, "Row")])),
++            h(DropdownMenuContent, { "aria-label": "Actions" }, () => h(DropdownMenuItem, {}, () => "Copy")),
++        ])));
++    mount(Host, { attachTo: document.body });
++    const press = (init: KeyboardEventInit) => {
++        const event = new KeyboardEvent("keydown", { bubbles: true, cancelable: true, ...init });
++        document.querySelector("#in")!.dispatchEvent(event);
++        return event;
++    };
++    return { heard, press };
++}
++
++describe("a context menu opens from the keyboard", () => {
++    it("Shift+F10 sends one `contextmenu` from the focused element", async () => {
++        const { heard, press } = region(ContextMenu);
++        expect(press({ key: "F10", shiftKey: true }).defaultPrevented).toBe(true);
++        await nextTick();
++        await nextTick();
++        expect(heard).toHaveBeenCalledTimes(1);
++        expect((heard.mock.calls[0]![0] as Event).target).toBe(document.querySelector("#in"));
++    });
++
++    it("answers no other key, no held key, no disabled region and no click menu", () => {
++        const { heard, press } = region(ContextMenu);
++        press({ key: "F10" });
++        press({ key: "F10", shiftKey: true, ctrlKey: true });
++        press({ key: "F10", shiftKey: true, repeat: true });
++        expect(heard).not.toHaveBeenCalled();
++        document.body.innerHTML = "";
++        const off = region(ContextMenu, { disabled: true });
++        off.press({ key: "F10", shiftKey: true });
++        expect(off.heard).not.toHaveBeenCalled();
++        document.body.innerHTML = "";
++        const click = region(DropdownMenu);
++        click.press({ key: "F10", shiftKey: true });
++        expect(click.heard).not.toHaveBeenCalled();
++    });
++});
