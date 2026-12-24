@@ -1684,12 +1684,13 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     function haltScroll(): void {
         const r = runEl();
         if (!r || scrollRest === null) return;
-        // The offset the engine shows, which drops the loop's fraction: a halt moves nothing.
-        scrollRest = readScroll(r);
+        // The offset the engine shows, which drops the loop's fraction: a halt moves nothing. The
+        // loop then has no offset to write, so the hand or the wheel that stopped it moves the run.
+        writeScroll(r, readScroll(r));
+        scrollRest = null;
         scrollQ.d = scrollQ.v = 0;
         eases.delete(scrollQ);
         scrollLand = null;
-        writeScroll(r, scrollRest);
     }
     function seatScroll(to: number): void {
         const r = runEl();

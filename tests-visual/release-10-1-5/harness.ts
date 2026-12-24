@@ -242,7 +242,7 @@ const scenes: Record<string, Component> = {
                                 {
                                     active: active.value,
                                     "onUpdate:active": (v: string) => (active.value = v),
-                                    showSwitcher: false,
+                                    showSwitcher: params.has("switcher"),
                                 },
                                 () => [
                                     h(DockLayer, { id: "actions", label: "Actions" }, () => [

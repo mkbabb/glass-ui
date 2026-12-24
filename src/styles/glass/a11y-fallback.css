@@ -63,18 +63,19 @@
    one element that carries it as a card. */
 :root[data-glass="opaque"] {
     --glass-level: 0;
+    /* The dock's own level (tokens/glass.css), as in the bracket above. The dock eases it and
+       drops its blur at 0 (dock/styles/adaptive-legibility.css). */
+    --glass-level-dock: 0;
     --glass-grain-opacity: 0;
     --glass-under-shadow-quiet: 0 0 0 0 transparent;
     --glass-under-shadow-default: 0 0 0 0 transparent;
     --glass-under-shadow-vivid: 0 0 0 0 transparent;
 }
-/* The dock's own level (tokens/glass.css), as in the bracket above. The dock eases it and
-   drops its blur at 0 (dock/styles/adaptive-legibility.css). */
-:root[data-glass="opaque"],
-:root[data-glass="opaque"] .dark {
-    --glass-level-dock: 0;
-}
 @layer components {
+    /* A dock under a `.dark` of its own reads that element's level: it takes 0 itself. */
+    :root[data-glass="opaque"] .glass-dock {
+        --glass-level-dock: 0;
+    }
     @container style(--glass-level: 0) {
         :where(:root[data-glass="opaque"]) > body {
             --glass-blur-wash: none;
