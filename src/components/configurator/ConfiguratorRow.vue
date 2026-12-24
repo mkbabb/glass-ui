@@ -5,6 +5,7 @@ import { RotateCcw } from "@lucide/vue";
 import { Label } from "../label";
 import { cn } from "../_shared/class-names";
 import { useOptionalConfiguratorSize, type ConfiguratorSize } from "./size";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * <ConfiguratorRow> — labeled control row for a single field inside a
@@ -112,6 +113,8 @@ const injectedSize = useOptionalConfiguratorSize();
 const resolvedSize = computed<ConfiguratorSize | undefined>(
     () => props.size ?? injectedSize?.value ?? undefined,
 );
+
+installPress();
 </script>
 
 <template>
@@ -154,6 +157,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
             </div>
             <button
                 v-if="canReset"
+                data-engagement="pressed"
                 type="button"
                 data-slot="configurator-reset"
                 class="tap-squish transition-control focus-ring inline-flex h-6 w-6 items-center justify-center rounded-control text-muted-foreground/60"

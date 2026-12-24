@@ -7,6 +7,7 @@ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useSpring } from "../../composables/motion/spring/useSpring";
 import { accentFor, aggregate, fillFor, layout } from "./geometry";
 import type { TimelineProps, TimelineSegment } from "./types";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * <Timeline> — ONE normalized reporting axis.
@@ -291,6 +292,8 @@ function onMarkLeave(seg: TimelineSegment): void {
 }
 
 defineExpose({ value });
+
+installPress();
 </script>
 
 <template>
@@ -342,6 +345,7 @@ defineExpose({ value });
                 :style="{ '--tl-at': String(spans[i]?.at ?? 0), '--tl-accent': accentOf(seg, i) }"
             >
                 <button
+                    data-engagement="pressed"
                     :ref="(el) => { if (el) markRefs[i] = el as HTMLButtonElement; }"
                     type="button"
                     class="tl__mark"

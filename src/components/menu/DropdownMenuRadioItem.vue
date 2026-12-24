@@ -32,6 +32,7 @@ const ItemIndicatorComp = useMenuPart("ItemIndicator");
 
 <template>
     <component
+        data-engagement="chosen"
         :is="RadioItemComp"
         v-bind="forwardedAttrs"
         as="div"

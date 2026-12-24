@@ -4,6 +4,7 @@ import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAt
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
 import { useFoundRegion } from "../_shared/disclosure/found";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * <ConfiguratorLayer> — labeled section inside a <Configurator>'s controls
@@ -134,6 +135,8 @@ const { found, onBeforematch, onInvalid } = useFoundRegion({
 const showActions = computed(
     () => !!slots.actions && (props.actionsWhen === "always" || !!open.value),
 );
+
+installPress();
 </script>
 
 <template>
@@ -166,6 +169,7 @@ const showActions = computed(
              hit area. Tab order is toggle → actions. -->
         <div data-slot="configurator-layer-header" class="configurator-layer-header">
         <button
+            data-engagement="disclosed"
             type="button"
             ref="triggerRef"
             data-slot="configurator-layer-trigger"

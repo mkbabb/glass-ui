@@ -25,6 +25,7 @@ const SubTriggerComp = useMenuPart("SubTrigger");
 
 <template>
     <component
+        data-engagement="disclosed"
         :is="SubTriggerComp"
         v-bind="forwardedAttrs"
         as="div"

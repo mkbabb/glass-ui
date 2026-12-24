@@ -33,6 +33,7 @@ import DotRing from "../_shared/feedback/DotRing.vue";
 import { asElement } from "../../composables/motion/core/asElement";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { useBarShape } from "../_shared/shape/useBarShape";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
 export type ButtonSize = Extract<Size, "xs" | "sm" | "md" | "lg">;
@@ -172,10 +173,13 @@ function guardDisabledActivation(event: MouseEvent): void {
     event.preventDefault();
     event.stopImmediatePropagation();
 }
+
+installPress();
 </script>
 
 <template>
     <Primitive
+        data-engagement="pressed"
         :ref="captureHost"
         :as="as"
         :as-child="asChild"

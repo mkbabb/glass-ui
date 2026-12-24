@@ -3,6 +3,7 @@ import { computed, mergeProps, ref, useAttrs, watchEffect } from "vue";
 import { useGlobalDark } from "../../composables/dark";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
 import { cn } from "../_shared/class-names";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
 
@@ -37,10 +38,13 @@ const forwardedAttrs = computed(() => {
 });
 
 watchEffect(() => setDisableTransitions(props.disableTransitions));
+
+installPress();
 </script>
 
 <template>
     <button
+        data-engagement="chosen"
         ref="button"
         type="button"
         :class="cn('dark-mode-toggle-button', attrs.class as string | undefined)"

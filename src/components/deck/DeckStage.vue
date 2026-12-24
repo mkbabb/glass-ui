@@ -70,6 +70,7 @@ const styles = computed(() => ({
 
 <template>
     <div
+        data-engagement="dragged"
         data-slot="deck-stage"
         :data-register="register"
         :data-axis="deck.axis.value"

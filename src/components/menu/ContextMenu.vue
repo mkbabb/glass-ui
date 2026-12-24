@@ -20,6 +20,7 @@ export interface ContextMenuEmits {
 import { ContextMenuRoot as RekaContextMenuRoot } from "reka-ui";
 import { provideMenuFamily } from "./context";
 import { CONTEXT_MENU_FAMILY } from "./family-context";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "ContextMenu", inheritAttrs: false });
 
@@ -35,6 +36,8 @@ defineSlots<{ default?: () => unknown }>();
    The parts are the shared menu family; this root hands them reka's ContextMenu
    primitives. */
 provideMenuFamily(CONTEXT_MENU_FAMILY);
+
+installPress();
 </script>
 
 <template>

@@ -3,6 +3,7 @@ import { computed, useAttrs, type HTMLAttributes } from "vue";
 import { CollapsibleRoot as RekaCollapsibleRoot } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { provideDisclosureIds } from "../_shared/disclosure/disclosure-context";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export interface CollapsibleProps {
     /** Controlled disclosure state. */
@@ -51,6 +52,8 @@ const forwardedAttrs = computed(() => {
     } = attrs;
     return forwarded;
 });
+
+installPress();
 </script>
 
 <template>

@@ -6,6 +6,9 @@ import { type ControlProps, controlStateAttrs } from "../_shared/control";
 import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
 import type { SelectionValue } from "../_shared/selection";
+import { installPress } from "../../composables/motion/engage/engageMarks";
+
+installPress();
 
 export interface SwitchProps extends PrimitiveProps, FormFieldProps, ControlProps {
     modelValue?: boolean;
@@ -65,6 +68,7 @@ const { invalid } = useFormParticipation<boolean>({
          pad against a 1px perimeter is symmetric at rest AND checked, and always
          was; the refuted "fix" to 48 × 24 / pad 2 is what would have broken it. -->
     <SwitchRoot
+        data-engagement="chosen"
         data-slot="switch"
         ref="rootRef"
         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"

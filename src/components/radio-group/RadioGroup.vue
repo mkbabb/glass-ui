@@ -28,6 +28,7 @@ import { RadioGroupRoot, useForwardProps } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { controlStateAttrs } from "../_shared/control";
 import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const props = withDefaults(defineProps<RadioGroupProps>(), {
     orientation: "vertical",
@@ -89,6 +90,8 @@ const { invalid } = useFormParticipation<SelectionValue | null | undefined>({
 function updateModelValue(next: unknown): void {
     set(next as SelectionValue);
 }
+
+installPress();
 </script>
 
 <template>

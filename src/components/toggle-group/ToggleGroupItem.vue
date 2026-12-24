@@ -78,6 +78,7 @@ const isDisabled = computed(() => entry.disabled());
 
 <template>
     <button
+        data-engagement="chosen"
         ref="el"
         type="button"
         data-slot="toggle-group-item"

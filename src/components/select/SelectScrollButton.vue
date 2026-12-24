@@ -42,6 +42,7 @@ const rootClass = computed(() =>
 <template>
     <RekaSelectScrollUpButton
         v-if="props.direction === 'up'"
+        data-engagement="pressed"
         v-bind="forwardedAttrs"
         :class="rootClass"
     >
@@ -49,7 +50,12 @@ const rootClass = computed(() =>
             <ChevronUp class="h-4 w-4" />
         </slot>
     </RekaSelectScrollUpButton>
-    <RekaSelectScrollDownButton v-else v-bind="forwardedAttrs" :class="rootClass">
+    <RekaSelectScrollDownButton
+        v-else
+        data-engagement="pressed"
+        v-bind="forwardedAttrs"
+        :class="rootClass"
+    >
         <slot>
             <ChevronDown class="h-4 w-4" />
         </slot>

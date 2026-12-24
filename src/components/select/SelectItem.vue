@@ -60,6 +60,7 @@ const indicator = computed<MenuRowIndicator>(() =>
 
 <template>
     <RekaSelectItem
+        data-engagement="chosen"
         v-bind="forwardedAttrs"
         :value="props.value"
         :disabled="props.disabled"

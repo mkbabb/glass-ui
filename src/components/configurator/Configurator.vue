@@ -8,6 +8,7 @@ import {
     provideConfiguratorSize,
     type ConfiguratorSize,
 } from "./size";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * Scroll behavior for the controls column.
@@ -363,6 +364,8 @@ const containerStyle = computed(() => {
 // scroll-state mask — sharp at rest, feathered while overflowing). `scrollMode`
 // thus selects the wrapper element, not a class.
 const controlsScrolls = computed(() => props.scrollMode !== "never");
+
+installPress();
 </script>
 
 <template>
@@ -414,6 +417,7 @@ const controlsScrolls = computed(() => props.scrollMode !== "never");
                     <button
                         v-for="p in presets"
                         :key="p.key"
+                        data-engagement="chosen"
                         type="button"
                         data-preset-tile
                         :data-active="p.key === activePreset || undefined"

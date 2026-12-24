@@ -33,6 +33,7 @@ import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
 // Motion weight is the sole drag-enrichment axis.
 import { useMotionAxis } from "../_shared/useMotionAxis";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
     variant: "pill",
@@ -160,6 +161,8 @@ function onMobileUpdate(value: unknown) {
     const hit = props.options.find((option) => option.value === value);
     if (hit) model.value = hit.value;
 }
+
+installPress();
 </script>
 
 <template>
@@ -280,6 +283,7 @@ function onMobileUpdate(value: unknown) {
                  attributes themselves are untouched. -->
             <template v-for="(option, idx) in stripOptions" :key="option.value">
                 <button
+                    data-engagement="chosen"
                     type="button"
                     :ref="
                         (el) => {

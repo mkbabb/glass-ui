@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed, type HTMLAttributes } from "vue";
 import { Presence } from "reka-ui";
+import { engagedMark } from "../../composables/motion/engage/engageMarks";
 import { cn } from "../_shared/class-names";
 import { scrimZ } from "../_shared/overlay/modal-layers";
 import ModalScrim from "./ModalScrim.vue";
@@ -150,8 +151,8 @@ const veilStyle = computed(() => ({
     </Presence>
     <span
         v-if="root.modal.value && props.veil && (props.forceMount || root.open.value)"
+        :data-engaged="engagedMark(true)"
         class="glass-focus-veil"
-        data-engaged
         aria-hidden="true"
         :style="veilStyle"
     />

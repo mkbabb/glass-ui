@@ -40,6 +40,7 @@ import {
 import { useSheetSlide } from "./detents/use";
 import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import type { DismissableContentEmits } from "../_shared/interaction";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export interface SheetContentProps {
     forceMount?: boolean;
@@ -541,6 +542,8 @@ const contentStyle = computed<CSSProperties>(() => ({
     ...(springStyle.value ?? {}),
     ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
+
+installPress();
 </script>
 
 <template>
@@ -558,6 +561,7 @@ const contentStyle = computed<CSSProperties>(() => ({
              site's fade of `--sheet-fade` here takes the frost with the plate. -->
         <div v-if="present" data-slot="sheet" style="display: contents">
             <RekaDialogContent
+                data-engagement="presented"
                 v-bind="{
                     ...forwardedToContent,
                     ...$attrs,
@@ -607,7 +611,7 @@ const contentStyle = computed<CSSProperties>(() => ({
 
                      DOM-FIRST, as on the plate: authored ahead of the content so tab order,
                      DOM order and the family's one contract agree. -->
-                <RekaDialogClose data-slot="dialog-close">
+                <RekaDialogClose data-engagement="pressed" data-slot="dialog-close">
                     <svg
                         class="size-(--ui-glyph)"
                         viewBox="0 0 24 24"
@@ -629,6 +633,7 @@ const contentStyle = computed<CSSProperties>(() => ({
                      plate-wide, which is a plate reacting to nothing. -->
                 <div
                     v-if="detented"
+                    data-engagement="dragged"
                     data-slot="sheet-detent-handle"
                     role="slider"
                     tabindex="0"

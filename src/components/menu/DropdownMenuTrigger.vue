@@ -87,6 +87,7 @@ function onClickCapture(event: MouseEvent): void {
 
 <template>
     <component
+        data-engagement="disclosed"
         :is="TriggerComp"
         v-bind="forwardedAttrs"
         as="button"

@@ -10,6 +10,7 @@ import {
 import type { SelectionMode, SelectionValue } from "../_shared/selection";
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
 import { provideToggleGroupContext, type ToggleItemEntry } from "./context";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /* THE SELECTION ROW. `<ToggleGroup>` is an unbounded, WRAPPING row of individually
  * bounded pills; `<SegmentedTabs>` is the segmented CONTROL — a bounded strip with a
@@ -139,6 +140,8 @@ provideToggleGroupContext({
     select: (entry) => selection.select(entry.value, ordered.value.indexOf(entry)),
     disabled: computed(() => props.disabled ?? false),
 });
+
+installPress();
 </script>
 
 <template>

@@ -25,6 +25,7 @@ import { SelectRoot as RekaSelectRoot, useForwardProps } from "reka-ui";
 import { useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import { isSelectionValue } from "../_shared/selection";
 import { provideSelectOpenInput } from "./openInput";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "Select", inheritAttrs: false });
 
@@ -60,6 +61,8 @@ function updateModelValue(value: unknown): void {
     }
     set(value);
 }
+
+installPress();
 </script>
 
 <template>

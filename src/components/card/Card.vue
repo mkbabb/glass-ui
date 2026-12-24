@@ -63,6 +63,7 @@ const selectable = computed(() => props.selected !== undefined);
 
 <template>
     <Surface
+        :data-engagement="selectable ? 'chosen' : undefined"
         v-bind="$attrs"
         data-slot="card"
         :tier="tier"

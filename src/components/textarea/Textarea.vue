@@ -57,6 +57,7 @@ const rowsStyle = computed(() => {
 
 <template>
     <textarea
+        data-engagement="field"
         v-bind="forwardedAttrs"
         ref="hostRef"
         v-model="typed"

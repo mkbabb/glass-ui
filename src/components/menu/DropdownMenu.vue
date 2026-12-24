@@ -24,6 +24,7 @@ export interface DropdownMenuEmits {
 import { DropdownMenuRoot as RekaDropdownMenuRoot } from "reka-ui";
 import { provideMenuFamily } from "./context";
 import { CLICK_MENU_FAMILY } from "./family-click";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "DropdownMenu", inheritAttrs: false });
 
@@ -45,6 +46,8 @@ defineSlots<{ default?: () => unknown }>();
 /* A button-anchored menu. The region-anchored menu is `ContextMenu`, a separate root,
    so this root bundles reka's DropdownMenu family alone (U/B7c C3-3). */
 provideMenuFamily(CLICK_MENU_FAMILY);
+
+installPress();
 </script>
 
 <template>

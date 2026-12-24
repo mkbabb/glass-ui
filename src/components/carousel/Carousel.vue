@@ -31,6 +31,7 @@ defineExpose({ deck: context.deck });
 
 <template>
     <div
+        data-engagement="dragged"
         data-slot="carousel"
         :data-orientation="orientation"
         :class="cn('relative', props.class)"

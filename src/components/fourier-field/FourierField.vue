@@ -236,6 +236,7 @@ defineExpose({
 
 <template>
     <div
+        :data-engagement="props.interactive ? 'held' : 'ambient'"
         ref="hostRef"
         class="fourier-field"
         :class="{ 'fourier-field--interactive': props.interactive }"

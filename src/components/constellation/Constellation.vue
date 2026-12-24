@@ -5,6 +5,7 @@ import { useConstellation } from "./composables/useConstellation";
 import { useRoutePointer } from "../../composables/motion/pointer/useRoutePointer";
 import { cn } from "../_shared/class-names";
 import type { RendererStatus } from "../../composables/glass/webgpu/rendererStatus";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const emit = defineEmits<{ rendererStatus: [status: RendererStatus] }>();
 
@@ -92,10 +93,13 @@ watch(expose.rendererStatus, (status) => emit("rendererStatus", status), {
     flush: "sync",
 });
 defineExpose(expose);
+
+installPress();
 </script>
 
 <template>
     <div
+        :data-engagement="interactive ? 'pressed' : 'ambient'"
         ref="hostRef"
         :class="cn('constellation', props.class)"
         :role="interactive ? 'button' : undefined"

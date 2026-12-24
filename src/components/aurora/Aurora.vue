@@ -254,6 +254,7 @@ defineExpose({
       identical across every medium with no way to tell from the picture.
     -->
     <div
+        data-engagement="ambient"
         class="aurora-root h-full w-full overflow-hidden"
         :data-aurora-substrate="resolvedRenderMode"
         :data-aurora-settled="api.isSettled.value ? '' : undefined"

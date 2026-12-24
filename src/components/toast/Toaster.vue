@@ -7,6 +7,7 @@ import ToastTitle from "./ToastTitle.vue";
 import ToastDescription from "./ToastDescription.vue";
 import { useToastQueue, removeToast } from "./use-toast";
 import { cn } from "../_shared/class-names";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ToasterPosition =
     | "top-left"
@@ -91,6 +92,8 @@ const viewportClass = computed(() => {
     const [direction, edge] = VIEWPORT_ANCHOR[props.position];
     return cn(VIEWPORT_BASE, direction, VIEWPORT_PAD, edge, VIEWPORT_WIDTH);
 });
+
+installPress();
 </script>
 
 <template>

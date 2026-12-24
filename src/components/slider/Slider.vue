@@ -43,6 +43,7 @@ import {
     useForwardPropsEmits,
 } from "reka-ui";
 import { useFrameCoalesce } from "../../composables/dom/useFrameCoalesce";
+import { heldMark } from "../../composables/motion/engage/engageMarks";
 import { frameStep } from "../../composables/motion/spring/exitClock";
 import { useOptionalDockContext } from "../dock/composables/dockContext";
 import { useDockHold } from "../dock/composables/useDockHold";
@@ -1767,6 +1768,7 @@ try {
 
 <template>
     <SliderRoot
+        data-engagement="held"
         v-slot="{ modelValue: values }"
         data-slot="slider"
         ref="sliderRootRef"
@@ -1782,7 +1784,7 @@ try {
         :data-motion-count="pressMotions > 2 ? pressMotions : undefined"
         :data-size="s"
         :data-invalid="props.invalid || undefined"
-        :data-held="isHeld || undefined"
+        :data-held="heldMark(isHeld)"
         :data-inverted="props.inverted || undefined"
         :data-motion="motionAxis.dataMotion.value"
         :data-touch="touched || undefined"

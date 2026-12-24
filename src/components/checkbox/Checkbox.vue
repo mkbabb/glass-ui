@@ -6,6 +6,9 @@ import { type ControlProps, controlStateAttrs } from "../_shared/control";
 import { partElement, useFieldsetDisabled, useFieldValue, useFormParticipation } from "../_shared/field/participation";
 import type { FormFieldProps, PrimitiveProps } from "../_shared/primitive";
 import type { CheckedState, SelectionValue } from "../_shared/selection";
+import { installPress } from "../../composables/motion/engage/engageMarks";
+
+installPress();
 
 export interface CheckboxProps extends PrimitiveProps, FormFieldProps, ControlProps {
     modelValue?: CheckedState;
@@ -55,6 +58,7 @@ const { invalid } = useFormParticipation<CheckedState>({
          it replaces bled 14px past a 16px box in every direction and made the rect
          lie. `invalid` is stamped by the ONE shared grammar; `state` is Reka's. -->
     <CheckboxRoot
+        data-engagement="chosen"
         v-slot="{ state }"
         ref="rootRef"
         v-bind="{ ...forwarded, ...controlStateAttrs(props.invalid || invalid) }"

@@ -63,6 +63,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
        target on a phone. -->
     <RekaSelectTrigger
         ref="triggerRef"
+        data-engagement="disclosed"
         data-slot="select-trigger"
         data-control-target
         v-bind="forwardedAttrs"

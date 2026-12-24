@@ -11,6 +11,7 @@ import { cn } from "../_shared/class-names";
 import { useAccentTone } from "../../composables/color/useAccentTone";
 import { chipVariants } from "./chipVariants";
 import type { ChipMode, ChipProps } from "./types";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ name: "Chip", inheritAttrs: false });
 
@@ -89,10 +90,13 @@ watchEffect(() => {
         );
     }
 });
+
+installPress();
 </script>
 
 <template>
     <Toggle
+        data-engagement="chosen"
         v-if="mode === 'selectable'"
         v-bind="controlAttrs"
         :model-value="modelValue"
@@ -108,6 +112,7 @@ watchEffect(() => {
         <slot />
     </Toggle>
     <button
+        data-engagement="pressed"
         v-else-if="mode === 'action'"
         v-bind="controlAttrs"
         type="button"
@@ -132,6 +137,7 @@ watchEffect(() => {
     >
         <span class="glass-chip__content"><slot /></span>
         <button
+            data-engagement="pressed"
             type="button"
             class="glass-chip__remove focus-ring"
             :aria-label="removeLabel"

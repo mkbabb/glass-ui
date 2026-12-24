@@ -6,6 +6,7 @@ import type { ComboboxValue } from "../_shared/selection";
 import { isSelectionValue } from "../_shared/selection";
 import type { CommandEmits, CommandProps } from "./types";
 import { CommandRankScope } from "./rank";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /* TWO REPAIRS, ONE SHAPE.
  *
@@ -84,6 +85,8 @@ function updateModelValue(value: unknown): void {
     }
     emit("update:modelValue", value as ComboboxValue);
 }
+
+installPress();
 </script>
 
 <template>
@@ -94,6 +97,7 @@ function updateModelValue(value: unknown): void {
        The host owns the material now; a standalone `<Command>` composes a rung
        itself (`class="glass-floating"`), which is one word and one owner. -->
     <RekaComboboxRoot
+        data-engagement="field"
         v-bind="rootProps"
         data-slot="command"
         :data-surface="props.surface"

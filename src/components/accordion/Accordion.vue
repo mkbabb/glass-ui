@@ -3,6 +3,7 @@ import { computed, useAttrs, type HTMLAttributes } from "vue";
 import { AccordionRoot as RekaAccordionRoot } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import type { SelectionMode } from "../_shared/selection";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type AccordionValue<TMode extends SelectionMode = SelectionMode> =
     TMode extends "single" ? string | undefined : string[];
@@ -87,6 +88,8 @@ function outputValue(value: unknown): AccordionValue<TMode> {
 function updateModelValue(value: unknown): void {
     emit("update:modelValue", outputValue(value));
 }
+
+installPress();
 </script>
 
 <template>

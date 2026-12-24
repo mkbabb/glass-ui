@@ -16,18 +16,10 @@
 // that the two channels' exit asymmetries are ruled rather than colliding, and that
 // the shared interactive seat answers inside the budget it publishes.
 //
-// THE CENSUS ARM IS `it.fails`, AND THE LATCH IS THE POINT. G-ENGAGE-RUNG's seat text
-// is a claim about all 63 components, and this cut builds the shared vocabulary rather
-// than retrofitting 63 components — those are the component rows (#28/#29/#30,
-// #79-#88, #31-#42). A latch that must be hand-flipped would be a second state to keep
-// true; `it.fails` is self-flipping in the correct direction — the day the last
-// component row lands its rung, this case FAILS with "expected to fail but passed" and
-// forces the seat GREEN. The born-RED figures were measured on a pristine
-// `git archive HEAD` tree (HEAD `c381cec2`, before any byte of this cut) and are
-// banked at the row's RECORD.md §BORN-RED.
-
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { join } from "node:path";
+import { join, relative } from "node:path";
+import { parse } from "vue/compiler-sfc";
+import type { ElementNode, SimpleExpressionNode } from "@vue/compiler-core";
 import { describe, expect, it } from "vitest";
 
 import {
@@ -44,6 +36,7 @@ import {
     ACKNOWLEDGE_WINDOW_MS,
     engageAttackT90Ms,
 } from "@glass/composables/motion/engage/engageEnvelopes";
+import { ENGAGE_CLASSES, ENGAGE_MEMBERS } from "@glass/composables/motion/engage/engageClasses";
 import { SPRING_PRESETS } from "@glass/composables/motion/spring/springPresets";
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
@@ -107,54 +100,107 @@ function readDirText(dir: string, out: string[] = []): string[] {
     return out;
 }
 
-/**
- * THE CENSUS DETECTOR, stated so the figure re-derives (the J-10 law). A component
- * implements a rung BEYOND hover when its own `*.vue|*.ts|*.css` bytes carry a press
- * (`:active`), a hold (`[data-held]`), an engagement (`data-engaged`), or when it
- * composes one of the two SHARED ladder recipes that carry those rungs from the token
- * set (`tap-squish` / `interactive-item`), or reads an `--engage-*` clock directly.
- * Hover alone never counts — the seat text says "beyond hover" and this is that word
- * made executable.
- *
- * `:active` MATCHES IN CSS PSEUDO-CLASS CONTEXT ONLY — the lookahead requires a
- * selector-continuation character after it. A bare `/:active/` scores a Vue prop
- * binding (`:active="isActive(…)"`) and a prose mention (`v-model:active`) as press
- * rungs, and both are sole-match false positives that inflate ADOPTION — the one
- * direction a born-RED census may never be wrong in.
- */
-const RUNG_BEYOND_HOVER =
-    /:active(?=[\s,){:.#[>+~])|\[data-held\]|data-engaged|tap-squish|interactive-item|--engage-/;
-
-const withRung = COMPONENT_DIRS.filter((name) =>
-    readDirText(join(COMPONENTS, name)).some((text) => RUNG_BEYOND_HOVER.test(text)),
-);
-
-describe("G-ENGAGE-RUNG — every interactive component implements a rung beyond hover", () => {
-    // BORN-RED AND STILL RED. This is the seat's own claim and it is the honest state
-    // of the library: the vocabulary now exists, the components have not adopted it.
-    // `it.fails` flips the moment they do — see the header.
-    it.fails("every component directory carries a rung beyond hover", () => {
-        expect(withRung).toEqual(COMPONENT_DIRS);
+const walkVue = (dir: string): string[] =>
+    readdirSync(dir).flatMap((entry) => {
+        const path = join(dir, entry);
+        return statSync(path).isDirectory() ? walkVue(path) : path.endsWith(".vue") ? [path] : [];
     });
 
-    it("the census is measurable, and its denominator is the directory count", () => {
-        // No figure is frozen here — freezing "63" would be a second authority that
-        // drifts the next time a component lands. What IS asserted is that the
-        // detector discriminates.
-        //
-        // DISCRIMINATION IS ASSERTED ON THE DETECTOR, NOT ON THE CENSUS. Asserting
-        // `withRung.length < COMPONENT_DIRS.length` reads as the same claim and is not:
-        // it forbids the row's own GOAL state, so the day the last component row lands
-        // its rung this plain `it` REDs the suite on success and the `it.fails` census
-        // above can never self-flip. A gate may not make the win a failure.
-        expect(COMPONENT_DIRS.length).toBeGreaterThan(0);
-        expect(withRung.length).toBeGreaterThan(0);
-        expect(withRung.length).toBeLessThanOrEqual(COMPONENT_DIRS.length);
-        expect(RUNG_BEYOND_HOVER.test("<div class='x' @click='go'>hover only</div>")).toBe(
-            false,
+/** The headless kit's parts a hand presses or drives. */
+const KIT_PART =
+    /(?:Trigger|Close|Toggle|Action|Scroll(?:Up|Down)Button|CheckboxRoot|SwitchRoot|SliderRoot|(?:RadioGroup|Select|Combobox|Menu)Item)$/;
+const DRIVEN = /\b(?:button|tab|option|menuitem\w*|switch|checkbox|radio|slider)\b/;
+
+/** The tags in a component's template that a hand can press or drive and that carry no class,
+ *  or call themselves a picture. A part under an `as-child` parent takes that parent's. */
+function unmarked(source: string): string[] {
+    const { descriptor } = parse(source);
+    const kit = new Map<string, string>();
+    for (const list of source.matchAll(/import \{([^}]*)\} from "reka-ui"/g)) {
+        for (const name of list[1]!.split(",")) {
+            const [from, as] = name.replace("type ", "").trim().split(" as ");
+            if (from) kit.set(as ?? from, from);
+        }
+    }
+    const out: string[] = [];
+    const visit = (node: { type: number }, given: boolean): void => {
+        const el = node as ElementNode;
+        let takes = false;
+        if (el.type === 1) {
+            const attrs = new Map(
+                el.props.map((p) =>
+                    p.type === 6
+                        ? [p.name, p.value?.content ?? ""]
+                        : [(p.arg as SimpleExpressionNode)?.content, (p.exp as SimpleExpressionNode)?.content ?? ""],
+                ),
+            );
+            const says = attrs.get("data-engagement");
+            const driven =
+                /^(?:button|input|select|textarea|summary)$/.test(el.tag) ||
+                KIT_PART.test(kit.get(el.tag) ?? "") ||
+                /(?:Item|Trigger)Comp$/.test(attrs.get("is") ?? "") ||
+                DRIVEN.test(attrs.get("role") ?? "");
+            if (driven && (says === undefined ? !given : says === "ambient")) out.push(el.tag);
+            takes = says !== undefined && attrs.has("as-child");
+        }
+        for (const child of el.children ?? []) visit(child, takes || (given && el.tag === "Slot"));
+    };
+    for (const node of descriptor.template?.ast?.children ?? []) visit(node, false);
+    return out;
+}
+
+describe("every component declares what it is to a hand", () => {
+    it("the table names every directory under src/components, and no other", () => {
+        expect(Object.keys(ENGAGE_MEMBERS).sort()).toEqual([...COMPONENT_DIRS].sort());
+        for (const cls of Object.values(ENGAGE_MEMBERS)) expect(ENGAGE_CLASSES[cls]).toBeTruthy();
+    });
+
+    it("every directory stamps its class on what it renders, and a static one stamps nothing", () => {
+        // The dock stamps with its own redesign. A static directory can hold a part of another
+        // class (a selectable Card, a timeline's marks), never the word itself.
+        const text = (name: string) => readDirText(join(COMPONENTS, name)).join("\n");
+        const bare = Object.entries(ENGAGE_MEMBERS)
+            .filter(([name, cls]) => name !== "dock" && cls !== "static")
+            .filter(([name, cls]) => !new RegExp(`data-engagement="[^"]*\\b${cls}\\b`).test(text(name)))
+            .map(([name]) => name);
+        expect(bare).toEqual([]);
+        const loud = COMPONENT_DIRS.filter((name) => /data-engagement="[^"]*static/.test(text(name)));
+        expect(loud).toEqual([]);
+    });
+
+    it("every part a hand can press or drive says what it is", () => {
+        const bare = walkVue(COMPONENTS).flatMap((file) =>
+            file.includes("/dock/") ? [] : unmarked(readFileSync(file, "utf8")).map((tag) => `${relative(COMPONENTS, file)} ${tag}`),
         );
-        expect(RUNG_BEYOND_HOVER.test(':active="isActive(option.value)"')).toBe(false);
-        expect(RUNG_BEYOND_HOVER.test(".x:active { scale: 1; }")).toBe(true);
+        // A hint's trigger marks its own button in the script, and leaves a site's alone.
+        expect(bare).toEqual(["tooltip/TooltipTrigger.vue RekaTooltipTrigger"]);
+        // The reader finds a planted button, a planted part of the headless kit, and a pressable
+        // element that says it is a picture.
+        expect(unmarked(`<template><p><button /></p></template>`)).toEqual(["button"]);
+        expect(
+            unmarked(
+                `<script setup lang="ts">import { DialogClose as X } from "reka-ui";</script><template><X /></template>`,
+            ),
+        ).toEqual(["X"]);
+        expect(
+            unmarked(
+                `<template><div data-engagement="ambient" :role="on ? 'button' : undefined" /></template>`,
+            ),
+        ).toEqual(["div"]);
+        expect(unmarked(`<template><button data-engagement="pressed" /></template>`)).toEqual([]);
+    });
+
+    it("the marks have one owner", () => {
+        const writes =
+            /(?<![\w-]):?data-(?:held|engaged|press)="(?!(?:held|engaged)Mark\()|setAttribute\("data-(?:held|engaged|press)"/;
+        const seen = COMPONENT_DIRS.filter((name) => name !== "dock").filter((name) =>
+            readDirText(join(COMPONENTS, name)).some((text) => writes.test(text)),
+        );
+        expect(seen).toEqual([]);
+        // The detector finds a planted writer, bound or bare.
+        expect(writes.test(':data-held="isHeld"')).toBe(true);
+        expect(writes.test(':data-held="heldMark(isHeld)"')).toBe(false);
+        expect(writes.test(':data-pressed="down"')).toBe(false);
     });
 
     it("the shared token set the seat refers to is REACHABLE, not notional", () => {

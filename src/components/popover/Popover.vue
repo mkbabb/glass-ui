@@ -8,6 +8,7 @@ import { useHydrating } from "../../composables/dom/useHydrating";
 import type { Trigger } from "../_shared/axes";
 import { useDockParticipation } from "../_shared/overlay";
 import { providePopoverUnion } from "./popoverContext";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type PopoverTriggerMode = Extract<Trigger, "click" | "hover">;
 
@@ -107,6 +108,8 @@ useDockParticipation({
         if (resolvedOpen.value) updateOpen(false);
     },
 });
+
+installPress();
 </script>
 
 <template>

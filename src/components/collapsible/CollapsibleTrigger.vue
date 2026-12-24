@@ -28,6 +28,7 @@ const forwardedAttrs = computed(() => {
 
 <template>
     <RekaCollapsibleTrigger
+        data-engagement="disclosed"
         v-bind="forwardedAttrs"
         as="button"
         :as-child="asChild"

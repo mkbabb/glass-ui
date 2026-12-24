@@ -212,6 +212,7 @@ const contentAttrs = computed(() =>
            trigger (WCAG 1.4.13): the rendered text is the announcement, and an
            icon-only trigger labels ITSELF. -->
         <RekaTooltipContent
+            data-engagement="presented"
             v-bind="{
                 ...placementProps,
                 ...forwardedAttrs,

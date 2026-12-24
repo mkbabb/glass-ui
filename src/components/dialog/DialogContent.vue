@@ -41,6 +41,7 @@ import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import type { DismissableContentEmits } from "../_shared/interaction";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
  * The DISMISSAL GRAMMAR — one axis, three rungs, and every "confirm dialog" and "gate"
@@ -470,6 +471,8 @@ const contentClass = computed(() =>
         props.class,
     ),
 );
+
+installPress();
 </script>
 
 <template>
@@ -486,6 +489,7 @@ const contentClass = computed(() =>
             :layer="layer.index.value"
         />
         <RekaDialogContent
+            data-engagement="presented"
             v-bind="{
                 ...forwardedToContent,
                 ...$attrs,
@@ -525,7 +529,7 @@ const contentClass = computed(() =>
                  is this surface's only icon, and a static import put the whole icon module
                  in the boot graph of every consumer that mounts a Dialog — including the
                  command palette, which sets `deliberate` and never renders a ✕ at all. -->
-            <RekaDialogClose v-if="closeVisible" data-slot="dialog-close">
+            <RekaDialogClose v-if="closeVisible" data-engagement="pressed" data-slot="dialog-close">
                 <svg
                     class="size-(--ui-glyph)"
                     viewBox="0 0 24 24"

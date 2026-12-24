@@ -13,6 +13,7 @@ const props = defineProps<ToastActionProps>();
 
 <template>
     <RekaToastAction
+        data-engagement="pressed"
         :alt-text="props.altText"
         :class="
             cn(

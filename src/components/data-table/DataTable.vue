@@ -34,6 +34,7 @@ import { useDataTableResponsive } from "./composables/useDataTableResponsive";
 import { useDataTableFit } from "./composables/useDataTableFit";
 import { cn } from "../_shared/class-names";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const props = withDefaults(defineProps<DataTableProps<T>>(), {
     status: "ready",
@@ -328,6 +329,7 @@ function rowInteraction(entry: RowEntry<T>): Record<string, unknown> {
     return {
         class: "data-table-row-interactive",
         "aria-selected": selected,
+        "data-engagement": "chosen",
         "data-state": selected ? "selected" : undefined,
         onClick: (event: MouseEvent) => onRowClick(event, entry),
     };
@@ -349,6 +351,8 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
         : {};
     return mergeProps(attrs, rowInteraction(entry), roving);
 }
+
+installPress();
 </script>
 
 <template>
@@ -522,6 +526,7 @@ function rowBindings(entry: RowEntry<T>, index: number): Record<string, unknown>
                             <FoldClip :size="foldContent(col, 'head')">
                                 <button
                                     v-if="col.sortable"
+                                    data-engagement="pressed"
                                     type="button"
                                     class="data-table-sort focus-ring"
                                     @click="toggleSort(col)"

@@ -46,6 +46,7 @@ const { ariaInvalid, forwardedAttrs, state } = useFieldControlState(props, attrs
 
 <template>
     <input
+        data-engagement="field"
         v-bind="forwardedAttrs"
         ref="hostRef"
         v-model="typed"

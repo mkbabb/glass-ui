@@ -311,6 +311,7 @@ const onEscapeKeyDown = useLayerEscape({
             v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
         />
         <component
+            data-engagement="presented"
             :is="ContentComp"
             ref="contentRef"
             v-bind="{

@@ -23,6 +23,7 @@ const accessibleLabel = computed(
          `touch-action: none`), composed here rather than forked — the register's home
          move out of `tabs/styles/` is W-TABS's, and this component only consumes it. -->
     <button
+        data-engagement="dragged"
         v-bind="attrs"
         :type="type"
         class="sortable-handle glass-drag-grabbable"

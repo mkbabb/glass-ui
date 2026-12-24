@@ -30,6 +30,7 @@
                         :label="expandLabel"
                     >
                         <button
+                            data-engagement="disclosed"
                             type="button"
                             data-part="trigger"
                             data-control-target
@@ -52,6 +53,7 @@
                             :fullscreen="true"
                         >
                             <button
+                                data-engagement="disclosed"
                                 type="button"
                                 data-part="trigger"
                                 data-control-target
@@ -82,6 +84,7 @@ import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_share
 import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
 
@@ -426,6 +429,8 @@ onUnmounted(() => {
     unregEsc = null;
     syncRootOverflowLock(false);
 });
+
+installPress();
 </script>
 
 <style src="./styles.css"></style>
