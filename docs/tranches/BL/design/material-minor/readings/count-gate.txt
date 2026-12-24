@@ -1,0 +1,31 @@
+$ npm run perf:count
+ok   /: 2 passes a frame (budget 2), 2 blurred surfaces on screen (budget 2), 30 in the page, 260 frames
+ok   /dock/nav: 5 passes a frame (budget 5), 6 blurred surfaces on screen (budget 6), 6 in the page, 252 frames
+ok   /dock/rail: 5 passes a frame (budget 5), 6 blurred surfaces on screen (budget 6), 6 in the page, 252 frames
+ok   /foundations/typography: 3.99 passes a frame (budget 4), 4 blurred surfaces on screen (budget 4), 4 in the page, 249 frames
+ok   /forms/select: 4 passes a frame (budget 4), 7 blurred surfaces on screen (budget 7), 7 in the page, 255 frames
+ok   /display/surface: 5 passes a frame (budget 5), 7 blurred surfaces on screen (budget 7), 7 in the page, 256 frames
+ok   /substrates/aurora: 8 passes a frame (budget 8), 15 blurred surfaces on screen (budget 15), 18 in the page, 253 frames
+ok   /substrates/blob: 8 passes a frame (budget 8), 13 blurred surfaces on screen (budget 13), 14 in the page, 252 frames
+ok   /substrates/constellation: 6 passes a frame (budget 6), 9 blurred surfaces on screen (budget 9), 9 in the page, 250 frames
+ok   /substrates/fourier-field: 8 passes a frame (budget 8), 14 blurred surfaces on screen (budget 14), 17 in the page, 254 frames
+ok   /containers/sheet, sheet open: 7 passes a frame (budget 7), 11 blurred surfaces on screen (budget 11), 11 in the page, 253 frames
+ok   /containers/sheet, sheet closed: 5 passes a frame (budget 5), 7 blurred surfaces on screen (budget 7), 7 in the page, 251 frames
+ok   /containers/sheet, detented sheet open: 9 passes a frame (budget 9), 11 blurred surfaces on screen (budget 11), 11 in the page, 252 frames
+exit 0
+$ npm run perf:count -- --plant
+OVER /: 4 passes a frame (budget 2), 3 blurred surfaces on screen (budget 2), 31 in the page, 255 frames
+OVER /dock/nav: 6 passes a frame (budget 5), 7 blurred surfaces on screen (budget 6), 7 in the page, 250 frames
+OVER /dock/rail: 6 passes a frame (budget 5), 7 blurred surfaces on screen (budget 6), 7 in the page, 258 frames
+OVER /foundations/typography: 5 passes a frame (budget 4), 5 blurred surfaces on screen (budget 4), 5 in the page, 247 frames
+OVER /forms/select: 5 passes a frame (budget 4), 8 blurred surfaces on screen (budget 7), 8 in the page, 250 frames
+OVER /display/surface: 6 passes a frame (budget 5), 8 blurred surfaces on screen (budget 7), 8 in the page, 257 frames
+OVER /substrates/aurora: 9 passes a frame (budget 8), 16 blurred surfaces on screen (budget 15), 19 in the page, 264 frames
+OVER /substrates/blob: 9 passes a frame (budget 8), 14 blurred surfaces on screen (budget 13), 15 in the page, 263 frames
+OVER /substrates/constellation: 7 passes a frame (budget 6), 10 blurred surfaces on screen (budget 9), 10 in the page, 266 frames
+OVER /substrates/fourier-field: 9 passes a frame (budget 8), 15 blurred surfaces on screen (budget 14), 18 in the page, 257 frames
+OVER /containers/sheet, sheet open: 8 passes a frame (budget 7), 12 blurred surfaces on screen (budget 11), 12 in the page, 262 frames
+OVER /containers/sheet, sheet closed: 6 passes a frame (budget 5), 8 blurred surfaces on screen (budget 7), 8 in the page, 252 frames
+OVER /containers/sheet, detented sheet open: 10 passes a frame (budget 9), 12 blurred surfaces on screen (budget 11), 12 in the page, 249 frames
+over budget: /, /dock/nav, /dock/rail, /foundations/typography, /forms/select, /display/surface, /substrates/aurora, /substrates/blob, /substrates/constellation, /substrates/fourier-field, /containers/sheet, sheet open, /containers/sheet, sheet closed, /containers/sheet, detented sheet open
+exit 1

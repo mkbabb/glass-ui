@@ -1,0 +1,719 @@
+diff --git a/README.md b/README.md
+index 39f2c88..c6b81d2 100644
+--- a/README.md
++++ b/README.md
+@@ -225,6 +225,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ 
+ **A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
+ 
++**Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host, or on the page round it, for solid cards inside one.
++
+ **The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
+ 
+ **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+diff --git a/demo/main.ts b/demo/main.ts
+index b0bf899..df740ee 100644
+--- a/demo/main.ts
++++ b/demo/main.ts
+@@ -11,6 +11,18 @@ declare global {
+     }
+ }
+ 
++// The built page links its stylesheet after the boot shell, so the shell paints first
++// (demo/vite.demo-dist.config.ts). A route's own stylesheet is added to the head and has to
++// come after this one, so it moves there before the router starts. The browser reads it
++// again from its cache; the boot shell, which has its own styles, stands meanwhile.
++const styles = document.querySelector('body > link[rel="stylesheet"]');
++const styled = new Promise<void>((resolve) => {
++    if (!styles) return resolve();
++    styles.addEventListener("load", () => resolve(), { once: true });
++    styles.addEventListener("error", () => resolve(), { once: true });
++    document.head.append(styles);
++});
++
+ const app = createApp(App_).use(router);
+ 
+ // Surface route-component failures in the console with the
+@@ -70,7 +82,15 @@ if (captureRoute) {
+     // Await the router; beforeResolve eagerly resolves
+     // the first navigation's lazy chunk) BEFORE mount, so the first paint is the resolved
+     // page, never an empty <RouterView> + the "Pick a story" flash.
+-    void router.isReady().then(() => app.mount("#app"));
++    void Promise.all([router.isReady(), styled]).then(() => {
++        app.mount("#app");
++        // Only a marked page needs the check, so its module stays out of the boot graph.
++        if (document.documentElement.dataset.glassPower) {
++            void import("@glass/composables/dark/glassPowerSyncScript").then((power) =>
++                power.confirmGlassPower(),
++            );
++        }
++    });
+ }
+ 
+ /**
+@@ -119,7 +139,7 @@ async function bootCaptureMode(
+     const target = extraStr
+         ? `${route}${route.includes("?") ? "&" : "?"}${extraStr}`
+         : route;
+-    await router.isReady();
++    await Promise.all([router.isReady(), styled]);
+     appInstance.mount("#app");
+     if (router.currentRoute.value.fullPath !== target) {
+         await router.push(target).catch((e) => {
+diff --git a/demo/vite.demo-dist.config.ts b/demo/vite.demo-dist.config.ts
+index b6401af..bbc48aa 100644
+--- a/demo/vite.demo-dist.config.ts
++++ b/demo/vite.demo-dist.config.ts
+@@ -44,6 +44,29 @@ function normalizeDemoCssAssets(): Plugin {
+     };
+ }
+ 
++// The built page's one stylesheet goes after the boot shell instead of in the head. A
++// stylesheet holds back only what follows it, so the shell in `#app` paints on the first
++// response, and the app's module script still waits for the styles.
++function stylesAfterBootShell(): Plugin {
++    return {
++        name: "glass-ui:styles-after-boot-shell",
++        apply: "build",
++        transformIndexHtml: {
++            order: "post",
++            handler(html) {
++                const links = html.match(/\s*<link rel="stylesheet"[^>]*>/g) ?? [];
++                const entry = '<script type="module"';
++                const bare = links.reduce((page, link) => page.replace(link, ""), html);
++                const end = bare.lastIndexOf("<script>");
++                if (links.length === 0 || end < 0 || !bare.includes(entry)) {
++                    throw new Error("the built index.html has no stylesheet, probe or entry");
++                }
++                return bare.slice(0, end) + links.join("").trim() + "\n" + bare.slice(end);
++            },
++        },
++    };
++}
++
+ // Cloudflare Pages reads `_headers` from the deployed directory. The template is
+ // `demo/_headers`; its CSP allows inline scripts by hash only, and the inline
+ // scripts (the text face's load, the dark-mode stamp) are known only once the HTML is
+@@ -119,6 +142,7 @@ export default defineConfig({
+         vue(),
+         darkModeStamp(),
+         normalizeDemoCssAssets(),
++        stylesAfterBootShell(),
+         pagesHeaders(),
+         pagesAssetMiss(),
+     ],
+diff --git a/index.html b/index.html
+index 715cfe1..85246d7 100644
+--- a/index.html
++++ b/index.html
+@@ -78,7 +78,61 @@
+              (`@import "../src/styles/index.css"`, the union for HMR simplicity). -->
+     </head>
+     <body>
+-        <div id="app"></div>
++        <!-- What paints before any script or stylesheet arrives: the shell's own frame,
++             the rail, the pager and a page of placeholder lines, on the ground colour
++             vite.dark-stamp.ts sets. Vue's mount replaces it. The numbers are the shell's
++             (demo/shell/dock-nav.css) and the colours are the light and dark plate and
++             ink of the tokens, written out because no token is loaded yet. It is an SVG
++             because a browser counts painted shapes as the page's first content and a
++             box's background as nothing. -->
++        <div id="app">
++            <style>
++                .boot {
++                    position: fixed;
++                    inset: 0;
++                    width: 100%;
++                    height: 100%;
++                    fill: hsl(24 10% 10% / 0.08);
++                }
++                .boot .boot-plate {
++                    fill: hsl(30 85% 97% / 0.89);
++                }
++                .dark .boot {
++                    fill: hsl(36 14% 90% / 0.1);
++                }
++                .dark .boot .boot-plate {
++                    fill: oklch(0.17 0.03 70 / 0.5);
++                }
++                .boot-page rect {
++                    x: 16px;
++                    width: calc((100% - 32px) * var(--part));
++                }
++                .boot-rail {
++                    display: none;
++                }
++                @media (width > 48rem) and (orientation: landscape) {
++                    .boot-rail {
++                        display: inline;
++                        height: calc(100% - 32px);
++                    }
++                    .boot-page rect {
++                        x: 100px;
++                        width: calc((100% - 120px) * var(--part));
++                    }
++                }
++            </style>
++            <svg class="boot" aria-hidden="true">
++                <rect class="boot-plate boot-rail" x="8" y="16" width="64" height="90%" rx="32" />
++                <g class="boot-page">
++                    <rect style="--part: 0.45" y="20" height="36" rx="12" />
++                    <rect style="--part: 0.75" y="72" height="16" rx="8" />
++                    <rect style="--part: 1" y="112" height="320" rx="16" />
++                </g>
++                <svg x="50%" y="100%" overflow="visible">
++                    <rect class="boot-plate" x="-150" y="-72" width="300" height="60" rx="30" />
++                </svg>
++            </svg>
++        </div>
+         <script type="module" src="/demo/main.ts"></script>
+     </body>
+ </html>
+diff --git a/package.json b/package.json
+index fac38d3..f972d52 100644
+--- a/package.json
++++ b/package.json
+@@ -526,6 +526,7 @@
+         "iter-check": "vue-tsc --noEmit --project tsconfig.src.json",
+         "iter-test": "vitest run --reporter=verbose",
+         "iter-test-watch": "vitest --watch",
++        "perf:count": "node scripts/perf/count.mjs",
+         "prepare": "npm run build",
+         "prepublishOnly": "npm run typecheck && npm run build && npm test",
+         "profile:bundle": "node scripts/profile-bundle.mjs",
+diff --git a/scripts/perf/budget.json b/scripts/perf/budget.json
+new file mode 100644
+index 0000000..840ae86
+--- /dev/null
++++ b/scripts/perf/budget.json
+@@ -0,0 +1,18 @@
++{
++    "about": "The most render passes a frame and blurred surfaces on screen each route may draw at 1440x900 (scripts/perf/count.mjs). A budget only goes down.",
++    "routes": [
++        {"route": "/", "onScreen": 2, "perFrame": 2},
++        {"route": "/dock/nav", "onScreen": 6, "perFrame": 5},
++        {"route": "/dock/rail", "onScreen": 6, "perFrame": 5},
++        {"route": "/foundations/typography", "onScreen": 4, "perFrame": 4},
++        {"route": "/forms/select", "onScreen": 7, "perFrame": 4},
++        {"route": "/display/surface", "onScreen": 7, "perFrame": 5},
++        {"route": "/substrates/aurora", "onScreen": 15, "perFrame": 8},
++        {"route": "/substrates/blob", "onScreen": 13, "perFrame": 8},
++        {"route": "/substrates/constellation", "onScreen": 9, "perFrame": 6},
++        {"route": "/substrates/fourier-field", "onScreen": 14, "perFrame": 8},
++        {"route": "/containers/sheet", "state": "sheet open", "onScreen": 11, "perFrame": 7},
++        {"route": "/containers/sheet", "state": "sheet closed", "steps": ["Escape"], "onScreen": 7, "perFrame": 5},
++        {"route": "/containers/sheet", "state": "detented sheet open", "steps": ["Escape", "On"], "onScreen": 11, "perFrame": 9}
++    ]
++}
+diff --git a/scripts/perf/count.mjs b/scripts/perf/count.mjs
+new file mode 100644
+index 0000000..db8f00c
+--- /dev/null
++++ b/scripts/perf/count.mjs
+@@ -0,0 +1,148 @@
++// count.mjs — what the glass costs, as counts: backdrop surfaces, and render passes per frame.
++//
++//   npm run demo:dist:build && npm run perf:count
++//
++// Serves dist-demo and opens each route of budget.json at rest in headless Chromium on the
++// GPU. A frame's render passes are `DirectRenderer::DrawRenderPass` events over
++// `DirectRenderer::DrawFrame` events in the browser's own trace. A count does not move with
++// machine load, so it can gate where a time cannot. Exits 1 when a route is over its budget,
++// or when the trace holds no frames.
++//
++//   --plant   lay one full-bleed `.glass-floating` over each page first: the run must fail.
++//   --write   print the readings as budget rows instead of judging them.
++//
++// `--use-angle=metal` and `--ignore-gpu-blocklist` are the GPU: without them headless
++// Chromium rasterizes in software and draws other passes than a reader's browser does.
++import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
++import { createServer } from "node:http";
++import { extname, join, resolve } from "node:path";
++import { chromium } from "playwright";
++
++const ROOT = resolve(import.meta.dirname, "../..");
++const DIST = join(ROOT, "dist-demo");
++const plant = process.argv.includes("--plant");
++const write = process.argv.includes("--write");
++const { routes } = JSON.parse(readFileSync(new URL("./budget.json", import.meta.url), "utf8"));
++const TYPES = {
++    ".css": "text/css",
++    ".html": "text/html",
++    ".js": "text/javascript",
++    ".svg": "image/svg+xml",
++    ".woff2": "font/woff2",
++};
++
++if (!existsSync(join(DIST, "index.html"))) {
++    console.error("no dist-demo: run `npm run demo:dist:build` first");
++    process.exit(1);
++}
++
++const server = createServer((req, res) => {
++    const asked = join(DIST, new URL(req.url, "http://x").pathname);
++    const file = existsSync(asked) && statSync(asked).isFile() ? asked : join(DIST, "index.html");
++    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
++    createReadStream(file).pipe(res);
++});
++await new Promise((done) => server.listen(0, "127.0.0.1", done));
++const base = `http://127.0.0.1:${server.address().port}`;
++
++/** Every element or pseudo-element that filters its backdrop, and those on screen. */
++function countSurfaces() {
++    let surfaces = 0;
++    let onScreen = 0;
++    for (const el of document.querySelectorAll("*")) {
++        for (const pseudo of [null, "::before", "::after"]) {
++            const style = getComputedStyle(el, pseudo);
++            if (style.backdropFilter === "none") continue;
++            if (pseudo && style.content === "none") continue;
++            surfaces++;
++            const box = el.getBoundingClientRect();
++            const inside = box.bottom > 0 && box.top < innerHeight && box.right > 0 && box.left < innerWidth;
++            if (box.width && box.height && inside && style.visibility !== "hidden") onScreen++;
++        }
++    }
++    return { surfaces, onScreen };
++}
++
++async function trace(context, page) {
++    const cdp = await context.newCDPSession(page);
++    const counts = {};
++    cdp.on("Tracing.dataCollected", ({ value }) => {
++        for (const { name } of value) counts[name] = (counts[name] ?? 0) + 1;
++    });
++    await cdp.send("Tracing.start", {
++        traceConfig: { includedCategories: ["viz", "benchmark"] },
++        transferMode: "ReportEvents",
++    });
++    // A page at rest draws no frame of its own, so an off-screen-sized pixel asks for one.
++    await page.evaluate(
++        () =>
++            new Promise((done) => {
++                const dot = document.createElement("div");
++                dot.style.cssText = "position:fixed;top:0;left:0;width:1px;height:1px;z-index:2147483647";
++                document.body.append(dot);
++                const start = performance.now();
++                let i = 0;
++                const step = (now) => {
++                    dot.style.background = i++ % 2 ? "#000" : "#fff";
++                    if (now - start < 2000) return requestAnimationFrame(step);
++                    dot.remove();
++                    done();
++                };
++                requestAnimationFrame(step);
++            }),
++    );
++    const complete = new Promise((done) => cdp.once("Tracing.tracingComplete", done));
++    await cdp.send("Tracing.end");
++    await complete;
++    const frames = counts["DirectRenderer::DrawFrame"] ?? 0;
++    const passes = counts["DirectRenderer::DrawRenderPass"] ?? 0;
++    return { frames, perFrame: frames ? Number((passes / frames).toFixed(2)) : null };
++}
++
++const over = [];
++const browser = await chromium.launch({
++    args: ["--enable-unsafe-webgpu", "--ignore-gpu-blocklist", "--use-angle=metal"],
++});
++try {
++    for (const row of routes) {
++        const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
++        try {
++            const page = await context.newPage();
++            await page.goto(base + row.route, { waitUntil: "networkidle" });
++            await page.waitForTimeout(2000);
++            for (const step of row.steps ?? []) {
++                if (step === "Escape") await page.keyboard.press(step);
++                else await page.getByText(step, { exact: true }).last().click();
++                await page.waitForTimeout(1000);
++            }
++            if (plant) {
++                await page.evaluate(() => {
++                    const pane = document.createElement("div");
++                    pane.className = "glass-floating";
++                    pane.style.cssText = "position:fixed;inset:0;z-index:2147483646";
++                    document.body.append(pane);
++                });
++                await page.waitForTimeout(500);
++            }
++            const read = { ...(await page.evaluate(countSurfaces)), ...(await trace(context, page)) };
++            const name = row.state ? `${row.route}, ${row.state}` : row.route;
++            const pass = read.frames > 0 && read.perFrame <= row.perFrame && read.onScreen <= row.onScreen;
++            if (!pass) over.push(name);
++            console.log(
++                write
++                    ? JSON.stringify({ ...row, onScreen: read.onScreen, perFrame: read.perFrame })
++                    : `${pass ? "ok  " : "OVER"} ${name}: ${read.perFrame} passes a frame (budget ${row.perFrame}), ${read.onScreen} blurred surfaces on screen (budget ${row.onScreen}), ${read.surfaces} in the page, ${read.frames} frames`,
++            );
++        } finally {
++            await context.close();
++        }
++    }
++} finally {
++    await browser.close();
++    server.closeAllConnections();
++    server.close();
++}
++if (!write && over.length) {
++    console.error(`over budget: ${over.join(", ")}`);
++    process.exit(1);
++}
+diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
+index 5bebe8c..516263d 100644
+--- a/src/components/dialog/styles.css
++++ b/src/components/dialog/styles.css
+@@ -130,7 +130,7 @@
+         }
+     }
+     /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+-    :where(:root[data-glass="opaque"] [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+         --glass-level: 0;
+     }
+ 
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 1836091..fd1f9f7 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -542,7 +542,7 @@
+         }
+     }
+     /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+-    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+         --glass-level: 0;
+     }
+ 
+@@ -658,7 +658,7 @@
+        brackets do, and a flip at run time fades it first: its opacity (over the inline
+        fade glass writes on a detented or reduced sheet) on the effect clock, then
+        `display: none`, so it leaves no backdrop filter at rest. */
+-    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"]) [data-slot="glass-graded-halo"]) {
+         opacity: 0 !important;
+         display: none;
+         transition:
+diff --git a/src/composables/dark/glassPowerSyncScript.ts b/src/composables/dark/glassPowerSyncScript.ts
+new file mode 100644
+index 0000000..bf287ba
+--- /dev/null
++++ b/src/composables/dark/glassPowerSyncScript.ts
+@@ -0,0 +1,50 @@
++/**
++ * The low-power glass register: solid plates on a machine that composites without a GPU.
++ *
++ * With no GPU the browser blurs every backdrop on the CPU: one full-bleed glass plate
++ * halves the frame rate and five leave about 20 frames a second. The signal a page can
++ * read is that neither WebGL nor WebGPU is there. `data-glass-power="low"` on `<html>`
++ * carries it, and the stylesheet (styles/glass/a11y-fallback.css) then paints every plate
++ * as the solid card with no blur, the path reduced transparency takes.
++ *
++ * The mark has two halves because WebGL answers at once and WebGPU does not:
++ * `glassPowerSyncScript()` writes it before first paint from WebGL alone, and
++ * `confirmGlassPower()` lifts it after mount where a WebGPU adapter answers.
++ *
++ * A browser that draws WebGL in software reads as capable, so it keeps the blur.
++ */
++
++/** The attribute on `<html>`; its one value is `low`. */
++export const GLASS_POWER_ATTRIBUTE = "data-glass-power";
++
++/**
++ * Return the inline `<head>` script STRING that marks a machine with no GPU before first
++ * paint. Put it beside `darkModeSyncScript()`:
++ *
++ * ```html
++ * <script>${glassPowerSyncScript()}</script>
++ * ```
++ *
++ * The probe context is released at once, so it does not count against the page's own.
++ */
++export function glassPowerSyncScript(): string {
++    // fail-explicit: befitting — the emitted `<head>` script must never break first paint.
++    // A browser that refuses the probe keeps the blur.
++    return `(function(){try{var c=document.createElement("canvas"),g=c.getContext("webgl2")||c.getContext("webgl");if(g){var x=g.getExtension("WEBGL_lose_context");x&&x.loseContext()}else document.documentElement.setAttribute("${GLASS_POWER_ATTRIBUTE}","low")}catch(_){}})();`;
++}
++
++/**
++ * The second half, once the app has mounted: where the script marked the page and a
++ * WebGPU adapter answers, the mark comes off and the plates ease back to glass. Resolves
++ * to `true` where the page stays in the low-power register. It never adds the mark.
++ */
++export async function confirmGlassPower(): Promise<boolean> {
++    const root = document.documentElement;
++    if (root.getAttribute(GLASS_POWER_ATTRIBUTE) !== "low") return false;
++    const gpu = (navigator as { gpu?: { requestAdapter(): Promise<unknown> } }).gpu;
++    // fail-explicit: befitting — a refused adapter is the answer "no GPU".
++    const adapter = await gpu?.requestAdapter().catch(() => null);
++    if (!adapter) return true;
++    root.removeAttribute(GLASS_POWER_ATTRIBUTE);
++    return false;
++}
+diff --git a/src/composables/dark/index.ts b/src/composables/dark/index.ts
+index 326ec3e..a517691 100644
+--- a/src/composables/dark/index.ts
++++ b/src/composables/dark/index.ts
+@@ -19,3 +19,9 @@ export type {
+ export { installDarkModeSync } from "./installDarkModeSync";
+ export { darkModeSyncScript, DARK_MODE_STORAGE_KEY } from "./darkModeSyncScript";
+ export type { DarkModeSyncScriptOptions } from "./darkModeSyncScript";
++// The low-power glass mark: a head script like the one above, and its check after mount.
++export {
++    glassPowerSyncScript,
++    confirmGlassPower,
++    GLASS_POWER_ATTRIBUTE,
++} from "./glassPowerSyncScript";
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 00217de..3b5542f 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -54,8 +54,15 @@
+    bracket of their own answer the attribute with a twin of it, and the deep rung and
+    the veil, which hold their blur at their own element, take `none` there by the same
+    query (glass/deep.css). `data-surface="opaque"` is a different thing: it paints the
+-   one element that carries it as a card. */
+-:root[data-glass="opaque"] {
++   one element that carries it as a card.
++
++   `data-glass-power="low"` on `<html>` takes the same path, by the same rules. It is a
++   reading of the machine and not a choice: `glassPowerSyncScript()` (the `./dark`
++   subpath) writes it before first paint where the browser has no GPU to composite with,
++   and there one blurred full-bleed plate halves the frame rate. A site that never runs
++   the script never carries the mark. */
++:root[data-glass="opaque"],
++:root[data-glass-power="low"] {
+     --glass-level: 0;
+     --glass-grain-opacity: 0;
+     --glass-under-shadow-quiet: 0 0 0 0 transparent;
+@@ -64,7 +71,7 @@
+ }
+ @layer components {
+     @container style(--glass-level: 0) {
+-        :where(:root[data-glass="opaque"]) > body {
++        :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) > body {
+             --glass-blur-wash: none;
+             --glass-blur-quiet: none;
+             --glass-blur-resting: none;
+diff --git a/src/styles/glass/deep.css b/src/styles/glass/deep.css
+index 92a7be1..2ef0409 100644
+--- a/src/styles/glass/deep.css
++++ b/src/styles/glass/deep.css
+@@ -118,7 +118,7 @@
+        reaches 0. The root qualifier adds no weight, and the rule comes after both, in
+        either scheme. */
+     @container style(--glass-level: 0) {
+-        :where(:root[data-glass="opaque"]) :is(.glass-deep, [data-surface="veil"]) {
++        :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) :is(.glass-deep, [data-surface="veil"]) {
+             --glass-blur-wash: none;
+             --glass-blur-quiet: none;
+             --glass-blur-resting: none;
+diff --git a/src/styles/glass/focus-veil.css b/src/styles/glass/focus-veil.css
+index 97552c6..cfbfa10 100644
+--- a/src/styles/glass/focus-veil.css
++++ b/src/styles/glass/focus-veil.css
+@@ -181,8 +181,8 @@
+        `transition: none` while the scrim moves; the opacity and the clock here are
+        important, as the Sheet's halo's are, so a flip made while a modal opens or closes
+        fades the veil from where it stands. */
+-    :where(:root[data-glass="opaque"]) .glass-focus-veil,
+-    :where(:root[data-glass="opaque"]) .glass-focus-veil[data-engaged] {
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil,
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) .glass-focus-veil[data-engaged] {
+         opacity: 0 !important;
+         display: none;
+         transition:
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 9a2714d..2ea6c6e 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -185,7 +185,7 @@
+        weight, so the twin ranks as the bracket above does. Its blur is the overlay
+        rung's, which the switch thins and then sets to `none` from `<body>`; the level is
+        its own, so it firms in the flip's frame. */
+-    :where(:root[data-glass="opaque"]) [data-plate="firm"] {
++    :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) [data-plate="firm"] {
+         --glass-level: 0;
+     }
+ 
+diff --git a/tests/composables/dark/darkModeSyncScript.test.ts b/tests/composables/dark/darkModeSyncScript.test.ts
+index a60d699..064d2ff 100644
+--- a/tests/composables/dark/darkModeSyncScript.test.ts
++++ b/tests/composables/dark/darkModeSyncScript.test.ts
+@@ -8,6 +8,7 @@ import {
+     darkModeSyncScript,
+     type DarkModeSyncScriptOptions,
+ } from "@glass/composables/dark/darkModeSyncScript";
++import { glassPowerSyncScript } from "@glass/composables/dark/glassPowerSyncScript";
+ 
+ // The emitted IIFE runs in a `<head>`-script context where `window` is the
+ // global. Node's experimental localStorage is disabled in this env, so both
+@@ -518,15 +519,18 @@ describe("G-NO-FLASH — the parse-time stamp: precedence, determinism, write-ba
+             ) => Array<{ tag: string; children?: string; injectTo?: string }>;
+             const tags = await handler("<html><head></head><body></body></html>", {});
+ 
+-            // Two tags: the ground colour, then the theme script that picks its arm.
+-            expect(tags).toHaveLength(2);
++            // Three tags: the ground colour, the theme script that picks its arm, and the
++            // low-power mark at the end of the body.
++            expect(tags).toHaveLength(3);
++            expect(tags[2].children).toBe(glassPowerSyncScript());
++            expect(tags[2].injectTo).toBe("body");
+             expect(tags[0].tag).toBe("style");
+             expect(tags[0].children).toMatch(/^html\{background-color:rgb\([^)]*\)\}html\.dark\{background-color:rgb\([^)]*\)\}$/);
+             const script = tags[1];
+             expect(script.tag).toBe("script");
+             // `head-prepend`: before the icon link, before any stylesheet, before the
+             // module — the position is the entire point of a parse-time stamp.
+-            expect(tags.every((t) => t.injectTo === "head-prepend")).toBe(true);
++            expect(tags.slice(0, 2).every((t) => t.injectTo === "head-prepend")).toBe(true);
+             // the EMITTED bytes, not a transcription of them (sci-report transcribed;
+             // that is the failure this recipe exists to end)
+             expect(script.children).toBe(darkModeSyncScript());
+@@ -566,8 +570,8 @@ describe("G-NO-FLASH — the parse-time stamp: precedence, determinism, write-ba
+             ) => Array<{ tag: string; children?: string; injectTo?: string }>;
+             const tags = await handler("<html><head></head><body></body></html>", {});
+ 
+-            expect(tags.map((t) => t.tag)).toEqual(["style", "script"]);
+-            expect(tags.every((t) => t.injectTo === "head-prepend")).toBe(true);
++            expect(tags.map((t) => t.tag)).toEqual(["style", "script", "script"]);
++            expect(tags.slice(0, 2).every((t) => t.injectTo === "head-prepend")).toBe(true);
+             expect(tags[1].children).toBe(darkModeSyncScript());
+         },
+         30_000,
+diff --git a/tests/composables/dark/glassPowerSyncScript.test.ts b/tests/composables/dark/glassPowerSyncScript.test.ts
+new file mode 100644
+index 0000000..f2548bd
+--- /dev/null
++++ b/tests/composables/dark/glassPowerSyncScript.test.ts
+@@ -0,0 +1,61 @@
++import { afterEach, describe, expect, it, vi } from "vitest";
++import {
++    confirmGlassPower,
++    GLASS_POWER_ATTRIBUTE,
++    glassPowerSyncScript,
++} from "@glass/composables/dark/glassPowerSyncScript";
++
++const root = document.documentElement;
++const mark = () => root.getAttribute(GLASS_POWER_ATTRIBUTE);
++const run = () => new Function(glassPowerSyncScript())();
++const adapter = (answer: () => Promise<unknown>) =>
++    vi.stubGlobal("navigator", { ...navigator, gpu: { requestAdapter: answer } });
++
++afterEach(() => {
++    root.removeAttribute(GLASS_POWER_ATTRIBUTE);
++    vi.restoreAllMocks();
++    vi.unstubAllGlobals();
++});
++
++describe("the low-power glass mark", () => {
++    it("marks a browser with no WebGL", () => {
++        vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(null);
++        run();
++        expect(mark()).toBe("low");
++    });
++
++    it("leaves a browser with WebGL alone, and releases the probe's context", () => {
++        const loseContext = vi.fn();
++        const gl = { getExtension: () => ({ loseContext }) };
++        vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(gl as never);
++        run();
++        expect(mark()).toBeNull();
++        expect(loseContext).toHaveBeenCalledOnce();
++    });
++
++    it("keeps the blur where the probe throws", () => {
++        vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockImplementation(() => {
++            throw new Error("refused");
++        });
++        expect(run).not.toThrow();
++        expect(mark()).toBeNull();
++    });
++
++    it("lifts the mark after mount where a WebGPU adapter answers, and only there", async () => {
++        root.setAttribute(GLASS_POWER_ATTRIBUTE, "low");
++        adapter(async () => null);
++        expect(await confirmGlassPower()).toBe(true);
++        expect(mark()).toBe("low");
++        adapter(() => Promise.reject(new Error("no adapter")));
++        expect(await confirmGlassPower()).toBe(true);
++        adapter(async () => ({}));
++        expect(await confirmGlassPower()).toBe(false);
++        expect(mark()).toBeNull();
++    });
++
++    it("never adds the mark itself", async () => {
++        adapter(async () => null);
++        expect(await confirmGlassPower()).toBe(false);
++        expect(mark()).toBeNull();
++    });
++});
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index 943a2f3..dd7ab77 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -131,7 +131,7 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
+         // inline with `transition: none` while the scrim moves, and a flip made then must
+         // still fade it from where it stands rather than take it away in one frame.
+         const rule = veil.match(
+-            /:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil,\s*:where\(:root\[data-glass="opaque"\]\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
++            /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) \.glass-focus-veil,\s*:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) \.glass-focus-veil\[data-engaged\]\s*\{([^}]*)\}/,
+         )?.[1] ?? "";
+         expect(rule).toMatch(/opacity:\s*0 !important;/);
+         expect(rule).toMatch(/display:\s*none;/);
+diff --git a/tests/styles/opaque-flip.test.ts b/tests/styles/opaque-flip.test.ts
+index d38b286..16a1747 100644
+--- a/tests/styles/opaque-flip.test.ts
++++ b/tests/styles/opaque-flip.test.ts
+@@ -36,7 +36,7 @@ describe("a runtime flip of the opaque switch", () => {
+     });
+ 
+     it("sets no blur token at the root, so each blur thins with the level", () => {
+-        const sw = block(fallback, /:root\[data-glass="opaque"\]\s*\{/);
++        const sw = block(fallback, /:root\[data-glass="opaque"\],\s*:root\[data-glass-power="low"\]\s*\{/);
+         expect(sw).toMatch(/--glass-level:\s*0;/);
+         expect(sw).toMatch(/--glass-grain-opacity:\s*0;/);
+         for (const t of BLURS) expect(sw, t).not.toContain(t);
+@@ -44,16 +44,16 @@ describe("a runtime flip of the opaque switch", () => {
+ 
+     it("lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil", () => {
+         const q = block(fallback, /@container style\(--glass-level: 0\)\s*\{/);
+-        const body = block(q, /:where\(:root\[data-glass="opaque"\]\) > body\s*\{/);
++        const body = block(q, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) > body\s*\{/);
+         for (const t of [...BLURS, "--control-surface-blur"]) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
+         const deep = block(read("src/styles/glass/deep.css"), /@container style\(--glass-level: 0\)\s*\{/);
+-        expect(deep).toMatch(/:where\(:root\[data-glass="opaque"\]\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
++        expect(deep).toMatch(/:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
+         for (const t of [...BLURS, "--veil-clarity"]) expect(deep, t).toMatch(new RegExp(`${t}:\\s*none;`));
+     });
+ 
+     it("fades the strong scrim's halo and then takes it away", () => {
+         const sheet = read("src/components/sheet/styles.css");
+-        const halo = block(sheet, /:where\(:root\[data-glass="opaque"\] \[data-slot="glass-graded-halo"\]\)\s*\{/);
++        const halo = block(sheet, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\) \[data-slot="glass-graded-halo"\]\)\s*\{/);
+         expect(halo).toMatch(/opacity:\s*0 !important;/);
+         expect(halo).toMatch(/display:\s*none;/);
+         expect(halo).toMatch(/opacity var\(--duration-fast\) var\(--ease-standard\),\s*display var\(--duration-fast\) allow-discrete/);
+diff --git a/vite.dark-stamp.ts b/vite.dark-stamp.ts
+index 5560470..298d43d 100644
+--- a/vite.dark-stamp.ts
++++ b/vite.dark-stamp.ts
+@@ -1,6 +1,7 @@
+ import type { Plugin } from "vite";
+ 
+ import { darkModeSyncScript } from "./src/composables/dark/darkModeSyncScript";
++import { glassPowerSyncScript } from "./src/composables/dark/glassPowerSyncScript";
+ 
+ /**
+  * The demo's parse-time theme stamp: glass-ui's own head script, plus the ground
+@@ -29,6 +30,10 @@ export function darkModeStamp(): Plugin {
+         transformIndexHtml: () => [
+             { tag: "style", children: demoGroundStyle, injectTo: "head-prepend" },
+             { tag: "script", children: darkModeSyncScript(), injectTo: "head-prepend" },
++            // Last in the body: the probe waits on the GPU process, and the boot shell above
++            // it has no glass to decide. The app's script runs after it, so no plate paints
++            // before the mark.
++            { tag: "script", children: glassPowerSyncScript(), injectTo: "body" },
+         ],
+     };
+ }

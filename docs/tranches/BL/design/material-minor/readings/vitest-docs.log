@@ -1,0 +1,87 @@
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-minor/trees/mm
+
+ ❯ tests/gates/gate-register.test.ts (22 tests | 4 failed) 270ms
+     × every seat and every rostered row resolves to an executable 44ms
+     × states both figures — the 60 doc seats and the measured code register 14ms
+     × BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT 2ms
+     × BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > every seat and every rostered row resolves to an executable
+AssertionError: roster sha256 851a4d71e2036b07353ce113c2846879ed2887c1e54ab15691d937c8a371fe66 != pinned d7321c8200ffdb2366d0faffb8201dce899dcd1cd44e5f0961da08872368bd7f — the C20 pin cut at BK #65 no longer describes the file on disk
+active spring.projection.byte-sync: sourcePath missing — tests/composables/motion/springProjection.test.ts
+active spring.projection.peak-overshoot: sourcePath missing — tests/composables/motion/springProjection.test.ts: expected [ …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "roster sha256 851a4d71e2036b07353ce113c2846879ed2887c1e54ab15691d937c8a371fe66 != pinned d7321c8200ffdb2366d0faffb8201dce899dcd1cd44e5f0961da08872368bd7f — the C20 pin cut at BK #65 no longer describes the file on disk",
++   "active spring.projection.byte-sync: sourcePath missing — tests/composables/motion/springProjection.test.ts",
++   "active spring.projection.peak-overshoot: sourcePath missing — tests/composables/motion/springProjection.test.ts",
++ ]
+
+ ❯ tests/gates/gate-register.test.ts:113:65
+    111|     it("every seat and every rostered row resolves to an executable", …
+    112|         const report = verifyGateRegister(realIo);
+    113|         expect(report.violations, report.violations.join("\n")).toEqua…
+       |                                                                 ^
+    114|     });
+    115|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > states both figures — the 60 doc seats and the measured code register
+AssertionError: expected '851a4d71e2036b07353ce113c2846879ed288…' to be 'd7321c8200ffdb2366d0faffb8201dce899dc…' // Object.is equality
+
+Expected: "d7321c8200ffdb2366d0faffb8201dce899dcd1cd44e5f0961da08872368bd7f"
+Received: "851a4d71e2036b07353ce113c2846879ed2887c1e54ab15691d937c8a371fe66"
+
+ ❯ tests/gates/gate-register.test.ts:138:37
+    136|
+    137|         // The provenance pin #9/#65 quote.
+    138|         expect(report.rosterSha256).toBe(PINNED_ROSTER_SHA256);
+       |                                     ^
+    139|
+    140|         // Figure A is read from its AUTHORITY, not from the register'…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a `describe.skip(` block leaves every rostered row beneath it ABSENT
+Error: ENOENT: no such file or directory, open 'tests/composables/motion/springProjection.test.ts'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:88:31
+ ❯ tests/gates/gate-register.test.ts:321:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  tests/gates/gate-register.test.ts > the gate register binds (G-GATE-BUDGET) > BITE — a live `it.only(` leaves its rostered siblings ABSENT, itself bound
+Error: ENOENT: no such file or directory, open 'tests/composables/motion/springProjection.test.ts'
+ ❯ Object.read tests/gates/gate-register.test.ts:34:29
+     32|
+     33| const realIo = {
+     34|     read: (path: string) => readFileSync(path, "utf8"),
+       |                             ^
+     35|     exists: (path: string) => existsSync(path),
+     36| };
+ ❯ blockVictim tests/gates/gate-register.test.ts:88:31
+ ❯ tests/gates/gate-register.test.ts:344:46
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+ Test Files  1 failed | 50 passed (51)
+      Tests  4 failed | 639 passed | 1 expected fail | 1 skipped (645)
+   Start at  16:28:44
+   Duration  14.16s (transform 1.03s, setup 1.99s, import 2.93s, tests 8.11s, environment 8.41s)
+

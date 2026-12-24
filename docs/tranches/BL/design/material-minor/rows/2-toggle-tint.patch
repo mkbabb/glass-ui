@@ -1,0 +1,174 @@
+diff --git a/README.md b/README.md
+index a8b3b5f..39f2c88 100644
+--- a/README.md
++++ b/README.md
+@@ -223,6 +223,8 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ 
+ **Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
+ 
++**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
++
+ **The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
+ 
+ **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 327e7e0..e8483ca 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -100,6 +100,15 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
++       THE TINT. `--toggle-tint`, set on an item or on the group, is the colour of the
++       on-state's three channels: the fill at 20%, the rim at 55%, and the words.
++       The words keep the tint's hue. Their lightness is bounded, and so is their chroma,
++       because a saturated colour reads darker or lighter than its OKLCH lightness says
++       and leaves sRGB near either end. Both bounds are solved over every tint on the
++       hovered fill (tests/styles/material-bound.test.ts): 4.5:1 on the page's field fill,
++       and seated in a Popover over any ground. Unset, all three are the page's ink. It
++       paints nothing on an item that is off.
++
+        THE FILL IS THE BACKGROUND COLOUR, the wash mixed over the field fill, so a site's
+        own `background-color` on a pressed item replaces it, as it always has, and the
+        hover's own rule replaces the hover's. Hovered, the wash takes 4 points more. The
+@@ -121,23 +130,23 @@
+         --_on-fill: 20%;
+         --_on-step: 0%;
+         --_on-ink: oklch(
+-            from var(--foreground) min(l, 0.36) min(c, 0.14) h / 1
++            from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1
+         );
+         /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
+         --_on-rim: oklch(
+-            from var(--foreground) min(l, 0.27) min(c, 0.14) h / 1
++            from var(--toggle-tint, var(--foreground)) min(l, 0.27) min(c, 0.14) h / 1
+         );
+         background-color: color-mix(
+             in oklab,
+             var(--control-surface-bg, var(--input-on-glass)),
+-            var(--foreground) calc(var(--_on-fill) + var(--_on-step))
++            var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
+         );
+         color: var(--_on-ink);
+     }
+ 
+     :where(.dark) .toggle-group__item[data-state="on"] {
+         --_on-ink: oklch(
+-            from var(--foreground) max(l, 0.9) min(c, 0.1) h / 1
++            from var(--toggle-tint, var(--foreground)) max(l, 0.9) min(c, 0.1) h / 1
+         );
+         --_on-rim: var(--_on-ink);
+     }
+@@ -147,7 +156,7 @@
+     :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
+         --_on-fill: 15%;
+         --_on-ink: oklch(
+-            from var(--foreground) max(l, 0.94) min(c, 0.08) h / 1
++            from var(--toggle-tint, var(--foreground)) max(l, 0.94) min(c, 0.08) h / 1
+         );
+     }
+ 
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index ade26ac..de3005c 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -131,7 +131,7 @@
+     }
+     /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+        so the selection reads in dark as well as light. The ink is the item's own
+-       (`--_on-rim`, toggle-group/styles.css). */
++       (`--_on-rim`, toggle-group/styles.css), which a site may tint. */
+     .control-surface[data-state="on"] {
+         --control-surface-rim: color-mix(
+             in oklab,
+@@ -156,7 +156,8 @@
+     /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
+        or backdrop of its own, and its hover still steps the fill. Its edge is the
+        perimeter ink at the rung the seat carries, 3:1 against the plate: a Select
+-       trigger's always, a toggle item's while on (it keeps its fill), none while off. */
++       trigger's always, a toggle item's while on (it keeps its fill, and a tinted one
++       its tint), none while off. */
+     :is([data-seats], .glass-dock) .control-surface {
+         --control-surface-bg: transparent;
+         --glass-floor-fill: transparent;
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index c813ac4..03ed25a 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -336,9 +336,10 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+     it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+         const css = withoutForcedColors(code(LANE_SHEET));
+         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        // the fill is the background colour, so a site's own replaces it
++        // the fill is the background colour, so a site's own replaces it; a site's
++        // `--toggle-tint` stands in for the ink
+         expect(on).toContain("--_on-fill: 20%;");
+-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--foreground) calc(var(--_on-fill) + var(--_on-step)) );");
++        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
+         expect(on).not.toContain("--control-surface-fill");
+         expect(on).toContain("color: var(--_on-ink);");
+         // the rim is the register's on rim, a registered colour (control-surfaces.css)
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+index ce1a967..179aa7e 100644
+--- a/tests/styles/material-bound.test.ts
++++ b/tests/styles/material-bound.test.ts
+@@ -89,6 +89,59 @@ describe("the error red holds on a dark plate at the bound, over white", () => {
+     });
+ });
+ 
++// `--toggle-tint` takes any colour (components/toggle-group/styles.css), so its words are
++// read here over a grid of every tint, on the hovered fill, on the page's field fill and
++// seated in a plate at the bound over the worst ground.
++type Lch = [number, number, number];
++const toLch = (c: Rgb): Lch => {
++    const [r, g, b] = c.map(decode);
++    const l = Math.cbrt(0.4122214708 * r + 0.5363325363 * g + 0.0514459929 * b);
++    const m = Math.cbrt(0.2119034982 * r + 0.6806995451 * g + 0.1073969566 * b);
++    const s = Math.cbrt(0.0883024619 * r + 0.2817188376 * g + 0.6299787005 * b);
++    const x = 1.9779984951 * l - 2.428592205 * m + 0.4505937099 * s;
++    const y = 0.0259040371 * l + 0.7827717662 * m - 0.808675766 * s;
++    return [
++        0.2104542553 * l + 0.793617785 * m - 0.0040720468 * s,
++        Math.hypot(x, y),
++        (Math.atan2(y, x) * 180) / Math.PI,
++    ];
++};
++const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++const step = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
++const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
++    const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
++    return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
++});
++const [light, darkPage, darkSeat] = arms;
++const steps = [0, 51, 102, 153, 204, 255];
++const tints = steps.flatMap((r) => steps.flatMap((g) => steps.map((b) => [r / 255, g / 255, b / 255] as Rgb)));
++const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
++    const [l, c, h] = toLch(tint);
++    return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
++};
++/** The lowest contrast of any tint's words on its hovered fill over `ground`. */
++const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
++    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + step, ground))));
++
++describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
++    it("declares three arms: light, dark, and seated in dark", () => {
++        expect(arms).toHaveLength(3);
++        expect(darkPage.selector).toContain(":where(.dark)");
++        expect(darkSeat.selector).toContain("[data-seats]");
++        expect(step).toBeGreaterThan(0);
++    });
++    it("light: on the page, and seated over black", () => {
++        expect(worst(light, rgb(read(onGlass, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
++        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
++        expect(worst(light, plate)).toBeGreaterThanOrEqual(4.5);
++    });
++    it("dark: on the page, and seated over white", () => {
++        expect(worst(darkPage, rgb(read(dark, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
++        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
++        expect(worst(darkSeat, plate)).toBeGreaterThanOrEqual(4.5);
++    });
++});
++
+ // A rung is arithmetic resolved where it is declared, so a `.dark` element below the light arm
+ // declares the sums again. It stands in two places: under a light page's root, and in a shadow
+ // root, where `:root` matches nothing and the host carries the light arm.

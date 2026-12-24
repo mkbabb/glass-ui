@@ -1,0 +1,1945 @@
+diff --git a/README.md b/README.md
+index fee8bd9..a8b3b5f 100644
+--- a/README.md
++++ b/README.md
+@@ -221,7 +221,9 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ | Floating | `.glass-floating` | Popovers, tooltips, dropdowns                 |
+ | Overlay  | `.glass-overlay`  | Dialogs, command palette, modals              |
+ 
+-**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55 where the page carries 0.48, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
++**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a selected toggle item keeps its fill and its edge. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
++
++**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
+ 
+ **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+ 
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 61379cf..89eaccb 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -45,8 +45,8 @@
+         --field-control-height: var(--control-h-md);
+ 
+         /* ── THE ONE INK ──
+-           A control's own edge is the PERIMETER rung (`--ink-perimeter`, 0.48 —
+-           tokens/color-radius.css §1.2, the 3.0:1 rung landed by #68). HEAD wrote
++           A control's own edge is the PERIMETER rung (`--ink-perimeter`, 0.55 —
++           tokens/color-radius.css §1.2, the 3:1 rung). HEAD wrote
+            1.5px at 0.05, a composited boundary mass of 0.075 against the 0.48 the
+            ladder rules — 6.4× short, and a HALF-PIXEL stroke on top of it. One
+            rung, one width: −0.5px of stroke buys 6.4× of mass. */
+@@ -71,8 +71,9 @@
+             );
+ 
+         /* ── THE FILL ──
+-           The shared control REST register handle. It resolves `--input-on-glass`,
+-           which is OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
++           The shared control REST register, `--input-on-glass`, which a Select trigger
++           paints too (glass/control-surfaces.css), so the two are one surface. It is
++           OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
+            `backdrop-filter` below is currently inert and the field sits ~6 L
+            ABOVE the page where A10 rules a recess. SEAM, NOT A WORKAROUND: the
+            token's transmissive re-anchor is #22 W-FROST's cut and is the second
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index adaa3e6..a0d69e8 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -1,16 +1,33 @@
+ /* Imported after utilities.css so menu state wins at equal specificity. */
++
++/* A row's quieter ink and its error red (below). Registered, so a change of either tweens
++   on the row's clock and carries every word and mark on the row that reads it. */
++@property --_row-muted {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
++@property --_row-red {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
+ @layer components {
+     /* A menu ROW is not a lens. It carries a hover FILL and nothing else — no
+        `backdrop-filter`, no rung — because the open menu's own plate is the one backdrop
+        sample for that visual body, and a row-level filter inside it would be a plate
+        nested in a plate for the width of one line of text. (The token home used to
+-       describe the row as "the quiet tier"; it never resolved a tier.) The fill reads
+-       the quiet rung's plate colour so the row still belongs to the ladder. */
++       describe the row as "the quiet tier"; it never resolved a tier.) The fill is an
++       ACCENT TINT, the warm amber at the selected fill's alpha: a plate colour over the
++       menu's own plate paints nothing in light and next to nothing in dark, and a plain
++       ink wash reads as a grey bar. A pressed row takes the tint at twice the alpha. */
+     .glass-menu-row {
+-        --menu-row-bg: var(--glass-plate-quiet);
++        --menu-row-bg: oklch(from var(--section-color-5) l c h / var(--fill-selected));
+         --menu-row-lift: -1px;
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+         --_transition-reduced:
++            --_row-muted var(--duration-control) var(--ease-standard),
++            --_row-red var(--duration-control) var(--ease-standard),
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+@@ -35,6 +52,8 @@
+            lift rides the dock spring it has always ridden, and `scale` rides the shared
+            spatial vocabulary `.interactive-item:active` writes into. */
+         transition:
++            --_row-muted var(--engage-control-engage-release) var(--ease-standard),
++            --_row-red var(--engage-control-engage-release) var(--ease-standard),
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -54,6 +73,8 @@
+         background: var(--menu-row-bg);
+         color: var(--accent-foreground);
+         transition:
++            --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
++            --_row-red var(--engage-control-engage-attack) var(--ease-standard),
+             background-color var(--engage-control-engage-attack) var(--ease-standard),
+             color var(--engage-control-engage-attack) var(--ease-standard),
+             border-color var(--engage-control-engage-attack) var(--ease-standard),
+@@ -63,6 +84,30 @@
+             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+     }
+ 
++    /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
++       shortcut, an option's description), so on a tinted row `--muted-foreground` is the
++       strong muted ink. What stands in the row reads it, and the error red, through two
++       registered colours that tween on the row's clock, so a word moves with the fill
++       whichever class set it, a site's own included. The row's own words tween as
++       `color`. */
++    .glass-menu-row {
++        --_row-muted: var(--muted-foreground);
++        --_row-red: var(--destructive);
++    }
++    :where(.glass-menu-row) > :where(:not(.glass-menu-row)) {
++        --muted-foreground: var(--_row-muted);
++        --destructive: var(--_row-red);
++    }
++    .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]),
++    .glass-menu-row[aria-current="page"] {
++        --muted-foreground: var(--muted-foreground-strong);
++    }
++    /* The red on a tinted row of a dark plate at the bound (glass/overlay-plate.css). */
++    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
++        .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
++        --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
++    }
++
+     /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
+        its strength: no weight, no caps and no second glyph. The highlight and the hover
+        outrank it, so the row the keyboard or the pointer is on still reads as the one
+@@ -102,10 +147,13 @@
+        highlight never moves the row. */
+     @media (hover: hover) {
+         .glass-menu-row:hover:not([data-disabled]) {
++            --muted-foreground: var(--muted-foreground-strong);
+             background: var(--menu-row-bg);
+             color: var(--accent-foreground);
+             translate: 0 var(--menu-row-lift);
+             transition:
++                --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
++                --_row-red var(--engage-control-engage-attack) var(--ease-standard),
+                 background-color var(--engage-control-engage-attack)
+                     var(--ease-standard),
+                 color var(--engage-control-engage-attack) var(--ease-standard),
+@@ -126,6 +174,8 @@
+                neutralized by its token, so the spatial legs are simply not listed. */
+             --menu-row-lift: 0px;
+             transition:
++                --_row-muted var(--engage-control-engage-release) var(--ease-standard),
++                --_row-red var(--engage-control-engage-release) var(--ease-standard),
+                 background-color var(--engage-control-engage-release) var(--ease-standard),
+                 color var(--engage-control-engage-release) var(--ease-standard),
+                 border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -133,10 +183,13 @@
+         }
+ 
+         /* The press keeps the row's size here (`.interactive-item`), so it shows as a
+-           fill step: the row takes the plate one rung above its highlight while pressed,
+-           under a finger as under a pointer. */
++           fill step: the row takes twice its highlight's tint while pressed,
++           under a finger as under a pointer. Twice the tint leaves no room for a quieter
++           ink, so while pressed every word on the row takes the row's own. */
+         .glass-menu-row:active:not([data-disabled]) {
+-            background: var(--glass-plate-resting);
++            --muted-foreground: var(--accent-foreground);
++            --destructive: var(--accent-foreground);
++            background: oklch(from var(--section-color-5) l c h / calc(2 * var(--fill-selected)));
+         }
+     }
+ }
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 09f75fe..4a8dd98 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -46,9 +46,14 @@
+         --button-quiet-ink: var(--muted-foreground);
+         --button-ink: var(--_button-plate-ink, var(--button-tone));
+         --button-edge: transparent;
+-        /* The glass plate's hover step, read by the hover and by the reduced-motion
+-           press below, which steps on from it. */
+-        --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
++        /* The glass plate's hover step toward the foreground; a press doubles it. */
++        --_button-hover-step: 12%;
++        /* Alpha a light plate gains while hovered, on top of that step. The plate is the
++           card already, so it gains none unless a site asks. */
++        --button-hover-veil: 0;
++        --_button-hover-rung: var(--button-hover-veil);
++        /* How much of the tone the destructive plate takes, against the shared strength. */
++        --_button-tone-weight: 1;
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
+            the words, the edge, the lift and its opacity on the control clock and the ring
+            on its own, so a hover, a press, a toggle and a disabled state fade there. No
+@@ -193,6 +198,21 @@
+         --glass-blur-floating: var(--glass-blur-quiet);
+     }
+ 
++    /* In light the plate is the card at every rung, so the primary command stands out by
++       its warm floor: the theme's own capsule warm, a third darker, at a quarter of the
++       fill. It reads as a tan plate one clear step under the secondary's cream. It is the
++       capsule's own default and not the host's hook, so a fill set on the Button or on
++       anything round it still paints. A tone's fill, below, replaces it, and there the
++       primary stands out by nearly twice the tone. */
++    .button[data-emphasis="primary"]:where(:not(.dark *)) {
++        --_button-tone-weight: 1.8;
++        --_glass-capsule-own: color-mix(
++            in oklab,
++            var(--glass-veil),
++            oklch(from var(--glass-capsule-warm) calc(l * 0.63) c h) 24%
++        );
++    }
++
+     /* ── Tone TINTS; it never replaces ────────────────────────────────────────
+        The fill is the emphasis's own composed plate mixed toward the tone at the ONE
+        shared strength — the identical seam a destructive Alert runs, so the two read as
+@@ -231,7 +251,7 @@
+         --glass-capsule-fill: color-mix(
+             in oklab,
+             var(--glass-veil),
+-            var(--destructive) var(--feedback-tone-strength)
++            var(--destructive) calc(var(--feedback-tone-strength) * var(--_button-tone-weight))
+         );
+     }
+ 
+@@ -252,6 +272,11 @@
+         --_button-plate-ink: var(--foreground);
+     }
+ 
++    :where(.dark) .button {
++        --_button-hover-step: 8%;
++        --_button-hover-rung: 0;
++    }
++
+     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
+        No material at all: the answer is fill and ink, and the fill rungs are the
+        library's own two (`--fill-hover` transient, `--fill-selected` persistent — a
+@@ -274,55 +299,23 @@
+        and stays latched, painting a command as permanently pointed-at. The coarse
+        answer is the press rung below, which every arm carries. */
+     @media (hover: hover) {
+-        /* The glass plate answers hover the way a dock seat does: its fill steps by the
+-           dock seat's own hover tint (the seat goes from no fill to the resting plate,
+-           `--glass-veil-resting` of veil ink), added to the plate's rung, so the earned
+-           darken, the warm floor and a tone tint all ride along. The capsule's warm
+-           floor takes 16% of the fill, which leaves the veil's share of the tint short
+-           of the seat's, so the rung steps a tenth over it; the full share would
+-           overshoot the seat over a bright page. It tweens on the button's
+-           `background-color` leg; nothing follows the pointer. The step is named,
+-           `--button-hover-veil` on `.button`, so the press below steps on from it. */
++        /* The glass plate answers hover by its fill, which steps toward the foreground: by
++           8% in dark, the dock seat's own dark hover (tokens/dark-arm.css), and by 12% in
++           light, the seat's light one (tokens/sizing.css). The step is one mix on the
++           capsule's rest fill (`--glass-capsule-rest`, glass/glass-capsule.css), so a
++           host's own fill, the warm floor and a tone tint all step with it, on the
++           tweened background-color. Neither endpoint is spelled as a `color-mix()`, and
++           only the fill holds one, which WebKit applies. Nothing follows the pointer. */
+         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
+                 :disabled,
+                 [aria-disabled="true"],
+                 [data-loading]
+             ) {
+-            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--button-hover-veil));
+-        }
+-
+-        /* A host that gives the plate its own fill (`--glass-capsule-fill`, a solid
+-           primary) hides the veil's step, so that fill steps 8% toward the foreground, as
+-           the dark plate's does below. With no host fill the mix is invalid and the plate
+-           keeps the veil's step; the destructive tone's fill holds the veil and steps with it. */
+-        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
+-                [data-tone="destructive"]
+-            ):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
+-            --_button-host-hover: color-mix(
+-                in oklab,
+-                var(--glass-capsule-fill),
+-                var(--foreground) 8%
+-            );
+-            background-color: var(--_button-host-hover, var(--glass-capsule-rest));
+-        }
+-
+-        /* In dark a deeper veil reads as a hole, so the plate lifts toward the
+-           foreground instead, by the 8% the dock seat's dark hover uses
+-           (tokens/dark-arm.css). One mix on the capsule's rest fill
+-           (`--glass-capsule-rest`, glass/glass-capsule.css), on the tweened
+-           background-color. Neither endpoint is spelled as a `color-mix()`, and only the
+-           fill holds one, which WebKit applies. */
+-        .dark
+-            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):hover:not(
+-                :disabled,
+-                [aria-disabled="true"],
+-                [data-loading]
+-            ) {
+-            --glass-veil-rung: var(--glass-veil-rest);
++            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
+             background-color: color-mix(
+                 in oklab,
+                 var(--glass-capsule-rest),
+-                var(--foreground) 8%
++                var(--foreground) var(--_button-hover-step)
+             );
+         }
+ 
+@@ -412,49 +405,19 @@
+     }
+ 
+     /* Under reduced motion a press keeps the box's size (`useLiquidPress` writes no
+-       scale there), so the glass arms show it as a fill step past the hover, the way a
+-       dock seat's press climbs past its hover. In light the plate takes the hover's step
+-       and two rungs more of its veil ink, on a fine pointer and a coarse one alike: a
+-       coarse pointer has no hover, and one rung over rest read 2 in oklab, under what an
+-       eye takes for a press. In dark it lifts toward the foreground by 16%, twice the
+-       hover's 8%: the dock seat's 11% press sits 3 points past that hover and read 1.6
+-       to 2.4 past it, too small a step when no squish rides with it. A host fill hides
+-       the veil, so in light that fill steps 16% toward the foreground, twice its hover's
+-       8%. With no host fill `--glass-capsule-fill` is unset, the mix is invalid, and the
+-       fallback paints the capsule's rest fill, so the veil's step shows: that is the
+-       switch between the two. The dark arm comes after the dark hover arm, at the same
+-       weight, so it wins while both match. */
++       scale there), so the glass arms show it as a fill step past the hover, twice the
++       hover's: a coarse pointer has no hover, and a smaller step reads 1.6 to 2.4 in
++       oklab past one, under what an eye takes for a press. */
+     @media (prefers-reduced-motion: reduce) {
+         .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
+                 :disabled,
+                 [aria-disabled="true"]
+             ) {
+-            --glass-veil-rung: calc(
+-                var(--glass-veil-rest) + var(--button-hover-veil) + 2 * var(--glass-veil-step)
+-            );
+-        }
+-
+-        .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):not(
+-                [data-tone="destructive"]
+-            ):active:not(:disabled, [aria-disabled="true"]) {
+-            --_button-host-press: color-mix(
+-                in oklab,
+-                var(--glass-capsule-fill),
+-                var(--foreground) 16%
+-            );
+-            background-color: var(--_button-host-press, var(--glass-capsule-rest));
+-        }
+-
+-        .dark
+-            .button:is([data-emphasis="primary"], [data-emphasis="secondary"]):active:not(
+-                :disabled,
+-                [aria-disabled="true"]
+-            ) {
+-            --glass-veil-rung: var(--glass-veil-rest);
++            --glass-veil-rung: calc(var(--glass-veil-rest) + var(--_button-hover-rung));
+             background-color: color-mix(
+                 in oklab,
+                 var(--glass-capsule-rest),
+-                var(--foreground) 16%
++                var(--foreground) calc(2 * var(--_button-hover-step))
+             );
+         }
+ 
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 3fc2783..80e9aa1 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -527,9 +527,12 @@
+         border-radius: var(--radius-control);
+     }
+     .configurator-preset-chip.is-active {
+-        /* the selected rung — re-point the capsule fill toward the quiet glass-tint
+-         * selected register via the documented override hook (NO new composite). */
+-        --glass-capsule-fill: var(--glass-plate-quiet);
++        /* the selected rung, in ink, via the documented override hook (NO new composite). */
++        --glass-capsule-fill: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--fill-selected) * 100%),
++            transparent
++        );
+     }
+ 
+     /* 5. The SIDE FLIP — a data-attr, default RIGHT.
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index 67eb09a..fb0ba9b 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -53,17 +53,18 @@
+         max-inline-size: calc(var(--_music-staff-space) * var(--_music-staff-width));
+     }
+ 
+-    /* The folio biases the ONE chromatic writer the plate has — the veil ink — toward
+-       the folio hue at the resting rung. It does NOT add a second cream layer over the
+-       rung: a plate carries exactly one plate-tint writer, and painting cream over
+-       glass is the additive read this material is built to refuse. The rung's own
++    /* The folio is the plate's one colour, the veil: the folio itself in light, its hue at
++       the ink's depth in dark. It does NOT add a second cream layer over the rung. The rung's own
+        ::after is the sole writer of the paper grain; a second copy here would paint the
+        same texture at forty times the ladder's opacity. */
+     .music-staff[data-material="folio"] .music-staff__window {
+-        --glass-veil-ink: oklch(from var(--_music-staff-folio) 0.34 c h);
++        --glass-veil-ink: var(--_music-staff-folio);
+         border-radius: var(--radius-panel);
+         color: var(--_music-staff-ink);
+     }
++    :where(.dark) .music-staff[data-material="folio"] .music-staff__window {
++        --glass-veil-ink: oklch(from var(--_music-staff-folio) 0.34 c h);
++    }
+ 
+     /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
+     .music-staff__window {
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index 8974b31..1836091 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -272,12 +272,8 @@
+      * warm ink at the two joins, and only on the detented arm — a plain sheet has nothing
+      * pinned and earns no line.
+      *
+-     * THE INK IS α 0.08, the spec's own figure (CWT-2 §3.4), spelled as TWO veil steps.
+-     * `--glass-veil-step` is 0.04 and it is the register the whole plate ladder is built
+-     * from (`glass.css:58` — every rung is `base ± n·step`), so `calc(step * 2)` mints
+-     * nothing and stays true if the register ever moves. A bare `var(--glass-veil-step)`
+-     * halved the spec silently, which is a divergence with no record; parsimony never
+-     * required it, because the doubling is as token-pure as the single. */
++     * THE INK is the in-content rule, `--ink-seam` (0.08), in the page's ink: the light
++     * veil is the card, which would draw a cream line on cream. */
+     :where(
+         [data-slot="sheet-content"][data-detents]
+             > [data-slot="sheet-content-region"]
+@@ -294,7 +290,7 @@
+         overflow: hidden;
+         padding-block-end: var(--space-body);
+         border-block-end: var(--sheet-seam-width) solid
+-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
++            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+     }
+ 
+     :where(
+@@ -304,7 +300,7 @@
+     ) {
+         padding-block-start: var(--space-body);
+         border-block-start: var(--sheet-seam-width) solid
+-            oklch(from var(--glass-veil-ink) l c h / calc(var(--glass-veil-step) * 2));
++            color-mix(in oklab, var(--foreground) calc(var(--ink-seam) * 100%), transparent);
+     }
+ 
+     /* THE ✕ GUTTER — the same reservation the plate makes, on the surface that is not the
+@@ -551,6 +547,9 @@
+     }
+ 
+     :where([data-slot="glass-graded-halo"]) {
++        /* The shade the band grades: the scrim's ink at the overlay plate's weight in
++           light, whose plate is the card and would draw a glow, and that plate in dark. */
++        --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
+         position: fixed;
+         position-anchor: --glass-sheet-edge;
+         top: anchor(top);
+@@ -562,10 +561,10 @@
+         pointer-events: none;
+         background: linear-gradient(
+             var(--sheet-edge-direction),
+-            color-mix(in oklab, var(--glass-plate-overlay) 10%, transparent) 0,
+-            color-mix(in oklab, var(--glass-plate-overlay) 16%, transparent) 40px,
+-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 120px,
+-            color-mix(in oklab, var(--glass-plate-overlay) 34%, transparent) 100%
++            color-mix(in oklab, var(--_halo-ink) 10%, transparent) 0,
++            color-mix(in oklab, var(--_halo-ink) 16%, transparent) 40px,
++            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
++            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
+         );
+         backdrop-filter: blur(calc(34px * var(--glass-level)))
+             saturate(var(--glass-saturate));
+@@ -579,6 +578,9 @@
+     }
+ 
+     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
++    :where(.dark [data-slot="glass-graded-halo"]) {
++        --_halo-ink: var(--glass-plate-overlay);
++    }
+     :where([data-slot="glass-graded-halo"][data-modal="false"]) {
+         z-index: calc(var(--z-dock) - 2);
+     }
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index cdb95a1..327e7e0 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -100,7 +100,12 @@
+        showed was decided by bundle order. `box-shadow` is the ring's property here,
+        and the resting rim's; a selected state does not get to spend it.
+ 
+-       0.20 and 0.24 are the ONLY two fill literals in this sheet, both with a MARKED
++       THE FILL IS THE BACKGROUND COLOUR, the wash mixed over the field fill, so a site's
++       own `background-color` on a pressed item replaces it, as it always has, and the
++       hover's own rule replaces the hover's. Hovered, the wash takes 4 points more. The
++       register's hover wash, an image over the fill, stays clear on an item that is on.
++
++       0.20 and its hover step are the ONLY two fill literals in this sheet, both with a MARKED
+        SEAM (as the gap above). At 0.12 on the shared rim the selected chip took a
+        second look in dark, so the on-state also takes the register's on rim, 55% ink
+        (glass/control-surfaces.css): the rim the register draws, never a border of its
+@@ -110,21 +115,45 @@
+        and that is a DEVIATION BY COMPOSITION rather than an omission. Unselected hover
+        arrives from the register: `.control-surface:hover:not(:disabled,
+        [data-disabled])` reads `--control-surface-bg-hover`
+-       (glass/control-surfaces.css:83-85), which mixes the resting plate 35% toward the
+-       next rung AND carries the `[data-disabled]` guard the lane's old copied hover
+-       rule was missing. Spelling 0.05 here would re-fork the register this cut spent
+-       its whole budget composing. THE CAVEAT, and it is why RT-84N is open:
+-       `--control-surface-bg` itself computes to `rgba(0, 0, 0, 0)` in light at HEAD,
+-       so the register's rest fill — and by derivation the hover mix above it — is
+-       carrying less than §3.5 assumed. That is #82 W-FIELD's register to answer, not
+-       this lane's to patch locally with a literal. */
++       (glass/control-surfaces.css), an 8% wash of ink over the field fill, AND carries
++       the `[data-disabled]` guard the lane's old copied hover rule was missing. */
+     .toggle-group__item[data-state="on"] {
+-        background-color: color-mix(in oklab, var(--foreground) 20%, transparent);
+-        color: var(--foreground);
++        --_on-fill: 20%;
++        --_on-step: 0%;
++        --_on-ink: oklch(
++            from var(--foreground) min(l, 0.36) min(c, 0.14) h / 1
++        );
++        /* The rim is the ink at 55%, so it goes darker to read 3:1 on a light plate. */
++        --_on-rim: oklch(
++            from var(--foreground) min(l, 0.27) min(c, 0.14) h / 1
++        );
++        background-color: color-mix(
++            in oklab,
++            var(--control-surface-bg, var(--input-on-glass)),
++            var(--foreground) calc(var(--_on-fill) + var(--_on-step))
++        );
++        color: var(--_on-ink);
++    }
++
++    :where(.dark) .toggle-group__item[data-state="on"] {
++        --_on-ink: oklch(
++            from var(--foreground) max(l, 0.9) min(c, 0.1) h / 1
++        );
++        --_on-rim: var(--_on-ink);
++    }
++
++    /* Seated in a dark plate over a bright ground the item stands on a mid tone, so the
++       fill is a quarter lighter and the words go nearer white. */
++    :where(.dark) :where([data-seats], .glass-dock) .toggle-group__item[data-state="on"] {
++        --_on-fill: 15%;
++        --_on-ink: oklch(
++            from var(--foreground) max(l, 0.94) min(c, 0.08) h / 1
++        );
+     }
+ 
+     .toggle-group__item[data-state="on"]:hover:not(:disabled) {
+-        background-color: color-mix(in oklab, var(--foreground) 24%, transparent);
++        --_on-step: 4%;
++        --control-surface-fill: transparent;
+     }
+ 
+     .toggle-group__item:disabled {
+diff --git a/src/composables/color/accent-tone-solve.ts b/src/composables/color/accent-tone-solve.ts
+index 8632b78..29469ae 100644
+--- a/src/composables/color/accent-tone-solve.ts
++++ b/src/composables/color/accent-tone-solve.ts
+@@ -18,7 +18,7 @@ import type { UseAccentToneOptions } from "./useAccentTone";
+ /**
+  * The canonical resting surface the accent sits ON when the consumer does not name
+  * one — the warm-cream `--card` plate (`tokens/color-radius.css`, light
+- * ~~`hsl(36 48% 97%)`~~ `hsl(30 85% 96%)` [2026-09-22 · O-32 CT2: the shipped light card;
++ * ~~`hsl(36 48% 97%)`~~ `hsl(30 85% 97%)` [2026-09-22 · O-32 CT2: the shipped light card;
+  * `use-accent-tone.test.ts` binds this literal to the token file's `--card` declaration]).
+  * DOM-free + deterministic (SSR-safe): the leaf cannot read the
+  * live `--card` token without a DOM, so the band-lightness solve defaults to this
+@@ -26,7 +26,7 @@ import type { UseAccentToneOptions } from "./useAccentTone";
+  * `opts.surface`. The CSS recipe's `var(--surface, var(--card))` is the live-cascade
+  * twin (it resolves the REAL token at paint); this default is the JS-side seed.
+  */
+-const DEFAULT_SURFACE = "hsl(30 85% 96%)";
++const DEFAULT_SURFACE = "hsl(30 85% 97%)";
+ 
+ /** AA — the body-text contrast bar the resolved ink clears over the band. */
+ const AA_CONTRAST = 4.5;
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 014e4a5..ade26ac 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -53,12 +53,12 @@
+            the `glass-wash` gray — the no-gray control-family seam). The register reads
+            the same `--glass-*` ladder, so `--glass-level`/the bright bucket retune
+            the whole form family in lockstep (--control-surface-border defaults to the
+-           `--glass-border-floating` 15%α rung, --control-surface-bg to `--glass-plate-quiet`,
++           `--glass-border-floating` rung, the fill to `--input-on-glass`,
+            --control-surface-blur to `--glass-blur-quiet`). */
+         border: 1.5px solid var(--control-surface-border);
+-        background: var(--control-surface-bg);
++        background: var(--control-surface-bg, var(--input-on-glass));
+         /* The control's REAL glass blur — the shared register's quiet-tier radius
+-           (the same `--control-surface-blur` pairs with `--control-surface-bg`); the
++           (the same `--control-surface-blur` pairs with the fill); the
+            `--glass-level` knob clarifies it in lockstep with every surface. */
+         backdrop-filter: var(--control-surface-blur);
+         padding: 0 calc(1rem * var(--ui-scale));
+@@ -90,12 +90,13 @@
+        lighter `glass-wash` gray before; this is the no-gray control-family seam).
+        It carries the bg/border/blur ONLY (each control owns its own height/radius/
+        padding/font), so a non-pill control composes `.control-surface` + its own
+-       geometry. The hover lift brightens the fill one step toward the resting rung.
+-       The fill is `--control-surface-fill`, a registered colour, and the hover moves
+-       only it: it paints as the background colour here and as the plate layer of the
+-       defined skin (glass/defined.css, which keeps this background colour
+-       transparent), and either way the step tweens. A `background` shorthand on hover
+-       would swap the skin's gradient image for a flat colour in one frame. The fill
++       geometry. The surface is the background colour, `--input-on-glass` read here, the
++       same fill the Input paints, unless `--control-surface-bg` names another; a state is
++       a wash of ink over it.
++       The wash is `--control-surface-fill`, a registered colour, clear at rest, and a
++       hover moves only it: it paints as the one image layer
++       (glass/defined.css), so the step tweens. A `background` shorthand on hover
++       would swap that image for a flat colour in one frame. The wash
+        is a colour on the page's thread, so it rides the control family's release
+        clock (`--engage-control-engage-release`, 180 ms, the glass Button's): a colour
+        leg needs 167 ms to keep five frames at 30 fps (motion canon, P0a). A state that
+@@ -106,8 +107,8 @@
+        starts while the hover's fill is still moving, and tweens the registered colour.
+        The Select trigger's `transition-control` lists the fill on the same clock. */
+     .control-surface {
+-        --control-surface-fill: var(--control-surface-bg);
+-        background-color: var(--control-surface-fill);
++        --control-surface-fill: transparent;
++        background-color: var(--control-surface-bg, var(--input-on-glass));
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
+@@ -129,9 +130,24 @@
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+     /* A control surface that is on (a selected toggle item) draws its rim at 55% ink,
+-       so the selection reads in dark as well as light. */
++       so the selection reads in dark as well as light. The ink is the item's own
++       (`--_on-rim`, toggle-group/styles.css). */
+     .control-surface[data-state="on"] {
+-        --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent);
++        --control-surface-rim: color-mix(
++            in oklab,
++            var(--_on-rim, var(--foreground)) 55%,
++            transparent
++        );
++    }
++    /* A field that is not a text box (a Select trigger, the Command field) draws the text
++       field's own edge, the perimeter ink (_shared/field/control.css). A toggle item is
++       not a field, and carries its on or off state here. */
++    .control-surface:not([data-state="on"], [data-state="off"]) {
++        --control-surface-rim: color-mix(
++            in oklab,
++            var(--foreground) calc(var(--ink-perimeter) * 100%),
++            transparent
++        );
+     }
+     .control-surface:hover:not(:disabled, [data-disabled]) {
+         --control-surface-fill: var(--control-surface-bg-hover);
+@@ -146,7 +162,7 @@
+         --glass-floor-fill: transparent;
+         --control-surface-rim: color-mix(
+             in oklab,
+-            var(--foreground) calc(var(--ink-perimeter) * 100%),
++            var(--_on-rim, var(--foreground)) calc(var(--ink-perimeter) * 100%),
+             transparent
+         );
+         --glass-rim-top: 0 0 #0000;
+diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
+index d41a5e3..4c11cfc 100644
+--- a/src/styles/glass/defined.css
++++ b/src/styles/glass/defined.css
+@@ -75,15 +75,19 @@
+         border-color: var(--glass-border-defined);
+     }
+ 
+-    /* Per-family plate mapping — form controls read the shared
+-       --control-surface-bg REST register; a control surface reads its registered fill,
+-       which its hover moves, and paints this tier's rim through its registered rim,
+-       which a selected state moves (glass/control-surfaces.css). */
++    /* Per-family plate mapping — the pill reads the shared REST fill
++       (glass/control-surfaces.css). A control surface needs no floor: its background colour is the field
++       fill, and its one image is the state's wash. It paints this tier's rim through its
++       registered rim, which a selected state moves (glass/control-surfaces.css). */
+     .input-pill {
+-        --glass-defined-plate: var(--control-surface-bg);
++        --glass-defined-plate: var(--control-surface-bg, var(--input-on-glass));
+     }
+     .control-surface {
+-        --glass-defined-plate: var(--control-surface-fill);
++        background-color: var(--control-surface-bg, var(--input-on-glass));
++        background-image: linear-gradient(
++            var(--control-surface-fill),
++            var(--control-surface-fill)
++        );
+         --control-surface-rim: var(--glass-border-defined);
+         border-color: var(--control-surface-rim);
+     }
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 80a97b2..f5f12bb 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -48,13 +48,18 @@
+            re-point the rung (quiet/loud/selected — the buttons' triplet, the dock
+            selected pill) WITHOUT forking the register. The resolved fill is named once,
+            `--glass-capsule-rest`, so a rule that derives from it (the glass Button's
+-           dark hover) reads it instead of spelling it again inside a `color-mix()`. */
++           hover) reads it instead of spelling it again inside a `color-mix()`. A
++           component whose own default differs names it `--_glass-capsule-own`, which
++           leaves the hook unset: a host's fill, set on the capsule or above it, wins. */
+         --glass-capsule-rest: var(
+             --glass-capsule-fill,
+-            color-mix(
+-                in oklab,
+-                var(--glass-veil),
+-                var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
++            var(
++                --_glass-capsule-own,
++                color-mix(
++                    in oklab,
++                    var(--glass-veil),
++                    var(--glass-capsule-warm) var(--glass-capsule-warm-floor)
++                )
+             )
+         );
+         background: var(--glass-capsule-rest);
+@@ -81,7 +86,9 @@
+        recess is static (a sunken channel does not pulse — never a @keyframes
+        target; `proof:no-layout-animation` holds). */
+     .glass-capsule-track {
+-        background: var(--glass-plate-quiet);
++        /* A well is drawn in ink: the light plate is the card, and a card on a card sinks
++           nothing. In dark the quiet plate is an ink already. */
++        background: color-mix(in oklab, var(--foreground) 8%, transparent);
+         backdrop-filter: var(--glass-blur-quiet);
+         box-shadow:
+             var(--glass-rim-top),
+@@ -89,6 +96,10 @@
+             inset 0 1px 2px var(--tab-track-recess-ink);
+     }
+ 
++    :where(.dark) .glass-capsule-track {
++        background: var(--glass-plate-quiet);
++    }
++
+     /* ── SEATED: a control in a plate draws no plate of its own ──
+        A plate that hosts controls as its chrome publishes the seated context with
+        `data-seats` (the Popover's content does; a site puts it on a plate of its own),
+@@ -102,11 +113,10 @@
+         backdrop-filter: none;
+         box-shadow: none;
+     }
+-    /* The seat moves the perimeter rung (tokens/color-radius.css): 0.48 holds 3:1 on
+-       the page and reads under it against a light glass plate, so a seat carries 0.55,
+-       and every edge in it that reads the rung moves with it: a field's, a Select
+-       trigger's, a selected tab's or toggle item's, a checkbox's, a radio's, a
+-       switch's. */
++    /* The seat states the perimeter rung it was measured at, 0.55 (3:1 against a
++       glass plate), so a theme that lowers the page's rung does not lower its edges: a
++       field's, a Select trigger's, a selected tab's or toggle item's, a checkbox's, a
++       radio's, a switch's. */
+     :is([data-seats], .glass-dock) {
+         --ink-perimeter: 0.55;
+     }
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 4d77c11..2abac7d 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -115,9 +115,16 @@
+        THE PAIR IS A RATIO, NOT AN ALPHA, so the band holds on a host that is not a
+        plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
+        in glass/veil.css), and a host that paints a tinted mix instead declares
+-       `--glass-veil-rest: 1` and scales its strength by the rung. */
++       `--glass-veil-rest: 1` and scales its strength by the rung.
++
++       AND NEVER BELOW THE FLOOR, `--_glass-veil-floor` (tokens/glass.css): a held light
++       plate still carries words, so it keeps the bound, or its own rest alpha where a
++       site rests it lower. The dark arm sets no floor. */
+     [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+-        --glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);
++        --glass-veil-rung: max(
++            var(--glass-veil-rest) * 0.6,
++            min(var(--glass-veil-rest), var(--_glass-veil-floor))
++        );
+     }
+ 
+     /* ── THE CARRIERS — filter-only, mounted on engage, gone on release ────────────
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index affeb35..a02ccff 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -60,6 +60,31 @@
+        rather than a second `border-radius` — one declaration paints, and the
+        concentric relay (Law 1) still publishes the resolved corner + inset to
+        nested cards instead of being bypassed. */
++    /* THE TEXT FLOOR. These plates stand over content the page does not control, so they
++       paint at the bound (tokens/glass.css) in both modes and their words, the muted
++       ones included, hold 4.5:1 over any ground. The firm plate has its own recipe
++       (glass/surface-axis.css). */
++    .glass-overlay-plate:where(:not([data-plate="firm"])),
++    [data-slot="select-content"]:where(:not([data-plate="firm"])) {
++        --glass-veil-tier: var(--glass-bound);
++    }
++
++    /* THE ERROR RED on these plates in dark. Over a bright ground the plate is a mid tone
++       and the page's red reads 3.3:1 on it, so what stands in the plate takes the red
++       lifted to 4.5:1 there, in its own hue: a site's red stays that site's, and one
++       already this light is left as it is. The words on a red fill go dark with it. The
++       plate holds the two colours and its children take them, since a property cannot read
++       its own inherited value. In light the page's red holds as it stands. */
++    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"])) {
++        --_plate-red: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
++        --_plate-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
++    }
++    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
++        > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
++        --destructive: var(--_plate-red);
++        --destructive-foreground: var(--_plate-on-red);
++    }
++
+     .glass-overlay-plate {
+         --radius-ctx: var(--radius-card);
+         --radius-inset: var(--overlay-pad);
+@@ -382,16 +407,12 @@
+     }
+ 
+     /* ── The listbox plate ──────────────────────────────────────────────────
+-       The overlay rung's veil with the capsule's warm floor over it — two flat
++       The veil at the bound (above) with the capsule's warm floor over it — two flat
+        layers, both reading the ONE recipe. There is no adaptive-tint layer and no
+-       `--select-plate-alpha` solidity knob: the veil already carries the earned
+-       darken, and a second layer pushing the same plate the same way is the
+-       double-writer the material law forbids. A menu that needs more body needs a
+-       heavier RUNG. `prefers-reduced-transparency` reaches this plate through
++       `--select-plate-alpha` solidity knob: a second layer pushing the same plate the
++       same way is the double-writer the material law forbids. `prefers-reduced-transparency` reaches this plate through
+        `--glass-level`, like every other. */
+     [data-slot="select-content"] {
+-        --glass-veil-tier: var(--glass-veil-overlay);
+-
+         /* An option is a list row, so it takes the row's rule (utilities/base.css): the
+            control corner, never rounder than the list's corner less the inset the
+            viewport pads by (4), and never under the floor. The list publishes both to the
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index f7029f0..9a2714d 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -130,14 +130,15 @@
+        bright-backdrop lift and the contrast-color() flip in ladder.css still win
+        where they engage. */
+     [data-plate="firm"] {
+-        --glass-veil-tier: var(--glass-veil-overlay);
++        /* The overlay rung, and never under the bound, so a row's words hold on it too. */
++        --glass-veil-tier: max(var(--glass-veil-overlay), var(--glass-bound));
+         --glass-level: 0.25;
+         backdrop-filter: var(--glass-blur-overlay);
+     }
+     /* The light glass Dialog seats the same ink (dialog/styles.css). */
+     :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+         --muted-foreground: hsl(28 25% 22%);
+-        --muted-foreground-strong: var(--muted-foreground);
++        --muted-foreground-strong: hsl(28 25% 22%);
+     }
+     /* So does a light glass sheet under the strong scrim (sheet/styles.css). The weight can
+        change on an open sheet, so its two muted inks ride registered carriers, which the
+@@ -160,6 +161,7 @@
+     }
+     :where(.dark [data-plate="firm"]) {
+         --muted-foreground: var(--on-glass-muted-strong);
++        --muted-foreground-strong: var(--on-glass-muted-strong);
+     }
+     /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
+        no lighter than it, so a field's error line and a quiet destructive Button's words
+diff --git a/src/styles/glass/veil.css b/src/styles/glass/veil.css
+index bf24eec..e42f6d2 100644
+--- a/src/styles/glass/veil.css
++++ b/src/styles/glass/veil.css
+@@ -2,9 +2,9 @@
+    The INK-VEIL register — the plate paint, composed AT the element.
+ 
+    The token home (tokens/glass.css) declares the ladder: one ink, one base, one step,
+-   five derived rungs. This file declares the ONE recipe that turns a rung into paint,
+-   plus the observer-driven refinement that lets a measured-bright backdrop earn more
+-   ink than the rung's own.
++   five derived rungs. The veil is the card in light and a near-black ink in dark. This
++   file declares the ONE recipe that turns a rung into paint, plus the refinement that
++   lets a measured-bright backdrop earn more veil than the rung's own.
+ 
+    WHY IT IS A UTILITY AND NOT A TOKEN. A `:root`-composed plate color bakes `:root`'s
+    `--glass-level` and `--glass-backdrop-luma`, so an ancestor that re-points either one
+@@ -34,14 +34,23 @@
+    at step 7). The rungs are `--z-behind` / `--z-background` / `--z-content`
+    (tokens/scheme-motion.css). Published prose: DESIGN.md §"Plate register".
+ 
+-   THE EARNED DARKEN. `--glass-veil-rung` is the tier's own ink, clamped upward by the
++   THE EARNED VEIL. `--glass-veil-rung` is the tier's own alpha, clamped upward by the
+    measured backdrop luminance: at or below the knee the clamp resolves EXACTLY the
+-   rung's own ink (the calm identity — a plate over an unknown backdrop never falsely
+-   darkens), and past the knee it earns up to TWO more rungs of ink, ceiling included.
++   rung's own alpha (the calm identity — a plate over an unknown backdrop never moves
++   falsely), and past the knee it earns up to TWO more rungs, ceiling included.
+    Unsampled surfaces read the registered `--glass-backdrop-luma` initial 0 and sit on
+    the floor. This is the ONE chromatic writer on the plate body: there is no second
+    tint axis mixing the same plate toward the same ink.
+ 
++   THE PLATE'S CEILING. In dark a light backdrop shows through the ink, and two more
++   rungs leave the plate far too light for a light ink. So where the backdrop's
++   luminance is known, the rung also takes the alpha at which the plate reads no lighter
++   than `--_glass-plate-ceiling` (below, 0.215: OKLab L 0.40 at most, on a
++   saturated ground, and 0.34 on white): with the veil's tone
++   v (0.055), the ceiling c and the backdrop's tone g, `1 - (c - v) / (g - v)`. It is 0
++   where the backdrop is already under the ceiling, and in light the ceiling is unset and
++   reads 1, which asks for nothing. A dock keeps the clamp alone.
++
+    `--glass-veil` is published as a nestable VALUE token so a consumer composing the
+    plate INSIDE a bigger mix (the capsule's warm floor, a tone-tinted feedback panel)
+    reads it without re-spelling the recipe.
+@@ -55,21 +64,26 @@
+    falsifier pins (0.6·tier < 0.6·rest whenever the clamp earned anything), and the
+    attribute drop at the end of a release stepped the ink instead of landing on it. */
+ @utility glass-plate {
+-    --glass-veil-rest: clamp(
+-        var(--glass-veil-tier, var(--glass-veil-resting)),
+-        calc(
+-            var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+-                var(--glass-veil-step) *
+-                max(
+-                    0,
+-                    (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
+-                        (1 - var(--glass-backdrop-luma-knee))
+-                )
++    --_backdrop-tone: calc(1.055 * pow(var(--glass-backdrop-luma, 0), 0.4167) - 0.055);
++    --glass-veil-rest: max(
++        clamp(
++            var(--glass-veil-tier, var(--glass-veil-resting)),
++            calc(
++                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
++                    var(--glass-veil-step) *
++                    max(
++                        0,
++                        (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
++                            (1 - var(--glass-backdrop-luma-knee))
++                    )
++            ),
++            calc(
++                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
++                    var(--glass-veil-step)
++            )
+         ),
+-        calc(
+-            var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+-                var(--glass-veil-step)
+-        )
++        1 - (var(--_glass-plate-ceiling, 1) - 0.055) /
++            max(var(--_backdrop-tone) - 0.055, var(--_glass-plate-ceiling, 1) - 0.055)
+     );
+     --glass-veil-rung: var(--glass-veil-rest);
+     --glass-veil: color-mix(
+@@ -82,6 +96,16 @@
+ }
+ 
+ @layer components {
++    /* The plate's ceiling, in dark. A dock samples its own backdrop and asks for none.
++       The two rules have one weight and the dock's comes second, because a dock can carry
++       `dark` itself. */
++    .dark {
++        --_glass-plate-ceiling: 0.215;
++    }
++    .glass-dock {
++        --_glass-plate-ceiling: 1;
++    }
++
+     /* The five calm rungs name their tier here, in ONE table, so the ladder reads as a
+        ladder in source. Each rung's own rule (ladder.css) applies `glass-plate` and
+        carries its blur, border and shadow — the tier is the only thing that varies
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index af608b0..d45af58 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -75,7 +75,9 @@
+        lifted ~~hsl(24 8% 16%)~~ [2026-09-22 · O-32 §2.2: hsl(26 22% 17%), dark-arm.css]
+        (NOT re-warmed here — the dark register is its work).
+        Bounded: the cream family, never a tinted cast (the triumvirate bar). */
+-    --card: hsl(30 85% 96%);
++    /* 97%, one point over the value above: the light veil is this colour
++       (tokens/glass.css), and at 96% a plate over the page read a shade under it. */
++    --card: hsl(30 85% 97%);
+     --card-foreground: var(--foreground);
+     --popover: var(--card);
+     --popover-foreground: var(--foreground);
+@@ -100,8 +102,7 @@
+ 
+     /* `--border` and `--input` are hairlines (about 1.9:1 on the page): never a control's
+        only boundary. A control's own edge is the perimeter ink, `--ink-perimeter` below:
+-       3:1 on the page, and under it against a light glass plate, so a plate that seats
+-       controls carries the rung at 0.55 (glass/glass-capsule.css). */
++       3:1 on the page and on every light plate. */
+     --border: var(--neutral-4);
+     --input: var(--neutral-4);
+ 
+@@ -111,7 +112,7 @@
+        PROPORTION §1.2: the divider ink is the warm `rgb(28,25,23)` (== --foreground,
+        `hsl(24 10% 10%)`) at EVERY rung. 1px always — 277 of 277 borders in one
+        category are already 1px; no second weight is minted. What varies is α, and it
+-       varies on ONE ratio: seam : edge : perimeter = 1 : 2 : 6.
++       varies by rung: seam 0.08, edge 0.16, perimeter 0.55.
+ 
+        These are BARE α SCALARS (<number>), never pre-composed colors. §1.2 names one
+        ink at three alphas, so composition is the reader's job —
+@@ -125,21 +126,19 @@
+          gap   20 (--space-family)  → seam
+          gap ≤ 12 (--space-body)    → edge
+        Control perimeter and focus ring are GAP-INDEPENDENT, because WCAG 1.4.11 does
+-       not care what is beside them: 0.48 on the page. Against a light glass plate 0.48
+-       reads under 3:1, so a plate that seats controls carries the rung at 0.55
+-       (glass/glass-capsule.css): the rung moves, and every edge that reads it moves
+-       with it. A control on a glass plate that seats nothing still reads 0.48.
++       not care what is beside them: 0.55, which reads 3:1 on the page and on a light
++       plate over any ground.
+ 
+        DERIVATIONS, NOT MEMBERS (do NOT mint a token for either — §6 is 6 net):
+          · the "both" fill rung = --fill-hover + --fill-selected = 0.17
+-         · the *indicator* = 2px @ 0.24 — the perimeter rung spread over 2px: same ink
+-           mass (2 × 0.24 == 0.48), twice the height, because it must be findable
++         · the *indicator* = 2px @ 0.24 — close to half the perimeter rung over 2px,
++           twice the height, because it must be findable
+            along a 1288px run.
+ 
+        `--border` RETIRES as a divider ink (it stays a SURFACE token above). Tan at
+        α1.0 computes dip 47.5 / ~~contrast 1.28:1~~ [2026-09-22 · O-32 §2.2: that
+        figure reproduces on no token ground; as a token pair `--border`
+-       computes 1.87:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
++       computes 1.90:1 on --card and 1.94:1 on --background] — it fails 3:1 for a
+        control perimeter and is 1.43× the plate edge for a grouping line. It sits
+        between two rungs and belongs to neither; two inks is a second colour system.
+ 
+@@ -151,7 +150,7 @@
+        against no measurement. */
+     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
+     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
+-    --ink-perimeter: 0.48; /* a control's own edge · the selection indicator — 3.0:1 on the page */
++    --ink-perimeter: 0.55; /* a control's own edge · the selection indicator — 3:1 on the page and on a light plate */
+ 
+     /* §1.3 FILL — the channel the stroke ladder does not cover. Same ink.
+        Where a glyph or a stroke CO-carries the state, these two rungs suffice. Where
+@@ -343,7 +342,7 @@
+     --section-color-2:  oklch(0.484 0.163 265.5);  /* indigo */
+     --section-color-3:  oklch(0.542 0.089 222.8);  /* teal-cyan  — the thinnest rung over the floor; untouched */
+     --section-color-4:  oklch(0.521 0.088 171.1);  /* forest     — L 0.551 → 0.521 (was 4.27). --viz-green tracks it. */
+-    --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.02:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
++    --section-color-5:  oklch(0.530 0.124 69.6);   /* amber — #13: the safeAccentColor-derived value (~~5.11:1~~ [2026-09-17 · O-20 B-7: 5.12:1 — the retune landed the value, the figure beside it was never re-derived] vs the warm-cream card; the dark arm already clears ~~8.07:1~~ [2026-09-17 · O-20 residue: 7.72:1 — the figure was never derived; §5 holds it now] so it stays). --viz-amber auto-tracks; fourier's :root override deletes on adopt. */
+     --section-color-6:  oklch(0.549 0.201 30.4);   /* tomato-red — L 0.579 → 0.549 (was 4.39) */
+     --section-color-7:  oklch(0.532 0.180 317.5);  /* violet     — the tinted eyebrow's default rung */
+     --section-color-8:  oklch(0.520 0.176 8.4);    /* ruby */
+@@ -367,8 +366,9 @@
+     --viz-green:     var(--section-color-4);
+ 
+     /* Semantic UI accents */
+-    --tier-featured: oklch(0.841 0.173 84.2);
+-    --tier-saved:    oklch(0.676 0.176 252.3);
++    /* The two tiers are words as well as marks: 5:1 on the page under a 10% amber wash. */
++    --tier-featured: oklch(0.500 0.103 84.2);
++    --tier-saved:    oklch(0.500 0.150 252.3);
+     --like:          oklch(0.633 0.200 24.9);
+     --success:       oklch(0.600 0.192 149.5);
+     --warning:       oklch(0.635 0.165 70.6);
+@@ -397,8 +397,8 @@
+        against the card, and the light success and warning plates missed it. Both drop
+        L on the B-7 recipe, hue and chroma kept (success 0.720 → 0.600, warning 0.770 →
+        0.635); the dark arm already clears and does not move. The struck rows, re-derived:
+-         success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.30
+-         warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.27
++         success  dark ink 4.91  ·  white ink 3.42  ·  over --card 3.36
++         warning  dark ink 4.96  ·  white ink 3.39  ·  over --card 3.33
+        The dark ink still wins both, so the polarity holds.] */
+     --success-foreground: hsl(24 10% 10%);
+     --warning-foreground: hsl(24 10% 10%);
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 056ae08..4153537 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -272,17 +272,20 @@
+     --paper-grain-opacity: 0.16;
+ 
+     /* ── The veil's DARK arm ────────────────────────────────────────────────────
+-       Two lines carry the whole dark ladder. The INK goes DEEPER (not lighter): a dark
+-       plate that lifts toward cream flattens its own silhouette into the page, and the
+-       rung must DIM in both modes for the ladder to be one ladder. The BASE moves +1
+-       step — the measured dark resting delta — and every rung follows it, because the
+-       rungs are arithmetic on the base.
++       The dark veil is an INK, near-black and warm: a dark plate that lifts toward cream
++       flattens its own silhouette into the page. The BASE is the measured dark resting
++       rung, and every rung follows it, because the rungs are arithmetic on the base; the
++       step is the light arm's.
+ 
+        (The state veils are the exception, and they are governed elsewhere: a grasp or
+        selection veil moves AWAY from the plate, which in dark means lighter. That is a
+        STATE law, not the medium's.) */
+     --glass-veil-ink:  oklch(0.17 0.03 70);
+     --glass-veil-base: 0.18;
++    /* The bound (tokens/glass.css): over white the muted ink reads 4.9:1 and the plate
++       OKLab L 0.40. A higher base is the bound. */
++    --glass-bound: max(0.77, var(--glass-veil-base));
++    --_glass-veil-floor: 0;
+ 
+     /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
+        per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a
+@@ -299,6 +302,7 @@
+     --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 8%, transparent);
+     --dock-control-press-bg: color-mix(in oklab, var(--foreground) 11%, transparent);
+     --dock-control-active-bg: color-mix(in oklab, var(--foreground) 14%, transparent);
++    --dock-layer-switcher-active: var(--glass-plate-floating);
+ 
+     /* The surface-aware FOREGROUND register, DARK arm (the N13
+        whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 1d225cf..1c38c67 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -7,49 +7,66 @@
+     /* ═══════════════════════════════════════════════
+        §8  GLASS — ONE medium, five thicknesses
+ 
+-       THE MATERIAL LAW. Occlusion is bought with RADIUS. Legibility is bought with
+-       INK. Neither is ever bought with alpha, and brightness is not an axis. Glass is
+-       a tone compressor — `L_out = floor + g·L_in`, hue preserved; the warm-cream read
+-       arrives by TRANSMISSION of the warm field through `saturate()`, never by painted
+-       cream. A rung is a THICKNESS of the same glass, never a different material.
++       THE LIGHT LAW. The light veil is the theme's own card, painted at the rung's
++       alpha, so a light plate over paper reads as paper and never as a grey wash. The
++       least alpha a light plate takes is `--glass-bound`: there the muted ink
++       (`--on-glass-muted`) reads 4.8:1 over a black ground, the worst a light plate can
++       stand on, so words on any light plate hold over whatever is behind it. What the
++       page still gives the plate is its colour, through the rest of the alpha and
++       `saturate()`.
+ 
+-         rung      radius   ink α (light/dark)   band
++       THE DARK LAW. The dark veil is a warm near-black ink, and a thicker rung is a
++       deeper one (tokens/dark-arm.css).
++
++         rung      radius   alpha (light/dark)   band
+          ────────  ──────   ──────────────────   ───────
+-         wash       10px      .06 / .10          content
+-         quiet      14px      .10 / .14          content
+-         resting    16px      .14 / .18          content   (the consumer plate)
+-         floating   20px      .18 / .22          chrome
+-         overlay    22px      .22 / .26          chrome
+-
+-       The content band tops at .14/.18, both under the 0.20 ceiling the
+-       80%-structure-kept transmission target needs. The chrome band claims OCCLUSION
+-       and buys it by BLUR, never by paint.
++         wash       10px      .892 / .10         content
++         quiet      14px      .932 / .14         content
++         resting    16px      .972 / .18         content   (the consumer plate)
++         floating   20px      .892 / .22         chrome
++         overlay    22px      .932 / .26         chrome
++
++       A plate that carries text over content the page does not control (a menu, a
++       Select's list, a popover, a hint) stands at `--glass-bound` in both modes
++       (glass/overlay-plate.css). Any other surface asks for it by name:
++       `--glass-veil-tier: var(--glass-bound)`.
+        ═══════════════════════════════════════════════ */
+ 
+-    /* THE INK — the one chromatic writer on the plate body. A warm near-black: the
+-       plate DARKENS toward it and never lightens toward cream. Plain per-mode pair —
+-       the dark arm re-declares it deeper in tokens/dark-arm.css, so the rung DIMS in
+-       BOTH modes (`sign(ΔL*) < 0` at every rung).
+-       Band: L ∈ [0.24, 0.32], C ≤ 0.045, h = the foreground hue. */
+-    --glass-veil-ink: oklch(0.28 0.035 70);
++    /* THE VEIL'S COLOUR — the one colour on the plate body. In light it is the card, so
++       a theme that sets its own `--card` has its own glass; the dark arm declares an ink.
++       It is a paint, not a word colour: a rule or a wash over a plate takes
++       `--foreground`. */
++    --glass-veil-ink: var(--card);
++
++    /* THE BOUND — the least alpha at which text holds over any ground. Light: the card
++       over black. Dark: the ink over white, where the muted ink reads 4.9:1 and the
++       plate stays at OKLab L 0.40 or under. tests/styles/material-bound.test.ts solves
++       both from the inks, so a retune of an ink or a card that breaks one fails there.
++
++       A theme that raises `--glass-veil-base` to make its glass solid takes its menus, its
++       dock and its popovers with it: the bound rises to 1 as the base does. In light the
++       base already stands past the bound, so the rise covers the base's last 0.027; in
++       dark the bound is the base once the base is the higher. */
++    --glass-bound: max(0.892, 1 - 4 * (1 - var(--glass-veil-base)));
+ 
+-    /* THE LADDER — one base, one step, five derived rungs. Every rung is
+-       `base ± n·step`; there are no hand alphas, so monotone ordering is a property of
+-       the arithmetic rather than of five values that happen to climb. The dark arm
+-       moves base alone (+0.04) and the whole ladder follows.
++    /* THE LADDER — one base, one step, five derived rungs. The content rungs are
++       `base ± n·step`, and in light the thinnest of them is the bound. The chrome rungs
++       stand one and two steps past the base and never past the bound's own two rungs, so
++       in light a menu's ground is thinner glass than a card and still holds its words,
++       and in dark, or under a base a site sets below the bound, they are the plain sums.
+ 
+        THE SUBSTITUTION-VS-INHERITANCE SEAM: the composed `--glass-plate-{rung}` colors
+        below resolve at THIS `:root`, so re-pointing `--glass-veil-base` on a DESCENDANT
+        does not re-compose an inherited plate color. A per-scope retune composes the
+        plate AT the element — `@utility glass-plate` (glass/veil.css) is that seam. */
+-    --glass-veil-base: 0.14;
++    --glass-veil-base: 0.972;
+     --glass-veil-step: 0.04;
+ 
+     --glass-veil-wash:     calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+     --glass-veil-quiet:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
+     --glass-veil-resting:  var(--glass-veil-base);
+-    --glass-veil-floating: calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
+-    --glass-veil-overlay:  calc(var(--glass-veil-base) + 2 * var(--glass-veil-step));
++    --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
++    --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
+ 
+     /* THICKNESS — the rung IS the radius. The band is [10, 22]: 10px is the least
+        radius that reads as a lens, 22px the ceiling past which cost climbs faster than
+@@ -106,20 +123,24 @@
+                        half-extent; the 13rem default is the centred-modal case.
+          • `-bloom`    the transition band beyond the core out to which the frost eases
+                        to the sharp page.
+-         • `-dim`      the centre-weighted dim. Rides the `--glass-plate-overlay` mix,
+-                       NOT `--overlay-scrim`; per-mode arms (light ~50% for parity with
+-                       the dark ~40% in tokens/dark-arm.css). */
++         • `-dim`      the centre-weighted dim. Light: the scrim's ink at a tenth, never
++                       a plate colour, which is the card here and would brighten the page
++                       it covers. Dark: the overlay plate's ink at 40%
++                       (tokens/dark-arm.css). */
+     --glass-focus-veil-blur:   var(--glass-blur-floating-radius);
+     --glass-focus-veil-core-x: 13rem;
+     --glass-focus-veil-core-y: 13rem;
+     --glass-focus-veil-bloom:  7rem;
+-    --glass-focus-veil-dim: color-mix(in oklab, var(--glass-plate-overlay) 50%, transparent);
++    --glass-focus-veil-dim: color-mix(in oklab, var(--overlay-scrim-ink) 10%, transparent);
+ 
+     /* OFF-LADDER FOOTPRINTS — integer offsets, zero raw alphas. A surface whose
+        footprint differs from a card's declares its distance from the resting rung in
+        STEPS, so the whole set re-tunes with base/step. Each also PAIRS a radius: an ink
+        and a radius that disagree are two rungs pretending to be one, and any departure
+-       is a RULED exemption with its ground on the surface.
++       is a RULED exemption with its ground on the surface. In light the dock and the
++       crown stop at the bound and the sheet one step over it, as the chrome rungs do; the
++       dialog is a room, solid in light, since a thinner plate over its own scrim passes
++       the scrim through as grey.
+          dock     −1  the sharpest glass in the library — chrome over an unknown field
+                       must let that field through. RULED EXEMPTION on the radius: the
+                       dock plate holds resting's 16px because it is the grasp register's
+@@ -132,10 +153,15 @@
+                       pairs at floating's 20px
+          sheet    +2  content-bearing over a busy grid; radius pairs at overlay's 22px */
+     --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+-    --glass-veil-dock:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
+-    --glass-veil-crown:   calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
++    --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
++    --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+     --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
+-    --glass-veil-sheet:   calc(var(--glass-veil-base) + 2 * var(--glass-veil-step));
++    --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
++
++    /* THE HELD FLOOR (glass/grasp.css). A held plate sheds to 0.6 of its rest alpha. In
++       light it still carries words, so it never sheds below the bound; the dark ink
++       sheds the whole band (tokens/dark-arm.css). */
++    --_glass-veil-floor:   var(--glass-bound);
+ 
+     /* The dock control's foreground base — a complete `hsl()` color consumed via
+        `var()`; for the muted icon weight the control mixes it down with
+@@ -148,10 +174,10 @@
+        `@supports (color: contrast-color(…))` block refines it natively where supported. */
+     --dock-fg-on-aurora: var(--foreground);
+ 
+-    /* THE PLATE — one flat mix per rung, zero nested color-mix. The plate is the INK at
++    /* THE PLATE — one flat mix per rung, zero nested color-mix. The plate is the VEIL at
+        the rung's alpha, lerped against the solid `--card` escape on the ONE
+        `--glass-level` scalar:
+-         level 1   → the ink at the rung's own alpha (the glass identity)
++         level 1   → the veil at the rung's own alpha (the glass identity)
+          level 0.3 → the firmer, mostly-solid plate `prefers-contrast: more` rides
+          level 0   → solid `--card` (the opaque escape, reduced-transparency + WHC)
+        ONE machinery, one `color-mix` deep, so the Safari nested-color-mix hole is
+@@ -188,7 +214,7 @@
+        COLORED GLASS without re-declaring a composed `--glass-plate-*` token. Distinct,
+        not a fork, of `--glass-accent`: the fill writes the plate body, the accent writes
+        the rim, and a chip may carry BOTH. It rides ON TOP of the legibility composite,
+-       additively — the plate still darkens-over-light for AA AND carries the data hue.
++       additively — the plate keeps its veil for AA AND carries the data hue.
+        The registration is at the foot of this file. */
+ 
+     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
+@@ -238,16 +264,17 @@
+ 
+     /* The control REST register: ONE shared resting surface for the FORM family —
+        Input/Textarea/Select/Combobox/NumberField — so the whole control band is ONE
+-       material at rest instead of a per-control fork. The register adopts the WARMER
+-       rung (the no-gray choice); per-control recipes read these tokens and fork
+-       nothing. The hover lift is the quiet plate with its ink 35% of the way to the
+-       resting rung's alpha, so every control brightens in lockstep. It is one plate
+-       mix, not a mix of the two plates: a `color-mix()` whose two arms each hold a
+-       `color-mix()` aborts the page in WebKit. */
+-    --control-surface-bg:        var(--glass-plate-quiet);
++       material at rest instead of a per-control fork. The fill is the form-well's,
++       `--input-on-glass`, read AT the control, so a Select trigger holding a value and an
++       Input beside it are one surface wherever a host seats that fill.
++       `--control-surface-bg` is the hook that replaces it on a Select trigger and a toggle
++       item: it is unset here, since a value declared at this `:root` would freeze the
++       page's own fill into every host. The hover is the page's ink at 8%, laid over the
++       fill (glass/control-surfaces.css), so every control answers in lockstep in both
++       modes. */
+     --control-surface-border:    var(--glass-border-floating);
+     --control-surface-blur:      var(--glass-blur-quiet);
+-    --control-surface-bg-hover:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / calc(0.65 * var(--glass-veil-quiet) + 0.35 * var(--glass-veil-resting))) calc(var(--glass-level) * 100%), var(--card));
++    --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
+ }
+ 
+ /* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
+@@ -266,6 +293,34 @@
+    would lighten the ground under its words. In the components layer, as the dark
+    arm's per-element declaration is (tokens/dark-arm-glass.css). */
+ @layer components {
++    /* A DARK SECTION IN A LIGHT PAGE (`.dark` below the root: a deck's dock over a dark
++       slide), OR A DARK BOX IN A SHADOW ROOT, whose host always carries the light arm. It
++       takes the dark ink and base from tokens/dark-arm.css, but a rung is arithmetic
++       resolved where it is declared, so it would inherit the light alphas and paint the
++       dark ink nearly solid. The same sums are declared again here, on that element.
++       `:host` is named because `:root` matches nothing inside a shadow root. A dark page
++       has the sums from its own root. */
++    :where(:root:not(.dark), :host) .dark {
++        --glass-veil-wash:     calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
++        --glass-veil-quiet:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
++        --glass-veil-resting:  var(--glass-veil-base);
++        --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
++        --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
++        --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
++        --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
++        --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
++        --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
++        --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
++        --glass-plate-wash:     color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-wash))     calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-quiet:    color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-quiet))    calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
++        --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
++    }
++
+     :root,
+     .glass-chip:not(.glass-chip--interactive),
+     .glass-atom {
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 28d1479..6b8891e 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -144,8 +144,8 @@
+            the light arm of the `--card` declaration below and color-radius.css]
+            (LOCKSTEP color-radius.css --card) so the light glass plate reads
+            warm-not-gray; the dark arm is UNCHANGED. */
+-        --card:                       light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
+-        --popover:                    light-dark(hsl(30 85% 96%), hsl(26 22% 17%));
++        --card:                       light-dark(hsl(30 85% 97%), hsl(26 22% 17%));
++        --popover:                    light-dark(hsl(30 85% 97%), hsl(26 22% 17%));
+         --surface-public-data-panel:  light-dark(hsl(44 16% 96%), hsl(36 9% 18%));
+ 
+         /* The chromatic dark --primary (legendre-violet house
+@@ -172,7 +172,7 @@
+            is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
+            as an error line on a resting glass card. Cream ink reads 6.95:1 on the plate
+            (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
+-           as ink it reads 6.95 over the page / 6.69 over `--card`. Lockstep with the
++           as ink it reads 6.95 over the page / 6.82 over `--card`. Lockstep with the
+            `.dark` fallback floor below (§2c) and with color-radius.css. */
+         --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
+         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
+@@ -221,8 +221,8 @@
+         --viz-legendre:  light-dark(oklch(0.532 0.180 317.5), oklch(0.739 0.134 318.1));
+ 
+         /* Semantic UI accents */
+-        --tier-featured: light-dark(oklch(0.841 0.173 84.2),  oklch(0.867 0.165 88.7));
+-        --tier-saved:    light-dark(oklch(0.676 0.176 252.3), oklch(0.748 0.135 250.1));
++        --tier-featured: light-dark(oklch(0.500 0.103 84.2),  oklch(0.867 0.165 88.7));
++        --tier-saved:    light-dark(oklch(0.500 0.150 252.3), oklch(0.748 0.135 250.1));
+         --like:          light-dark(oklch(0.633 0.200 24.9),  oklch(0.690 0.162 22.2));
+         --success:       light-dark(oklch(0.600 0.192 149.5), oklch(0.805 0.186 151.6));
+         --warning:       light-dark(oklch(0.635 0.165 70.6),  oklch(0.809 0.150 76.6));
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index dff55db..6b9db51 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -19,7 +19,7 @@ export const semanticTokens = {
+     ],
+     material: [
+         "--glass-level", "--glass-depth", "--glass-accent", "--glass-accent-strength",
+-        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step",
++        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step", "--glass-bound",
+         "--glass-saturate",
+     ],
+     type: [
+diff --git a/src/styles/tokens/scale-paper.css b/src/styles/tokens/scale-paper.css
+index 6830866..266183d 100644
+--- a/src/styles/tokens/scale-paper.css
++++ b/src/styles/tokens/scale-paper.css
+@@ -79,9 +79,10 @@
+        • `--control-checked-bg` — the SELECTED glass-tinted fill. The recipe is minted
+          ONCE here (the anti-paste bite: a second inline `color-mix(... --primary 88% ...)`
+          literal on a checks atom reds — the recipe IS the token). Mirrors the
+-         glass-`--primary` over the floating tier the Checkbox already speaks, so the ring
+-         goes outline → filled glass disc (a real material step), warm-not-saturated. */
+-    --control-checked-bg: color-mix(in srgb, var(--primary) 88%, var(--glass-plate-floating));
++         glass-`--primary` the Checkbox already speaks, so the ring goes outline → filled
++         glass disc (a real material step), warm-not-saturated. Its own alpha, 90%, is
++         what the mix with the floating plate gave it in both modes. */
++    --control-checked-bg: rgb(from var(--primary) r g b / 90%);
+ 
+     /* ═══════════════════════════════════════════════
+        §12 PAPER TEXTURES
+diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
+index eb4e402..e91da6f 100644
+--- a/src/styles/tokens/sizing.css
++++ b/src/styles/tokens/sizing.css
+@@ -220,10 +220,12 @@
+     /* Both legs point at NAMED glass tiers a measurable step above the dock's own
+        composed substrate — a same-hue `--card` mix at an adjacent alpha is a sub-1%-ΔL
+        no-op ("nothing on hover, something on click"). Hover wakes as the 65% plate;
+-       active is the tier above it, a glass surface the substrate shows through rather
+-       than a flat ink wash. A REGISTER change, not a magnitude knob. */
+-    --dock-control-hover-bg: var(--glass-plate-resting);
+-    --dock-control-active-bg: var(--glass-plate-floating);
++       active is the tier above it. In light the steps are the page's ink, at the weights
++       the plate colours gave them while the light veil was an ink; the plate is the card
++       now, and a card on a card shows no state. The dark arm has its own three
++       (tokens/dark-arm.css). */
++    --dock-control-hover-bg: color-mix(in oklab, var(--foreground) 12%, transparent);
++    --dock-control-active-bg: color-mix(in oklab, var(--foreground) 16%, transparent);
+ 
+     /* A 40px dock tile is a fraction of a card's plate, so the global 36% specular
+        would fill it. The state light on a selected tile reads 22% instead. */
+@@ -240,7 +242,7 @@
+        derivation, where `--border` is a shadcn bridge the band walks off. */
+     --dock-hairline: var(--surface-tint-15);
+     --dock-layer-switcher-hover: color-mix(in srgb, var(--accent) 30%, transparent);
+-    --dock-layer-switcher-active: var(--glass-plate-floating);
++    --dock-layer-switcher-active: color-mix(in oklab, var(--foreground) 16%, transparent);
+     /* The switcher TAB is a compact square, distinct from the 40px dock CONTROL: at
+        control size a 3-tab column stands ~140px tall, a giant pill of dead space.
+        28px density-scaled keeps the switcher a compact column the indicator travels. */
+@@ -274,13 +276,8 @@
+     --dock-ring: var(--focus-ring-shadow);
+ 
+     /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
+-       scale-press so a press lands a brief glass-darken rather than scaling alone.
+-       Auto-flips with `--foreground` / `--glass-plate-resting`. */
+-    --dock-control-press-bg: color-mix(
+-        in oklab,
+-        var(--glass-plate-resting),
+-        var(--foreground) 7%
+-    );
++       scale-press so a press lands a brief glass-darken rather than scaling alone. */
++    --dock-control-press-bg: color-mix(in oklab, var(--foreground) 18%, transparent);
+ 
+     /* Dock touch-target floor. The base tracks the desktop default; the
+        `@media (pointer: coarse)` block in dock.css lifts it to the WCAG 2.5.5 floor. */
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index b782b6a..236df00 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -142,7 +142,7 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+     });
+ 
+     it("never writes a BARE plate token into the capsule's fill", () => {
+-        const writes = live(STYLES).match(/--glass-capsule-fill:[\s\S]*?;/g) ?? [];
++        const writes = live(STYLES).match(/--(?:glass-capsule-fill|_glass-capsule-own):[\s\S]*?;/g) ?? [];
+         expect(writes.length).toBeGreaterThan(0);
+         for (const write of writes) {
+             // Every write COMPOSES over `--glass-veil` — the element-composed plate,
+@@ -329,7 +329,7 @@ describe("Button §5 STATE — three states that differ", () => {
+             return css.slice(open);
+         });
+         expect(prm).toHaveLength(2);
+-        const press = prm.filter((block) => /--glass-veil-rung:/.test(block));
++        const press = prm.filter((block) => /--_button-hover-step/.test(block));
+         expect(press).toHaveLength(1);
+         expect(press[0]).not.toMatch(/transition/);
+         const base = live(STYLES).match(/\.button\s*\{([\s\S]*?)\n    \}/);
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index 5a15dc9..c813ac4 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -270,7 +270,9 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+             "backdrop-filter",
+             "--glass-rim-",
+             "--glass-bg-",
+-            "--control-surface-",
++            "--control-surface-bg:",
++            "--control-surface-rim",
++            "--control-surface-blur",
+             "--tab-",
+         ]) {
+             expect(
+@@ -334,12 +336,19 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+     it("the selected chip carries its fill, and the register its on rim, for both themes", () => {
+         const css = withoutForcedColors(code(LANE_SHEET));
+         const on = css.match(/\.toggle-group__item\[data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
+-        expect(on).toContain("background-color: color-mix(in oklab, var(--foreground) 20%, transparent)");
++        // the fill is the background colour, so a site's own replaces it
++        expect(on).toContain("--_on-fill: 20%;");
++        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--foreground) calc(var(--_on-fill) + var(--_on-step)) );");
++        expect(on).not.toContain("--control-surface-fill");
++        expect(on).toContain("color: var(--_on-ink);");
+         // the rim is the register's on rim, a registered colour (control-surfaces.css)
+         const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+-        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix(in oklab, var(--foreground) 55%, transparent); }');
++        expect(register).toContain('.control-surface[data-state="on"] { --control-surface-rim: color-mix( in oklab, var(--_on-rim, var(--foreground)) 55%, transparent ); }');
+         expect(on).not.toContain("font-weight");
+-        expect(css).not.toMatch(/\.dark[^{]*data-state="on"/);
++        // dark lifts only the inks; the fill and the rim are the same rule in both themes
++        // (seated in a dark plate the fill steps down, tests/styles/material-bound.test.ts)
++        const dark = css.match(/\.dark\)[^{]*data-state="on"\]\s*\{([^}]*)\}/)?.[1] ?? "";
++        expect(dark.trim()).toMatch(/^--_on-ink:[^;]*;\s*--_on-rim: var\(--_on-ink\);$/);
+     });
+ 
+     // A pick recolours fill, rim and label at once; the register the item composes
+@@ -355,7 +364,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         // tweens in WebKit while the hover's fill is still moving
+         expect(register).toMatch(/@property --control-surface-rim\s*\{\s*syntax: "<color>";/);
+         const skin = readFileSync("src/styles/glass/defined.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+-        expect(skin).toContain(".control-surface { --glass-defined-plate: var(--control-surface-fill); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
++        expect(skin).toContain(".control-surface { background-color: var(--control-surface-bg, var(--input-on-glass)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
+     });
+ 
+     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 8b80377..0ee95a5 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -744,14 +744,14 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             // bracket's third column, the figure §3b floors.
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "over --card 3.30",
++                claim: "over --card 3.36",
+                 ink: "var(--success)",
+                 surface: "var(--card)",
+                 arm: "light",
+             },
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "over --card 3.27",
++                claim: "over --card 3.33",
+                 ink: "var(--warning)",
+                 surface: "var(--card)",
+                 arm: "light",
+@@ -856,7 +856,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "6.69 over `--card`",
++                claim: "6.82 over `--card`",
+                 ink: "var(--destructive)",
+                 surface: "var(--card)",
+                 arm: "light",
+@@ -868,7 +868,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             // rungs state no figure at all now; §6 measures all thirteen directly.
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "O-20 B-7: 5.02:1",
++                claim: "O-20 B-7: 5.12:1",
+                 ink: "var(--section-color-5)",
+                 surface: "var(--card)",
+                 arm: "light",
+@@ -891,7 +891,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             // could be held against, so it is struck and not enrolled.
+             {
+                 file: LIGHT_TOKENS,
+-                claim: "computes 1.87:1 on --card",
++                claim: "computes 1.90:1 on --card",
+                 ink: "var(--border)",
+                 surface: "var(--card)",
+                 arm: "light",
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index e6d5106..943a2f3 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -152,13 +152,13 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
+         expect(glassTokens).toMatch(/--glass-focus-veil-core-y:\s*13rem;/);
+         expect(glassTokens).toMatch(/--glass-focus-veil-bloom:\s*7rem;/);
+         expect(glassTokens).toMatch(
+-            /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--glass-plate-overlay\) 50%, transparent\);/,
++            /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--overlay-scrim-ink\) 10%, transparent\);/,
+         );
+         // The retired private cohort leaves no alias behind (no backwards compat).
+         expect(glassTokens).not.toContain("--glass-halo-");
+     });
+ 
+-    it("dims per-mode via a plain .dark arm — light ~50% / dark ~40%", () => {
++    it("dims per-mode via a plain .dark arm — light the scrim ink at 10%, dark the overlay plate at 40%", () => {
+         expect(darkArm).toMatch(
+             /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--glass-plate-overlay\) 40%, transparent\);/,
+         );
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index 4521092..71f3a18 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -79,6 +79,15 @@ const darkArm =
+ const dark = new Map(light);
+ for (const [k, v] of declMap(darkArm)) dark.set(k, v);
+ const deep = declMap(read("src/styles/tokens/glass-deep.css"));
++// Evaluate a veil rung off the declared base, step and bound: happy-dom runs no cascade,
++// so the arithmetic is done here the way the engine would do it.
++const veilAlpha = (map: Map<string, string>, rung: string): number => {
++    const raw = map.get(`--glass-veil-${rung}`);
++    if (raw === undefined) throw new Error(`no declaration for --glass-veil-${rung}`);
++    const flat = flatten(map, raw).replace(/calc/g, "");
++    if (!/^[\d\s.+*(),minax-]+$/.test(flat)) throw new Error(`--glass-veil-${rung}: ${flat}`);
++    return new Function("min", "max", `return ${flat}`)(Math.min, Math.max) as number;
++};
+ // The INK half of the same five-rung ladder — its ORDERING invariant, and the
+ // arithmetic that makes the ordering a property rather than a coincidence. Five hand
+ // alphas can be re-typed out of order; `base ± n·step` cannot. (`tests-visual/
+@@ -88,51 +97,40 @@ const deep = declMap(read("src/styles/tokens/glass-deep.css"));
+ describe("glass ink ladder — the veil climbs wash → overlay", () => {
+     const RUNGS = ["wash", "quiet", "resting", "floating", "overlay"] as const;
+ 
+-    // Resolve `calc(base ± n * step)` off the declared base/step: happy-dom runs no
+-    // cascade, so the arithmetic is done here the way the engine would do it.
+-    const ink = (map: Map<string, string>, rung: string): number => {
+-        const raw = map.get(`--glass-veil-${rung}`);
+-        if (raw === undefined) throw new Error(`no declaration for --glass-veil-${rung}`);
+-        const flat = flatten(map, raw);
+-        if (!/calc\(/.test(flat)) {
+-            const bare = Number.parseFloat(flat);
+-            if (!Number.isFinite(bare)) throw new Error(`--glass-veil-${rung}: ${flat}`);
+-            return bare;
+-        }
+-        const m = flat.match(/calc\(\s*([\d.]+)\s*([+-])\s*(\d+)\s*\*\s*([\d.]+)\s*\)/);
+-        if (!m) throw new Error(`unparsed veil calc for ${rung}: ${flat}`);
+-        return (
+-            Number.parseFloat(m[1]) +
+-            (m[2] === "-" ? -1 : 1) * Number(m[3]) * Number.parseFloat(m[4])
+-        );
+-    };
++    const ink = veilAlpha;
+ 
+-    const inkL = (map: Map<string, string>): number =>
+-        Number.parseFloat(map.get("--glass-veil-ink")!.match(/oklch\(\s*([\d.]+)/)![1]);
++    it("rises rung by rung: all five in dark, the content three in light", () => {
++        const dk = RUNGS.map((rung) => ink(dark, rung));
++        for (let i = 1; i < dk.length; i += 1) expect(dk[i], RUNGS[i]).toBeGreaterThan(dk[i - 1]);
++        expect(ink(light, "quiet")).toBeGreaterThan(ink(light, "wash"));
++        expect(ink(light, "resting")).toBeGreaterThan(ink(light, "quiet"));
++    });
+ 
+-    it("declares a STRICTLY increasing ink register in BOTH modes", () => {
+-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
+-            const band = RUNGS.map((rung) => ink(map, rung));
+-            for (let i = 1; i < band.length; i += 1) {
+-                expect(
+-                    band[i],
+-                    `${mode}: ${RUNGS[i]} (${band[i]}) must sit ABOVE ${RUNGS[i - 1]} (${band[i - 1]})`,
+-                ).toBeGreaterThan(band[i - 1]);
+-            }
+-        }
++    it("keeps every light rung at the bound or over it, and the chrome on it", () => {
++        const bound = 0.892;
++        for (const rung of [...RUNGS, "dock", "crown", "chassis", "dialog", "sheet"])
++            expect(ink(light, rung), rung).toBeGreaterThanOrEqual(bound - 1e-9);
++        expect(ink(light, "floating")).toBeCloseTo(bound, 6);
++        expect(ink(light, "overlay")).toBeCloseTo(bound + 0.04, 6);
+     });
+ 
+-    it("keeps the CONTENT band under the transmission ceiling in both modes", () => {
+-        // Occlusion is bought with radius, legibility with ink — never with alpha. The
+-        // content band must leave the backdrop's structure legible through it, which
+-        // caps its ink at 0.20. The chrome band may sit above: it claims occlusion, and
+-        // buys it one rung further up the RADIUS axis.
+-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
+-            for (const rung of ["wash", "quiet", "resting"] as const) {
+-                expect(ink(map, rung), `${mode} ${rung}`).toBeLessThanOrEqual(0.2);
+-            }
+-            expect(ink(map, "wash"), `${mode} wash`).toBeGreaterThan(0);
+-            expect(ink(map, "overlay"), `${mode} overlay`).toBeLessThan(1);
++    it("keeps the dark content band transmissive", () => {
++        for (const rung of ["wash", "quiet", "resting"] as const)
++            expect(ink(dark, rung), rung).toBeLessThanOrEqual(0.2);
++        expect(ink(dark, "wash")).toBeGreaterThan(0);
++    });
++
++    it("paints a base a site sets below the bound as the plain sums", () => {
++        // A theme that sets only its own thin base keeps the five rungs it had.
++        const site = new Map(light).set("--glass-veil-base", "0.18");
++        expect(RUNGS.map((rung) => Number(ink(site, rung).toFixed(4)))).toEqual([0.1, 0.14, 0.18, 0.22, 0.26]);
++    });
++
++    it("a base raised to solid takes the chrome rungs and the bound with it", () => {
++        for (const mode of [light, dark]) {
++            const solid = new Map(mode).set("--glass-veil-base", "1");
++            for (const rung of ["floating", "overlay", "crown", "dialog", "sheet"])
++                expect(ink(solid, rung), rung).toBeGreaterThanOrEqual(1);
+         }
+     });
+ 
+@@ -148,28 +146,14 @@ describe("glass ink ladder — the veil climbs wash → overlay", () => {
+         }
+     });
+ 
+-    it("moves the DARK arm by the base alone — one line, the whole ladder", () => {
+-        // The dark register is not a second ladder. A dark re-declaration of any RUNG
+-        // would fork the ordering into two sources that can drift apart.
++    it("declares no dark rung: the dark ladder is its own ink, base and bound", () => {
++        // A dark re-declaration of any RUNG would fork the ordering into two sources.
+         expect(darkArm).not.toMatch(
+             /--glass-veil-(?:wash|quiet|resting|floating|overlay)\s*:/,
+         );
+-        const step = Number.parseFloat(light.get("--glass-veil-step")!);
+-        const delta =
+-            Number.parseFloat(dark.get("--glass-veil-base")!) -
+-            Number.parseFloat(light.get("--glass-veil-base")!);
+-        expect(delta).toBeCloseTo(step, 6);
+-    });
+-
+-    it("DIMS in both modes — the ink never inverts to a lightener", () => {
+-        // The sign law: a rung darkens what is behind it, in light AND in dark. A dark
+-        // arm that lifts toward cream flattens its own silhouette into the page, and
+-        // the ladder stops being one ladder. Dark goes DEEPER, not lighter.
+-        for (const [mode, map] of [["light", light], ["dark", dark]] as const) {
+-            expect(map.get("--glass-veil-ink"), `${mode}: no --glass-veil-ink`).toBeDefined();
+-            expect(inkL(map), `${mode} ink lightness`).toBeLessThan(0.5);
+-        }
+-        expect(inkL(dark)).toBeLessThan(inkL(light));
++        expect(light.get("--glass-veil-ink")).toBe("var(--card)");
++        const L = Number.parseFloat(dark.get("--glass-veil-ink")!.match(/oklch\(\s*([\d.]+)/)![1]);
++        expect(L).toBeLessThan(0.28);
+     });
+ });
+ 
+@@ -269,17 +253,10 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+         // the difference between the two dispositions, and it is stated rather than
+         // implied. Widening the ink leg to follow indirections would mean resolving the
+         // cascade, which is π's job, not a source scan's.
+-        const inkAlpha = (name: string): number => {
+-            const raw = light.get(`--glass-veil-${name}`);
+-            if (raw === undefined) throw new Error(`no --glass-veil-${name}`);
+-            const m = flatten(light, raw).match(
+-                /calc\(\s*([\d.]+)\s*([+-])\s*(\d+)\s*\*\s*([\d.]+)\s*\)/,
+-            );
+-            return m
+-                ? Number.parseFloat(m[1]) +
+-                      (m[2] === "-" ? -1 : 1) * Number(m[3]) * Number.parseFloat(m[4])
+-                : Number.parseFloat(flatten(light, raw));
+-        };
++        //
++        // Read in DARK, where the five alphas are five values; in light the chrome rungs
++        // stand on the bound and share the content rungs' alphas.
++        const inkAlpha = (name: string): number => Number(veilAlpha(dark, name).toFixed(4));
+         const radiusAtAlpha = new Map(
+             RUNGS.map((rung) => [inkAlpha(rung), blurRadius(light, `--glass-blur-${rung}`)]),
+         );
+@@ -706,7 +683,7 @@ describe("grasp register — the material answers the hand", () => {
+         // plate over a bright backdrop lands BELOW its own floor — a falsifier that
+         // fails by construction, which π would have misread as a mount defect.
+         expect(graspCss.replace(/\s+/g, " ")).toContain(
+-            "--glass-veil-rung: calc(var(--glass-veil-rest) * 0.6);",
++            "--glass-veil-rung: max( var(--glass-veil-rest) * 0.6, min(var(--glass-veil-rest), var(--_glass-veil-floor)) );",
+         );
+         // …and the release lands on exactly that same token, so the carrier unmount is
+         // value-identical and the ink does not step at the end of the fade.
+@@ -715,7 +692,7 @@ describe("grasp register — the material answers the hand", () => {
+         );
+         // The token it reads is composed by the plate utility, at the element.
+         expect(read("src/styles/glass/veil.css")).toMatch(
+-            /--glass-veil-rest:\s*clamp\(/,
++            /--glass-veil-rest:\s*max\(\s*clamp\(/,
+         );
+         // brightness(0.96) is the STATE's measured leg; the calm ladder has none.
+         expect(grasp).toContain("brightness(0.96)");
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+new file mode 100644
+index 0000000..ce1a967
+--- /dev/null
++++ b/tests/styles/material-bound.test.ts
+@@ -0,0 +1,114 @@
++import { readFileSync } from "node:fs";
++import { describe, expect, it } from "vitest";
++
++// The glass bound (tokens/glass.css, tokens/dark-arm.css) is a number solved from the inks:
++// the least alpha at which the muted ink a glass surface
++// rebinds holds 4.5:1 on a plate over the worst ground.
++// This solves it again from the declared colours, so a retune of a card, an ink or a bound
++// that breaks one fails here.
++const css = (file: string): string =>
++    readFileSync(`src/styles/tokens/${file}`, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++const read = (source: string, token: string): string => {
++    const found = new RegExp(`${token}:\\s*([^;]+);`).exec(source)?.[1];
++    if (!found) throw new Error(`no ${token}`);
++    return found.trim();
++};
++type Rgb = [number, number, number];
++const encode = (c: number): number =>
++    Math.min(1, Math.max(0, c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055));
++const decode = (c: number): number => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
++
++/** `hsl(h s% l%)` or `oklch(L C h)` as sRGB, 0 to 1. */
++function rgb(value: string): Rgb {
++    const [a, b, c] = value.match(/-?[\d.]+/g)!.map(Number);
++    if (value.startsWith("hsl")) {
++        const [s, l] = [b / 100, c / 100];
++        const at = (n: number): number => {
++            const k = (n + a / 30) % 12;
++            return l - s * Math.min(l, 1 - l) * Math.max(-1, Math.min(k - 3, 9 - k, 1));
++        };
++        return [at(0), at(8), at(4)];
++    }
++    if (!value.startsWith("oklch")) throw new Error(`unread colour ${value}`);
++    const [x, y] = [b * Math.cos((c * Math.PI) / 180), b * Math.sin((c * Math.PI) / 180)];
++    const l = (a + 0.3963377774 * x + 0.2158037573 * y) ** 3;
++    const m = (a - 0.1055613458 * x - 0.0638541728 * y) ** 3;
++    const s = (a - 0.0894841775 * x - 1.291485548 * y) ** 3;
++    return [
++        encode(4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s),
++        encode(-1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s),
++        encode(-0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s),
++    ];
++}
++const luminance = (c: Rgb): number =>
++    0.2126 * decode(c[0]) + 0.7152 * decode(c[1]) + 0.0722 * decode(c[2]);
++const contrast = (a: Rgb, b: Rgb): number => {
++    const [hi, lo] = [luminance(a), luminance(b)].sort((p, q) => q - p);
++    return (hi + 0.05) / (lo + 0.05);
++};
++const over = (veil: Rgb, alpha: number, ground: Rgb): Rgb =>
++    veil.map((v, i) => v * alpha + ground[i] * (1 - alpha)) as Rgb;
++
++const glass = css("glass.css");
++const colours = css("color-radius.css");
++const dark = css("dark-arm.css");
++const onGlass = css("on-glass-fg.css");
++
++/** The bound's own number, the first argument of its `max()`; a higher base lifts it. */
++const bound = (source: string): number => Number(/^max\(([\d.]+),/.exec(read(source, "--glass-bound"))![1]);
++
++describe("the glass bound holds the muted ink over any ground", () => {
++    it("light: the card at the bound over black", () => {
++        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
++        expect(contrast(rgb(read(onGlass, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
++    });
++
++    it("dark: the ink at the bound over white", () => {
++        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
++        expect(contrast(rgb(read(dark, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
++    });
++});
++
++describe("the error red holds on a dark plate at the bound, over white", () => {
++    const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    const lift = (source: string, name: string): Rgb => {
++        const [, l, c] = new RegExp(`${name}: oklch\\(from [^)]*\\) max\\(l, ([\\d.]+)\\) min\\(c, ([\\d.]+)\\) h\\)`).exec(source)!;
++        const [L, C, h] = read(dark, "--destructive").match(/[\d.]+/g)!.map(Number);
++        return rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`);
++    };
++    const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
++    it("at rest", () => {
++        const red = lift(strip("src/styles/glass/overlay-plate.css"), "--_plate-red");
++        expect(contrast(red, plate)).toBeGreaterThanOrEqual(4.5);
++    });
++    it("on a highlighted row", () => {
++        const red = lift(strip("src/components/_shared/menu/menu.css"), "--destructive");
++        const fill = Number(read(colours, "--fill-selected"));
++        const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
++        expect(contrast(red, row)).toBeGreaterThanOrEqual(4.5);
++    });
++});
++
++// A rung is arithmetic resolved where it is declared, so a `.dark` element below the light arm
++// declares the sums again. It stands in two places: under a light page's root, and in a shadow
++// root, where `:root` matches nothing and the host carries the light arm.
++describe("a dark section works its rungs out again", () => {
++    const [, selector, body] = /\n\s*([^{};]*\S)\s+\.dark \{([^}]*)\}/.exec(glass)!;
++    const sums = (source: string): string[] =>
++        [...source.matchAll(/(--glass-(?:veil|plate)-(?:wash|quiet|resting|floating|overlay|chassis|dock|crown|dialog|sheet)):\s*([^;]+);/g)].map(
++            ([, name, value]) => `${name}: ${value.replace(/\s+/g, " ")}`,
++        );
++    it("under a light page's root and under a shadow host, at no added weight", () => {
++        expect(selector).toBe(":where(:root:not(.dark), :host)");
++    });
++    it("declares every rung and plate colour the root does, as the root does", () => {
++        const root = sums(glass.slice(0, glass.indexOf(selector)));
++        expect(root).toHaveLength(17);
++        expect(sums(body)).toEqual(root);
++    });
++    it("a dock asks for no ceiling, on an element that is `.dark` too", () => {
++        const veil = readFileSync("src/styles/glass/veil.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++        const ceilings = [...veil.matchAll(/([^{}]+)\{\s*--_glass-plate-ceiling:\s*([\d.]+)/g)].map(([, s, v]) => [s.trim(), v]);
++        expect(ceilings).toEqual([[".dark", "0.215"], [".glass-dock", "1"]]);
++    });
++});
+diff --git a/tests/styles/proportion-register.test.ts b/tests/styles/proportion-register.test.ts
+index 5a86da2..d9c215b 100644
+--- a/tests/styles/proportion-register.test.ts
++++ b/tests/styles/proportion-register.test.ts
+@@ -82,7 +82,7 @@ const tokenLayer = cssFiles("src/styles/tokens")
+     .map((file) => strip(readFileSync(join(root, file), "utf8")))
+     .join("\n");
+ 
+-const INK = { seam: 0.08, edge: 0.16, perimeter: 0.48 } as const;
++const INK = { seam: 0.08, edge: 0.16, perimeter: 0.55 } as const;
+ const FILL = { hover: 0.05, selected: 0.12 } as const;
+ 
+ // §1.1: 4 · 8 · 12 · 20 · 32 · 52, named by RANK (see sizing.css for why not px and
+@@ -120,21 +120,14 @@ describe("the CWT-2:1533 tranche-wide register — PROPORTION §6, the six ADDED
+         expect(forked, "α rung is not a bare <number> — the ink has forked").toEqual([]);
+     });
+ 
+-    it("holds the §1.2 stroke ratio seam : edge : perimeter = 1 : 2 : 6, by computation", () => {
++    it("holds the stroke order: the edge is twice the seam, and the perimeter is past both", () => {
+         const seam = num(decl(colorRadius, "--ink-seam"));
+         const edge = num(decl(colorRadius, "--ink-edge"));
+         const perimeter = num(decl(colorRadius, "--ink-perimeter"));
+ 
+         expect(close(edge / seam, 2), `edge : seam = ${edge / seam}, not 2`).toBe(true);
+-        expect(close(perimeter / seam, 6), `perimeter : seam = ${perimeter / seam}, not 6`).toBe(true);
+-    });
+-
+-    it("holds the §1.2 indicator mass identity — 2px @ 0.24 == the 1px perimeter", () => {
+-        // The indicator is a DERIVATION, not a member: the perimeter rung spread over
+-        // 2px. Same ink mass, twice the height, because it must be findable along a
+-        // 1288px run. This arm is why no seventh token is minted for it.
+-        const perimeter = num(decl(colorRadius, "--ink-perimeter"));
+-        expect(close(2 * 0.24, perimeter), `2px @ 0.24 = ${2 * 0.24}, not ${perimeter}`).toBe(true);
++        // The perimeter is set by 3:1 on the page and on a light plate, not by the ratio.
++        expect(perimeter).toBeGreaterThan(edge);
+     });
+ 
+     it("derives --control-label from --control-text at φ^(−1/4), minting no literal", () => {
+diff --git a/tests/styles/token-graph.test.ts b/tests/styles/token-graph.test.ts
+index 09a7ccd..61cb240 100644
+--- a/tests/styles/token-graph.test.ts
++++ b/tests/styles/token-graph.test.ts
+@@ -20,8 +20,17 @@ const css = sourceFiles(join(process.cwd(), "src"))
+     .join("\n")
+     .replace(/\/\*[\s\S]*?\*\//g, "");
+ 
++// Two registers hand a parent's private colour down: a plate its error red, a row its two
++// inks. Each is written on the parent and read only by what stands in it, so the pair of
++// declarations sits on two elements and closes no cycle on either.
++const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
++const perElement = css
++    .split(";")
++    .filter((declaration) => !HANDED_DOWN.test(declaration))
++    .join(";");
++
+ const declarations = new Map<string, Set<string>>();
+-for (const match of css.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
++for (const match of perElement.matchAll(/(--[\w-]+)\s*:\s*([^;{}]+);/g)) {
+     const refs = declarations.get(match[1]) ?? new Set<string>();
+     for (const ref of match[2].matchAll(/var\(\s*(--[\w-]+)/g)) refs.add(ref[1]);
+     declarations.set(match[1], refs);
