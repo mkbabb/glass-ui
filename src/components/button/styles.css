@@ -115,6 +115,13 @@
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
     }
 
+    /* On a light page the plain muted ink read as low as 3.6:1 under a quiet Button's words,
+       where the paper's own colour is strongest. They take the firmer muted ink, as a
+       ToggleGroup item that is off does. In dark the plain one reads 4.9:1 and up. */
+    .button:where(:not(.dark *)) {
+        --button-quiet-ink: var(--muted-foreground-strong);
+    }
+
     /* While script writes a press's `scale`, on every frame, the scale leg leaves the
        list: with it the paint chased the spring and trailed the release. The press starts
        from the scale the Button is drawn at, and the leg is back the frame script stops,
@@ -245,8 +252,8 @@
         --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 30%);
         /* The glass arms' words sit on the tone's own plate, which is the red mixed into
            the veil, so the red at full chroma read as low as 4.4:1 there at rest on a
-           dark paper and 3.6:1 hovered. They take the quiet arm's engaged ink, which
-           reads 4.6:1 and up at rest and hovered on a dark page, card or Dialog. */
+           dark paper. They take the quiet arm's engaged ink, which reads 4.6:1 and up there
+           at rest; a hover and a press step the plate, and take inks of their own below. */
         --_button-plate-ink: var(--_button-tone-ink);
         --button-edge: color-mix(
             in oklab,
@@ -280,6 +287,19 @@
     :where(.dark) .button {
         --_button-hover-step: 8%;
         --_button-hover-rung: 0;
+    }
+
+    /* In dark the red itself read 4.4:1 as the quiet and text arms' label on a glass pane,
+       and 4.1:1 there under a press of the text arm. Drawn 20% toward the page's ink it reads
+       4.9:1 and up in both. An on toggle lays the tone's fill under the words before a hover
+       or a press adds to it, so there they step to 50%: 4.8:1 and up while held. */
+    .button[data-tone="destructive"]:where(.dark *) {
+        --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 20%);
+        --button-accent: var(--button-quiet-ink);
+    }
+
+    .button[data-tone="destructive"][aria-pressed="true"]:where(.dark *) {
+        --_button-tone-ink: color-mix(in oklab, var(--destructive), var(--foreground) 50%);
     }
 
     /* ── The chromeless pair — a SUBTRACTION, so it lands after what it subtracts ──
@@ -322,6 +342,16 @@
                 var(--glass-capsule-rest),
                 var(--foreground) var(--_button-hover-step)
             );
+        }
+
+        /* A hovered plate is lighter in dark, and the rest's words read 3.8:1 on it over a
+           glass pane. They step 60% toward the page's ink with it, which reads 4.9:1 and up. In
+           light the words are the page's ink already and read 7:1 and up. */
+        .button[data-tone="destructive"]:is(
+                [data-emphasis="primary"],
+                [data-emphasis="secondary"]
+            ):where(.dark *):hover:not(:disabled, [aria-disabled="true"], [data-loading]) {
+            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);
         }
 
         .button[data-emphasis="quiet"]:hover:not(:disabled, [aria-disabled="true"]) {
@@ -427,17 +457,17 @@
         }
 
         /* A destructive glass Button's words step with its plate. Held down, the words at
-           the hover's ink read 3.7:1 on the stepped plate in dark and 4.1:1 on a light
-           card, so they take an ink measured on that plate: in dark the red 60% of the way
+           the hover's ink read 4.0:1 on the stepped plate in dark and 4.1:1 on a light
+           card, so they take an ink measured on that plate: in dark the red 85% of the way
            to the page's ink, in light the page's ink 45% of the way to black. Both read
-           4.7:1 and up held down on the page, a card and a glass Dialog. The step tweens
+           4.7:1 and up held down on the page, a card and a glass pane. The step tweens
            on the colour leg, and on a coarse pointer, which has no hover, it is the only
            one the words take. */
         .button[data-tone="destructive"]:is(
                 [data-emphasis="primary"],
                 [data-emphasis="secondary"]
             ):active:not(:disabled, [aria-disabled="true"]) {
-            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);
+            --_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);
         }
 
         .button[data-tone="destructive"]:is(

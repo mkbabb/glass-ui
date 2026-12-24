@@ -469,9 +469,9 @@ describe("Button §5 TONE — it tints, it never replaces", () => {
             live(STYLES).match(
                 /\.button\[data-tone="destructive"\][^{]*\{[^}]*\}/g,
             ) ?? [];
-        // The tone's block, its light arm for the words' ink, and under Reduce Motion
-        // the words' ink held down on the glass arms, dark and light.
-        expect(blocks.length).toBe(4);
+        // The tone's block, its light arm for the words' ink, its dark one at rest, on and
+        // hovered, and under Reduce Motion the words' ink held down, dark and light.
+        expect(blocks.length).toBe(7);
         // Not `background:` — the fill rides the capsule's own knob; not `box-shadow:`
         // — the capsule's rim and lift ARE the elevation channel; not a fourth
         // boundary ink — the edge is the perimeter rung at the tone's hue.

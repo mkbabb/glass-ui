@@ -1180,7 +1180,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
         });
 
         // Under Reduce Motion a press steps the glass plate, and a destructive Button's words
-        // step with it, read by pixels on the held plate: in dark the red 60% toward the
+        // step with it, read by pixels on the held plate: in dark the red 85% toward the
         // page's ink, in light the page's ink 45% toward black.
         it("a held destructive glass Button's words take the ink set for the held plate", () => {
             const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
@@ -1192,11 +1192,33 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                     ),
                 )?.[1];
             expect(held("")).toContain(
-                "--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 60%);",
+                "--_button-plate-ink: color-mix(in oklab, var(--destructive), var(--foreground) 85%);",
             );
             expect(held(":not\\(\\.dark \\*\\)")).toContain(
                 "--_button-plate-ink: color-mix(in oklab, var(--foreground), black 45%);",
             );
+        });
+
+        // The states that step a plate or lay a fill under the words, each read by pixels over
+        // the demo's grounds, a card and a glass pane.
+        it("a Button's words take an ink of their own where a state or the paper darkens the ratio", () => {
+            const css = stripComments(read("src/components/button/styles.css")).replace(/\s+/g, " ");
+            const block = (selector: string) => css.split(`${selector} {`)[1]?.split("}")[0];
+            const toward = (share: number) =>
+                `color-mix(in oklab, var(--destructive), var(--foreground) ${share}%);`;
+            const dark = '.button[data-tone="destructive"]';
+            expect(block(".button:where(:not(.dark *))")).toContain(
+                "--button-quiet-ink: var(--muted-foreground-strong);",
+            );
+            expect(block(`${dark}:where(.dark *)`)).toContain(`--button-quiet-ink: ${toward(20)}`);
+            expect(block(`${dark}[aria-pressed="true"]:where(.dark *)`)).toContain(
+                `--_button-tone-ink: ${toward(50)}`,
+            );
+            expect(
+                block(
+                    `${dark}:is( [data-emphasis="primary"], [data-emphasis="secondary"] ):where(.dark *):hover:not(:disabled, [aria-disabled="true"], [data-loading])`,
+                ),
+            ).toContain(`--_button-plate-ink: ${toward(60)}`);
         });
 
         // A-1 · the inactive PILL label over its own quiet track, on --card.
