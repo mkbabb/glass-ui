@@ -26,6 +26,7 @@ import {
     springPreset,
     type SpringPresetRow,
 } from "../../composables/motion/spring/springPresets";
+import { LANDING_DAMPING, landingVelocity } from "../../composables/motion/spring/landing";
 
 /**
  * THE ACTIVATION HOLD, DERIVED — never minted.
@@ -140,11 +141,12 @@ export function flyProgress(
     }
 
     const row: SpringPresetRow = springPreset(rowName);
+    const response = row.response * motionTempo();
     const spring = new SpringProgress({
-        response: row.response * motionTempo(),
-        dampingFraction: row.dampingFraction,
+        response,
+        dampingFraction: LANDING_DAMPING,
         initial: 0,
-        initialVelocity: velocityAlongPath / distance,
+        initialVelocity: landingVelocity(velocityAlongPath / distance, 1, response),
         settleThreshold: row.settleBand,
         velocitySettleThreshold: row.settleBand,
         respectReducedMotion: true,
