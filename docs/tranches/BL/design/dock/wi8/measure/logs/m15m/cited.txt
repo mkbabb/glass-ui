@@ -1,0 +1,582 @@
+== atlas (45 cited)
+-- atlas u/o95-r12-atlas be90b8da 2026-12-22
+   src/charts/frame/PlateDock.vue:441: shape="rounded"
+   src/charts/frame/PlateControls.vue:161: shape="rounded"
+   src/charts/frame/PlateReadingDock.vue:69: shape="rounded"
+   src/charts/scene/StickyScene.vue:211: shape="rounded"
+   src/interaction/EntityDetail.vue:988: shape="rounded"
+   src/platform/chrome/dock/Dock.vue:326: shape="rounded"
+   src/platform/chrome/dock/Dock.vue:368: shape="rounded"
+   src/design/recipes/containers.css:45-47: .glass-dock { / border-radius: var(--radius-dock); / --dock-cap-rest: var(--radius-dock);
+   src/design/tokens/radius.css:28: --radius-card: var(--radius-surface);
+   src/design/tokens/radius.css:31: --radius-dock: var(--radius-surface);
+   src/design/recipes/containers.css:54-59: .glass-dock[data-morphing]:not(.vertical) { / border-radius: calc(var(--radius-dock) / max(var(--dock-size-scale, 1), 0.06)) / var(--radius-dock); / }
+   HeroStage.vue:136 not in this tree
+   UpdateFrontMatter.vue:81 not in this tree
+   ReportBody.vue:239 not in this tree
+   ToolBody.vue:371 not in this tree
+   ChangesSection.vue:265 not in this tree
+   ChangesSection.vue:301 not in this tree
+   ChecksSection.vue:234 not in this tree
+   ChecksSection.vue:269 not in this tree
+   ToolDocks.vue:253 not in this tree
+   ToolDocks.vue:280 not in this tree
+   ToolDocks.vue:337 not in this tree
+   OverridesView.vue:159 not in this tree
+   OverridesView.vue:172 not in this tree
+   TableDock.vue:58 not in this tree
+   ChangeTable.vue:309 not in this tree
+   YearChart.vue:274 not in this tree
+   ToolMap.vue:789 not in this tree
+   YearDock.vue:166 not in this tree
+   src/design/recipes/containers.css:49-50: --dock-control-radius: var(--radius-plate-control); / --dock-layer-tab-radius: var(--radius-plate-control);
+   src/platform/chrome/dock/components/DockPlate.vue:170: --dock-control-radius: var(--radius-plate-control);
+   src/platform/chrome/dock/components/DockPlate.vue:467: 
+   src/charts/frame/PlateDock.vue:139: if (!isOpen.value) dock.value?.expand();
+   src/platform/chrome/dock/composables/useDockCollapse.ts:110: else inst.expand();
+   src/charts/frame/ChartFrame.css:473-510: .plate-header__tools :deep([data-plate-dock]:is([data-expanded], :has(.glass-dock[data-morphing=""]))) { / position: absolute; / inset-block-start: 0;
+   src/charts/frame/PlateDock.vue:641: .plate-dock-seat > :deep(.plate-dock:is([data-expanded], :has(.glass-dock[data-morphing=""]))) {
+   src/editorial/StoryCard.vue:391: .story-card__dock-seat :deep([data-plate-dock]:is([data-expanded], :has(.glass-dock[data-morphing=""]))) {
+   src/platform/chrome/dock/Dock.css:77-83: .usf-dock[data-morphing]:not(.usf-dock--bar) { / --_rail-w-now: calc( / var(--dock-collapsed-summary-min-size) +
+   src/platform/chrome/dock/Dock.css:46-49: var(--cp-inset, 1.25rem) + (1 - var(--usf-rail-t, var(--dock-expand-t, 1))) * var(--_rail-rest-shift) / ); / inset-block-end: auto;
+   src/platform/chrome/dock/Dock.css:91-100: .usf-dock--home[data-morphing]:not(.usf-dock--bar) { / overflow-x: clip; / }
+   src/platform/chrome/dock/Dock.css:184-211: .usf-dock[data-rail-resize]:not([data-morphing]):not(.usf-dock--bar) { / scale: 1 var(--usf-rail-s, 1); / transform-origin: 50% 0;
+   src/platform/chrome/dock/Dock.css:177-180: contents`, so a scale on it painted nothing and the crest press squashed the crest to 40.51 x / 42.48 (DIAG-dock 2.3). Each region travels by its shift as the tween runs (`--usf-rail-u`, 1 to 0; / over the root's scale, so the pai
+   src/platform/chrome/dock/components/DockPlate.vue:15: // At 11.3.1 the dock does not tween a change of its own height, so the spring is atlas's (`useSpring`,
+   src/interaction/EntityDetail.vue:1895: --shadow-dock-override: 0 0 0 transparent;
+   src/charts/frame/PlateDial.vue:172-176: :global(.dock-trigger.plate-dial) { / max-inline-size: 100%; / font-size: var(--type-control);
+   pill: 3
+      tests/browser/design/tokens/elevation.dock-paper.browser.spec.ts:78:                    ? { backdropMode: "static", shape: "pill", collapse: "closed", expandOn: "press", collapsedLabel: "Too
+      tests/browser/design/tokens/elevation.dock-paper.browser.spec.ts:79:                    : { backdropMode: "static", shape: "pill", collapse: false, run: "plain" },
+      tests/unit/design/radius-audit.spec.ts:37:const PILL = /--radius-(?:stadium|pill|circle)\b|(?<![\w-])9{3,4}px\b|\bshape="pill"|\bvariant="pill"/g;
+   removed names: 1
+      src/design/recipes/containers.css:48:    --dock-cap-cut: var(--radius-mark);
+   root shadow src/design/recipes/containers.css:85: ce, so a choice moves no option beside it. */ :is(.glass-dock, .cp-drawer) .segmented-tabs { box-shadow: none
+   root shadow src/design/recipes/containers.css:97: :is(.glass-dock, .cp-drawer) .segmented-indicator { box-shadow: none
+   root shadow src/design/recipes/containers.css:146: .glass-dock :is(.glass-control-edge, .field-control) { box-shadow: var(--control-edge-ring, 0 0 #0000)
+   root shadow src/design/recipes/containers.css:167: p-drawer, .plate-dock__options) .glass-slider:not([data-variant="spectrum"]) .slider-track { box-shadow: none
+   root shadow src/design/recipes/containers.css:173: p-drawer, .plate-dock__options) .glass-slider:not([data-variant="spectrum"]) .slider-range { box-shadow: none
+   root shadow src/platform/chrome/dock/components/DockPlate.vue:165: events` (a map's shape) took the press and the hover through it. */ .dock-glass.glass-dock { box-shadow:
+        var(--glass-rim-top, 0 0 #0000),
+        var(--glass-rim-bottom, 0 0 #
+   root shadow src/platform/chrome/dock/components/DockPlate.vue:202: .dock-glass__row.glass-dock { box-shadow: none
+-- sci-report u/school-grades-sci 6944eca90 2026-12-22
+   PlateDock.vue:441 not in this tree
+   PlateControls.vue:161 not in this tree
+   PlateReadingDock.vue:69 not in this tree
+   StickyScene.vue:211 not in this tree
+   EntityDetail.vue:988 not in this tree
+   Dock.vue:326 not in this tree
+   Dock.vue:368 not in this tree
+   recipes/containers.css:45 not in this tree
+   tokens/radius.css:28 not in this tree
+   tokens/radius.css:31 not in this tree
+   recipes/containers.css:54 not in this tree
+   dashboards/home/hero/HeroStage.vue:136: shape="pill"
+   dashboards/sci/update/parts/UpdateFrontMatter.vue:81: shape="pill"
+   dashboards/svf/report/ReportBody.vue:239: shape="pill"
+   dashboards/eddiediff/tool/ToolBody.vue:371: 
+   dashboards/svf/tool/ToolBody.vue:371: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-tool__views" data-testid="svf-views">
+   dashboards/svf/tool/changes/ChangesSection.vue:265: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-names__dock" data-testid="svf-names-dock">
+   dashboards/svf/tool/changes/ChangesSection.vue:301: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-names__dock">
+   dashboards/svf/tool/checks/ChecksSection.vue:234: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-checks__dock" data-testid="svf-checks-dock">
+   dashboards/svf/tool/checks/ChecksSection.vue:269: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-checks__dock">
+   dashboards/svf/tool/docks/ToolDocks.vue:253: shape="pill"
+   dashboards/svf/tool/docks/ToolDocks.vue:280: shape="pill"
+   dashboards/svf/tool/docks/ToolDocks.vue:337: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" :run="run" fit-content anchor="start" class="svf-docks__dock">
+   dashboards/svf/tool/overrides/OverridesView.vue:159: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-over__dock">
+   dashboards/svf/tool/overrides/OverridesView.vue:172: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-over__dock">
+   dashboards/svf/tool/docks/TableDock.vue:58: shape="pill"
+   dashboards/svf/tool/table/ChangeTable.vue:309: shape="pill"
+   dashboards/svf/tool/aside/YearChart.vue:274: shape="pill"
+   dashboards/svf/tool/aside/map/ToolMap.vue:789: shape="pill"
+   dashboards/svf/tool/aside/map/YearDock.vue:166: shape="pill"
+   recipes/containers.css:49 not in this tree
+   DockPlate.vue:170 not in this tree
+   DockPlate.vue:467 not in this tree
+   PlateDock.vue:139 not in this tree
+   useDockCollapse.ts:110 not in this tree
+   ChartFrame.css:473 not in this tree
+   PlateDock.vue:641 not in this tree
+   StoryCard.vue:391 not in this tree
+   Dock.css:77 not in this tree
+   Dock.css:46 not in this tree
+   Dock.css:91 not in this tree
+   Dock.css:184 not in this tree
+   Dock.css:177 not in this tree
+   DockPlate.vue:15 not in this tree
+   EntityDetail.vue:1895 not in this tree
+   PlateDial.vue:172 not in this tree
+   pill: 23
+      dashboards/home/hero/HeroStage.vue:136:                            shape="pill"
+      dashboards/sci/update/parts/UpdateFrontMatter.vue:81:                    shape="pill"
+      dashboards/svf/report/ReportBody.vue:239:                    shape="pill"
+      dashboards/svf/tool/ToolBody.vue:371:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf
+      dashboards/svf/tool/aside/YearChart.vue:274:                shape="pill"
+      dashboards/svf/tool/aside/map/ToolMap.vue:789:                shape="pill"
+      dashboards/svf/tool/aside/map/YearDock.vue:166:            shape="pill"
+      dashboards/svf/tool/changes/ChangesSection.vue:265:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" 
+      dashboards/svf/tool/changes/ChangesSection.vue:301:                    <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content ancho
+      dashboards/svf/tool/checks/ChecksSection.vue:234:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" cl
+      dashboards/svf/tool/checks/ChecksSection.vue:269:                    <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor=
+      dashboards/svf/tool/docks/TableDock.vue:58:        shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:253:            shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:280:                    shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:337:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" :run="run" fit-content anchor="start" class=
+      dashboards/svf/tool/overrides/OverridesView.vue:159:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="
+      dashboards/svf/tool/overrides/OverridesView.vue:172:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="
+      dashboards/svf/tool/table/ChangeTable.vue:309:            shape="pill"
+      tests/unit/eddiediff/corners.spec.ts:30:            [/GlassDock/u, /shape="pill"/u, /variant="pill"/u, /9999px/u, /--radius-stadium\s*:/u, /--radius-pill\s*:/u]
+      tests/unit/school-grades/corners.spec.ts:4:// with `shape="pill"`. And every glass content part that is teleported out of the route's root carries the class
+      tests/unit/school-grades/corners.spec.ts:80:        const found = FILES.flatMap((f) => [...code(f).matchAll(/shape="pill"/g)].map((m) => `${rel(f)}:${at(code(f), m.index)}  ${m[0]}`));
+      tests/unit/svf/t3a-docks.spec.ts:52:        expect(docks.match(/shape="pill"/gu)).toHaveLength(3);
+      tests/unit/svf/t3a-docks.spec.ts:53:        expect(src("tool/docks/TableDock.vue").match(/shape="pill"/gu)).toHaveLength(1);
+   removed names: 0
+-- sci-report u/o95-r12-sci 0e29a45c0 2026-12-22
+   PlateDock.vue:441 not in this tree
+   PlateControls.vue:161 not in this tree
+   PlateReadingDock.vue:69 not in this tree
+   StickyScene.vue:211 not in this tree
+   EntityDetail.vue:988 not in this tree
+   Dock.vue:326 not in this tree
+   Dock.vue:368 not in this tree
+   recipes/containers.css:45 not in this tree
+   tokens/radius.css:28 not in this tree
+   tokens/radius.css:31 not in this tree
+   recipes/containers.css:54 not in this tree
+   dashboards/home/hero/HeroStage.vue:136: shape="pill"
+   dashboards/sci/update/parts/UpdateFrontMatter.vue:81: shape="pill"
+   dashboards/svf/report/ReportBody.vue:239: shape="pill"
+   dashboards/eddiediff/tool/ToolBody.vue:371: 
+   dashboards/svf/tool/ToolBody.vue:371: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-tool__views" data-testid="svf-views">
+   dashboards/svf/tool/changes/ChangesSection.vue:265: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-names__dock" data-testid="svf-names-dock">
+   dashboards/svf/tool/changes/ChangesSection.vue:301: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-names__dock">
+   dashboards/svf/tool/checks/ChecksSection.vue:234: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-checks__dock" data-testid="svf-checks-dock">
+   dashboards/svf/tool/checks/ChecksSection.vue:269: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-checks__dock">
+   dashboards/svf/tool/docks/ToolDocks.vue:253: shape="pill"
+   dashboards/svf/tool/docks/ToolDocks.vue:280: shape="pill"
+   dashboards/svf/tool/docks/ToolDocks.vue:337: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" :run="run" fit-content anchor="start" class="svf-docks__dock">
+   dashboards/svf/tool/overrides/OverridesView.vue:159: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-over__dock">
+   dashboards/svf/tool/overrides/OverridesView.vue:172: <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf-over__dock">
+   dashboards/svf/tool/docks/TableDock.vue:58: shape="pill"
+   dashboards/svf/tool/table/ChangeTable.vue:309: shape="pill"
+   dashboards/svf/tool/aside/YearChart.vue:274: shape="pill"
+   dashboards/svf/tool/aside/map/ToolMap.vue:789: shape="pill"
+   dashboards/svf/tool/aside/map/YearDock.vue:166: shape="pill"
+   recipes/containers.css:49 not in this tree
+   DockPlate.vue:170 not in this tree
+   DockPlate.vue:467 not in this tree
+   PlateDock.vue:139 not in this tree
+   useDockCollapse.ts:110 not in this tree
+   ChartFrame.css:473 not in this tree
+   PlateDock.vue:641 not in this tree
+   StoryCard.vue:391 not in this tree
+   Dock.css:77 not in this tree
+   Dock.css:46 not in this tree
+   Dock.css:91 not in this tree
+   Dock.css:184 not in this tree
+   Dock.css:177 not in this tree
+   DockPlate.vue:15 not in this tree
+   EntityDetail.vue:1895 not in this tree
+   PlateDial.vue:172 not in this tree
+   pill: 23
+      dashboards/home/hero/HeroStage.vue:136:                            shape="pill"
+      dashboards/sci/update/parts/UpdateFrontMatter.vue:81:                    shape="pill"
+      dashboards/svf/report/ReportBody.vue:239:                    shape="pill"
+      dashboards/svf/tool/ToolBody.vue:371:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" class="svf
+      dashboards/svf/tool/aside/YearChart.vue:274:                shape="pill"
+      dashboards/svf/tool/aside/map/ToolMap.vue:789:                shape="pill"
+      dashboards/svf/tool/aside/map/YearDock.vue:166:            shape="pill"
+      dashboards/svf/tool/changes/ChangesSection.vue:265:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" 
+      dashboards/svf/tool/changes/ChangesSection.vue:301:                    <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content ancho
+      dashboards/svf/tool/checks/ChecksSection.vue:234:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="end" cl
+      dashboards/svf/tool/checks/ChecksSection.vue:269:                    <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor=
+      dashboards/svf/tool/docks/TableDock.vue:58:        shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:253:            shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:280:                    shape="pill"
+      dashboards/svf/tool/docks/ToolDocks.vue:337:            <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" :run="run" fit-content anchor="start" class=
+      dashboards/svf/tool/overrides/OverridesView.vue:159:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="
+      dashboards/svf/tool/overrides/OverridesView.vue:172:                <GlassDock orientation="horizontal" shape="pill" backdrop-mode="static" :collapse="false" run="plain" fit-content anchor="
+      dashboards/svf/tool/table/ChangeTable.vue:309:            shape="pill"
+      tests/unit/eddiediff/corners.spec.ts:30:            [/GlassDock/u, /shape="pill"/u, /variant="pill"/u, /9999px/u, /--radius-stadium\s*:/u, /--radius-pill\s*:/u]
+      tests/unit/school-grades/corners.spec.ts:4:// with `shape="pill"`. And every glass content part that is teleported out of the route's root carries the class
+      tests/unit/school-grades/corners.spec.ts:80:        const found = FILES.flatMap((f) => [...code(f).matchAll(/shape="pill"/g)].map((m) => `${rel(f)}:${at(code(f), m.index)}  ${m[0]}`));
+      tests/unit/svf/t3a-docks.spec.ts:52:        expect(docks.match(/shape="pill"/gu)).toHaveLength(3);
+      tests/unit/svf/t3a-docks.spec.ts:53:        expect(src("tool/docks/TableDock.vue").match(/shape="pill"/gu)).toHaveLength(1);
+   removed names: 0
+== fourier (10 cited)
+-- fourier-analysis origin/f62g fdee343 2026-12-04
+   web/src/components/layout/AppDock.vue:820: .nav-tab-icon,
+   web/src/components/layout/AppDock.vue:817: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/shared/StageDock.vue:130: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/visualization/AnimationControls.vue:540: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/layout/AppDock.vue:610: <GlassDock ref="dockRef" class="app-dock" orientation="horizontal" shape="pill" collapse="closed" fit-content>
+   web/src/components/visualization/AnimationControls.vue:395: shape="card"
+   web/src/components/visualization/AnimationControls.vue:396: :collapse="false"
+   web/src/components/layout/DarkModeToggle.vue:36-46: <DockControl / class="sun-moon-toggle" / aria-label="Dark mode"
+   web/src/components/layout/AppDock.vue:531: * from a seat folded out of view and ran off the screen's right edge: the dock
+   web/src/components/layout/AppDock.vue:578: }, { flush: "post" });
+   pill: 1
+      web/src/components/layout/AppDock.vue:610:        <GlassDock ref="dockRef" class="app-dock" orientation="horizontal" shape="pill" collapse="closed" fit-content>
+   removed names: 0
+-- fourier-analysis origin/master 8fa4188 2026-11-28
+   web/src/components/layout/AppDock.vue:820: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/layout/AppDock.vue:817: site draws reads the same token by its own class (here, and the account
+   web/src/components/shared/StageDock.vue:130: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/visualization/AnimationControls.vue:540: --dock-trigger-min-height: var(--dock-control-size);
+   web/src/components/layout/AppDock.vue:610: <template>
+   web/src/components/visualization/AnimationControls.vue:395: shape="card"
+   web/src/components/visualization/AnimationControls.vue:396: :collapse="false"
+   web/src/components/layout/DarkModeToggle.vue:36-46: <DockControl / class="sun-moon-toggle" / aria-label="Dark mode"
+   web/src/components/layout/AppDock.vue:531: dockRef.value?.expand();
+   web/src/components/layout/AppDock.vue:578: dockRef.value?.expand();
+   pill: 1
+      web/src/components/layout/AppDock.vue:616:        <GlassDock ref="dockRef" class="app-dock" orientation="horizontal" shape="pill" collapse="closed" fit-content>
+   removed names: 0
+== Home Assistant (4 cited)
+-- hassio-config design/real-card 399c1a99f 2026-12-24
+   frontend/src/tiles/shell_dock.ts:303: shape: "pill",
+   frontend/src/tiles/shell_dock.ts:14-17: * order and what a reader hears, so the folded face's name says where each resident is (R17-D8); / * open, the capsule buds out of the dock's end into a pill of the dock's own glass beside it, and on / * a fold runs back and merge
+   frontend/src/tiles/shell_dock.ts:155: trouble.value.count > 0 && hass.value !== undefined
+   frontend/src/tiles/dock_fold.ts:76-79: posture(open) { / if (!open) return; / byScroll = false;
+   pill: 4
+      frontend/src/tiles/shell_dock.ts:303:                            shape: "pill",
+      tests/frontend/component/core/blur_block.component.ts:184:                    { shape: "pill", collapse: false, fitContent: true },
+      tests/frontend/e2e/witness/r11/u7/dock_app.ts:248:                    shape: "pill",
+      tests/frontend/e2e/witness/r12/board/parts.ts:50:        { shape: "pill", collapse: false, fitContent: true, "data-m": "dock" },
+   removed names: 1
+      frontend/src/styles/scale.css:155:    --dock-search-field-gap: 6px;
+-- hassio-config master 7fd65a64d 2026-12-24
+   frontend/src/tiles/shell_dock.ts:303: shape: "pill",
+   frontend/src/tiles/shell_dock.ts:14-17: * order and what a reader hears, so the folded face's name says where each resident is (R17-D8); / * open, the capsule buds out of the dock's end into a pill of the dock's own glass beside it, and on / * a fold runs back and merge
+   frontend/src/tiles/shell_dock.ts:155: trouble.value.count > 0 && hass.value !== undefined
+   frontend/src/tiles/dock_fold.ts:76-79: posture(open) { / if (!open) return; / byScroll = false;
+   pill: 4
+      frontend/src/tiles/shell_dock.ts:303:                            shape: "pill",
+      tests/frontend/component/core/blur_block.component.ts:184:                    { shape: "pill", collapse: false, fitContent: true },
+      tests/frontend/e2e/witness/r11/u7/dock_app.ts:248:                    shape: "pill",
+      tests/frontend/e2e/witness/r12/board/parts.ts:50:        { shape: "pill", collapse: false, fitContent: true, "data-m": "dock" },
+   removed names: 1
+      frontend/src/styles/scale.css:155:    --dock-search-field-gap: 6px;
+== speedtest (3 cited)
+-- speedtest glass-10.1 4af04ba0 2026-11-15
+   src/components/Dock.vue:259: shape="pill"
+   src/design/tokens.css:996: --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
+   src/components/survey/SurveyResultDock.vue:244: --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
+   pill: 4
+      src/components/Dock.vue:259:                shape="pill"
+      src/components/survey/SurveyField.vue:92:                    shape="pill"
+      src/components/survey/SurveyField.vue:111:                    shape="pill"
+      src/components/survey/SurveyField.vue:121:                    shape="pill"
+   removed names: 4
+      src/App.vue:392:// The `DockBackgroundToggle` pause/play control was REMOVED at W14
+      src/components/Dock.vue:376:                     DDR-AV-PAUSE / D5 (W14) — the `DockBackgroundToggle`
+      src/components/survey/SurveyResultDock.vue:244:    --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
+      src/design/tokens.css:996:    --dock-control-safe-inset: calc(var(--dock-control-size) * 0.1);
+== gregg (7 cited)
+-- gregg working tree 
+   src/components/dockFold.ts:32-37: Under reduced motion a crowded dock still folds (pass 39 ruling: an unfolded run cut "Week" / mid-word at 390 in WebKit with no cue). Glass's collapse morph seats its end in one frame there / (the width sets and the layers swap at
+   src/components/dockFold.ts:334-420: /* The fold under reduced motion (pass 39 ruling: a size change eases on the short exit clock / while the faces cross-fade, never a cut). Glass sets the new width and swaps the layers in / one frame there and zeroes CSS transition
+   src/components/PageDock.vue:540: <GlassDock shape="pill" :collapse="false" fit-content backdrop-mode="static">
+   src/components/Figure.vue:1297: shape="pill"
+   src/figures/hero/HeroPlate.vue:1217: shape="pill"
+   src/style.css:513-523: /* The current control has to read at a glance on either plate. / GLASS (G-26, docs/ROOT-FIXES.md): in light the library fills an active dock control with / --glass-plate-floating, near-white on a cream plate (about 1.06:1), so th
+   src/style.css:1097-1108: GLASS O-340 follow-up (docs/ROOT-FIXES.md): glass sizes the summary layer as a square icon / cell (aspect-ratio 1 at --dock-layer-height), so words overflow it; here the cell takes its / words' width at the same height. Delete onc
+   pill: 60
+      .shots/r5dist/assets/BelowHero-CHSTjnkQ.js:1:import{i as Ve,p as e5,u as ve,e as C5,r as S7,a as C7,W as b6,_ as u5,w as A7,c as tL,b as T4,f as Ne,T as T7,v as Z7,g as aL,s as E5,d as oe,h 
+      .shots/r5dist/assets/HeroPlate-BPVbpGUj.js:1:import{d as bs,a as $,w as ut,b as ks,c as Sa,e as K,f as X,j as nt,W as Xe,u as R,k as Nt,F as Kt,h as te,n as It,J as At,Q as Ut,S as bt,P as k
+      .shots/r5dist/assets/PageDock-D2hu6n1v.js:1:import{f as Me,e as Be}from"./vueuse-BDT6wo3G.js";import{ax as He,B as Ae,ah as je,ay as Ce,p as Ue,a7 as Je,f as Ve,az as Re,s as Q,D as Ee,H as 
+      .shots/p45wk-dist/assets/PageDock-CnLaDVUR.js:1:import{g as Me,f as xe}from"./vueuse-Douav87B.js";import{aD as Oe,D as je,ai as qe,aE as Ce,aF as Ae,p as Ue,a8 as Ge,f as Je,aG as Ee,s as V,
+      .shots/p45wk-dist/assets/BelowHero-CljbrvZE.js:1:import{i as q5,u as D7,p as le,a as y5,e as We,r as q7,b as j7,W as S6,_ as de,w as z7,c as vL,d as B4,f as V5,T as U7,v as w2,g as z5,s as I
+      .shots/p45wk-dist/assets/HeroPlate-CGyKzUe1.js:2:`:" "}(${m} days)`:_}function ln(){const n=ra("Week");return it.value?n.map(u=>u.key==="label"?{...u,class:u.class.replace("!whitespace-nowra
+      .shots/fe2dist/assets/HeroPlate-BuOb0aOQ.js:1:import{d as ks,a as F,w as ut,b as xs,c as Aa,e as K,f as X,j as st,W as ze,u as T,k as Yt,F as Vt,h as ee,n as Pt,J as Ct,Q as Bt,S as vt,P as 
+      .shots/fe2dist/assets/PageDock-cAUzWFbQ.js:1:import{f as xe,e as Be}from"./vueuse-Ca1A5uac.js";import{aA as qe,B as Ae,ag as je,aB as Ce,aC as Ue,p as Je,a6 as Ve,f as Ye,aD as Re,s as Q,D a
+      .shots/fe2dist/assets/BelowHero-B0kVfiPk.js:1:import{i as Qe,p as n5,u as _e,e as O5,r as Z7,a as E7,W as $6,_ as m5,w as R7,c as iL,b as E4,f as qe,T as P7,v as p4,g as De,s as F5,d as de,h
+      .shots/dw1dist/assets/BelowHero-CigFl2zT.js:1:import{i as Q5,p as oe,u as _5,e as Fe,r as Z7,a as R7,W as $6,_ as pe,w as P7,c as cL,b as Z4,f as j5,T as O7,v as f2,g as H5,s as De,d as u5,h
+      .shots/dw1dist/assets/PageDock-CQFZN6Un.js:1:import{f as Be,e as Ce}from"./vueuse-Ca1A5uac.js";import{aA as je,B as Ue,ag as Je,aB as Re,aC as Ve,p as Ye,a6 as Ge,f as Qe,aD as $e,s as W,D a
+      .shots/dw1dist/assets/HeroPlate-CccxDdvu.js:1:import{d as ka,a as E,w as ut,b as xa,c as As,e as z,f as X,j as st,W as Ve,u as F,k as Ut,F as Kt,h as Jt,n as It,J as _t,Q as Pt,S as gt,P as 
+      .shots/dist-cr42/assets/BelowHero-CigFl2zT.js:1:import{i as Q5,p as oe,u as _5,e as Fe,r as Z7,a as R7,W as $6,_ as pe,w as P7,c as cL,b as Z4,f as j5,T as O7,v as f2,g as H5,s as De,d as u5
+      .shots/dist-cr42/assets/PageDock-CQFZN6Un.js:1:import{f as Be,e as Ce}from"./vueuse-Ca1A5uac.js";import{aA as je,B as Ue,ag as Je,aB as Re,aC as Ve,p as Ye,a6 as Ge,f as Qe,aD as $e,s as W,D
+      .shots/dist-cr42/assets/HeroPlate-CccxDdvu.js:1:import{d as ka,a as E,w as ut,b as xa,c as As,e as z,f as X,j as st,W as Ve,u as F,k as Ut,F as Kt,h as Jt,n as It,J as _t,Q as Pt,S as gt,P a
+      .shots/dw3dist/assets/HeroPlate-3n4IXbe6.js:1:import{d as bs,a as $,w as ht,b as ks,c as Ma,e as U,f as j,j as st,W as je,u as R,k as Bt,F as qt,h as Zt,n as Lt,J as At,Q as Ht,S as bt,P as 
+      .shots/dw3dist/assets/BelowHero-CUaLD__2.js:1:import{i as Ve,p as n5,u as be,e as E5,r as A7,a as T7,W as k6,_ as u5,w as Z7,c as nL,b as E4,f as Fe,T as E7,v as R7,g as sL,s as R5,d as se,h
+      .shots/dw3dist/assets/PageDock-DIAZ-yIK.js:1:import{f as Me,e as Be}from"./vueuse-BDT6wo3G.js";import{ax as He,B as Ae,ah as je,ay as Ce,p as Ue,a7 as Je,f as Ve,az as Re,s as Q,D as Ee,H as
+      .shots/dist-c45/assets/PageDock-DugLv9BB.js:1:import{g as Me,f as xe}from"./vueuse-Douav87B.js";import{aD as Oe,D as je,ai as qe,aE as Ce,aF as Ae,p as Ue,a8 as Ge,f as Je,aG as Ee,s as V,F 
+      .shots/dist-c45/assets/BelowHero-U1u4jYBV.js:1:import{i as q5,u as D7,p as re,a as y5,e as De,r as q7,b as j7,W as S6,_ as pe,w as z7,c as vL,d as B4,f as V5,T as U7,v as w2,g as z5,s as He,
+      .shots/dist-c45/assets/HeroPlate-D6G7KMHd.js:2:`:" "}(${m} days)`:_}function ln(){const n=ra("Week");return it.value?n.map(u=>u.key==="label"?{...u,class:u.class.replace("!whitespace-nowrap"
+      .shots/dist-dw45/assets/PageDock-CnLaDVUR.js:1:import{g as Me,f as xe}from"./vueuse-Douav87B.js";import{aD as Oe,D as je,ai as qe,aE as Ce,aF as Ae,p as Ue,a8 as Ge,f as Je,aG as Ee,s as V,F
+      .shots/dist-dw45/assets/BelowHero-CljbrvZE.js:1:import{i as q5,u as D7,p as le,a as y5,e as We,r as q7,b as j7,W as S6,_ as de,w as z7,c as vL,d as B4,f as V5,T as U7,v as w2,g as z5,s as Ie
+      .shots/dist-dw45/assets/HeroPlate-CGyKzUe1.js:2:`:" "}(${m} days)`:_}function ln(){const n=ra("Week");return it.value?n.map(u=>u.key==="label"?{...u,class:u.class.replace("!whitespace-nowrap
+   removed names: 105
+      .shots/r5dist/assets/content-BhcJH1bI-Cq28LVVD.js:3:`))}return()=>r.value||o.value||l.value?Oe(t.default({present:l.value})[0],{ref:d=>{const s=Ft(d);return typeof s?.hasAttribute>"u"||(s?.h
+      .shots/r5dist/assets/index-DObpP4N3.css:1:.hero[data-v-a94a498c]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-a94a498c]{padding-top:clamp(var(--space-phi-5),6vh,var(
+      .shots/p45wk-dist/assets/menu-CzIVWr2N-CIuctRKc.js:3:`))}return()=>o.value||r.value||a.value?Te(t.default({present:a.value})[0],{ref:p=>{const d=Et(p);return typeof d?.hasAttribute>"u"||(d?.
+      .shots/p45wk-dist/assets/index-DEDnusy3.css:1:.hero[data-v-187607fa]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-187607fa]{padding-top:clamp(var(--space-phi-5),6vh,
+      .shots/p10s/dist-b/assets/index-B8elJTE0.css:1:.hero[data-v-f64376d9]{padding-top:clamp(1rem,3vh,2rem)}.hero-statement[data-v-f64376d9]{font-size:clamp(2.75rem,min(6.5vw,8.2vh),7.5rem);font-
+      .shots/p10s/dist-b/assets/dockRoom-0gyGgo45.js:3:`))}return()=>r.value||o.value||a.value?le(t.default({present:a.value})[0],{ref:f=>{const s=Ze(f);return typeof s?.hasAttribute>"u"||(s?.hasA
+      .shots/r2bundle/assets/menu-C_l2Sslf-BwgKACgZ.js:3:`))}return()=>r.value||o.value||a.value?Ae(t.default({present:a.value})[0],{ref:p=>{const d=gt(p);return typeof d?.hasAttribute>"u"||(d?.ha
+      .shots/r2bundle/assets/index-pwR4yfif.css:1:.hero[data-v-730d646d]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-730d646d]{padding-top:clamp(var(--space-phi-5),6vh,va
+      .shots/fe2dist/assets/content-BhcJH1bI-TGzpCcSA.js:3:`))}return()=>r.value||o.value||l.value?Oe(t.default({present:l.value})[0],{ref:d=>{const s=zt(d);return typeof s?.hasAttribute>"u"||(s?.
+      .shots/fe2dist/assets/index-Czm4sS0j.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var
+      .shots/p4w3/live-mkbabb-8XKkQAAt.js:3405:`,X={scalars0:0,scalars1:4,scalars2:8,scalars3:12,cursor:16,ints0:20,ints1:24,palette:28,nuc0:60,nuc1:92,nuc2:124,scalars4:156,scalars5:160,kuwahara:
+      .shots/p4w/live/mkbabb-8XKkQAAt.js:3405:`,X={scalars0:0,scalars1:4,scalars2:8,scalars3:12,cursor:16,ints0:20,ints1:24,palette:28,nuc0:60,nuc1:92,nuc2:124,scalars4:156,scalars5:160,kuwahara:1
+      .shots/dw1dist/assets/content-BhcJH1bI-TGzpCcSA.js:3:`))}return()=>r.value||o.value||l.value?Oe(t.default({present:l.value})[0],{ref:d=>{const s=zt(d);return typeof s?.hasAttribute>"u"||(s?.
+      .shots/dw1dist/assets/index-CCC-xlcm.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,var
+      .shots/live2/index-BFFAuqNx.js:3408:`))}return()=>a.value||r.value||i.value?Fn(t.default({present:i.value})[0],{ref:L=>{const u=Rt(L);return typeof u?.hasAttribute>"u"||(u?.hasAttribute("dat
+      .shots/dist-cr42/assets/content-BhcJH1bI-TGzpCcSA.js:3:`))}return()=>r.value||o.value||l.value?Oe(t.default({present:l.value})[0],{ref:d=>{const s=zt(d);return typeof s?.hasAttribute>"u"||(s
+      .shots/dist-cr42/assets/index-CCC-xlcm.css:1:.hero[data-v-18f8de53]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-18f8de53]{padding-top:clamp(var(--space-phi-5),6vh,v
+      .shots/p5live/mkbabb-CRZKAGxE.js:3405:`,Y={scalars0:0,scalars1:4,scalars2:8,scalars3:12,cursor:16,ints0:20,ints1:24,palette:28,nuc0:60,nuc1:92,nuc2:124,scalars4:156,scalars5:160,kuwahara:164
+      .shots/live3/index-BFFAuqNx.js:3408:`))}return()=>a.value||r.value||i.value?Fn(t.default({present:i.value})[0],{ref:L=>{const u=Rt(L);return typeof u?.hasAttribute>"u"||(u?.hasAttribute("dat
+      .shots/bundle-p31r1/assets/index-Cp12RWPv.css:1:.hero[data-v-dc60ffa0]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-dc60ffa0]{padding-top:clamp(var(--space-phi-5),6v
+      .shots/bundle-p31r1/assets/dockRoom-ntp-B-zW.js:3:`))}return()=>r.value||o.value||a.value?Ce(t.default({present:a.value})[0],{ref:m=>{const u=nt(m);return typeof u?.hasAttribute>"u"||(u?.has
+      .shots/dw3dist/assets/content-BhcJH1bI-Cq28LVVD.js:3:`))}return()=>r.value||o.value||l.value?Oe(t.default({present:l.value})[0],{ref:d=>{const s=Ft(d);return typeof s?.hasAttribute>"u"||(s?.
+      .shots/dw3dist/assets/index-DYk3nBDC.css:1:.hero[data-v-a94a498c]{padding-top:clamp(1rem,3vh,2rem)}@media(min-width:64rem){.hero[data-v-a94a498c]{padding-top:clamp(var(--space-phi-5),6vh,var
+      .shots/dist-c45/assets/menu-CzIVWr2N-CIuctRKc.js:3:`))}return()=>o.value||r.value||a.value?Te(t.default({present:a.value})[0],{ref:p=>{const d=Et(p);return typeof d?.hasAttribute>"u"||(d?.ha
+   root shadow .shots/r5dist/assets/index-DObpP4N3.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/r5dist/assets/index-DObpP4N3.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/r5dist/assets/index-DObpP4N3.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/p45wk-dist/assets/index-DEDnusy3.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/p45wk-dist/assets/index-DEDnusy3.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/p45wk-dist/assets/index-DEDnusy3.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/p45wk-dist/assets/index-DEDnusy3.css:1: here(.dock-layers)>.dock-run:has(>.dock-run-mark) [aria-current]:not([aria-current=false]) { box-shadow:none
+   root shadow .shots/p10s/dist-b/assets/index-B8elJTE0.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/p10s/dist-b/assets/index-B8elJTE0.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/p10s/dist-b/assets/index-B8elJTE0.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/r2bundle/assets/index-pwR4yfif.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/r2bundle/assets/index-pwR4yfif.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/r2bundle/assets/index-pwR4yfif.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/fe2dist/assets/index-Czm4sS0j.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/fe2dist/assets/index-Czm4sS0j.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/fe2dist/assets/index-Czm4sS0j.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dw1dist/assets/index-CCC-xlcm.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dw1dist/assets/index-CCC-xlcm.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dw1dist/assets/index-CCC-xlcm.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dist-cr42/assets/index-CCC-xlcm.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dist-cr42/assets/index-CCC-xlcm.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dist-cr42/assets/index-CCC-xlcm.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/bundle-p31r1/assets/index-Cp12RWPv.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/bundle-p31r1/assets/index-Cp12RWPv.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/bundle-p31r1/assets/index-Cp12RWPv.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dw3dist/assets/index-DYk3nBDC.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dw3dist/assets/index-DYk3nBDC.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dw3dist/assets/index-DYk3nBDC.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dist-c45/assets/index-DEDnusy3.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dist-c45/assets/index-DEDnusy3.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dist-c45/assets/index-DEDnusy3.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dist-c45/assets/index-DEDnusy3.css:1: here(.dock-layers)>.dock-run:has(>.dock-run-mark) [aria-current]:not([aria-current=false]) { box-shadow:none
+   root shadow .shots/dist-dw45/assets/index-DEDnusy3.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dist-dw45/assets/index-DEDnusy3.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dist-dw45/assets/index-DEDnusy3.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dist-dw45/assets/index-DEDnusy3.css:1: here(.dock-layers)>.dock-run:has(>.dock-run-mark) [aria-current]:not([aria-current=false]) { box-shadow:none
+   root shadow .shots/dw3/bundle/assets/index-DvGkKhMf.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dw3/bundle/assets/index-DvGkKhMf.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dw3/bundle/assets/index-DvGkKhMf.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/p7/dist-base-min/assets/index-i9krx6wc.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/p7/dist-base-min/assets/index-i9krx6wc.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/p7/dist-base-min/assets/index-i9krx6wc.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/p7/dist-after-nm/assets/index-Bliv25jt.css:3122: .glass-dock { box-shadow: var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override, var(-
+   root shadow .shots/p7/dist-after-nm/assets/index-Bliv25jt.css:3355: .glass-dock.collapsed { box-shadow: var(--shadow-dock-override, var(--shadow-dock-collapsed))
+   root shadow .shots/p7/dist-after-nm/assets/index-Bliv25jt.css:3400: .glass-dock.collapsed:hover { box-shadow: var(--shadow-dock-override, var(--shadow-dock))
+   root shadow .shots/p7/dist-after/assets/index-BfXiHBOV.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/p7/dist-after/assets/index-BfXiHBOV.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/p7/dist-after/assets/index-BfXiHBOV.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/p7/dist-base/assets/index-B2xD87Uz.css:3097: .glass-dock { box-shadow: var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override, var(-
+   root shadow .shots/p7/dist-base/assets/index-B2xD87Uz.css:3330: .glass-dock.collapsed { box-shadow: var(--shadow-dock-override, var(--shadow-dock-collapsed))
+   root shadow .shots/p7/dist-base/assets/index-B2xD87Uz.css:3375: .glass-dock.collapsed:hover { box-shadow: var(--shadow-dock-override, var(--shadow-dock))
+   root shadow .shots/dist-dw1/assets/index-BZjoAj3P.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dist-dw1/assets/index-BZjoAj3P.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dist-dw1/assets/index-BZjoAj3P.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/dw37/bundle/assets/index-CrVvi8aB.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/dw37/bundle/assets/index-CrVvi8aB.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/dw37/bundle/assets/index-CrVvi8aB.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/cr1dist/assets/index-Czm4sS0j.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/cr1dist/assets/index-Czm4sS0j.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/cr1dist/assets/index-Czm4sS0j.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/wh-dist2/assets/index-DCH2XtjC.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/wh-dist2/assets/index-DCH2XtjC.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/wh-dist2/assets/index-DCH2XtjC.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/r2dw/dist-now/assets/index-WoM62Kh-.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/r2dw/dist-now/assets/index-WoM62Kh-.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/r2dw/dist-now/assets/index-WoM62Kh-.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/bundle-r2d/assets/index-Ct6GLU-H.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/bundle-r2d/assets/index-Ct6GLU-H.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/bundle-r2d/assets/index-Ct6GLU-H.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/bundle-r2d/assets/index-Ct6GLU-H.css:1: here(.dock-layers)>.dock-run:has(>.dock-run-mark) [aria-current]:not([aria-current=false]) { box-shadow:none
+   root shadow .shots/r1dw/distb/assets/index-BIVUFpXR.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/r1dw/distb/assets/index-BIVUFpXR.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/r1dw/distb/assets/index-BIVUFpXR.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/c58dist/assets/index-DObpP4N3.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/c58dist/assets/index-DObpP4N3.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/c58dist/assets/index-DObpP4N3.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow .shots/r2/build/assets/index-BE-LrU3E.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow .shots/r2/build/assets/index-BE-LrU3E.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow .shots/r2/build/assets/index-BE-LrU3E.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+== value.js (1 cited)
+-- value.js origin/val-431 8d68b2a4f 2026-12-04
+   demo/shell/dock/Dock.vue:303: :collapse="isDesktop ? 'open' : false"
+   pill: 0
+   removed names: 2
+      bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-l
+      bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-st
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock { box-shadow:var(--glass-rim-top), var(--glass-rim-bottom), var(--shadow-dock-override,var(-
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow bench/paired/sheets/value-js-index.css:1: :where(.glass-dock,.dock-layer-group) .dock-layer-rail [role=tab]:focus-visible { box-shadow:var(--focus-ring-shadow)
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.dock-overflow-wrap { box-shadow:var(--glass-edge-light), var(--shadow-dock-override,var(--shadow-dock)), 0 8px 
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.dock-overflow-wrap { box-shadow:var(--glass-edge-light), var(--shadow-dock-override,var(--shadow-dock)), 0 8px 
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock [data-ring-yield]:focus-visible { box-shadow:none
+-- value.js origin/master b447e4304 2026-11-29
+   demo/shell/dock/Dock.vue:303: :collapse="isDesktop ? 'open' : false"
+   pill: 0
+   removed names: 2
+      bench/paired/sheets/keyframes-js-index.css:1:.ppmycota-cube{background-color:var(--secondary);opacity:.75}.ppmycota-logo-lg{filter:var(--filter-brand-color);background-image:url(./ppmycota-l
+      bench/paired/sheets/value-js-index.css:1:.space-trigger[data-v-7c25c6e0]{color:color-mix(in srgb, var(--space-title-ink) 86%, transparent);transition:color var(--duration-fast) var(--ease-st
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock { box-shadow:var(--glass-rim-top),var(--glass-rim-bottom),var(--shadow-dock-override,var(--s
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow bench/paired/sheets/keyframes-js-index.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock { box-shadow:var(--glass-rim-top), var(--glass-rim-bottom), var(--shadow-dock-override,var(-
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.collapsed { box-shadow:var(--shadow-dock-override,var(--shadow-dock-collapsed))
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.collapsed:hover { box-shadow:var(--shadow-dock-override,var(--shadow-dock))
+   root shadow bench/paired/sheets/value-js-index.css:1: :where(.glass-dock,.dock-layer-group) .dock-layer-rail [role=tab]:focus-visible { box-shadow:var(--focus-ring-shadow)
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.dock-overflow-wrap { box-shadow:var(--glass-edge-light), var(--shadow-dock-override,var(--shadow-dock)), 0 8px 
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock.dock-overflow-wrap { box-shadow:var(--glass-edge-light), var(--shadow-dock-override,var(--shadow-dock)), 0 8px 
+   root shadow bench/paired/sheets/value-js-index.css:1: .glass-dock [data-ring-yield]:focus-visible { box-shadow:none
+== daraksha (through value.js) (7 cited)
+-- daraksha origin/master 33b37e7 2026-12-14
+   src/shell/SiteDock.vue:520-530: } /  / /* You are here (owner's rule, 2026-11-15: the open page unmistakable at a glance): with the glyph filling its seat,
+   src/scripture/HeadDock.vue:199: --dock-active-shadow: none;
+   src/name/NameDock.vue:93: <Teleport defer to="#dock-page">
+   src/pages/ColourPage.vue:235: <Teleport defer to="#dock-page">
+   src/pages/MotionPage.vue:154: <Teleport v-if="canDice" defer to="#dock-page">
+   src/pages/MotionPage.vue:164: <Teleport defer to="#dock-persistent-end">
+   src/scripture/HeadDock.vue:197: --dock-control-active-bg: var(--hd-rest);
+   pill: 0
+   removed names: 0
+   root shadow src/veil/veil.css:43: html[data-veil="playing"] .controls-seat .glass-dock { box-shadow: none
+-- daraksha origin/ship-1204 a4f41b2 2026-12-05
+   src/shell/SiteDock.vue:520-530: } /  / /* You are here (owner's rule, 2026-11-15: the open page unmistakable at a glance): with the glyph filling its seat,
+   src/scripture/HeadDock.vue:199: --dock-active-shadow: none;
+   src/name/NameDock.vue:93: <Teleport defer to="#dock-page">
+   src/pages/ColourPage.vue:235: <Teleport defer to="#dock-page">
+   src/pages/MotionPage.vue:154: <Teleport v-if="canDice" defer to="#dock-page">
+   src/pages/MotionPage.vue:164: <Teleport defer to="#dock-persistent-end">
+   src/scripture/HeadDock.vue:197: --dock-control-active-bg: var(--hd-rest);
+   pill: 0
+   removed names: 0
+   root shadow src/veil/veil.css:43: html[data-veil="playing"] .controls-seat .glass-dock { box-shadow: none
+== slides (0 cited)
+-- slides npig 3cec2cb 2026-11-09
+   pill: 0
+   removed names: 0
+== keyframes (5 cited)
+-- keyframes.js origin/kf662 d1265c38 2026-12-04
+   scripts/build/vite/critical-css.ts:47: const criticalCSS = `
+   demo/app/dock/ChromeDock.vue:387: if (isExpanded === false && dockRef.value?.isHeld) dockRef.value.expand();
+   demo/app/dock/ChromeDock.vue:403: dockRef.value?.expand();
+   demo/app/dock/ChromeDock.vue:421: dockRef.value?.expand();
+   demo/components/instrument/transport/TransportDock.vue:311: dockRef.value?.expand();
+   pill: 0
+   removed names: 3
+      test/demo/app/dock-context-slot-resolution.test.ts:115:        // exposed `graspHeld`, lit only by `keepOpen("grasp")` — and the
+      test/demo/app/dock-context-slot-resolution.test.ts:120:        expect(dock.vm.graspHeld).toBe(true);
+      test/demo/app/dock-context-slot-resolution.test.ts:125:        expect(dock.vm.graspHeld).toBe(false);
+-- keyframes.js origin/master fae4b7c4 2026-12-04
+   scripts/build/vite/critical-css.ts:47: const criticalCSS = `
+   demo/app/dock/ChromeDock.vue:387: if (isExpanded === false && dockRef.value?.isHeld) dockRef.value.expand();
+   demo/app/dock/ChromeDock.vue:403: dockRef.value?.expand();
+   demo/app/dock/ChromeDock.vue:421: dockRef.value?.expand();
+   demo/components/instrument/transport/TransportDock.vue:311: dockRef.value?.expand();
+   pill: 0
+   removed names: 3
+      test/demo/app/dock-context-slot-resolution.test.ts:115:        // exposed `graspHeld`, lit only by `keepOpen("grasp")` — and the
+      test/demo/app/dock-context-slot-resolution.test.ts:120:        expect(dock.vm.graspHeld).toBe(true);
+      test/demo/app/dock-context-slot-resolution.test.ts:125:        expect(dock.vm.graspHeld).toBe(false);
+== gaggle, the report and site line (`site-r-w6`) (24 cited)
+-- gaggle site-r-w6 fde26852 2026-12-21
+   dashboard/src/shell/Dock.vue:127: <GlassDock ref="dock" shape="pill" collapse="open" fit-content :collapsed-label="`Show the site controls. Data ${lamp.word}`">
+   dashboard/src/report/page/PageDock.vue:172: <GlassDock v-else class="r-dock" shape="pill" :collapse="false" fit-content backdrop-mode="live">
+   dashboard/src/report/page/dock/DockMain.vue:124: shape="pill"
+   dashboard/src/report/styles/dock.css:38-40: .r-dock.r-dock { / margin-inline: 0; / --dock-control-active-bg: var(--plate-press);
+   dashboard/src/report/page/ViewBar.vue:82: --dock-control-active-bg: var(--paper);
+   dashboard/src/report/page/dock/DockMain.vue:146: <DockCrossfade :active="faceOf" reserve="inline" class="r-faces">
+   dashboard/src/report/page/dock/DockMain.vue:169: <template v-if="withSearch || !narrow" #capsule>
+   dashboard/src/report/styles/dock.css:101-113: /* The pair casts one shadow, on the root (glass: an outer shadow on .dock-plate is clipped). */ / .r-dock-seat .r-dock.glass-dock { / box-shadow: var(--elev);
+   dashboard/scripts/test/report/rw13dock.test.ts:86-87: it("the pair casts one shadow, on the root", () => { / expect(src("styles/dock.css")).toMatch(/\.r-dock-seat \.r-dock\.glass-dock \{\s*box-shadow: var\(--elev\);/);
+   dashboard/src/report/styles/dock.css:60-87: .r-dock.glass-dock[data-morphing] .dock-layer.is-leaving { / opacity: clamp(0, calc((0.42 - var(--dock-morph-t)) / 0.12), 1); / }
+   dashboard/scripts/test/report/rw13d.test.ts:33-34: const leave = /\.r-dock\.glass-dock:not\(\.collapsed\)\[data-morphing\] \.dock-layer\.is-leaving \{\s*opacity: clamp\(0, calc\(\(([\d.]+) - var\(--dock-morph-t\)\) \/ ([\d.]+)\), 1\);/.exec(css); / const run = /\.r-dock\.glass-doc
+   dashboard/src/shell/Dock.vue:222: <span class="dock__theme"><DarkModeToggle size="dock" /></span>
+   dashboard/src/report/page/dock/ThemeButton.vue:17: <button type="button" :class="['dark-mode-toggle-button', 'r-theme']" :data-size="size ?? 'dock'" :aria-pressed="isDark" aria-label="Switch between light and dark" data-seat="theme" data-glass-dock-seat @click="flip">
+   dashboard/src/report/page/dock/DockMain.vue:159: <template #search><slot name="search" /></template>
+   dashboard/src/report/page/PageDock.vue:165: <template #search>
+   dashboard/src/report/page/dock/DockMain.vue:146: <DockCrossfade :active="faceOf" reserve="inline" class="r-faces">
+   dashboard/src/report/page/dock/DockMain.vue:145: <div ref="runEl" class="r-dock-run" :inert="searching || undefined" :aria-hidden="searching || undefined">
+   dashboard/proto/R/page/PageDock.vue:82: ><span class="r-seat__words"><span v-for="s in sections" :key="s.id" :data-seat-word="s.id === current || undefined" :data-off="s.id !== current || undefined">{{ s.short ?? s.name }}</span></span
+   dashboard/src/report/page/PageDock.vue:82: await main.value?.fadeRun(true);
+   dashboard/proto/R/page/PageDock.vue:92: :aria-current="s.id === current ? 'location' : undefined"
+   dashboard/src/report/page/PageDock.vue:92: await main.value?.fadeRun(false);
+   dashboard/src/report/styles/dock.css:306-326: .r-dock .dock-search-field { / grid-area: 1 / 1; / position: relative;
+   dashboard/scripts/test/report/rw10dock.test.ts:111: expect(d).toMatch(/<template #search>/);
+   dashboard/scripts/test/report/rw10dock.test.ts:120: expect(code(src("page/dock/DockMain.vue"))).toMatch(/<template #search><slot name="search" \/><\/template>/);
+   dashboard/scripts/test/report/rw10dock.test.ts:123: expect(src("styles/dock.css")).toMatch(/@media \(min-width: 768px\) \{\s*\.r-dock\[data-searching\] \.dock-search-field \{\s*min-inline-size: 26\.25rem;/);
+   dashboard/scripts/test/report/rw13dock.test.ts:94-95: expect(css).toMatch(/@media \(min-width: 768px\) \{\s*\.r-dock\[data-searching\] \.dock-search-field \{\s*min-inline-size: 26\.25rem;/); / expect(css).toMatch(/@media \(max-width: 767px\) \{\s*\.r-dock\[data-searching\] \.dock-sea
+   pill: 9
+      dashboard/proto/F2/App.vue:512:            <GlassDock ref="dock" shape="pill" :collapse="false" fit-content>
+      dashboard/proto/F3/App.vue:494:            <GlassDock ref="dockEl" shape="pill" collapse="open" fit-content collapsed-label="Show the slip controls">
+      dashboard/proto/F4/App.vue:709:            <GlassDock shape="pill" collapse="open" fit-content collapsed-label="Show the depth controls">
+      dashboard/proto/R/kit/KitDock.vue:64:        <GlassDock shape="pill" :collapse="false" fit-content collapsed-label="Show the page controls">
+      dashboard/proto/R/page/PageDock.vue:67:            <GlassDock shape="pill" :collapse="false" fit-content backdrop-mode="static" collapsed-label="Show the page controls">
+      dashboard/proto/kit/KitDock.vue:62:        <GlassDock shape="pill" :collapse="false" fit-content collapsed-label="Show the page controls">
+      dashboard/src/report/page/PageDock.vue:172:            <GlassDock v-else class="r-dock" shape="pill" :collapse="false" fit-content backdrop-mode="live">
+      dashboard/src/report/page/dock/DockMain.vue:124:        shape="pill"
+      dashboard/src/shell/Dock.vue:127:        <GlassDock ref="dock" shape="pill" collapse="open" fit-content :collapsed-label="`Show the site controls. Data ${lamp.word}`">
+   removed names: 3
+      dashboard/scripts/test/report/rw10dock.test.ts:116:        expect(s).not.toMatch(/useDockSearch|useFuzzySearch/);
+      dashboard/src/report/find.ts:96:// glass's useDockSearch was the plan's matcher. Its fuzzy engine names its rank with a word the vendor gate bars from
+      dashboard/src/report/page/dock/DockSearch.vue:9:// Role-free: no word of either lens is written here. (glass's useDockSearch is not used: its matcher's words are barred
+   root shadow dashboard/scripts/test/report/rw13dock.test.ts:87: expect(src("styles/dock.css")).toMatch(/\.r-dock-seat \.r-dock\.glass-dock \ { box-shadow: var\(--elev\)
+   root shadow dashboard/src/report/styles/dock.css:102: oot (glass: an outer shadow on .dock-plate is clipped). */ .r-dock-seat .r-dock.glass-dock { box-shadow: var(--elev)
+   root shadow dashboard/src/report/styles/dock.css:107:  off a pale page as a press. */ :root:not(.dark) .r-dock-seat .r-dock.glass-dock.collapsed { box-shadow:
+        0 0 0 1px color-mix(in oklab, var(--ink) 16%, transparent),
+        0 
+== gaggle, the dashboard line (`tranche-c`) (4 cited)
+-- gaggle tranche-c 3890dbe9 2026-12-21
+   dashboard/src/App.vue:172: --radius-dock: 28px;
+   dashboard/src/App.vue:175: --dock-cap-cut: var(--radius-dock);
+   dashboard/src/App.vue:169: --dock-control-active-bg: var(--dock-active);
+   dashboard/src/App.vue:152: <span class="dock-theme"><DarkModeToggle size="dock" /></span>
+   pill: 0
+   removed names: 1
+      dashboard/src/App.vue:175:    --dock-cap-cut: var(--radius-dock);
+== the invitation (through its desk) (6 cited)
+-- wedding gallery-paper-1219 9d5047c 2026-12-21
+   src/styles.css:2879: box-shadow: var(--dock-shade);
+   src/styles.css:2932: }
+   src/parts/SiteDock.vue:783: shape="pill"
+   src/styles.css:2965-2973: --_dock-capsule-lead: initial; / --_dock-capsule-corner: initial; / --_dock-capsule-run-clip: initial;
+   src/styles.css:3096-3104: animation: w-fade 233ms ease-out both; / } / 
+   src/parts/SiteDock.vue:344-346: // the deck leaves with the page, and a card in the air then never rests / aloft = owed = false; / if (!holding) dock.value?.collapse();
+   pill: 2
+      src/parts/SiteDock.vue:783:            shape="pill"
+      vite.config.ts:421: *  `shape-*` and its orientation are built from its props, and the site's one dock is `shape="pill"` and horizontal, so
+   removed names: 0
+-- wedding notes-1223 64bd5ea 2026-12-24
+   src/styles.css:2879: 
+   src/styles.css:2932: box-shadow: var(--dock-shade);
+   src/parts/SiteDock.vue:783: shape="pill"
+   src/styles.css:2965-2973: &[data-pieces]:not([data-press], [data-wide]) { / & .glass-dock { / --reel-w: calc((var(--reel-n) - 1) * (var(--dock-control-size) + var(--reel-gap)) - var(--reel-gap));
+   src/styles.css:3096-3104: z-index: 0; / display: flex; / flex: none;
+   src/parts/SiteDock.vue:344-346: // the deck leaves with the page, and a card in the air then never rests / aloft = owed = false; / if (!holding) dock.value?.collapse();
+   pill: 2
+      src/parts/SiteDock.vue:783:            shape="pill"
+      vite.config.ts:421: *  `shape-*` and its orientation are built from its props, and the site's one dock is `shape="pill"` and horizontal, so
+   removed names: 0
+== the wedding tracker (through its desk) : no tree read
+== parkway (0 cited)
+-- parkway npig/v3 cc8e18a 2026-11-06
+   pill: 2
+      src/components/dock/KeyDock.vue:75:            <GlassDock ref="dock" orientation="vertical" collapse="open" shape="pill" fit-content backdrop-mode="static">
+      src/components/dock/ParkDock.vue:128:            <GlassDock ref="dock" :key="String(collapse)" :collapse="collapse" shape="pill" fit-content backdrop-mode="static">
+   removed names: 0
