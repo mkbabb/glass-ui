@@ -116,7 +116,7 @@ installPress();
    listener fires on this host), `contain` keeps it a layout/paint root.
    The CONTAINMENT axes (contain / content-visibility) stay on the scoped class
    (the component owns them); only the LAYOUT/SIZING axes are surrendered. */
-@layer components {
+@layer components.glass {
     .constellation {
         contain: layout style;
         content-visibility: auto;

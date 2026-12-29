@@ -29,11 +29,14 @@
    hover with its own fill.
    ════════════════════════════════════════════════════════════════════════ */
 
-@layer components {
+@layer components.glass {
     /* ── .glass-capsule — the raised lit warm-glass lozenge ──
        The FORWARD-ness comes from the rim + the lift, never from cranking the same-hue
-       alpha. */
-    .glass-capsule {
+       alpha.
+
+       It weighs nothing: a part that composes the capsule keeps its own corner and fill,
+       whichever of the two sheets loads last. */
+    :where(.glass-capsule) {
         /* The capsule's fill is the floating rung's own veil (composed at the element
            by `:where(.segmented-indicator, .glass-capsule)`, glass/surfaces.css) with a
            SMALL warm floor mixed in. The floor exists because a bare plate over a

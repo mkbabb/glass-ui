@@ -123,7 +123,7 @@ const indicatorClass = computed(() => ({
    writers in 7 repos and died at birth, no alias. The knob is READ here (never
    assigned onto `.progress-rail`, which would mask an inherited ancestor
    override); the fallback is the ONE host-relative groove derivation. */
-@layer components {
+@layer components.glass {
     .progress-rail {
         display: block;
         inline-size: 100%;
@@ -222,7 +222,7 @@ const indicatorClass = computed(() => ({
     }
 }
 
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .progress-value-fill {
             transition: none;

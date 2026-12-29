@@ -1,18 +1,8 @@
 /* ════════════════════════════════════════════════════════════════════════
-   .glass-liquid-fill — the ONE shared liquid-fill register.
+   .glass-liquid-fill — the liquid fill.
 
    The warm glass-cylinder fill — a continuous rounded pill of warm tinted glass
-   over a track — factored ONCE out of the Slider's `.slider-range` composite so
-   EVERY meter/fill consumer COMPOSES it instead of re-forking the
-   backdrop-blur + rim + under-shadow recipe. Fewer-sharper-primitives: ONE
-   liquid-fill recipe, N surfaces.
-
-   ≥2 consumers by construction (the overfitting bar cleared by extraction):
-     · #1  Slider's `.slider-range` RE-READS it (the reference implementation —
-           the glass cylinder you pull; it bridges its own `--slider-range-*`
-           consumer-override tokens onto the register's knobs).
-     · #2  `<Progress variant="liquid">` — the glass meter (the fill
-           meter consumes it on the 5.0.0 bump).
+   over a track, which `<Progress variant="liquid">` wears.
 
    PHASE-COLOUR COMPOSABLE, ZERO PER-SITE GLASS KNOWLEDGE. A surface tints the
    fill by setting the ONE `--liquid-fill-tint` knob (a phase hue, a brand colour,
@@ -23,10 +13,6 @@
      · --liquid-fill-strength  — the tint mix % against the warm 0-alpha leg (88%).
      · --liquid-fill-blur      — the backdrop blur rung (the quiet ~2px-equiv radius).
      · --liquid-fill-shadow    — the under-shadow leg (the glass-thickness floor).
-
-   @layer components, @import-ed in glass.css AFTER the glass-capsule register (so
-   the `--glass-plate-*`/`--glass-*-rim`/`--glass-under-shadow-*`/`--glass-capsule-warm`
-   tokens resolve) and BEFORE the consuming slider/progress recipes.
 
    Compositor-only + Safari-native by construction (the §7 floor): the blur routes
    `--glass-blur-quiet` (which SCALES by `--glass-level`, so the opaque escape /
@@ -55,7 +41,7 @@
     initial-value: transparent;
 }
 
-@layer components {
+@layer components.glass {
     .glass-liquid-fill {
         border-radius: var(--radius-pill);
         /* The warm tinted glass fill — the tint mixes against a warm 0-alpha leg so

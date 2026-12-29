@@ -25,7 +25,7 @@
 //   INTERNAL — has an `index.ts` but is reached ONLY via the root barrel / a
 //              curated barrel / is pure substrate; NOT a subpath. (deny)
 //   CURATED  — published, but through a hand-curated flat barrel (the SCC-trap
-//              surfaces — `dark`/`keyboard`/`motion`/`sidebar`) NOT through this
+//              surfaces — `dark`/`keyboard`/`motion`) NOT through this
 //              dir's `index.ts`. The dir must still be NAMED so it is not flagged
 //              unclassified.
 //
@@ -35,6 +35,8 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
+
+import { PART_SHEETS } from "./part-sheets.mjs";
 
 // REPO_ROOT — this leaf lives at <root>/scripts/lib/, so up two.
 export const REPO_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -136,9 +138,9 @@ export const COMPONENT_CLASS = {
 export const COMPOSABLE_CLASS = {
     // PUBLISH (3) — published through their own index.ts.
     color: "PUBLISH", dom: "PUBLISH", reactive: "PUBLISH",
-    // CURATED (4) — the vueuse/keyframes-bearing SCC-trap surfaces published via a
+    // CURATED (3) — the vueuse/keyframes-bearing SCC-trap surfaces published via a
     // hand-curated flat barrel at src/<name>.ts, NOT this subtree's index.ts.
-    dark: "CURATED", keyboard: "CURATED", motion: "CURATED", sidebar: "CURATED",
+    dark: "CURATED", keyboard: "CURATED", motion: "CURATED",
     // INTERNAL (3) — substrate (context DI factory / glass GL substrate) + the client
     // fuzzy ENGINE.
     // [2026-08-25 · BK #42 W-SEARCH] `search` MINTS as INTERNAL, and it is this map's
@@ -181,7 +183,6 @@ export const CURATED = {
     carousel: "src/components/carousel/index.ts",
     motion: "src/composables/motion/index.ts",
     "motion-core": "src/composables/motion/core/index.ts",
-    sidebar: "src/composables/sidebar/index.ts",
     "infinite-scroll": "src/components/infinite-scroll/index.ts",
     // BH.W-AXIS-GRAMMAR — the types-only `/axes` discovery subpath (the honest
     // `/api` successor: the four grammar axes + their frozen tuples, GENERATED).
@@ -215,32 +216,37 @@ export const COMPOSABLE_SUBPATHS = {
     "fourier-math": "src/components/fourier-field/math.ts", // nested, name ≠ leaf
 };
 
-// The non-JS export keys — verbatim, never derived.
+/**
+ * Built under their own names and exported by the root alone. Without an entry of its own
+ * such a part would sit in the root's file, and every import from the root would load its
+ * sheet.
+ */
+export const UNEXPORTED_ENTRIES = {
+    avatar: "src/components/avatar/index.ts",
+    table: "src/components/table/index.ts",
+};
+
+// The non-JS export keys, beside the parts' sheets (part-sheets.mjs).
 export const CSS_FONT_EXPORTS = {
+    // The foundation: tokens, type, theme, glass, utilities, accessibility. No part.
     "./styles": "./dist/styles/index.css",
-    // BG.W-CSS-MINIFY (F8.4) — the `./styles/critical` + `./styles/deferred`
-    // split exports RETIRED: after the publish-time minify the ~13KB saving was
-    // not worth its wave + gate + manifest + two exports. The `./styles` union
-    // stays the one byte-complete entry (a splitter consumer folds onto it).
+    // The brand faces, each `url()` a woff2 file under `./fonts/*`.
     "./styles/fonts": "./dist/styles/fonts.css",
-    // The same brand faces plus IBM Plex Sans, each `url()` pointing at its woff2 file
-    // under `./fonts/*` (vite.style-fold.ts `linkFonts`): no font bytes in the CSS.
+    // The same faces and IBM Plex Sans.
     "./styles/font-files": "./dist/styles/font-files.css",
-    // Q060 / ATLAS-N C4 — Tailwind v4 registration only: the @theme aliases
-    // and dark variant, without the component cascade or resolved base tokens.
+    // Tailwind registration only: the theme's names and the dark variant.
     "./styles/theme": "./dist/styles/theme.css",
-    // BJ.W4-TYPEDSEAM — the component-only entry. The SFC sheets emit the
-    // `.track-well` / `.track-flow` / `.glass-value-mark(s)` classes with ZERO rules
-    // for the shared structure behind them, so this entry is the GENERATED packed
-    // manifest `dist/component-styles.css`, which folds every shared register
-    // partial. Since U/B7b X3 the SFC sheets ride their chunks and are not folded
-    // here. Relative order among the partials is a build artifact — they declare
-    // disjoint selectors. Canonical `./styles` reaches the same partials through its
-    // own cascade and does NOT import the manifest (no duplicate rule; a consumer
-    // needs exactly one style entry).
-    "./styles.css": "./dist/component-styles.css",
     "./fonts/*": "./dist/fonts/*",
 };
+
+/** `./styles/<part>` for each part's sheet. */
+export const PART_SHEET_EXPORTS = Object.fromEntries(
+    Object.keys(PART_SHEETS).sort().map((part) => [`./styles/${part}`, `./dist/styles/${part}.css`]),
+);
+
+/** The declaration of every sheet: TypeScript 6 refuses `import "@mkbabb/glass-ui/styles/<part>"`
+ *  from a script when it finds none. */
+export const SHEET_TYPES = "./dist/stylesheet.d.ts";
 
 // Per-name `.d.ts` overrides (a subpath whose types live in a nested dir). Empty
 // since BH.B2.2 dropped `/api` (its `./dist/api/index.d.ts` override was the sole
@@ -342,7 +348,7 @@ export function libraryEntryMap(repoRoot = REPO_ROOT) {
     }
     const { entries } = buildEntrySet(tree);
     const map = {};
-    for (const [name, rel] of Object.entries(entries)) map[name] = resolve(repoRoot, rel);
+    for (const [name, rel] of Object.entries({ ...entries, ...UNEXPORTED_ENTRIES })) map[name] = resolve(repoRoot, rel);
     return map;
 }
 
@@ -362,7 +368,8 @@ export function emitExports(entries) {
         exp[`./${name}`] = { types: dts, import: `./dist/${name}.js` };
         typesVersions[name] = [dts.replace(/^\.\//, "")];
     }
-    for (const [k, v] of Object.entries(CSS_FONT_EXPORTS)) exp[k] = v;
+    for (const [k, v] of Object.entries({ ...CSS_FONT_EXPORTS, ...PART_SHEET_EXPORTS }))
+        exp[k] = v.endsWith(".css") ? { types: SHEET_TYPES, default: v } : v;
     return { exports: exp, typesVersions: { "*": typesVersions } };
 }
 

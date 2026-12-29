@@ -14,82 +14,32 @@ import postcss, { type Container } from "postcss";
 import { minifyCss } from "./scripts/lib/minify-css.mjs";
 // @ts-ignore — the runtime policy is an intentionally untyped shared ESM leaf.
 import { buildEntrySet, CSS_FONT_EXPORTS, readTree } from "./scripts/lib/subpath-policy.mjs";
+import { PART_SHEETS, partFiles } from "./scripts/lib/part-sheets.mjs";
 
 /**
- * vite.style-fold — the STYLE-FOLD sub-plugin of publishStyleAssets
- * (BH.B5a-deps-currency god-module carve). Owns the `/styles` cascade
- * materialization: cpSync `src/styles`+`src/fonts` → `dist/`, fold the SFC
- * scoped bundle into `dist/styles/index.css`, then post-process the shipped
- * copy (base64-inline the fonts + inject the `-webkit-backdrop-filter` prefix
- * pair + minify LAST). The orchestrator (`vite.style-assets.ts`) composes these
- * in order; the component-utility emit (`vite.utility-emit.ts`) is the sibling
- * sub-plugin. (BG.W-CSS-MINIFY / F8.4 pruned the critical/deferred partition
- * sub-plugin `vite.critical-split.ts` — minify made the split's ~13KB saving
- * not worth its wave + gate + manifest + two exports; the `./styles` union is
- * the one byte-complete entry.)
+ * vite.style-fold — the published stylesheets of the foundation.
  *
- * The `./styles` export in package.json publishes `dist/styles/index.css`,
- * whose `@font-face` rules reference woff2 faces under the package. Under the
- * cross-repo dev-resolution contract-v2 (docs/precepts/cross-repo-dev-resolution.md
- * §2.1) every exports key points into `dist/`; consumers do not widen
- * `server.fs.allow` into a sibling's `src/` (§2.2), so font URLs that resolve
- * out of `src/fonts/` return 403 from the consumer's Vite.
+ * `collectStyleClosure` walks every stylesheet the package's entries reach, so the utility
+ * compile knows which names glass declares. `copyStyleAssets` copies the foundation
+ * (`src/styles`) and the woff2 files its `@font-face` rules point at; the parts' sheets are
+ * written by vite.part-sheets.ts. The passes after it put every backdrop declaration in its
+ * prefixed pair and strip comments.
  *
- * Two architectural responses were possible:
- *
- *   - Option A — copy `src/fonts/` to `dist/fonts/`, preserve relative
- *     `url()` form. Structural blocker: Vite resolves CSS `url()`
- *     against the file's `realpath`, which under the consumer's
- *     `file:` symlink lands at `/Users/.../glass-ui/dist/fonts/...` —
- *     OUTSIDE the consumer's project root, so the `/@fs/` channel
- *     gates on `server.fs.allow` and still 403s. Package-specifier
- *     URLs (`url("@mkbabb/glass-ui/fonts/...")`) likewise fail —
- *     Vite's CSS pipeline does not resolve bare specifiers in `url()`
- *     the way it does in `@import`. The relative URL is structurally
- *     locked to the sibling's realpath; no source rewrite escapes it.
- *
- *   - Option B — inline the woff2 files as `data:font/woff2;base64,…`
- *     URIs in the published CSS at build time. The font request layer
- *     vanishes entirely; the `fs.allow` triangle dissolves. CSS-payload
- *     cost is bounded — total font corpus is 124 KB raw across two
- *     families (Plus Jakarta Sans latin + latin-ext, variable wght
- *     200..800; Fira Code latin + latin-ext, variable wght 300..700) →
- *     ~165 KB base64-encoded, gzips to ~120 KB. Within the inline-asset
- *     register for a once-loaded design-system CSS.
- *
- * Option B chosen — A's blocker is the symlink-realpath axis of Vite's
- * resolver, not a glass-ui internal. The dist CSS is also self-contained
- * for cdn / npm-published consumption: no out-of-tree font requests, no
- * preload-coordination guesswork on the consumer side.
+ * FONTS ARE FILES. `src/styles/fonts.css` points at `../fonts/<family>/<face>.woff2`, and
+ * `dist/` keeps the two folders side by side, so the URL is the same in both. A site's
+ * bundler hashes and copies the files it follows. A site that links the package with
+ * `file:` adds the linked `dist` to Vite's `server.fs.allow`.
  */
 
-/**
- * atSourceIndex — locate the offset of the real trailing [at-source] AT-RULE in
- * a CSS string, anchoring the dist-only @import folds (SFC bundle + components)
- * just before it so they stay inside the leading import block.
- *
- * Why not a bare substring scan for the token: the authored index.css mentions
- * the token at-source INSIDE comment prose (the BA.W-EMISSION block narrates the
- * dead [dot-dot/components] glob, re-imported this at-source line). A bare
- * indexOf matches that PROSE occurrence FIRST and slices the injection into the
- * MIDDLE of an open comment. The injected fold-comment then carries a comment
- * close delimiter that prematurely closes the OUTER comment, orphaning the rest
- * of the prose as live CSS (the apostrophe in the prose becomes an unterminated
- * string, so every consumer Tailwind v4 build dies). A REAL at-source at-rule
- * begins a statement: it sits at the start of a line after only whitespace.
- * Anchor on that line-start at-rule, never on a prose mention.
- *
- * Returns the byte offset of the at-rule, or -1 (caller appends at EOF).
- */
-export function atSourceIndex(css: string): number {
-    const m = /^[ \t]*@source\b/m.exec(css);
-    return m ? m.index : -1;
-}
+/** Where the shared utilities enter the index: ahead of the terminal accessibility mode. */
+const COMPONENTS_SHEET = "components.css";
 
-/** Keep dist-only component imports ahead of the terminal accessibility mode. */
-export function terminalImportIndex(css: string): number {
-    const mode = /^[ \t]*@import\s+["']\.\/accessibility\.css["'];/m.exec(css);
-    return mode ? mode.index : atSourceIndex(css);
+export function importSharedUtilities(distStyles: string): void {
+    const path = resolve(distStyles, "index.css");
+    const css = readFileSync(path, "utf-8");
+    const mode = /^@import\s+["']\.\/accessibility\.css["'];/m.exec(css);
+    if (!mode) throw new Error("style fold: styles/index.css does not import the accessibility mode");
+    writeFileSync(path, `${css.slice(0, mode.index)}@import "./${COMPONENTS_SHEET}";\n${css.slice(mode.index)}`, "utf-8");
 }
 
 export type StyleClosure = {
@@ -211,7 +161,6 @@ function visitVue(
     visitCss: (path: string) => void,
     visitInlineCss: (style: InlineStyle) => void,
     visitScript: (path: string) => void,
-    visitScriptCss: (path: string) => void,
 ): void {
     const source = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
     for (const match of source.matchAll(/<style\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)) {
@@ -225,8 +174,8 @@ function visitVue(
         if (!reference.startsWith(".")) continue;
         const target = resolveScriptReference(path, reference);
         if (!target) throw new Error(`${path}: dangling SFC/script reference ${reference}`);
-        if (target.endsWith(".css")) visitScriptCss(target);
-        else if (/\.(?:vue|ts|js)$/.test(target)) visitScript(target);
+        if (target.endsWith(".css")) throw new Error(`${path}: a part's stylesheet is listed in scripts/lib/part-sheets.mjs, not imported: ${reference}`);
+        if (/\.(?:vue|ts|js)$/.test(target)) visitScript(target);
     }
 }
 
@@ -358,17 +307,13 @@ export function collectStyleClosure(root: string): StyleClosure {
         const node = cssNodes.get(style.id);
         if (node) visitCssNode(node);
     };
-    // A sheet a script imports (`import "./styles.css"`) is a per-component sheet:
-    // the library build keeps the import external (vite.component-sheets.ts), so the
-    // sheet ships as its own published file under `dist/components/` (atlas U/B7 F5).
-    const visitScriptCss = (path: string): void => visitCss(path, true);
     const visitingScripts = new Set<string>();
     const visitScript = (path: string): void => {
         if (!path || visitingScripts.has(path) || !existsSync(path)) return;
         visitingScripts.add(path);
         sources.add(path);
         if (path.endsWith(".vue")) {
-            visitVue(path, visitCss, visitInlineCss, visitScript, visitScriptCss);
+            visitVue(path, visitCss, visitInlineCss, visitScript);
             return;
         }
         const source = readFileSync(path, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/.*$/gm, "");
@@ -377,14 +322,14 @@ export function collectStyleClosure(root: string): StyleClosure {
             if (!reference.startsWith(".")) continue;
             const target = resolveScriptReference(path, reference);
             if (!target) throw new Error(`${path}: dangling public reference ${reference}`);
-            if (target.endsWith(".css")) visitScriptCss(target);
-            else if (/\.(?:vue|ts|js)$/.test(target)) visitScript(target);
+            if (/\.(?:vue|ts|js)$/.test(target)) visitScript(target);
             else addCopySource(target, path);
         }
     };
     for (const source of Object.values(buildEntrySet(readTree({ repoRoot: root })).entries) as string[]) {
         visitScript(resolve(root, source));
     }
+    for (const part of Object.keys(PART_SHEETS)) for (const path of partFiles(part)) visitCss(path);
     for (const path of declaredCssRoots) {
         if (!existsSync(path)) throw new Error(`style closure: declared CSS root is missing ${path}`);
         visitCss(path, true);
@@ -399,35 +344,19 @@ export function collectStyleClosure(root: string): StyleClosure {
     };
 }
 
-export function copyStyleAssets(
-    root: string,
-    closure: StyleClosure,
-    outputRoot: string,
-): {
-    srcFonts: string;
-    distStyles: string;
-    distComponents: string;
-} {
-    const srcStyles = resolve(root, "src/styles");
+export function copyStyleAssets(root: string, closure: StyleClosure, outputRoot: string): string {
     const distStyles = resolve(outputRoot, "styles");
-    const srcComponents = resolve(root, "src/components");
-    const distComponents = resolve(outputRoot, "components");
-    const sourceFonts = resolve(root, "src/fonts");
     const copyFilter = (sourceRoot: string) => (source: string): boolean => {
         if (source === sourceRoot || closure.copySources.has(source)) return true;
         if (!existsSync(source)) return false;
         if (!statSync(source).isDirectory()) return false;
         return [...closure.copySources].some((candidate) => candidate.startsWith(`${source}/`));
     };
-    cpSync(srcComponents, distComponents, { recursive: true, filter: copyFilter(srcComponents) });
-    cpSync(srcStyles, distStyles, { recursive: true, filter: copyFilter(srcStyles) });
-    cpSync(sourceFonts, resolve(outputRoot, "fonts"), {
-        recursive: true,
-        filter: copyFilter(sourceFonts),
-    });
-    const srcFonts = closure.fontRoots[0];
-    if (!srcFonts) throw new Error("style closure: no declared font export root");
-    return { srcFonts, distStyles, distComponents };
+    for (const name of ["styles", "fonts"]) {
+        const from = resolve(root, "src", name);
+        cpSync(from, resolve(outputRoot, name), { recursive: true, filter: copyFilter(from) });
+    }
+    return distStyles;
 }
 
 /** Every `.css` under each root — a root may be a directory to walk or a single file. */
@@ -437,52 +366,6 @@ function cssFilesUnder(...roots: string[]): string[] {
         if (statSync(root).isFile()) return root.endsWith(".css") ? [root] : [];
         return filesUnder(root).filter((path) => path.endsWith(".css"));
     });
-}
-
-/** The sheet that delivers the faces as files (`./styles/font-files`). */
-export const FONT_FILES_SHEET = "font-files.css";
-
-const PACKAGE_FONT_URL = /url\(\s*["']?@mkbabb\/glass-ui\/fonts\/([^"')\s]+)["']?\s*\)/g;
-
-/**
- * linkFonts — the file delivery. Flattens the published `font-files.css`: each
- * relative `@import` of a sibling sheet is replaced by that sheet's text, and every
- * package font URL becomes a relative URL to the woff2 file shipped under
- * `dist/fonts/`. Runs before `inlineFonts`, so the inline pass, which only matches
- * package URLs, leaves these alone. A consumer bundler that follows the sheet hashes
- * and copies each file it references.
- */
-export function linkFonts(distStyles: string): void {
-    const path = resolve(distStyles, FONT_FILES_SHEET);
-    if (!existsSync(path)) throw new Error(`linkFonts: ${FONT_FILES_SHEET} absent from the published styles`);
-    const flat = readFileSync(path, "utf-8").replace(
-        /^@import\s+["'](\.\/[^"']+\.css)["'];\s*$/gm,
-        (_match, rel: string) => readFileSync(resolve(distStyles, rel), "utf-8"),
-    );
-    if (/^@import\b/m.test(flat)) throw new Error(`linkFonts: ${FONT_FILES_SHEET} keeps an @import it cannot flatten`);
-    writeFileSync(path, flat.replace(PACKAGE_FONT_URL, (_match, rel: string) => `url("../fonts/${rel}")`), "utf-8");
-}
-
-/**
- * inlineFonts — inline every `url(... .woff2)` reference in the published CSS as
- * a base64 data URI sourced from `src/fonts/`. The URL form expected here is the
- * canonical authored shape: `url("@mkbabb/glass-ui/fonts/<family>/<face>.woff2")`.
- * Resolves the relative path against `srcFonts`, encodes, rewrites in place.
- */
-export function inlineFonts(srcFonts: string, ...cssRoots: string[]): void {
-    for (const path of cssFilesUnder(...cssRoots)) {
-        const src = readFileSync(path, "utf-8");
-        let touched = false;
-        const rewritten = src.replace(PACKAGE_FONT_URL, (_match, rel: string) => {
-            const fontPath = resolve(srcFonts, rel);
-            if (!existsSync(fontPath)) return _match;
-            const buf = readFileSync(fontPath);
-            const b64 = buf.toString("base64");
-            touched = true;
-            return `url("data:font/woff2;base64,${b64}")`;
-        });
-        if (touched) writeFileSync(path, rewritten, "utf-8");
-    }
 }
 
 /**
@@ -579,27 +462,12 @@ export function baseSizeStyleAssets(...cssRoots: string[]): void {
 }
 
 /**
- * minifyStyleAssets — BG.W-CSS-MINIFY (F8.4): minify EVERY published `.css`
- * partial under the `dist/styles` subtree (strip comments + collapse whitespace
- * to a single line) so the shipped `/styles` cascade drops its authoring
- * comments + indentation while `src/styles/*.css` KEEP their comments (this is a
- * PUBLISH-TIME pass, not a source rewrite).
+ * minifyStyleAssets — strip the comments and whitespace of every published sheet.
  *
- * The minify is DELIBERATELY conservative + string-aware (`scripts/lib/
- * minify-css.mjs` `minifyCss`): the dist partials are copied RAW so they still
- * carry Tailwind-v4 SOURCE directives (`@theme`/`@utility`/`@apply`/`@source`/
- * `@layer`) the consumer's Tailwind processes, PLUS the normalized backdrop-filter
- * pairs and the `@supports` no-masking fallbacks — a structural minifier
- * (lightningcss/esbuild) would prune the "redundant" webkit prefix, drop a
- * "dead" `@supports` branch, or choke on the non-standard at-rules. The lexical
- * pass touches only comments + whitespace and preserves the `@source "../*.js"`
- * `/*`-in-string byte (the atSourceIndex trap).
- *
- * Runs LAST (after cpSync + SFC-fold + component-utility emit + font-inline +
- * backdrop normalization) so it minifies the COMPLETE shipped cascade. Recursive
- * (the `glass/`, `dock-controls/`, `tokens/`, … subdir
- * partials ship + are `@import`-referenced, so they are minified too).
- * Idempotent by construction (a cpSync-fresh dist is minified once per build).
+ * Lexical on purpose (`scripts/lib/minify-css.mjs`): the foundation ships Tailwind source
+ * directives (`@theme`, `@utility`, `@apply`) for the site's own build, both legs of each
+ * backdrop pair and `@supports` fallbacks, and a structural minifier would drop or fail on
+ * those. Runs last. `src/` keeps its comments.
  */
 export function minifyStyleAssets(...cssRoots: string[]): void {
     for (const path of cssFilesUnder(...cssRoots)) {

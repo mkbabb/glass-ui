@@ -257,7 +257,7 @@ defineExpose({
 <style scoped>
 /* `content-visibility` lets the substrate's offscreen park engage; `contain` keeps the
    host a layout and paint root. */
-@layer components {
+@layer components.glass {
     .fourier-field {
         position: absolute;
         inset: 0;

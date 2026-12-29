@@ -1,6 +1,6 @@
 // O-23 L-3—the slider's size rungs read six tokens from the unlayered token :root.
 //
-// The rungs were literals on `.glass-slider[data-size=…]` in a deliberately unlayered
+// The rungs were literals on `.glass-slider[data-size=…]` in what was then an unlayered
 // file, so no consumer rule, ancestor token or layered utility reached them. They now
 // read `--slider-track-height-{sm,md,lg}` and `--slider-thumb-size-{sm,md,lg}`. The band
 // has one height, the track height: the track, the fill and every thumb are that tall,

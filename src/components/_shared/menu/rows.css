@@ -1,0 +1,145 @@
+/* The menu family's interior: the trigger's keyboard ring, the rows and their marks. The
+   plate they stand on is the foundation's (styles/glass/overlay-plate.css). */
+
+@layer components.glass {
+    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
+       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
+    :where(.menu__trigger) {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: var(--focus-ring-width);
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    :where(.menu__trigger):focus-visible {
+        /* The trigger's keyboard ring, on `outline`, which nothing else on it competes for
+           and forced colours keep. It restates `.focus-ring:focus-visible`
+           (utilities/base.css). The rule weighs one pseudo-class, so a dock's trigger, whose
+           ring and corner the dock's own sheet states, keeps those whichever sheet loads
+           last. */
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-width);
+    }
+    :where(.menu__trigger:focus-visible) {
+        border-radius: var(--radius-control);
+    }
+
+    /* No browser ring. It weighs nothing, so a row that wears `.interactive-item` keeps the
+       clear outline its ring tweens from. */
+    :where(.menu__item, .menu__sub-trigger) {
+        outline: none;
+    }
+
+    .menu__item,
+    .menu__sub-trigger {
+        position: relative;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        /* The icon slot: a bare icon component beside its label (tokens/sizing.css
+           `--icon-label-gap`, the dock trigger's own rung). */
+        gap: var(--icon-label-gap);
+        padding-block: 0.25rem;
+        padding-inline: 0.5rem;
+        cursor: default;
+        color: inherit;
+        font-size: var(--dropdown-text);
+        user-select: none;
+    }
+
+    .menu__item[data-inset],
+    .menu__item[data-indicator="wide"] {
+        padding-inline-start: 2rem;
+    }
+
+    .menu__item[data-indicator="start"] {
+        padding-inline-start: 1.75rem;
+    }
+
+    .menu__item[data-disabled],
+    .menu__sub-trigger[data-disabled] {
+        pointer-events: none;
+        cursor: not-allowed;
+        opacity: var(--opacity-disabled);
+    }
+
+    .menu__indicator {
+        position: absolute;
+        inset-inline-start: 0.5rem;
+        display: inline-flex;
+        width: 0.875rem;
+        height: 0.875rem;
+        align-items: center;
+        justify-content: center;
+    }
+
+    .menu__indicator > svg {
+        width: 1rem;
+        height: 1rem;
+    }
+
+    /* ONE ICON COLUMN. A checkable row (`data-indicator`) reserves a check column before
+       its content, which pushed its leading icon 24 px past the icons of the plain rows
+       beside it. Where its own row or any row of its group (a `group`, or the menu
+       itself for the rows set directly in it) leads with an icon, the check moves to the
+       trailing slot, before any shortcut, and the row starts where a plain row does. A
+       group with no icon keeps its check leading. */
+    :is(
+            .menu__item[data-indicator]:has(> svg),
+            :is([role="group"], [role="menu"]):has(
+                    > :is(.menu__item, .menu__sub-trigger) > svg:not(.menu__sub-chevron)
+                )
+                > .menu__item[data-indicator]
+        ) {
+        padding-inline-start: 0.5rem;
+
+        & > .menu__indicator {
+            position: static;
+            order: 1;
+            margin-inline-start: auto;
+        }
+
+        & > .menu__shortcut {
+            order: 2;
+            margin-inline-start: 0;
+        }
+    }
+
+    .menu__radio-dot {
+        display: inline-block;
+        width: 0.5rem;
+        height: 0.5rem;
+        border-radius: var(--radius-circle);
+        background: currentColor;
+    }
+
+    .menu__label {
+        padding: 0.375rem 0.5rem;
+        color: var(--muted-foreground);
+        font-size: var(--dropdown-text-secondary);
+        font-weight: 400;
+    }
+
+    .menu__label[data-inset] {
+        padding-inline-start: 2rem;
+    }
+
+    /* The shortcut is a muted line, so it takes the plate's muted ink at full opacity,
+       as the label does. An alpha over the row's ink falls below 4.5:1 wherever the
+       plate's ground moves toward the ink, and no plate can seat a muted ink for it. */
+    .menu__shortcut {
+        margin-inline-start: auto;
+        color: var(--muted-foreground);
+        font-size: var(--dropdown-text-secondary);
+        letter-spacing: var(--type-tracking-caps);
+    }
+
+    .menu__sub-chevron:dir(rtl) {
+        scale: -1 1;
+    }
+
+    .menu__sub-chevron {
+        width: 1rem;
+        height: 1rem;
+        margin-inline-start: auto;
+    }
+}

@@ -1,4 +1,5 @@
-/* Imported after utilities.css so menu state wins at equal specificity. */
+/* A row also wears `.interactive-item` (utilities/base.css), whose sheet may load before or
+   after this one. Where the two set one property, this file writes the row's class twice. */
 
 /* A row's quieter ink and its error red (below). Registered, so a change of either tweens
    on the row's clock and carries every word and mark on the row that reads it. */
@@ -12,7 +13,7 @@
     inherits: true;
     initial-value: transparent;
 }
-@layer components {
+@layer components.glass {
     /* A menu ROW is not a lens. It carries a hover FILL and nothing else — no
        `backdrop-filter`, no rung — because the open menu's own plate is the one backdrop
        sample for that visual body, and a row-level filter inside it would be a plate
@@ -38,14 +39,15 @@
            neighbours and take their presses. */
         min-block-size: max(2rem, var(--control-floor));
         line-height: var(--type-leading-small);
+        translate: 0 0;
+    }
+
+    .glass-menu-row.glass-menu-row {
         /* THE FULL LEG SET IS LOAD-BEARING, and this rule is where it is decided.
-           `transition` is a SHORTHAND: it RESETS the property list. This rule sits in
-           the same `@layer components` at the same 0-1-0 specificity as
-           `.interactive-item` (utilities/base.css) and is imported AFTER it by the
-           source-order design stated at styles/index.css — so on every row that composes
-           BOTH (rowClass.ts, the four DropdownMenu items, CommandItem) this list is
-           the one that paints, and any leg missing here is a leg with zero frames
-           whatever base.css declares. Carrying the coherent set is the same cure
+           `transition` is a SHORTHAND: it RESETS the property list. On every row that
+           composes both classes (rowClass.ts, the four DropdownMenu items, CommandItem)
+           this list is the one that paints, and any leg missing here is a leg with zero
+           frames whatever base.css declares. Carrying the coherent set is the same cure
            `.button`/`.tap-squish` already carry against the same trap (see base.css
            §tap-squish, the live-readback RED that left every button transitioning only
            `scale`): both classes hold the full set, so whichever wins the cascade the
@@ -65,7 +67,6 @@
             outline-color var(--duration-instant) var(--ease-standard),
             translate var(--spring-dock-duration) var(--spring-dock),
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
-        translate: 0 0;
     }
 
     /* The NON-POINTER engaged states. Keyboard highlight changes paint without
@@ -135,7 +136,7 @@
        takes the system's highlight colour as an outline instead. */
     @media (forced-colors: active) {
         [data-open-input="pointer"] .glass-menu-row:focus-visible,
-        .glass-menu-row[data-highlighted] {
+        .glass-menu-row.glass-menu-row[data-highlighted] {
             outline: 2px solid Highlight;
             outline-offset: -2px;
         }
@@ -170,7 +171,7 @@
     }
 
     @media (prefers-reduced-motion: reduce) {
-        .glass-menu-row {
+        .glass-menu-row.glass-menu-row {
             /* PRM retires the SPATIAL legs and KEEPS the light. A bare `transition: none`
                kills both, which erases the state report along with the motion — suppressing
                motion may not remove the acknowledgement. Same direction `.tap-squish`'s own
@@ -206,7 +207,7 @@
    line inside the same plate. One class, one ink, both compose it — and because
    the ink is a `color-mix` on `--foreground` it re-tints under `.dark` through the
    same channel every other warm hairline reads. */
-@layer components {
+@layer components.glass {
     .glass-menu-divider {
         block-size: 1px;
         background: color-mix(

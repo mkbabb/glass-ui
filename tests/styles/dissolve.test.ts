@@ -457,7 +457,7 @@ describe("the vaporize — composition with the reveal it does not replace", () 
             const chain = ancestorAtRules(rule);
             return (
                 chain.some((at) => /prefers-reduced-motion:\s*reduce/.test(at.params)) &&
-                chain.some((at) => at.name === "layer" && at.params.trim() === "components")
+                chain.some((at) => at.name === "layer" && at.params.trim() === "components.glass")
             );
         });
         const rootCarve = carve.find(

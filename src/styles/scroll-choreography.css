@@ -89,7 +89,7 @@
             }
         }
 
-        @layer components {
+        @layer components.glass {
             .scroll-cascade > * {
                 /* The view()-timeline drives the build off each child's OWN entry into
                    the viewport (the implicit stagger). The progress-bound timeline maps
@@ -145,7 +145,7 @@
            the even/odd column cascade the Codrops nuance intends. The stagger grows
            with the range end, by the same factor, so each column is seen to land
            where it did (scroll-tokens.css). */
-        @layer components {
+        @layer components.glass {
             .scroll-cascade.scroll-cascade--columns > * {
                 animation-range: entry 0%
                     entry
@@ -172,7 +172,7 @@
  * concern). A consumer wanting Lenis-grade momentum brings it in THEIR app (the
  * presets-in-consumers discipline); the library ships the native register.
  * ─────────────────────────────────────────────────────────────────────────── */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: no-preference) {
         .smooth-scroll {
             scroll-behavior: smooth;
@@ -197,7 +197,7 @@
  * it, keeps a unit that is out live; a unit that must stay live is not latched.
  * ─────────────────────────────────────────────────────────────────────────── */
 @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
-    @layer components {
+    @layer components.glass {
         [data-latch="out"] {
             opacity: 0;
         }

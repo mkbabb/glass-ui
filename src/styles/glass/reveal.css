@@ -40,7 +40,7 @@
  * leg, not `popover-animate` + `slide-in-from-side`).
  */
 
-@layer components {
+@layer components.glass {
     .glass-reveal {
         /* ── Register-binding knobs ───────────────────────────────────────────────
            The base binds the `enter-overlay` register (Dialog/Sheet/Popover/Toast — the
@@ -381,7 +381,7 @@
  * hold keyframe's duration the same way: the reduced-motion layer
  * (utilities/a11y-overrides.css) stops every animation, and reka would otherwise unmount
  * the surface at once. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .glass-reveal {
             scale: none;

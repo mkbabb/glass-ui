@@ -61,7 +61,7 @@
  * A consumer that needs a named cross-element timeline writes the WHOLE value
  * (`--scroll-progress-timeline: --my-timeline` + `timeline-scope` on an ancestor),
  * never a fragment inside `scroll()`. */
-@layer components {
+@layer components.glass {
     .scroll-progress {
         transform-origin: 0 50%;
         transform: scaleX(0);
@@ -77,7 +77,7 @@
             from { transform: scaleX(0); }
             to   { transform: scaleX(1); }
         }
-        @layer components {
+        @layer components.glass {
             .scroll-progress {
                 animation: gl-scroll-grow auto linear;
                 animation-timeline: var(--scroll-progress-timeline, scroll(nearest block));
@@ -99,7 +99,7 @@
                 transform: translateY(var(--scroll-reveal-rise, 6px));
             }
         }
-        @layer components {
+        @layer components.glass {
             [data-scroll-reveal] > * {
                 animation: gl-reveal-in auto linear both;
                 animation-timeline: view(block);

@@ -18,5 +18,14 @@ export const glassCssTarget = [
 // `light-dark()` in an SFC sheet) painted `fill: rgb(0, 0, 0)` on atlas /demand in Chromium and
 // WebKit. The polyfill also keys off `prefers-color-scheme`, not the `.dark` class glass toggles,
 // so it can never be right here. Glass ships `light-dark()` native everywhere, as its tokens do.
-import { Features } from "lightningcss";
+import { browserslistToTargets, Features, transform } from "lightningcss";
 export const glassLightningcss = { exclude: Features.LightDark };
+
+const targets = browserslistToTargets(
+    glassCssTarget.map((entry) => entry.replace(/^([a-z]+)([\d.]+)$/, (_match, name, version) => `${name === "ios" ? "ios_saf" : name} ${version}`)),
+);
+
+/** CSS at glass's floor: nesting flattened, prefixes the floor needs, `light-dark()` native. */
+export function lowered(css: string): string {
+    return transform({ filename: "glass.css", code: Buffer.from(css), targets, ...glassLightningcss }).code.toString();
+}

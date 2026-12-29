@@ -725,7 +725,7 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
         expect(wrapper.attributes("data-drawing")).toBe("");
         expect(ink().classes()).toContain("[clip-path:inset(-60%_104%_-60%_-2%)]");
         // The UN-draw is instant; only the DRAW carries the clock.
-        expect(ink().classes()).toContain("duration-0");
+        expect(ink().classes()).toContain("motion-safe:duration-0");
         // One stroke: the mode being edited draws, and no second mode sits behind it.
         expect(wrapper.findAll('[data-slot="easing-curve-stroke"]')).toHaveLength(1);
         // The dashoffset arm is REFUSED on measurement, not on taste: every stroke in
@@ -748,7 +748,7 @@ describe("G-E9 STROKE+FOCUS — whole-pixel ink, and an indicator on every focus
         await wrapper.vm.$nextTick();
         expect(wrapper.attributes("data-drawing")).toBeUndefined();
         expect(ink().classes()).toContain("[clip-path:inset(-60%_-2%_-60%_-2%)]");
-        expect(ink().classes()).toContain("duration-slow");
+        expect(ink().classes()).toContain("motion-safe:duration-slow");
         wrapper.unmount();
 
         // PRM is ONE FRAME, not a fast sweep: nothing is armed, so no un-drawn state

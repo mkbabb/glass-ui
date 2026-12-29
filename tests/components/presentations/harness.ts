@@ -9,6 +9,7 @@ import vue from "@vitejs/plugin-vue";
 import { chromium, webkit, type Browser, type BrowserContext, type Page } from "playwright";
 import { build } from "vite";
 import type { Kind } from "./presentations.fixture";
+import { partSheets } from "../../../vite.part-sheets";
 
 export const engineName = process.env.GLASS_BROWSER === "webkit" ? "webkit" : "chromium";
 export const engine = engineName === "webkit" ? webkit : chromium;
@@ -23,7 +24,7 @@ export async function buildPage(minify = false): Promise<Built> {
     const out = await build({
         configFile: false,
         logLevel: "silent",
-        plugins: [tailwindcss(), vue()],
+        plugins: [tailwindcss(), vue(), ...partSheets()],
         resolve: { alias: { "@glass": at("../../../src") } },
         define: { "process.env.NODE_ENV": JSON.stringify("production") },
         build: {

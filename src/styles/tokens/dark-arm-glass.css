@@ -21,7 +21,7 @@
    what dark changes is that saturate holds at the named ceiling
    (`--glass-saturate-deep`) instead of at a point part-way up the light arm's
    lerp. One consumer write to that token still retunes both modes. */
-@layer components {
+@layer components.glass {
     .dark .glass-deep {
         --glass-blur-deep:
             blur(var(--glass-blur-deep-active-radius))

@@ -8,7 +8,7 @@
 //
 // The idiom is already in the tree and is adopted verbatim rather than invented:
 // `sheet/styles.css` :257 `cursor: grab` on the detent handle and :101 `grabbing` under
-// `[data-dragging]`; `tabs/styles/drag.css` :22/:27 for `.glass-drag-grabbable` /
+// `[data-dragging]`; `styles/utilities/drag.css` for `.glass-drag-grabbable` /
 // `.glass-drag-lift`. The state hooks are the ones the component already writes and the
 // stylesheet already reads — `[data-held]`, `[data-disabled]` — so this is three rules
 // and no JS.

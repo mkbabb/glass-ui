@@ -6,16 +6,10 @@
  * `[data-slot="sheet-content"]` and a centred Dialog can never inherit a rule written
  * for an edge-anchored surface.
  *
- * WHY PRECOMPILED. Position/inset/size/z-index is load-bearing GEOMETRY that DIES in
- * any consumer whose Tailwind content-scan does not reach glass-ui's compiled dist
- * (the configurator-drawer break). It ships as a plain attribute-selector rule so it
- * is emitted unconditionally, never JIT-scanned.
+ * Position, inset, size and z-index are plain attribute-selector rules here, so they
+ * are in the part's sheet whether or not a class names them.
  *
- * EMISSION, stated truthfully: this partial is `@import`ed by `styles/index.css`, so
- * the rules ship in `dist/styles/index.css`. `dist/component-styles.css` is generated
- * from the build's own ordered style closure (`scripts/gen-component-styles.mjs`) and
- * carries only the members its `hasComponentStyles` probe selects — this file is not
- * one of them, by that generator's doctrine, and that is not a gap.
+ * It ships as `dist/styles/sheet.css`, which the Sheet's script imports.
  *
  * SPECIFICITY — the rules are wrapped in `:where()` (0,0,0). The library ships the
  * DEFAULT positioning; a consumer's own sizing utility (a `.w-full`/`.h-full` class at
@@ -25,7 +19,7 @@
  * physical sizing override resolves cleanly by SPECIFICITY against the same property
  * name — no logical-vs-physical cascade ambiguity.
  */
-@layer components {
+@layer components.glass {
     /* `position: fixed` is NOT here. A `:where()` rule at 0,0,0 always lost to the
        material class on the same element (`.glass-floating { position: relative }`,
        0,1,0, same layer), so the sheet rendered in flow. The position rides the
@@ -94,7 +88,7 @@
  * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
  * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
  * below). */
-@layer components {
+@layer components.glass {
     :where([data-slot="sheet-content"][data-detents]) {
         /* How far a focus ring reaches past its control: its width and the recipe's 2px
            offset (`.focus-ring`). The region and its body clip their inline overflow, so

@@ -98,4 +98,11 @@
         transparent,
         color-mix(in srgb, var(--foreground) 3%, transparent)
     );
+
+    /* The one inline inset of the Configurator: its sheet's header and footer and its
+       sections all read it, so their contents line up. A site retunes them together here. */
+    --configurator-pad-inline: 1.25rem;                   /* 20px */
+    /* The gutter between the cards of a `layout="detached"` studio; the page shows through
+       it. The body rung, so it follows the type scale. */
+    --configurator-detached-gap: var(--space-body);
 }

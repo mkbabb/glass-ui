@@ -22,7 +22,7 @@ const body = (selector: string): string => {
 
 describe("slider thumb colour token", () => {
     it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
-        expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
+        expect(body(".glass-slider .slider-thumb")).toMatch(/background:\s*none;/);
         expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
         expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
     });

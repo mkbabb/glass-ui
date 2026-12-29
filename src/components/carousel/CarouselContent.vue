@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles.css";
 import { onBeforeUnmount, onMounted } from "vue";
 import { cn } from "../_shared/class-names";
 import { useCarousel } from "./useCarousel";

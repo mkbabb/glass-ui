@@ -14,7 +14,7 @@
     initial-value: transparent;
 }
 
-@layer components {
+@layer components.glass {
     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
        ONE pad, inline == block, the role's (`--pad-plate`, tokens/sizing.css) and the same
        at every width. The gaps step down on a phone. Two gaps and only two: INTRA-group (title ↔
@@ -43,6 +43,11 @@
         --radius-ctx: var(--radius-card); /* the surface role, 10 */
         --radius-inset: var(--card-pad);
         border-radius: var(--radius-ctx);
+    }
+
+    /* A card also wears a glass rung's class, and the two sheets load in either order. The
+       class written twice outranks the rung for the properties both set. */
+    .card.card {
         color: var(--card-foreground);
     }
 
@@ -72,7 +77,7 @@
        leg the ladder composes (`--glass-material-rim`, glass/rim.css). The rung
        ink is re-pointed, never the accent seam — `--glass-border-accent`
        (glass/rim.css) still mixes a consumer's `--glass-accent` onto it. */
-    .card {
+    .card.card {
         --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-seam));
     }
 
@@ -89,6 +94,9 @@
     .card {
         --card-cast-rung: var(--shadow-card);
         --card-cast: var(--glass-material-rim), var(--card-cast-rung);
+    }
+
+    .card.card {
         /* The lift and the edge are the two channels that move; both are light,
            neither is spatial, so both ride the light clock. `.card[role="option"]`
            restates the whole coherent list rather than patching a duration —
@@ -257,17 +265,11 @@
         gap: var(--card-gap);
         padding: var(--card-group-gap) var(--card-pad) var(--card-pad);
     }
-}
 
-/* `cartoon-surface` is a public STATIC decoration and outlives the `cartoon`
-   prop that wrapped it: a class in the `utilities` layer beats `@layer
-   components` wholesale, so a class-borne cartoon cast REPLACES the soft cast by
-   cascade — one shadow grammar per plate, enforced by construction, with no prop
-   silently zeroing another. EXCLUSIVITY: it is the plate's whole cast; do not
-   compose it with a surface that wants the soft cast as well.
-   Its re-home out of this file is W-COLOCATION's (§9 ROUTED). */
-@utility cartoon-surface {
-    position: relative;
-    border-width: 2px;
-    box-shadow: var(--shadow-cartoon-md);
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        .card[role="option"]:focus-visible {
+            outline-color: Highlight;
+        }
+    }
 }

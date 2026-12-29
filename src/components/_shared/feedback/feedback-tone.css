@@ -29,7 +29,8 @@
    THE ONE KNOB: `--feedback-tone-strength` tints all four tones at once (the bounded
    mix %, the toast-glass §A band). The four tone hues map to the HOUSE tokens
    `--success` / `--warning` / `--info` / `--destructive` (presets-in-consumers — NO new
-   colors). A consumer recalibrates the tone weight with ONE override.
+   colors). A consumer recalibrates the tone weight with ONE override. The token sits with
+   the colours (tokens/color-radius.css), since a destructive Button reads it too.
 
    THE RUNG IS THE SURFACE'S OWN PLATE, NOT A SECOND ONE. The tint mixes over
    `--glass-veil` — the nestable VALUE token `@utility glass-plate` publishes at the
@@ -51,13 +52,8 @@
    a rung would read the ancestor's plate rather than the fallback. Neither shipped
    consumer is that shape — Toast composes `.glass-floating`, Alert composes `.glass-quiet`
    — and a consumer that wants an un-rung tone panel composes a rung.) */
-@layer components {
+@layer components.glass {
     :root {
-        /* The bounded mix % — the tone wash strength. 18% reads as colored GLASS
-           (the backdrop shows through, the silhouette is unmistakably tinted) without
-           tipping toward a slab; the toast-glass §A band is ≈12–22%. ONE knob retunes
-           all four tones. */
-        --feedback-tone-strength: 18%;
         /* The FALLBACK plate, used only where the surface composes no rung at all and
            `--glass-veil` is therefore absent. Not a re-point seam: zero writers in
            `src/`, held by `G-FEEDBACK-TINT-SEAM` arm (b). */

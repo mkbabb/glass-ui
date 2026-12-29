@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles/index.css";
 import type { HTMLAttributes } from "vue";
 import { computed, ref } from "vue";
 import { cn } from "../_shared/class-names";

@@ -105,8 +105,8 @@ router.afterEach((to, _from, failure) => {
 
 // A page whose first screen sets the code face starts the face's load as the navigation
 // starts, beside its chunks (on a first visit, as the app starts), so the face is in
-// hand by the page's first text layout. Nothing waits for it: the face is `optional`,
-// and one that arrives later is never swapped in.
+// hand by the page's first text layout. Nothing waits for it: code paints in the stand-in
+// and takes the face when it arrives.
 router.beforeEach((to) => {
     if (to.meta.codeFace) void loadCodeFace();
 });

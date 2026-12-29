@@ -6,9 +6,7 @@ Projects import styles via CSS, components and composables via JS.
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "@mkbabb/glass-ui/styles";
-@source "../node_modules/@mkbabb/glass-ui/dist";   /* template-utility content-scan */
 @variant dark (&:where(.dark, .dark *));
 
 /* then override tokens locally */
@@ -28,45 +26,26 @@ PRIMITIVE (which the composite `--glass-blur-*` reads through `* --glass-level` 
 `saturate()` companion), never the composed `--glass-blur-*` directly — the substitution-
 vs-redeclaration discipline. The composed token is generated, never hand-set.
 
-## `tw-animate-css` is required for the animation grammar
+## The foundation and the parts
 
-glass-ui's CSS `@apply`s the `animate-in`/`animate-out`/`fade-*`/`zoom-*` data-state
-utilities that Dialog, Sheet, Popover, and DropdownMenu emit; Tailwind v4 flags these as
-unknown utilities without the plugin. Consumers of those primitives must
-`npm install tw-animate-css` and add `@import "tw-animate-css";` (shown above). It ships as
-an optional peer so package tooling surfaces the hint without forcing a hard install on
-Button-only consumers.
+`@mkbabb/glass-ui/styles` is the foundation: tokens, theme, type, glass material, shared
+utilities and accessibility. The script a part is imported from imports the part's stylesheet,
+`dist/styles/<part>.css`, which opens with the layer order and carries every utility the part's
+markup wears, compiled. The sheets may come in any order, before a site's own CSS or after it:
+every rule of glass's sits in `@layer components.glass` or `@layer utilities.glass`, under a
+site's `components`, its `utilities` and its rules in no layer.
 
-## The critical / deferred load strategy (BC.W-CSS-CRITICAL)
+A place a script's CSS does not reach (a shadow root, a sheet built by hand) imports the part's
+sheet by name, `@mkbabb/glass-ui/styles/<part>`, and the sheet of each part drawn inside it.
 
-`@import "@mkbabb/glass-ui/styles"` is the byte-complete one-import path. A consumer chasing
-first paint splits the load: `./styles/critical` (tokens + the 5-rung glass ladder +
-typography + theme — ~47% of the monolith gzip) render-blocking-early, and
-`./styles/deferred` (the component recipes + SFC fold + utilities) non-blocking. The LOAD
-ORDER is load-bearing — critical BEFORE deferred so the deferred recipes cascade correctly
-over the critical ladder. The library ships the two partitioned files; the consumer chooses
-the strategy. FOUC-safe (`tests-visual/css-critical.spec.ts`).
+Tailwind has nothing to scan in the package. The library's own build compiles each part's
+utilities (`vite.utility-emit.ts`), one class a rule. No class string of glass's may hold two
+utilities that set one property, and the build stops on one that does. A rule for a disabled or
+an invalid control sits a layer up, in `utilities`, and weighs more than a class a site writes for
+no state or for one other. A theme value that a sheet reads and no foundation file declares is written with
+its default as the fallback, since a site's Tailwind emits only the theme values it sees used.
 
-## The `@source` must reach the compiled render-functions
-
-glass-ui's compiled templates (`dist/*.js` render functions) reference layout utilities
-(`h-full`, `shrink-0`, …) and CVA variant classes as plain class strings. Tailwind v4 only
-generates a utility it FINDS during content scanning, and a consumer scanning only its own
-`src/` never sees glass-ui's. Add an `@source` directive pointing at the installed dist —
-and it must reach the flat compiled `dist/*.js`, NOT the `dist/components/` `.d.ts` mirror
-(that recorded rule is BA.W-EMISSION). Without it, glass-ui's components render with their
-layout/variant utilities silently absent.
-
-## The self-emission class is CLOSED at the root (BA.W-EMISSION)
-
-glass-ui's OWN structural arbitrary utilities never silently die in a consumer. Two seams:
-(1) the primary self-emission path is `vite.style-assets.ts emitComponentUtilities` (P9) —
-it scans the compiled dist for class-shaped tokens, safelists them via `@source inline()`,
-compiles against glass-ui's own `@theme`, and ships the resulting utility RULES into
-`dist/styles/components.css` (a bare consumer with no `@source` gets `rounded-panel` &c. for
-free); (2) glass-ui's OWN `@source "../*.js"` backstop in `src/styles/index.css`. Fully-
-arbitrary bracket utilities are PRE-COMPILED into shipped CSS instead (the Select collision-
-bound, the Slider size axis).
+`scripts/lib/part-sheets.mjs` lists the parts and `vite.part-sheets.ts` writes their sheets.
 
 **The `.scroll-gutter-stable` discipline (presets-in-consumers).** An app-shell route
 scroller that HOSTS portaled picker/menu overlays (Select / DropdownMenu / any reka overlay

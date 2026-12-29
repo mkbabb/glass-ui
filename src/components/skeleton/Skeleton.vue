@@ -91,7 +91,7 @@ watch(
    identity-neutral. It is the `shimmer` prop, and it is built against each of the
    falsifiers that sank the old band rather than around them (see THE SHIMMER
    below). The tinted-surface variant stays declined: the fill is ink. */
-@layer components {
+@layer components.glass {
     .skeleton {
         position: relative;
         overflow: hidden;
@@ -109,7 +109,7 @@ watch(
    merged onto this element by `cn('skeleton', props.class)`) wins from the later
    utilities layer. An unlayered radius here would outrank those utilities and defeat
    the public shape seam. --radius-media is the media/tile default, not a hard owner. */
-@layer components {
+@layer components.glass {
     .skeleton {
         border-radius: var(--radius-media);
     }
@@ -141,7 +141,7 @@ watch(
    ease reads as weight in both directions, and moving through 100% of its cycle
    instead of 71% dead. Five declarations, zero tokens minted. It pairs with the
    status-dot pulse as the register's two — and only two — rest carriers. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: no-preference) {
         .skeleton:not([data-shimmer]) {
             animation: skeleton-breathe 1.1s var(--ease-standard) infinite alternate;
@@ -193,7 +193,7 @@ watch(
      · STATIC UNDER REDUCE. The animation is gated on `no-preference`; under
        `reduce` the sheen holds still as a static highlight across the shape.
      · OFF-SCREEN IS PAUSED (`data-offscreen`, written by the script's observer). */
-@layer components {
+@layer components.glass {
     .skeleton[data-shimmer]::after {
         --skeleton-shimmer-period: 28rem;
         content: "";
@@ -233,7 +233,7 @@ watch(
     }
 }
 
-@layer components {
+@layer components.glass {
     @media (forced-colors: active) {
         .skeleton {
             animation: none;

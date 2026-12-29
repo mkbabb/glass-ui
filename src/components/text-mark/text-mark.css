@@ -3,7 +3,7 @@
   (styles/typography/utilities.css) and needs none of this. These rules exist only while
   `TextMark` draws (`data-ink` is `wait` or `draw`); at rest the host is the class alone.
 */
-@layer components {
+@layer components.glass {
     :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
         position: relative;
     }

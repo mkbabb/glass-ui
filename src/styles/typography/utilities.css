@@ -96,7 +96,7 @@
 /* ═══════════════════════════════════════════════
    AUX — section label, pane title, kinetic hooks
    ═══════════════════════════════════════════════ */
-@layer components {
+@layer components.glass {
     /* Responsive pane title */
     .text-pane-title {
         font-family: var(--font-display);
@@ -205,7 +205,7 @@
     /* 0.08em: at 0.10 to 0.14em Chromium leaves a descender uncut at 2 or 3 of every 64
        sub-pixel line positions; at 0.08em and under it cuts at all 64. */
     text-underline-offset: var(--mark-offset, 0.08em);
-    text-decoration-skip-ink: auto;
+    text-decoration-skip-ink: var(--mark-skip-ink, auto);
 }
 
 /* The clear seat: one unbroken rule set under the descenders, with nothing skipped. For a
@@ -213,7 +213,7 @@
    metric: a face whose descenders run deeper takes a deeper `--mark-offset`. */
 @utility mark-clear {
     --mark-offset: 0.26em;
-    text-decoration-skip-ink: none;
+    --mark-skip-ink: none;
 }
 
 /* The highlight is the same decoration grown to the x-height and pulled up behind the

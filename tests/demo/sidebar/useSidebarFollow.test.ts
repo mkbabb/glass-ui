@@ -9,7 +9,7 @@
 
 import { nextTick, ref } from "vue";
 import { afterEach, describe, expect, it } from "vitest";
-import { useSidebarFollow } from "@glass/composables/sidebar/useSidebarFollow";
+import { useSidebarFollow } from "../../../demo/stories/navigation/sidebar/useSidebarFollow";
 import { mountComposable } from "../../utils/mountComposable";
 
 function stub(el: HTMLElement, key: string, value: number): void {

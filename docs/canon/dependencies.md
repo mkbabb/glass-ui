@@ -13,13 +13,13 @@ row here that the manifest does not carry is a bug in this file.
 
 | Package | Role |
 |---------|------|
-| `vue` ^3.5 | Framework |
-| `reka-ui` ^2.0 | Headless UI primitives |
-| `@vueuse/core` ^14.0 | Dark mode and event utilities (optional) |
+| `vue` ^3.5.25 | Framework |
+| `reka-ui` ^2.10.1 | Headless UI primitives |
+| `@vueuse/core` ^14.0 | Dark mode and event utilities |
 | `tailwindcss` ^4.0 | Utility CSS |
 | `@lucide/vue` ^1.16.0 | Icon set |
-| `tw-animate-css` ^1.2.5 | Overlay data-state utilities (optional) |
-| `@mkbabb/keyframes.js` ^6.0.0 | Spring/keyframe runtime |
+| `typescript` >=6.0 | The declarations read its DOM library, which names WebGPU from 6.0 (optional) |
+| `@mkbabb/keyframes.js` ^6.6.1 | Spring/keyframe runtime |
 | `@mkbabb/value.js` ^4.0.0 | Color, CSS and easing capabilities (optional) |
 | `vue-component-type-helpers` ^3.0.3 | Type closure for reka-ui's emitted declarations — reka-ui imports it and declares it nowhere |
 
@@ -27,10 +27,8 @@ row here that the manifest does not carry is a bug in this file.
 
 - **All deps are peer.** There is no bundled runtime dependency; the consumer owns the
   install and the single-instance resolution.
-- **`tw-animate-css` is an OPTIONAL peer** (`peerDependenciesMeta[...].optional = true`).
-  It is required only for the animated overlay surfaces (Dialog / Popover /
-  DropdownMenu emit `animate-in`/`animate-out` data-state utilities); a Button-only
-  consumer never needs it. See `consumer-wiring.md`.
+- **`typescript` is an optional peer.** A site without TypeScript installs as before. npm
+  refuses an install beside TypeScript 5: an optional peer that is present must be in range.
 - **The keyframes/value.js spine.** Glass consumes Keyframes 6 and the
   `@mkbabb/value.js/color`, `/css` and `/easing` capabilities from Value 4. The removed
   Value root is neither imported nor externalized.

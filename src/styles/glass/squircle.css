@@ -39,7 +39,7 @@
    better tier, NOT a degraded fallback. The `@supports` condition tests the LITERAL
    `superellipse(2)` (a `var()` is not evaluable in an `@supports` query) — the same
    Chrome-139 feature the token resolves to. */
-@layer components {
+@layer components.glass {
     @supports (corner-shape: superellipse(2)) {
         .glass-floating.sheet-animate {
             corner-shape: var(--corner-shape-sheet);

@@ -1,5 +1,5 @@
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 
 import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
@@ -7,6 +7,8 @@ import { describe, expect, it } from "vitest";
 import { Progress } from "@glass/components/progress";
 import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
 import { Slider } from "@glass/components/slider";
+
+import { collectStyleClosure } from "../../vite.style-fold";
 
 // vitest runs from the repo root; resolve source/dist/package paths from there.
 const ROOT = process.cwd();
@@ -132,63 +134,15 @@ describe("W4 typed-seam — the two typed public inputs, split by grammar (§3.2
     });
 });
 
-describe("W4 typed-seam — the component-only export is completed (§4.1)", () => {
-    const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
-
-    it("`./styles.css` points at the generated component manifest, not the bare SFC bundle", () => {
-        expect(pkg.exports["./styles.css"]).toBe("./dist/component-styles.css");
-        expect(pkg.exports["./styles.css"]).not.toBe("./dist/glass-ui.css");
-    });
-
-    it("canonical `./styles` is unchanged and non-duplicated", () => {
-        expect(pkg.exports["./styles"]).toBe("./dist/styles/index.css");
-    });
-
-    it("the generated manifest folds the three register partials", () => {
-        const manifest = resolve(ROOT, "dist/component-styles.css");
-        const generator = resolve(ROOT, "scripts/gen-component-styles.mjs");
-        if (!existsSync(manifest) || statSync(manifest).mtimeMs < statSync(generator).mtimeMs) {
-            /* dist is a build artifact, and it is only evidence when it is NEWER than
-               the generator that writes it — a stale manifest describes a tree that no
-               longer exists and would false-RED (or, worse, false-GREEN) this row. The
-               generator itself is fail-closed on missing targets, and the
-               installed-tarball fixture is the routed §4.2 arm. */
-            return;
+describe("W4 typed-seam — the registers are the foundation's", () => {
+    it("carries the well, the flow and the value marks in `./styles`, and ships no second entry", () => {
+        const pkg = JSON.parse(readFileSync(resolve(ROOT, "package.json"), "utf8"));
+        expect(pkg.exports["./styles"].default).toBe("./dist/styles/index.css");
+        expect(pkg.exports).not.toHaveProperty("./styles.css");
+        const names = [...collectStyleClosure(ROOT).copySources].map((file) => relative(resolve(ROOT, "src/styles"), file));
+        for (const register of ["track-well.css", "glass/track-flow.css", "glass/value-marks.css"]) {
+            expect(names).toContain(register);
         }
-        const body = readFileSync(manifest, "utf8");
-        const order = [...body.matchAll(/@import\s+"([^"]+)"/g)].map((m) => m[1]);
-        /* The load-bearing invariant is the PARTITION, not the order WITHIN the
-           partials: the three registers declare disjoint selectors, so their relative
-           order is a build artifact — what must hold is that ALL of them are folded
-           and that the SFC bundle is LAST. Mutation: drop any partial, or emit the
-           bundle first, and this reds. (Amended at BK #86+#88: the groove register
-           left `styles/glass/` for `styles/` with the `glass-` prefix that promised
-           a material it never declared; and the CURE round added `track-flow.css` —
-           the generator's predicate never named it, so `.track-flow` shipped as an
-           emitted class with zero rules on the component-only entry.) */
-        expect(order).toContain("./styles/track-well.css");
-        expect(order).toContain("./styles/glass/track-flow.css");
-        expect(order).toContain("./styles/glass/value-marks.css");
-        // U/B7b X3: the SFC sheets ride their chunks, so the manifest carries the
-        // registers alone; no SFC bundle is left to fold.
-        expect(order).not.toContain("./glass-ui.css");
-        expect(order).toHaveLength(3);
-    });
-
-    it("the generated manifest declares the layer order `./styles` declares, before any import", () => {
-        const manifest = resolve(ROOT, "dist/component-styles.css");
-        const generator = resolve(ROOT, "scripts/gen-component-styles.mjs");
-        if (!existsSync(manifest) || statSync(manifest).mtimeMs < statSync(generator).mtimeMs) return;
-        /* 10.0.0 (A-3-CLASS): every shipped rule sits in `@layer components`, so the
-           component-only entry has to rank its layers exactly as the full entry does —
-           without the statement, a consumer importing only `./styles.css` gets
-           `components` ordered wherever it first appears. Mirrored from
-           `styles/index.css`, never restated. */
-        const declared = readFileSync(resolve(ROOT, "src/styles/index.css"), "utf8").match(
-            /^@layer [^;{]+;/m,
-        )?.[0];
-        expect(declared).toBeDefined();
-        expect(readFileSync(manifest, "utf8").trimStart().startsWith(declared as string)).toBe(true);
     });
 });
 

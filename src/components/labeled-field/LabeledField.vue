@@ -80,7 +80,7 @@ const off = computed(() => props.disabled || fieldsetDisabled.value);
 </template>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     /* One column the field's width. An implicit `auto` column takes its widest child's
        min-content, so a Select trigger or a long label word held the column, and the
        field, wider than the room the field was given. With a `0` floor the control

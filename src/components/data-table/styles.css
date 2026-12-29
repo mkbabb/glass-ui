@@ -1,4 +1,4 @@
-@layer components {
+@layer components.glass {
     /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
        short) and hands it to one viewport, the element that scrolls the rows: the table
        container in the table, the card list in the cards. A host that gives no block
@@ -145,7 +145,8 @@
         gap: 0.5rem;
     }
 
-    .data-table-card,
+    /* A card also wears the quiet rung, whose sheet may load after this one. */
+    .data-table-card.data-table-card,
     .data-table-state {
         border: 1px solid var(--border);
         border-radius: var(--radius-card);
@@ -323,7 +324,7 @@
         outline-offset: calc(-1 * var(--focus-ring-width));
     }
 
-    /* `text-align` here serves the td/dd/button family; a `th.table-head` reads the same `data-align` off its own class list. */
+    /* `text-align` here serves the td/dd/button family; a head reads the same `data-align` in the Table's sheet. */
     .data-table [data-align="center"] {
         justify-content: center;
         text-align: center;
@@ -364,5 +365,12 @@
         border-color: var(--focus-ring-color);
         box-shadow: inset 0 0 0 2px
             color-mix(in oklab, var(--foreground) calc(var(--ink-perimeter) * 100%), transparent);
+    }
+
+    /* A selected card's mark is its border here, since its inner band is a shadow. */
+    @media (forced-colors: active) {
+        .data-table-card.data-table-row-interactive[data-state="selected"] {
+            border-color: Highlight;
+        }
     }
 }

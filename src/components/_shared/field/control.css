@@ -35,7 +35,7 @@
        `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
        slot. `outline: none` — which this file shipped, on the one element in a
        form a keyboard user must be able to find — is gone. */
-@layer components {
+@layer components.glass {
     .field-control {
         /* ── THE SIZE THREAD ──
            ONE mechanism. `data-size` re-points this height and nothing else:
@@ -344,6 +344,14 @@
                 border-color var(--duration-control) var(--ease-standard),
                 box-shadow var(--duration-control) var(--ease-standard),
                 outline-color var(--duration-control) var(--ease-standard);
+        }
+    }
+
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        .field-control:focus-visible {
+            outline: 2px solid Highlight;
+            outline-offset: var(--focus-ring-offset);
         }
     }
 }

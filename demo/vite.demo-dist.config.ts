@@ -6,6 +6,7 @@ import vue from "@vitejs/plugin-vue";
 import { defineConfig, type Plugin } from "vite";
 import { baseSize } from "../vite.base-size";
 import { darkModeStamp } from "../vite.dark-stamp";
+import { partSheets } from "../vite.part-sheets";
 import { glassCssTarget } from "../vite.targets";
 import { normalizeBackdropFilterPairs } from "../vite.style-fold";
 
@@ -141,6 +142,7 @@ export default defineConfig({
     plugins: [
         tailwindcss(),
         vue(),
+        partSheets(),
         darkModeStamp(),
         normalizeDemoCssAssets(),
         stylesAfterBootShell(),

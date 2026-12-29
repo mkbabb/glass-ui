@@ -5,6 +5,7 @@ import { mount } from "@vue/test-utils";
 import { describe, expect, it } from "vitest";
 
 import { Table, TableBody, TableCell, TableRow } from "@glass/components/table";
+import { PART_SHEETS } from "../../scripts/lib/part-sheets.mjs";
 
 describe("Table foundation contract", () => {
     it("routes native table attributes, class, style, and semantics to table", () => {
@@ -88,8 +89,8 @@ describe("Table container", () => {
         expect(rule).toContain("overflow: auto");
         expect(rule).toContain("background: var(--glass-plate-quiet)");
         expect(rule).not.toMatch(/\bborder(?:-(?:top|right|bottom|left|block|inline|width|style|color)[a-z-]*)?:/);
-        // the main cascade carries it, so a plain table needs no component import
-        expect(css("src/styles/index.css")).toContain('@import "../components/table/styles.css";');
+        // the part's own sheet carries it, which the Table's script imports
+        expect(PART_SHEETS.table).toEqual(["table/styles.css"]);
         // DataTable's root no longer clips: the container is the one clip
         expect(css("src/components/data-table/styles.css")).not.toMatch(/\.data-table \{[^}]*overflow/);
     });

@@ -59,7 +59,7 @@ const ratio = computed(() => `xMidYMid ${props.fit}`);
 </template>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     .still-constellation {
         display: block;
         inline-size: 100%;

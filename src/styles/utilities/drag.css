@@ -1,0 +1,22 @@
+/* utilities/drag.css
+   The grab affordance every draggable control wears: the SegmentedTabs indicator, a
+   SortableList's handle and the dock's layer switcher. It is the foundation's because
+   those parts load apart, and none of them brings another's sheet.
+
+   `.glass-drag-grabbable` marks the control at rest: an open hand, and no browser pan or
+   zoom, which would take a finger's drag away. `.glass-drag-lift` is added while it is
+   held (`useDragMorph`'s `dragging`): a closed hand, and a layer of its own, so the
+   follow stays off the main thread's paint. The follow and the squish are inline
+   `transform` writes; no light rides either class. Neither is motion, so reduced motion
+   changes nothing here. */
+@layer components.glass {
+    .glass-drag-grabbable {
+        cursor: grab;
+        touch-action: none;
+    }
+
+    .glass-drag-lift {
+        cursor: grabbing;
+        will-change: transform;
+    }
+}

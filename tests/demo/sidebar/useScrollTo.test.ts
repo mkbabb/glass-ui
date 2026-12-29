@@ -1,7 +1,7 @@
 import { effectScope, ref, type EffectScope } from "vue";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useScrollTo } from "@glass/composables/sidebar/useScrollTo";
-import type { TreeIndexEntry } from "@glass/composables/sidebar/types";
+import { useScrollTo } from "../../../demo/stories/navigation/sidebar/useScrollTo";
+import type { TreeIndexEntry } from "../../../demo/stories/navigation/sidebar/types";
 
 // These specs assert the SYNCHRONOUS ensureTargetLoaded partial-load (the
 // visibleCount math), not the rAF scroll settle. Stub rAF to a no-op so the

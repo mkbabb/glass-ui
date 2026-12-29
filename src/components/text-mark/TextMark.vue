@@ -97,7 +97,6 @@ function copyOf(host: HTMLElement, range: Range): HTMLElement {
 </script>
 
 <script setup lang="ts">
-import "./text-mark.css";
 import { computed, onBeforeUnmount, onMounted, ref } from "vue";
 
 export type TextMarkShape = "underline" | "highlight";

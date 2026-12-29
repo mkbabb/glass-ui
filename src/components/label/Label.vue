@@ -89,7 +89,7 @@ const annotation = computed(() => {
    nothing else — zero glass, no `backdrop-filter`, no plate — and D29's law is that
    a `glass-` prefix promising a material the component does not have is a lie in
    the stylesheet. Clean break; `.glass-avatar` went the same way in the same cut. */
-@layer components {
+@layer components.glass {
     .label {
         color: var(--foreground);
         font-family: var(--font-text);

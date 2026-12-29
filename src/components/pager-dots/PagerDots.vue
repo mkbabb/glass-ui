@@ -554,7 +554,7 @@ installPress();
    Three layers: a crisp bed, the worm masses, the transparent hit-targets. Every
    paint reads a `--pager-*` token (the consumer retint seam). */
 
-@layer components {
+@layer components.glass {
     .pager-dots {
         /* THE ONE RAIL GAP — the bed, the buttons and the ring chassis all read it.
            A second gap literal cannot exist, so the eight-pixel bed/button drift is

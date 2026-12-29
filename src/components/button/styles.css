@@ -36,7 +36,14 @@
    spends its tone on ink alone, so Toast is the register's one remaining plate
    consumer; the shared-knob claim survives on Toast], which is what
    makes the two read as one grammar rather than two calibrations. */
-@layer components {
+@layer components.glass {
+    /* The floors weigh nothing, so a coarse pointer's (`[data-control-target]`,
+       utilities/responsive.css) holds whichever sheet loads last. */
+    :where(.button) {
+        min-inline-size: 0;
+        min-block-size: var(--button-size);
+    }
+
     .button {
         --button-size: var(--control-h-md);
         /* The channel seams. */
@@ -65,9 +72,7 @@
             box-shadow var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         display: inline-flex;
-        min-inline-size: 0;
         max-inline-size: 100%;
-        min-block-size: var(--button-size);
         align-items: center;
         justify-content: center;
         /* The gap, named so the in-flight mark's slot can take it back while it opens. */

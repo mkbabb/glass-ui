@@ -60,12 +60,6 @@
    the primitive stamped unconditionally. The paper grain lives where it is
    authored on purpose: `styles/paper.css` and the dock plate, both of which read
    `--glass-grain-opacity` directly and keep it.) */
-/* The contrast-floored 3-channel tonal-accent register
-   (.accent-tone: one --tone → idle/active/edge/ink). AFTER ladder.css (reads the
-   warm-cream --card surface the ladder mints); the SOLE writer of the --accent-*
-   channels, so the placement is cascade-order-invariant. The register colocates
-   with its sole class-consumer at components/chip/; the @import rung is unchanged. */
-@import "../components/chip/accent-tone.css";
 @import "./glass/rim.css";
 /* The GRASP register — the material's answer to the hand. AFTER rim.css (it reads the
    rung recipes and the one saturate); its own @layer components. */
@@ -112,15 +106,9 @@
    and with the component recipes below. Stating it the other way is how a reader ends
    up believing a re-order is safe because "the tokens are all declared anyway". */
 @import "./glass/glass-capsule.css";
-/* The chip + atom capsule-composers (`.glass-chip`, `.glass-atom`/`.badge-atom`/
-   `.cartoon-cast`). Both compose `.glass-capsule` and read the `--glass-fill-tinted`
-   plate axis + `--glass-material-rim`, so @import-ed IMMEDIATELY AFTER glass-capsule.css
-   (same `@layer components`, source-order-after so their tinted-fill layers win at equal
-   specificity) and BEFORE the consuming Chip/Badge/Combobox recipes. glass-chip.css
-   also reads the accent axis (`--accent-band`/`-edge`/`-ink`) from accent-tone.css above.
-   KEEP-CENTRAL per COLOCATION CL-3 — glass-atom is a MIXED register (folding strands
-   `.cartoon-cast`). */
-@import "./glass/glass-chip.css";
+/* The atom capsule-composers (`.glass-atom`/`.badge-atom`/`.cartoon-cast`), after
+   glass-capsule.css, whose rules they take over at the same weight. The Chip's own recipe
+   is its sheet's (components/chip/glass-chip.css). */
 @import "./glass/glass-atom.css";
 /* The INERT-MARK register (`mark.css`) — the ONE declaration set the six inert
    marks (badge · separator · label · avatar · skeleton · status-dot) share: the
@@ -131,19 +119,10 @@
    in it is `:where()` (specificity 0), so a member's own sheet always wins its
    own channel — the register states the floor, never the answer. */
 @import "./glass/mark.css";
-/* The ONE shared liquid-fill register (`.glass-liquid-fill`):
-   the warm glass-cylinder fill the Slider's `.slider-range` AND
-   `<Progress variant="liquid">` COMPOSE (fewer-sharper-primitives).
-   @import-ed AFTER glass-capsule.css (same `@layer components`, so the
-   `--glass-capsule-warm`/`--glass-blur-quiet`/`--glass-material-rim`/
-   `--glass-under-shadow-quiet` tokens resolve) and BEFORE the consuming
-   slider/progress recipes. */
-@import "./glass/liquid-fill.css";
 /* The shared MARK register — `.glass-value-marks`/`.glass-value-mark` own the
    checkpoint dot paint, COMPOSED by the Slider's `.slider-track`, the Progress
    `.progress-rail` and the ScrollProgressRim's `__track` (fewer-sharper-
-   primitives: one mark recipe, N surfaces). @import-ed here alongside
-   liquid-fill (same `@layer components`, so `--radius-pill`/`--value-mark-*`
+   primitives: one mark recipe, N surfaces). The same `@layer components`, so `--radius-pill`/`--value-mark-*`
    resolve) and BEFORE the consuming slider/progress recipes.
 
    Its sibling GROOVE register left this directory: the groove declares no

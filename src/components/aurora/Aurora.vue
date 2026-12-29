@@ -302,7 +302,7 @@ defineExpose({
 </template>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     .aurora-root {
         /* The route ceiling, applied ONCE around placeholder + canvas. `--aurora-ceiling`
            is the template's clamped `opacityCeiling`; `--aurora-ceiling-a11y` is written by

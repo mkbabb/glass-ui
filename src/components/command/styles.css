@@ -1,4 +1,4 @@
-@layer components {
+@layer components.glass {
     .command {
         display: flex;
         width: 100%;
@@ -6,13 +6,17 @@
         flex-direction: column;
         overflow: hidden;
         /* The palette is a PLATE, so it takes the surface role through `--radius-card`,
-           the corner the Select listbox and the menu family read. */
-        border-radius: var(--radius-card);
-        color: var(--popover-foreground);
-        /* It publishes that corner and its list's pad to the relay, so a row inside it
-           stays concentric with it, as a row in a menu does. */
+           the corner the Select listbox and the menu family read. It publishes that corner
+           and its list's pad to the relay, so a row inside it stays concentric with it, as a
+           row in a menu does. */
         --radius-ctx: var(--radius-card);
         --radius-inset: var(--overlay-pad);
+    }
+
+    /* The plate also wears a glass rung's class, and the two sheets load in either order. */
+    .command.command {
+        border-radius: var(--radius-card);
+        color: var(--popover-foreground);
     }
 
     /* THE PALETTE HANGS FROM A FIXED TOP. Centred on its own height, the field moved as
@@ -267,5 +271,12 @@
         color: var(--muted-foreground);
         font-size: var(--dropdown-text-secondary);
         letter-spacing: var(--type-tracking-caps);
+    }
+
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible) {
+            outline-color: Highlight;
+        }
     }
 }

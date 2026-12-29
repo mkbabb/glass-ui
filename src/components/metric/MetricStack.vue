@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles.css";
 import { cn } from "../_shared/class-names";
 import type { MetricStackProps } from "./types";
 

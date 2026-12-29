@@ -1,22 +1,12 @@
-// The emitted component-utility bytes: EVERY custom property the shipped
-// `dist/styles/components.css` reads must either be defined somewhere in the
-// shipped cascade or carry a `var()` fallback. glass-ui emits no `:root{}` of
-// Tailwind's defaults, so an un-fallbacked reference resolves to NOTHING in the
-// consumer — that is how `transition-duration` shipped as 0s (weightless motion)
-// and how the `--overlay-pad-*` readers shipped with no setter to read.
+// The emitted utilities' bytes: every custom property a published sheet's utilities read is
+// either defined somewhere in the shipped cascade or carries a `var()` fallback. Glass
+// declares none of Tailwind's defaults for a site, so a reference with no fallback resolves
+// to nothing on the page: a transition of 0s, a pad of none.
 //
-// The property scope is deliberately UNFILTERED. An earlier arm checked only
-// Tailwind-owned properties (read from `tailwindcss/theme.css`), which made the
-// gate blind by construction to glass-ui's own inline-set props — the class that
-// shipped the overlay/card padding hole. The three runtime-set families below are
-// the ONLY exemptions, named one by one.
+// Every property is held to it, glass's own inline-set ones too. The runtime-set families
+// below are the only exemptions, named one by one.
 //
-// The supported consumer contract is a TAILWIND-BUILD consumer (see
-// `vite.utility-emit.ts`): glass-ui's tokens ship as `@theme`, so definitions
-// inside `@theme` blocks count as defined here — that is exactly what a Tailwind
-// build emits to `:root`.
-//
-// Build ACCEPTANCE — with no `dist/` on disk there is nothing to accept, so it skips.
+// Build ACCEPTANCE: with no `dist/` on disk there is nothing to accept, so it skips.
 
 import { existsSync, readFileSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -24,8 +14,21 @@ import { join } from "node:path";
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
+import { PART_SHEETS } from "../../scripts/lib/part-sheets.mjs";
+
 const DIST = join(process.cwd(), "dist");
 const COMPONENTS = join(DIST, "styles/components.css");
+
+/** The utilities of every published sheet: its rules in the `utilities` layers. */
+function emittedUtilities(): string {
+    const out: string[] = [];
+    for (const name of ["components", ...Object.keys(PART_SHEETS)]) {
+        postcss.parse(readFileSync(join(DIST, `styles/${name}.css`), "utf-8")).walkAtRules("layer", (layer) => {
+            if (layer.nodes && /^utilities\b/.test(layer.params)) out.push(layer.toString());
+        });
+    }
+    return out.join("\n");
+}
 
 function cssFilesUnder(directory: string): string[] {
     return readdirSync(directory, { withFileTypes: true }).flatMap((entry) =>
@@ -88,7 +91,7 @@ function isRuntimeSet(property: string): boolean {
 describe.skipIf(!existsSync(COMPONENTS))("emitted component utilities", () => {
     it("resolves every var it reads in-cascade, through a fallback, or at runtime", () => {
         const defined = shippedProperties();
-        const references = varReferences(readFileSync(COMPONENTS, "utf-8"));
+        const references = varReferences(emittedUtilities());
         expect(references.length).toBeGreaterThan(0);
         const weightless = [
             ...new Set(
@@ -103,46 +106,14 @@ describe.skipIf(!existsSync(COMPONENTS))("emitted component utilities", () => {
         expect(weightless).toEqual([]);
     });
 
-    // PKT-1 — the felt-duration axis every `.transition-*` utility reads is routed
-    // through the HOUSE clock (`--duration-fast`), with Tailwind's 150ms as the
-    // terminal fallback, so a consumer retuning the clock governs the emitted
-    // utilities instead of fighting a hardcoded literal. Asserted on emitted BYTES:
-    // deleting the `houseAlias` entry in `vite.utility-emit.ts` REDs this.
-    //
-    // [2026-08-09 · BK #66 CLOSE · RT-40-B — EXECUTED HERE AS A COMPLETION ACT
-    //  ATTRIBUTED TO #85, whose `W-EASING` landing (`1bc09dde`) is what made the
-    //  single arm below RED and left it RED on the release path.]
-    //
-    //  THE ARM WAS OVERFIT TO THE MOMENT IT WAS AUTHORED. It asserted that EVERY
-    //  emitted `transition-duration` contains `var(--duration-fast` — true only while
-    //  the default chain was the sole emission. `EasingCurve.vue:89-90` now also emits
-    //  `.duration-slow` and `.duration-0`, and BOTH are correct:
-    //    · `var(--duration-slow)` is a REAL house token (`tokens/scheme-motion.css:102`,
-    //      0.45s) — the exact opposite of the hardcoded literal this gate exists to
-    //      catch. The curve's draw is deliberately slower than the house fast rung.
-    //    · `0s` is the deliberate UN-draw, and zero is the one duration that cannot be
-    //      a token: a clock has no name for "no time".
-    //  Relaxing to "contains any var()" would have been the mask. Instead the law is
-    //  SPLIT into what it actually means, and the second arm gives the file MORE bite
-    //  than it had: previously any non-default emission was simply forbidden (which is
-    //  why a correct one turned it RED); now a bare literal like `150ms` or `.3s` is
-    //  forbidden BY NAME, which is the defect that was always the point.
-    //
-    //  Two ARMS of an already-seated describe, in its existing file. SEATS +0, zero new
-    //  test files, nothing minted. The source fix was REFUSED with grounds: moving
-    //  `EasingCurve.vue` off Tailwind's duration utilities onto a component stylesheet
-    //  fights the Tailwind-first law and would have re-authored two live contract
-    //  assertions (`easing.contract.test.ts:695`/`:727`) to make a gate stop
-    //  complaining — the tail wagging the dog.
+    // The duration every `.transition-*` utility reads comes from the house clock
+    // (`--duration-fast`), with Tailwind's 150ms behind it, so a site that retunes the clock
+    // governs the emitted utilities. `themeDefaults` in `vite.utility-emit.ts` sets it.
     const emittedDurations = (): string[] =>
-        [...readFileSync(COMPONENTS, "utf-8").matchAll(/transition-duration:([^;}]*)/g)]
+        [...emittedUtilities().matchAll(/transition-duration:([^;}]*)/g)]
             .map(([, value]) => value.trim());
 
     it("routes the emitted DEFAULT transition-duration chain through --duration-fast", () => {
-        // The default chain is the one `houseAlias` governs: it is the emission that
-        // carries `--default-transition-duration`, Tailwind's own axis. THIS is the arm
-        // whose stated bite — delete `houseAlias` in `vite.utility-emit.ts` → RED —
-        // survives the split untouched.
         const defaults = emittedDurations().filter((value) =>
             value.includes("--default-transition-duration"),
         );
@@ -202,7 +173,7 @@ describe.skipIf(!existsSync(COMPONENTS))("emitted component utilities", () => {
     // wherever it is emitted from. RED at HEAD 2984e377 on exactly one rule —
     // `.hover\:bg-foreground\/5:hover`, emitted for the two configurator controls.
     it("synthesizes no background fallback that paints bare var(--foreground)", () => {
-        const root = postcss.parse(readFileSync(COMPONENTS, "utf-8"));
+        const root = postcss.parse(emittedUtilities());
         const backgrounds: string[] = [];
         const offenders: string[] = [];
 

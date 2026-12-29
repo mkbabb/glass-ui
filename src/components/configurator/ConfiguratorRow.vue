@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles.css";
 import { computed, useId, type HTMLAttributes } from "vue";
 import { RotateCcw } from "@lucide/vue";
 import { Label } from "../label";
@@ -187,7 +186,7 @@ installPress();
  * Block padding follows the same density ladder so the row breathes the
  * same way the gap does. `comfortable` keeps the base `py-2` (0.5rem).
  */
-@layer components {
+@layer components.glass {
     .configurator-row[data-size="sm"] {
         gap: var(--configurator-row-gap-compact);
         padding-block: var(--configurator-row-py-compact);

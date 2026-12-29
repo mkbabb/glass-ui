@@ -182,7 +182,7 @@ defineExpose({
 </script>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     .tw-root {
         position: relative;
         display: inline-grid;

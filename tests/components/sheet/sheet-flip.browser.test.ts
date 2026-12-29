@@ -23,6 +23,7 @@ import { chromium, webkit, type Browser } from "playwright";
 import { build } from "vite";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import type { Shape } from "./sheet-flip.fixture";
+import { partSheets } from "../../../vite.part-sheets";
 
 type Fixture = typeof import("./sheet-flip.fixture");
 
@@ -37,7 +38,7 @@ beforeAll(async () => {
     const out = await build({
         configFile: false,
         logLevel: "silent",
-        plugins: [tailwindcss(), vue()],
+        plugins: [tailwindcss(), vue(), ...partSheets()],
         resolve: { alias: { "@glass": at("../../../src") } },
         define: { "process.env.NODE_ENV": JSON.stringify("production") },
         build: {

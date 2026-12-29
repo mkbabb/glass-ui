@@ -25,7 +25,7 @@ const delegatedProps = computed(() => {
         <TableCell
             :class="
                 cn(
-                    'p-4 whitespace-nowrap align-middle text-small text-foreground',
+                    'whitespace-nowrap text-small text-foreground',
                     props.class,
                 )
             "

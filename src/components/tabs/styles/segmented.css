@@ -38,7 +38,7 @@
    ════════════════════════════════════════════════════════════════════════ */
 
 /* ── The PILL track (the glass material — DEFAULT) ── */
-@layer components {
+@layer components.glass {
     .segmented-tabs {
         /* The strip is its own stacking context, so the tab-over-indicator order below is
            internal to it and its rungs never rank in the host's context: a consumer's
@@ -526,6 +526,7 @@
        ring sits, so the ring steps one width further in and reads as a second line. */
     @media (forced-colors: active) {
         .segmented-tab:focus-visible {
+            outline-color: Highlight;
             outline-offset: calc(-2 * var(--focus-ring-width));
         }
     }

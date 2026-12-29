@@ -1,4 +1,4 @@
-@layer components {
+@layer components.glass {
     /* One size knob. Every engraving measure in the geometry is in staff spaces,
        so the whole score scales from this single length.
 
@@ -33,7 +33,7 @@
         color: var(--_music-staff-ink);
     }
 
-    .music-staff__window {
+    .music-staff .music-staff__window {
         position: relative;
         color: inherit;
     }
@@ -67,13 +67,13 @@
     }
 
     /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
-    .music-staff__window {
+    .music-staff .music-staff__window {
         outline: 2px var(--_focus-ring-rest) transparent;
         outline-offset: 3px;
         transition: outline-color var(--duration-instant) var(--ease-standard);
     }
 
-    .music-staff__window:focus-visible {
+    .music-staff .music-staff__window:focus-visible {
         outline: 2px solid var(--_music-staff-accent);
         outline-offset: 3px;
     }

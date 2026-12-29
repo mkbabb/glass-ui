@@ -51,7 +51,7 @@
     }
 }
 
-@layer components {
+@layer components.glass {
 
     /* ONE CLOCK for every view transition the route grammar does not type: the root's
      * cross-fade and each named group (a `gl-list-item` row's included) ride the same
@@ -498,6 +498,6 @@
 }
 
 /* Keep the non-transitioned UI interactive while the snapshot animates. */
-@layer components {
+@layer components.glass {
     ::view-transition { pointer-events: none; }
 }

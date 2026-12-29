@@ -211,7 +211,6 @@ Tokens live in `src/styles/tokens.css` under `:root`, with `.dark` overrides. Co
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "@mkbabb/glass-ui/styles";
 @import "./preset.css"; /* consumer token overrides */
 @variant dark (&:where(.dark, .dark *));
@@ -604,7 +603,7 @@ content/footer regions contribute one intentional gap without a default divider.
 
 - `.glass-card`—**static surface utility**: `.glass-resting` + `border-radius: var(--radius-card)` + offset card shadow. Card remains a static content group; explicit Button or Link descendants own commands.
 - `.glass-pill`—`.glass-resting` + pill radius + press feedback (scale 0.97 on active)
-- `.cartoon-surface`—**the static cartoon decoration utility** (`src/components/card/styles.css`), composed by `<Card cartoon>`: a 2px inked bezel and layered-offset cel-shadow stamp. It composes over the Surface-owned material and is not a surface-axis member.
+- `.cartoon-surface`—**the static cartoon decoration utility** (`src/styles/utilities/components.css`), composed by `<Card cartoon>`: a 2px inked bezel and layered-offset cel-shadow stamp. It composes over the Surface-owned material and is not a surface-axis member.
 
 ### Accessibility fallbacks
 
@@ -682,14 +681,14 @@ Glass-ui self-hosts its font subsystem under `src/fonts/`. Faces must ship under
 
 #### Canonical face families (v1.5.0)
 
-The library ships two OFL face families as bundled woff2 assets. Both pair their primary face with a paired calibrated `... Fallback` face that wraps the platform's system stack via `local()` + Capsize-derived `size-adjust` / `ascent-override` / `descent-override` overrides; the swap from fallback to primary is geometry-neutral, zero CLS contribution.
+The library ships two OFL face families as woff2 files. Each has stand-ins: local faces scaled with `size-adjust`, `ascent-override` and `descent-override` to the room the brand face takes, for the time before its file arrives.
 
 | Family                | Role               | License | Subsets          | `font-display` | Path                                  |
 | --------------------- | ------------------ | ------- | ---------------- | -------------- | ------------------------------------- |
-| **Plus Jakarta Sans** | Brand display sans | OFL 1.1 | latin, latin-ext | `optional`     | `src/fonts/plus-jakarta-sans/*.woff2` |
+| **Plus Jakarta Sans** | Brand display sans | OFL 1.1 | latin, latin-ext | `swap`         | `src/fonts/plus-jakarta-sans/*.woff2` |
 | **Fira Code**         | Canonical mono     | OFL 1.1 | latin, latin-ext | `swap`         | `src/fonts/fira-code/*.woff2`         |
 
-Both are variable fonts—a single woff2 per subset covers the full wght axis (Plus Jakarta Sans: 200..800; Fira Code: 300..700). The `font-display` policy differs by register: `optional` for the LCP-critical display sans (paint never blocks on font); `swap` for the post-LCP mono (FOUT acceptable; geometry stays no-shift via the fallback face).
+Both are variable fonts—a single woff2 per subset covers the full wght axis (Plus Jakarta Sans: 200..800; Fira Code: 300..700). `styles/fonts` declares both by URL (`dist/fonts/`, exported as `./fonts/*`) with `font-display: swap`: text paints at once in a stand-in and takes the brand face when it arrives, on the first visit too. Preload the Latin file and it is there for the first frame (README, "Fonts").
 
 The OFL license file ships next to the binaries (`OFL.txt` per family) and the canonical attribution lives in `CHANGELOG.md` v1.5.0.
 
@@ -707,19 +706,15 @@ The brand display sans family was selected by speedtest's AC.W6b 5-way visual-fi
 
 Plus Jakarta Sans matched General Sans's "4" open-top + "9" hook-tail + "2" rounded-curl + "8" balanced-lobe gestures at hero size; the "Mbps" lowercase register tracked near-identically. Receipts at `speedtest/docs/tranches/AC/artefacts/W6b/visual-fidelity/`.
 
-#### Capsize metric calibration
+#### The stand-in faces
 
-For each primary face, the paired `... Fallback` face's metric overrides are derived programmatically via `@capsizecss/core`'s `createFontStack` against the bundled latin woff2 + the appropriate system fallback chain. The methodology is:
+Plus Jakarta Sans has four, one a platform, each a family of its own: `"Plus Jakarta Sans Fallback SF"`, `"… Segoe"`, `"… Roboto"` and `"… Arial"`. Two faces with one name and one weight replace each other, so one shared name would leave only the last. `--font-stack-text` lists them in that order and a machine takes the first it has.
 
-1. Read the primary face's `unitsPerEm` + `ascent` + `descent` + `xWidthAvg` from the bundled woff2 (`@capsizecss/unpack`).
-2. Compare against the system fallback's metrics (from `@capsizecss/metrics/{appleSystem,segoeUI,roboto,arial,robotoMono}`).
-3. Emit `size-adjust` (scales the fallback's x-width to the primary's), `ascent-override` (sets the fallback's ascent to the primary's normalized ratio), `descent-override` (same for descent).
-
-The four sans fallbacks (per platform) + the unified mono fallback are listed in `CHANGELOG.md` v1.5.0 with their derived values. All values sit within the W6b Triumvirate gate `0.95 ≤ size-adjust ≤ 1.13`; the `-apple-system` rung is the upper edge because Plus Jakarta Sans runs slightly wider than San Francisco at the same px (112.36%—within tolerance, well below the 1.20 threshold that signals a face mismatch).
+`node scripts/fonts/calibrate-fallback.mjs` solves them: it reads the advance width of a line of text in the brand face and in each local face, and prints the scale and the two overrides. SF and Arial are solved for text and for headings, each within 1% of the brand face on its line. Segoe UI and Roboto carry Capsize's numbers, from the average width of Latin text, until a machine that has them runs the script. Fira Code has one stand-in: the platforms' code faces are within about 2% of one another.
 
 #### Consumer activation
 
-Every register ships Plus Jakarta Sans by default: the unlayered token `:root` declares `--font-stack-text` as `"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif` and aliases `--font-stack-display` and `--font-stack-sans` to it (`src/styles/tokens/scheme-motion.css:48-51`); `--font-display`, `--font-serif`, `--font-sans` and `--font-mono` are `@theme inline` bridges onto those stacks (`src/styles/theme/bridges.css:86-90`). Nothing engages the face. To rebrand a register, re-declare the bridge in your own `@theme`, or set the stack it reads on an unlayered `:root` or on an element below `:root` in any layer; a `:root` inside `@theme` or any `@layer` loses to the package root (`MIGRATION.md`, _The token-root contract_ under 10.0.0):
+Every register ships Plus Jakarta Sans by default: the unlayered token `:root` declares `--font-stack-text` as `"Plus Jakarta Sans"`, its four stand-ins, `system-ui, sans-serif` and aliases `--font-stack-display` and `--font-stack-sans` to it (`src/styles/tokens/scheme-motion.css:48-51`); `--font-display`, `--font-serif`, `--font-sans` and `--font-mono` are `@theme inline` bridges onto those stacks (`src/styles/theme/bridges.css:86-90`). Nothing engages the face. To rebrand a register, re-declare the bridge in your own `@theme`, or set the stack it reads on an unlayered `:root` or on an element below `:root` in any layer; a `:root` inside `@theme` or any `@layer` loses to the package root (`MIGRATION.md`, _The token-root contract_ under 10.0.0):
 
 ```css
 @theme {
@@ -856,7 +851,7 @@ the tokens but want a smaller ceiling can reset them locally:
 --font-mono:    var(--font-stack-mono);
 
 /* tokens/scheme-motion.css:48-52 — the unlayered token :root */
---font-stack-text: "Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif;
+--font-stack-text: "Plus Jakarta Sans", /* its four stand-ins */ system-ui, sans-serif;
 --font-stack-display: var(--font-stack-text);
 --font-stack-sans: var(--font-stack-text);
 --font-stack-mono: "Fira Code", "Fira Code Fallback", "Fira Mono", monospace;
@@ -1578,7 +1573,6 @@ Library-tier composables decompose into three rough registers. The first exposes
 | `useIntersectionPause`                     | orchestration (`/motion-core`) | Pause/resume long-running animation when target is offscreen.                                                                                                                                                                  |
 | `useScrollLatch` / `vLatch`                | orchestration (`/motion-core`) | Two-way scroll reveal: a unit is in or out, flipped by two shared observers a root.                                                                                                                                            |
 | `useGlassRenderer`                         | glass              | Glass-surface renderer wiring (filter, mask, backdrop).                                                                                                                                                                                  |
-| `useSidebarFollow` / `useTreeIndex` / etc. | sidebar            | Sidebar layout + active-section tracking.                                                                                                                                                                                                |
 | `useInfiniteScroll`                        | data               | Infinite scroll engine wired to a backing source.                                                                                                                                                                                        |
 | `useSortable`                              | data               | SortableJS wrapper preserving Vue reactivity.                                                                                                                                                                                            |
 
@@ -1590,7 +1584,7 @@ Reach for a new composable when:
 2. The consumer wraps a library primitive in a hand-rolled scheduler / fan-out / lifecycle loop. That's a library gap; fix it upstream.
 3. The platform API needs an `onScopeDispose` cleanup pair to be safe inside Vue components.
 
-The composables registry is consumed via the root `@mkbabb/glass-ui` barrel for cross-domain primitives, or via path-specific entries (e.g. `@mkbabb/glass-ui/sidebar`) for domain-bounded composables.
+The composables registry is consumed via the root `@mkbabb/glass-ui` barrel for cross-domain primitives, or via path-specific entries (e.g. `@mkbabb/glass-ui/keyboard`) for domain-bounded composables.
 
 **Heavy-peer-bearing subpaths (canon).** Three composable families are
 carved off the root barrel into flat subpaths so consumers opt into the

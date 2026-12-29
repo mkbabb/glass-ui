@@ -51,6 +51,7 @@ import { describe, expect, it } from "vitest";
 // The single-source, fail-closed public-entry map (name → absolute source path). Same leaf that
 // feeds vite `libraryEntries()` and the `package.json` exports generator, so the reach root set
 // can never drift from a hand-list.
+import { PART_SHEETS, partFiles } from "../../scripts/lib/part-sheets.mjs";
 import { libraryEntryMap } from "../../scripts/lib/subpath-policy.mjs";
 
 // `process.cwd()` is the vitest root and the house idiom (token-graph.test.ts) — happy-dom
@@ -322,7 +323,12 @@ export const sfcStyleBlocks = (sfc: string): string[] =>
 
 const pkg = JSON.parse(readFileSync(join(REPO_ROOT, "package.json"), "utf8"));
 const files = walk(SRC);
-const roots = declaredCssRoots(pkg);
+/** A part's published sheet is built from the files `PART_SHEETS` lists, not copied from one. */
+const isPartSheet = (root: string): boolean => {
+    const name = /src\/styles\/([\w-]+)\.css$/.exec(root)?.[1];
+    return name !== undefined && Object.hasOwn(PART_SHEETS, name);
+};
+const roots = [...declaredCssRoots(pkg).filter((root) => !isPartSheet(root)), ...Object.keys(PART_SHEETS).flatMap(partFiles)];
 const reach = publicJsReach();
 const refMap = componentReferenceMap(files);
 // A rescued sheet carries its own `@import` partials with it (the deck substrate's index
@@ -337,20 +343,13 @@ const orphans = files
     .filter((file) => !reachable.has(file))
     .map((file) => relative(REPO_ROOT, file));
 
-// NAMED EXCEPTIONS, each with its grounds. The slider lane is unlayered on purpose
-// (`slider/styles.css:6-10`): it composes the `@layer components` groove and fill registers and
-// its sizing and state legs win over them by layer, with no `!important` anywhere (O-20 LEDGER
-// §A-3-CLASS).
-const LAYER_EXCEPTIONS = new Set(["src/components/slider/styles.css"]);
-
 // The A-3-CLASS domain is this gate's own reach union — every partial either channel carries
 // into a published entry, plus the inline `<style>` blocks of the public SFC reach set (they ship
-// in `dist/glass-ui.css`, which both `./styles` and `./styles.css` import).
+// in their part's sheet).
 const unlayered = [
     ...[...reachable].filter((file) => file.endsWith(".css")),
     ...[...reach].filter((file) => file.endsWith(".vue")),
 ]
-    .filter((file) => !LAYER_EXCEPTIONS.has(relative(REPO_ROOT, file)))
     .sort()
     .flatMap((file) => {
         const text = readFileSync(file, "utf8");

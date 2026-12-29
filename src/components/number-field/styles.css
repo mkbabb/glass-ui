@@ -1,4 +1,4 @@
-@layer components {
+@layer components.glass {
     /* The root IS the grid. It used to be a one-column grid with a `gap` and a
        single child — a wrapper `<NumberFieldContent>` that existed to hold this
        exact template on 5 of 5 mounts, so the gap separated nothing and the extra
@@ -28,9 +28,13 @@
 
     .number-field__input {
         grid-column: 1 / -1;
+        text-align: center;
+    }
+
+    /* Over the field's own `font: inherit`, whose sheet may load last. */
+    .number-field > .number-field__input {
         font-family: var(--font-mono);
         font-variant-numeric: tabular-nums;
-        text-align: center;
     }
 
     /* THE CLEARANCE, self-syncing and cross-file-coupling-free. It reads

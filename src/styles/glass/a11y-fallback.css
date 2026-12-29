@@ -30,7 +30,7 @@
    surface that reads them over the effect clock, a site's own included, rather than in
    one frame. Zero weight in `components`, so a site's own `transition` on `<html>`
    replaces it. */
-@layer components {
+@layer components.glass {
     :where(:root) {
         transition:
             --glass-level var(--duration-fast) var(--ease-standard),
@@ -69,7 +69,7 @@
     --glass-under-shadow-default: 0 0 0 0 transparent;
     --glass-under-shadow-vivid: 0 0 0 0 transparent;
 }
-@layer components {
+@layer components.glass {
     @container style(--glass-level: 0) {
         :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) > body {
             --glass-blur-wash: none;
@@ -136,7 +136,7 @@
        not a hand-rolled re-list) so a future rung added to the material group
        inherits the WHC edge for free — and any material-group div picks up the
        edge with no per-component arm. */
-    @layer components {
+    @layer components.glass {
         .glass-wash,
         .glass-quiet,
         .glass-resting,

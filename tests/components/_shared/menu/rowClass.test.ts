@@ -19,7 +19,6 @@ describe("rowClass — the ONE menu-row register", () => {
         expect(classes).toContain("glass-menu-row");
         expect(classes).toContain("data-[disabled]:pointer-events-none");
         expect(classes).toContain("data-[disabled]:opacity-disabled");
-        expect(classes).toContain("data-[disabled]:cursor-not-allowed");
     });
 
     it("pads a row on the canonical space series — 4 block, 8 inline", () => {

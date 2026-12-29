@@ -217,7 +217,7 @@ describe("BK #87 · the inert-mark register", () => {
     // stays its own last block, border-radius only. HEAD: rules outside any layer. RED.]
     it("layers the whole avatar sheet, the shape seam last", () => {
         const css = read(AVATAR_CSS);
-        const layers = css.match(/@layer components\s*\{([\s\S]*?)\n\}/g) ?? [];
+        const layers = css.match(/@layer components\.glass\s*\{([\s\S]*?)\n\}/g) ?? [];
 
         const outside = layers.reduce((rest, block) => rest.replace(block, ""), css);
         expect(outside).not.toMatch(/\{/);

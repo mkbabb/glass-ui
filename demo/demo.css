@@ -1,42 +1,18 @@
 /*
- * The demo dogfoods the PUBLISHED brand faces — the library DEFAULT register.
- *
- * The canonical published faces are Plus Jakarta Sans (brand text + display,
- * OFL 1.1) + Fira Code (mono), shipped via the `./styles/fonts` export
- * (`dist/styles/fonts.css`). The demo loads exactly those faces so it shows a
- * consumer precisely what `@mkbabb/glass-ui/styles/fonts` delivers — no
- * third-party CDN, no off-canon families, and no typography preset: the demo
- * renders the library default with zero override.
- *
- * The published `src/styles/fonts.css` `@font-face` rules reference the
- * woff2 via the `url("@mkbabb/glass-ui/fonts/…")` package-specifier shape
- * that the publish-time `publishStyleAssets` plugin base64-inlines at
- * library build. That bare-specifier `url()` does NOT resolve in the
- * demo's Vite dev/preview context (Vite's CSS pipeline doesn't resolve
- * bare specifiers in `url()` — the very Option-A blocker documented in
- * vite.config.ts). So the demo re-declares the SAME faces (identical
- * family names, weight axes, unicode-range subsetting, and font-display
- * registers as fonts.css) but points at the source woff2 by a demo-
- * resolvable relative path — `../src/fonts/<family>/<face>.woff2`. These
- * are the SAME binaries the publish step inlines, so the demo renders the
- * published corpus byte-for-byte. The relative-path declaration lives in
- * the demo (NOT in the shipped fonts.css), keeping the publisher contract
- * untouched while the demo dogfoods the real faces. Font declarations
- * must be first so the bundler hoists them above all rules.
+ * The demo paints the published brand faces, Plus Jakarta Sans and Fira Code, from the
+ * files `@mkbabb/glass-ui/styles/fonts` points at, with the same families, weights, ranges
+ * and `swap`. It declares them itself: the Latin text face in index.html's head, beside its
+ * preload, and the Latin code face from script (demo/chassis/code/code-face.ts). Here are
+ * the two Latin-ext faces, which no route's first screen uses. Font declarations come first
+ * so the bundler hoists them above all rules.
  */
 
-/* The Latin text face is declared in index.html's head, which starts its load as
-   it is parsed, and the Latin code face is added from script
-   (demo/chassis/code/code-face.ts); here are the two Latin-ext faces, which no
-   route's first screen uses.
-
-   ── Plus Jakarta Sans (brand text + display) — published OFL 1.1 face,
-   variable wght 200..800. `font-display: optional` mirrors fonts.css. */
+/* ── Plus Jakarta Sans (text and display), variable, wght 200..800. */
 @font-face {
     font-family: "Plus Jakarta Sans";
     font-style: normal;
     font-weight: 200 800;
-    font-display: optional;
+    font-display: swap;
     src: url("../src/fonts/plus-jakarta-sans/plus-jakarta-sans-latin-ext.woff2")
         format("woff2");
     unicode-range:
@@ -45,8 +21,7 @@
         U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* ── Fira Code (canonical mono) — published OFL face, variable wght
-   300..700. `font-display: swap` mirrors fonts.css (post-LCP register). */
+/* ── Fira Code (code), variable, wght 300..700. */
 @font-face {
     font-family: "Fira Code";
     font-style: normal;
@@ -66,7 +41,7 @@
    library component SOURCE for the utility classes those components render — the
    functional/sizing utilities (`size-(--search-icon-size)`, `h-(--switch-track-h)`,
    `controlSizeClass` data seam) that the published library ships via
-   `emitComponentUtilities` (vite.style-assets.ts, dist-only) but that the DEMO dev
+   its part sheets (vite.part-sheets.ts, dist-only) but that the DEMO dev
    build would otherwise never generate (the `source("../demo")` scope stops at the
    demo tree). Scoped to the `.vue` SFCs + the size/variant `.ts` helpers and AWAY
    from `composables/` + `*.glsl.ts`/`*.wgsl.ts` so the dev candidate-extractor never
@@ -95,17 +70,11 @@
    (the A11Y-1 3.57:1 fail). The index.ts scope is the CVA-map convention (KEEP
    away from composables/useX helpers + shaders so the dev candidate-extractor
    never trips a template-literal — no glsl/wgsl template lives under ui). The
-   published library ships these same rules for a BARE consumer via
-   emitComponentUtilities (dist components.css); this is the demo's own scan. */
+   published library ships these same rules in its part sheets; this is the demo's own
+   scan. */
 @source "../src/components/**/index.ts";
-@import "tw-animate-css";
-/* The demo's development cascade imports the complete library source styles
-   (the full index.css) for HMR simplicity; this is the byte-complete union the
-   `@mkbabb/glass-ui/styles` export resolves. The critical/deferred SPLIT is a
-   PUBLISHED-dist concern (publishStyleAssets emits dist/styles/{critical,
-   deferred}.css off src/styles/critical-partition.mjs) measured under the
-   production preview; the loader recipe lives in index.html's <head>. The demo
-   does not fork a second source critical/deferred block. */
+/* The foundation's source, which `@mkbabb/glass-ui/styles` publishes. The parts' own sheets
+   come with the parts (vite.part-sheets.ts). */
 @import "../src/styles/index.css";
 @import "./chassis/hero/story-hero.css";
 @import "./chassis/depth/depth-scene.css";

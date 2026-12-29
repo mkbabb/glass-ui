@@ -18,20 +18,6 @@
  * SFC class lists for the rules here).]
  */
 
-/* The ONE section-vs-chrome inline padding anchor + the
- * inter-section card gap. `--configurator-pad-inline` is the SINGLE inline anchor
- * BOTH the sheet chrome (SheetHeader/footer) AND the section rows read, so the
- * section content aligns with the chrome content (the section body no
- * longer indents 12px while the chrome sits at 24px). Inheriting on :root so the
- * gear sheet's `px-(--configurator-pad-inline)` chrome utilities resolve it; a
- * consumer retunes the whole chassis inline rhythm from one override. */
-:root {
-    --configurator-pad-inline: 1.25rem; /* 20px — the unified section+chrome inline anchor (J10 roominess: widened from 16px so the inspector breathes) */
-    /* The gutter between a `layout="detached"` studio's separate region cards; the
-     * page ground shows through it. The body rung, so it transposes with the rank. */
-    --configurator-detached-gap: var(--space-body);
-}
-
 /* ── §0 · THE SHELL: the material envelope AND the size container ─────────────
  *
  * A Configurator is one material envelope around three sibling regions: gallery,
@@ -50,9 +36,13 @@
  * never inherited from a consumer's ancestry: a query with no container resolves to
  * the small-viewport arm forever, which is a dead primary wearing a fallback's face.
  */
-@layer components {
-    .configurator-shell {
+@layer components.glass {
+    /* Written twice, so it outranks the glass rung on the same element whichever loads last. */
+    .configurator-shell.configurator-shell {
         backdrop-filter: none;
+    }
+
+    .configurator-shell {
         container-type: inline-size;
         /* One definite row, so the grid inside inherits whatever height envelope the
          * consumer put on the shell (`.story-stage` in the demo) and can still shrink.
@@ -510,7 +500,7 @@
 /* The active tile ring — a 2px foreground-keyed inset crown over the warm-glass
  * cel (an inset ring never clips on the scroll axis, the PresetPickerRow note).
  * Composes with the capsule's own rim; the cast deepens to `-lg` in the SFC. */
-@layer components {
+@layer components.glass {
     .configurator-preset-tile.is-active {
         box-shadow:
             /* The active-tile crown reads the house

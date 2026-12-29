@@ -11,56 +11,74 @@
    OFL FACE FILES — Plus Jakarta Sans (brand display)
    ═══════════════════════════════════════════════ */
 
-/* The payload-bearing "Plus Jakarta Sans" faces live in `fonts.css`
-   (`@mkbabb/glass-ui/styles/fonts`), split off the critical entry path so
-   `./styles` does not carry the ~99 KB-gzipped font binary. The calibrated
-   `local()` fallback face below carries NO payload, stays on the critical
-   path, and paints during the `font-display: optional` window. Its metric
-   overrides (per system face) were derived via @capsizecss/core's
-   `createFontStack` against the bundled latin woff2 — the swap is metrically
-   neutral (no CLS). */
+/* The "Plus Jakarta Sans" files are declared in `fonts.css`
+   (`@mkbabb/glass-ui/styles/fonts`). These stand in until they arrive, each a face the
+   reader's machine has, scaled so a line of Latin text is as long as the brand face sets
+   it. Each has a name of its own, and `--font-stack-text` lists them in this order, so a
+   machine takes the first it has: faces that share a name and a weight replace one another.
+
+   SF and Arial are solved by scripts/fonts/calibrate-fallback.mjs, within 1% of the brand
+   face on a line of text at 16px and a heading at 48px (SF narrows as it grows). Segoe UI's and Roboto's numbers are
+   Capsize's, from the average width of Latin text, and are not measured. */
 @font-face {
-    font-family: "Plus Jakarta Sans Fallback";
-    src:
-        local("System Font"), local(".SFNS-Regular"), local(".SFNSText-Regular"),
-        local("-apple-system");
-    ascent-override: 92.3784%;
-    descent-override: 19.7572%;
-    size-adjust: 112.3639%;
+    font-family: "Plus Jakarta Sans Fallback SF";
+    font-weight: 200 500;
+    src: local("System Font"), local("-apple-system"), local("SFPro-Regular");
+    size-adjust: 101.5959%;
+    ascent-override: 102.1695%;
+    descent-override: 21.8513%;
+    line-gap-override: 0%;
 }
 @font-face {
-    font-family: "Plus Jakarta Sans Fallback";
+    font-family: "Plus Jakarta Sans Fallback SF";
+    font-weight: 600 800;
+    src: local("System Font"), local("-apple-system"), local("SFPro-Bold");
+    size-adjust: 104.8330%;
+    ascent-override: 99.0146%;
+    descent-override: 21.1765%;
+    line-gap-override: 0%;
+}
+@font-face {
+    font-family: "Plus Jakarta Sans Fallback Segoe";
     src: local("Segoe UI"), local("SegoeUI");
+    size-adjust: 105.5577%;
     ascent-override: 98.3348%;
     descent-override: 21.0311%;
-    size-adjust: 105.5577%;
+    line-gap-override: 0%;
 }
 @font-face {
-    font-family: "Plus Jakarta Sans Fallback";
+    font-family: "Plus Jakarta Sans Fallback Roboto";
     src: local("Roboto Regular"), local("Roboto-Regular");
+    size-adjust: 105.2101%;
     ascent-override: 98.6597%;
     descent-override: 21.1006%;
-    size-adjust: 105.2101%;
+    line-gap-override: 0%;
 }
 @font-face {
-    font-family: "Plus Jakarta Sans Fallback";
+    font-family: "Plus Jakarta Sans Fallback Arial";
+    font-weight: 200 500;
     src: local("Arial"), local("ArialMT");
-    ascent-override: 98.8763%;
-    descent-override: 21.147%;
+    size-adjust: 103.6518%;
+    ascent-override: 100.1430%;
+    descent-override: 21.4179%;
     line-gap-override: 0%;
-    size-adjust: 104.9796%;
+}
+@font-face {
+    font-family: "Plus Jakarta Sans Fallback Arial";
+    font-weight: 600 800;
+    src: local("Arial Bold"), local("Arial-BoldMT");
+    size-adjust: 101.1915%;
+    ascent-override: 102.5777%;
+    descent-override: 21.9386%;
+    line-gap-override: 0%;
 }
 
 /* ═══════════════════════════════════════════════
    OFL FACE FILES — Fira Code (canonical mono)
    ═══════════════════════════════════════════════ */
 
-/* The payload-bearing "Fira Code" faces live in `fonts.css`
-   (`@mkbabb/glass-ui/styles/fonts`), split off the critical entry path. The
-   calibrated `local()` fallback face below carries NO payload, stays on the
-   critical path, and covers the `font-display: swap` window. Its metric
-   overrides reference Roboto Mono (the platform monos cluster within ~2%);
-   size-adjust ≈ 1.0 makes the swap geometrically transparent. */
+/* The "Fira Code" files are declared in `fonts.css` too. The stand-in holds its place:
+   the platforms' code faces are within about 2% of one another. */
 @font-face {
     font-family: "Fira Code Fallback";
     src:

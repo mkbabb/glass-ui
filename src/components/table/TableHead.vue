@@ -9,9 +9,10 @@ const props = defineProps<{
 
 <template>
     <th
+        data-slot="table-head"
         :class="
             cn(
-                'table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pe-0',
+                'table-head align-middle font-medium text-muted-foreground-strong has-[[role=checkbox]]:[--table-head-pe:0px]',
                 props.class,
             )
         "

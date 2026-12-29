@@ -60,7 +60,7 @@ const props = withDefaults(
    At root 16 the three rungs are byte-identical to the rem values they replace —
    8/10/14px — so nothing moves on a default page and K17 (a caption out-sizing its
    own specimen) cannot recur silently. */
-@layer components {
+@layer components.glass {
     .status-dot {
         --feedback-mark-size: 0.5em;
         display: inline-grid;
@@ -282,7 +282,7 @@ const props = withDefaults(
     }
 }
 
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         /* The animation stops; the silhouette does NOT — it is already the resting
            form, so this arm collapses to one declaration instead of restoring a

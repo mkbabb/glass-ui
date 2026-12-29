@@ -1,0 +1,16 @@
+/* The Select's own rules, over the shared field (glass/control-surfaces.css). */
+@layer components.glass {
+    /* The value takes one line at the shipped sizes. Past a 30px line, which is text a reader
+       has enlarged, it takes the lines it needs. An engine without unit division keeps the
+       one line. */
+    [data-slot="select-trigger"] > span {
+        display: -webkit-box;
+        overflow: hidden;
+        -webkit-box-orient: vertical;
+        -webkit-line-clamp: 1;
+
+        @supports (-webkit-line-clamp: calc(1 + (1lh - 30px) / 1px)) {
+            -webkit-line-clamp: calc(1 + 9 * clamp(0, (1lh - 30px) / 1px, 1));
+        }
+    }
+}

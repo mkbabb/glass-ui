@@ -28,7 +28,7 @@
 
    Kinds of motion this layer turns into fades, by rules that follow the animation stop, so
    a still glyph or a utility class never cuts where a fade can stand:
-   - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
+   - A site's own `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
      zoom and spin stay at rest, so what is left is the fade (and a blur, which does
      not travel). A state variant (`data-[state=open]:animate-in`, the reka pattern)
@@ -136,7 +136,7 @@
     }
 }
 
-@layer components {
+@layer components.glass {
     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
        The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
        `.no-transition` to `<html>` for the flip's single style recalc so the page's
@@ -197,48 +197,26 @@
     @media (forced-colors: active) {
         .focus-ring:focus-visible,
         .interactive-item:focus-visible,
-        .dock-icon-button:focus-visible,
-        .dock-tab-button:focus-visible,
-        .dock-select-trigger:focus-visible,
-        .dock-dropdown-trigger:focus-visible,
-        /* the library-rendered menu trigger — it carries an ~~INHERENT box-shadow ring
-           (glass/overlay-plate.css), not an opted-in utility, so it needs the same
-           Highlight restore or it is the one focusable that vanishes under WHC~~ —
-           [2026-08-28 · BK π-CURE · R3] INHERENT ring that is now an `outline`
-           (glass/overlay-plate.css:120), re-pointed off `box-shadow` when the π band caught
-           it painting a third ring on dock dropdown triggers. The GROUND changes and the
-           ENTRY stays: an outline survives WHC on its own, so this is no longer a restore —
-           it is the geometry normaliser the rest of the group already is, keeping this
-           trigger's ring identical to the ones beside it rather than at its own 2px/2px.
-           The comment above's own note holds — the entry costs nothing and a user cannot
-           tell which control they tabbed onto. */
+        /* The dock states its own ring, so its controls are written twice here to outrank
+           it whichever sheet loads last. */
+        .dock-icon-button.dock-icon-button:focus-visible,
+        .dock-tab-button.dock-tab-button:focus-visible,
+        .dock-select-trigger.dock-select-trigger:focus-visible,
+        .dock-dropdown-trigger.dock-dropdown-trigger:focus-visible,
         .menu__trigger:focus-visible,
-        .dark-mode-toggle-button:focus-visible,
-        .field-control:focus-visible,
         .input-pill:focus,
         .input-pill:focus-visible {
             outline: 2px solid Highlight;
             outline-offset: var(--focus-ring-offset);
         }
 
-        /* Every other ring takes the same system ink and keeps its own place: several
-           are drawn inside their control, where a ring moved outside would be cut. The
-           Slider, the disclosure, the command palette, the switch family and the Timeline
-           key theirs beside their own forced arms. */
-        .card[role="option"]:focus-visible,
-        .command__input-wrapper[data-register="field"]:has(.command__input:focus-visible),
-        [data-slot="dialog-close"]:focus-visible,
-        .sortable-handle:focus-visible,
-        .segmented-tab:focus-visible,
+        /* These take the same system ink and keep their own place: several are drawn inside
+           their control, where a ring moved outside would be cut. A part with a sheet of its
+           own keys its ring there. */
         .fading-scroll:focus-visible,
         .popover-content:focus-visible,
         .input-bar:focus-within {
             outline-color: Highlight;
-        }
-
-        /* A selected card's mark is its border here, since its inner band is a shadow. */
-        .data-table-card.data-table-row-interactive[data-state="selected"] {
-            border-color: Highlight;
         }
 
         /* Structural edges borne ONLY by box-shadow (the hairline catch-light + the

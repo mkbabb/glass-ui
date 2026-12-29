@@ -16,27 +16,17 @@ import type { Plugin, ResolvedConfig, UserConfig } from "vite";
 
 import {
     copyStyleAssets,
-    inlineFonts,
-    linkFonts,
+    importSharedUtilities,
     normalizeShippedBackdropPairs,
     baseSizeStyleAssets,
     minifyStyleAssets,
     collectStyleClosure,
     type StyleClosure,
 } from "./vite.style-fold";
-import { emitComponentUtilities } from "./vite.utility-emit";
-import { generateComponentStyles } from "./scripts/gen-component-styles.mjs";
 import { flattenSubpathTypes } from "./scripts/flatten-subpath-types.mjs";
 import { verifyExportTypes } from "./scripts/verify-export-types.mjs";
 
 const require_ = createRequire(import.meta.url);
-
-/** The per-chunk SFC sheets the library build writes beside its chunks (U/B7b X3). */
-function chunkSheets(outputRoot: string): string[] {
-    return readdirSync(outputRoot)
-        .filter((name) => name.endsWith(".css"))
-        .map((name) => resolve(outputRoot, name));
-}
 
 function commandPath(packageName: string, binName: string): string {
     const packageEntry = require_.resolve(`${packageName}/package.json`);
@@ -71,6 +61,7 @@ function addWatchInputs(plugin: { addWatchFile: (path: string) => void }, root: 
         "tsconfig.src.json",
         "tsconfig.build.json",
         "scripts/lib/subpath-policy.mjs",
+        "scripts/lib/part-sheets.mjs",
         "scripts/flatten-subpath-types.mjs",
         "scripts/verify-export-types.mjs",
         "vite.config.ts",
@@ -92,6 +83,7 @@ export function publishStyleAssets(): Plugin {
     let outputDirectory: string | null = null;
     let closure: StyleClosure | null = null;
     let watchMode = false;
+    let written = false;
 
     const cleanupGeneration = () => {
         if (generationRoot && existsSync(generationRoot)) rmSync(generationRoot, { recursive: true, force: true });
@@ -136,7 +128,7 @@ export function publishStyleAssets(): Plugin {
             type: "glass-ui:ready",
             generation: identity,
             output: oldDist,
-            tuple: "js/sfc-css/declarations/relays/styles/fonts/utilities/component-styles",
+            tuple: "js/part-sheets/declarations/relays/styles/fonts",
         }));
         return identity;
     };
@@ -165,25 +157,19 @@ export function publishStyleAssets(): Plugin {
             addWatchInputs(this, repositoryRoot, closure);
         },
         async closeBundle() {
-            if (!generationRoot || !closure) {
+            if (!generationRoot || !closure || !written) {
                 cleanupGeneration();
                 return;
             }
+            written = false;
             const outputRoot = generationRoot;
             try {
-                const { srcFonts, distStyles, distComponents } = copyStyleAssets(repositoryRoot, closure, outputRoot);
-                await emitComponentUtilities(repositoryRoot, distStyles, closure);
-                linkFonts(distStyles);
-                inlineFonts(srcFonts, distStyles, distComponents);
-                normalizeShippedBackdropPairs(
-                    distStyles,
-                    distComponents,
-                    ...chunkSheets(outputRoot),
-                );
-                baseSizeStyleAssets(distStyles, distComponents, ...chunkSheets(outputRoot));
-                minifyStyleAssets(distStyles, distComponents);
+                const distStyles = copyStyleAssets(repositoryRoot, closure, outputRoot);
+                importSharedUtilities(distStyles);
+                normalizeShippedBackdropPairs(distStyles);
+                baseSizeStyleAssets(distStyles);
+                minifyStyleAssets(distStyles);
                 stageTypesAndRelays(outputRoot);
-                generateComponentStyles(outputRoot, closure.orderedCssSources);
                 publishGeneration(outputRoot);
             } catch (error) {
                 cleanupGeneration();
@@ -194,6 +180,11 @@ export function publishStyleAssets(): Plugin {
         },
         buildEnd(error) {
             if (error) cleanupGeneration();
+        },
+        // A failure while the files are made still closes the bundle, and its checks would
+        // report the missing files in place of the cause.
+        writeBundle() {
+            written = true;
         },
     };
 }

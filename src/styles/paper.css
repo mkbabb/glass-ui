@@ -204,7 +204,7 @@
    glass/grain-overlay.css, so a decoration/state slot contract is that owner's
    call, not a card-local `:not()`).
    ═══════════════════════════════════════════════════════════════════════ */
-@layer components {
+@layer components.glass {
     .paper-grid {
         /* The knob re-resolves here. The ink and the texture are declared on the token
            root, where `var(--paper-grid-opacity)` resolves once and children inherit the

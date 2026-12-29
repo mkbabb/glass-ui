@@ -1,7 +1,7 @@
 // A host's range colour change tweens on the fast clock. The slider's fill now paints
 // `--slider-range-bg` flat and transitions its own `background-color`; the cells below
-// keep the liquid fill's class on the element, and the slider's unlayered rule is the
-// one that paints. The register's own history follows.
+// keep the liquid fill's class on the element, and the slider's rule, the later of the
+// two in this page, is the one that paints. The register's own history follows.
 //
 // A host's range colour reaches the liquid fill through `--liquid-fill-tint`, and a
 // change to it tweens on the fast clock. The fill's background is a `color-mix()` over
@@ -18,7 +18,7 @@ import { readFileSync } from "node:fs";
 import { chromium, type Browser, type Page } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
 
-const FILL = readFileSync("src/styles/glass/liquid-fill.css", "utf8");
+const FILL = readFileSync("src/components/progress/liquid-fill.css", "utf8");
 const SLIDER = readFileSync("src/components/slider/styles.css", "utf8");
 
 // A linear clock long enough to sample: the tween's shape is not under test, only that

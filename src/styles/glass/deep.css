@@ -33,7 +33,7 @@
  * source-order-after so the token re-point lands beside the rung it rides) and
  * BEFORE the a11y @media brackets (which still win by the :root level re-point).
  */
-@layer components {
+@layer components.glass {
     /* The rung's OWN radius, defaulted before the tier map re-points it per rung.
        Zero-specificity so any rung below wins on source order, and `.glass-card`
        (which paints `--glass-blur-resting`, glass/surfaces.css) lands on the right

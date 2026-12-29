@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles.css";
 import { computed, useAttrs, type ButtonHTMLAttributes } from "vue";
 import { GripVertical } from "@lucide/vue";
 
@@ -21,8 +20,7 @@ const accessibleLabel = computed(
 
 <template>
     <!-- `.glass-drag-grabbable` is the SHARED rest affordance (grab cursor +
-         `touch-action: none`), composed here rather than forked — the register's home
-         move out of `tabs/styles/` is W-TABS's, and this component only consumes it. -->
+         `touch-action: none`), composed here rather than forked (src/styles/utilities/drag.css). -->
     <button
         data-engagement="dragged"
         v-bind="attrs"

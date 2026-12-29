@@ -30,11 +30,6 @@ defineOptions({ name: "SelectTrigger", inheritAttrs: false });
 
 const props = defineProps<SelectTriggerProps>();
 
-/* One line at the shipped sizes; past a 30px line, text a reader has enlarged, the value
- * takes the lines it needs. An engine without unit division keeps the one line. */
-const VALUE_LINES =
-    "[&>span]:line-clamp-1 [&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_30px)/1px,_1))]";
-
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
 const selectRoot = injectSelectRootContext(null);
@@ -79,8 +74,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
-                VALUE_LINES,
+                'tap-squish focus-ring flex not-disabled:cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
                 props.class,
             )
         "

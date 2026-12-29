@@ -39,7 +39,7 @@
    `0.875rem` floor dies with it.
    ════════════════════════════════════════════════════════════════════════ */
 
-@layer components {
+@layer components.glass {
     .avatar {
         --avatar-size: var(--control-h-md);
         position: relative;
@@ -128,7 +128,7 @@
 /* ── THE SHAPE SEAM — the ~~ONLY~~ layered rules (Skeleton's model) ─────────── */
 /* [2026-09-22 · BK register wave 10-1 — no longer the only ones; the seam keeps its own
    last block, border-radius only.] */
-@layer components {
+@layer components.glass {
     .avatar[data-shape="circle"] .avatar__identity {
         border-radius: var(--radius-circle);
     }

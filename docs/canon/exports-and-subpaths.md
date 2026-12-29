@@ -20,14 +20,14 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
 ## The flat semantic subpaths
 
 Each published component or composable family ships through a flat subpath such
-as `@mkbabb/glass-ui/dock`, `/aurora`, or `/sidebar`. The build emits one
+as `@mkbabb/glass-ui/dock`, `/aurora`, or `/keyboard`. The build emits one
 independently tree-shakable `dist/<name>.js` entry per family. Entries resolve
 straight to owner barrels; there is no `src/subpaths/` mirror layer or root
 pass-through layer.
 
-CSS consumers use `@mkbabb/glass-ui/styles` or
-`@mkbabb/glass-ui/styles.css`; fonts use
-`@mkbabb/glass-ui/styles/fonts`. The retired critical/deferred CSS split is not
+CSS uses `@mkbabb/glass-ui/styles`, the foundation, and
+`@mkbabb/glass-ui/styles/<part>` where a part's script does not bring its sheet; fonts
+use `@mkbabb/glass-ui/styles/fonts`. The retired critical/deferred CSS split is not
 part of the public surface.
 
 Each JavaScript export carries `{ types, import }` conditions (plus `default`

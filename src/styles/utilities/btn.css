@@ -101,10 +101,25 @@
    inherited --motion-tempo reader here, so portaled panels and scrims co-scale
    without a story/consumer bridge or a second duration alias. */
 @utility sheet-animate {
-    @apply data-[state=open]:animate-in data-[state=closed]:animate-out
-           data-[state=open]:fade-in data-[state=closed]:fade-out
-           data-[state=open]:duration-[calc(var(--duration-panel)*var(--motion-tempo))]
-           data-[state=closed]:duration-[calc(var(--duration-fast)*var(--motion-tempo))];
+    &[data-state="open"] {
+        animation: sheet-fade-in calc(var(--duration-panel) * var(--motion-tempo)) ease;
+    }
+
+    &[data-state="closed"] {
+        animation: sheet-fade-out calc(var(--duration-fast) * var(--motion-tempo)) ease;
+    }
+}
+
+@keyframes sheet-fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes sheet-fade-out {
+    to {
+        opacity: 0;
+    }
 }
 
 /* ── Table density utilities ───────────────────────────────────────────────
@@ -114,13 +129,13 @@
    scales all row padding + header height simultaneously. Default density=1
    resolves to the identical geometry as the previous Tailwind literals. */
 @utility table-cell {
-    padding-inline: var(--table-cell-px, 1rem);
+    padding-inline: var(--table-cell-px, 1rem) var(--table-cell-pe, var(--table-cell-px, 1rem));
     padding-block: var(--table-cell-py, 1rem);
 }
 
 @utility table-head {
     height: var(--table-head-h, 3rem);
-    padding-inline: var(--table-head-px, 1rem);
+    padding-inline: var(--table-head-px, 1rem) var(--table-head-pe, var(--table-head-px, 1rem));
 }
 
 /* ── Rainbow gradient backgrounds ───────────────────────────────────────

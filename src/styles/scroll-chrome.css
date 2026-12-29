@@ -61,7 +61,7 @@
    on the reader's tick; on a native-timeline engine the same custom rides
    `animation-timeline: scroll(self)`, the native-ramp path). Inside the PRM no-preference
    gate: under reduce the ramp drops and the chrome reads its discrete snapped endpoint. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: no-preference) {
         .scroll-chrome {
             /* SPATIAL leg — scale toward the compact size + a small rise toward the anchor
@@ -121,7 +121,7 @@
         /* OPT-IN: a consumer adds `.scroll-chrome--native` to ride the compositor ramp
            (it must set `animation-range` for its own collapse-px span; the
            `useScrollChrome` machine's JS write is the cross-engine floor + the snap). */
-        @layer components {
+        @layer components.glass {
             .scroll-chrome--native {
                 animation: gl-chrome-collapse auto linear both;
                 animation-timeline: scroll(self block);

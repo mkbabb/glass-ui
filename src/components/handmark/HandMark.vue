@@ -517,7 +517,7 @@ defineExpose({ play });
 </template>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     .hm {
         position: relative;
         display: inline;
@@ -651,7 +651,7 @@ defineExpose({ play });
         opacity: 1;
     }
 }
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .hm-ink {
             animation: none;

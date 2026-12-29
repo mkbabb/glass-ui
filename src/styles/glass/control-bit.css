@@ -65,7 +65,7 @@
    all in this lane) and `--touch-target`. Two SEAMS are marked in place below and
    routed rather than minted here. */
 
-@layer components {
+@layer components.glass {
     .control-bit {
         /* THE ONE OBJECT (ADJ-2) — face Ø for the checkbox and the radio, thumb Ø
            for the switch. A shell that is not a 1:1 bit re-points the two face axes
@@ -165,7 +165,7 @@
 
     /* THE RECESS'S DARK ARM (A10, cure round 2026-08-08) — a PLAIN `.dark` ancestor
        override, this library's one mechanism for a per-mode COLOR that is not a
-       `:root` token (glass/grain-overlay.css, glass/glass-chip.css,
+       `:root` token (glass/grain-overlay.css, chip/glass-chip.css,
        glass/overlay-plate.css and glass/surfaces-pager.css all carry the same shape).
        NEVER `:global()` — a `:global(.dark) .x` inside a scoped block drops silently
        from the emitted sheet, the house's thrice-recurring trap — and no `light-dark()`

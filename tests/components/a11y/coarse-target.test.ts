@@ -189,7 +189,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         // whose travel (the track's length less that height) keeps it inside the track,
         // so it adds no region a pointer could acquire that the track does not already
         // cover, and the operable target is the track (reka binds the slide to the root).
-        const thumb = live.match(/\n\.slider-thumb\s*\{([\s\S]*?)\}/);
+        const thumb = live.match(/\n\.glass-slider \.slider-thumb\s*\{(\s*display: block;[\s\S]*?)\}/);
         expect(thumb).not.toBeNull();
         expect(thumb![1]).toMatch(/width:\s*var\(--slider-track-height, 0\.375rem\);/);
         expect(thumb![1]).toMatch(/height:\s*var\(--slider-track-height, 0\.375rem\);/);

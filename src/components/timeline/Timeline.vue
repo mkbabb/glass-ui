@@ -418,7 +418,7 @@ installPress();
    the ONE width-conditional declaration in `tokens/sizing.css`, so the whole
    plate transposes for free — the track 12→8, the mark 20→12, and the clearance
    between them (their half-difference) 4→2. */
-@layer components {
+@layer components.glass {
     .tl {
         display: grid;
         grid-template-columns: 100%;
@@ -685,7 +685,7 @@ installPress();
 }
 
 /* Hover exists only where a pointer does. */
-@layer components {
+@layer components.glass {
     @media (hover: hover) {
         .tl__mark:hover .tl__disc {
             scale: var(--scale-hover);
@@ -740,7 +740,7 @@ installPress();
    The flow band's PRM arm is the REGISTER's (`track-flow.css`) — it parks the band
    mid-sweep at the amplitude floor, which is the same behaviour this file used to
    restate. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .tl__check path {
             animation: none;

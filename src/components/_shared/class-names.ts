@@ -34,9 +34,8 @@ export type ClassValue =
  * [2026-09-22 · O-32 §4.2 / O-23 L-2: the families that fall through at
  * 10.0.0, named so an override can be priced — the theme font registers
  * `font-text` / `font-display` / `font-serif-math` (the family bucket is
- * `font-sans|serif|mono` only), `tracking-*`, and the semantic
- * `border-*` / `ring-*` colours (`border-border`, `ring-ring`; those buckets
- * match palette-number names only). Every `text-*` and `shadow-*` name
+ * `font-sans|serif|mono` only), `tracking-*`, and the semantic `ring-*` colours
+ * (`ring-ring`; that bucket matches palette-number names only). Every `text-*` and `shadow-*` name
  * `.published-roster` carries IS bucketed, by its true property — a unit in
  * `tests/components/_shared/classNames.test.ts` reads the roster to hold it.]
  */
@@ -212,9 +211,10 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
     ["bg-color", /^bg-/],
     // Width before colour: `border-b-2` is a side's width, not a hue called `b`.
     ...sided("border-width", (side) => `border${side && `-${side}`}(?:-\\d+|-[[(](?:length:|[\\d.]).*)?$`),
+    // A colour by any name, as `text-` and `bg-` take one: what is left once the styles are out.
     ...sided(
         "border-color",
-        (side) => `border-${side && `${side}-`}(?:(?!spacing)[a-z]+-\\d+|black|white|transparent|current|inherit)`,
+        (side) => `border-${side && `${side}-`}(?:(?!(?:solid|dashed|dotted|double|hidden|none|collapse|separate)$|spacing-)[a-z]|[[(](?!length:|[\\d.]|calc|clamp|min|max))`,
     ),
     ["ring-color", /^ring-(?:[a-z]+-\d+|black|white|transparent)/],
     ["ring-width", /^ring(?:-\d+|-0|)$/],

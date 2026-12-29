@@ -1,270 +1,138 @@
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { readFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import { dirname, resolve } from "node:path";
-import postcss from "postcss";
 import tailwindcss from "@tailwindcss/postcss";
+import postcss, { type AtRule, type Container, type Rule } from "postcss";
 
-import { collectStyleClosure, terminalImportIndex, type StyleClosure } from "./vite.style-fold";
+import type { StyleClosure } from "./vite.style-fold";
+import { lowered } from "./vite.targets";
 
 const require_ = createRequire(import.meta.url);
 
 /**
- * vite.utility-emit — the UTILITY-EMIT sub-plugin of publishStyleAssets
- * (BH.B5a-deps-currency god-module carve). Ships glass-ui's own
- * component-utility RULES in the dist `/styles` bundle, build-independently (P9).
+ * vite.utility-emit — glass's own utilities, compiled in glass's build.
  *
- * The problem: glass-ui's components reference Tailwind-v4 `@theme`-derived
- * utility classes (`rounded-panel`, `text-muted-foreground`, `h-full`,
- * `shrink-0`, the CVA variant classes, …) ONLY inside their compiled
- * `dist/*.js` render functions. Tailwind v4 emits a utility RULE only when a
- * build SCANS a file using it. A consumer's content-scan does not reach
- * glass-ui's `node_modules` `.vue`/`dist/*.js`, so `rounded-panel` &c. resolve
- * to NOTHING in the consumer — `.configurator` computes `border-radius: 0` and
- * every glass-ui-component utility silently no-ops. The `@source
- * "../node_modules/@mkbabb/glass-ui"` workaround (AN.W2 Option B) is fragile and
- * fails silently.
+ * A part's class strings name Tailwind utilities (`rounded-panel`, `px-4`), and Tailwind
+ * writes a rule only for a class it scans. A site's scan does not reach a package in
+ * `node_modules`, so glass compiles the classes its parts use against its own theme and
+ * ships the rules: each part's in the part's sheet, the shared modules' in the
+ * foundation (vite.part-sheets.ts decides which). No site scans glass's files.
  *
- * The root fix: generate ONLY glass-ui's own component vocabulary in glass-ui's
- * OWN build (native theme context — deterministic, NOT a consumer re-derivation
- * — which is what AN.W2 rejected on payload + brittleness grounds) and ship the
- * emitted rules as static CSS in the dist `/styles` cascade. A consumer then gets
- * them without an `@source` glob of its own.
+ * The compile takes `source(none)`, one `@source inline` line a class, and every
+ * `@utility` the source declares. Of its output it keeps the utility rules and the
+ * `--tw-*` machinery; the reset and the theme block are glass's or the site's already.
+ * A site still builds with Tailwind: the token layer ships as `@theme` blocks.
  *
- * THE SUPPORTED CONSUMER CONTRACT is a TAILWIND-BUILD consumer — one whose own
- * Tailwind v4 build imports `@mkbabb/glass-ui/styles` (glass-ui is Tailwind-first
- * by law). That is the contract this emit serves and the only one it can serve:
- * glass-ui's token layer ships as raw `@theme static{}` blocks
- * (`dist/styles/theme/{radius,bridges,literals}.css`), which are Tailwind at-rules
- * a plain-CSS engine drops wholesale, so the `--radius-*` ladder, the type scale,
- * and the font stacks only become `:root` custom properties inside a Tailwind
- * build. What this emit removes is the SCAN dependency (the utility RULES),
- * not the Tailwind dependency. No plain-CSS compile path is claimed.
+ * WHERE THE RULES SIT. `@layer utilities.glass`: over every `@layer components` rule, as
+ * a utility stands, and under every utility a site compiles for itself, whichever sheet
+ * loads first. So a class a site passes to a part wins over the part's own.
  *
- * The recipe — compile via `@tailwindcss/postcss` with:
+ * One kind sits higher: a rule for a disabled or an invalid control, in `@layer utilities`.
+ * There a site's `border-border` would hide the red edge of an invalid Select. Its selector
+ * weighs two classes and one element (`guarded`): over a class the site writes plain or for one
+ * other state (`focus-visible:border-border`), in either load order. A class the site writes
+ * for the same state (`aria-invalid:border-border`) replaces glass's: `cn` drops the first of
+ * the two, so a part that wears a guarded class joins its strings and the site's with `cn`.
  *
- *     @import "tailwindcss" source(none);   // disable file scanning
- *     @import "<theme.css>";                // glass-ui's own @theme context
- *     @source inline("<class>"); …          // one safelist line per token
+ * It also means a site that compiles a class glass wears lifts that one class over the
+ * rest of glass's on the element: `text-left` over `data-[align=right]:text-right`. No
+ * class string of glass's may hold two utilities that set one property at once, and
+ * `contention` fails the build on one that does. Write the two so they never apply
+ * together (`not-disabled:cursor-pointer disabled:cursor-not-allowed`), let the first read
+ * what the second sets (`--tw-font-weight`), or put the rule in the part's stylesheet.
  *
- * `source(none)` disables file-scanning; the per-token `@source inline` lines
- * are the safelist (a single brace-group `{a,b,…}` is poisoned by arbitrary-
- * value brackets — per-token lines are robust). Tailwind emits exactly the
- * listed utilities against glass-ui's `@theme`, so `rounded-panel` resolves to
- * `border-radius: var(--radius-panel)`. Non-utility tokens in the scan
- * (`glass-floating`, `configurator-layer`, …) generate nothing — harmless.
- *
- * The compile output also carries a preflight reset (`@layer base`) + the
- * `:root,:host` `@theme` var block — glass-ui already ships its OWN tokens
- * (tokens.css + theme.css), so we keep ONLY: the `@layer utilities` rules
- * (flattened), the `@property --tw-*` declarations, and the `@supports` block
- * that initializes `--tw-*` vars (the var machinery border/duration/etc.
- * utilities reference). The base reset is dropped.
- *
- * R3 — the dropped `:root,:host` block is also where Tailwind defines its OWN
- * built-in theme defaults (`--spacing`, the `--text-*` ladder, `--ease-in-out`,
- * the `--animate-*` keyframe refs, the `--color-amber-*`/`--color-red-*` palette
- * stops, …). The kept utilities REFERENCE those via `var(--X)` (every `p-*`/
- * `gap-*`/`inset-*` is `calc(var(--spacing) * N)`), so dropping the whole block
- * leaves them undefined and the utilities silently no-op in the consumer.
- * The fix emits NO `:root{}` block at all (that would re-emit — and risk
- * clobbering — glass-ui's own tokens): every reference to a Tailwind-owned prop
- * that glass-ui does not itself define is rewritten IN PLACE to carry Tailwind's
- * default as its `var()` fallback. A consumer that defines the prop still wins;
- * one that does not paints the default. `rewriteFallbackValue` recurses, so a
- * nested body (`var(--tw-leading, var(--text-base--line-height))`) is covered
- * too — the un-recursed form shipped weightless `transition-*` utilities.
- *
- * Deterministic + byte-stable: the token set is sorted; no timestamps.
+ * The output is a function of the class set: sorted input, no dates.
  */
-export async function emitComponentUtilities(
-    root: string,
-    distStyles: string,
-    closure: StyleClosure = collectStyleClosure(root),
-): Promise<void> {
-    const dist = resolve(distStyles, "..");
-    const themePath = resolve(root, "src/styles/theme.css");
-    if (!existsSync(dist) || !existsSync(themePath)) return;
+export interface Utilities {
+    /** Class → its rules, each in the at-rules it stands in, the classes in Tailwind's order. */
+    rules: Map<string, { css: string; rules: Rule[] }>;
+    /** The `--tw-*` registrations and initial values, and the keyframes the rules name. */
+    machinery: string;
+}
 
-    // 1. Extract the distinct class-token set from every dist/*.js render
-    //    function + the per-chunk SFC sheets beside them (U/B7b X3). Class strings
-    //    are quoted literals; split on whitespace and keep class-shaped tokens.
-    const scanPaths = readdirSync(dist)
-        .filter((f) => f.endsWith(".js") || f.endsWith(".css"))
-        .map((f) => resolve(dist, f));
+/** A word Tailwind may have a rule for: it settles which do. Not a `[glass-ui:dock]` log tag, which it would take for a property. */
+const WORD = /^(?!\[(?:glass-ui|typewriter):)[!*@[a-z-][^{};<\\]*$/i;
 
-    const classish = /^-?[a-z][a-z0-9]*(?:[-/:][\w./:\-\[\]%(),#=&*~+]*)*$/i;
-    // Arbitrary-PROPERTY setter tokens (`[--overlay-pad-inline:--spacing(6)]`) are
-    // legal Tailwind v4 classes, and they are the DEFINITIONS the emitted reader
-    // utilities consume (`px-(--overlay-pad-inline)` is emitted fallback-less by
-    // construction — the property is glass-ui's own, so the R3 rewrite correctly
-    // leaves it alone). `classish` rejects them on sight (they open on `[`), which
-    // shipped the readers with nothing anywhere in the cascade setting the value.
-    const propertySetter = /^\[--[\w-]+:[^\s]+\]$/;
-    const strRe = /["'`]([^"'`\n]*?)["'`]/g;
-    const tokens = new Set<string>();
-    for (const path of scanPaths) {
-        const src = readFileSync(path, "utf-8");
-        let m: RegExpExecArray | null;
-        while ((m = strRe.exec(src))) {
-            for (const part of m[1].split(/\s+/)) {
-                const t = part.trim();
-                if (!t || t.length > 120) continue;
-                if (!classish.test(t) && !propertySetter.test(t)) continue;
-                if (!/[a-z]/i.test(t)) continue;
-                tokens.add(t);
-            }
-        }
+/** The words of each string in a compiled module that may be classes, a list for each string. */
+export function classTokens(code: string): string[][] {
+    const lists: string[][] = [];
+    for (const [, text] of code.matchAll(/["'`]([^"'`\n]*?)["'`]/g)) {
+        const list = text.split(/\s+/).filter((word) => word.length <= 120 && /[a-z]/i.test(word) && WORD.test(word));
+        if (list.length) lists.push(list);
     }
-    const safelist = [...tokens].sort();
-    if (safelist.length === 0) return;
+    return lists;
+}
 
-    // 2. Compile via the proven recipe.
-    // glass-ui's own `@utility` declarations join the compile context. Without them a
-    // shipped class that names one (`shadow-cartoon` on the Configurator preset chips,
-    // `glass-plate`, `transition-control`, …) compiled to nothing here and reached a
-    // consumer only through the `@source "../*.js"` scan this emit exists to replace
-    // (U/B7b X3). Only the `@utility` at-rules are taken, in closure order, so nothing
-    // else in those sheets enters the emitted bytes.
-    const ownUtilities = closure.orderedCssSources
-        .flatMap((path) => {
-            const rules: string[] = [];
-            postcss.parse(readFileSync(path, "utf-8")).walkAtRules("utility", (rule) => {
-                rules.push(rule.toString());
-            });
-            return rules;
-        })
-        .join("\n");
-    // `sheet-animate` applies tw-animate-css utilities, so the peer is in context by
-    // `@reference`. Its own vocabulary stays the consumer's: the consumer imports
-    // tw-animate-css itself (the `src/styles/index.css` header), so a token that names
-    // a tw-animate utility is not safelisted here.
-    const twAnimate = twAnimateSheet(root);
-    const peerUtilities = [...readFileSync(twAnimate, "utf-8").matchAll(/@utility\s+([^\s{]+)/g)].map((m) => m[1]);
-    const peerOwned = (token: string): boolean => {
-        const base = utilityBase(token);
-        return peerUtilities.some((name) =>
-            name.endsWith("-*") ? base.startsWith(name.slice(0, -1)) : base === name,
-        );
-    };
-    const inlineLines = safelist
-        .filter((t) => !peerOwned(t))
-        .map((t) => `@source inline("${t}");`)
-        .join("\n");
-    const input = `@import "tailwindcss" source(none);\n@import "${themePath}";\n@reference "${twAnimate}";\n${ownUtilities}\n${inlineLines}\n`;
-    const compiled = await postcss([tailwindcss()]).process(input, {
-        from: themePath,
-        to: undefined,
-    });
-    const parsed = postcss.parse(compiled.css);
+export interface ThemeDefaults {
+    /** The theme's font names again, not `inline`: `font-sans` reads `var(--font-sans)`. */
+    fonts: string;
+    /** Gives each `var()` of a theme value its default as fallback. */
+    fill(css: Container): void;
+    /** The site's theme values `css` reads, for `themeReads` to have Tailwind declare. */
+    names(css: string): string[];
+    /** The keyframes Tailwind's `--animate-*` defaults name, for those `css` reads. */
+    keyframes(css: Container): AtRule[];
+}
 
-    // 3. Keep ONLY the utility rules + the `--tw-*` var machinery. Drop the
-    //    preflight `@layer base`, the `:root,:host` `@theme` var block, and the
-    //    empty `@layer` declarations.
-    const kept = postcss.root();
-    parsed.walkAtRules("layer", (node) => {
-        if (node.params === "utilities") {
-            node.nodes?.forEach((child) => kept.append(child.clone()));
-        }
-    });
-    parsed.walkAtRules("property", (node) => {
-        if (node.params.startsWith("--tw-")) kept.append(node.clone());
-    });
-    parsed.walkAtRules("supports", (node) => {
-        // Keep the `@supports` block ONLY when every declaration it carries is
-        // a `--tw-*` custom-property set (the border-style/duration/etc.
-        // initializer). This rejects the preflight `::placeholder` reset.
-        let onlyTw = true;
-        let hasDecl = false;
-        node.walkDecls((decl) => {
-            hasDecl = true;
-            if (!decl.prop.startsWith("--tw-")) onlyTw = false;
+/**
+ * The theme's defaults, for CSS that compiles apart from the site's stylesheet.
+ *
+ * Tailwind declares a theme value only in a build that reads it, and a site's build does
+ * not see a part's sheet. So the foundation, which the build does see, names the values the
+ * parts read (`themeReads`), and a site's `@theme { --text-base: … }` reaches them. Each
+ * `var()` holds the default too, for a page whose stylesheet no Tailwind compiled.
+ *
+ * A name glass bridges to a token of its own (`@theme inline`) is not named there. Declared
+ * on `:root` it would fix `--color-primary` to the page's scheme inside a dark region, so a
+ * site sets the token (`--primary`) and not the bridge. The font names are the exception: a
+ * face doesn't follow the scheme, and glass's type classes read them by name already.
+ */
+export function themeDefaults(root: string, closure: StyleClosure): ThemeDefaults {
+    const defaults = new Map<string, string>();
+    const frames = new Map<string, AtRule>();
+    /** Names a site does not set in `@theme`: a bridge to a token, or glass's own clock. */
+    const bridged = new Set<string>(["--default-transition-duration"]);
+    const tailwind = resolve(dirname(require_.resolve("tailwindcss/package.json")), "theme.css");
+    postcss.parse(readFileSync(tailwind, "utf-8")).walkAtRules("theme", (theme) => {
+        theme.walkDecls((decl) => {
+            if (decl.prop.startsWith("--")) defaults.set(decl.prop, decl.value);
         });
-        if (hasDecl && onlyTw) kept.append(node.clone());
+        theme.walkAtRules("keyframes", (rule) => {
+            frames.set(rule.params.trim(), rule);
+        });
     });
-
-    // R3 — make `kept` self-sufficient for the Tailwind-OWNED custom props its
-    // utilities reference, by rewriting each such `var()` to carry Tailwind's
-    // default as its fallback. Three sets:
-    //   themeOwned — every `--X` Tailwind's own built-in `@theme` default block
-    //                defines, read from the installed `tailwindcss/theme.css`.
-    //                NOT from this in-build compile's emitted `:root` block:
-    //                `@tailwindcss/vite` and this in-`closeBundle`
-    //                `@tailwindcss/postcss` pass share ONE Tailwind v4
-    //                design-system instance, so the postcss pass treats the
-    //                theme as already-emitted and suppresses the `:root,:host`
-    //                var block entirely (it would come back empty). The package
-    //                `theme.css` is the authoritative, version-tracking source.
-    //   glassDefined — every `--X` glass-ui's own `src/styles/*.css` declares
-    //                (tokens.css + theme.css + the rest of the cascade). These
-    //                already ship; re-emitting them would duplicate or clobber.
-    //   referenced — every `var(--X)` the kept utility rules read.
-    // The fallback set is referenced ∩ themeOwned − glassDefined — i.e. exactly
-    // Tailwind's built-in defaults (`--spacing` &c.) that glass-ui does not own.
-    const themeOwned = new Map<string, string>();
-    const twThemePath = resolve(
-        dirname(require_.resolve("tailwindcss/package.json")),
-        "theme.css",
-    );
-    const twKeyframes = new Map<string, postcss.AtRule>();
-    if (existsSync(twThemePath)) {
-        const twTheme = postcss.parse(readFileSync(twThemePath, "utf-8"));
-        twTheme.walkAtRules("theme", (atRule) => {
-            atRule.walkDecls((decl) => {
-                if (decl.prop.startsWith("--")) {
-                    themeOwned.set(decl.prop, decl.value);
-                }
-            });
-        });
-        // Tailwind pairs each `--animate-*` token with the `@keyframes` it names,
-        // nested in the same `@theme` block. The token alone is inert.
-        twTheme.walkAtRules("keyframes", (atRule) => {
-            twKeyframes.set(atRule.params.trim(), atRule);
-        });
-    }
-
-    const glassDefined = new Set<string>();
-    const glassKeyframes = new Set<string>();
+    // Glass's own theme values come the same way, but for a `static` block, which Tailwind
+    // always declares. A name glass sets in a plain rule is on the page.
+    const ownFrames = new Set<string>();
+    const declared = new Set<string>();
+    const fonts = new Map<string, string>();
+    /** `@theme static` names. A site that sets one again in a plain `@theme` takes the `static`
+        off it, and Tailwind then declares it only where it is read. */
+    const fixed = new Set<string>();
     for (const path of closure.cssSources) {
-        const parsedSource = postcss.parse(readFileSync(path, "utf-8"));
-        parsedSource.walkDecls((decl) => {
-            if (decl.prop.startsWith("--")) glassDefined.add(decl.prop);
+        const source = postcss.parse(readFileSync(path, "utf-8"));
+        source.walkDecls((decl) => {
+            if (!decl.prop.startsWith("--")) return;
+            const block = decl.parent?.type === "atrule" && (decl.parent as AtRule).name === "theme" ? (decl.parent as AtRule) : null;
+            if (block && !/\bstatic\b/.test(block.params)) defaults.set(decl.prop, decl.value);
+            if (block && /\binline\b/.test(block.params)) {
+                if (decl.prop.startsWith("--font-")) fonts.set(decl.prop, decl.value);
+                else bridged.add(decl.prop);
+            }
+            if (block && /\bstatic\b/.test(block.params)) fixed.add(decl.prop);
+            if (!block || fixed.has(decl.prop)) declared.add(decl.prop);
         });
-        parsedSource.walkAtRules("keyframes", (atRule) => {
-            glassKeyframes.add(atRule.params.trim());
+        source.walkAtRules("keyframes", (rule) => {
+            ownFrames.add(rule.params.trim());
         });
     }
+    for (const prop of declared) defaults.delete(prop);
+    // Every `.transition-*` reads this duration, so it follows glass's own clock.
+    if (defaults.has("--default-transition-duration")) {
+        defaults.set("--default-transition-duration", "var(--duration-fast, 150ms)");
+    }
 
-    // glass sets the spacing step in its theme, for the base size (theme/literals.css), and a
-    // page that takes the emitted sheet without that theme still needs the step.
-    glassDefined.delete("--spacing");
-
-    const referenced = new Set<string>();
-    const keptStr = kept.toString();
-    const varRe = /var\(\s*(--[a-zA-Z0-9_-]+)/g;
-    let v: RegExpExecArray | null;
-    while ((v = varRe.exec(keptStr))) referenced.add(v[1]);
-
-    const baseProps = [...referenced]
-        .filter((p) => themeOwned.has(p) && !glassDefined.has(p))
-        .sort();
-    // PKT-1 (value.js P2 P0 / the T-58 clock CONFOUND) — a handful of Tailwind
-    // built-in defaults have a HOUSE token that is their real governing value;
-    // emit them THROUGH that token (with the Tailwind literal as the fallback)
-    // so the dist never CLOBBERS a consumer's own `@theme` alias with a bare
-    // literal. `--default-transition-duration` is the one felt-duration axis
-    // every `.transition-*` utility reads: routing it through `--duration-fast`
-    // means a consumer (or glass-ui's own tempo band) that retunes the house
-    // clock governs the emitted utilities instead of fighting a hardcoded 150ms.
-    const houseAlias: Record<string, string> = {
-        "--default-transition-duration": "var(--duration-fast, 150ms)",
-    };
-    const fallbackFor = new Map(
-        baseProps.map((property) => [
-            property,
-            houseAlias[property] ?? themeOwned.get(property) ?? "initial",
-        ]),
-    );
-    const rewriteFallbackValue = (value: string): string => {
+    const filled = (value: string): string => {
         let output = "";
         for (let index = 0; index < value.length; index++) {
             if (!value.startsWith("var(", index)) {
@@ -280,95 +148,211 @@ export async function emitComponentUtilities(
             const body = value.slice(index + 4, end);
             const comma = body.indexOf(",");
             const property = body.slice(0, comma === -1 ? undefined : comma).trim();
-            const fallback = fallbackFor.get(property);
-            const authored = comma === -1 ? "" : `,${rewriteFallbackValue(body.slice(comma + 1))}`;
+            const authored = comma === -1 ? "" : `,${filled(body.slice(comma + 1))}`;
+            const fallback = defaults.get(property);
             output += `var(${property}${authored || (fallback ? `, ${fallback}` : "")})`;
             index = end;
         }
         return output;
     };
-    kept.walkDecls((decl) => {
-        decl.value = rewriteFallbackValue(decl.value);
+    return {
+        fonts: `@theme {\n${[...fonts].map(([name, value]) => `${name}: ${value};`).join("\n")}\n}`,
+        fill(css) {
+            css.walkDecls((decl) => {
+                if (decl.value.includes("var(")) decl.value = filled(decl.value);
+            });
+        },
+        names(css) {
+            const read = [...css.matchAll(/var\(\s*(--[\w-]+)/g)].map(([, name]) => name);
+            return [...new Set(read)].filter((name) => (defaults.has(name) || fixed.has(name)) && !bridged.has(name)).sort();
+        },
+        keyframes(css) {
+            const names = new Set<string>();
+            css.walkDecls((decl) => {
+                for (const [, property] of decl.value.matchAll(/var\(\s*(--animate-[\w-]+)/g)) {
+                    names.add((defaults.get(property) ?? "").trim().split(/\s+/)[0]);
+                }
+            });
+            return [...names].sort().flatMap((name) => (frames.has(name) && !ownFrames.has(name) ? [frames.get(name)!.clone()] : []));
+        },
+    };
+}
+
+export async function compileUtilities(root: string, tokens: Set<string>, closure: StyleClosure, theme: ThemeDefaults): Promise<Utilities> {
+    const themePath = resolve(root, "src/styles/theme.css");
+    const safelist = [...tokens].sort();
+
+    // Glass's own `@utility` names join the compile, so a class string may use one
+    // (`shadow-cartoon`, `transition-control`). Nothing else of those sheets is taken.
+    const ownUtilities = closure.orderedCssSources
+        .flatMap((path) => {
+            const rules: string[] = [];
+            postcss.parse(readFileSync(path, "utf-8")).walkAtRules("utility", (rule) => {
+                rules.push(rule.toString());
+            });
+            return rules;
+        })
+        .join("\n");
+    const inlineLines = safelist.map((token) => `@source inline("${token}");`).join("\n");
+    const input = `@import "tailwindcss" source(none);\n@import "${themePath}";\n${theme.fonts}\n${ownUtilities}\n${inlineLines}\n`;
+    const compiled = await postcss([tailwindcss({ optimize: false })]).process(input, { from: themePath, to: undefined });
+    const parsed = postcss.parse(compiled.css);
+
+    const kept = postcss.root();
+    parsed.walkAtRules("layer", (node) => {
+        if (node.params === "utilities") node.nodes?.forEach((child) => kept.append(child.clone()));
+    });
+    parsed.walkAtRules("property", (node) => {
+        if (node.params.startsWith("--tw-")) kept.append(node.clone());
+    });
+    // Of the `@supports` blocks, only the one that sets `--tw-*` initial values.
+    parsed.walkAtRules("supports", (node) => {
+        const declared: string[] = [];
+        node.walkDecls((decl) => {
+            declared.push(decl.prop);
+        });
+        if (declared.length && declared.every((prop) => prop.startsWith("--tw-"))) kept.append(node.clone());
     });
 
-    // R4 — a `--animate-*` fallback carries an animation-NAME
-    // (`.animate-spin{animation:var(--animate-spin,spin 1s linear infinite)}`);
-    // without the `@keyframes` behind that name the animation is inert and the
-    // spinner renders static. Ship the backing keyframes for every referenced
-    // `--animate-*`, skipping any name glass-ui's own cascade already defines.
-    // `baseProps` is sorted, so the emission stays byte-stable.
-    for (const property of baseProps) {
-        if (!property.startsWith("--animate-")) continue;
-        const name = (themeOwned.get(property) ?? "").trim().split(/\s+/)[0];
-        const frames = name ? twKeyframes.get(name) : undefined;
-        if (frames && !glassKeyframes.has(name)) kept.append(frames.clone());
-    }
+    theme.fill(kept);
+    for (const frames of theme.keyframes(kept)) kept.append(frames);
 
-    const header =
-        "/* P9 — glass-ui's own component-utility rules, emitted build-\n" +
-        "   independently from glass-ui's native @theme so a TAILWIND-BUILD\n" +
-        "   consumer paints them with no @source glob of its own. The token\n" +
-        "   layer still ships as @theme, so a Tailwind build is the supported\n" +
-        "   contract. Generated by vite.style-assets.ts emitComponentUtilities;\n" +
-        "   do not hand-edit. */\n";
-    writeFileSync(
-        resolve(distStyles, "components.css"),
-        header + kept.toString() + "\n",
-        "utf-8",
-    );
-
-    // 4. Pull components.css into the dist cascade after utilities.css and before
-    //    the terminal accessibility mode. The src index.css is untouched.
-    const distIndex = resolve(distStyles, "index.css");
-    if (!existsSync(distIndex)) return;
-    const indexSrc = readFileSync(distIndex, "utf-8");
-    // LAYERED import (VALUEJS-R D8-1, 2026-07-03): an UNLAYERED components.css lands the bare
-    // Tailwind utility corpus (.hidden et al.) at the cascade TAIL in every /styles consumer,
-    // beating their own @layer utilities responsive rules (value.js boot-blocked at >=lg).
-    // layer(components) is cascade-inert for glass-ui itself (our @layer order is declared
-    // upstream in this same index) and restores consumer-cascade sanity.
-    const compImport = '@import "./components.css" layer(components);';
-    const legacyImport = '@import "./components.css";';
-    if (indexSrc.includes(compImport)) return;
-    if (indexSrc.includes(legacyImport)) {
-        writeFileSync(distIndex, indexSrc.replace(legacyImport, compImport), "utf-8");
-        return;
-    }
-    const sourceAt = terminalImportIndex(indexSrc);
-    const comment =
-        "/* P9 — component-utility rules (rounded-panel, text-muted-foreground,\n" +
-        "   …) shipped build-independently so a Tailwind-build consumer paints\n" +
-        "   them without an @source glob of its own. */\n";
-    const folded =
-        sourceAt === -1
-            ? `${indexSrc}\n${comment}${compImport}\n`
-            : `${indexSrc.slice(0, sourceAt)}${comment}${compImport}\n\n${indexSrc.slice(sourceAt)}`;
-    writeFileSync(distIndex, folded, "utf-8");
-}
-
-/** The utility a candidate names: the part after its last top-level variant `:`. */
-function utilityBase(token: string): string {
-    let depth = 0;
-    let last = -1;
-    for (let index = 0; index < token.length; index++) {
-        const char = token[index];
-        if (char === "[" || char === "(") depth++;
-        else if (char === "]" || char === ")") depth--;
-        else if (char === ":" && depth === 0) last = index;
-    }
-    return token.slice(last + 1).replace(/^!/, "");
-}
-
-/** tw-animate-css's stylesheet, found the way a CSS `@import "tw-animate-css"` finds it. */
-function twAnimateSheet(root: string): string {
-    for (let directory = root; ; directory = dirname(directory)) {
-        const manifest = resolve(directory, "node_modules/tw-animate-css/package.json");
-        if (existsSync(manifest)) {
-            const pkg = JSON.parse(readFileSync(manifest, "utf-8"));
-            return resolve(dirname(manifest), pkg.exports?.["."]?.style ?? pkg.main);
+    const rules: Utilities["rules"] = new Map();
+    const machinery: string[] = [];
+    for (const node of kept.nodes) {
+        if (node.type === "atrule" && /^(?:property|supports|keyframes)$/.test(node.name) && !holdsClass(node)) {
+            machinery.push(node.toString());
+            continue;
         }
-        if (dirname(directory) === directory) {
-            throw new Error("utility emit: tw-animate-css (an optional peer, a devDependency here) is not installed");
+        const own = node.type === "rule" ? [node] : [];
+        if (node.type === "atrule") node.walkRules((rule) => void own.push(rule));
+        for (const rule of own) {
+            if (rule.parent?.type === "rule") continue;
+            const name = [...rule.selector.matchAll(new RegExp(CLASS_IN_SELECTOR, "g"))]
+                .map(([, found]) => found.replace(/\\(.)/g, "$1"))
+                .find((found) => tokens.has(found));
+            if (!name) throw new Error(`utility emit: a compiled rule names no class: ${rule.toString().slice(0, 80)}`);
+            const entry = rules.get(name) ?? rules.set(name, { css: "", rules: [] }).get(name)!;
+            entry.css += `${within(rule, (isGuarded(name) ? guarded(rule) : rule).toString())}\n`;
+            entry.rules.push(rule);
         }
     }
+    return { rules, machinery: machinery.join("\n") };
+}
+
+/** `md:disabled:p-1` → `md`, `disabled`. */
+const variantsOf = (name: string): string[] => name.split(/:(?![^[(]*[\])])/).slice(0, -1);
+
+/** A class for a control that is disabled or invalid, by any spelling of the state. */
+const isGuarded = (name: string): boolean =>
+    variantsOf(name).some((variant) => !variant.startsWith("not-") && /(?:^|[-[])(?:disabled|invalid)(?![\w-])/.test(variant));
+
+/** `.name:disabled` as `.name:not(html.html):where(:disabled)`: two classes and an element, whatever the state is. */
+const guarded = (rule: Rule): Rule =>
+    rule.clone({ selector: rule.selector.replace(/^(\.(?:\\.|[^\\\s:.[>+~,()])+)(?!::)([:[](?:(?!::)[^])*)/, "$1:not(html.html):where($2)") });
+
+const CLASS_IN_SELECTOR = /\.((?:\\.|[^\\\s:.[>+~,()])+)/;
+
+const holdsClass = (node: AtRule): boolean => {
+    let found = false;
+    node.walkRules((rule) => {
+        if (rule.selector.includes(".")) found = true;
+    });
+    return found;
+};
+
+/** `css` inside the at-rules `rule` stands in. */
+function within(rule: Rule, css: string): string {
+    let out = css;
+    for (let at = rule.parent; at?.type === "atrule"; at = at.parent as typeof at) {
+        const { name, params } = at as AtRule;
+        out = `@${name} ${params} {\n${out}\n}`;
+    }
+    return out;
+}
+
+/** Has the site's Tailwind declare `names`: it looks for the read, and the rule matches nothing. */
+export const themeReads = (names: string[]): string =>
+    `@layer theme {\n:not(*) {\n--glass-theme-reads: ${names.map((name) => `var(${name})`).join(" ")};\n}\n}`;
+
+const SIDES = ["top", "right", "bottom", "left"];
+const LONGHANDS: Record<string, string[]> = {
+    padding: SIDES.map((side) => `padding-${side}`),
+    margin: SIDES.map((side) => `margin-${side}`),
+    inset: SIDES,
+    "border-width": SIDES.map((side) => `border-${side}-width`),
+    border: ["border-style", "border-color", ...SIDES.map((side) => `border-${side}-width`)],
+    gap: ["row-gap", "column-gap"],
+    overflow: ["overflow-x", "overflow-y"],
+    font: ["font-size", "font-weight", "line-height"],
+    background: ["background-color", "background-image"],
+    transition: ["transition-property", "transition-duration", "transition-timing-function"],
+};
+const LOGICAL: Record<string, string[]> = {
+    inline: ["left", "right"], "inline-start": ["left"], "inline-end": ["right"],
+    block: ["top", "bottom"], "block-start": ["top"], "block-end": ["bottom"],
+};
+const longhands = (prop: string): string[] => {
+    const logical = /^(padding|margin|inset|border)-((?:inline|block)(?:-start|-end)?)(-width)?$/.exec(prop);
+    if (!logical) return LONGHANDS[prop] ?? [prop];
+    const [, box, axis, width] = logical;
+    return LOGICAL[axis].map((side) => (box === "inset" ? side : `${box}-${side}${width ?? ""}`));
+};
+
+/** What a rule paints: its selector without the class and the states it waits for. A `*:`
+    class is `:is(.name > *)`, the element's children. */
+const subject = (selector: string): string =>
+    /^:is\(.*[>\s]\s*\*\)/.test(selector) ? "*" : selector.replace(CLASS_IN_SELECTOR, "").replace(/\[[^\]]*\]/g, "").replace(/(?<!:):(?!:)[\w-]+(?:\((?:[^()]|\([^()]*\))*\))?/g, "").trim();
+
+/** `not-x:` against `x:`, or one attribute at two values: never on one element together. */
+function apart(a: string, b: string): boolean {
+    const [one, two] = [variantsOf(a), variantsOf(b)];
+    const value = (variant: string) => /^(?:data|aria)-\[([\w-]+)=(.+)\]$/.exec(variant);
+    return one.some((x) => two.some((y) => {
+        if (x === `not-${y}` || y === `not-${x}` || /^motion-(safe|reduce)$/.test(x) && /^motion-(safe|reduce)$/.test(y) && x !== y) return true;
+        const [left, right] = [value(x), value(y)];
+        return !!left && !!right && left[1] === right[1] && left[2] !== right[2];
+    }));
+}
+
+/**
+ * The class strings that hold two utilities a site could reorder: both set one property of
+ * one element, to different values, and the first does not read what the second sets. The
+ * build stops on them (WHERE THE RULES SIT, above).
+ */
+export function contention({ rules }: Utilities, strings: string[][]): string[] {
+    const order = new Map([...rules.keys()].map((name, index) => [name, index]));
+    const written = (name: string) => rules.get(name)!.rules.map((rule) => {
+        const set = new Map<string, string>();
+        rule.walkDecls((decl) => {
+            for (const prop of longhands(decl.prop)) set.set(prop, decl.value);
+        });
+        return { on: subject(rule.selector), set };
+    });
+    const found = new Set<string>();
+    for (const list of strings) {
+        const worn = [...new Set(list)].filter((name) => rules.has(name)).sort((a, b) => order.get(a)! - order.get(b)!);
+        for (const [index, later] of worn.entries()) {
+            for (const earlier of worn.slice(0, index)) {
+                if (apart(earlier, later)) continue;
+                const clash = written(earlier).some((under) => written(later).some((over) =>
+                    under.on === over.on && [...over.set].some(([prop, value]) => {
+                        const first = under.set.get(prop);
+                        if (first === undefined || first === value || prop.startsWith("--tw-")) return false;
+                        return ![...over.set.keys()].some((name) => name.startsWith("--") && first.includes(`var(${name}`));
+                    })));
+                if (clash) found.add(`"${earlier}" and "${later}" in "${list.join(" ")}"`);
+            }
+        }
+    }
+    return [...found];
+}
+
+/** The utilities one sheet carries, `names` once each, in Tailwind's order. */
+export function utilitySheet({ rules }: Utilities, names: Iterable<string>): string {
+    const wanted = new Set(names);
+    const css = (guard: boolean) => [...rules].filter(([name]) => wanted.has(name) && isGuarded(name) === guard).map(([, rule]) => rule.css).join("");
+    const layer = (name: string, body: string) => body && `@layer ${name} {\n${body}}\n`;
+    const sheet = layer("utilities.glass", css(false)) + layer("utilities", css(true));
+    return sheet && lowered(sheet);
 }

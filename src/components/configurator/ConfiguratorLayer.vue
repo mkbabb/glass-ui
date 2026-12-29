@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import "./styles.css";
 import { computed, nextTick, onMounted, ref, useId, useSlots, watch, type HTMLAttributes } from "vue";
 import { cn } from "../_shared/class-names";
 import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
@@ -312,7 +311,7 @@ installPress();
         opacity: 0;
     }
 }
-@layer components {
+@layer components.glass {
     .configurator-layer-region {
         transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
     }

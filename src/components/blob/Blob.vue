@@ -334,7 +334,7 @@ installPress();
 </template>
 
 <style scoped>
-@layer components {
+@layer components.glass {
     .goo-blob-wrapper {
         /* Layout footprint = width passed by parent (e.g. w-[7rem]) */
         aspect-ratio: 1;

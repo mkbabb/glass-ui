@@ -5,7 +5,7 @@ import {
     isActive,
     isInActiveChain,
     useTreeIndex,
-} from "@glass/composables/sidebar";
+} from "../../../demo/stories/navigation/sidebar";
 
 const tree = [
     {

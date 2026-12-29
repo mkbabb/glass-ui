@@ -8,9 +8,10 @@ import {
     libraryEntries,
     libraryExternal,
     libraryFileName,
+    vueOptions,
 } from "./vite.library";
 import { publishStyleAssets } from "./vite.style-assets";
-import { componentSheets } from "./vite.component-sheets";
+import { partSheets, publishPartSheets } from "./vite.part-sheets";
 import { glassCssTarget, glassLightningcss } from "./vite.targets";
 
 export default defineConfig({
@@ -35,14 +36,15 @@ export default defineConfig({
     publicDir: "demo/public",
     plugins: [
         tailwindcss(),
-        vue(),
+        vue(vueOptions),
+        partSheets(),
         darkModeStamp(),
         // The ONE publish lifecycle: JS/SFC-CSS/declarations/relays/styles are
         // staged outside `dist/`, verified as a complete tuple, then atomically
         // renamed into place. Declarations come from the repo-native `vue-tsc
         // --project tsconfig.build.json` (spawned inside the plugin), NOT from a
         // dts plugin with its own bundled TypeScript pin.
-        componentSheets(),
+        publishPartSheets(),
         publishStyleAssets(),
     ],
     // Cross-repo dev-resolution contract-v2
@@ -66,9 +68,7 @@ export default defineConfig({
     build: {
         cssTarget: glassCssTarget,
         copyPublicDir: false,
-        // U/B7b X3 — each chunk keeps its own SFC sheet, and `componentSheets`
-        // makes the chunk import it, so `/styles` carries no component's scoped
-        // rules (they were one 40 KB `glass-ui.css` folded into the entry).
+        // The parts' sheets are written by `publishPartSheets`; Vite emits none.
         cssCodeSplit: true,
         lib: {
             entry: libraryEntries(__dirname),
@@ -78,6 +78,8 @@ export default defineConfig({
         },
         rolldownOptions: {
             external: libraryExternal,
+            // No `//#region src/…` comments: a chunk's text says nothing of where a file sits.
+            experimental: { attachDebugInfo: "none" },
             output: {
                 // BB.W-PAYLOAD-DEFER (scope 3) — the canonical Vite-8 `manualChunks`
                 // recipe, shipped as the LIVE reference (the verified-by-build

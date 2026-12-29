@@ -28,7 +28,7 @@
    must beat every live transition, inline style and state rule unconditionally, or
    a mid-turn frame lands in the artefact. */
 
-@layer components {
+@layer components.glass {
     /* ── EXPORT: the forced authoring frame ─────────────────────────────────── */
     [data-deck-capture="export"] .deck-stage {
         --deck-export-inline: 1280px;
@@ -43,7 +43,7 @@
         max-block-size: none;
         border-radius: 0;
     }
-    [data-deck-capture="export"] .deck-slide {
+    [data-deck-capture="export"] .deck-slide.deck-slide {
         border-radius: 0;
         box-shadow: none;
     }
@@ -110,7 +110,7 @@
     }
 }
 
-@layer components {
+@layer components.glass {
     @media print {
         /* The slide page is NAMED: this stylesheet reaches every importer of the
            library's styles, and a page with no deck prints on the reader's own paper.

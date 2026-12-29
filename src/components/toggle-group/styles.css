@@ -1,4 +1,4 @@
-@layer components {
+@layer components.glass {
     /* THE GROUP PAINTS NOTHING. No background, no backdrop-filter, no rim, no
        recess, no corner, no padding — both cardinalities, both orientations. What
        used to live here was a byte-for-byte copy of `.glass-capsule-track`
@@ -231,7 +231,7 @@
     }
 
     @media (forced-colors: active) {
-        .toggle-group__item {
+        .toggle-group__item.toggle-group__item {
             border: 1px solid ButtonText;
             background: Canvas;
             box-shadow: none;

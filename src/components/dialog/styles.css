@@ -16,7 +16,7 @@
  * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
  * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
  * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
-@layer components {
+@layer components.glass {
     :where([data-slot="dialog-content"]) {
         border-radius: var(--radius-surface);
         display: grid;
@@ -315,7 +315,7 @@
     }
 }
 
-@layer components {
+@layer components.glass {
     :where([data-slot="dialog-content"][data-rebuff]) {
         translate: calc(-50% + var(--rebuff-x)) -50%;
     }
@@ -344,7 +344,7 @@
     }
 }
 
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         :where([data-slot="dialog-content"][data-rebuff]) {
             outline: 2px solid transparent;
@@ -363,6 +363,13 @@
            floating rung's own legs take their reduced clocks, as they would. */
         :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
             transition: var(--_plate-fade) !important;
+        }
+    }
+
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        [data-slot="dialog-close"]:focus-visible {
+            outline-color: Highlight;
         }
     }
 }

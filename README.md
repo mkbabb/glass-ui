@@ -46,10 +46,8 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 
 ```css
 @import "tailwindcss";
-@import "tw-animate-css";
 @import "@mkbabb/glass-ui/styles";
 @import "@mkbabb/glass-ui/styles/fonts";
-@source "../node_modules/@mkbabb/glass-ui/dist"; /* template-utility content-scan */
 @variant dark (&:where(.dark, .dark *));
 
 /* override tokens locally for your project */
@@ -60,21 +58,38 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 }
 ```
 
+`styles` is the foundation: the tokens, the theme, the type, the glass material and the shared
+utilities. Each part brings its own stylesheet: the script you import a part from imports it,
+with every utility the part's markup wears already compiled, so your Tailwind needs no
+`@source` over this package.
+
+Where a script's own CSS import does not reach (a shadow root, a sheet you build by hand),
+import the part's sheet by name after the foundation, and the sheet of each part drawn inside
+it:
+
+```css
+@import "@mkbabb/glass-ui/styles";
+@import "@mkbabb/glass-ui/styles/button";
+@import "@mkbabb/glass-ui/styles/card";
+```
+
+The sheets may come in any order, before your own CSS or after it. Import each without a
+`layer()`: it names its own. `scripts/lib/part-sheets.mjs` lists them.
+
 A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
 `--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
 single value draws only with `knob`. Set either on the Slider or on any ancestor.
 
-The fonts come in two optional entries. `styles/font-files` declares Plus
-Jakarta Sans, Fira Code and IBM Plex Sans with each face pointing at its WOFF2
-file, so your bundler copies the files and the browser downloads a face only
-when your text uses it. Import it in place of `styles/fonts` when your CSS goes
-through a bundler:
+The fonts come in two optional entries. `styles/fonts` declares Plus Jakarta Sans and Fira
+Code; `styles/font-files` declares those and IBM Plex Sans. Each face points at its WOFF2 file,
+so your bundler copies the files and the browser downloads a face only when your text uses it.
+Both draw with `font-display: swap`: the text shows at once in a face the machine has, scaled to
+the brand face's width, and changes when the file lands. Import the sheet from CSS or from a
+script, not with `?url`: a `?url` import copies the sheet and not the files it points at. With
+`@tailwindcss/postcss`, import it from a script: that plugin inlines an `@import` and leaves its
+URLs as they were.
 
-```css
-@import "@mkbabb/glass-ui/styles/font-files";
-```
-
-To land the brand face in the first frame, preload its Latin file. With Vite:
+To have the brand face land sooner, preload its Latin file. With Vite:
 
 ```ts
 import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2?url";
@@ -84,12 +99,9 @@ import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-
 <link rel="preload" as="font" type="font/woff2" crossorigin href="<the jakarta URL>" />
 ```
 
-`styles/fonts` carries the Plus Jakarta Sans and Fira Code faces inlined as
-WOFF2 data URLs (about 131 KB of CSS). It works however the sheet is emitted,
-including a `?url` import, which does not copy the files a sheet points at. IBM
-Plex Sans is not in it. Raw font files are at `@mkbabb/glass-ui/fonts/*`. If you
-link the package with `file:` in development, add the linked package's `dist`
-to Vite's `server.fs.allow` so the dev server may serve the files.
+The files are at `@mkbabb/glass-ui/fonts/*` if you declare the faces yourself. If you link the
+package with `file:` in development, add the linked package's `dist` to Vite's
+`server.fs.allow` so the dev server may serve them.
 
 To set your text in IBM Plex Sans:
 
@@ -171,7 +183,6 @@ import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
 import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
 import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
 import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
-import { useSidebarState } from "@mkbabb/glass-ui/sidebar";
 ```
 
 There is no `/clipboard` subpath. `useClipboard` and `writeClipboard` ship on `/dom` and on
@@ -235,7 +246,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
 
 `src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks, and `--spring-<name>-arrival-duration`, the time to within 1 % of the end, for work that waits on a motion to land), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
 
-**Every other rule the package ships sits in `@layer components`**, and `./styles.css` opens with `@layer theme, base, components, utilities;` (the same order `./styles` declares), so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
+**Every other rule the package ships sits in `@layer components.glass` or `@layer utilities.glass`**, inside your `components` and `utilities`, and `./styles` and each part's sheet open with `@layer theme, base, components.glass, utilities, reduced-motion, print;`. So a rule of yours in `@layer components`, in `@layer utilities` or in no layer beats a library rule at any specificity, whichever sheet loads first. The rules for a disabled or an invalid control are the exception: they sit in `utilities` and outweigh a class you write for no state or for one other. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
 
 **Bridge names are not tokens, and overriding one does nothing.** `src/styles/theme/bridges.css` is a single `@theme inline` block mapping Tailwind theme keys onto those tokens: `--shadow-glass-*`, `--color-*`, `--text-*`, `--spacing-icon-*`, `--blur-glass-*` and nine more families (`--z-*`, `--font-*`, `--leading-*`, `--tracking-*`, `--transition-*`, `--ease-*` among them). Their job is to generate utilities — `shadow-glass-quiet`, `blur-glass-wash`, `size-icon-md` — with the referenced value substituted in place, and `inline` is what stops them minting a second spelling of the same value. A theme key reaches your built CSS as a custom property only when something in that build reads it with `var()`; nothing in this library's own build reads the shadow, blur or icon bridges, so none of them emits here; the shadow family also measures zero in four independently compiled consumer bundles. `var(--shadow-glass-quiet)` therefore resolves to nothing. Override the `tokens/` spelling instead:
 
@@ -344,17 +355,17 @@ All runtime deps are peer — glass-ui declares them in `peerDependencies` and s
 
 | Package                             | Role                                                              |
 | ----------------------------------- | ----------------------------------------------------------------- |
-| `vue` ^3.5                          | Framework                                                         |
+| `vue` ^3.5.25                       | Framework                                                         |
 | `reka-ui` ^2.10.1                   | Headless UI primitives                                            |
 | `tailwindcss` ^4.0                  | Utility CSS                                                       |
 | `@lucide/vue` ^1.16.0               | Icon set (the renamed v1 package; was `lucide-vue-next` pre-v1.0) |
-| `@mkbabb/keyframes.js` ^6.0.0       | Spring/keyframe runtime                                           |
+| `@mkbabb/keyframes.js` ^6.6.1       | Spring/keyframe runtime                                           |
 | `vue-component-type-helpers` ^3.0.3 | Emitted-declaration helper types                                  |
-| `@vueuse/core` ^14.0                | useDark, createGlobalState, useEventListener (optional peer)      |
+| `@vueuse/core` ^14.0                | useDark, createGlobalState, useEventListener                      |
 | `@mkbabb/value.js` ^4.0.0           | Color and easing capabilities (optional peer)                     |
-| `tw-animate-css` ^1.2.5             | `animate-in`/`animate-out` data-state utilities (optional peer)   |
+| `typescript` >=6.0                  | The declarations read its DOM library (optional peer)             |
 
-`tw-animate-css` is required only for the animated overlay surfaces (Dialog / Sheet / Popover / DropdownMenu emit `animate-in`/`animate-out` data-state utilities); a Button-only consumer never needs it. See [`docs/canon/dependencies.md`](./docs/canon/dependencies.md).
+npm refuses an install beside TypeScript 5, optional peer or not. See [`docs/canon/dependencies.md`](./docs/canon/dependencies.md).
 
 ## Contributing
 

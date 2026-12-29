@@ -13,9 +13,9 @@
    so the container edge carries one line, not two. The plate is the box's own
    background, not a positioned layer, so it stays put while the content scrolls.
 
-   In the main cascade (src/styles/index.css), not the component's chunk, because a
-   plain table that never imports `<Table>` uses it too. */
-@layer components {
+   A plain table that never imports `<Table>` uses it too; its page imports
+   `@mkbabb/glass-ui/styles/table`. */
+@layer components.glass {
     .table-container {
         position: relative;
         inline-size: 100%;
@@ -30,5 +30,18 @@
     :is(.glass-wash, .glass-quiet, .glass-resting, .glass-floating, .glass-overlay) .table-container {
         background: transparent;
         box-shadow: none;
+    }
+
+    /* A head's text starts at its line's start, where the browser centres it, and `data-align` moves it. */
+    [data-slot="table-head"] {
+        text-align: start;
+
+        &[data-align="center"] {
+            text-align: center;
+        }
+
+        &[data-align="right"] {
+            text-align: end;
+        }
     }
 }

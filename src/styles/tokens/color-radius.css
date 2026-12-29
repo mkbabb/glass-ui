@@ -178,6 +178,9 @@
        light-dark.css. */
     --destructive: oklch(0.48 0.19 27.5);
     --destructive-foreground: var(--neutral-0);
+    /* How much of a tone the glass under it takes: a toned Toast's and Alert's wash, a
+       destructive Button's plate. 18% reads as coloured glass with the page behind it. */
+    --feedback-tone-strength: 18%;
     /* The house focus-accent register, off the shadcn
        `--ring` token (clean break, no alias — the de-shadcn break). Every
        `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the

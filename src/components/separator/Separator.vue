@@ -96,7 +96,7 @@ const labelledAttrs = computed(() => {
    does not shout). The `--separator-ink` token it used to paint (0.22, chosen by
    adjective) is DELETED: it was the fifth of five divider implementations wearing
    five different inks, none of them on the ladder. */
-@layer components {
+@layer components.glass {
     .separator,
     .separator-segment {
         background: color-mix(

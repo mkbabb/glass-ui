@@ -5,6 +5,188 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
 — no legacy aliases, no back-compat shims; every break is a one-line
 rename or import re-point per call site.
 
+## 12.0.0
+
+There are no aliases: each removed name is gone, and each renamed one answers only to its new
+name.
+
+### Stylesheets: each part brings its own
+
+- **`@mkbabb/glass-ui/styles` carries the foundation only**: the tokens, the theme, the type,
+  the glass material, the transitions, the shared utilities and the accessibility rules. The
+  script you import a part from imports that part's stylesheet, as it has since 11.0.0, and the
+  stylesheets that `styles` still held (the Button's, the Card's, the dock's, the menus', the
+  tabs', the Sheet's, the Dialog's, the Slider's and six more) now travel the same way. A site
+  that renders its parts from their scripts keeps its one line and adds nothing:
+
+  ```css
+  @import "tailwindcss";
+  @import "@mkbabb/glass-ui/styles";
+  ```
+
+  A site that wears a part's classes on its own markup, with no script of the part's, or that
+  builds a sheet by hand for a shadow root, imports the part's sheet, and the sheet of each part
+  drawn inside it, after the foundation. The sheets may come in any order, before your own CSS
+  or after it. Import each without a `layer()`: it names its own.
+
+  ```diff
+    @import "@mkbabb/glass-ui/styles";
+  + @import "@mkbabb/glass-ui/styles/button";
+  + @import "@mkbabb/glass-ui/styles/card";
+  ```
+
+  The classes to look for on your own markup, and the sheet of each: `table-container`
+  (`styles/table`), `card-scroll-host` (`styles/card`), `dark-mode-toggle-button`
+  (`styles/dark-mode-toggle`), `glass-chip` (`styles/chip`) and `glass-liquid-fill`
+  (`styles/progress`).
+
+- **Your own CSS beats a part's, whichever loads first.** A part's sheet loads with its
+  script, which is often after your stylesheet. So every rule of a part, and every component
+  class in `styles`, sits in `@layer components.glass`, inside your `components`. A rule of
+  yours in `@layer components`, in `utilities` or in no layer wins at any weight, and your
+  overrides stay as they are. A token of a part's that you set on `:root`, outside any layer,
+  holds in either order too.
+
+  Two things can look different. A rule you wrote in `@layer components` that a heavier one of
+  glass's used to outweigh now takes effect; delete it if you don't want it. And the Slider's
+  rules, which were in no layer, are in this one: a class you pass to it now works
+  (`class="w-24"`), and so does an unlayered rule of yours that a heavier one of glass's beat,
+  a blanket one (`.page * { transition: none }`) with the rest. Look at a rule of yours on a
+  slider's focus ring, its thumb's `::after` (on a touch screen that is glass's touch target)
+  or its transitions.
+  `!important` runs the other way, as it has since 10.0.0: an important declaration of
+  glass's now beats one of yours in `components` too, and the Slider's few beat yours in no
+  layer.
+
+- **A part's sheet comes whether or not your CSS names it.** A site that picked glass's
+  stylesheets one by one and left out a part it renders now gets that part's sheet from the
+  script. Look for a token of yours with the name of one the part declares on itself: the
+  Card's `--card-fill` is one, and yours takes another name.
+
+- **`@mkbabb/glass-ui/styles.css` is removed**, with the `dist/component-styles.css` file behind
+  it. Delete the import; the scripts bring what it held.
+
+- **Tailwind no longer scans glass's files.** A part's stylesheet carries the utilities its
+  markup wears, already compiled, and `styles` no longer asks Tailwind to read the package.
+  Delete each `@source` line that points into `node_modules/@mkbabb/glass-ui/dist`. A utility
+  that your own files wear still comes from your own scan of them.
+
+- **A class you pass to a part beats the part's own utility** of the same property, whichever
+  comes later in the page: the part's sit in `@layer utilities.glass`, inside your
+  `utilities`. That holds under a variant too (`sm:font-mono` on a Chip), and no rule of
+  glass's utilities reaches your own markup's.
+
+  A disabled or an invalid control still shows it. `class="border-border"` on a
+  `SelectTrigger` keeps the red edge under `aria-invalid`, `class="focus-visible:border-border"`
+  keeps it with the focus on it, and `class="opacity-90"` on a Chip still dims when it is
+  disabled. To change those, write the same state, which replaces the part's class:
+  `aria-invalid:border-border`, `disabled:opacity-90`. Your class now holds through every
+  other state, where the part's own used to return: a ToastAction with `bg-card` keeps that
+  ground under the pointer. Give it a hover of its own if you want one:
+
+  ```diff
+  - <ToastAction class="bg-card">
+  + <ToastAction class="bg-card hover:bg-secondary">
+  ```
+
+- **Your `@theme` values still reach the parts, but for the names glass bridges to its own
+  tokens.** `--font-sans` and the other faces, `--radius-<name>`, `--font-weight-medium`,
+  `--spacing` and Tailwind's other defaults work as they did. A name that
+  `@mkbabb/glass-ui/styles` maps to a token used to change glass's utilities when you set it in
+  `@theme`, because your Tailwind compiled them. It now changes only your own. Set the token
+  instead, in `:root`:
+
+  | in your `@theme` | set |
+  | --- | --- |
+  | `--color-<name>` (`--color-primary`) | `--<name>` (`--primary`) |
+  | `--text-small`, `--text-caption`, `--text-micro` and the rest of the type scale | `--type-small`, `--type-caption`, `--type-micro` |
+  | `--tracking-<name>`, `--leading-<name>` | `--type-tracking-<name>`, `--type-leading-<name>` |
+  | `--ease-<name>` (`--ease-out`, `--ease-out-expo`) | `--motion-ease-<name>` |
+  | `--shadow-glass-<rung>`, `--blur-glass-<rung>` | `--glass-shadow-<rung>`, `--glass-blur-<rung>-radius` |
+  | `--spacing-icon-<size>`, `--spacing-body` and its five neighbours | `--icon-<size>`, `--space-body` |
+  | `--default-transition-duration` | `--duration-fast` |
+
+  ```diff
+  - @theme { --color-primary: #1d4ed8; }
+  + :root { --primary: #1d4ed8; }
+  ```
+
+- **Nineteen more entries need a CSS loader in plain Node.** Their scripts now import a
+  stylesheet, and Node stops on it with `ERR_UNKNOWN_FILE_EXTENSION`: `/alert`, `/badge`,
+  `/button`, `/card`, `/chip`, `/dark-mode-toggle`, `/dialog`, `/dock`, `/dock-trigger`,
+  `/dot-ring`, `/easing`, `/infinite-scroll`, `/menu`, `/scroll-progress-rim`, `/select`,
+  `/sheet`, `/slider`, `/tabs` and `/toast`. The root and the entries 11.0.0 lists already did
+  this. A bundler needs nothing. In vitest, add `@mkbabb/glass-ui` to `server.deps.inline`. A
+  server render that leaves packages external bundles this one: `ssr.noExternal` in Vite. A
+  bare Node script registers a loader that reads `.css` as an empty module:
+
+  ```js
+  import { registerHooks } from "node:module";
+
+  registerHooks({
+      load: (url, context, next) =>
+          url.endsWith(".css")
+              ? { format: "module", source: "", shortCircuit: true }
+              : next(url, context),
+  });
+  const { buttonVariants } = await import("@mkbabb/glass-ui/button");
+  ```
+
+- **Stylesheets reached by a `dist/` path have moved.** A part has one sheet,
+  `dist/styles/<part>.css`, exported as `@mkbabb/glass-ui/styles/<part>`. Where a script renders the part, delete the
+  old import: the script brings the sheet, and a second copy is only weight. The foundation's
+  own files keep their paths, but for the two under `styles/glass/` in the table. A test or a
+  script that reads one of these files off the disk follows the same table, and one that
+  matches the text allows for the compiled form: an attribute's value has no quotes
+  (`[data-side=bottom]`), and spaces may differ.
+
+  | 11.4 path under `dist/` | 12.0.0 |
+  | --- | --- |
+  | `components/<part>/styles.css` | `styles/<part>.css` |
+  | `components/card/scroll.css` | in `styles/card.css` |
+  | `components/dock/styles/index.css`, `components/dock/styles/controls.css`, and each file under them | `styles/dock.css` |
+  | `components/tabs/styles/segmented.css`, `components/tabs/styles/drag.css` | `styles/tabs.css`; the two `glass-drag-*` classes are in the foundation, `styles/utilities.css` |
+  | `components/deck/styles/index.css`, and each file under it | `styles/deck.css` |
+  | `components/chip/accent-tone.css`, `styles/glass/glass-chip.css` | `styles/chip.css` |
+  | `styles/glass/liquid-fill.css` | `styles/progress.css` |
+  | `components/text-mark/text-mark.css` | `styles/text-mark.css` |
+  | `components/dark-mode-toggle/dark-mode-toggle.css` | `styles/dark-mode-toggle.css` |
+  | `components/_shared/menu/menu.css` | `styles/menu.css` |
+  | `components/_shared/feedback/feedback-tone.css` | `styles/feedback-tone.css` |
+  | `components/_shared/feedback/dot-ring.css` | `styles/dot-ring.css` |
+  | `index.css` | `styles/avatar.css` |
+  | `control.css` | `styles/field.css` |
+  | `disclosure-context.css` | `styles/disclosure.css` |
+  | `handmark.css`, `switch.css`, `label.css` and every other `<part>.css` | `styles/<part>.css` |
+  | `styles/components.css` | the same path; it names its own layer, so drop `layer(components)` from its import |
+
+### Fonts
+
+- **The brand faces load by URL.** `@mkbabb/glass-ui/styles/fonts` points at
+  `@mkbabb/glass-ui/fonts/*` with `font-display: swap`, where it carried every file inline with
+  `font-display: optional`. The sheet is 371 bytes gzipped, from 100 KB. Import it from CSS or
+  from a script; with `@tailwindcss/postcss`, from a script, because that plugin inlines an
+  `@import` and leaves its URLs as they were. A `?url` import, or a build step that copies the sheet's text elsewhere, leaves
+  its URLs pointing at files that were not copied; there is nothing left to defer. A page whose
+  `Content-Security-Policy` listed `data:` for fonts can drop it.
+- **The stand-in faces have new names.** `"Plus Jakarta Sans Fallback"` is
+  `"Plus Jakarta Sans Fallback SF"`, `"… Segoe"`, `"… Roboto"` and `"… Arial"`, one for each
+  platform. A font stack that names the old one reads `var(--font-stack-text)` instead.
+
+### Package
+
+- **`@mkbabb/glass-ui/sidebar` is removed.** Its helpers live in the library's demo
+  (`demo/stories/navigation/sidebar/`). Copy the ones you use: `useSidebarState.ts`,
+  `useTreeIndex.ts` and `types.ts` stand alone together.
+- **The peers change.** `tw-animate-css` is no longer a peer: glass uses none of it, so its
+  import and its dependency can go unless your own markup wears `animate-in` and its kin.
+  `@vueuse/core` is a required peer. The `vue` peer is `^3.5.25`. `typescript` is an optional
+  peer at `>=6.0`, because the declarations read types that TypeScript's DOM library has from
+  6.0. npm refuses the install beside an older TypeScript even though the peer is optional, so
+  raise `typescript` to `^6.0.3` first. TypeScript 6 also reports `baseUrl` as deprecated:
+  delete it from `tsconfig.json` and start the values in `paths` with `./`.
+- **Installing from a git URL no longer builds `dist/`.** Install from the registry.
+
 ## 11.5.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a

@@ -8,16 +8,15 @@ import faceUrl from "../../../src/fonts/fira-code/fira-code-latin.woff2?url";
  *
  * The face is added from script, not declared in a stylesheet. When a stylesheet holding
  * `@layer` rules joins the document between two others (a route's lazy stylesheets
- * finishing out of order), Chromium makes a new object for every `@font-face` rule; the
- * new `optional` face finds its file in memory and is used at once, so code laid out in
- * the fallback while the face loaded would change face in one frame. A face added from
- * script is kept, and with it the fallback it gave.
+ * finishing out of order), Chromium makes a new object for every `@font-face` rule, which
+ * loads again, and code on the page falls back for a frame. A face added from script is
+ * kept.
  */
 const face =
     typeof document !== "undefined" && "fonts" in document
         ? new FontFace("Fira Code", `url(${faceUrl}) format("woff2")`, {
               weight: "300 700",
-              display: "optional",
+              display: "swap",
               unicodeRange:
                   "U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD",
           })

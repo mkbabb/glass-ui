@@ -8,15 +8,19 @@ import type { ConfigBaseline, Density, FontOption, FontSlots, WritableField } fr
 export const STORAGE_KEY = "glass-ui-demo-config";
 export const PRESET_LINK_ID = "glass-ui-demo-preset-link";
 
+/** The library's `--font-stack-text` (src/styles/tokens/scheme-motion.css). */
+const BRAND_STACK =
+    '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback SF", "Plus Jakarta Sans Fallback Segoe", "Plus Jakarta Sans Fallback Roboto", "Plus Jakarta Sans Fallback Arial", system-ui, sans-serif';
+
 // The shipped-canon font picker. Every stack names ONLY a self-hosted face
 // (Plus Jakarta Sans, Fira Code — declared in src/styles/fonts.css +
-// demo/demo.css), its Capsize-calibrated "* Fallback" wrapper, or a generic
+// demo/demo.css), its "* Fallback" stand-ins, or a generic
 // system keyword. No option advertises a face the browser cannot paint.
 export const FONT_OPTIONS: readonly FontOption[] = [
     {
         id: "plus-jakarta-sans",
         label: "Plus Jakarta Sans",
-        stack: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
+        stack: BRAND_STACK,
     },
     {
         id: "fira-code",
@@ -38,9 +42,9 @@ export const FONT_OPTIONS: readonly FontOption[] = [
 export const DEFAULT_CONFIG: ConfigBaseline = {
     preset: "default",
     font: {
-        serif: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
-        sans: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
-        display: '"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif',
+        serif: BRAND_STACK,
+        sans: BRAND_STACK,
+        display: BRAND_STACK,
         mono: '"Fira Code", "Fira Code Fallback", "Fira Mono", monospace',
     },
     scaleBase: 16,

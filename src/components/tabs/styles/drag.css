@@ -1,42 +1,7 @@
-/* SegmentedTabs drag styles.
-   The additive decoration tail of the SegmentedTabs grammar: the
-   `.glass-drag-lift`/`.glass-drag-grabbable` pull affordance.
-   A partial held under the no-god-module 500-line bound; @import-ed by styles/index.css IMMEDIATELY AFTER segmented-tabs.css. ~~Unlayered~~ [2026-09-22 · BK register wave 10-1 — `@layer components`, as segmented.css is] (matches segmented-tabs.css) — the tail is additive decoration with unique selectors. */
-/* ════════════════════════════════════════════════════════════════════════
-   The `.glass-drag-lift` decoration (the pull affordance).
-
-   The `useDragMorph` consumer adds this class to the morph element while
-   `dragging` is true (the SegmentedTabs indicator or DockLayerGroup travelling
-   indicator). It is the visual "this is grabbable + grabbed"
-   affordance — the GRAB cursor + the `will-change: transform` compositor hint
-   that promotes the lozenge to its own layer for the 1:1 follow. No light rides
-   it (the block below). It carries NO transform itself (the
-   offset + squish are the primitive's own `transform`/`--stretch` writes, the
-   §6 compositor channels); this class only paints the affordance + the hint.
-
-   The grab cursor sits on the morph element AT REST too (a draggable indicator
-   reads grabbable before the grab), so `.glass-drag-grabbable` marks the rest
-   affordance and `.glass-drag-lift` adds the grabbing state. PRM does not gate
-   the cursor/hint (they are not motion). */
-@layer components {
-    .glass-drag-grabbable {
-        cursor: grab;
-        touch-action: none;
-    }
-
-    .glass-drag-lift {
-        cursor: grabbing;
-        /* Promote to its own compositor layer for the 1:1 follow (the translate write
-           is compositor-only; the hint keeps the plate off the main-thread paint). */
-        will-change: transform;
-        /* NO catch-light rides this class. No light follows the pointer on any glass
-           surface (glass/material.css), and the still state light there lights a rung,
-           a dock control or a glass Button that holds a state; the SegmentedTabs
-           indicator carries `.glass-capsule` alone, which is none of these, so a grabbed
-           lozenge reads by cursor and geometry, deliberately. This block carries only
-           the grabbing-distinct bits (the grab cursor + the `will-change` hint). */
-    }
-
+/* SegmentedTabs: what a draggable strip does with its stacking. The grab affordance
+   itself (`.glass-drag-grabbable`, `.glass-drag-lift`) is shared with the sortable list
+   and the dock, so it is the foundation's (src/styles/utilities/drag.css). */
+@layer components.glass {
     /* ════════════════════════════════════════════════════════════════════════
        The tabs `:draggable` z-order double-repair (Kill B).
 

@@ -31,7 +31,7 @@ const read = (path: string): string => readFileSync(path, "utf8");
    SFC `<style src>` and so entered the cascade UNLAYERED, outranking the rung
    it sat on. The selectors are unchanged; only the origin moved, which is why
    this gate re-points rather than relaxing. */
-const MENU_CSS = "src/styles/glass/overlay-plate.css";
+const MENU_CSS = "src/components/_shared/menu/rows.css";
 const SLIDER = "src/components/slider/styles.css";
 const FORCED_COLORS = "src/styles/utilities/a11y-overrides.css";
 
@@ -39,7 +39,7 @@ describe("G-FOCUS-VISIBLE — every library-rendered trigger shows keyboard focu
     it("DropdownMenuTrigger carries an inherent focus indicator", () => {
         const css = read(MENU_CSS);
         const rule = css.match(
-            /\.menu__trigger:focus-visible\s*\{([\s\S]*?)\}/,
+            /\.menu__trigger\)?:focus-visible\s*\{([\s\S]*?)\}/,
         );
         expect(rule, `${MENU_CSS} declares .menu__trigger:focus-visible`)
             .not.toBeNull();

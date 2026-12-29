@@ -22,16 +22,19 @@
    Consumers can retune the active fill's strength through `--accent-band-strength`.
    `--accent-edge-strength` sets the edge's, which no Chip draws.
 
-   @import-ed by glass.css in cascade order IMMEDIATELY AFTER ladder.css (the same
-   @layer components; this is the SOLE writer of the `--accent-*` channels, read at
-   use-time on the chip elements, so the placement is cascade-order-invariant). */
-@layer components {
+   The one writer of the `--accent-*` channels, read at use-time on the chip elements, so
+   it holds wherever it loads. */
+@layer components.glass {
+    /* The Chip's own strength (glass-chip.css) outranks this one. */
+    :where(.accent-tone) {
+        --accent-band-strength: 18%;
+    }
+
     .accent-tone {
         /* `--surface` is an OPTIONAL consumer-retarget hook (NOT a library-declared
            token) — a consumer sets it on the scope to point the accent at a
            non-`--card` surface; it defaults to the declared `--card` so the recipe
            resolves by default with zero consumer wiring. */
-        --accent-band-strength: 18%;
         --accent-edge-strength: 55%;
 
         --accent-band: color-mix(

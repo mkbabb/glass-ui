@@ -275,9 +275,9 @@ function resolveCssReference(from, reference, files, extensions = []) {
     return candidates.find((candidate) => files.has(candidate)) ?? false;
 }
 
-// A component sheet a published chunk imports (`import "./components/carousel/styles.css"`)
+// A component sheet a published chunk imports (`import "./styles/carousel.css"`)
 // is a CSS entry exactly as a `./styles` export is: the consumer's bundler loads it with
-// the chunk that renders the component (atlas U/B7 F5, `vite.component-sheets.ts`). So
+// the chunk that renders the component (`vite.part-sheets.ts`). So
 // the CSS closure is seeded from both: the exported sheets, and every sheet a chunk
 // reachable from a code export imports. Without the second seed the packed comparison
 // below calls those sheets unreachable while the shipped JS loads them.

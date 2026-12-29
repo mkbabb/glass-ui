@@ -8,7 +8,7 @@ const props = defineProps<{
 </script>
 
 <template>
-    <td :class="cn('table-cell align-middle [&:has([role=checkbox])]:pe-0', props.class)">
+    <td :class="cn('table-cell align-middle has-[[role=checkbox]]:[--table-cell-pe:0px]', props.class)">
         <slot />
     </td>
 </template>

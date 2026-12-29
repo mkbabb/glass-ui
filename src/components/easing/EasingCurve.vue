@@ -86,8 +86,8 @@ const GRID = [0.25, 0.5, 0.75];
 function wipe(tone: EasingStrokeTone | undefined): string | false {
     if (tone === "ghost") return false;
     return props.drawn
-        ? "transition-[clip-path] ease-out-expo duration-slow motion-reduce:transition-none [clip-path:inset(-60%_-2%_-60%_-2%)]"
-        : "transition-[clip-path] ease-out-expo duration-0 motion-reduce:transition-none [clip-path:inset(-60%_104%_-60%_-2%)]";
+        ? "motion-safe:transition-[clip-path] motion-safe:ease-out-expo motion-safe:duration-slow [clip-path:inset(-60%_-2%_-60%_-2%)]"
+        : "motion-safe:transition-[clip-path] motion-safe:ease-out-expo motion-safe:duration-0 [clip-path:inset(-60%_104%_-60%_-2%)]";
 }
 </script>
 

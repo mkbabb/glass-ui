@@ -134,6 +134,7 @@ export function flattenSubpathTypes(outputRoot) {
         );
     }
 
+    writeFileSync(resolve(outputRoot, "stylesheet.d.ts"), "export {};\n", "utf8");
     closeDeclarationReferences(outputRoot);
     rmSync(resolve(outputRoot, "subpaths"), { recursive: true, force: true });
     const result = { outputRoot, entries: Object.keys(entries) };

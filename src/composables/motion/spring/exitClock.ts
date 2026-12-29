@@ -10,7 +10,7 @@ import type { SpringPresetName } from "./springPresets";
 const FRAME_CAP_MS = 1000 / 30;
 
 /** The longest a fade runs under reduced motion, in ms: the bound the reduced-motion layer
- *  holds tw-animate's fades to (`utilities/a11y-overrides.css`). */
+ *  holds a site's `animate-in` fades to (`utilities/a11y-overrides.css`). */
 const REDUCED_FADE_MS = 150;
 
 /** How far the frame at `now` advances a clock whose last time is `last`: the time between

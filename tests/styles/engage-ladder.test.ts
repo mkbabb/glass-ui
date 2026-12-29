@@ -422,7 +422,7 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
         expect(shared).toContain("background-color");
 
         for (const rule of [
-            ".glass-menu-row {",
+            ".glass-menu-row.glass-menu-row {",
             ".glass-menu-row:hover:not([data-disabled]) {",
         ]) {
             const carried = legs(transitionOf(menu, rule));
@@ -434,7 +434,7 @@ describe("G-ENGAGE-RUNG · acknowledge arm — a rung answers inside its own bud
 
         // Attack on the state it lands IN, release on the rule it rests in — the same
         // law base.css follows, restated where the cascade actually resolves it.
-        expect(transitionOf(menu, ".glass-menu-row {")).toContain(
+        expect(transitionOf(menu, ".glass-menu-row.glass-menu-row {")).toContain(
             "--engage-control-engage-release",
         );
         expect(
@@ -512,7 +512,7 @@ describe("G-ENGAGE-RUNG · PRM arm — every rung has a reduced-motion terminal 
         const menu = decomment(MENU);
         const prm = braceBlock(menu, menu.indexOf("@media (prefers-reduced-motion: reduce)"));
         expect(prm).not.toMatch(/transition:\s*none/);
-        const carried = legs(transitionOf(prm, ".glass-menu-row {"));
+        const carried = legs(transitionOf(prm, ".glass-menu-row.glass-menu-row {"));
         expect(carried).toContain("background-color");
         expect(carried).not.toContain("translate");
     });

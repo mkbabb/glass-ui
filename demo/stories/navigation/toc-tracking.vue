@@ -6,7 +6,7 @@ import TocTrackingStage from "./toc-tracking.stage.vue";
 
 const snippet = `<script setup lang="ts">
 import { ref } from "vue";
-import { useScrollTracker, useTreeIndex } from "@mkbabb/glass-ui/sidebar";
+import { useScrollTracker, useTreeIndex } from "./sidebar";
 
 const doc = ref<HTMLElement | null>(null);
 const { index } = useTreeIndex(sections);

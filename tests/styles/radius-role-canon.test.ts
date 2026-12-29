@@ -185,11 +185,11 @@ describe("3. exact W1 bindings", () => {
 
     it("Skeleton default → LAYERED --radius-media so caller shape utilities win", () => {
         const sk = strip(read("src/components/skeleton/Skeleton.vue"));
-        const layerAt = sk.indexOf("@layer components");
+        const layerAt = sk.indexOf("@layer components.glass");
         expect(layerAt).toBeGreaterThan(0);
         // the LAYERED block owns the default radius
         expect(sk.slice(layerAt)).toMatch(
-            /@layer components\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*var\(--radius-media\)/,
+            /@layer components\.glass\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*var\(--radius-media\)/,
         );
         // the UNLAYERED .skeleton rule must NOT own a radius (no hard owner)
         expect(sk.slice(0, layerAt)).not.toContain("border-radius");

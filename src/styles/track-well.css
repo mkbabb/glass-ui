@@ -29,15 +29,12 @@
    their sizing models legitimately differ, so no shared `--track-height` is
    minted here).
 
-   `@layer components`; the consuming slider/progress/timeline recipes stay
-   ~~UNLAYERED (Vue scoped), so their sizing + state legs win over this base
-   groove at equal specificity~~ [2026-09-22 · BK register wave 10-1 — only the
-   slider stays unlayered; the progress and timeline blocks sit in `@layer
-   components` at 10.0.0 and still win, by the scoped attribute's specificity and
-   by source order, the SFC bundle folding in after this file].
+   In `@layer components.glass`, as the Slider's, the Progress's and the Timeline's recipes
+   are. Their sheets may load before this one or after it, so a recipe that sets what the
+   groove sets (the Slider's `box-shadow: none`) weighs more than one class.
    ════════════════════════════════════════════════════════════════════════ */
 
-@layer components {
+@layer components.glass {
     /* ── THE ONE GROOVE GROUND ────────────────────────────────────────────
        Declared HERE, ON THE COMPOSING ELEMENT — never at `:root`.
 

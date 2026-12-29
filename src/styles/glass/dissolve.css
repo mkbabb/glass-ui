@@ -33,7 +33,7 @@
    position-leads-then-fade-kills"). @import-ed AFTER reveal.css inside the same
    `@layer components` so the exit legs below win at equal specificity. */
 
-@layer components {
+@layer components.glass {
     .glass-vaporize {
         /* ── The one clock, and where the ratio is spent ─────────────────────────────
            ONE duration reaches every channel. The 1 : 1.36 : 1.72 ratio is spent inside
@@ -248,7 +248,7 @@
    re-order.~~ [2026-09-22 · BK register wave 10-1 — inside `@layer components` at 10.0.0
    like the reduced-motion carve below; a consumer layer ordered after `components` can now
    re-order the floor.] */
-@layer components {
+@layer components.glass {
     @media (pointer: coarse) {
         .glass-corner-affordance::after {
             content: "";
@@ -276,7 +276,7 @@
  * (`docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md`): two exact selectors, producer-owned,
  * never inferred from a wildcard. The root keeps the SAME three names it runs otherwise —
  * the material release is what survives, so there is one exit name set, not two. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .glass-vaporize[data-state="closed"] {
             animation-name:

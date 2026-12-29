@@ -10,7 +10,7 @@
  * `animations.css` carries style rules beside its `@keyframes`; they are in
  * `@layer components` at 10.0.0 and the keyframes stay top-level.] */
 
-@layer components {
+@layer components.glass {
     /* ── Fade (symmetric, fast) ── */
     .fade-enter-active,
     .fade-leave-active {
@@ -121,8 +121,7 @@
      *
      * The swipe-drag gesture is PRESERVED — reka drives the `translate-x` (with
      * `transition-none` during the active move); the reveal's own `translate` leg springs
-     * the cancel/settle back. `tw-animate-css` stays a shipped optionalPeer for the other
-     * overlays' animate-in paths, but the Toast no longer depends on it. PRM is honoured
+     * the cancel/settle back. PRM is honoured
      * per act: the entrance by `.glass-reveal`'s carve (glass/reveal.css — scale/translate/
      * blur snap, the fade survives), the dismissal by `.glass-vaporize`'s (dissolve.css —
      * the ink's blur ramp goes, the material release and the fade survive). This block IS

@@ -11,7 +11,7 @@
    rung), gap 8, a retired tan `--border` at 1.28:1 — because it had no stylesheet at
    all and six call sites had each invented one. */
 
-@layer components {
+@layer components.glass {
     /* ── the plate ──────────────────────────────────────────────────────────────
        A grouped list is ONE surface with rules inside it, not a stack of little
        cards: `--ink-edge` is the FLOATING plate's boundary, `--ink-seam` is the
@@ -289,5 +289,12 @@
     /* The ghost is a clone: it must never re-run the original's own live clocks. */
     .sortable-ghost__row * {
         animation-play-state: paused;
+    }
+
+    /* Forced colours: the ring in the system's ink. */
+    @media (forced-colors: active) {
+        .sortable-handle:focus-visible {
+            outline-color: Highlight;
+        }
     }
 }

@@ -10,7 +10,7 @@ import record from "../scripts/data/surface.json";
 describe("the names each entry exports", () => {
     const names = record as Record<string, string[]>;
     const entries = Object.entries(pkg.exports as Record<string, unknown>)
-        .filter(([, value]) => typeof value === "object")
+        .filter(([, value]) => typeof value === "object" && value !== null && "import" in value)
         .map(([subpath]) => `${pkg.name}${subpath.slice(1)}`);
 
     it("has a record for every script entry and no other", () => {

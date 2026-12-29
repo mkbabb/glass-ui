@@ -1,7 +1,7 @@
 /* glass/ladder-undershadow.css
    The ladder tail: the .glass-opaque level-0 escape + the content-aware under-shadow modifier (.glass-over-text / [data-over-content]).
    A partial held under the no-god-module 500-line bound; its own @layer components block @import-ed by glass.css IMMEDIATELY AFTER ladder.css (the tail of the ladder @layer, unique selectors, source-order-after). */
-@layer components {
+@layer components.glass {
     /* ── The opaque escape ───────────────────
        The level-0 endpoint of the SAME glass machinery — a solid `--card` plate
        (the opacity seam → 1) with `blur(0)` (the blur seam → 0), routed through

@@ -1,10 +1,10 @@
 import { nextTick, ref } from "vue";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { TestIntersectionObserver } from "../../setup";
-import { useScrollTracker } from "@glass/composables/sidebar/useScrollTracker";
-import { useTreeIndex } from "@glass/composables/sidebar/useTreeIndex";
+import { useScrollTracker } from "../../../demo/stories/navigation/sidebar/useScrollTracker";
+import { useTreeIndex } from "../../../demo/stories/navigation/sidebar/useTreeIndex";
 import { mountComposable } from "../../utils/mountComposable";
-import type { SidebarSection } from "@glass/composables/sidebar/types";
+import type { SidebarSection } from "../../../demo/stories/navigation/sidebar/types";
 
 // ── Fixture — a 2-root tree, each root with 2 children ───────────────────────
 //   root-a → [child-a1, child-a2]

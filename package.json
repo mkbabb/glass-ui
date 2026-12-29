@@ -34,9 +34,6 @@
             "motion-core": [
                 "dist/motion-core.d.ts"
             ],
-            "sidebar": [
-                "dist/sidebar.d.ts"
-            ],
             "infinite-scroll": [
                 "dist/infinite-scroll.d.ts"
             ],
@@ -254,10 +251,6 @@
         "./motion-core": {
             "types": "./dist/motion-core.d.ts",
             "import": "./dist/motion-core.js"
-        },
-        "./sidebar": {
-            "types": "./dist/sidebar.d.ts",
-            "import": "./dist/sidebar.js"
         },
         "./infinite-scroll": {
             "types": "./dist/infinite-scroll.d.ts",
@@ -503,12 +496,235 @@
             "types": "./dist/typewriter.d.ts",
             "import": "./dist/typewriter.js"
         },
-        "./styles": "./dist/styles/index.css",
-        "./styles/fonts": "./dist/styles/fonts.css",
-        "./styles/font-files": "./dist/styles/font-files.css",
-        "./styles/theme": "./dist/styles/theme.css",
-        "./styles.css": "./dist/component-styles.css",
-        "./fonts/*": "./dist/fonts/*"
+        "./styles": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/index.css"
+        },
+        "./styles/fonts": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/fonts.css"
+        },
+        "./styles/font-files": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/font-files.css"
+        },
+        "./styles/theme": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/theme.css"
+        },
+        "./fonts/*": "./dist/fonts/*",
+        "./styles/accordion": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/accordion.css"
+        },
+        "./styles/alert": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/alert.css"
+        },
+        "./styles/aurora": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/aurora.css"
+        },
+        "./styles/avatar": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/avatar.css"
+        },
+        "./styles/badge": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/badge.css"
+        },
+        "./styles/blob": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/blob.css"
+        },
+        "./styles/button": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/button.css"
+        },
+        "./styles/card": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/card.css"
+        },
+        "./styles/carousel": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/carousel.css"
+        },
+        "./styles/checkbox": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/checkbox.css"
+        },
+        "./styles/chip": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/chip.css"
+        },
+        "./styles/command": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/command.css"
+        },
+        "./styles/configurator": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/configurator.css"
+        },
+        "./styles/constellation": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/constellation.css"
+        },
+        "./styles/dark-mode-toggle": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/dark-mode-toggle.css"
+        },
+        "./styles/data-table": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/data-table.css"
+        },
+        "./styles/deck": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/deck.css"
+        },
+        "./styles/dialog": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/dialog.css"
+        },
+        "./styles/disclosure": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/disclosure.css"
+        },
+        "./styles/dock": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/dock.css"
+        },
+        "./styles/dot-ring": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/dot-ring.css"
+        },
+        "./styles/easing": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/easing.css"
+        },
+        "./styles/expandable-container": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/expandable-container.css"
+        },
+        "./styles/feedback-tone": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/feedback-tone.css"
+        },
+        "./styles/field": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/field.css"
+        },
+        "./styles/fourier-field": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/fourier-field.css"
+        },
+        "./styles/handmark": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/handmark.css"
+        },
+        "./styles/infinite-scroll": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/infinite-scroll.css"
+        },
+        "./styles/label": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/label.css"
+        },
+        "./styles/labeled-field": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/labeled-field.css"
+        },
+        "./styles/menu": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/menu.css"
+        },
+        "./styles/metric": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/metric.css"
+        },
+        "./styles/music-staff": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/music-staff.css"
+        },
+        "./styles/number-field": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/number-field.css"
+        },
+        "./styles/pager-dots": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/pager-dots.css"
+        },
+        "./styles/progress": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/progress.css"
+        },
+        "./styles/radio-group": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/radio-group.css"
+        },
+        "./styles/scroll-progress-rim": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/scroll-progress-rim.css"
+        },
+        "./styles/select": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/select.css"
+        },
+        "./styles/separator": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/separator.css"
+        },
+        "./styles/sheet": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/sheet.css"
+        },
+        "./styles/skeleton": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/skeleton.css"
+        },
+        "./styles/slider": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/slider.css"
+        },
+        "./styles/sortable-list": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/sortable-list.css"
+        },
+        "./styles/status-dot": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/status-dot.css"
+        },
+        "./styles/switch": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/switch.css"
+        },
+        "./styles/table": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/table.css"
+        },
+        "./styles/tabs": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/tabs.css"
+        },
+        "./styles/text-mark": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/text-mark.css"
+        },
+        "./styles/timeline": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/timeline.css"
+        },
+        "./styles/toast": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/toast.css"
+        },
+        "./styles/toggle-group": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/toggle-group.css"
+        },
+        "./styles/typewriter": {
+            "types": "./dist/stylesheet.d.ts",
+            "default": "./dist/styles/typewriter.css"
+        }
     },
     "files": [
         "dist",
@@ -527,7 +743,6 @@
         "iter-test": "vitest run --reporter=verbose",
         "iter-test-watch": "vitest --watch",
         "perf:count": "node scripts/perf/count.mjs",
-        "prepare": "npm run build",
         "prepublishOnly": "npm run typecheck && npm run build && npm test",
         "payload": "node scripts/payload.mjs",
         "release": "bash scripts/release.sh",
@@ -549,18 +764,15 @@
         "@vueuse/core": "^14.0",
         "reka-ui": "^2.10.1",
         "tailwindcss": "^4.0",
-        "tw-animate-css": "^1.2.5",
-        "vue": "^3.5",
+        "typescript": ">=6.0",
+        "vue": "^3.5.25",
         "vue-component-type-helpers": "^3.0.3"
     },
     "peerDependenciesMeta": {
-        "@vueuse/core": {
-            "optional": true
-        },
         "@mkbabb/value.js": {
             "optional": true
         },
-        "tw-animate-css": {
+        "typescript": {
             "optional": true
         }
     },
@@ -582,7 +794,6 @@
         "playwright": "1.61.1",
         "reka-ui": "^2.10.1",
         "tailwindcss": "^4.3.1",
-        "tw-animate-css": "^1.2.5",
         "typescript": "^6.0.3",
         "vite": "^8",
         "vitest": "^4.1.9",

@@ -119,7 +119,7 @@ describe("italic is notation — the caption is upright, the math keeps its slan
         const caption = utilityBody(semantic, "text-caption");
         expect(caption).toMatch(/font-size:\s*var\(--type-caption\)/);
         expect(caption).toMatch(/line-height:\s*var\(--type-leading-caption\)/);
-        expect(caption).toMatch(/font-weight:\s*400/);
+        expect(caption).toMatch(/font-weight:\s*var\(--tw-font-weight,\s*400\)/);
         expect(caption).not.toMatch(/font-style/);
     });
 

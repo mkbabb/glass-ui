@@ -10,7 +10,7 @@
 /* ═══════════════════════════════════════════════
    BODY CASCADE — the brand text register inherits globally
    ═══════════════════════════════════════════════ */
-@layer components {
+@layer components.glass {
     body {
         font-family: var(--font-text);
         color: var(--foreground);
@@ -262,14 +262,14 @@
     font-family: var(--font-text);
     font-size: var(--type-small);
     line-height: var(--type-leading-small);
-    font-weight: 400;
+    font-weight: var(--tw-font-weight, 400);
 }
 
 @utility text-caption {
     font-family: var(--font-text);
     font-size: var(--type-caption);
     line-height: var(--type-leading-caption);
-    font-weight: 400;
+    font-weight: var(--tw-font-weight, 400);
 }
 
 /* ═══════════════════════════════════════════════
@@ -277,5 +277,5 @@
    ═══════════════════════════════════════════════ */
 @utility text-micro {
     font-size: var(--type-micro);
-    line-height: 1.25;
+    line-height: var(--tw-leading, 1.25);
 }

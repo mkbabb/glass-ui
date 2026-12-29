@@ -1,11 +1,9 @@
-// U/B7b X3 — glass-ui's OWN `@utility` classes ride `dist/styles/components.css`.
+// Glass's own `@utility` classes ride the published sheets.
 //
-// The utility emit (`vite.utility-emit.ts`) compiles every class token the shipped
-// chunks carry against glass-ui's `@theme`. Its compile context held the theme and
-// nothing else, so a class that names a glass `@utility` (`shadow-cartoon` on the
-// Configurator preset chips, `glass-plate`, `transition-control`, …) compiled to
-// nothing. Those rules reached a consumer only through the `@source "../*.js"` scan
-// in `dist/styles/index.css`, which is the one dependency the emit exists to remove.
+// The utility emit (`vite.utility-emit.ts`) compiles every class a published chunk names
+// against glass's theme and its `@utility` names, and writes each to the sheet of the part
+// that names it, or to `dist/styles/components.css` for a shared module. A site scans none
+// of glass's files, so a class with no rule here has no rule on the page.
 //
 // Build ACCEPTANCE: it reads `dist/`, as `emitted-utility-vars.test.ts` does.
 
@@ -15,15 +13,18 @@ import { join } from "node:path";
 import postcss from "postcss";
 import { describe, expect, it } from "vitest";
 
+import { PART_SHEETS } from "../../scripts/lib/part-sheets.mjs";
 import { collectStyleClosure } from "../../vite.style-fold";
 
 const DIST = join(process.cwd(), "dist");
 const COMPONENTS = join(DIST, "styles/components.css");
+const emittedCss = (): string =>
+    ["components", ...Object.keys(PART_SHEETS)].map((name) => readFileSync(join(DIST, `styles/${name}.css`), "utf8")).join("\n");
 
-/** Every class token a shipped chunk or a chunk's SFC sheet carries in a string literal. */
+/** Every class token a shipped chunk carries in a string literal. */
 function shippedClassTokens(): Set<string> {
     const sources = readdirSync(DIST)
-        .filter((file) => file.endsWith(".js") || file.endsWith(".css"))
+        .filter((file) => file.endsWith(".js"))
         .map((file) => readFileSync(join(DIST, file), "utf8"));
     const tokens = new Set<string>();
     for (const source of sources) {
@@ -45,17 +46,17 @@ function ownUtilities(): string[] {
     return [...names].sort();
 }
 
-describe.skipIf(!existsSync(COMPONENTS))("glass-ui's own utilities in the emitted components.css", () => {
+describe.skipIf(!existsSync(COMPONENTS))("glass-ui's own utilities in the published sheets", () => {
     it("emits `.shadow-cartoon`, which the Configurator preset chips carry", () => {
         expect(shippedClassTokens().has("shadow-cartoon")).toBe(true);
-        const css = readFileSync(COMPONENTS, "utf8");
+        const css = emittedCss();
         expect(/\.shadow-cartoon\s*\{[^}]*box-shadow:\s*var\(--shadow-cartoon\)/.test(css), "no .shadow-cartoon rule").toBe(true);
     });
 
     it("emits every glass @utility a shipped chunk names", () => {
         const tokens = shippedClassTokens();
         const emitted = new Set<string>();
-        postcss.parse(readFileSync(COMPONENTS, "utf8")).walkRules((rule) => {
+        postcss.parse(emittedCss()).walkRules((rule) => {
             for (const match of rule.selector.matchAll(/\.((?:\\.|[\w-])+)/g)) emitted.add(match[1].replace(/\\/g, ""));
         });
         const missing = ownUtilities().filter((name) => tokens.has(name) && !emitted.has(name));

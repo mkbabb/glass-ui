@@ -4,6 +4,7 @@ import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSy
 import { tmpdir } from "node:os";
 import { relative, resolve } from "node:path";
 import { pathToFileURL } from "node:url";
+import { PART_SHEETS } from "../scripts/lib/part-sheets.mjs";
 import { collectStyleClosure } from "../vite.style-fold";
 import * as Aurora from "@glass/components/aurora";
 import * as BlobSurface from "@glass/components/blob";
@@ -36,7 +37,6 @@ import * as MotionCore from "@glass/composables/motion/core";
 import * as PopoverSurface from "@glass/components/popover";
 import * as ProgressSurface from "@glass/components/progress";
 import * as SelectSurface from "@glass/components/select";
-import * as Sidebar from "@glass/composables/sidebar";
 import * as ScrollProgressRimSurface from "@glass/components/scroll-progress-rim";
 import * as SortableListSurface from "@glass/components/sortable-list";
 import * as StatusDotSurface from "@glass/components/status-dot";
@@ -300,12 +300,6 @@ const subpathRuntimeExports = [
     // Search` binding this row read is struck with it. The cut is proven POSITIVELY
     // instead, by the export-key census below and by `regen-exports` reproducing
     // package.json exactly at 68 keys.
-    // The `ProgressiveSidebar` SFC is gone; the `./sidebar` subpath now
-    // surfaces composables only.
-    { subpath: "sidebar", surface: Sidebar, name: "useScrollTracker" },
-    { subpath: "sidebar", surface: Sidebar, name: "useSidebarFollow" },
-    { subpath: "sidebar", surface: Sidebar, name: "useTreeIndex" },
-    { subpath: "sidebar", surface: Sidebar, name: "buildTreeIndex" },
     {
         subpath: "dark-mode-toggle",
         surface: DarkModeToggleSurface,
@@ -671,7 +665,7 @@ describe("Row 8 package falsifiers", () => {
         // caret peer range, its optionality, and lock/manifest agreement (asserted
         // whole in the next case).
         expect(manifest.peerDependenciesMeta["@mkbabb/value.js"]).toEqual({ optional: true });
-        expect(manifest.exports["./styles.css"]).toBe("./dist/component-styles.css");
+        expect(manifest.exports).not.toHaveProperty("./styles.css");
     });
 
     it("keeps package and lock root metadata in exact agreement", () => {
@@ -1017,33 +1011,18 @@ describe("Row 8 built-artifact acceptance", () => {
                 : [name];
         });
 
-    it("ships exactly the style closure, the chunk sheets and the two generated members", () => {
+    it("ships exactly the foundation's sheets, one a part and the shared utilities", () => {
         expect(built, buildHint).toBe(true);
-        const closure = collectStyleClosure(process.cwd());
-        const sourceRoot = resolve(process.cwd(), "src");
-        // src/styles and src/components are copied whole-tree, so the src-relative
-        // path IS the dist-relative path; the lifecycle then writes two members that
-        // have no source file (utility emit, component entry), and the library build
-        // writes one SFC sheet beside each chunk that owns styles, which that chunk
-        // imports (U/B7b X3).
-        const chunkSheets = filesUnder("dist")
-            .filter((file) => !file.includes("/") && file.endsWith(".js"))
-            .flatMap((chunk) =>
-                [...readFileSync(resolve("dist", chunk), "utf8").matchAll(/^import\s+"\.\/([^"/]+\.css)";$/gm)].map(
-                    (match) => match[1],
-                ),
-            );
-        expect(chunkSheets.length).toBeGreaterThan(0);
-        const expected = new Set([
-            ...[...closure.copySources]
+        const styles = resolve(process.cwd(), "src/styles");
+        const expected = [
+            ...[...collectStyleClosure(process.cwd()).copySources]
                 .filter((path) => path.endsWith(".css"))
-                .map((path) => relative(sourceRoot, path)),
-            ...chunkSheets,
+                .map((path) => `styles/${relative(styles, path)}`),
+            ...Object.keys(PART_SHEETS).map((part) => `styles/${part}.css`),
             "styles/components.css",
-            "component-styles.css",
-        ]);
-        const shipped = new Set(filesUnder("dist").filter((file) => file.endsWith(".css")));
-        expect([...shipped].sort()).toEqual([...expected].sort());
+        ];
+        const shipped = filesUnder("dist").filter((file) => file.endsWith(".css"));
+        expect(shipped.sort()).toEqual([...new Set(expected)].sort());
     });
 
     it("rejects packed CSS drift against the built artifact", () => {
@@ -1062,7 +1041,7 @@ describe("Row 8 built-artifact acceptance", () => {
             const packedCss = new Set([...artifactCss].map((file) => ["dist", file].join("/")));
             const withOrphan = new Set([...packedCss, "dist/orphan.css"]);
             const withoutKnown = new Set(packedCss);
-            withoutKnown.delete("dist/component-styles.css");
+            withoutKnown.delete("dist/styles/components.css");
             console.log(JSON.stringify({
                 exactCss: packedCssSetFailures(artifactCss, packedCss),
                 addedCss: packedCssSetFailures(artifactCss, withOrphan),
@@ -1072,7 +1051,7 @@ describe("Row 8 built-artifact acceptance", () => {
         const results = JSON.parse(runVerifierProbe(probe));
         expect(results.exactCss).toEqual([]);
         expect(results.addedCss).toEqual(["packed CSS closure has unreachable member orphan.css"]);
-        expect(results.removedCss).toEqual(["packed CSS closure is missing component-styles.css"]);
+        expect(results.removedCss).toEqual(["packed CSS closure is missing styles/components.css"]);
         // Subprocess probe — verifier module load flakes vitest's 5s default under the full battery.
     }, 30_000);
 

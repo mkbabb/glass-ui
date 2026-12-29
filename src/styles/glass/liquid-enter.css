@@ -17,7 +17,7 @@
 
    @import-ed by glass.css in cascade order, in its own @layer components. */
 
-@layer components {
+@layer components.glass {
     /* The channel substrate — the public start knobs, shared with `.glass-reveal`
        (which keys the same `--lq-enter-*` names so the MOUNT recipe + the reka
        closed→open TRANSITION speak ONE grammar, no fork). */
@@ -184,7 +184,7 @@
    `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
    carve is the belt-and-suspenders floor that also drops the keyframe channels
    outright. */
-@layer components {
+@layer components.glass {
     @media (prefers-reduced-motion: reduce) {
         .liquid-enter,
         .liquid-enter.is-cel {

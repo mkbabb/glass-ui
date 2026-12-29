@@ -3,10 +3,10 @@
  * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
  * <style> block: one file authors every slider pixel.
  *
- * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
- * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
- * which is how the component's sizing and state legs win over the shared groove
- * without an `!important` anywhere. Keep this import outside every `@layer` block.
+ * Every rule sits in `@layer components.glass`, one block from here to the end of the file, so
+ * a site's own rule wins wherever its sheet loads. The track also wears `track-well`
+ * and an invalid thumb meets the forced-colours edge (accessibility.css), both of one
+ * class in the same layer: a rule here that sets what they set names `.glass-slider` too.
  */
 
 /* The slider's ONE public paint input, DECLARED rather than described. It takes a full
@@ -20,6 +20,8 @@
     syntax: "*";
     inherits: true;
 }
+
+@layer components.glass {
 
 .glass-slider {
     position: relative;
@@ -42,7 +44,7 @@
    was the only one rendering the default arrow — the whole published sheet carried 47
    cursor rules and none of them matched a slider selector. The idiom is the house one,
    taken verbatim from the other two draggables (`sheet/styles.css` :101/:257,
-   `tabs/styles/drag.css` :22/:27) rather than invented here, and it rides the state
+   `styles/utilities/drag.css`) rather than invented here, and it rides the state
    hooks the component already writes: an open hand at rest, a closed one while held,
    and the refusal when the control is disabled. `:active` sits beside `[data-held]`
    because the grasp register is written a frame after the pointer lands. */
@@ -248,7 +250,7 @@
    `background` grammar (colour, gradient, comma-layered checkerboard) and inherits, so
    a wrapper can paint a whole slider population; the namespace keeps that inheritance
    inside the slider family. */
-.slider-track {
+.glass-slider .slider-track {
     width: 100%;
     flex-grow: 1;
     height: var(--slider-track-height, 0.375rem);
@@ -313,9 +315,7 @@
      `--slider-axis-x` and `--slider-axis-y` pick the axis.
    THE MARKS. A mark is the thumb's centre at that value, so the marks register
    (`glass/value-marks.css`) is inset by H/2 at both ends, through its own
-   `--value-mark-inset`, set on the slider's own selector: a rule naming
-   `.glass-value-marks` in this sheet would enrol the whole stylesheet into the
-   component-only `./styles.css` entry (`scripts/gen-component-styles.mjs`).
+   `--value-mark-inset`, set on the slider's own selector.
    A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
    a press on the track away from the thumb) travels on the present spring, which comes
    to rest without passing it, so a step to an end never runs past the track (under
@@ -416,7 +416,7 @@
    thumbless by default, so the fill's capped end is what the hand takes, at the minimum
    one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
    below. */
-.slider-thumb {
+.glass-slider .slider-thumb {
     display: block;
     width: var(--slider-track-height, 0.375rem);
     height: var(--slider-track-height, 0.375rem);
@@ -1041,7 +1041,7 @@
    alone. The track becomes the system field, the fill the system highlight, and the
    spectrum handle keeps a CanvasText edge — the binary-triad form. */
 @media (forced-colors: active) {
-    .slider-track {
+    .glass-slider .slider-track {
         background: Canvas;
         border: 1px solid CanvasText;
     }
@@ -1099,4 +1099,5 @@
 
 .glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
     --slider-step-duration: var(--duration-instant);
+}
 }

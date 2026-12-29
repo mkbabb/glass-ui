@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 import { describe, expect, it } from "vitest";
+import { PART_SHEETS } from "../../scripts/lib/part-sheets.mjs";
 
 // BK #28 W-FEEDBACK-MOTION — the close battery.
 //
@@ -303,10 +304,8 @@ describe("dot-ring — the fences it was built inside", () => {
         );
     });
 
-    it("is reached by the shipped stylesheet — a register nothing imports paints nothing", () => {
-        expect(STYLE_ENTRY).toContain(
-            '@import "../components/_shared/feedback/dot-ring.css";',
-        );
+    it("is published as a sheet of its own — a register nothing imports paints nothing", () => {
+        expect(PART_SHEETS["dot-ring"]).toEqual(["_shared/feedback/dot-ring.css"]);
     });
 
     it("sizes itself from its own box — one length token, the icon rung, and no pixels", () => {

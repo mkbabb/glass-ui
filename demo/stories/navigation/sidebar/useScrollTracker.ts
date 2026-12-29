@@ -8,7 +8,7 @@
  */
 import { ref, computed, watch, onMounted, onUnmounted, nextTick, toValue } from "vue";
 import type { MaybeRefOrGetter, Ref } from "vue";
-import { createScrollReader, type ScrollReader } from "../motion/scroll/scrollReader";
+import { createScrollReader, type ScrollReader } from "@glass/composables/motion/scroll/scrollReader";
 import type { TreeNode, TreeIndexEntry, ScrollTrackerOptions } from "./types";
 
 export function useScrollTracker<T extends TreeNode>(

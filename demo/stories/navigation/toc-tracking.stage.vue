@@ -12,7 +12,7 @@ import {
     useLazyLoader,
     useTreeIndex,
     type SidebarSection,
-} from "@glass/composables/sidebar";
+} from "./sidebar";
 
 const CHAPTERS = [
     "Overview",

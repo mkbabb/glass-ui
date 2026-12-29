@@ -25,8 +25,8 @@ export type MenuRowIndicator = "none" | "start";
  * gutter G2 measures. Logical properties (`ps`/`pe`), so an RTL listbox reserves
  * the gutter on the correct side. */
 const MENU_ROW_CLASS: Readonly<Record<MenuRowIndicator, string>> = Object.freeze({
-    none: "interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 text-dropdown data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled",
-    start: "interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 ps-7 pe-2 text-dropdown data-[disabled]:cursor-not-allowed data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled",
+    none: "interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 px-2 text-dropdown data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled",
+    start: "interactive-item glass-menu-row relative flex w-full cursor-default select-none items-center py-1 ps-7 pe-2 text-dropdown data-[disabled]:pointer-events-none data-[disabled]:opacity-disabled",
 });
 
 export function rowClass(indicator: MenuRowIndicator = "none"): string {

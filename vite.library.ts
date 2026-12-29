@@ -1,4 +1,22 @@
+import { basename } from "node:path";
+import { createHash } from "node:crypto";
+import type { Options } from "@vitejs/plugin-vue";
+
 import { libraryEntryMap } from "./scripts/lib/subpath-policy.mjs";
+
+const RELATIVE = /(["'])\.{1,2}\/[^"'\n]*\1/g;
+
+/**
+ * A template's scope id, from its own name and text. The plugin's default hashes the path
+ * under `src/` too, so a template that moved would change the script and the sheet that
+ * name it. Its relative imports, which a move rewrites, are left out.
+ */
+export const vueOptions: Options = {
+    features: {
+        componentIdGenerator: (path, source) =>
+            createHash("sha256").update(`${basename(path)}\n${source.replace(RELATIVE, "")}`).digest("hex").slice(0, 8),
+    },
+};
 
 /**
  * Resolve Vite's inputs from the same fail-closed semantic entry graph that
@@ -25,8 +43,8 @@ export function libraryFileName(_format: string, entryName: string) {
 // here is a declared peer or a subpath of one (scripts/payload.mjs holds it),
 // or `@mkbabb/fourier`, glass's one runtime dependency, kept external so a page that
 // imports the package itself loads one copy of it.
-// The peer set is larger: `tailwindcss` and `tw-animate-css` are CSS-plane peers,
-// `vue-component-type-helpers` is type-only, and the bare `@mkbabb/value.js` root is
+// The peer set is larger: `tailwindcss` is a CSS-plane peer,
+// `vue-component-type-helpers` and `typescript` are type-only, and the bare `@mkbabb/value.js` root is
 // neither imported nor externalized — only its /color, /css and /easing subpaths are.
 export const libraryExternal = [
     "vue",
