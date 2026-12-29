@@ -486,7 +486,7 @@ name.
 - **`<FadingScroll>` makes room for its feather.** On each side that feathers the port has a
   padding of `--fade-scroll-width` and a margin of minus as much. `fadeStart` and `fadeEnd`
   mean what they meant to a reader: content fades at that end once it has scrolled past it,
-  and is whole at rest. `false` now also gives up the room on that side. In a padded card, or
+  and is whole with the port at rest at that end. `false` now also gives up the room on that side. In a padded card, or
   a column whose `gap` is at least the feather, change nothing. Otherwise:
 
   | Where your port | Write |
@@ -500,7 +500,7 @@ name.
   | has its height or cap written by a script from `clientHeight` or `offsetHeight` | `box-sizing: border-box` on the port |
   | takes a margin of your own on the axis it scrolls, or stands in a `space-y-*` or `space-x-*` column, which sets one | `gap` in place of `space-y-*`, or a plain `<div>` around the port. For a margin of 1rem on the port alone, `calc(1rem - var(--fade-scroll-width))`. As it is, the content moves by a feather and what follows by two |
   | has a set size and padding or a border on the other axis: `w-full px-4` on a `y` port, a height with block padding on an `x` port | delete the `w-full`; or `box-sizing: border-box`, and then a size or cap on the axis it scrolls counts the feathers too. As it is, the port is larger by that padding |
-  | switches `fadeStart` or `fadeEnd` as it scrolls | delete the switch and leave both on. A feather already waits over empty room until content has scrolled past that end, and a side that comes or goes takes its room with it, so the rows jump by the feather's width |
+  | switches `fadeStart` or `fadeEnd` as it scrolls | both props on, and `--fade-start: 0px` or `--fade-end: 0px` on the port where you switched one off. A side that comes or goes takes its room with it, so the rows would jump by the feather's width; the property takes the feather alone, and nothing moves. If you switched only to keep the first and last rows whole at the two ends, delete the switch: they are |
   | is measured by script for what is in clear view, with `getBoundingClientRect()`, `clientWidth` or `clientHeight` | the box less the port's padding, on each side. `scrollIntoView()` needs nothing: the port sets `scroll-padding` |
 
   ```diff

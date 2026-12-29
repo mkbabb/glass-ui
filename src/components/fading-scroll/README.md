@@ -78,10 +78,21 @@ whose own edge already says that more is above.
 ### Set each side once
 
 `fadeStart` and `fadeEnd` say which ends have a feather, for as long as the port is on the
-page. Leave both on where the content scrolls past both. A side takes its room with its
-feather, so switching one as the port scrolls moves the rows and what stands beside the port
-by that width in one frame, and there is nothing to gain by it: a feather lies over empty
-padding at rest and fades content only once it has scrolled past that end.
+page. A side takes its room with its feather, so switching one as the port scrolls moves the
+rows and what stands beside the port by that width in one frame.
+
+A feather lies over empty padding only while the port rests at that end. Anywhere else it
+fades what stands at the edge: at the top, the end feather lies over the row there, since more
+is below. That is the cue that the content goes on. Where your script brings the port to rest
+with a whole row at an edge and you want that row whole, keep the prop on and set the width the
+mask reads to 0 on the port itself, for as long as it rests there. The feather goes, its room
+stays, and nothing moves:
+
+```vue
+<FadingScroll axis="y" :style="{ '--fade-end': landed ? '0px' : undefined }">…</FadingScroll>
+```
+
+`--fade-start` does the same at the other end.
 
 ### Margins, sizes and padding of your own
 
@@ -136,8 +147,9 @@ Put the classes and the two attributes on the element; the stylesheet does the r
 <ul class="fading-scroll fading-scroll--x" data-fade-start data-fade-end>…</ul>
 ```
 
-`--fade-scroll-width` is the public knob. `--fade-start` and `--fade-end`, the widths the mask
-reads, are internal.
+`--fade-scroll-width` is the feather's width and its room, set on the port or any ancestor.
+`--fade-start` and `--fade-end` are the widths the mask reads. They don't inherit; the one value
+to give them is `0px`, on the port, as above.
 
 The recipe is in `src/styles/utilities/base-misc.css`, and the token in
 `src/styles/tokens/offsets.css`.

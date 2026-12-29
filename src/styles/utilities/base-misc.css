@@ -49,7 +49,10 @@
 
        Where the port has no room to reach into (it fills a plate, or a neighbour stands
        closer than the feather is wide), take the reach back with a margin of 0 on that
-       side; the feather then lies over the port's own padding, inside its place. A part
+       side; the feather then lies over the port's own padding, inside its place. A port
+       brought to rest with a whole row at an edge takes that side's feather off with
+       `--fade-start: 0px` or `--fade-end: 0px`: the room is the attribute's, so it stays
+       and nothing moves. A part
        whose list pads itself (the Select's, the Command's) wears the class without the two
        attributes and sets the internal widths to its own pad.
 
