@@ -16,9 +16,10 @@ import { Button, Card, Dialog } from "@mkbabb/glass-ui";
 
 // vueuse-bearing surfaces ship as flat subpaths (the SCC-trap closure)
 import { useGlobalDark } from "@mkbabb/glass-ui/dark";
-import { useKeyboardShortcuts, registerShortcut } from "@mkbabb/glass-ui/keyboard";
+import { registerShortcut, useRegisteredShortcuts } from "@mkbabb/glass-ui/keyboard";
 import { useCarousel } from "@mkbabb/glass-ui/carousel";
-import { Input, Textarea, Combobox } from "@mkbabb/glass-ui/forms";
+import { Input } from "@mkbabb/glass-ui/input";
+import { Textarea } from "@mkbabb/glass-ui/textarea";
 
 // per-package subpaths — one component family per dist chunk
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
@@ -53,11 +54,9 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
 
 /* override tokens locally for your project */
 :root {
-    --glass-opacity-resting: 0.82;
-    /* the consumer-tunable radius primitive — the composed --glass-blur-resting
-       threads --glass-level + saturate, never override it directly. The shipped
-       resting/quiet default is 7px (the unified base material); re-pin here to retune. */
-    --glass-blur-resting-radius: 7px;
+    /* the resting blur's radius, 16px unless you set it. The composed --glass-blur-resting
+       reads it with --glass-level and the saturation, so set this one and not that. */
+    --glass-blur-resting-radius: 12px;
 }
 ```
 
@@ -143,7 +142,6 @@ The source tree follows the concise ownership map in [`docs/canon/structure.md`]
 ```
 src/
 ├── index.ts          # curated root barrel
-├── forms.ts          # input-family entry
 ├── components/       # flat, owner-colocated component families + _shared
 ├── composables/      # shared composable families
 ├── styles/           # global tokens, glass substrate, and utilities
@@ -162,9 +160,10 @@ exports; `scripts/verify-export-types.mjs` checks the emitted declaration paths.
 // vueuse-bearing subpaths (the SCC-trap closure — the root barrel does not
 // re-export these symbols)
 import { useGlobalDark } from "@mkbabb/glass-ui/dark";
-import { useKeyboardShortcuts, registerShortcut } from "@mkbabb/glass-ui/keyboard";
+import { registerShortcut, useRegisteredShortcuts } from "@mkbabb/glass-ui/keyboard";
 import { useCarousel } from "@mkbabb/glass-ui/carousel";
-import { Input, Textarea, Combobox } from "@mkbabb/glass-ui/forms";
+import { Input } from "@mkbabb/glass-ui/input";
+import { Textarea } from "@mkbabb/glass-ui/textarea";
 
 // per-package subpaths — substrate isolation
 import { GlassDock, DockLayerGroup, DockLayer } from "@mkbabb/glass-ui/dock";
@@ -172,7 +171,6 @@ import { DarkModeToggle } from "@mkbabb/glass-ui/dark-mode-toggle";
 import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
 import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
 import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
-import { InstrumentChassis } from "@mkbabb/glass-ui/instrument-chassis";
 import { useSidebarState } from "@mkbabb/glass-ui/sidebar";
 ```
 
