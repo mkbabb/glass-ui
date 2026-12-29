@@ -139,9 +139,11 @@
    `nearestThumb`).
    UNDER A MOUSE THE FLOOR IS 24PX (WCAG 2.5.8) and only the targets take it: the box keeps
    the band's height, so nothing beside the slider moves, and the band's own reach (the
-   root's `::before`) and each thumb's run past it, unseen. A thumb's reach is placed by its
-   insets here, not by `translate`, so a site that draws in this pseudo, or sets its own
-   reach there, replaces all of it with `inset`. */
+   root's `::before`) and each thumb's run past it, unseen.
+   A MARK A SITE DRAWS IN A THUMB'S `::after` STAYS WHERE THE SITE PUT IT, and is then all
+   of that thumb's reach. The reach is under `:where()`, so any rule of the site's wins in
+   either order, and it is placed by its insets alone: a `translate` here would move a mark
+   whose own rule doesn't name one. */
 .glass-slider {
     --slider-target-floor: max(var(--slider-track-height, 0.375rem), 24px);
     --slider-end-slop: calc(
@@ -149,41 +151,43 @@
     );
 }
 
+/* The band's own reach, under a mouse alone: on touch the box itself is the target. */
 @media not (pointer: coarse) {
-    .glass-slider::before {
+    :where(.glass-slider)::before {
         content: "";
         position: absolute;
         inset-block: calc(-0.5 * var(--slider-end-slop));
         inset-inline: 0;
     }
 
-    .glass-slider[data-orientation="vertical"]::before {
+    :where(.glass-slider[data-orientation="vertical"])::before {
         inset-block: 0;
         inset-inline: calc(-0.5 * var(--slider-end-slop));
     }
+}
 
-    .glass-slider .slider-thumb::after {
-        --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        content: "";
-        position: absolute;
-        inset-block: var(--slider-reach-across);
-        inset-inline: var(--slider-reach-back) var(--slider-reach-on);
-    }
+/* Each thumb's reach, for either pointer: the floor alone tells them apart. */
+:where(.glass-slider .slider-thumb)::after {
+    --slider-reach-across: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    --slider-reach-back: calc(-1 * var(--slider-p, 0) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    --slider-reach-on: calc((var(--slider-p, 0) - 1) * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+    content: "";
+    position: absolute;
+    inset-block: var(--slider-reach-across);
+    inset-inline: var(--slider-reach-back) var(--slider-reach-on);
+}
 
-    .glass-slider[data-inverted] .slider-thumb::after {
-        inset-inline: var(--slider-reach-on) var(--slider-reach-back);
-    }
+:where(.glass-slider[data-inverted] .slider-thumb)::after {
+    inset-inline: var(--slider-reach-on) var(--slider-reach-back);
+}
 
-    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-        inset-block: var(--slider-reach-on) var(--slider-reach-back);
-        inset-inline: var(--slider-reach-across);
-    }
+:where(.glass-slider[data-orientation="vertical"] .slider-thumb)::after {
+    inset-block: var(--slider-reach-on) var(--slider-reach-back);
+    inset-inline: var(--slider-reach-across);
+}
 
-    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        inset-block: var(--slider-reach-back) var(--slider-reach-on);
-    }
+:where(.glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb)::after {
+    inset-block: var(--slider-reach-back) var(--slider-reach-on);
 }
 
 @media (pointer: coarse) {
@@ -200,46 +204,6 @@
 
     .glass-slider[data-orientation="vertical"] {
         min-inline-size: var(--slider-target-floor);
-    }
-
-    .glass-slider .slider-thumb::after {
-        --slider-end-shift: calc(var(--slider-p, 0) * var(--slider-end-slop));
-        content: "";
-        position: absolute;
-    }
-
-    .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
-        inset-block: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-    }
-
-    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
-        left: calc(-1 * var(--slider-thumb-edge, 0px));
-        right: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: calc(-1 * var(--slider-end-shift)) 0;
-    }
-
-    .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
-    .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
-        right: calc(-1 * var(--slider-thumb-edge, 0px));
-        left: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: var(--slider-end-shift) 0;
-    }
-
-    .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-        inset-inline: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-    }
-
-    .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
-        bottom: calc(-1 * var(--slider-thumb-edge, 0px));
-        top: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: 0 var(--slider-end-shift);
-    }
-
-    .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        top: calc(-1 * var(--slider-thumb-edge, 0px));
-        bottom: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
-        translate: 0 calc(-1 * var(--slider-end-shift));
     }
 }
 
@@ -297,7 +261,8 @@
    (the lower end of a range, 0 with one thumb). The root is a size container on its
    travel axis, so `100cqi` (`100cqb` vertical) is the track's length W, and
    `--slider-travel` is W − H, the distance between the two end caps' centres. Every part
-   a value moves rides `translate`, so a playing scrubber writes no layout per frame.
+   a value moves rides `translate`, so a playing scrubber writes no layout per frame, but for
+   one unseen box: a thumb's reach is placed by insets (above), and lays out alone.
    - The thumb is held at the travel's start and moves by `p·(W − H)`. reka writes the
      thumb's place as an inline offset; the rules below hold that offset at the start, and
      reka's own centring transform is `none` through its variable.

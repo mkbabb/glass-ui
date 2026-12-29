@@ -131,56 +131,31 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         }
     });
 
-    it("every thumb is its own target, and it paints nothing", () => {
+    it("every thumb is its own target, inside the box, and gives way to a site's mark", () => {
         // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
-        // `::after` is the thumb, so a press on it grabs that thumb. It rides inside the
-        // box, reaching p·(floor − H) back and (1 − p)·(floor − H) on, so no slider runs
-        // wider than its page; the value moves it by `translate`, never by an inset.
-        const media = live.match(
-            /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
-        )![1];
-        const pseudos = [...media.matchAll(/([^{}]*::after)\s*\{([^}]*)\}/g)];
-        expect(pseudos.length).toBeGreaterThan(0);
-        for (const [, selector, body] of pseudos) {
-            for (const part of selector.split(",")) {
-                expect(part.trim()).toMatch(/^\.glass-slider[^\s]*\s+\.slider-thumb::after$/);
-            }
-            expect(body).not.toMatch(/background|box-shadow|border|outline/);
+        // `::after` is the thumb, so a press on it grabs that thumb. It reaches p·slop back
+        // and (1 − p)·slop on, so every target is H + slop = the floor wide, starts at the
+        // box's start at p = 0 and ends at its end at p = 1. One set of rules serves both
+        // pointers. They paint nothing, weigh nothing, so a rule of a site's own wins in
+        // either order, and name no `translate`, which would move a mark that names none.
+        const rules = [...live.matchAll(/([^{}]*\.slider-thumb[^{},]*::after)\s*\{([^}]*)\}/g)];
+        expect(rules).toHaveLength(4);
+        for (const [, selector, body] of rules) {
+            expect(selector!.trim()).toMatch(/^:where\(\.glass-slider\S* \.slider-thumb\)::after$/);
+            expect(body).not.toMatch(/background|box-shadow|border|outline|translate:|transform:/);
         }
-    });
-
-    it("each target is the floor wide and centred on its thumb, inside the box, moved by translate", () => {
-        // One side at the thumb's edge and the other slop past it, so every target is
-        // H + slop = the floor wide; it moves back by p·slop, so at p = 0 it starts at the
-        // box's start and at p = 1 it ends at the box's end. The value reaches `translate`
-        // alone, so a playing slider lays out no target on a touch screen.
-        const media = live.match(
-            /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
-        )![1];
-        const rule = media.match(/\.glass-slider \.slider-thumb::after\s*\{([^}]*)\}/);
-        expect(rule![1]).toMatch(/--slider-end-shift:\s*calc\(var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/);
-        const placed = [...media.matchAll(/::after\s*\{([^}]*)\}/g)].map(([, body]) => body);
-        for (const body of placed) {
-            // No inset reads the value.
-            expect(body).not.toMatch(/(?:^|;|\s)(?:left|right|top|bottom|inset[\w-]*):[^;]*--slider-p/);
-        }
-        const moved = placed.filter((body) => /translate:/.test(body));
-        expect(moved).toHaveLength(4);
-        for (const body of moved) {
-            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-thumb-edge, 0px\)\);/);
-            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\);/);
-            expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
-        }
+        expect(rules[0]![2]).toMatch(/--slider-reach-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\)/);
+        expect(rules[0]![2]).toMatch(/--slider-reach-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\) - var\(--slider-thumb-edge, 0px\)\)/);
+        const media = live.match(/@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/)![1];
+        expect(media).not.toMatch(/::after/);
         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
     });
 
     it("under a mouse the floor is 24 px, taken by the targets and never by the box", () => {
         const mouse = live.slice(0, live.indexOf("@media (pointer: coarse)"));
         expect(mouse).toMatch(/--slider-target-floor:\s*max\(var\(--slider-track-height, 0\.375rem\), 24px\)/);
-        expect(mouse).toMatch(/\.glass-slider::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
+        expect(mouse).toMatch(/:where\(\.glass-slider\)::before\s*\{[^}]*inset-block:\s*calc\(-0\.5 \* var\(--slider-end-slop\)\)/);
         expect(mouse).not.toMatch(/min-(?:block|inline)-size:\s*var\(--slider-target-floor\)/);
-        // Insets alone, so a site that sets `inset` on this pseudo has all of its place.
-        expect(mouse).not.toMatch(/\.slider-thumb::after\s*\{[^}]*translate:/);
     });
 
     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
