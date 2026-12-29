@@ -19,9 +19,10 @@
  * without the script.
  *
  * A part's rules may load before this file or after it, and before a site's own sheet or
- * after it. The layer order above settles rank between layers. Every rule of a part and
- * every component class here is in `components.glass`, so a site's rule in
- * `@layer components`, or in no layer, wins at any weight and in any order. Inside
+ * after it. The layer order above settles rank between layers. Every rule a part's
+ * file writes and every component class here is in `components.glass`, so a site's rule in
+ * `@layer components`, or in no layer, wins over them at any weight and in any order. A part's
+ * own utility classes are in `utilities.glass`, over all of `components`. Inside
  * `components.glass` no part's rule and no rule here set one property of one element at one
  * specificity. A token a site may set on `:root` is declared here, not in a part's sheet.
  *

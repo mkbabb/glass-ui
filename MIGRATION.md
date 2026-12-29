@@ -41,10 +41,15 @@ name.
   (`styles/progress`).
 
 - **Your own CSS beats a part's, whichever loads first.** A part's sheet loads with its
-  script, which is often after your stylesheet. So every rule of a part, and every component
-  class in `styles`, sits in `@layer components.glass`, inside your `components`. A rule of
-  yours in `@layer components`, in `utilities` or in no layer wins at any weight, and your
-  overrides stay as they are. A token of a part's that you set on `:root`, outside any layer,
+  script, which is often after your stylesheet. So every rule in a part's stylesheet, and every
+  component class in `styles`, sits in `@layer components.glass`, inside your `components`. A
+  rule of yours in `@layer components`, in `utilities` or in no layer wins over it at any
+  weight.
+
+  What a part sets with a utility class of its own (a Badge's weight, a SelectTrigger's side
+  padding) sits in `@layer utilities.glass`, over all of `components`, so a rule of yours in
+  `@layer components` loses to it, as it has since 10.0.0. Change such a value with a class on
+  the part or with a rule in no layer. A token of a part's that you set on `:root`, outside any layer,
   holds in either order too.
 
   Two things can look different. A rule you wrote in `@layer components` that a heavier one of
