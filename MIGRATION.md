@@ -777,6 +777,27 @@ sets those three on its root reaches every control, mark and surface.
   surface of your own mounts with Vue's `Transition` on glass's `--spring-*` tokens, or drives
   `useSpring`.
 
+### Every theme name and utility that leaves
+
+One row a name: these are the names Tailwind knew from `@mkbabb/glass-ui/styles`. The sections
+above say more.
+
+| Removed | Write |
+|---|---|
+| `--radius` | `--radius-surface` |
+| `--radius-md` | `--radius-control`; your Tailwind has its own, 6 px |
+| `--radius-xl` | `--radius-surface`; your Tailwind has its own, 12 px |
+| `--radius-2xl` | your Tailwind's own, 16 px |
+| `--radius-badge` | `--radius-mark` |
+| `--radius-bar` | `--radius-control` |
+| `--radius-button` | `--radius-control` |
+| `--radius-strip` | `--radius-control` |
+| `--radius-tab` | `--radius-control` |
+| `--radius-dialog` | `--radius-surface` |
+| `--radius-panel` | `--radius-surface` |
+| `--shadow-focus-ring` | the `focus-ring` class, or an outline (_Focus rings_) |
+| `--z-index-fullscreen` | 150, or `var(--z-modal)` |
+
 ## 11.5.0
 
 A minor: nothing is removed or renamed, and no step below is needed to build. Each line is a

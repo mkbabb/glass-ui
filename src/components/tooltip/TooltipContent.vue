@@ -193,8 +193,8 @@ onBeforeUnmount(stopReading);
    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
    were a SECOND boundary author over `.glass-floating`'s rim (the bare `border`
    resolved to the raw shadcn `--border` ink and painted the 2px black rule the
-   codex stills measured) plus a corner off the dead
-   `--radius-tooltip → --radius-lg → --radius` 0.625rem chain. */
+   codex stills measured) plus a corner of its own, where the hint now takes the
+   surface role from its plate. */
 const contentAttrs = computed(() =>
     overlayContentAttrs({
         role: "hint",

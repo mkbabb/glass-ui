@@ -4,13 +4,9 @@ export { default as Alert } from "./Alert.vue";
 export { default as AlertDescription } from "./AlertDescription.vue";
 export { default as AlertTitle } from "./AlertTitle.vue";
 
-/* Alert wears the CARD role, not shadcn's `rounded-lg` (= `--radius-lg` →
-   `--radius` → 10px). An alert IS a presented plate — the same rank as Card,
-   Popover and Toast — and it was the one raw shadcn radius-scale class left in
-   `src`, reading 10px against the 16px card canon. The owner's rounding register
-   says it plainly: "Alerts are not rounded like our cards—they should be the
-   same." `rounded-card` resolves `--radius-card`, so a consumer retuning the card
-   corner moves the alert with it. */
+/* Alert wears the card's corner, since it is a presented plate of the same rank as a Card, a
+   Popover and a Toast. `rounded-card` reads `--radius-card`, the surface role, so a site that
+   sets the card's corner moves the alert with it. */
 /* THE RUNG. Alert composes `.glass-quiet` — the content tier — instead of hand-rolling
    a plate out of raw utilities. That single class supplies `position: relative`, the
    rung's own `background: var(--glass-veil)` through `@utility glass-plate`, the

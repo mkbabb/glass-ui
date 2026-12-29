@@ -29,7 +29,7 @@ binding.
 ## §2 — `@theme` aliases → `theme.css`
 
 The `@theme` block — the Tailwind color/font/radius/shadow bridge that mints the
-named utilities (`rounded-panel`, `text-muted-foreground`, `shadow-cartoon-lg`,
+named utilities (`rounded-surface`, `text-muted-foreground`, `shadow-cartoon-lg`,
 …) — lives in ONE file: `src/styles/theme.css`. Its three-part structure is
 load-bearing (the header documents it):
 
@@ -418,8 +418,8 @@ per-consumer opt-in. The position write (`--mouse-x`/`--mouse-y`, mapped by the
 source (`createSpecularWriter`, the rAF-coalesced + cached-PRM + cleanup core in
 `useSpecularTracking.ts`) delivered TWO ways:
 
-- **The `vSpecular` directive** (`composables/glass/vSpecular.ts`, the `vReveal`
-  `ObjectDirective` playbook) — the ZERO-WIRING tier-root delivery. An interactive glass
+- **The `vSpecular` directive** (`composables/glass/vSpecular.ts`, an
+  `ObjectDirective`) — the ZERO-WIRING tier-root delivery. An interactive glass
   surface auto-arms the gleam by being a directive target: Button (the glass-register
   variants, gated by `v-specular="specularArmed"`) + the four dock controls
   (DockIconButton/DockTabButton/DockSelectTrigger/DockDropdownTrigger, bare `v-specular`)
