@@ -193,8 +193,9 @@ box holds it.
 - **Every Dialog fits the screen, and a tall one scrolls**, its title, close button and footer
   with it. Its height stops 12 px short of the
   top and the bottom (8 px on a phone), or clear of the notch and the home bar where they
-  are larger. It had no limit, and a tall one ran off the screen. `DialogContent`'s `scroll`
-  is removed.
+  are larger. It had no limit, and a tall one ran off the screen. A mark hung outside the plate
+  is cropped by it now; `overflow: visible` on a `DialogContent` that fits the screen shows it.
+  `DialogContent`'s `scroll` is removed.
 - **A Popover is as wide as its content**, up to 21rem. It was 21rem whatever it held.
 - **A toast stands over a Dialog that opened after it**, and stays live.
 - **A press beside an overlay.** A press on a GlassDock leaves a `:modal="false"` Dialog or

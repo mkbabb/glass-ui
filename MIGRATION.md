@@ -743,7 +743,9 @@ sets those three on its root reaches every control, mark and surface.
   with `scroll`: the title, the close button and the footer go with the body. To hold them in
   view, set `overflow: hidden` on `DialogContent` and scroll a region of your own inside it;
   one meant to fill the screen sets
-  `max-height: none`. `SheetContent` keeps its `scroll`.
+  `max-height: none`. A plate that scrolls also crops what a site hangs outside it, a mark at
+  its corner for one. Where the Dialog is short enough to fit the screen by itself, set
+  `overflow: visible` on its `DialogContent`. `SheetContent` keeps its `scroll`.
 - **A Popover is as wide as its content.** It was `min(21rem, 100dvw - 24px)`; it is
   `max-content`, up to 21rem. Set a width on `PopoverContent` where the content has none of
   its own: a field or a grid at `width: 100%`, or a child with
