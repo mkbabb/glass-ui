@@ -354,19 +354,35 @@
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
 
-        /* THE HEIGHT GIVES WAY TO THE WORDS. The trigger is as tall as its rung, or as a
-           height the site sets by class or by rule, and never shorter than the value it
-           holds, so text a reader has enlarged makes it taller. The block padding opens
-           only past a 30px line: at the shipped sizes the value is shorter than the
-           smallest rung, and the rung alone sets the height. */
+        /* Its rung, and the block padding a trigger keeps whose class leaves the height to
+           its content. */
         block-size: var(--control-h-md);
-        min-block-size: fit-content;
-        padding-block: clamp(0px, 1lh - 30px, 0.25rem);
+        padding-block: 0.5rem;
+        --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
 
         /* As wide as the value it shows, and never wider than its container, where the
            value ends in an ellipsis. `w-full` fills a container. */
         inline-size: fit-content;
         max-inline-size: 100%;
+    }
+
+    /* THE HEIGHT GIVES WAY TO THE WORDS. A trigger is as tall as its rung, or as a height the
+       site sets by class or by rule, and never shorter than the value it holds, so text a
+       reader has enlarged makes it taller. The least height counts the block padding, which
+       paints nothing round a centred line in a set height, so there it is nought and opens
+       past a 30px line alone. A padding class of the site's doesn't change that, nor under a
+       mouse does its CSS. */
+    [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+        min-block-size: fit-content;
+        padding-block: var(--_select-pad);
+    }
+    [data-slot="select-trigger"]:is([class*="py-"], [class*=" p-"], [class*=":p-"]):not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+        padding-block: var(--_select-pad) !important;
+    }
+    @media not (pointer: coarse) {
+        [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+            padding-block: var(--_select-pad) !important;
+        }
     }
 
     /* A field's controls share one edge, so there it fills, as the Input does. */
