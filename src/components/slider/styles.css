@@ -1077,9 +1077,9 @@
    A step's travel is the value's own length, so it still tweens, over 100 ms on an
    ease-out with no spring; every colour the slider changes (its ink, the press plate, a
    site's fill colour, the spectrum's ring) fades on the same clock. Glass's
-   reduced-motion fallback (`utilities/a11y-overrides.css`) is a layered rule, and this
-   sheet is unlayered, so it cannot reach the transitions above: the clocks are set here,
-   by the system's setting or by `motion`. */
+   reduced-motion fallback (`utilities/a11y-overrides.css`) sits in a layer over this
+   sheet's, and it sets no transition on a slider's parts, so the clocks are set here, by the
+   system's setting or by `motion`. */
 @media (prefers-reduced-motion: reduce) {
     .glass-slider {
         --slider-step-curve: var(--ease-out);
