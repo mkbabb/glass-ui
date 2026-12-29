@@ -1,7 +1,7 @@
 // The page the enlarged-text witness reads: a Select trigger at each height a site can give
 // it, holding a value longer than its line.
 
-import "../presentations/presentations.fixture.css";
+import "./enlarged-text.fixture.css";
 import { createApp, h } from "vue";
 import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
 
@@ -18,6 +18,19 @@ const TRIGGERS: Record<string, Props> = {
     "its content's": { class: "h-auto" },
     "its content's, fit": { class: "h-fit" },
     "its content's, over a least": { class: "h-auto min-h-8" },
+    "its content's, unpadded": { class: "p-0 h-fit" },
+    "its content's, padded": { class: "h-auto py-3" },
+    "all of no height": { class: "h-full" },
+    "half of no height": { class: "h-1/2" },
+    "set by class, unpadded": { class: "h-8 p-0" },
+    "set by class, flat": { class: "h-8 py-0" },
+    "large type": { class: "text-2xl" },
+    "larger type, set by class": { class: "h-12 text-3xl" },
+    "large type, its content's": { class: "h-auto text-2xl" },
+    "set by class, over a size": { class: "size-fit" },
+    heading: { class: "text-heading" },
+    title: { class: "text-title" },
+    "tall lines": { class: "leading-10" },
 };
 
 export function mount(dark: boolean): void {

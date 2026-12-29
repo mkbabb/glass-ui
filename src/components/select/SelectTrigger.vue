@@ -31,6 +31,25 @@ const props = defineProps<SelectTriggerProps>();
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
 const selectRoot = injectSelectRootContext(null);
+/* What the site's class says of the height. The trigger's least height is its value's, so it
+ * grows with its text (control-surfaces.css), except where that would move it at rest:
+ * - a height that comes from the content, or is a share of the parent's, keeps the padding
+ *   that makes it, and a content height grows of itself;
+ * - type whose line is past 30px at the usual size keeps one line in the height it had, since
+ *   the sheet can't tell it from smaller type a reader has enlarged.
+ * `data-grows` marks the rest, and says whether the class pads the trigger too. */
+const OWN_HEIGHT = /(?:^|[\s:!])h-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
+const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:heading|title|display|hero|proportional-headline|[2-9]xl)|leading-(?:[89]|\d\d))(?!\w)/;
+const PADDED = /(?:^|[\s:!])p[ytb]?-/;
+const siteClass = computed(() => cn(props.class));
+const large = computed(() => LARGE_TYPE.test(siteClass.value));
+const grows = computed(() =>
+    large.value || OWN_HEIGHT.test(siteClass.value)
+        ? undefined
+        : PADDED.test(siteClass.value)
+          ? "padded"
+          : "",
+);
 const forwardedAttrs = computed(() => {
     const { reference: _reference, ...forwarded } = fixedHostAttrs(attrs);
     return forwarded;
@@ -55,6 +74,7 @@ const forwardedAttrs = computed(() => {
     <RekaSelectTrigger
         data-slot="select-trigger"
         data-control-target
+        :data-grows="grows"
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         @pointerdown="openInput?.mark('pointer')"
@@ -68,7 +88,9 @@ const forwardedAttrs = computed(() => {
                 // no inline re-spell. The FOCUS ring itself is `.focus-ring`'s
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
-                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled [&>span]:line-clamp-(--_select-lines) transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                'tap-squish focus-ring flex w-full cursor-pointer items-center justify-between px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
+                large ? '[&>span]:line-clamp-1' : '[&>span]:line-clamp-(--_select-lines)',
+                grows === undefined && 'py-2',
                 props.class,
             )
         "

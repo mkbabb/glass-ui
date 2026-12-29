@@ -1,8 +1,8 @@
 // A Select trigger is never shorter than its value. At the usual text size each trigger is
 // the height its rung, its class or its site's rule gives it, with the value on one line; at
-// twice the text size the value wraps and all of it shows. The text alone is enlarged, as a
-// browser's text size does it: rem lengths stay. Light and dark, at 1440 and at 390 under a
-// mouse and a finger, in the engine `GLASS_BROWSER` names.
+// twice the text size the value wraps and all of it shows, but for the few in KEPT. The text
+// alone is enlarged, as a browser's text size does it: rem lengths stay. Light and dark, at
+// 1440 and at 390 under a mouse and a finger, in the engine `GLASS_BROWSER` names.
 
 import type { Browser } from "playwright";
 import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -58,8 +58,25 @@ const HEIGHTS: Record<string, readonly [number, number, number]> = {
     "a least height": [44, 44, 50],
     "its content's": [42.6, 39, 44],
     "its content's, fit": [42.6, 39, 44],
-    "its content's, over a least": [42.6, 39, 44],
+    "its content's, over a least": [42.6, 39, 42],
+    "its content's, unpadded": [42.6, 39, 44],
+    "its content's, padded": [50.6, 47, 50],
+    "all of no height": [42.6, 39, 44],
+    "half of no height": [21.3, 19.5, 44],
+    "set by class, unpadded": [32, 32, 44],
+    "set by class, flat": [32, 32, 44],
+    "large type": [40, 40, 50],
+    "larger type, set by class": [48, 48, 48],
+    "large type, its content's": [50, 50, 50],
+    "set by class, over a size": [40, 40, 50],
+    heading: [40, 40, 50],
+    title: [40, 40, 50],
+    "tall lines": [40, 40, 50],
 };
+
+/** The triggers that keep the height they had: a least height of the site's own, a share of
+ *  the parent's, and large type a class names, which keeps its one line too. */
+const KEPT = /^(a least height|half of no height|large.*|heading|title|tall lines)$/;
 
 const CELLS = (["light", "dark"] as const).flatMap((scheme) =>
     ([[1440, false], [390, false], [390, true]] as const).map(([width, touch]) => ({ scheme, width, touch })),
@@ -78,6 +95,7 @@ describe("a Select trigger grows with its text", () => {
                 expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(touch);
 
                 const usual = await page.evaluate(read);
+                expect(Object.keys(usual)).toEqual(Object.keys(HEIGHTS));
                 for (const [name, trigger] of Object.entries(usual)) {
                     expect(trigger.height, `${name}: its height`).toBeCloseTo(HEIGHTS[name]![touch ? 2 : width === 390 ? 1 : 0], 0);
                     expect(trigger.lines, `${name}: its lines`).toBe(1);
@@ -86,8 +104,7 @@ describe("a Select trigger grows with its text", () => {
                 await page.evaluate(enlarge);
                 const twice = await page.evaluate(read);
                 for (const [name, trigger] of Object.entries(twice)) {
-                    // A least height of the site's own is the one it asked for.
-                    if (name === "a least height") continue;
+                    if (KEPT.test(name)) continue;
                     expect(trigger.lines, `${name}: its lines at twice the size`).toBeGreaterThan(1);
                     expect(trigger.cut, `${name}: what is cut at twice the size`).toBeLessThanOrEqual(1);
                 }
