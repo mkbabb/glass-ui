@@ -7,13 +7,13 @@ write in its place, and there are no aliases.
 
 ### Stylesheets
 
-- **`@mkbabb/glass-ui/styles` is the foundation alone**, 30,465 bytes gzipped, from 54,546. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A page that draws one Button loads 32,759 bytes of CSS, from 57,167. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
+- **`@mkbabb/glass-ui/styles` is the foundation alone**, 31,523 bytes gzipped, from 57,110 in 11.5.0. Each part's stylesheet arrives with the part's script, so a page loads the sheets of the parts it draws. A page that draws one Button loads 34,253 bytes of CSS, from 61,008. The sheets give the same look in any order, and your own CSS beats them wherever it loads.
 - **Your rules win over a part's stylesheet.** Every rule in it, and every component class of `styles`, is in `@layer components.glass`, so a rule of yours in `@layer components` or in no layer wins at any weight, before the part's sheet or after it. What a part sets with a utility class of its own, such as a Badge's weight, still beats `@layer components`, as it did: change it with a class on the part or a rule in no layer. The Slider's rules were outside every layer and are in it now, so a class you pass to a Slider takes effect.
 - **Tailwind has nothing to scan in glass.** Each part's sheet carries its own utilities, compiled. Take out every `@source` line that points into the package.
 - **Each part's sheet has an export**, `@mkbabb/glass-ui/styles/<part>`, for a shadow root or a sheet you build by hand.
 - **`@mkbabb/glass-ui/styles.css` is gone.** So are the `dist/components/**/*.css` paths, the parts' sheets at the top of `dist/`, and two files under `dist/styles/glass/`; MIGRATION.md has each file's new one.
 - **A class you pass to a part wins** over the part's own utility for the same property, wherever the two rules sit, under a variant (`sm:font-mono`) as well. A disabled or an invalid control still shows that it is, with the focus on it as well; write the state (`disabled:opacity-90`) to change it.
-- **Your `@theme` reaches the parts by the names Tailwind and glass's faces and radii use** (`--font-sans`, `--font-weight-medium`, `--radius-button`). For a name that glass maps to a token, such as `--color-primary`, set the token. MIGRATION.md has the list.
+- **Your `@theme` reaches the parts by the names Tailwind and glass's faces and radii use** (`--font-sans`, `--font-weight-medium`, `--radius-control`). For a name that glass maps to a token, such as `--color-primary`, set the token. MIGRATION.md has the list.
 - **Nineteen more entries need a CSS loader in plain Node**, `/button`, `/card`, `/dock` and `/menu` among them, because their scripts import their stylesheets. Bundlers need nothing. MIGRATION.md names them all and gives the loader.
 - A disclosure's text keeps its own leading (1.4) on every page. A page whose Tailwind had not met the theme value inherited its parent's.
 - A dock's dropdown trigger keeps its corner while it has the keyboard's focus. It took the control corner before.
@@ -39,7 +39,7 @@ write in its place, and there are no aliases.
 - `TableHead` carries `data-slot="table-head"`, and its alignment sits in the Table's stylesheet. `data-align` works as before.
 - A ToastAction no longer answers to an ancestor with the class `destructive`. No toast has set one since tones came in.
 
-### Changed
+### The focus ring, the Button and the Configurator
 
 - **A focus ring is an outline everywhere.** The library's last two shadow rings, the demo's
   title and its skip link, now draw as every part has since the last minor: 2 px of the ring's
@@ -55,7 +55,7 @@ write in its place, and there are no aliases.
   about 0.45 s where it took 0.51, and still does not overshoot.
 - **`HarmonicTerm`**, the type `makeHarmonicFigure` takes, is exported from `./fourier-field`.
 
-### Removed
+### Names that did nothing
 
 - **`HandMark`** and `./handmark`, with its pen and the `--hm-ink` and `--hm-band` tokens.
   `TextMark` draws the underline and the highlight.
@@ -72,7 +72,7 @@ write in its place, and there are no aliases.
   `--constellation-warp-zeta`.
 - **`DISSOLVE_DIALECTS`, `dissolveDialect`** and their types, from `./motion-core`.
 
-### Changed
+### Scroll edges, the collapsing bar and the tab strip
 
 - **A FadingScroll's two feathers stand still.** Each side that feathers now does so all the
   time, over room the port makes for it: the port pads itself by `--fade-scroll-width` (1rem)
@@ -103,7 +103,7 @@ write in its place, and there are no aliases.
   their contrast. Under Reduce Motion the bar keeps its size and only the shadow fades, in
   120 ms.
 
-### Removed
+### Scroll names that leave
 
 - **`useFadingScroll`**, `UseFadingScrollOptions` and `UseFadingScrollControls`, from
   `./fading-scroll`.
@@ -118,7 +118,7 @@ write in its place, and there are no aliases.
   `--scroll-cascade-column-stagger` and `--ease-scroll-spring`. `v-latch` shows a unit as it
   arrives. `--scroll-reveal-rise` stays, as the latch's rise.
 
-### Changed
+### Corners and the Chip
 
 - **A theme sets three corners and is done.** `--radius-mark`, `--radius-control` and
   `--radius-surface` hold their own values and reach every mark, control and plate, the
@@ -142,7 +142,7 @@ write in its place, and there are no aliases.
 - **`Card`'s `corner="room"` is `pad="room"`.** It has set only the padding since 11.4.0, and
   the look is the same.
 
-### Removed
+### Corner and Chip names that leave
 
 - `--radius`, `--radius-button`, `--radius-tab`, `--radius-badge`, `--radius-dialog`,
   `--radius-bar`, `--radius-strip` and `--radius-panel`, with their `rounded-*` classes.
