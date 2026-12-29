@@ -154,7 +154,7 @@ async function cdpReducedTransparency(page: Page): Promise<() => Promise<void>> 
     };
 }
 
-type Plate = { bf: string; alpha: number; nested: string[] };
+type Plate = { bf: string; alpha: number; nested: string[]; plate: string | null };
 
 async function readPlate(page: Page, content: string): Promise<Plate> {
     return page.evaluate((content) => {
@@ -178,8 +178,15 @@ async function readPlate(page: Page, content: string): Promise<Plate> {
                 if (b && b !== "none") nested.push(`${n.tagName.toLowerCase()}${pseudo ?? ""} ${b}`);
             }
         }
-        return { bf, alpha: rgba(cs.backgroundColor)[3] / 255, nested };
+        return { bf, alpha: rgba(cs.backgroundColor)[3] / 255, nested, plate: el.getAttribute("data-plate") };
     }, content);
+}
+
+/** Below 30rem every Select list wears the firm plate, a short list at its field too
+ *  (SelectContent.vue): the overlay's glass, firmed so its rows read over any ground. */
+function expectFirm(plate: Plate, at = ""): void {
+    expect(plate.plate, `the list wears the firm plate${at}`).toBe("firm");
+    expect(plate.alpha, `the firm plate's fill${at}`).toBeGreaterThanOrEqual(0.75);
 }
 
 /** The least contrast between a row's text colour and any painted pixel behind its
@@ -253,6 +260,7 @@ for (const c of glassCases) {
             expect(plate.bf, "the plate blurs its backdrop").toMatch(/blur\((?!0px)/);
             expect(plate.alpha, "the plate lets its backdrop through").toBeLessThan(1);
             expect(plate.nested, "no blur inside the plate's blur").toEqual([]);
+            if (c.name === "Select") expectFirm(plate);
             expect(highlighted, "a highlighted row to read").toBeTruthy();
             // Playwright's WebKit build computes the backdrop blur but paints the ground
             // behind it unblurred, so its pixels are not the plate a reader sees; the
@@ -301,6 +309,25 @@ for (const c of glassCases) {
         expect(opaque.alpha, "the opaque switch: a solid fill").toBe(1);
     });
 }
+
+// The plain Select, five options, opens at its field on the same firm plate below 30rem,
+// in each scheme. With the dock's Select above, the firm plate is read for both Selects in
+// each engine. RED on e107a8169, where a short list at its field took the floating plate.
+test("glass · a phone plain Select opens at its field on the firm plate", async ({ page }, info) => {
+    const project = info.project.name;
+    test.skip(!isPhone(project), "the firm plate is the phone form's");
+    const content = '[data-testid="x-plain-select-content"]';
+    const reads: Record<string, Plate> = {};
+    for (const scheme of ["light", "dark"]) {
+        await openHarness(page, `?scheme=${scheme}`);
+        await pressOn(page, project, '[data-testid="x-plain-select"]');
+        await page.locator(`${content}[data-state="open"]`).waitFor();
+        await page.waitForTimeout(700);
+        reads[scheme] = await readPlate(page, content);
+    }
+    await info.attach("plain", { body: JSON.stringify(reads), contentType: "application/json" });
+    for (const [scheme, plate] of Object.entries(reads)) expectFirm(plate, ` · ${scheme}`);
+});
 
 // ── exit ───────────────────────────────────────────────────────────────────────────
 const exitCases = [

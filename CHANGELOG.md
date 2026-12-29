@@ -1,5 +1,42 @@
 # Changelog
 
+## 11.4.1 — 2026-12-29
+
+A patch on 11.4.0. Nothing is removed or renamed.
+
+### GlassDock
+
+- **A dock that a hover opens after Escape stays open.** Escape folds a dock and leaves
+  focus on its folded face. A hover that then opens the dock hides that face, and the page
+  takes its focus, as in 11.3.1. Where the page doesn't match `(hover: hover)`, the dock
+  read that as focus leaving it and folded again 0.4 s later. Now it stays open until the
+  pointer leaves it. The open moves no focus, so no seat shows a focus ring or opens its
+  tooltip. In Chrome the next Tab moves on from where the folded face stood, as after a
+  hover in 11.3.1: to a seat your dock puts after that face, or past the dock where it has
+  none. In Playwright's WebKit it lands on the run's tab stop, also as in 11.3.1. A dock
+  whose folded face is a `#persistent` seat keeps its focus there, and nothing changes for
+  it.
+- **A scrolling run keeps the seat it rests on when a seat changes width.** Since 11.2.2 a
+  run rests its seat centred, and its first seats, which can't be centred, share the run's
+  start. An engine that re-snaps by place rather than by seat (Playwright's older WebKit,
+  and most likely Safari 26) then moved the whole run by a seat in one frame when a seat
+  near the start changed width, however the run had come to rest: a swipe, a wheel, an
+  arrow key, or a press. In every engine, a run resting at its end was left short of the
+  end when one of its last seats widened. The run now keeps its seat, or its end, in every
+  engine, from the frame the change paints. A run your page scrolled away from its current
+  seat keeps the seat it was left on, where a resize of the run used to bring the current
+  seat back.
+  Several seats share the rest at each end of a run. There a narrower port, a phone turned
+  upright, say, centres the current seat if it is one of them, or else the seat with focus.
+
+### Slider
+
+- **A Slider runs in a DOM with no popover again.** 11.4.0's Slider asks whether its body is
+  an open popover. jsdom has no popover, and jsdom 26 throws on the `:popover-open` that
+  asks (jsdom 29 answers no), so a site's own unit test that removed a Slider failed with
+  `unknown pseudo-class selector ':popover-open'`. The Slider now asks only an element that
+  can be a popover. Nothing changes in a browser.
+
 ## 11.4.0 — 2026-12-21
 
 A minor on 11.3.1. Nothing is removed or renamed. Glass now needs `@mkbabb/keyframes.js`

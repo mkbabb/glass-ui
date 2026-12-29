@@ -329,6 +329,12 @@ function onPress(event: PointerEvent): void {
     fingerId = event.pointerId;
 }
 
+/** Whether an element is an open popover. An element with no `showPopover` never is, and is
+ *  not asked: a DOM with no popover can throw on `:popover-open`, as jsdom 26's does. */
+function popoverOpen(el: Element | null): boolean {
+    return !!el && "showPopover" in el && el.matches(":popover-open");
+}
+
 /** On a thumb's target, the thumb nearest the press along the track. Under a coarse
  *  pointer each thumb's target is the touch floor wide (styles.css), so two ends of a
  *  range set close share some of it, and the later end's target lies over the earlier
@@ -341,7 +347,7 @@ function nearestThumb(event: PointerEvent): Element | null {
     const body = bodyRef.value;
     const under =
         target.closest(".slider-thumb") ??
-        (body?.matches(":popover-open") && !body.contains(target)
+        (body && popoverOpen(body) && !body.contains(target)
             ? thumbUnder(event.clientX, event.clientY)
             : null);
     if (!under) return null;
@@ -942,7 +948,7 @@ function portClip(box: DOMRect, reach: number[]): number[] | null {
         if (!holds) continue;
         wants = outOfFlow(style);
         // A layer in the top layer is placed in the viewport: nothing above it clips it.
-        if (el.matches(":popover-open, :modal")) wants = "top";
+        if (popoverOpen(el) || el.matches(":modal")) wants = "top";
         if (el === page || (el === document.body && pageVisible) || !(el instanceof HTMLElement)) continue;
         // An element with no box of its own, or an inline box, clips nothing: the page
         // ignores its overflow, and its box reads empty or is a line's.
@@ -1192,7 +1198,7 @@ function thumbUnder(x: number, y: number): Element | null {
     over the slider takes the next press; a move on the root's own box turns it on. */
 function onReachMove(event: PointerEvent): void {
     const root = getRootEl();
-    if (!root || !bodyRef.value?.matches(":popover-open")) return;
+    if (!root || !popoverOpen(bodyRef.value)) return;
     if (event.target === shellRef.value) {
         if (!rootTopmost(event)) root.setAttribute("data-reach-off", "");
     } else if (event.target === root) {
@@ -1215,7 +1221,7 @@ function followRoot(on: boolean): void {
 function floatBody(): void {
     const body = bodyRef.value;
     const root = getRootEl();
-    if (!root || !body?.showPopover || body.matches(":popover-open")) return;
+    if (!root || !body?.showPopover || popoverOpen(body)) return;
     lineage = [];
     for (let el: Element | null = root; el; el = flatParent(el)) {
         lineage.push([el, getComputedStyle(el)]);
@@ -1240,7 +1246,7 @@ function landBody(): void {
     followRoot(false);
     lineage = [];
     getRootEl()?.removeAttribute("data-reach-off");
-    if (body?.matches(":popover-open")) body.hidePopover();
+    if (body && popoverOpen(body)) body.hidePopover();
     for (const name of MASK_PROPS) body?.style.removeProperty(`mask-${name}`);
     body?.removeAttribute("data-masked");
     room = 0;

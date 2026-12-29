@@ -9,6 +9,7 @@ import { createApp, defineComponent, h, ref, type Component } from "vue";
 import GlassDock from "../../src/components/dock/GlassDock.vue";
 import DockControl from "../../src/components/dock/DockControl.vue";
 import DockSeparator from "../../src/components/dock/DockSeparator.vue";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "../../src/components/tooltip";
 
 const params = new URLSearchParams(location.search);
 const scene = params.get("scene") ?? "";
@@ -27,8 +28,17 @@ const glyph = () =>
         }),
     ]);
 
-const seat = (label: string, onClick?: () => void) =>
-    h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
+/** `?tips=1` seats each control in a glass Tooltip, as the sites seat theirs; a hint that
+ *  shows is `[data-tip]`. */
+const tips = params.get("tips") === "1";
+const seat = (label: string, onClick?: () => void) => {
+    const control = () => h(DockControl, { "aria-label": label, "data-witness": label, onClick }, glyph);
+    if (!tips) return control();
+    return h(Tooltip, null, () => [
+        h(TooltipTrigger, { asChild: true }, control),
+        h(TooltipContent, { "data-tip": label }, () => label),
+    ]);
+};
 
 const scenes: Record<string, Component> = {
     // fourier's canvas dock (`CanvasControlsDock.vue` in `VisualizationView.vue`): a
@@ -43,10 +53,12 @@ const scenes: Record<string, Component> = {
     // (and `left`), its anchored side the start. `?seat=open` seats "Edit
     // contour" on the open side instead, the side the expand grows toward. `?link=1`
     // seats a link (`<a href>`, natively draggable) beside "Edit contour" in the same
-    // slot. `?zoom=1.25` sets a CSS `zoom` on the stage, an ancestor of the dock. A
-    // click on "Edit contour" counts in `window.__edits`. The dock's component
-    // instance is `window.__dock`, so a witness can call its public `collapse()`. A
-    // button below the stage takes focus outside the dock.
+    // slot. `?zoom=1.25` sets a CSS `zoom` on the stage, an ancestor of the dock.
+    // `?seats=N` adds N seats after "Fullscreen"; with four the full pane outgrows a 390
+    // stage and its run scrolls. `?tips=1` gives each seat a glass Tooltip. A click on
+    // "Edit contour" counts in `window.__edits`. The dock's component instance is
+    // `window.__dock`, so a witness can call its public `collapse()`. A button below the
+    // stage takes focus outside the dock.
     "edge-anchor": defineComponent(() => {
         const edits = ref(0);
         w.__edits = 0;
@@ -63,6 +75,7 @@ const scenes: Record<string, Component> = {
                 : `top:0.5rem;${edge}:0.5rem`;
         const link = params.get("link") === "1";
         const zoom = params.get("zoom");
+        const extra = Number(params.get("seats") ?? 0);
         const onEdit = () => {
             edits.value += 1;
             w.__edits = edits.value;
@@ -100,6 +113,7 @@ const scenes: Record<string, Component> = {
                                         seat("Export frame"),
                                         h(DockSeparator),
                                         seat("Fullscreen"),
+                                        ...Array.from({ length: extra }, (_, i) => seat(`Seat ${i + 1}`)),
                                     ],
                                     collapsed: () =>
                                         h(
@@ -134,5 +148,5 @@ const scenes: Record<string, Component> = {
 
 const Scene = scenes[scene];
 if (!Scene) throw new Error(`unknown scene "${scene}"`);
-createApp(Scene).mount("#app");
+createApp(tips ? () => h(TooltipProvider, null, () => h(Scene)) : Scene).mount("#app");
 w.__ready = true;

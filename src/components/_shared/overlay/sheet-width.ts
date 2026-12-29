@@ -10,11 +10,12 @@ import { onBeforeUnmount, shallowRef, watch, type ShallowRef } from "vue";
  * every overlay that has a sheet form; no content component carries a material prop
  * for it.
  *
- * The query is held only while the overlay is open, so a closed overlay keeps no
- * listener; it is read synchronously on open, before the content renders. On close the
- * listener goes and the form stays: a surface leaves in the form it opened in, so its
- * exit plays on the same box, side and material it entered on. The next open reads the
- * query again.
+ * The query is listened to only while the overlay is open, so a closed overlay keeps no
+ * listener. It is read synchronously on open, before the content renders, and followed
+ * while the overlay is open: a viewport that crosses 30rem then changes its form. On close
+ * the listener goes and the form stays: a surface leaves in the form it closed in, so its
+ * exit plays on the box, side and material it showed last. The next open reads the query
+ * again.
  */
 const SHEET_QUERY = "(width < 30rem)";
 
