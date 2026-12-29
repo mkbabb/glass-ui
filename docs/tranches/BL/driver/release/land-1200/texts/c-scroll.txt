@@ -1,0 +1,3 @@
+docs(fading-scroll): set each side once, and nothing about Safari's inline rows
+
+A port that switches `fadeStart` or `fadeEnd` as it scrolls takes the side's room away and puts it back, so its rows jump by the feather. With both left on nothing moves. The paragraph that said Safari leaves the end padding out past an inline row was false in both engines, and is gone.

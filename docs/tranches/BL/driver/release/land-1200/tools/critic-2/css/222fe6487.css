@@ -1,0 +1,709 @@
+/* utilities/base.css
+   The @layer components FORM/INTERACTION half — the @property fade pair (read by
+   the .fading-scroll rules in base-misc.css), section-description, labeled-field
+   (incl. the width-contract + error region), popover-content, scrollbar,
+   focus-ring, hairline-accent, interactive-item, tap-squish.
+   the post-tap-squish tail (status-dot → kbd, incl. the
+   fading-scroll recipe) lives in the adjacent base-misc.css partial so each stays
+   under the no-god-module 500-line bound. The two adjacent same-`@layer
+   components` blocks compose identically — the dist is byte-isomorphic.
+   A partial of the utilities.css cascade; @import-ed by utilities.css in
+   cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
+
+/* ═══════════════════════════════════════════════
+   §FADING-SCROLL — the per-edge mask-width interpolation customs
+
+   `<FadingScroll>`'s scroll-state-driven edge fade is a `mask-image` whose two
+   per-edge ramp widths are these registered `@property <length-percentage>`
+   customs. Registered (not bare custom props) so they INTERPOLATE smoothly off
+   the `scroll(self)` timeline below — an unregistered custom would jump between
+   the textual `0px` / `var(--fade-scroll-width)` endpoints rather than feathering.
+   `inherits: false`: each scroll port owns its own edge state (an ancestor must
+   never push a fade-width onto an unrelated descendant strip — the retired
+   `--progress-crescendo` / `--ripple-radius` registrations followed the same rule).
+   `initial-value: 0px` = the SHARP floor: an at-rest, no-overflow edge has NO
+   feather (the "Shy" defect — the static `.scroll-fade-*` mask half-erased
+   the first card's chrome at rest — is structurally impossible because the
+   default is sharp and the timeline OPENS the feather only on real scroll).
+
+   These customs are INTERNAL (not a public token). The public knob is
+   `--fade-scroll-width` (offsets-sizing.css). Co-registered HERE (the consuming
+   CSS file) per the `@property --dock-morph-t` in dock.css precedent — a
+   component's typed property rides its own recipe file.
+
+   Co-written by the `useFadingScroll` JS fallback (the dual-path single writer):
+   the native `scroll(self)` timeline below owns these customs on a supporting
+   engine, the composable writes the SAME two customs when it is absent. Never
+   both — the composable feature-detect-gates OFF under timeline support.
+   ═══════════════════════════════════════════════ */
+@property --fade-start {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+}
+@property --fade-end {
+    syntax: "<length-percentage>";
+    inherits: false;
+    initial-value: 0px;
+}
+
+@layer components {
+    /* ── Section description ──────────────────────────────
+       Canonical recipe for the `<Section>` primitive's description
+       paragraph. Composes the body type + muted-foreground color in
+       one declaration so consumers don't fight twMerge's
+       typography-class collapse. */
+    .section-description {
+        font-size: var(--type-body);
+        color: var(--muted-foreground);
+        line-height: 1.5;
+        text-wrap: pretty; /* Prose-register orphan/river fix */
+    }
+
+    /* ── Popover-content recipe (A5 §3.2) ─────────────────
+       Canonical recipe for floating-tier portal containers
+       (PopoverContent, DropdownMenuContent, SelectContent, etc.).
+       Covers radius + outline + popover-foreground; consumers compose
+       this with `.glass-floating` (bg + blur + border + shadow), with
+       `.glass-reveal` (the spring-clocked data-state LIQUID-ENTER —
+       off the retired `popover-animate`), and with the
+       per-host z-rung. The floating-tier shadow comes from
+       `--glass-shadow-floating` via `.glass-floating`, replacing the
+       `shadow-md`/`shadow-lg` literals that bypassed the canonical
+       cascade. */
+    .popover-content {
+        border-radius: var(--radius-panel);
+        color: var(--popover-foreground);
+        /* `outline: none` IS GONE (#89 W-OVERLAY). It was an unconditional
+           suppression on a container reka programmatically FOCUSES on open — so a
+           keyboard user landed on an unmarked plate with nothing to show where
+           they were. The plate now takes the house focus ring, `:focus-visible`
+           only (a pointer-opened panel must not paint the keyboard ring), drawn as
+           the same outline `.focus-ring` draws, at rest clear. */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+    }
+    /* Its tween weighs nothing, so the rung it composes keeps its own list, which
+       carries the ring's leg (glass/ladder.css). */
+    :where(.popover-content) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+    .popover-content:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+
+    /* ── Scrollbar ── */
+    .scrollbar-hidden {
+        scrollbar-width: none;
+    }
+    .scrollbar-hidden::-webkit-scrollbar {
+        display: none;
+    }
+
+    /* Tokenized thin scrollbar. Standard `scrollbar-width` +
+       `scrollbar-color` (Baseline Widely, Chromium 121+) is the primary path,
+       reading `--scrollbar-{thumb,track}` (auto-dark via `--muted-foreground`).
+       The legacy `::-webkit-scrollbar` family is the SOLE fallback for older
+       WebKit/Blink, gated on `@supports not (scrollbar-color: auto)` so modern
+       engines never paint it — not a live+dead alias. */
+    .scrollbar-thin {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    }
+    @supports not (scrollbar-color: auto) {
+        .scrollbar-thin::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        .scrollbar-thin::-webkit-scrollbar-track {
+            background: var(--scrollbar-track);
+        }
+        .scrollbar-thin::-webkit-scrollbar-thumb {
+            background: var(--scrollbar-thumb);
+            border-radius: var(--radius-pill);
+        }
+    }
+
+    /* ── Focus ring — auto-activates on :focus-visible ──
+       THE INDICATOR LEAVES `box-shadow`, AND STOPS REWRITING GEOMETRY. Two facts made
+       the shadow form unfixable rather than merely weak. (1) `box-shadow` is also how
+       half this library paints its rim and its lift, so on every surface that carries
+       one the ring did not sit beside the material — it REPLACED it, and on every
+       surface that paints its own shadow at equal specificity the ring lost outright
+       and the cell had no indicator at all. `outline` is a channel nothing else in the
+       cascade competes for, so the indicator now exists on every cell without costing
+       any of them their material. (2) the `border-radius: var(--radius-pill)` write
+       was a GEOMETRY mutation on focus: a dialog ✕, a toast action and a chip cell arm
+       all snapped from their own corner to a stadium the moment they were tabbed to.
+       A focus indicator may not restate the element's shape.
+
+       The ink is the ring's own token, `--focus-ring-color`, at full strength: the
+       page's ink in light and a mid-tone in dark, and a site that sets the token colours
+       every ring. The perimeter rung (0.48) read 2.6 to 3.0:1 on paper, a card, a tinted
+       card and a glass plate, under the 3:1 a ring owes; the token at full strength reads
+       8.5:1 and up in light and 4.5:1 and up in dark on those grounds. The retired
+       `--focus-ring-shadow` recipe carried a 0.30 ring measuring 1.91:1
+       plus an 8px bloom whose whole job was rescuing it — the bloom is gone with the
+       thing it was rescuing, and its own mass spread over 8px was sub-edge (1.17:1)
+       anyway. No rule in the library reads `--focus-ring-shadow` now; it stays defined
+       for sites that read it. */
+    .focus-ring:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+    }
+
+    /* THE RING AT REST. Every ring rests as a clear outline of its own width and place,
+       so focus tweens its ink in and out rather than cutting it, and no width or offset
+       moves. A rule that draws a ring reads its resting style from `--_focus-ring-rest`:
+       solid, or none under forced colours, where the clear ink would be painted in the
+       system's. The tween weighs nothing: a control that writes its own `transition`
+       lists `outline-color` in it, and this serves the rest. */
+    :root {
+        --_focus-ring-rest: solid;
+    }
+    @media (forced-colors: active) {
+        :root {
+            --_focus-ring-rest: none;
+        }
+    }
+    .focus-ring {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: var(--focus-ring-offset);
+    }
+    :where(.focus-ring) {
+        transition: outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    /* ── Hairline-accent — 0.5px catch-light + under-shadow pair ──
+       Composes the canonical `--border-hairline` token (tokens.css §
+       Glass-decorative). Adopt at any surface that wants the canonical
+       2-stop hairline (dock surfaces). Auto-mirrors
+       in dark via the .dark token override. */
+    .hairline-accent {
+        box-shadow: var(--border-hairline);
+    }
+
+    /* ── Interactive item (hover bg + focus ring + active scale) ── */
+    /* THE LIGHT LEGS RIDE THE ENGAGEMENT ENVELOPE, NEVER A GENERIC DURATION.
+       `control-engage` is the envelope row whose rider IS this surface ("the engagement
+       wash and bloom on a control surface, cooling well after the finger leaves"), so
+       the clock comes from the register that owns the light channel rather than from
+       whatever generic duration sits nearest. A generic clock here lands outside the
+       published acknowledge budget (`ACKNOWLEDGE_WINDOW_MS`, 150ms) on the one recipe
+       most of the library's interactive surfaces compose.
+
+       THE ASYMMETRY IS CARRIED BY WHICH RULE OWNS WHICH CLOCK, never by a JS timer: a
+       transition reads its timing from the state it lands IN, so the `:hover` rule owns
+       the ATTACK (the answer) and this base rule owns the RELEASE (the cooling). That is
+       the light channel's charter direction — release outlives attack — and it is
+       deliberately the opposite of the spatial leg's, whose `--spring-*-exit-duration`
+       is 0.6 × its entry. `ENGAGE_LADDER.LADDER_EXIT_LAW` rules the two directions so
+       neither gate argues with the other.
+
+       TWO CONTROL CHANNELS, AND THEY ARE NOT INTERCHANGEABLE. The same surface legs are
+       clocked by an ATTACK channel and a RELEASE channel, by design:
+         · ATTACK — `--duration-control` (0.12s) at `@utility transition-control`
+           (utilities/btn.css) and `--engage-control-engage-attack` at this seat. Both
+           must land inside `ACKNOWLEDGE_WINDOW_MS`. That is exactly what btn.css's
+           strike of the 0.2s calm clock forbids, and that strike binds the ATTACK
+           channel ONLY — it is not an argument against a slower release.
+         · RELEASE — `--engage-control-engage-release`, deliberately SLOWER than its
+           attack by `LADDER_EXIT_LAW.light`. A release pulled down to the attack beat
+           reads as a cut, which is the defect the envelope table exists to forbid.
+       Neither figure is minted here: the attack beat is scheme-motion.css's, the
+       envelope pair is `engageEnvelopes.ts`'s.
+
+       A CO-COMPOSED CLASS CAN STILL RESET THIS LIST. `transition` is a shorthand: a
+       class composed alongside this one, in the same layer at equal-or-higher
+       specificity, REPLACES the whole property list rather than merging with it. Every
+       such recipe therefore carries the coherent set — `.tap-squish` / `.button` below,
+       and `.glass-menu-row` (components/_shared/menu/menu.css), which wins over this
+       rule by the import order stated at styles/index.css. A leg added here and not
+       there does not paint on the six menu/command rows that compose both. */
+    .interactive-item {
+        /* identity base */
+        scale: 1;
+        /* A row is pressed like a control, so it reads the control role, bounded by the
+           relay (theme/radius.css): never rounder than the plate that holds it less that
+           plate's pad, so a theme that rounds its controls cannot round a row past its
+           menu. In a menu (10 px, a 12 px pad) that is the 4 px floor; with no plate it is
+           the control corner. A Select's options take the same rule, against their list's
+           corner and its 4 px inset (glass/overlay-plate.css). */
+        border-radius: min(
+            var(--radius-control),
+            max(var(--radius-floor), calc(var(--radius-ctx) - var(--radius-inset)))
+        );
+        user-select: none;
+        /* Its colour legs under reduced motion (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            background-color var(--duration-control) var(--ease-standard),
+            color var(--duration-control) var(--ease-standard),
+            border-color var(--duration-control) var(--ease-standard),
+            box-shadow var(--duration-control) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard);
+        /* The ring at rest (`.focus-ring`). */
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: 2px;
+        transition:
+            background-color var(--engage-control-engage-release) var(--ease-standard),
+            color var(--engage-control-engage-release) var(--ease-standard),
+            border-color var(--engage-control-engage-release) var(--ease-standard),
+            box-shadow var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
+            /* The SPATIAL scale leg rides the
+               spring-derived `--transition-liquid-spatial` DEFAULT (the inversion:
+               weight is now the vocabulary, not a per-site --motion-weight opt-in;
+               was the bare `--ease-standard` bezier). `.motion-calm` opts back out. */
+            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+    }
+    /* G7 HOVER GUARD — "hover does not exist on a coarse pointer, or it is a bug on
+       mobile, which is first-class". On touch `:hover` latches on tap and STAYS
+       latched until something else is tapped, so an unguarded hover rung paints a
+       control as permanently pointed-at.
+       THE TOUCH ANSWER IS THE CONSUMER'S, AND THE GUARD MAY NOT INVENT ONE. Where a
+       consumer composes `.tap-squish`, its press rung is that answer and is deliberately
+       left outside the guard. Where it does not, the consumer owes its own: none of the
+       six shipped rows that compose `.interactive-item` compose `.tap-squish` — they
+       compose `.glass-menu-row`, whose touch answer is reka's `[data-highlighted]`
+       (set AND cleared on pointer interaction, so it cannot latch), guarded on this same
+       law at components/_shared/menu/menu.css. An `.interactive-item` consumer with
+       neither has NO coarse-pointer acknowledgement; that rung is the component rows'
+       to land, and the library-wide census stays visibly RED until they do. */
+    @media (hover: hover) {
+        .interactive-item:hover {
+            background-color: color-mix(in srgb, var(--accent) 50%, transparent);
+            transition:
+                background-color var(--engage-control-engage-attack)
+                    var(--ease-standard),
+                color var(--engage-control-engage-attack) var(--ease-standard),
+                border-color var(--engage-control-engage-attack) var(--ease-standard),
+                box-shadow var(--engage-control-engage-attack) var(--ease-standard),
+                outline-color var(--duration-instant) var(--ease-standard),
+                scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+        }
+    }
+    /* The same inversion, for the same reason: `.interactive-item` declares its own
+       `box-shadow` transition leg, so a ring living on that property fought the row's
+       own surface cross-fade. One indicator recipe, two composers. */
+    .interactive-item:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: 2px;
+    }
+    .interactive-item:active {
+        /* Fold the residual literal press scale onto the canonical
+           `--scale-press*` cohort (`0.98` is the last per-atom press
+           literal, folded here). `--scale-press-sm` (0.97) is
+           the soft press rung the button + slider recipes consume — ONE press
+           vocabulary, no per-atom literal. The 0.98→0.97 delta is sub-perceptual. */
+        scale: var(--scale-press-sm);
+    }
+    .interactive-item:disabled,
+    .interactive-item[data-disabled] {
+        pointer-events: none;
+        opacity: var(--opacity-disabled);
+        cursor: not-allowed;
+    }
+
+    /* ── Tap-squish — universal press-state choreography ──
+       This class composes onto every interactive surface that wants the iOS tap-
+       squish idiom; the press scales to `--scale-press` (0.96, the
+       canonical iOS `.regular` control rung). I keep this as a single
+       canonical rung — NOT a 3-rung ladder. The one outlier I leave
+       alone is the button `0.97` (`--scale-press-sm`), which consumes
+       that rung by name. The dock control now
+       tracks the canonical `--scale-press` (0.96) too (
+       press canon — NOT a deeper `0.92`; ONE source).
+
+       doctrine — the `scale` register is the ONE button/interactive scale
+       register `--spring-press`, reached through `--transition-liquid-spatial`
+       and asserted by the gate across `.button`/`.tap-squish`. The row lands
+       DEAD by construction (LAW 0): a press's liveliness is the squish and the
+       light that answers it, never a positional rebound — so press and hover
+       read as one motion language on the SAME spring.
+
+       The transition lists the SURFACE legs (bg/border/box-shadow/color/
+       opacity) on the bezier `--ease-standard` alongside the spring `scale`
+       leg — the same coherent set `.button` carries. This is load-bearing:
+       `.tap-squish` and `.button` are co-composed on the button base and
+       this `transition` shorthand must not clobber the Button's
+       surface legs down to a scale-only animation (the cascade bug that left
+       every button transitioning ONLY `scale` — the live-readback RED). With
+       both classes carrying the full set, whichever wins the surface cross-
+       fade survives. On a non-button press surface the extra legs are inert
+       unless that prop changes, in which case a smooth cross-fade is the
+       desired interactive read anyway.
+
+       Under PRM I retire the press transform entirely and lean on the
+       consumer's own hover/active bg-tint cascade to acknowledge the
+       press. */
+    .tap-squish {
+        /* identity base */
+        scale: 1;
+        /* The surface legs are the LIGHT channel and read its register's clock
+           (`control-engage` RELEASE, the cooling), never a generic duration.
+           WHAT THIS DOES NOT BUY, STATED SO NOBODY READS IT AS BOUGHT: `.tap-squish`
+           declares no `:active` light clock of its own, so the clock governing a
+           press-time colour change here is this base rule's — the RELEASE leg, which by
+           `LADDER_EXIT_LAW.light` is deliberately the SLOWER of the two and therefore
+           sits OUTSIDE `ACKNOWLEDGE_WINDOW_MS` (150ms). Under PRM, where the press
+           transform retires (the ruling four paragraphs up) and the cross-fade is the
+           whole acknowledgement, that is the constraint that binds: the press's answer
+           is a release-clocked fade, not an attack-clocked one. Closing it means giving
+           the press rung its OWN `:active` light rule on the press envelope
+           (`press-drain`, whose attack is the fastest in the register) — that is the
+           press row's cut, and this row's own bracket forbids rewiring `press-drain`
+           here. What the re-point does buy is the POINTER path: the attack clock on the
+           `:hover` rule above, inside the window. */
+        transition:
+            background-color var(--engage-control-engage-release) var(--ease-standard),
+            border-color var(--engage-control-engage-release) var(--ease-standard),
+            box-shadow var(--engage-control-engage-release) var(--ease-standard),
+            color var(--engage-control-engage-release) var(--ease-standard),
+            opacity var(--engage-control-engage-release) var(--ease-standard),
+            outline-color var(--duration-instant) var(--ease-standard),
+            /* The scale leg reads the shared
+               `--transition-liquid-spatial` vocabulary token (it resolves to
+               `--spring-press`) on that row's OWN clock — the clock fence: a spring
+               replayed over a foreign span is the curve compressed. `.motion-calm`
+               opts the press out of overshoot in lockstep with the atoms above. */
+            scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+        transform-origin: center center;
+    }
+    .tap-squish:not([data-press-armed]):active {
+        scale: var(--scale-press);
+    }
+    @media (prefers-reduced-motion: reduce) {
+        .tap-squish:not([data-press-armed]):active,
+        .interactive-item:active {
+            /* Reset to the longhand identity (not `transform: none`) so the
+               press scale is neutralized under PRM. A menu row shows its press by
+               its fill there (components/_shared/menu/menu.css). */
+            scale: 1;
+        }
+    }
+
+}
+/* utilities/base-misc.css
+   The @layer components FORM/INTERACTION TAIL — depth-text,
+   preserve-3d, ios input fix, fading-scroll (scroll-state-driven edge fade) +
+   the @supports (animation-timeline: scroll()) native path, deferred-section,
+   gold-shimmer, kbd.
+   this partial holds the post-tap-squish tail so
+   each partial stays under the no-god-module 500-line bound. @import-ed by
+   utilities.css IMMEDIATELY AFTER base.css — two adjacent same-`@layer
+   components` blocks compose identically, so the dist is byte-isomorphic. The
+   @property --fade-start/--fade-end registrations the .fading-scroll rules read
+   stay in base.css (source-order BEFORE this partial). See
+   docs/precepts/design-idioms.md §cohesion-aware partials. */
+
+@layer components {
+    /* ── Depth text (layered offset stamp) ──
+       Composes the `--text-shadow-depth` @theme identity token (the
+       hard offset stack + soft ambient tail) instead of a hand-rolled multi-stop
+       literal. The token holds the stack inside the `@theme` defs (gate 4) and
+       re-tints under `.dark` via `--shadow`/`--shadow-color` BY CONSTRUCTION. */
+    .depth-text {
+        --depth-color-primary: var(--primary);
+
+        color: var(--depth-color-primary);
+        text-shadow: var(--text-shadow-depth);
+    }
+
+    /* ── 3D preserve ── */
+    .preserve-3d {
+        transform-style: preserve-3d;
+    }
+
+    /* ── iOS input font-size fix (prevent auto-zoom) ── */
+    .ios input,
+    .ios select,
+    .ios textarea,
+    .ios [contenteditable] {
+        font-size: max(1rem, 1em);
+    }
+
+    /* ── Fading scroll — the scroll-STATE-driven edge fade ──
+       `<FadingScroll>`'s recipe. Each edge's ramp width is a registered
+       `--fade-start` / `--fade-end` custom (above, default 0px = SHARP), driven
+       by the
+       `scroll(self)` timeline so the start edge feathers only past `scroll > 0`
+       and the end edge only while trailing overflow remains.
+
+       The root IS the scroll port (the component sets overflow via the consumer's
+       utilities — `overflow-x-auto` / `overflow-y-auto` come from the class the
+       consumer passes; the axis floor below sets the OTHER axis). The 4-stop
+       mask reads the two customs; at rest both are 0px so the gradient is a flat
+       opaque pass-through (no feather). */
+    .fading-scroll {
+        /* The start is the edge the row reads from. */
+        --_fade-to: to right;
+        /* The base mask is axis-specialized by the modifier classes below. The
+           default-x case uses the inline ramp; the y case the block ramp. */
+        mask-image:
+            linear-gradient(
+                var(--_fade-to),
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+    .fading-scroll:dir(rtl) {
+        --_fade-to: to left;
+    }
+    .fading-scroll--x {
+        overflow-x: auto;
+        mask-image:
+            linear-gradient(
+                var(--_fade-to),
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+    .fading-scroll--y {
+        overflow-y: auto;
+        mask-image:
+            linear-gradient(
+                to bottom,
+                transparent 0,
+                black var(--fade-start),
+                black calc(100% - var(--fade-end)),
+                transparent 100%
+            ),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black),
+            linear-gradient(black, black);
+    }
+
+    /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
+       the mask clips whatever paints outside the port's box. Four more mask layers hold
+       the ring's band opaque along each edge, so the fade keeps its place and the ring
+       shows whole. At rest the ring is clear (`.focus-ring`) and the bands have no
+       size; focus opens the bands as it inks the ring, on the ring's clock. */
+    .fading-scroll {
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+        outline-offset: calc(-1 * var(--focus-ring-width));
+        mask-size: 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
+        mask-position: 0 0, top, bottom, left, right;
+        mask-repeat: no-repeat;
+        /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
+        --_transition-reduced:
+            outline-color var(--duration-instant) var(--ease-standard),
+            mask-size var(--duration-instant) var(--ease-standard);
+        transition:
+            outline-color var(--duration-instant) var(--ease-standard),
+            mask-size var(--duration-instant) var(--ease-standard);
+    }
+    .fading-scroll:focus-visible {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        mask-size:
+            100% 100%,
+            100% var(--focus-ring-width),
+            100% var(--focus-ring-width),
+            var(--focus-ring-width) 100%,
+            var(--focus-ring-width) 100%;
+    }
+
+    /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
+       timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
+       Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
+       wrapped in `prefers-reduced-motion: no-preference` — the fade is a
+       LEGIBILITY cue, not motion, so it stays present under PRM (it merely stops
+       interpolating; the discrete overflow-edge presence stays correct, and the
+       registered customs make even the static endpoints land right). */
+    @supports (animation-timeline: scroll()) {
+        /* The start edge: from sharp (0) to feathered, completing within the
+           first `--fade-scroll-width` of scroll — so at `scroll = 0` the start is
+           SHARP and it ramps in only once the user genuinely scrolls past. */
+        @keyframes gl-fade-start-in {
+            from {
+                --fade-start: 0px;
+            }
+            to {
+                --fade-start: var(--fade-scroll-width);
+            }
+        }
+        /* The end edge: feathered while trailing overflow remains, ramping OUT to
+           sharp over the last `--fade-scroll-width` of scroll — so at the scroll
+           end (no trailing overflow) the end is SHARP. */
+        @keyframes gl-fade-end-out {
+            from {
+                --fade-end: var(--fade-scroll-width);
+            }
+            to {
+                --fade-end: 0px;
+            }
+        }
+        /* x axis — `scroll(self inline)`; two animations on the ONE element, each
+           gated by `animation-range` to the start / end sliver of the scroll
+           distance. `fadeStart`/`fadeEnd` props toggle their respective
+           animation off via the `[data-fade-*]` presence attrs. */
+        .fading-scroll--x[data-fade-start] {
+            animation: gl-fade-start-in linear both;
+            animation-timeline: scroll(self inline);
+            animation-range: 0 var(--fade-scroll-width);
+        }
+        .fading-scroll--x[data-fade-end] {
+            animation: gl-fade-end-out linear both;
+            animation-timeline: scroll(self inline);
+            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
+        }
+        /* BOTH edges on one element compose as two named animations. */
+        .fading-scroll--x[data-fade-start][data-fade-end] {
+            animation:
+                gl-fade-start-in linear both,
+                gl-fade-end-out linear both;
+            animation-timeline: scroll(self inline), scroll(self inline);
+            animation-range:
+                0 var(--fade-scroll-width),
+                calc(100% - var(--fade-scroll-width)) 100%;
+        }
+        /* y axis — `scroll(self block)`. */
+        .fading-scroll--y[data-fade-start] {
+            animation: gl-fade-start-in linear both;
+            animation-timeline: scroll(self block);
+            animation-range: 0 var(--fade-scroll-width);
+        }
+        .fading-scroll--y[data-fade-end] {
+            animation: gl-fade-end-out linear both;
+            animation-timeline: scroll(self block);
+            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
+        }
+        .fading-scroll--y[data-fade-start][data-fade-end] {
+            animation:
+                gl-fade-start-in linear both,
+                gl-fade-end-out linear both;
+            animation-timeline: scroll(self block), scroll(self block);
+            animation-range:
+                0 var(--fade-scroll-width),
+                calc(100% - var(--fade-scroll-width)) 100%;
+        }
+    }
+
+    /* ── Deferred section — render-skip an offscreen subtree ──────
+       `content-visibility: auto` skips layout/paint/style of an offscreen
+       subtree — the INP-under-load lever (heavy-substrate consumers).
+       `contain-intrinsic-size: auto <estimate>` is measurement-safe: the `auto`
+       prefix makes the engine REMEMBER the last-rendered size (no scroll-jump on
+       re-entry); plain `<estimate>` freezes the section + thrashes the scrollbar
+       — the trap this closes. Estimate is token-driven (`--deferred-section-
+       size`, default 30rem). `.deferred-section--cached` →
+       `content-visibility: hidden` (always skipped, state CACHED — cheaper to
+       re-show than `display:none`). Baseline Widely; unsupporting engines render
+       normally. JS HOOK: the engine fires `contentvisibilityautostatechange`
+       { skipped } at the render-skip boundary — pair with `useRAFLoop`
+       pause/resume: `el.addEventListener('contentvisibilityautostatechange',
+       e => e.skipped ? loop.pause() : loop.resume())`. */
+    .deferred-section {
+        content-visibility: auto;
+        contain-intrinsic-size: auto var(--deferred-section-size, 30rem);
+    }
+    .deferred-section--cached {
+        content-visibility: hidden;
+        contain-intrinsic-size: auto var(--deferred-section-size, 30rem);
+    }
+
+    /* ── Stable scroll gutter — the no-shift discipline for overlay-hosting
+       route scrollers ──────────────────────────────────
+       An app-shell route scroller that hosts portaled picker/menu overlays
+       (Select / DropdownMenu / any reka overlay that locks body scroll on open)
+       RESERVES a stable scrollbar gutter so the lock-induced scrollbar removal
+       removes no layout space — the centred content does not reflow and the
+       trigger does not twitch left/right (USER-DEFECTS §F, the classic
+       space-taking-scrollbar reflow).
+
+       The ROOT reserves its gutter by default (U/B7 D-2, below): the page's own
+       scroller is the viewport, and the root is where a scroll lock now sits. A
+       consumer route scroller that is not the root opts in with this utility (the
+       demo `.demo-main-scroller` is the reference adoption).
+
+       Baseline-newly-available: Chrome 94+, Firefox 97+, Safari 18.2+ — a
+       non-supporting engine ignores the property (the gutter just isn't
+       reserved, the legacy behaviour). */
+    .scroll-gutter-stable {
+        scrollbar-gutter: stable;
+    }
+
+    /* The root keeps a stable gutter, so a lock on the root (ExpandableContainer)
+       or a classic scrollbar appearing with content never shifts the layout. */
+    :where(html) {
+        scrollbar-gutter: stable;
+    }
+
+    /* The static gold gradient remains visible under reduced motion; only its
+       position sweep is gated. */
+    .gold-shimmer {
+        background: linear-gradient(90deg, var(--color-gold-dark), var(--color-gold-light), var(--color-gold), var(--color-gold-light), var(--color-gold-dark));
+        background-size: 250% 100%;
+        background-clip: text;
+        -webkit-background-clip: text;
+        color: transparent;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        .gold-shimmer {
+            animation: metal-shimmer-sweep var(--duration-shimmer) linear infinite;
+        }
+    }
+
+    /* ── Keyboard key ── */
+    .kbd {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 1.5rem;
+        min-width: 1.5rem;
+        padding: 0 0.375rem;
+        font-family: var(--font-mono);
+        font-size: var(--type-micro);
+        background: var(--muted);
+        border: 1px solid var(--border);
+        border-radius: var(--radius-mark);
+        box-shadow: 0 1px 0 1px color-mix(in srgb, var(--border) 30%, transparent);
+        line-height: 1;
+    }
+
+}
+
+/* ── @utility ghost-slot ────────────────────────────────
+   The ONE dashed-outline placeholder register: everywhere a slot is empty / a
+   thing is a placeholder / an affordance is "add something here", the surface
+   reads this — a dashed-outline plate, consistently rounded (--radius-card),
+   calm-muted, that reads unmistakably "this is a placeholder, not a filled
+   surface." The 6 ad-hoc `rounded-{md,2xl,card} border border-dashed
+   border-border bg-{card,background}` forks (three radii, three hosts, three
+   pads) COLLAPSE onto this ONE register: ONE radius, ONE faint-wash host, ONE
+   muted ink, ONE warm dashed hairline.
+
+   WARM-NOT-GREY: the dashed hairline is the warm-ink at 22%
+   (a color-mix off --foreground, the warm identity), NEVER a grey
+   `border-border` — the ghost must read warm-material, not grey.
+
+   GLASS-ADJACENT, not opaque: the host is a faint glass-wash (the rebuilt
+   material reads THROUGH it), NOT a flat opaque `bg-card` slab — so the ghost
+   reads "empty," not "filled," and the D1 grey-plate regression cannot re-enter
+   through the placeholder.
+
+   THE ONE PLACEHOLDER REGISTER. [BK #55] the fence used to bind two ways —
+   this rectangle against `WatercolorDot variant="ghost"`, the seeded-blob
+   silhouette that carried the empty-PALETTE-slot affordance. That component
+   RELOCATED to value.js, so the second side is gone and this recipe is the
+   library's only placeholder. A future blob-silhouette slot mints its own
+   register; it never forks this rectangle. */
+@utility ghost-slot {
+    border: 1px dashed color-mix(in srgb, var(--foreground) 22%, transparent);
+    border-radius: var(--radius-card);
+    background: color-mix(in oklab, var(--glass-plate-wash), transparent 40%);
+    color: var(--muted-foreground);
+}

@@ -1,0 +1,3 @@
+fix(chip): a large Chip follows a site's sans face, as it did on 11.5
+
+`text-body` names glass's text face, and beside it the build refuses `font-sans`, so a site's `--font-sans` stopped reaching the largest Chip. Its size, leading and weight are written as they are and its face is `font-sans` again.

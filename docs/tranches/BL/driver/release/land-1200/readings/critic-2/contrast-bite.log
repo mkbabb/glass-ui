@@ -1,0 +1,55 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1200/trees/c2
+
+ ❯ tests/styles/contrast-edge.browser.test.ts (2 tests | 2 failed) 258ms
+   × light: an invalid control keeps its red edge when it is chosen 76ms
+   × dark: an invalid control keeps its red edge when it is chosen 51ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/styles/contrast-edge.browser.test.ts > light: an invalid control keeps its red edge when it is chosen
+ FAIL  tests/styles/contrast-edge.browser.test.ts > dark: an invalid control keeps its red edge when it is chosen
+AssertionError: expected [ '2px rgb(1, 2, 3)', …(13) ] to deeply equal [ '2px rgb(1, 2, 3)', …(13) ]
+
+- Expected
++ Received
+
+  [
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
+    "2px rgb(1, 2, 3)",
+-   "2px rgb(200, 0, 0)",
++   "2px rgb(1, 2, 3)",
++   "2px rgb(1, 2, 3)",
++   "2px rgb(1, 2, 3)",
++   "2px rgb(1, 2, 3)",
++   "2px rgb(1, 2, 3)",
++   "2px rgb(1, 2, 3)",
+    "2px rgb(200, 0, 0)",
+    "1px rgb(128, 128, 128)",
+  ]
+
+ ❯ tests/styles/contrast-edge.browser.test.ts:38:23
+     36|             }),
+     37|         );
+     38|         expect(edges).toEqual([...CHOSEN.flatMap(() => [`2px ${INK}`, …
+       |                       ^
+     39|     } finally {
+     40|         await context.close();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  15:51:03
+   Duration  925ms (transform 29ms, setup 66ms, import 186ms, tests 258ms, environment 274ms)
+

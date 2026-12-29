@@ -1,0 +1,5 @@
+feat(styles)!: each part brings its own stylesheet, and a site's rules win over it
+
+`./styles` is the foundation. A part has one sheet, `dist/styles/<part>.css`, imported by its script and exported by name, with its utilities compiled in, so no site scans glass's files. Every rule of a part's is in `@layer components.glass`. The brand faces load by URL. `./sidebar` and `./styles.css` leave, and the peers are `vue ^3.5.25`, `@vueuse/core`, and `typescript >=6.0`.
+
+Over the minor: every sheet's `rem` still reads `--ui-base-size`. A Select's value lines are a rule of its sheet, since two utilities for one property stop the build. The Table's insets and alignment follow the page's direction. A large Chip wears `text-body`, so no part reads `--text-base`, and MIGRATION no longer names it.

@@ -1,0 +1,3 @@
+docs(fading-scroll): a feather comes off a whole row by its width, and its room stays
+
+A port at its top still has its end feather over the row there, so "leave both on, nothing at rest is faded" was wrong for a port whose script lands a whole row at an edge. Such a port keeps the prop on and sets `--fade-end` or `--fade-start` to 0px. The recipe does not change.

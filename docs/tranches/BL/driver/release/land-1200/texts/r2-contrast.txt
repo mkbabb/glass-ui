@@ -1,0 +1,3 @@
+fix(a11y): an invalid control that is also chosen keeps its red edge under more contrast
+
+The chosen edge weighed (0,2,0) through `[aria-current]:not(…)` in its `:is()`, over the invalid rule at (0,1,0), so 9dab64815 did not cure this as its message says. The whole list now sits in `:where()`. A new browser test computes the edge for six chosen states, in light and dark.

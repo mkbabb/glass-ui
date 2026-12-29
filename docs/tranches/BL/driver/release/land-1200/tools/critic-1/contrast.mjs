@@ -1,0 +1,8 @@
+// contrast.mjs [engine]: an invalid control that is also chosen, under more contrast: which edge it draws, 11.5.0's accessibility.css against the head's.
+import { createRequire } from "node:module"; import { readFileSync } from "node:fs"; import { dirname, join } from "node:path"; import { fileURLToPath } from "node:url";
+const L = join(dirname(fileURLToPath(import.meta.url)), "../.."); const pw = createRequire("/Users/mkbabb/Programming/.glass-release-1140/node_modules/playwright/package.json")("playwright");
+const e = process.argv[2] ?? "chromium", b = await pw[e].launch();
+try { for (const t of ["c1base", "c1", "tried"]) for (const colorScheme of ["light", "dark"]) { const c = await b.newContext({ contrast: "more", colorScheme }); try { const p = await c.newPage();
+  const css = readFileSync(join(L, "trees", t === "tried" ? "c1" : t, "dist/styles/accessibility.css"), "utf8").replace(/@import[^;]*;/g, "").replace(/^([\s\S]*?prefers-contrast: ?more\)\s*\{\s*):is\(/, t === "tried" ? "$1:where(" : "$1:is(");
+  await p.setContent(`<!doctype html><style>:root{--destructive:rgb(200,0,0)} button{color:rgb(1,2,3);border:1px solid gray}${css}</style><button id=a aria-invalid=true aria-pressed=true>x</button><button id=b aria-pressed=true>x</button><button id=c data-state=on class=glass-chip__toggle>x</button><button id=d class=glass-menu-row aria-checked=true>x</button>`);
+  console.log(e, t, colorScheme, JSON.stringify(await p.evaluate(() => ["a", "b", "c", "d"].map((i) => { const s = getComputedStyle(document.getElementById(i)); return i + " " + s.borderTopWidth + " " + s.borderTopColor; })))); } finally { await c.close(); } } } finally { await b.close(); }

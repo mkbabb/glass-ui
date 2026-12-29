@@ -1,0 +1,3 @@
+feat(overlay)!: one contract for where an overlay stands, what closes it and which box holds it
+
+A modal Dialog or Sheet is drawn in the browser's top layer. A menu, list, popover or hint opened inside a box is drawn in that box, in a layer of its own where the box is native. Escape is marked by the overlay it closes. The gap from a trigger, the edge and the rung come from one table. Every Dialog fits the screen and scrolls, and a Popover is as wide as its content. `DialogContent`'s `scroll`, `--z-fullscreen`, `useSpringMount` and `vReveal` leave, and the entrance attribute is `data-glass-reveal`.

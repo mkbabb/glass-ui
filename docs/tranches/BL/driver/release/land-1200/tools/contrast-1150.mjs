@@ -1,0 +1,6 @@
+// contrast-1150.mjs <before.css> <after.css>: the new test's reading on 11.5.0's accessibility.css, as it stands and with for-1150/contrast.patch, in Chromium.
+import { createRequire } from "node:module"; import { readFileSync } from "node:fs";
+const pw = createRequire("/Users/mkbabb/Programming/.glass-release-1140/node_modules/playwright/package.json")("playwright"); const b = await pw.chromium.launch();
+try { for (const f of process.argv.slice(2)) for (const colorScheme of ["light", "dark"]) { const c = await b.newContext({ contrast: "more", colorScheme }); try { const p = await c.newPage(); const css = readFileSync(f, "utf8").replace(/@import[^;]*;/g, "");
+  await p.setContent(`<!doctype html><style>:root{--destructive:rgb(200,0,0)} button{color:rgb(1,2,3);border:1px solid gray}</style><style>${css}</style><button aria-invalid=true aria-pressed=true>x</button><button aria-pressed=true>x</button><button class=glass-menu-row aria-checked=true>x</button>`);
+  console.log(f.includes("/a/") ? "as it stands" : "patched", colorScheme, await p.evaluate(() => [...document.querySelectorAll("button")].map((e) => { const s = getComputedStyle(e); return s.borderTopWidth + " " + s.borderTopColor; }).join(" | "))); } finally { await c.close(); } } } finally { await b.close(); }

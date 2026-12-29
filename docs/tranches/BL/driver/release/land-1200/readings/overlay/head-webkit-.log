@@ -1,0 +1,107 @@
+PASS z · sel in a Dialog · light 1440 
+PASS z · sel in a Sheet the page keeps live · light 1440 
+PASS z · pop in a Dialog · light 1440 
+PASS z · pop in a Sheet the page keeps live · light 1440 
+PASS z · menu in a Dialog · light 1440 
+PASS z · menu in a Sheet the page keeps live · light 1440 
+PASS z · tip in a Dialog · light 1440 
+PASS z · tip in a Sheet the page keeps live · light 1440 
+PASS z · sel in a Dialog · dark 1440 
+PASS z · sel in a Sheet the page keeps live · dark 1440 
+PASS z · pop in a Dialog · dark 1440 
+PASS z · pop in a Sheet the page keeps live · dark 1440 
+PASS z · menu in a Dialog · dark 1440 
+PASS z · menu in a Sheet the page keeps live · dark 1440 
+PASS z · tip in a Dialog · dark 1440 
+PASS z · tip in a Sheet the page keeps live · dark 1440 
+PASS z · sel in a Dialog · light 390 
+PASS z · sel in a Sheet the page keeps live · light 390 
+PASS z · pop in a Dialog · light 390 
+PASS z · pop in a Sheet the page keeps live · light 390 
+PASS z · menu in a Dialog · light 390 
+PASS z · menu in a Sheet the page keeps live · light 390 
+PASS z · tip in a Dialog · light 390 
+PASS z · tip in a Sheet the page keeps live · light 390 
+PASS z · sel in a Dialog · dark 390 
+PASS z · sel in a Sheet the page keeps live · dark 390 
+PASS z · pop in a Dialog · dark 390 
+PASS z · pop in a Sheet the page keeps live · dark 390 
+PASS z · menu in a Dialog · dark 390 
+PASS z · menu in a Sheet the page keeps live · dark 390 
+PASS z · tip in a Dialog · dark 390 
+PASS z · tip in a Sheet the page keeps live · dark 390 
+PASS z · a site's own z class on the content wins 
+PASS host · sel in a native modal dialog · light 1440 
+PASS host · pop in a native modal dialog · light 1440 
+PASS host · menu in a native modal dialog · light 1440 
+PASS host · tip in a native modal dialog · light 1440 
+PASS host · dlg in a native modal dialog · light 1440 
+PASS host · sheet in a native modal dialog · light 1440 
+PASS host · sel in an ExpandableContainer · light 1440 
+PASS host · pop in an ExpandableContainer · light 1440 
+PASS host · menu in an ExpandableContainer · light 1440 
+PASS host · tip in an ExpandableContainer · light 1440 
+PASS host · an ExpandableContainer enlarged in a Dialog · light 1440 
+PASS host · sel in a native modal dialog · light 390 
+PASS host · pop in a native modal dialog · light 390 
+PASS host · menu in a native modal dialog · light 390 
+PASS host · tip in a native modal dialog · light 390 
+PASS host · dlg in a native modal dialog · light 390 
+PASS host · sheet in a native modal dialog · light 390 
+PASS host · sel in an ExpandableContainer · light 390 
+PASS host · pop in an ExpandableContainer · light 390 
+PASS host · menu in an ExpandableContainer · light 390 
+PASS host · tip in an ExpandableContainer · light 390 
+PASS host · an ExpandableContainer enlarged in a Dialog · light 390 
+PASS host · a dragged row in a Dialog is drawn over it 
+PASS top · dlg over a site's bar · light 1440 
+PASS top · dlg in two shadow roots over a site's bar · light 1440 
+PASS top · sheet over a site's bar · light 1440 
+PASS top · sheet in two shadow roots over a site's bar · light 1440 
+PASS top · dlg over a site's bar · dark 1440 
+PASS top · dlg in two shadow roots over a site's bar · dark 1440 
+PASS top · sheet over a site's bar · dark 1440 
+PASS top · sheet in two shadow roots over a site's bar · dark 1440 
+PASS top · dlg over a site's bar · light 390 
+PASS top · dlg in two shadow roots over a site's bar · light 390 
+PASS top · sheet over a site's bar · light 390 
+PASS top · sheet in two shadow roots over a site's bar · light 390 
+PASS top · dlg over a site's bar · dark 390 
+PASS top · dlg in two shadow roots over a site's bar · dark 390 
+PASS top · sheet over a site's bar · dark 390 
+PASS top · sheet in two shadow roots over a site's bar · dark 390 
+PASS top · a toast stands over a Dialog that opened after it 
+PASS top · a toast raised while a Dialog is open stands over it 
+PASS top · a Dialog opens over a Sheet the page keeps live 
+PASS top · a Sheet that isn't modal, opened by a Dialog's button, stands over it 
+PASS top · the second Dialog stands over the first, wherever it was declared 
+PASS top · one Dialog closes as the next opens 
+PASS focus · dlg takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · sheet takes the focus, hides the page, goes round on Tab and gives it back 
+PASS focus · dlg with an autofocus field gives the focus back 
+PASS focus · dlg with an autofocus field gives the focus back in two shadow roots 
+PASS focus · sheet with an autofocus field gives the focus back 
+PASS focus · sheet with an autofocus field gives the focus back in two shadow roots 
+PASS focus · a live Sheet opened from a Dialog gives the focus back to its button on Escape 
+PASS focus · a live Sheet opened from an enlarged figure gives the focus back to its button on Escape 
+PASS focus · a toast that holds an autofocus button takes no focus as a Dialog opens 
+PASS escape · sel · light 1440 
+PASS escape · pop · light 1440 
+FAIL escape · menu · light 1440 {"error":"TimeoutError: page.goto: Timeout 4000ms exceeded."}
+FAIL escape · tip · light 1440 {"error":"TimeoutError: page.goto: Timeout 4000ms exceeded."}
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+browserContext.close: Target page, context or browser has been closed
+Browser logs:
+
+<launching> /Users/mkbabb/Library/Caches/ms-playwright/webkit-2311/pw_run.sh --inspector-pipe --headless --no-startup-window
+<launched> pid=11612
+[pid=11612] <gracefully close start>
+    at async cell (/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1200/w/overlay/witness/lib.mjs:59:103)
+    at async file:///Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/release/land-1200/w/overlay/witness/contract.mjs:86:9 {
+  log: []
+}
+
+Node.js v26.0.0
