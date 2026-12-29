@@ -32,9 +32,6 @@ row here that the manifest does not carry is a bug in this file.
 - **The keyframes/value.js spine.** Glass consumes Keyframes 6 and the
   `@mkbabb/value.js/color`, `/css` and `/easing` capabilities from Value 4. The removed
   Value root is neither imported nor externalized.
-- **HandMark geometry has no peer.** The hand-mark stroke laws are in-house and
-  closed-form (`src/components/handmark/stroke.ts`); no freehand or brush-geometry
-  package is imported, externalized or declared.
 - **Cross-repository boundaries.** Consume immutable package artifacts and record the
   exact public capability required. Do not edit sibling source as a substitute for an
   honest producer release or force an incompatible peer graph.

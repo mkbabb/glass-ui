@@ -3138,7 +3138,7 @@ name or named successor has left since carry that removal too:
 | `CardTier` | type | removed 8.0.0 from `/card` — already folded onto the shared `surface` axis at 5.0.0; use `SurfaceProps["tier"]` / `SurfaceTier` (/axes) |
 | `CardVariant` | type | removed 8.0.0 — the `variant` trio is the one `selected` boolean (presence, not truth) |
 | `CelebrationBurstPreset` | type | removed 5.0.0 — dead-composable sweep; `useCelebrationBurst` retired (0 consumers) |
-| `ClickDelegateOptions` | type | `/sidebar` |
+| `ClickDelegateOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
 | `ColorHarmony` | type | `/color` (`deriveHue`'s second argument, and `DeriveBlobPaletteOptions.harmony`) |
 | `ColorResolver` | type | ~~`/color`~~ removed 10.0.0 with `defaultBlobColorResolver` (see _Two names leave `./color`_ under 10.0.0) |
 | `CompletionSealProps` | type | ~~`/completion-seal`~~ removed 8.0.0 — `./completion-seal` retired; no successor (see _Deleted — `CompletionSeal`_ under 8.0.0) |
@@ -3195,7 +3195,7 @@ name or named successor has left since carry that removal too:
 | `InkPath` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
 | `InstrumentChassisPhase` | type | removed 7.0.0 — phase → state; use `InstrumentChassisState` (/instrument-chassis) (`InstrumentChassisState` left with `./instrument-chassis` at 8.0.0 (see _Deleted — `InstrumentChassis`_ under 8.0.0); no successor) |
 | `JumpTerm` | type | `/easing` |
-| `LazyLoaderOptions` | type | `/sidebar` |
+| `LazyLoaderOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
 | `LiquidRevealPreset` | type | ~~`/motion`~~ removed 12.0.0 — no successor (see _Motion_ under 12.0.0) |
 | `MarkBox` | type | ~~`/handmark`~~ removed 9.0.0 — no successor (see _Eight `./handmark` types leave with the barrel's reshape_ under 9.0.0) |
 | `MAX_NUCLEI` | const | `/aurora` |
@@ -3222,8 +3222,8 @@ name or named successor has left since carry that removal too:
 | `PointerVec2` | type | `/motion-core` |
 | `ScrollCardHeaderProps` | type | removed 7.0.0 — ScrollCard family retired; compose `Card` within a scroll container |
 | `ScrollCardProps` | type | removed 7.0.0 — ScrollCard family retired; compose `Card` within a scroll container |
-| `ScrollToOptions` | type | `/sidebar` |
-| `ScrollTrackerOptions` | type | `/sidebar` |
+| `ScrollToOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `ScrollTrackerOptions` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
 | `SearchableItem` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
 | `SearchIndex` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
 | `SearchResult` | type | ~~`/search`~~ removed 9.0.0 (the whole `./search` subpath left; nothing replaced it) |
@@ -3237,9 +3237,9 @@ name or named successor has left since carry that removal too:
 | `SegmentedTabsVariant` | type | `/tabs` |
 | `SelectableChipVariants` | type | removed 5.0.0 — renamed → `ChipVariants` (/chip) |
 | `SheetVariants` | type | removed 5.0.0 — /sheet folded onto `<DialogContent placement>` (/dialog) |
-| `SidebarIndexEntry` | type | `/sidebar` |
-| `SidebarSection` | type | `/sidebar` |
-| `SidebarState` | type | `/sidebar` |
+| `SidebarIndexEntry` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `SidebarSection` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `SidebarState` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
 | `SliderVariants` | type | removed 7.0.0 — use `Slider` `variant`/`size` props + `SliderVariant`/`SliderSize` (/slider) |
 | `SpaViewProps` | type | removed 7.0.0 — /spa-view retired; compose Vue `KeepAlive` + `Transition` |
 | `SpringPresetName` | type | `/motion` |
@@ -3257,8 +3257,8 @@ name or named successor has left since carry that removal too:
 | `ToastVariant` | type | removed 5.0.0 — the tone vocabulary replaces `variant`; use `Tone` (/axes) |
 | `ToggleChipVariants` | type | removed 5.0.0 — /toggle-chip folded onto `<Chip>` (/chip) |
 | `ToggleVariants` | type | removed 7.0.0 — use `ToggleGroupItem` inside `ToggleGroup`; the recipe is private (/toggle-group) |
-| `TreeIndexEntry` | type | `/sidebar` |
-| `TreeNode` | type | `/sidebar` |
+| `TreeIndexEntry` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
+| `TreeNode` | type | ~~`/sidebar`~~ removed 12.0.0 — copy it from the demo (see _Package_ under 12.0.0) |
 | `TriggerPoint` | type | `/motion-core` |
 | `UseAccentToneOptions` | type | `/color` |
 | `UseAccentToneReturn` | type | `/color` |

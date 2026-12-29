@@ -117,7 +117,7 @@ const leave = useLeaveFinished({
                 // scale and no blur) — the SAME transition contract the Dialog/Sheet/Popover
                 // ride (the toast enters exactly like the dialog, no bespoke transient fork).
                 // It fades in where it sits, never sliding in from a viewport edge. The reka
-                // `tw-animate-css` `data-[state=open]:animate-in` / `animate-out` /
+                // `data-[state=open]:animate-in` / `animate-out` /
                 // `slide-in-from-*-full` / `fade-out-80` chain + the own
                 // `transition-[opacity, transform]` are RETIRED (clean break, no alias) —
                 // `.glass-reveal` owns the data-state enter (via @starting-style), and the

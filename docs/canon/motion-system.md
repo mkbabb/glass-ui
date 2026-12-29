@@ -49,8 +49,7 @@ product.
 Every top-layer surface MATERIALIZES as glass coalescing — scales + fades + decongests
 (`filter: blur(4px)→0`) from its trigger/anchor on a snappy/bouncy spring, never a flat
 fixed-bezier zoom-95. `.glass-reveal` (`src/styles/glass/reveal.css`) is the zero-JS top-
-layer default; `useLiquidReveal` is the source-rect bloom JS refinement (composes kf
-`ElementMorph` + `springTimingFunction`); `useDockCtaReceive` is the bloom's inverse (an
+layer default; `useElementMorph` is the source-rect bloom in script (composes kf `ElementMorph`); `useDockCtaReceive` is the bloom's inverse (an
 external CTA morphs onto a dock control). `popover-animate` + `slide-in-from-side` retired
 as a clean break.
 

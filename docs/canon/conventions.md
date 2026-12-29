@@ -55,10 +55,10 @@ host-sized icon does not false-merge against the base `size-4`.
 ## The token-first ring registers
 
 - **`.focus-ring`** — every interactive atom composes the `.focus-ring` utility
-  (`utilities.css`, keyed off `--focus-ring-shadow`) rather than the inline
+  (`utilities.css`, keyed off `--focus-ring-color`) rather than the inline
   `focus-visible:ring-2 ring-ring` chain. ONE token re-tints every focus ring library-
   wide from a single override (AW.W26).
-- **`--invalid-ring`** — the destructive twin of `--focus-ring-shadow`, minted ONCE in
+- **`--invalid-ring`** — the invalid control's ring, minted ONCE in
   `tokens/scale-paper.css` (+ `--invalid-ring-tint`) and read everywhere (the `.input-pill`
   focus arm, SelectTrigger, ComboboxInput, TagsInput) via `box-shadow: var(--invalid-ring)`
   — a consumer retints every invalid ring library-wide from a single override (BB.W-INVALID-RING).
