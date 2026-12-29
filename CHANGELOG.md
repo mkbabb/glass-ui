@@ -17,6 +17,7 @@ write in its place, and there are no aliases.
 - **Nineteen more entries need a CSS loader in plain Node**, `/button`, `/card`, `/dock` and `/menu` among them, because their scripts import their stylesheets. Bundlers need nothing. MIGRATION.md names them all and gives the loader.
 - A disclosure's text keeps its own leading (1.4) on every page. A page whose Tailwind had not met the theme value inherited its parent's.
 - A dock's dropdown trigger keeps its corner while it has the keyboard's focus. It took the control corner before.
+- With more contrast, an invalid control that is also chosen keeps its red edge. The chosen edge took it.
 - In forced colours a selected DataTable card draws its edge in the system's highlight colour. The focus ring's rule came later and took it.
 
 ### Fonts

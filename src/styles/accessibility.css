@@ -11,7 +11,9 @@
    is marked once, on its root, and its toggle inside takes no mark. */
 @layer components.glass {
     @media (prefers-contrast: more) {
-        :is(
+        /* `:where`, so the rule weighs nothing and a control that is chosen and also invalid
+           keeps the invalid edge, below. */
+        :where(
             [aria-current]:not([aria-current="false"]),
             [aria-selected="true"],
             [aria-pressed="true"],
