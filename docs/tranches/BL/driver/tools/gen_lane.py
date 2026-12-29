@@ -5,6 +5,7 @@ name, dirname, prefix, subject, desc, brief_file, now = sys.argv[1:8]
 DRV = "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/"
 src = open(DRV + "bl-1131-mix-crash.js").read()
 brief = open(brief_file).read().strip().replace("{NOW}", now)
+brief += " Never git fetch, clone or pull the main repository into a tree of yours: it copies 5 GB of history and stops every session's browser runs. Take a base with git -C <checkout> archive <commit>."
 def js_dq(t): return t.replace("\\", "\\\\").replace('"', '\\"').replace("\n", "\\n")
 def js_sq(t): return t.replace("\\", "\\\\").replace("'", "\\'")
 s = src
