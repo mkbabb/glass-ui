@@ -43,9 +43,9 @@ at rest looks as it did, but for a few Select triggers styled in ways listed und
     trigger keeps its height and its one line, and doesn't grow with the text either. For one
     line in type of your own, set `-webkit-line-clamp: 1` on the trigger's `span`.
   - **`height: auto` in your own CSS, or a percentage of a parent with no height.** Under a
-    mouse the trigger loses its block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps
-    its height, or set the `min-height` you want. On touch, one with a `min-height` under
-    44px goes from 42px to 44px.
+    mouse the trigger loses its block padding, so 42.6px becomes 26.6px. Use the class
+    `h-auto` or `h-full` and it keeps its height, or set the `min-height` you want. On touch,
+    one with a `min-height` under 44px goes from 42px to 44px.
   - **Content taller than the trigger**, such as two lines of your own markup. It stood out
     past the edge, and now the trigger holds it: 40px becomes 51.2px for two lines.
   - **A height less than one line and the border.** `h-6` goes from 24px to 26.6px.
