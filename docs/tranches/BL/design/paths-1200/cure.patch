@@ -88,10 +88,10 @@ index 3331418..83357bc 100644
  **Heavy-peer-bearing subpaths (canon).** Three composable families are
  carved off the root barrel into flat subpaths so consumers opt into the
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 32f87a2..c56ce8c 100644
+index 32f87a2..265e8da 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
-@@ -5,6 +5,167 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
+@@ -5,6 +5,188 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
  — no legacy aliases, no back-compat shims; every break is a one-line
  rename or import re-point per call site.
  
@@ -116,7 +116,8 @@ index 32f87a2..c56ce8c 100644
 +
 +  A site that wears a part's classes on its own markup, with no script of the part's, or that
 +  builds a sheet by hand for a shadow root, imports the part's sheet, and the sheet of each part
-+  drawn inside it, after the foundation. The sheets may come in any order.
++  drawn inside it, after the foundation. The sheets may come in any order, before your own CSS
++  or after it. Import each without a `layer()`: it names its own.
 +
 +  ```diff
 +    @import "@mkbabb/glass-ui/styles";
@@ -128,6 +129,24 @@ index 32f87a2..c56ce8c 100644
 +  (`styles/table`), `card-scroll-host` (`styles/card`), `dark-mode-toggle-button`
 +  (`styles/dark-mode-toggle`), `glass-chip` (`styles/chip`) and `glass-liquid-fill`
 +  (`styles/progress`).
++
++- **Your own CSS beats a part's, whichever loads first.** A part's sheet loads with its
++  script, which is often after your stylesheet. So every rule of a part, and every component
++  class in `styles`, sits in `@layer components.glass`, inside your `components`. A rule of
++  yours in `@layer components`, in `utilities` or in no layer wins at any weight, and your
++  overrides stay as they are. A token of a part's that you set on `:root`, outside any layer,
++  holds in either order too.
++
++  Two things can look different. A rule you wrote in `@layer components` that a heavier one of
++  glass's used to outweigh now takes effect; delete it if you don't want it. And the Slider's
++  rules, which were in no layer, are in this one: a class you pass to it now works
++  (`class="w-24"`), and so does an unlayered rule of yours that a heavier one of glass's beat,
++  a blanket one (`.page * { transition: none }`) with the rest. Look at a rule of yours on a
++  slider's focus ring, its thumb's `::after` (on a touch screen that is glass's touch target)
++  or its transitions.
++  `!important` runs the other way, as it has since 10.0.0: an important declaration of
++  glass's now beats one of yours in `components` too, and the Slider's few beat yours in no
++  layer.
 +
 +- **A part's sheet comes whether or not your CSS names it.** A site that picked glass's
 +  stylesheets one by one and left out a part it renders now gets that part's sheet from the
@@ -148,8 +167,9 @@ index 32f87a2..c56ce8c 100644
 +  glass's utilities reaches your own markup's.
 +
 +  A disabled or an invalid control still shows it. `class="border-border"` on a
-+  `SelectTrigger` keeps the red edge under `aria-invalid`, and `class="opacity-90"` on a Chip
-+  still dims when it is disabled. To change those two, write the state:
++  `SelectTrigger` keeps the red edge under `aria-invalid`, `class="focus-visible:border-border"`
++  keeps it with the focus on it, and `class="opacity-90"` on a Chip still dims when it is
++  disabled. To change those, write the same state, which replaces the part's class:
 +  `aria-invalid:border-border`, `disabled:opacity-90`. Your class now holds through every
 +  other state, where the part's own used to return: a ToastAction with `bg-card` keeps that
 +  ground under the pointer. Give it a hover of its own if you want one:
@@ -161,9 +181,10 @@ index 32f87a2..c56ce8c 100644
 +
 +- **Your `@theme` values still reach the parts, but for the names glass bridges to its own
 +  tokens.** `--font-sans` and the other faces, `--radius-<name>`, `--font-weight-medium`,
-+  `--text-base`, `--spacing` and Tailwind's other defaults work as they did. A name that `@mkbabb/glass-ui/styles` maps to a token used to change glass's
-+  utilities when you set it in `@theme`, because your Tailwind compiled them. It now changes
-+  only your own. Set the token instead, in `:root`:
++  `--text-base`, `--spacing` and Tailwind's other defaults work as they did. A name that
++  `@mkbabb/glass-ui/styles` maps to a token used to change glass's utilities when you set it in
++  `@theme`, because your Tailwind compiled them. It now changes only your own. Set the token
++  instead, in `:root`:
 +
 +  | in your `@theme` | set |
 +  | --- | --- |
@@ -260,7 +281,7 @@ index 32f87a2..c56ce8c 100644
  
  A minor: nothing is removed or renamed, and no step below is needed to build. Each line is
 diff --git a/README.md b/README.md
-index c1c53ba..f26dd22 100644
+index c1c53ba..4073be3 100644
 --- a/README.md
 +++ b/README.md
 @@ -45,10 +45,8 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
@@ -274,7 +295,7 @@ index c1c53ba..f26dd22 100644
  @variant dark (&:where(.dark, .dark *));
  
  /* override tokens locally for your project */
-@@ -61,21 +59,37 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
+@@ -61,21 +59,38 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
  }
  ```
  
@@ -303,7 +324,8 @@ index c1c53ba..f26dd22 100644
  ```
  
 -To land the brand face in the first frame, preload its Latin file. With Vite:
-+The sheets may come in any order. `scripts/lib/part-sheets.mjs` lists them.
++The sheets may come in any order, before your own CSS or after it. Import each without a
++`layer()`: it names its own. `scripts/lib/part-sheets.mjs` lists them.
 +
 +A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
 +`--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
@@ -322,7 +344,7 @@ index c1c53ba..f26dd22 100644
  
  ```ts
  import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2?url";
-@@ -85,12 +99,9 @@ import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-
+@@ -85,12 +100,9 @@ import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-
  <link rel="preload" as="font" type="font/woff2" crossorigin href="<the jakarta URL>" />
  ```
  
@@ -338,7 +360,7 @@ index c1c53ba..f26dd22 100644
  
  To set your text in IBM Plex Sans:
  
-@@ -173,7 +184,6 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
+@@ -173,7 +185,6 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
  import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
  import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
  import { InstrumentChassis } from "@mkbabb/glass-ui/instrument-chassis";
@@ -346,16 +368,16 @@ index c1c53ba..f26dd22 100644
  ```
  
  There is no `/clipboard` subpath. `useClipboard` and `writeClipboard` ship on `/dom` and on
-@@ -231,7 +241,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
+@@ -231,7 +242,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
  
  `src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks, and `--spring-<name>-arrival-duration`, the time to within 1 % of the end, for work that waits on a motion to land), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
  
 -**Every other rule the package ships sits in `@layer components`**, and `./styles.css` opens with `@layer theme, base, components, utilities;` (the same order `./styles` declares), so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
-+**Every other rule the package ships sits in `@layer components` or `@layer utilities`**, and `./styles` and each part's sheet open with `@layer theme, base, components, utilities;`, so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
++**Every other rule the package ships sits in `@layer components.glass` or `@layer utilities.glass`**, inside your `components` and `utilities`, and `./styles` and each part's sheet open with `@layer theme, base, components.glass, utilities, reduced-motion, print;`. So a rule of yours in `@layer components`, in `@layer utilities` or in no layer beats a library rule at any specificity, whichever sheet loads first. The rules for a disabled or an invalid control are the exception: they sit in `utilities` and outweigh a class you write for no state or for one other. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
  
  **Bridge names are not tokens, and overriding one does nothing.** `src/styles/theme/bridges.css` is a single `@theme inline` block mapping Tailwind theme keys onto those tokens: `--shadow-glass-*`, `--color-*`, `--text-*`, `--spacing-icon-*`, `--blur-glass-*` and nine more families (`--z-*`, `--font-*`, `--leading-*`, `--tracking-*`, `--transition-*`, `--ease-*` among them). Their job is to generate utilities — `shadow-glass-quiet`, `blur-glass-wash`, `size-icon-md` — with the referenced value substituted in place, and `inline` is what stops them minting a second spelling of the same value. A theme key reaches your built CSS as a custom property only when something in that build reads it with `var()`; nothing in this library's own build reads the shadow, blur or icon bridges, so none of them emits here; the shadow family also measures zero in four independently compiled consumer bundles. `var(--shadow-glass-quiet)` therefore resolves to nothing. Override the `tokens/` spelling instead:
  
-@@ -317,17 +327,17 @@ All runtime deps are peer — glass-ui declares them in `peerDependencies` and s
+@@ -317,17 +328,17 @@ All runtime deps are peer — glass-ui declares them in `peerDependencies` and s
  
  | Package                             | Role                                                              |
  | ----------------------------------- | ----------------------------------------------------------------- |
@@ -1688,10 +1710,47 @@ index d462f1d..05e8f5e 100644
  // the CSS closure is seeded from both: the exported sheets, and every sheet a chunk
  // reachable from a code export imports. Without the second seed the packed comparison
  // below calls those sheets unreachable while the shipped JS loads them.
+diff --git a/src/components/_shared/class-names.ts b/src/components/_shared/class-names.ts
+index af7017f..f29f485 100644
+--- a/src/components/_shared/class-names.ts
++++ b/src/components/_shared/class-names.ts
+@@ -34,9 +34,8 @@ export type ClassValue =
+  * [2026-09-22 · O-32 §4.2 / O-23 L-2: the families that fall through at
+  * 10.0.0, named so an override can be priced — the theme font registers
+  * `font-text` / `font-display` / `font-serif-math` (the family bucket is
+- * `font-sans|serif|mono` only), `tracking-*`, and the semantic
+- * `border-*` / `ring-*` colours (`border-border`, `ring-ring`; those buckets
+- * match palette-number names only). Every `text-*` and `shadow-*` name
++ * `font-sans|serif|mono` only), `tracking-*`, and the semantic `ring-*` colours
++ * (`ring-ring`; that bucket matches palette-number names only). Every `text-*` and `shadow-*` name
+  * `.published-roster` carries IS bucketed, by its true property — a unit in
+  * `tests/components/_shared/classNames.test.ts` reads the roster to hold it.]
+  */
+@@ -212,9 +211,10 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
+     ["bg-color", /^bg-/],
+     // Width before colour: `border-b-2` is a side's width, not a hue called `b`.
+     ...sided("border-width", (side) => `border${side && `-${side}`}(?:-\\d+|-[[(](?:length:|[\\d.]).*)?$`),
++    // A colour by any name, as `text-` and `bg-` take one: what is left once the styles are out.
+     ...sided(
+         "border-color",
+-        (side) => `border-${side && `${side}-`}(?:(?!spacing)[a-z]+-\\d+|black|white|transparent|current|inherit)`,
++        (side) => `border-${side && `${side}-`}(?:(?!(?:solid|dashed|dotted|double|hidden|none|collapse|separate)$|spacing-)[a-z]|[[(](?!length:|[\\d.]|calc|clamp|min|max))`,
+     ),
+     ["ring-color", /^ring-(?:[a-z]+-\d+|black|white|transparent)/],
+     ["ring-width", /^ring(?:-\d+|-0|)$/],
 diff --git a/src/components/_shared/disclosure/disclosure.css b/src/components/_shared/disclosure/disclosure.css
-index ba7c62e..12696ff 100644
+index ba7c62e..0a0d4f1 100644
 --- a/src/components/_shared/disclosure/disclosure.css
 +++ b/src/components/_shared/disclosure/disclosure.css
+@@ -26,7 +26,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .disclosure {
+         inline-size: 100%;
+         min-inline-size: 0;
 @@ -41,7 +41,9 @@
          margin: 0;
      }
@@ -1721,6 +1780,15 @@ index ba7c62e..12696ff 100644
          animation-duration: var(--spring-present-duration);
          animation-timing-function: var(--spring-present);
      }
+@@ -169,7 +171,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .disclosure-content {
+             animation-duration: 150ms !important;
 @@ -190,7 +192,7 @@
              border-color: CanvasText;
          }
@@ -1730,8 +1798,21 @@ index ba7c62e..12696ff 100644
              outline-color: Highlight;
          }
      }
+diff --git a/src/components/_shared/feedback/dot-ring.css b/src/components/_shared/feedback/dot-ring.css
+index aaa672e..097fb0f 100644
+--- a/src/components/_shared/feedback/dot-ring.css
++++ b/src/components/_shared/feedback/dot-ring.css
+@@ -67,7 +67,7 @@
+        beat"; 1s is that floor exactly, and it is a token, so the tempo cannot drift
+        from the ambient family by hand-editing this file. */
+ 
+-@layer components {
++@layer components.glass {
+     /* The host. It carries the phase animation and the extent transition; the beads
+        read both by inheritance, so seven elements move on ONE animation and ONE
+        transition rather than seven of each. Both custom properties are registered
 diff --git a/src/components/_shared/feedback/feedback-tone.css b/src/components/_shared/feedback/feedback-tone.css
-index 22fa5f2..9c57927 100644
+index 22fa5f2..381b904 100644
 --- a/src/components/_shared/feedback/feedback-tone.css
 +++ b/src/components/_shared/feedback/feedback-tone.css
 @@ -29,7 +29,8 @@
@@ -1744,9 +1825,12 @@ index 22fa5f2..9c57927 100644
  
     THE RUNG IS THE SURFACE'S OWN PLATE, NOT A SECOND ONE. The tint mixes over
     `--glass-veil` — the nestable VALUE token `@utility glass-plate` publishes at the
-@@ -53,11 +54,6 @@
+@@ -51,13 +52,8 @@
+    a rung would read the ancestor's plate rather than the fallback. Neither shipped
+    consumer is that shape — Toast composes `.glass-floating`, Alert composes `.glass-quiet`
     — and a consumer that wants an un-rung tone panel composes a rung.) */
- @layer components {
+-@layer components {
++@layer components.glass {
      :root {
 -        /* The bounded mix % — the tone wash strength. 18% reads as colored GLASS
 -           (the backdrop shows through, the silhouette is unmistakably tinted) without
@@ -1757,9 +1841,18 @@ index 22fa5f2..9c57927 100644
             `--glass-veil` is therefore absent. Not a re-point seam: zero writers in
             `src/`, held by `G-FEEDBACK-TINT-SEAM` arm (b). */
 diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
-index 61379cf..75ab82f 100644
+index 61379cf..2e3725c 100644
 --- a/src/components/_shared/field/control.css
 +++ b/src/components/_shared/field/control.css
+@@ -35,7 +35,7 @@
+        `box-shadow: none` anywhere downstream, plus the house A1 halo in the ring
+        slot. `outline: none` — which this file shipped, on the one element in a
+        form a keyboard user must be able to find — is gone. */
+-@layer components {
++@layer components.glass {
+     .field-control {
+         /* ── THE SIZE THREAD ──
+            ONE mechanism. `data-size` re-points this height and nothing else:
 @@ -345,4 +345,12 @@
                  outline-color var(--duration-control) var(--ease-standard);
          }
@@ -1774,16 +1867,18 @@ index 61379cf..75ab82f 100644
 +    }
  }
 diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
-index adaa3e6..02ed978 100644
+index adaa3e6..4d2c699 100644
 --- a/src/components/_shared/menu/menu.css
 +++ b/src/components/_shared/menu/menu.css
-@@ -1,4 +1,5 @@
+@@ -1,5 +1,6 @@
 -/* Imported after utilities.css so menu state wins at equal specificity. */
+-@layer components {
 +/* A row also wears `.interactive-item` (utilities/base.css), whose sheet may load before or
 +   after this one. Where the two set one property, this file writes the row's class twice. */
- @layer components {
++@layer components.glass {
      /* A menu ROW is not a lens. It carries a hover FILL and nothing else — no
         `backdrop-filter`, no rung — because the open menu's own plate is the one backdrop
+        sample for that visual body, and a row-level filter inside it would be a plate
 @@ -17,14 +18,15 @@
              box-shadow var(--duration-control) var(--ease-standard),
              outline-color var(--duration-instant) var(--ease-standard);
@@ -1833,6 +1928,15 @@ index adaa3e6..02ed978 100644
              /* PRM retires the SPATIAL legs and KEEPS the light. A bare `transition: none`
                 kills both, which erases the state report along with the motion — suppressing
                 motion may not remove the acknowledgement. Same direction `.tap-squish`'s own
+@@ -149,7 +150,7 @@
+    line inside the same plate. One class, one ink, both compose it — and because
+    the ink is a `color-mix` on `--foreground` it re-tints under `.dark` through the
+    same channel every other warm hairline reads. */
+-@layer components {
++@layer components.glass {
+     .glass-menu-divider {
+         block-size: 1px;
+         background: color-mix(
 diff --git a/src/components/_shared/menu/rowClass.ts b/src/components/_shared/menu/rowClass.ts
 index 0265f5a..b715b09 100644
 --- a/src/components/_shared/menu/rowClass.ts
@@ -1850,14 +1954,14 @@ index 0265f5a..b715b09 100644
  export function rowClass(indicator: MenuRowIndicator = "none"): string {
 diff --git a/src/components/_shared/menu/rows.css b/src/components/_shared/menu/rows.css
 new file mode 100644
-index 0000000..f9ec36f
+index 0000000..4321430
 --- /dev/null
 +++ b/src/components/_shared/menu/rows.css
 @@ -0,0 +1,141 @@
 +/* The menu family's interior: the trigger's keyboard ring, the rows and their marks. The
 +   plate they stand on is the foundation's (styles/glass/overlay-plate.css). */
 +
-+@layer components {
++@layer components.glass {
 +    /* The ring at rest, clear, so focus tweens its ink (`.focus-ring`). The tween weighs
 +       nothing, so a dock trigger's own transition list keeps the dock ring as it is. */
 +    :where(.menu__trigger) {
@@ -2008,14 +2112,64 @@ index 9134969..1a456b5 100644
  
  /* THE TONE ARMS — neutral glass + status ink. The status-tinted PLATE is not built:
     colour arrives as the full-chroma glyph and the tone-keyed ink, over the same neutral
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index e03bfdf..7d73efe 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -301,7 +301,7 @@ defineExpose({
+ </template>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     .aurora-root {
+         /* The route ceiling, applied ONCE around placeholder + canvas. `--aurora-ceiling`
+            is the template's clamped `opacityCeiling`; `--aurora-ceiling-a11y` is written by
+diff --git a/src/components/avatar/styles.css b/src/components/avatar/styles.css
+index 879f1dd..94232ab 100644
+--- a/src/components/avatar/styles.css
++++ b/src/components/avatar/styles.css
+@@ -39,7 +39,7 @@
+    `0.875rem` floor dies with it.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     .avatar {
+         --avatar-size: var(--control-h-md);
+         position: relative;
+@@ -128,7 +128,7 @@
+ /* ── THE SHAPE SEAM — the ~~ONLY~~ layered rules (Skeleton's model) ─────────── */
+ /* [2026-09-22 · BK register wave 10-1 — no longer the only ones; the seam keeps its own
+    last block, border-radius only.] */
+-@layer components {
++@layer components.glass {
+     .avatar[data-shape="circle"] .avatar__identity {
+         border-radius: var(--radius-circle);
+     }
+diff --git a/src/components/blob/Blob.vue b/src/components/blob/Blob.vue
+index ef64abc..edb83a1 100644
+--- a/src/components/blob/Blob.vue
++++ b/src/components/blob/Blob.vue
+@@ -330,7 +330,7 @@ defineExpose({
+ </template>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     .goo-blob-wrapper {
+         /* Layout footprint = width passed by parent (e.g. w-[7rem]) */
+         aspect-ratio: 1;
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 09f75fe..2b00b0a 100644
+index 09f75fe..8ae0580 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
-@@ -38,6 +38,13 @@
+@@ -37,7 +37,14 @@
+    spends its tone on ink alone, so Toast is the register's one remaining plate
     consumer; the shared-knob claim survives on Toast], which is what
     makes the two read as one grammar rather than two calibrations. */
- @layer components {
+-@layer components {
++@layer components.glass {
 +    /* The floors weigh nothing, so a coarse pointer's (`[data-control-target]`,
 +       utilities/responsive.css) holds whichever sheet loads last. */
 +    :where(.button) {
@@ -2036,10 +2190,32 @@ index 09f75fe..2b00b0a 100644
          align-items: center;
          justify-content: center;
          /* The gap, named so the in-flight mark's slot can take it back while it opens. */
+diff --git a/src/components/card/scroll.css b/src/components/card/scroll.css
+index b08150f..686466b 100644
+--- a/src/components/card/scroll.css
++++ b/src/components/card/scroll.css
+@@ -8,7 +8,7 @@
+    now FLIPS at the threshold — instantly, once — and the continuity is carried by
+    two compositor channels: a scale glide on the title and opacity on the
+    backplate. */
+-@layer components {
++@layer components.glass {
+     /* The scroll owner for `<CardHeader shrink>` — absorbed from
+        utilities/base-misc.css, where it sat as a bare `contain` with no
+        affordance at all: 207px of content scrolled out of sight behind a welded
 diff --git a/src/components/card/styles.css b/src/components/card/styles.css
-index 6cdea36..f84aa36 100644
+index 6cdea36..13bb559 100644
 --- a/src/components/card/styles.css
 +++ b/src/components/card/styles.css
+@@ -14,7 +14,7 @@
+     initial-value: transparent;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* ── PROPORTION (PROPORTION §1.1) ─────────────────────────────────────────
+        ONE pad, inline == block. `r : pad = 16 : 12` — the pairing law, residue
+        exactly one rung (4). Two gaps and only two: INTRA-group (title ↔
 @@ -43,6 +43,11 @@
          --radius-ctx: var(--radius-card); /* the surface role, 10 */
          --radius-inset: var(--card-pad);
@@ -2115,8 +2291,31 @@ index 57c54e9..314b409 100644
  import { computed } from "vue";
  import { cn } from "../_shared/class-names";
  import { useCarousel } from "./useCarousel";
+diff --git a/src/components/carousel/styles.css b/src/components/carousel/styles.css
+index 0f55c70..539870d 100644
+--- a/src/components/carousel/styles.css
++++ b/src/components/carousel/styles.css
+@@ -10,7 +10,7 @@
+    clock) and the fade is a transition on `[data-state]` (a fired clock, the `dock`
+    preset). A later edit cannot accidentally collapse them onto one `t`. */
+ 
+-@layer components {
++@layer components.glass {
+     .carousel-strip {
+         /* the peer-item seam: one rung, one place */
+         --carousel-gutter: var(--space-family);
+diff --git a/src/components/checkbox/styles.css b/src/components/checkbox/styles.css
+index bf7845b..0592464 100644
+--- a/src/components/checkbox/styles.css
++++ b/src/components/checkbox/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* THE CHECKBOX'S ENTIRE RESIDUE — the corner, and nothing else. Everything a
+      * checkbox used to declare for itself (target, press, focus, invalid, disabled,
+      * forced-colors, material, clock) is the `.control-bit` register's, composed.
 diff --git a/src/components/chip/accent-tone.css b/src/components/chip/accent-tone.css
-index 7654e92..e6ecfc6 100644
+index 7654e92..a9547ac 100644
 --- a/src/components/chip/accent-tone.css
 +++ b/src/components/chip/accent-tone.css
 @@ -22,16 +22,19 @@
@@ -2126,9 +2325,10 @@ index 7654e92..e6ecfc6 100644
 -   @import-ed by glass.css in cascade order IMMEDIATELY AFTER ladder.css (the same
 -   @layer components; this is the SOLE writer of the `--accent-*` channels, read at
 -   use-time on the chip elements, so the placement is cascade-order-invariant). */
+-@layer components {
 +   The one writer of the `--accent-*` channels, read at use-time on the chip elements, so
 +   it holds wherever it loads. */
- @layer components {
++@layer components.glass {
 +    /* The Chip's own strength (glass-chip.css) outranks this one. */
 +    :where(.accent-tone) {
 +        --accent-band-strength: 18%;
@@ -2197,13 +2397,31 @@ index 7a3e80c..bf3cfd7 100644
          options.class,
          options.className,
 diff --git a/src/styles/glass/glass-chip.css b/src/components/chip/glass-chip.css
-similarity index 100%
+similarity index 99%
 rename from src/styles/glass/glass-chip.css
 rename to src/components/chip/glass-chip.css
+index 0a5fc30..259475e 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/components/chip/glass-chip.css
+@@ -4,7 +4,7 @@
+     initial-value: 0;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .glass-chip {
+         --chip-tint-floor: 12%;
+         --accent-band-strength: max(18%, calc(var(--chip-tint-floor) + 10%));
 diff --git a/src/components/command/styles.css b/src/components/command/styles.css
-index 0f8360d..3ec06a9 100644
+index 0f8360d..4de5c9e 100644
 --- a/src/components/command/styles.css
 +++ b/src/components/command/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     .command {
+         display: flex;
+         width: 100%;
 @@ -6,15 +6,19 @@
          flex-direction: column;
          overflow: hidden;
@@ -2252,7 +2470,7 @@ index 97753c5..ce716b4 100644
  import { cn } from "../_shared/class-names";
  import { ExpandableContainer } from "../expandable-container";
 diff --git a/src/components/configurator/ConfiguratorLayer.vue b/src/components/configurator/ConfiguratorLayer.vue
-index c6328b2..d473c89 100644
+index c6328b2..d05029b 100644
 --- a/src/components/configurator/ConfiguratorLayer.vue
 +++ b/src/components/configurator/ConfiguratorLayer.vue
 @@ -1,5 +1,4 @@
@@ -2261,8 +2479,17 @@ index c6328b2..d473c89 100644
  import { computed, useId, useSlots, type HTMLAttributes } from "vue";
  import { cn } from "../_shared/class-names";
  import DisclosureChevron from "../_shared/disclosure/DisclosureChevron.vue";
+@@ -259,7 +258,7 @@ const showActions = computed(
+  * fade's clock is `!important`, so no other layered rule replaces it; the row's change
+  * is a zero-length transition held by a delay.
+  */
+-@layer components {
++@layer components.glass {
+     .configurator-layer-region {
+         transition: grid-template-rows var(--spring-dock-duration) var(--spring-dock);
+     }
 diff --git a/src/components/configurator/ConfiguratorRow.vue b/src/components/configurator/ConfiguratorRow.vue
-index 45cb18e..a42b527 100644
+index 45cb18e..1bcbe52 100644
 --- a/src/components/configurator/ConfiguratorRow.vue
 +++ b/src/components/configurator/ConfiguratorRow.vue
 @@ -1,5 +1,4 @@
@@ -2271,15 +2498,47 @@ index 45cb18e..a42b527 100644
  import { computed, useId, type HTMLAttributes } from "vue";
  import { RotateCcw } from "@lucide/vue";
  import { Label } from "../label";
+@@ -183,7 +182,7 @@ const resolvedSize = computed<ConfiguratorSize | undefined>(
+  * Block padding follows the same density ladder so the row breathes the
+  * same way the gap does. `comfortable` keeps the base `py-2` (0.5rem).
+  */
+-@layer components {
++@layer components.glass {
+     .configurator-row[data-size="sm"] {
+         gap: var(--configurator-row-gap-compact);
+         padding-block: var(--configurator-row-py-compact);
 diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
-index 3fc2783..5d5aeb6 100644
+index 3fc2783..d3c49d5 100644
 --- a/src/components/configurator/styles.css
 +++ b/src/components/configurator/styles.css
-@@ -51,8 +51,12 @@
+@@ -18,20 +18,6 @@
+  * SFC class lists for the rules here).]
+  */
+ 
+-/* The ONE section-vs-chrome inline padding anchor + the
+- * inter-section card gap. `--configurator-pad-inline` is the SINGLE inline anchor
+- * BOTH the sheet chrome (SheetHeader/footer) AND the section rows read, so the
+- * section content aligns with the chrome content (the section body no
+- * longer indents 12px while the chrome sits at 24px). Inheriting on :root so the
+- * gear sheet's `px-(--configurator-pad-inline)` chrome utilities resolve it; a
+- * consumer retunes the whole chassis inline rhythm from one override. */
+-:root {
+-    --configurator-pad-inline: 1.25rem; /* 20px — the unified section+chrome inline anchor (J10 roominess: widened from 16px so the inspector breathes) */
+-    /* The gutter between a `layout="detached"` studio's separate region cards; the
+-     * page ground shows through it. The body rung, so it transposes with the rank. */
+-    --configurator-detached-gap: var(--space-body);
+-}
+-
+ /* ── §0 · THE SHELL: the material envelope AND the size container ─────────────
+  *
+  * A Configurator is one material envelope around three sibling regions: gallery,
+@@ -50,9 +36,13 @@
+  * never inherited from a consumer's ancestry: a query with no container resolves to
   * the small-viewport arm forever, which is a dead primary wearing a fallback's face.
   */
- @layer components {
+-@layer components {
 -    .configurator-shell {
++@layer components.glass {
 +    /* Written twice, so it outranks the glass rung on the same element whichever loads last. */
 +    .configurator-shell.configurator-shell {
          backdrop-filter: none;
@@ -2289,10 +2548,51 @@ index 3fc2783..5d5aeb6 100644
          container-type: inline-size;
          /* One definite row, so the grid inside inherits whatever height envelope the
           * consumer put on the shell (`.story-stage` in the demo) and can still shrink.
+@@ -510,7 +500,7 @@
+ /* The active tile ring — a 2px foreground-keyed inset crown over the warm-glass
+  * cel (an inset ring never clips on the scroll axis, the PresetPickerRow note).
+  * Composes with the capsule's own rim; the cast deepens to `-lg` in the SFC. */
+-@layer components {
++@layer components.glass {
+     .configurator-preset-tile.is-active {
+         box-shadow:
+             /* The active-tile crown reads the house
+diff --git a/src/components/constellation/Constellation.vue b/src/components/constellation/Constellation.vue
+index b199578..f21c6e4 100644
+--- a/src/components/constellation/Constellation.vue
++++ b/src/components/constellation/Constellation.vue
+@@ -112,7 +112,7 @@ defineExpose(expose);
+    listener fires on this host), `contain` keeps it a layout/paint root.
+    The CONTAINMENT axes (contain / content-visibility) stay on the scoped class
+    (the component owns them); only the LAYOUT/SIZING axes are surrendered. */
+-@layer components {
++@layer components.glass {
+     .constellation {
+         contain: layout style;
+         content-visibility: auto;
+diff --git a/src/components/constellation/StillConstellation.vue b/src/components/constellation/StillConstellation.vue
+index 4056c26..8afa66d 100644
+--- a/src/components/constellation/StillConstellation.vue
++++ b/src/components/constellation/StillConstellation.vue
+@@ -59,7 +59,7 @@ const ratio = computed(() => `xMidYMid ${props.fit}`);
+ </template>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     .still-constellation {
+         display: block;
+         inline-size: 100%;
 diff --git a/src/components/dark-mode-toggle/dark-mode-toggle.css b/src/components/dark-mode-toggle/dark-mode-toggle.css
-index e49fb69..2f5e894 100644
+index e49fb69..99a3c88 100644
 --- a/src/components/dark-mode-toggle/dark-mode-toggle.css
 +++ b/src/components/dark-mode-toggle/dark-mode-toggle.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     .dark-mode-toggle-button {
+         --dark-mode-toggle-size: 2.25rem;
+         --dark-mode-toggle-padding: 0.375rem;
 @@ -105,4 +105,12 @@
      :where(.dark) .dark-mode-toggle-button .toggle-circle {
          transform: translateX(-15%);
@@ -2307,9 +2607,15 @@ index e49fb69..2f5e894 100644
 +    }
  }
 diff --git a/src/components/data-table/styles.css b/src/components/data-table/styles.css
-index 600dbbe..62106f4 100644
+index 600dbbe..6a6746a 100644
 --- a/src/components/data-table/styles.css
 +++ b/src/components/data-table/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* THE VIEWPORT. The root fills its host's block size (at most, so a short table stays
+        short) and hands it to one viewport, the element that scrolls the rows: the table
+        container in the table, the card list in the cards. A host that gives no block
 @@ -145,7 +145,8 @@
          gap: 0.5rem;
      }
@@ -2362,9 +2668,18 @@ index 4c6731d..d984548 100644
  import { computed, ref } from "vue";
  import { cn } from "../_shared/class-names";
 diff --git a/src/components/deck/styles/capture.css b/src/components/deck/styles/capture.css
-index e08414c..4b36925 100644
+index e08414c..d6335d7 100644
 --- a/src/components/deck/styles/capture.css
 +++ b/src/components/deck/styles/capture.css
+@@ -28,7 +28,7 @@
+    must beat every live transition, inline style and state rule unconditionally, or
+    a mid-turn frame lands in the artefact. */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── EXPORT: the forced authoring frame ─────────────────────────────────── */
+     [data-deck-capture="export"] .deck-stage {
+         --deck-export-inline: 1280px;
 @@ -43,7 +43,7 @@
          max-block-size: none;
          border-radius: 0;
@@ -2374,10 +2689,85 @@ index e08414c..4b36925 100644
          border-radius: 0;
          box-shadow: none;
      }
+@@ -110,7 +110,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media print {
+         /* The slide page is NAMED: this stylesheet reaches every importer of the
+            library's styles, and a page with no deck prints on the reader's own paper.
+diff --git a/src/components/deck/styles/reveal.css b/src/components/deck/styles/reveal.css
+index 06e2e27..c41ad3a 100644
+--- a/src/components/deck/styles/reveal.css
++++ b/src/components/deck/styles/reveal.css
+@@ -17,7 +17,7 @@
+ 
+    THE STEP IS THE CANON'S, not a local literal: `--motion-stagger-default`. */
+ 
+-@layer components {
++@layer components.glass {
+     .deck-stage [data-reveal] {
+         animation-fill-mode: both;
+     }
+diff --git a/src/components/deck/styles/stage.css b/src/components/deck/styles/stage.css
+index fb6b449..bb00573 100644
+--- a/src/components/deck/styles/stage.css
++++ b/src/components/deck/styles/stage.css
+@@ -15,7 +15,7 @@
+    `--cqx` is resolution-independent with pixel fidelity — a frame captured at
+    1280 and the same frame at 3840 are the same picture, not two layouts. */
+ 
+-@layer components {
++@layer components.glass {
+     .deck-stage {
+         /* the letterbox ratio (a bare number, so `calc()` can divide by it) */
+         --deck-ratio: calc(16 / 9);
+diff --git a/src/components/deck/styles/turn.css b/src/components/deck/styles/turn.css
+index 7f29e3c..77bd3e7 100644
+--- a/src/components/deck/styles/turn.css
++++ b/src/components/deck/styles/turn.css
+@@ -45,7 +45,7 @@
+    flat`) and keeps the flat swipe-native push the platform wants there anyway.
+    Ship the turn without this arm and the bug comes back. */
+ 
+-@layer components {
++@layer components.glass {
+     .deck-stage[data-register="turn"] {
+         --turn-travel: 100cqi;
+         --turn-dur: var(--spring-world-duration);
 diff --git a/src/components/dialog/styles.css b/src/components/dialog/styles.css
-index 5bebe8c..bbea8ec 100644
+index 5bebe8c..9261c83 100644
 --- a/src/components/dialog/styles.css
 +++ b/src/components/dialog/styles.css
+@@ -16,7 +16,7 @@
+  * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
+  * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
+  * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
+-@layer components {
++@layer components.glass {
+     :where([data-slot="dialog-content"]) {
+         border-radius: var(--radius-surface);
+         display: grid;
+@@ -315,7 +315,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     :where([data-slot="dialog-content"][data-rebuff]) {
+         translate: calc(-50% + var(--rebuff-x)) -50%;
+     }
+@@ -344,7 +344,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         :where([data-slot="dialog-content"][data-rebuff]) {
+             outline: 2px solid transparent;
 @@ -365,4 +365,11 @@
              transition: var(--_plate-fade) !important;
          }
@@ -2405,6 +2795,86 @@ index a04925c..1365e0b 100644
  }
  </script>
  
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index f740374..41269c6 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     .expandable-container {
+         position: relative;
+     }
+@@ -49,7 +49,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .expandable-container[data-state="expanded"] > [data-part="panel"] {
+         opacity: 1;
+         scale: 1;
+diff --git a/src/components/fourier-field/FourierField.vue b/src/components/fourier-field/FourierField.vue
+index 9b1c34a..fcf4c14 100644
+--- a/src/components/fourier-field/FourierField.vue
++++ b/src/components/fourier-field/FourierField.vue
+@@ -256,7 +256,7 @@ defineExpose({
+ <style scoped>
+ /* `content-visibility` lets the substrate's offscreen park engage; `contain` keeps the
+    host a layout and paint root. */
+-@layer components {
++@layer components.glass {
+     .fourier-field {
+         position: absolute;
+         inset: 0;
+diff --git a/src/components/handmark/HandMark.vue b/src/components/handmark/HandMark.vue
+index d556f60..86f37d0 100644
+--- a/src/components/handmark/HandMark.vue
++++ b/src/components/handmark/HandMark.vue
+@@ -501,7 +501,7 @@ defineExpose({ play });
+ </template>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     .hm {
+         position: relative;
+         display: inline;
+@@ -635,7 +635,7 @@ defineExpose({ play });
+         opacity: 1;
+     }
+ }
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .hm-ink {
+             animation: none;
+diff --git a/src/components/label/Label.vue b/src/components/label/Label.vue
+index 550f781..d904db8 100644
+--- a/src/components/label/Label.vue
++++ b/src/components/label/Label.vue
+@@ -89,7 +89,7 @@ const annotation = computed(() => {
+    nothing else — zero glass, no `backdrop-filter`, no plate — and D29's law is that
+    a `glass-` prefix promising a material the component does not have is a lie in
+    the stylesheet. Clean break; `.glass-avatar` went the same way in the same cut. */
+-@layer components {
++@layer components.glass {
+     .label {
+         color: var(--foreground);
+         font-family: var(--font-text);
+diff --git a/src/components/labeled-field/LabeledField.vue b/src/components/labeled-field/LabeledField.vue
+index fcc95e4..436c269 100644
+--- a/src/components/labeled-field/LabeledField.vue
++++ b/src/components/labeled-field/LabeledField.vue
+@@ -74,7 +74,7 @@ const required = computed(() => props.requirement === "required");
+ </template>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     /* One column the field's width. An implicit `auto` column takes its widest child's
+        min-content, so a Select trigger or a long label word held the column, and the
+        field, wider than the room the field was given. With a `0` floor the control
 diff --git a/src/components/metric/Metric.vue b/src/components/metric/Metric.vue
 index 76b077f..f335fb2 100644
 --- a/src/components/metric/Metric.vue
@@ -2435,6 +2905,19 @@ index 0a3a4cd..2eb5acb 100644
  import { cn } from "../_shared/class-names";
  import type { MetricStackProps } from "./types";
  
+diff --git a/src/components/metric/styles.css b/src/components/metric/styles.css
+index dfec224..3016e87 100644
+--- a/src/components/metric/styles.css
++++ b/src/components/metric/styles.css
+@@ -21,7 +21,7 @@
+    skeleton's breath and status-dot's pulse.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     .metric {
+         display: inline-grid;
+         grid-template-columns: minmax(0, auto) minmax(0, 1fr);
 diff --git a/src/components/music-staff/MusicStaff.vue b/src/components/music-staff/MusicStaff.vue
 index 6ebe379..4f5b489 100644
 --- a/src/components/music-staff/MusicStaff.vue
@@ -2446,9 +2929,15 @@ index 6ebe379..4f5b489 100644
  import {
      ACCIDENTAL_GLYPHS,
 diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
-index 67eb09a..a7a8aef 100644
+index 67eb09a..5a2984b 100644
 --- a/src/components/music-staff/styles.css
 +++ b/src/components/music-staff/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* One size knob. Every engraving measure in the geometry is in staff spaces,
+        so the whole score scales from this single length.
+ 
 @@ -33,7 +33,7 @@
          color: var(--_music-staff-ink);
      }
@@ -2475,9 +2964,15 @@ index 67eb09a..a7a8aef 100644
          outline-offset: 3px;
      }
 diff --git a/src/components/number-field/styles.css b/src/components/number-field/styles.css
-index c15f496..888370c 100644
+index c15f496..3f33942 100644
 --- a/src/components/number-field/styles.css
 +++ b/src/components/number-field/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* The root IS the grid. It used to be a one-column grid with a `gap` and a
+        single child — a wrapper `<NumberFieldContent>` that existed to hold this
+        exact template on 5 of 5 mounts, so the gap separated nothing and the extra
 @@ -15,9 +15,13 @@
  
      .number-field__input {
@@ -2493,11 +2988,46 @@ index c15f496..888370c 100644
      }
  
      /* THE CLEARANCE, self-syncing and cross-file-coupling-free. It reads
+diff --git a/src/components/pager-dots/PagerDots.vue b/src/components/pager-dots/PagerDots.vue
+index d2cad5c..81cba1b 100644
+--- a/src/components/pager-dots/PagerDots.vue
++++ b/src/components/pager-dots/PagerDots.vue
+@@ -546,7 +546,7 @@ const liveMessage = computed(() => {
+    Three layers: a crisp bed, the worm masses, the transparent hit-targets. Every
+    paint reads a `--pager-*` token (the consumer retint seam). */
+ 
+-@layer components {
++@layer components.glass {
+     .pager-dots {
+         /* THE ONE RAIL GAP — the bed, the buttons and the ring chassis all read it.
+            A second gap literal cannot exist, so the eight-pixel bed/button drift is
+diff --git a/src/components/progress/Progress.vue b/src/components/progress/Progress.vue
+index c08040b..6b06d25 100644
+--- a/src/components/progress/Progress.vue
++++ b/src/components/progress/Progress.vue
+@@ -123,7 +123,7 @@ const indicatorClass = computed(() => ({
+    writers in 7 repos and died at birth, no alias. The knob is READ here (never
+    assigned onto `.progress-rail`, which would mask an inherited ancestor
+    override); the fallback is the ONE host-relative groove derivation. */
+-@layer components {
++@layer components.glass {
+     .progress-rail {
+         display: block;
+         inline-size: 100%;
+@@ -222,7 +222,7 @@ const indicatorClass = computed(() => ({
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .progress-value-fill {
+             transition: none;
 diff --git a/src/styles/glass/liquid-fill.css b/src/components/progress/liquid-fill.css
-similarity index 80%
+similarity index 79%
 rename from src/styles/glass/liquid-fill.css
 rename to src/components/progress/liquid-fill.css
-index d31f9a1..b11d57c 100644
+index d31f9a1..11bf160 100644
 --- a/src/styles/glass/liquid-fill.css
 +++ b/src/components/progress/liquid-fill.css
 @@ -1,18 +1,8 @@
@@ -2532,6 +3062,38 @@ index d31f9a1..b11d57c 100644
     Compositor-only + Safari-native by construction (the §7 floor): the blur routes
     `--glass-blur-quiet` (which SCALES by `--glass-level`, so the opaque escape /
     prefers-reduced-transparency / forced-colors flatten it with the rest of the
+@@ -55,7 +41,7 @@
+     initial-value: transparent;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .glass-liquid-fill {
+         border-radius: var(--radius-pill);
+         /* The warm tinted glass fill — the tint mixes against a warm 0-alpha leg so
+diff --git a/src/components/radio-group/styles.css b/src/components/radio-group/styles.css
+index ce76827..230800f 100644
+--- a/src/components/radio-group/styles.css
++++ b/src/components/radio-group/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* THE RADIO GROUP'S ENTIRE RESIDUE — the group's axis and the dot. The item's
+      * target, press, focus, invalid, disabled, forced-colors, material and corner are
+      * all `.control-bit`'s, composed.
+diff --git a/src/components/scroll-progress-rim/styles.css b/src/components/scroll-progress-rim/styles.css
+index 473d174..6484e69 100644
+--- a/src/components/scroll-progress-rim/styles.css
++++ b/src/components/scroll-progress-rim/styles.css
+@@ -37,7 +37,7 @@
+     initial-value: 0s;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .scroll-progress-rim {
+         /* 3px, not 4 (#74 J-9). At 4px the band read as a second chrome edge around
+            the host rather than a report ON it; the fill pill carries the signal and
 diff --git a/src/components/select/SelectTrigger.vue b/src/components/select/SelectTrigger.vue
 index 613c25e..0d9cf58 100644
 --- a/src/components/select/SelectTrigger.vue
@@ -2545,8 +3107,21 @@ index 613c25e..0d9cf58 100644
                  props.class,
              )
          "
+diff --git a/src/components/separator/Separator.vue b/src/components/separator/Separator.vue
+index 2502d6f..6b991db 100644
+--- a/src/components/separator/Separator.vue
++++ b/src/components/separator/Separator.vue
+@@ -96,7 +96,7 @@ const labelledAttrs = computed(() => {
+    does not shout). The `--separator-ink` token it used to paint (0.22, chosen by
+    adjective) is DELETED: it was the fifth of five divider implementations wearing
+    five different inks, none of them on the ladder. */
+-@layer components {
++@layer components.glass {
+     .separator,
+     .separator-segment {
+         background: color-mix(
 diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
-index 8974b31..36e92fd 100644
+index 8974b31..2b52d7a 100644
 --- a/src/components/sheet/styles.css
 +++ b/src/components/sheet/styles.css
 @@ -6,16 +6,10 @@
@@ -2569,11 +3144,102 @@ index 8974b31..36e92fd 100644
   *
   * SPECIFICITY — the rules are wrapped in `:where()` (0,0,0). The library ships the
   * DEFAULT positioning; a consumer's own sizing utility (a `.w-full`/`.h-full` class at
+@@ -25,7 +19,7 @@
+  * physical sizing override resolves cleanly by SPECIFICITY against the same property
+  * name — no logical-vs-physical cascade ambiguity.
+  */
+-@layer components {
++@layer components.glass {
+     /* `position: fixed` is NOT here. A `:where()` rule at 0,0,0 always lost to the
+        material class on the same element (`.glass-floating { position: relative }`,
+        0,1,0, same layer), so the sheet rendered in flow. The position rides the
+@@ -94,7 +88,7 @@
+  * the chrome whole is the sheet's own floor (below), not this track. A bottom sheet that
+  * leads with a header is one row: its grip takes the plate's top padding (THE SHARED ROW,
+  * below). */
+-@layer components {
++@layer components.glass {
+     :where([data-slot="sheet-content"][data-detents]) {
+         /* How far a focus ring reaches past its control: its width and the recipe's 2px
+            offset (`.focus-ring`). The region and its body clip their inline overflow, so
+diff --git a/src/components/skeleton/Skeleton.vue b/src/components/skeleton/Skeleton.vue
+index 74dd153..4c95657 100644
+--- a/src/components/skeleton/Skeleton.vue
++++ b/src/components/skeleton/Skeleton.vue
+@@ -91,7 +91,7 @@ watch(
+    identity-neutral. It is the `shimmer` prop, and it is built against each of the
+    falsifiers that sank the old band rather than around them (see THE SHIMMER
+    below). The tinted-surface variant stays declined: the fill is ink. */
+-@layer components {
++@layer components.glass {
+     .skeleton {
+         position: relative;
+         overflow: hidden;
+@@ -109,7 +109,7 @@ watch(
+    merged onto this element by `cn('skeleton', props.class)`) wins from the later
+    utilities layer. An unlayered radius here would outrank those utilities and defeat
+    the public shape seam. --radius-media is the media/tile default, not a hard owner. */
+-@layer components {
++@layer components.glass {
+     .skeleton {
+         border-radius: var(--radius-media);
+     }
+@@ -141,7 +141,7 @@ watch(
+    ease reads as weight in both directions, and moving through 100% of its cycle
+    instead of 71% dead. Five declarations, zero tokens minted. It pairs with the
+    status-dot pulse as the register's two — and only two — rest carriers. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: no-preference) {
+         .skeleton:not([data-shimmer]) {
+             animation: skeleton-breathe 1.1s var(--ease-standard) infinite alternate;
+@@ -193,7 +193,7 @@ watch(
+      · STATIC UNDER REDUCE. The animation is gated on `no-preference`; under
+        `reduce` the sheen holds still as a static highlight across the shape.
+      · OFF-SCREEN IS PAUSED (`data-offscreen`, written by the script's observer). */
+-@layer components {
++@layer components.glass {
+     .skeleton[data-shimmer]::after {
+         --skeleton-shimmer-period: 28rem;
+         content: "";
+@@ -233,7 +233,7 @@ watch(
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (forced-colors: active) {
+         .skeleton {
+             animation: none;
 diff --git a/src/components/slider/styles.css b/src/components/slider/styles.css
-index 246d090..5fc2937 100644
+index 246d090..987993e 100644
 --- a/src/components/slider/styles.css
 +++ b/src/components/slider/styles.css
-@@ -42,7 +42,7 @@
+@@ -3,10 +3,10 @@
+  * The scrubber's geometry, its affordance and its expanded view. The SFC ships no
+  * <style> block: one file authors every slider pixel.
+  *
+- * UNLAYERED ON PURPOSE. `track-well.css` is an `@layer components` register this
+- * recipe composes; an unlayered rule outranks a layered one whatever the specificity,
+- * which is how the component's sizing and state legs win over the shared groove
+- * without an `!important` anywhere. Keep this import outside every `@layer` block.
++ * Every rule sits in `@layer components.glass`, one block from here to the end of the file, so
++ * a site's own rule wins wherever its sheet loads. The track also wears `track-well`
++ * and an invalid thumb meets the forced-colours edge (accessibility.css), both of one
++ * class in the same layer: a rule here that sets what they set names `.glass-slider` too.
+  */
+ 
+ /* The slider's ONE public paint input, DECLARED rather than described. It takes a full
+@@ -21,6 +21,8 @@
+     inherits: true;
+ }
+ 
++@layer components.glass {
++
+ .glass-slider {
+     position: relative;
+     display: flex;
+@@ -42,7 +44,7 @@
     was the only one rendering the default arrow — the whole published sheet carried 47
     cursor rules and none of them matched a slider selector. The idiom is the house one,
     taken verbatim from the other two draggables (`sheet/styles.css` :101/:257,
@@ -2582,7 +3248,16 @@ index 246d090..5fc2937 100644
     hooks the component already writes: an open hand at rest, a closed one while held,
     and the refusal when the control is disabled. `:active` sits beside `[data-held]`
     because the grasp register is written a frame after the pointer lands. */
-@@ -267,9 +267,7 @@
+@@ -202,7 +204,7 @@
+    `background` grammar (colour, gradient, comma-layered checkerboard) and inherits, so
+    a wrapper can paint a whole slider population; the namespace keeps that inheritance
+    inside the slider family. */
+-.slider-track {
++.glass-slider .slider-track {
+     width: 100%;
+     flex-grow: 1;
+     height: var(--slider-track-height, 0.375rem);
+@@ -267,9 +269,7 @@
       `--slider-axis-x` and `--slider-axis-y` pick the axis.
     THE MARKS. A mark is the thumb's centre at that value, so the marks register
     (`glass/value-marks.css`) is inset by H/2 at both ends, through its own
@@ -2593,6 +3268,29 @@ index 246d090..5fc2937 100644
     A STEP TRAVELS. A value the slider changes in one step (an arrow, Page, Home or End,
     a press on the track away from the thumb) travels on the present spring, which comes
     to rest without passing it, so a step to an end never runs past the track (under
+@@ -370,7 +370,7 @@
+    thumbless by default, so the fill's capped end is what the hand takes, at the minimum
+    one disc of the band's height. Keyboard focus does not ring it: it rings the TRACK,
+    below. */
+-.slider-thumb {
++.glass-slider .slider-thumb {
+     display: block;
+     width: var(--slider-track-height, 0.375rem);
+     height: var(--slider-track-height, 0.375rem);
+@@ -994,7 +994,7 @@
+    alone. The track becomes the system field, the fill the system highlight, and the
+    spectrum handle keeps a CanvasText edge — the binary-triad form. */
+ @media (forced-colors: active) {
+-    .slider-track {
++    .glass-slider .slider-track {
+         background: Canvas;
+         border: 1px solid CanvasText;
+     }
+@@ -1053,3 +1053,4 @@
+ .glass-slider[data-travel]:is([data-motion="reduced"], [data-motion="off"]) {
+     --slider-step-duration: var(--duration-instant);
+ }
++}
 diff --git a/src/components/sortable-list/SortableHandle.vue b/src/components/sortable-list/SortableHandle.vue
 index 577463a..df2f3eb 100644
 --- a/src/components/sortable-list/SortableHandle.vue
@@ -2634,9 +3332,18 @@ index 1c2001d..459794e 100644
  
  import { provideSortableContext } from "./context";
 diff --git a/src/components/sortable-list/styles.css b/src/components/sortable-list/styles.css
-index d156450..25cffb4 100644
+index d156450..8c908b7 100644
 --- a/src/components/sortable-list/styles.css
 +++ b/src/components/sortable-list/styles.css
+@@ -11,7 +11,7 @@
+    rung), gap 8, a retired tan `--border` at 1.28:1 — because it had no stylesheet at
+    all and six call sites had each invented one. */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── the plate ──────────────────────────────────────────────────────────────
+        A grouped list is ONE surface with rules inside it, not a stack of little
+        cards: `--ink-edge` is the FLOATING plate's boundary, `--ink-seam` is the
 @@ -273,4 +273,11 @@
      .sortable-ghost__row * {
          animation-play-state: paused;
@@ -2649,6 +3356,38 @@ index d156450..25cffb4 100644
 +        }
 +    }
  }
+diff --git a/src/components/status-dot/StatusDot.vue b/src/components/status-dot/StatusDot.vue
+index db7cc55..1e98078 100644
+--- a/src/components/status-dot/StatusDot.vue
++++ b/src/components/status-dot/StatusDot.vue
+@@ -60,7 +60,7 @@ const props = withDefaults(
+    At root 16 the three rungs are byte-identical to the rem values they replace —
+    8/10/14px — so nothing moves on a default page and K17 (a caption out-sizing its
+    own specimen) cannot recur silently. */
+-@layer components {
++@layer components.glass {
+     .status-dot {
+         --feedback-mark-size: 0.5em;
+         display: inline-grid;
+@@ -282,7 +282,7 @@ const props = withDefaults(
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         /* The animation stops; the silhouette does NOT — it is already the resting
+            form, so this arm collapses to one declaration instead of restoring a
+diff --git a/src/components/switch/styles.css b/src/components/switch/styles.css
+index ec9b4a7..82df684 100644
+--- a/src/components/switch/styles.css
++++ b/src/components/switch/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* THE SWITCH'S ENTIRE RESIDUE — a track's geometry and a thumb's travel. The
+      * material, the target, the press, the focus, the invalid arm, the disabled arm
+      * and the forced-colors arm are all `.control-bit`'s, composed.
 diff --git a/src/components/table/TableCell.vue b/src/components/table/TableCell.vue
 index 05da080..0141bcd 100644
 --- a/src/components/table/TableCell.vue
@@ -2692,20 +3431,22 @@ index f3ddada..37376b7 100644
              )
          "
 diff --git a/src/components/table/styles.css b/src/components/table/styles.css
-index 3b23de1..7cf977f 100644
+index 3b23de1..8e6da37 100644
 --- a/src/components/table/styles.css
 +++ b/src/components/table/styles.css
-@@ -13,8 +13,8 @@
+@@ -13,9 +13,9 @@
     so the container edge carries one line, not two. The plate is the box's own
     background, not a positioned layer, so it stays put while the content scrolls.
  
 -   In the main cascade (src/styles/index.css), not the component's chunk, because a
 -   plain table that never imports `<Table>` uses it too. */
+-@layer components {
 +   A plain table that never imports `<Table>` uses it too; its page imports
 +   `@mkbabb/glass-ui/styles/table`. */
- @layer components {
++@layer components.glass {
      .table-container {
          position: relative;
+         inline-size: 100%;
 @@ -31,4 +31,17 @@
          background: transparent;
          box-shadow: none;
@@ -2725,7 +3466,7 @@ index 3b23de1..7cf977f 100644
 +    }
  }
 diff --git a/src/components/tabs/styles/drag.css b/src/components/tabs/styles/drag.css
-index 5b56cc6..4c92e97 100644
+index 5b56cc6..6f6f9ae 100644
 --- a/src/components/tabs/styles/drag.css
 +++ b/src/components/tabs/styles/drag.css
 @@ -1,42 +1,7 @@
@@ -2749,10 +3490,7 @@ index 5b56cc6..4c92e97 100644
 -   reads grabbable before the grab), so `.glass-drag-grabbable` marks the rest
 -   affordance and `.glass-drag-lift` adds the grabbing state. PRM does not gate
 -   the cursor/hint (they are not motion). */
-+/* SegmentedTabs: what a draggable strip does with its stacking. The grab affordance
-+   itself (`.glass-drag-grabbable`, `.glass-drag-lift`) is shared with the sortable list
-+   and the dock, so it is the foundation's (src/styles/utilities/drag.css). */
- @layer components {
+-@layer components {
 -    .glass-drag-grabbable {
 -        cursor: grab;
 -        touch-action: none;
@@ -2771,13 +3509,26 @@ index 5b56cc6..4c92e97 100644
 -           the grabbing-distinct bits (the grab cursor + the `will-change` hint). */
 -    }
 -
++/* SegmentedTabs: what a draggable strip does with its stacking. The grab affordance
++   itself (`.glass-drag-grabbable`, `.glass-drag-lift`) is shared with the sortable list
++   and the dock, so it is the foundation's (src/styles/utilities/drag.css). */
++@layer components.glass {
      /* ════════════════════════════════════════════════════════════════════════
         The tabs `:draggable` z-order double-repair (Kill B).
  
 diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
-index 3fcdb9f..313279c 100644
+index 3fcdb9f..9c83f2e 100644
 --- a/src/components/tabs/styles/segmented.css
 +++ b/src/components/tabs/styles/segmented.css
+@@ -38,7 +38,7 @@
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+ /* ── The PILL track (the glass material — DEFAULT) ── */
+-@layer components {
++@layer components.glass {
+     .segmented-tabs {
+         /* The strip is its own stacking context, so the tab-over-indicator order below is
+            internal to it and its rungs never rank in the host's context: a consumer's
 @@ -508,6 +508,7 @@
         ring sits, so the ring steps one width further in and reads as a second line. */
      @media (forced-colors: active) {
@@ -2798,6 +3549,50 @@ index e276efe..918aa74 100644
  import { computed, onBeforeUnmount, onMounted, ref } from "vue";
  
  export type TextMarkShape = "underline" | "highlight";
+diff --git a/src/components/text-mark/text-mark.css b/src/components/text-mark/text-mark.css
+index 7203f13..492d291 100644
+--- a/src/components/text-mark/text-mark.css
++++ b/src/components/text-mark/text-mark.css
+@@ -3,7 +3,7 @@
+   (styles/typography/utilities.css) and needs none of this. These rules exist only while
+   `TextMark` draws (`data-ink` is `wait` or `draw`); at rest the host is the class alone.
+ */
+-@layer components {
++@layer components.glass {
+     :is(.mark-underline, .mark-highlight):is([data-ink="wait"], [data-ink="draw"]) {
+         position: relative;
+     }
+diff --git a/src/components/timeline/Timeline.vue b/src/components/timeline/Timeline.vue
+index 26e7726..8cb1db5 100644
+--- a/src/components/timeline/Timeline.vue
++++ b/src/components/timeline/Timeline.vue
+@@ -408,7 +408,7 @@ defineExpose({ value });
+    the ONE width-conditional declaration in `tokens/sizing.css`, so the whole
+    plate transposes for free — the track 12→8, the mark 20→12, and the clearance
+    between them (their half-difference) 4→2. */
+-@layer components {
++@layer components.glass {
+     .tl {
+         display: grid;
+         grid-template-columns: 100%;
+@@ -699,7 +699,7 @@ defineExpose({ value });
+ }
+ 
+ /* Hover exists only where a pointer does. */
+-@layer components {
++@layer components.glass {
+     @media (hover: hover) {
+         .tl__mark:hover .tl__disc {
+             scale: var(--scale-hover);
+@@ -754,7 +754,7 @@ defineExpose({ value });
+    The flow band's PRM arm is the REGISTER's (`track-flow.css`) — it parks the band
+    mid-sweep at the amplitude floor, which is the same behaviour this file used to
+    restate. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .tl__check path {
+             animation: none;
 diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
 index 5ec8595..46159c0 100644
 --- a/src/components/toast/ToastAction.vue
@@ -2812,9 +3607,15 @@ index 5ec8595..46159c0 100644
              )
          "
 diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
-index 8ad6185..8d3c9b6 100644
+index 8ad6185..a1a4b05 100644
 --- a/src/components/toggle-group/styles.css
 +++ b/src/components/toggle-group/styles.css
+@@ -1,4 +1,4 @@
+-@layer components {
++@layer components.glass {
+     /* THE GROUP PAINTS NOTHING. No background, no backdrop-filter, no rim, no
+        recess, no corner, no padding — both cardinalities, both orientations. What
+        used to live here was a byte-for-byte copy of `.glass-capsule-track`
 @@ -146,7 +146,7 @@
      }
  
@@ -2824,6 +3625,19 @@ index 8ad6185..8d3c9b6 100644
              border: 1px solid ButtonText;
              background: Canvas;
              box-shadow: none;
+diff --git a/src/components/typewriter/TypewriterText.vue b/src/components/typewriter/TypewriterText.vue
+index ffaed6f..67565b8 100644
+--- a/src/components/typewriter/TypewriterText.vue
++++ b/src/components/typewriter/TypewriterText.vue
+@@ -208,7 +208,7 @@ defineExpose({
+ </script>
+ 
+ <style scoped>
+-@layer components {
++@layer components.glass {
+     .tw-root {
+         position: relative;
+         display: inline-grid;
 diff --git a/src/composables/motion/spring/exitClock.ts b/src/composables/motion/spring/exitClock.ts
 index a31cf2e..5572164 100644
 --- a/src/composables/motion/spring/exitClock.ts
@@ -2837,6 +3651,45 @@ index a31cf2e..5572164 100644
  const REDUCED_FADE_MS = 150;
  
  /** How far the frame at `now` advances a clock whose last time is `last`: the time between
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index 30e0249..ba6cf79 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -6,7 +6,7 @@
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+    The system-color arm yields fully to the user's forced palette. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-contrast: more) {
+         :is(
+             [aria-current]:not([aria-current="false"]),
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index 85c8089..3b8a56c 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -283,7 +283,7 @@
+  * identity-base transform work and does not mint a stacking context. Every
+  * visual axis reads a `--top-layer-*` token from the top-layer token group.
+  */
+-@layer components {
++@layer components.glass {
+     @supports (transition-behavior: allow-discrete) {
+         /* Base (closed / exit) + the transition list. `allow-discrete` MUST come
+          * after the property longhands, never negated. */
+diff --git a/src/styles/depth.css b/src/styles/depth.css
+index c313e46..becf4bc 100644
+--- a/src/styles/depth.css
++++ b/src/styles/depth.css
+@@ -23,7 +23,7 @@
+     --depth-lag: var(--route-parallax);
+ }
+ 
+-@layer components {
++@layer components.glass {
+     .depth {
+         /* Each way. The house travel (the ratio over half the block viewport), held
+            to half the scene's own width so a narrow scene stays one picture. Declared
 diff --git a/src/styles/font-files.css b/src/styles/font-files.css
 index 273e7c1..a715d4b 100644
 --- a/src/styles/font-files.css
@@ -2977,6 +3830,19 @@ index a795285..2ffb033 100644
      unicode-range:
          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
+diff --git a/src/styles/glass-specular-track.css b/src/styles/glass-specular-track.css
+index 7677628..486c1fb 100644
+--- a/src/styles/glass-specular-track.css
++++ b/src/styles/glass-specular-track.css
+@@ -14,7 +14,7 @@
+    The MANDATORY guard. Under `prefers-reduced-motion: reduce` the catch-light
+    paints static at rest position, with no pointer-tracking; only its opacity fades
+    (glass/material.css). */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-specular-track::before {
+             --specular-x: 50%;
 diff --git a/src/styles/glass.css b/src/styles/glass.css
 index e8c5a3e..2126f9e 100644
 --- a/src/styles/glass.css
@@ -3034,10 +3900,50 @@ index e8c5a3e..2126f9e 100644
     resolve) and BEFORE the consuming slider/progress recipes.
  
     Its sibling GROOVE register left this directory: the groove declares no
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 00217de..d900ce2 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -30,7 +30,7 @@
+    surface that reads them over the effect clock, a site's own included, rather than in
+    one frame. Zero weight in `components`, so a site's own `transition` on `<html>`
+    replaces it. */
+-@layer components {
++@layer components.glass {
+     :where(:root) {
+         transition:
+             --glass-level var(--duration-fast) var(--ease-standard),
+@@ -62,7 +62,7 @@
+     --glass-under-shadow-default: 0 0 0 0 transparent;
+     --glass-under-shadow-vivid: 0 0 0 0 transparent;
+ }
+-@layer components {
++@layer components.glass {
+     @container style(--glass-level: 0) {
+         :where(:root[data-glass="opaque"]) > body {
+             --glass-blur-wash: none;
+@@ -129,7 +129,7 @@
+        not a hand-rolled re-list) so a future rung added to the material group
+        inherits the WHC edge for free — and any material-group div picks up the
+        edge with no per-component arm. */
+-    @layer components {
++    @layer components.glass {
+         .glass-wash,
+         .glass-quiet,
+         .glass-resting,
 diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
-index 845b024..d20e6cd 100644
+index 845b024..d1717b7 100644
 --- a/src/styles/glass/control-bit.css
 +++ b/src/styles/glass/control-bit.css
+@@ -65,7 +65,7 @@
+    all in this lane) and `--touch-target`. Two SEAMS are marked in place below and
+    routed rather than minted here. */
+ 
+-@layer components {
++@layer components.glass {
+     .control-bit {
+         /* THE ONE OBJECT (ADJ-2) — face Ø for the checkbox and the radio, thumb Ø
+            for the switch. A shell that is not a 1:1 bit re-points the two face axes
 @@ -165,7 +165,7 @@
  
      /* THE RECESS'S DARK ARM (A10, cure round 2026-08-08) — a PLAIN `.dark` ancestor
@@ -3047,12 +3953,134 @@ index 845b024..d20e6cd 100644
         glass/overlay-plate.css and glass/surfaces-pager.css all carry the same shape).
         NEVER `:global()` — a `:global(.dark) .x` inside a scoped block drops silently
         from the emitted sheet, the house's thrice-recurring trap — and no `light-dark()`
+diff --git a/src/styles/glass/control-edge.css b/src/styles/glass/control-edge.css
+index 1c63b01..4b774f0 100644
+--- a/src/styles/glass/control-edge.css
++++ b/src/styles/glass/control-edge.css
+@@ -49,7 +49,7 @@
+    `.glass-capsule` (the only other `(0,1,0)` box-shadow rule downstream) and
+    `.glass-control-edge`; the three that compose `.glass-capsule-hover` collide only
+    at `:hover`, which outranks both. */
+-@layer components {
++@layer components.glass {
+     .glass-control-edge {
+         box-shadow:
+             var(--glass-rim-top),
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 014e4a5..be628b7 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -20,7 +20,7 @@
+     initial-value: transparent;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* ── Pill input ───────────────────────────────── */
+     .input-pill {
+         @apply flex w-full;
+diff --git a/src/styles/glass/deep.css b/src/styles/glass/deep.css
+index 92a7be1..2c224ad 100644
+--- a/src/styles/glass/deep.css
++++ b/src/styles/glass/deep.css
+@@ -33,7 +33,7 @@
+  * source-order-after so the token re-point lands beside the rung it rides) and
+  * BEFORE the a11y @media brackets (which still win by the :root level re-point).
+  */
+-@layer components {
++@layer components.glass {
+     /* The rung's OWN radius, defaulted before the tier map re-points it per rung.
+        Zero-specificity so any rung below wins on source order, and `.glass-card`
+        (which paints `--glass-blur-resting`, glass/surfaces.css) lands on the right
+diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
+index d41a5e3..1cfad42 100644
+--- a/src/styles/glass/defined.css
++++ b/src/styles/glass/defined.css
+@@ -29,7 +29,7 @@
+ 
+    @import-ed after deep.css in glass.css (a decoration ON a base rung, the deep.css
+    sibling); the tokens live in tokens/glass.css. */
+-@layer components {
++@layer components.glass {
+     /* The floor layers UNDER the plate via TWO image layers: CSS image layers always
+        paint OVER background-color, so a two-image plate-over-floor is the ONLY ordering
+        that reads plate-over-floor. The base rung paints its plate via the `background:`
+diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
+index 5084011..bedd1c1 100644
+--- a/src/styles/glass/dissolve.css
++++ b/src/styles/glass/dissolve.css
+@@ -33,7 +33,7 @@
+    position-leads-then-fade-kills"). @import-ed AFTER reveal.css inside the same
+    `@layer components` so the exit legs below win at equal specificity. */
+ 
+-@layer components {
++@layer components.glass {
+     .glass-vaporize {
+         /* ── The one clock, and where the ratio is spent ─────────────────────────────
+            ONE duration reaches every channel. The 1 : 1.36 : 1.72 ratio is spent inside
+@@ -234,7 +234,7 @@
+    re-order.~~ [2026-09-22 · BK register wave 10-1 — inside `@layer components` at 10.0.0
+    like the reduced-motion carve below; a consumer layer ordered after `components` can now
+    re-order the floor.] */
+-@layer components {
++@layer components.glass {
+     @media (pointer: coarse) {
+         .glass-corner-affordance::after {
+             content: "";
+@@ -262,7 +262,7 @@
+  * (`docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md`): two exact selectors, producer-owned,
+  * never inferred from a wildcard. The root keeps the SAME three names it runs otherwise —
+  * the material release is what survives, so there is one exit name set, not two. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-vaporize[data-state="closed"] {
+             animation-name:
+diff --git a/src/styles/glass/focus-veil.css b/src/styles/glass/focus-veil.css
+index 97552c6..ce18549 100644
+--- a/src/styles/glass/focus-veil.css
++++ b/src/styles/glass/focus-veil.css
+@@ -47,7 +47,7 @@
+ 
+    A partial of the glass.css cascade; its own @layer components. */
+ 
+-@layer components {
++@layer components.glass {
+     .glass-focus-veil {
+         position: fixed;
+         inset: 0;
+@@ -166,7 +166,7 @@
+ /* The veil is a translucency affordance and nothing else — under reduced transparency or
+    forced colors it carries no information to lose, so it is removed outright rather than
+    substituted. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-transparency: reduce), (forced-colors: active) {
+         .glass-focus-veil {
+             display: none;
+diff --git a/src/styles/glass/glass-atom.css b/src/styles/glass/glass-atom.css
+index 7e2e90b..9110460 100644
+--- a/src/styles/glass/glass-atom.css
++++ b/src/styles/glass/glass-atom.css
+@@ -33,7 +33,7 @@
+    black-premultiply hole).
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     .cartoon-cast {
+         --cast-travel: calc(6px * var(--motion-weight) * var(--cartoon-press-t));
+         --cast-spread: calc(1 + 0.18 * var(--motion-weight) * var(--cartoon-press-t));
 diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
-index 80a97b2..3ab71ab 100644
+index 80a97b2..5456e0a 100644
 --- a/src/styles/glass/glass-capsule.css
 +++ b/src/styles/glass/glass-capsule.css
-@@ -32,8 +32,11 @@
- @layer components {
+@@ -29,11 +29,14 @@
+    hover with its own fill.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
      /* ── .glass-capsule — the raised lit warm-glass lozenge ──
         The FORWARD-ness comes from the rim + the lift, never from cranking the same-hue
 -       alpha. */
@@ -3065,10 +4093,106 @@ index 80a97b2..3ab71ab 100644
          /* The capsule's fill is the floating rung's own veil (composed at the element
             by `:where(.segmented-indicator, .glass-capsule)`, glass/surfaces.css) with a
             SMALL warm floor mixed in. The floor exists because a bare plate over a
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 4d77c11..3c61986 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -62,7 +62,7 @@
+ 
+    A partial of the glass.css cascade; @import-ed AFTER rim.css, its own
+    @layer components. */
+-@layer components {
++@layer components.glass {
+     /* ── THE HOST — always-opaque, never-filtering, for the whole gesture ──────────
+        While the carriers are mounted the host's own filter is suppressed, held AND
+        releasing alike. That makes the host §0.S clause 1's ONE always-opaque veil
+diff --git a/src/styles/glass/ladder-undershadow.css b/src/styles/glass/ladder-undershadow.css
+index e960e86..7fa73ea 100644
+--- a/src/styles/glass/ladder-undershadow.css
++++ b/src/styles/glass/ladder-undershadow.css
+@@ -1,7 +1,7 @@
+ /* glass/ladder-undershadow.css
+    The ladder tail: the .glass-opaque level-0 escape + the content-aware under-shadow modifier (.glass-over-text / [data-over-content]).
+    A partial held under the no-god-module 500-line bound; its own @layer components block @import-ed by glass.css IMMEDIATELY AFTER ladder.css (the tail of the ladder @layer, unique selectors, source-order-after). */
+-@layer components {
++@layer components.glass {
+     /* ── The opaque escape ───────────────────
+        The level-0 endpoint of the SAME glass machinery — a solid `--card` plate
+        (the opacity seam → 1) with `blur(0)` (the blur seam → 0), routed through
+diff --git a/src/styles/glass/ladder.css b/src/styles/glass/ladder.css
+index 238444f..41d816c 100644
+--- a/src/styles/glass/ladder.css
++++ b/src/styles/glass/ladder.css
+@@ -3,7 +3,7 @@
+    A partial of the glass.css cascade; @import-ed by glass.css in cascade
+    order, each in its own @layer components (isomorphic to the monolith).
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+-@layer components {
++@layer components.glass {
+     /* ── Five-tier surface ladder (visual only, no geometry) ──
+        One medium, five thicknesses. The ink and radius per rung are declared in the
+        token home (tokens/glass.css §8); the tier binding is in glass/veil.css beside
+diff --git a/src/styles/glass/liquid-enter.css b/src/styles/glass/liquid-enter.css
+index e10691e..7681c43 100644
+--- a/src/styles/glass/liquid-enter.css
++++ b/src/styles/glass/liquid-enter.css
+@@ -39,7 +39,7 @@
+ 
+    @import-ed by glass.css in cascade order, in its own @layer components. */
+ 
+-@layer components {
++@layer components.glass {
+     /* The channel substrate — the public start knobs, shared with `.glass-reveal`
+        (which keys the same `--lq-enter-*` names so the MOUNT recipe + the reka
+        closed→open TRANSITION speak ONE grammar, no fork). */
+@@ -210,7 +210,7 @@
+    `.glass-reveal` PRM precedent. `--motion-weight → 0` already zeroes the arc; this
+    carve is the belt-and-suspenders floor that also drops the keyframe channels
+    outright. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .liquid-enter,
+         .liquid-enter.is-cel {
+diff --git a/src/styles/glass/mark.css b/src/styles/glass/mark.css
+index 135997f..0c9abaf 100644
+--- a/src/styles/glass/mark.css
++++ b/src/styles/glass/mark.css
+@@ -88,7 +88,7 @@
+    answer.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     /* (1) LAW: a mark samples nothing. */
+     :where(.badge-atom, .separator, .label, .avatar, .skeleton, .status-dot) {
+         backdrop-filter: none;
+diff --git a/src/styles/glass/material.css b/src/styles/glass/material.css
+index 7a50c25..ef5bf01 100644
+--- a/src/styles/glass/material.css
++++ b/src/styles/glass/material.css
+@@ -3,7 +3,7 @@
+    A partial of the glass.css cascade; @import-ed by glass.css in cascade
+    order, each in its own @layer components (isomorphic to the monolith).
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+-@layer components {
++@layer components.glass {
+     /* ── The unified glass material ──────────────────────────────
+        ONE source for the three material atoms that scattered onto
+        opt-in classes + single tiers:
 diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
-index affeb35..17f4213 100644
+index affeb35..bacc221 100644
 --- a/src/styles/glass/overlay-plate.css
 +++ b/src/styles/glass/overlay-plate.css
+@@ -20,7 +20,7 @@
+    A partial of the glass.css cascade; its own `@layer components`.
+    ═══════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── .glass-overlay-plate — THE ONE OVERLAY REGISTER ────────────────────
+        Three surfaces that are one register used to paint through THREE cascade
+        origins: the unlayered `.dropdown-menu-content` block that used to sit at
 @@ -202,185 +202,6 @@
          width: var(--_hint-gap, 0px);
      }
@@ -3255,12 +4379,152 @@ index affeb35..17f4213 100644
      /* ── The listbox plate ──────────────────────────────────────────────────
         The overlay rung's veil with the capsule's warm floor over it — two flat
         layers, both reading the ONE recipe. There is no adaptive-tint layer and no
+diff --git a/src/styles/glass/reveal.css b/src/styles/glass/reveal.css
+index a57aac7..3e24862 100644
+--- a/src/styles/glass/reveal.css
++++ b/src/styles/glass/reveal.css
+@@ -40,7 +40,7 @@
+  * leg, not `popover-animate` + `slide-in-from-side`).
+  */
+ 
+-@layer components {
++@layer components.glass {
+     .glass-reveal {
+         /* ── Register-binding knobs ───────────────────────────────────────────────
+            The base binds the `enter-overlay` register (Dialog/Sheet/Popover/Toast — the
+@@ -381,7 +381,7 @@
+  * hold keyframe's duration the same way: the reduced-motion layer
+  * (utilities/a11y-overrides.css) stops every animation, and reka would otherwise unmount
+  * the surface at once. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-reveal {
+             scale: none;
+diff --git a/src/styles/glass/rim.css b/src/styles/glass/rim.css
+index 0ed74fb..da6e6c2 100644
+--- a/src/styles/glass/rim.css
++++ b/src/styles/glass/rim.css
+@@ -12,7 +12,7 @@
+    invariant. The bright-bucket is DELIBERATELY kept in ladder.css (moving it past the
+    contrast-color @supports block would invert their same-specificity source-order tie
+    on supporting engines). */
+-@layer components {
++@layer components.glass {
+     /* ── The per-INSTANCE chromatic-RIM accent ─────────────────────────────────────
+        The rim is TWO resolved things — the `--glass-material-rim` inset legs and the
+        per-rung `--glass-border-*` BORDER — and the accent must reach both, or the rim
+diff --git a/src/styles/glass/squircle.css b/src/styles/glass/squircle.css
+index 207658a..3faa372 100644
+--- a/src/styles/glass/squircle.css
++++ b/src/styles/glass/squircle.css
+@@ -39,7 +39,7 @@
+    better tier, NOT a degraded fallback. The `@supports` condition tests the LITERAL
+    `superellipse(2)` (a `var()` is not evaluable in an `@supports` query) — the same
+    Chrome-139 feature the token resolves to. */
+-@layer components {
++@layer components.glass {
+     @supports (corner-shape: superellipse(2)) {
+         .glass-floating.sheet-animate {
+             corner-shape: var(--corner-shape-sheet);
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index f7029f0..bfcbe42 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -42,7 +42,7 @@
+     initial-value: transparent;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* (the unscoped `[data-grain="false"]::after` kill is RETIRED with the grain
+        register it disabled — K1. It was an ATTRIBUTE-VALUE selector on a string
+        the primitive stamped unconditionally, so `data-grain="false"` shipped on
+diff --git a/src/styles/glass/surfaces-pager.css b/src/styles/glass/surfaces-pager.css
+index ca0b49d..08e98fa 100644
+--- a/src/styles/glass/surfaces-pager.css
++++ b/src/styles/glass/surfaces-pager.css
+@@ -1,7 +1,7 @@
+ /* glass/surfaces-pager.css
+    The surfaces tail: the glass pager-pill chassis (.glass-pager-ring + its .dark box-shadow arm). The `.glass-chromatic` edge-dispersion fringe RETIRED with its token family — chroma at the edge is what the medium delivers through saturate.
+    A partial held under the no-god-module 500-line bound; its own @layer components block @import-ed by glass.css IMMEDIATELY AFTER surfaces.css (the tail of the surfaces @layer, unique selectors, source-order-after). */
+-@layer components {
++@layer components.glass {
+     /* ── The glass pager pill chassis (.glass-pager-ring) ──────────
+        The ONE pager-CHASSIS ring register: a `--radius-pill` glass-floating pill
+        (the DockRail-chip recipe — `--glass-plate-floating` + `--glass-blur-floating`
+diff --git a/src/styles/glass/surfaces.css b/src/styles/glass/surfaces.css
+index 6b572c7..599ce28 100644
+--- a/src/styles/glass/surfaces.css
++++ b/src/styles/glass/surfaces.css
+@@ -6,7 +6,7 @@
+    order, each in its own @layer components (isomorphic to the monolith).
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── Convenience shorthands (tier + shape) ── */
+ 
+     /* Static surface utility — no hover lift, no transition.
+diff --git a/src/styles/glass/track-flow.css b/src/styles/glass/track-flow.css
+index 9ffa0c1..a66e560 100644
+--- a/src/styles/glass/track-flow.css
++++ b/src/styles/glass/track-flow.css
+@@ -30,7 +30,7 @@
+    consumer composes `.track-well`, which is both.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     .track-flow {
+         --track-flow-peak: 0.12;
+         --track-flow-floor: 0.3;
+diff --git a/src/styles/glass/value-marks.css b/src/styles/glass/value-marks.css
+index aa91fef..9a4d7da 100644
+--- a/src/styles/glass/value-marks.css
++++ b/src/styles/glass/value-marks.css
+@@ -33,7 +33,7 @@
+    liquid-fill registers. Decorative only (`aria-hidden`, `pointer-events:none`).
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     /* `--value-mark-inset` insets the main axis at both ends, so a mark's fraction lands
+        on the composer's lane rather than the whole track (the slider's thumb centre,
+        `slider/styles.css`). Unset, the marks span the track. */
+diff --git a/src/styles/glass/veil.css b/src/styles/glass/veil.css
+index bf24eec..e60464a 100644
+--- a/src/styles/glass/veil.css
++++ b/src/styles/glass/veil.css
+@@ -81,7 +81,7 @@
+     background: var(--glass-veil);
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* The five calm rungs name their tier here, in ONE table, so the ladder reads as a
+        ladder in source. Each rung's own rule (ladder.css) applies `glass-plate` and
+        carries its blur, border and shadow — the tier is the only thing that varies
+diff --git a/src/styles/glass/viz-enter.css b/src/styles/glass/viz-enter.css
+index 050778d..743eead 100644
+--- a/src/styles/glass/viz-enter.css
++++ b/src/styles/glass/viz-enter.css
+@@ -25,7 +25,7 @@
+ 
+    @import-ed by glass.css after liquid-enter.css, in its own @layer components. */
+ 
+-@layer components {
++@layer components.glass {
+     .viz-mark,
+     .viz-bar,
+     .viz-ripple {
 diff --git a/src/styles/index.css b/src/styles/index.css
-index eded94e..5bcad5c 100644
+index eded94e..992ffd6 100644
 --- a/src/styles/index.css
 +++ b/src/styles/index.css
-@@ -1,205 +1,51 @@
- @layer theme, base, components, utilities, reduced-motion, print;
+@@ -1,205 +1,54 @@
+-@layer theme, base, components, utilities, reduced-motion, print;
++@layer theme, base, components.glass, utilities, reduced-motion, print;
  
 -/* `reduced-motion` comes last: it holds the reduced-motion rules (utilities/a11y-overrides.css,
 -   and a part's own rules in the layer), which beat every layered rule and lose to a site's
@@ -3318,9 +4582,12 @@ index eded94e..5bcad5c 100644
 - * Cascade order — load order is load-bearing. Each layer references the one
 - * above it via CSS custom properties or selector cascade; reordering breaks
 - * fallbacks.
-+ * A part's rules may load before this file or after it, whichever a site's entry imports
-+ * first. The layer order above settles rank between layers, and inside `components` no
-+ * part's rule and no rule here set one property of one element at one specificity.
++ * A part's rules may load before this file or after it, and before a site's own sheet or
++ * after it. The layer order above settles rank between layers. Every rule of a part and
++ * every component class here is in `components.glass`, so a site's rule in
++ * `@layer components`, or in no layer, wins at any weight and in any order. Inside
++ * `components.glass` no part's rule and no rule here set one property of one element at one
++ * specificity. A token a site may set on `:root` is declared here, not in a part's sheet.
   *
 - * Each idiom has a localized home complementing the load order below: @theme aliases
 - * live in theme.css, @utility recipes in their cohesion-domain file, the
@@ -3501,7 +4768,7 @@ index eded94e..5bcad5c 100644
   */
  @import "./tokens.css";
  @import "./typography.css";
-@@ -208,110 +54,14 @@
+@@ -208,110 +57,14 @@
  @import "./track-well.css";
  @import "./glass-specular-track.css";
  @import "./paper.css";
@@ -3612,6 +4879,112 @@ index eded94e..5bcad5c 100644
 -   pre-compiled into shipped CSS instead — never load-bearing on any consumer's
 -   content-scan reach. */
 -@source "../*.js";
+diff --git a/src/styles/paper.css b/src/styles/paper.css
+index 4ed226f..16be3b2 100644
+--- a/src/styles/paper.css
++++ b/src/styles/paper.css
+@@ -204,7 +204,7 @@
+    glass/grain-overlay.css, so a decoration/state slot contract is that owner's
+    call, not a card-local `:not()`).
+    ═══════════════════════════════════════════════════════════════════════ */
+-@layer components {
++@layer components.glass {
+     .paper-grid {
+         /* The knob re-resolves here. The ink and the texture are declared on the token
+            root, where `var(--paper-grid-opacity)` resolves once and children inherit the
+diff --git a/src/styles/scroll-choreography.css b/src/styles/scroll-choreography.css
+index bdc0530..b77126d 100644
+--- a/src/styles/scroll-choreography.css
++++ b/src/styles/scroll-choreography.css
+@@ -89,7 +89,7 @@
+             }
+         }
+ 
+-        @layer components {
++        @layer components.glass {
+             .scroll-cascade > * {
+                 /* The view()-timeline drives the build off each child's OWN entry into
+                    the viewport (the implicit stagger). The progress-bound timeline maps
+@@ -145,7 +145,7 @@
+            the even/odd column cascade the Codrops nuance intends. The stagger grows
+            with the range end, by the same factor, so each column is seen to land
+            where it did (scroll-tokens.css). */
+-        @layer components {
++        @layer components.glass {
+             .scroll-cascade.scroll-cascade--columns > * {
+                 animation-range: entry 0%
+                     entry
+@@ -172,7 +172,7 @@
+  * concern). A consumer wanting Lenis-grade momentum brings it in THEIR app (the
+  * presets-in-consumers discipline); the library ships the native register.
+  * ─────────────────────────────────────────────────────────────────────────── */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: no-preference) {
+         .smooth-scroll {
+             scroll-behavior: smooth;
+@@ -197,7 +197,7 @@
+  * it, keeps a unit that is out live; a unit that must stay live is not latched.
+  * ─────────────────────────────────────────────────────────────────────────── */
+ @media screen and (prefers-reduced-motion: no-preference) and (forced-colors: none) {
+-    @layer components {
++    @layer components.glass {
+         [data-latch="out"] {
+             opacity: 0;
+         }
+diff --git a/src/styles/scroll-chrome.css b/src/styles/scroll-chrome.css
+index 1dcfb49..f9ff9ca 100644
+--- a/src/styles/scroll-chrome.css
++++ b/src/styles/scroll-chrome.css
+@@ -61,7 +61,7 @@
+    on the reader's tick; on a native-timeline engine the same custom rides
+    `animation-timeline: scroll(self)`, the native-ramp path). Inside the PRM no-preference
+    gate: under reduce the ramp drops and the chrome reads its discrete snapped endpoint. */
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: no-preference) {
+         .scroll-chrome {
+             /* SPATIAL leg — scale toward the compact size + a small rise toward the anchor
+@@ -121,7 +121,7 @@
+         /* OPT-IN: a consumer adds `.scroll-chrome--native` to ride the compositor ramp
+            (it must set `animation-range` for its own collapse-px span; the
+            `useScrollChrome` machine's JS write is the cross-engine floor + the snap). */
+-        @layer components {
++        @layer components.glass {
+             .scroll-chrome--native {
+                 animation: gl-chrome-collapse auto linear both;
+                 animation-timeline: scroll(self block);
+diff --git a/src/styles/scroll-driven.css b/src/styles/scroll-driven.css
+index be83e57..236711b 100644
+--- a/src/styles/scroll-driven.css
++++ b/src/styles/scroll-driven.css
+@@ -61,7 +61,7 @@
+  * A consumer that needs a named cross-element timeline writes the WHOLE value
+  * (`--scroll-progress-timeline: --my-timeline` + `timeline-scope` on an ancestor),
+  * never a fragment inside `scroll()`. */
+-@layer components {
++@layer components.glass {
+     .scroll-progress {
+         transform-origin: 0 50%;
+         transform: scaleX(0);
+@@ -73,7 +73,7 @@
+             from { transform: scaleX(0); }
+             to   { transform: scaleX(1); }
+         }
+-        @layer components {
++        @layer components.glass {
+             .scroll-progress {
+                 animation: gl-scroll-grow auto linear;
+                 animation-timeline: var(--scroll-progress-timeline, scroll(nearest block));
+@@ -95,7 +95,7 @@
+                 transform: translateY(var(--scroll-reveal-rise, 6px));
+             }
+         }
+-        @layer components {
++        @layer components.glass {
+             [data-scroll-reveal] > * {
+                 animation: gl-reveal-in auto linear both;
+                 animation-timeline: view(block);
 diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
 index af608b0..6267fc3 100644
 --- a/src/styles/tokens/color-radius.css
@@ -3626,8 +4999,34 @@ index af608b0..6267fc3 100644
      /* The house focus-accent register, off the shadcn
         `--ring` token (clean break, no alias — the de-shadcn break). Every
         `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the
+diff --git a/src/styles/tokens/dark-arm-glass.css b/src/styles/tokens/dark-arm-glass.css
+index d7f8867..472a4f1 100644
+--- a/src/styles/tokens/dark-arm-glass.css
++++ b/src/styles/tokens/dark-arm-glass.css
+@@ -21,7 +21,7 @@
+    what dark changes is that saturate holds at the named ceiling
+    (`--glass-saturate-deep`) instead of at a point part-way up the light arm's
+    lerp. One consumer write to that token still retunes both modes. */
+-@layer components {
++@layer components.glass {
+     .dark .glass-deep {
+         --glass-blur-deep:
+             blur(var(--glass-blur-deep-active-radius))
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 1d225cf..0f45433 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -265,7 +265,7 @@
+    tone shows as the selected band (chip/accent-tone.css), and a tint over the band
+    would lighten the ground under its words. In the components layer, as the dark
+    arm's per-element declaration is (tokens/dark-arm-glass.css). */
+-@layer components {
++@layer components.glass {
+     :root,
+     .glass-chip:not(.glass-chip--interactive),
+     .glass-atom {
 diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
-index 15c362c..0a87aac 100644
+index 15c362c..7f57bfb 100644
 --- a/src/styles/tokens/scheme-motion.css
 +++ b/src/styles/tokens/scheme-motion.css
 @@ -41,13 +41,14 @@
@@ -3650,6 +5049,31 @@ index 15c362c..0a87aac 100644
      --font-stack-display: var(--font-stack-text);
      --font-stack-sans: var(--font-stack-text);
      --font-stack-mono: "Fira Code", "Fira Code Fallback", "Fira Mono", monospace;
+@@ -203,7 +204,7 @@
+    what the user drives). CALM OBSERVERS — a programmatic reorder, an auto-advancing
+    carousel — pin it to 0: auto-motion that springs reads cheap. A single
+    element-scoped assignment, the same seam the PRM carve uses, inheriting down. */
+-@layer components {
++@layer components.glass {
+     .liquid-stage {
+         --motion-weight: 1;
+     }
+diff --git a/src/styles/tokens/sizing-config.css b/src/styles/tokens/sizing-config.css
+index f43842a..267053f 100644
+--- a/src/styles/tokens/sizing-config.css
++++ b/src/styles/tokens/sizing-config.css
+@@ -98,4 +98,11 @@
+         transparent,
+         color-mix(in srgb, var(--foreground) 3%, transparent)
+     );
++
++    /* The one inline inset of the Configurator: its sheet's header and footer and its
++       sections all read it, so their contents line up. A site retunes them together here. */
++    --configurator-pad-inline: 1.25rem;                   /* 20px */
++    /* The gutter between the cards of a `layout="detached"` studio; the page shows through
++       it. The body rung, so it follows the type scale. */
++    --configurator-detached-gap: var(--space-body);
+ }
 diff --git a/src/styles/tokens/sizing.css b/src/styles/tokens/sizing.css
 index eb4e402..de1489b 100644
 --- a/src/styles/tokens/sizing.css
@@ -3663,10 +5087,43 @@ index eb4e402..de1489b 100644
         sits off its label by the same 4px in the dock and in the menu it opens, never
         flush against it. */
      --icon-label-gap: 0.25rem;
+diff --git a/src/styles/track-well.css b/src/styles/track-well.css
+index 4a06d80..7cc63a2 100644
+--- a/src/styles/track-well.css
++++ b/src/styles/track-well.css
+@@ -29,15 +29,12 @@
+    their sizing models legitimately differ, so no shared `--track-height` is
+    minted here).
+ 
+-   `@layer components`; the consuming slider/progress/timeline recipes stay
+-   ~~UNLAYERED (Vue scoped), so their sizing + state legs win over this base
+-   groove at equal specificity~~ [2026-09-22 · BK register wave 10-1 — only the
+-   slider stays unlayered; the progress and timeline blocks sit in `@layer
+-   components` at 10.0.0 and still win, by the scoped attribute's specificity and
+-   by source order, the SFC bundle folding in after this file].
++   In `@layer components.glass`, as the Slider's, the Progress's and the Timeline's recipes
++   are. Their sheets may load before this one or after it, so a recipe that sets what the
++   groove sets (the Slider's `box-shadow: none`) weighs more than one class.
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── THE ONE GROOVE GROUND ────────────────────────────────────────────
+        Declared HERE, ON THE COMPOSING ELEMENT — never at `:root`.
+ 
 diff --git a/src/styles/transitions.css b/src/styles/transitions.css
-index 3885580..f4425b5 100644
+index 3885580..bf1d7cb 100644
 --- a/src/styles/transitions.css
 +++ b/src/styles/transitions.css
+@@ -10,7 +10,7 @@
+  * `animations.css` carries style rules beside its `@keyframes`; they are in
+  * `@layer components` at 10.0.0 and the keyframes stay top-level.] */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── Fade (symmetric, fast) ── */
+     .fade-enter-active,
+     .fade-leave-active {
 @@ -116,8 +116,7 @@
       *
       * The swipe-drag gesture is PRESERVED — reka drives the `translate-x` (with
@@ -3786,9 +5243,18 @@ index fdea39a..912f9a7 100644
      font-family: "Fira Code Fallback";
      src:
 diff --git a/src/styles/typography/semantic.css b/src/styles/typography/semantic.css
-index 2411931..713bff3 100644
+index 2411931..ee13850 100644
 --- a/src/styles/typography/semantic.css
 +++ b/src/styles/typography/semantic.css
+@@ -10,7 +10,7 @@
+ /* ═══════════════════════════════════════════════
+    BODY CASCADE — the brand text register inherits globally
+    ═══════════════════════════════════════════════ */
+-@layer components {
++@layer components.glass {
+     body {
+         font-family: var(--font-text);
+         color: var(--foreground);
 @@ -264,14 +264,14 @@
      font-family: var(--font-text);
      font-size: var(--type-small);
@@ -3814,9 +5280,18 @@ index 2411931..713bff3 100644
 +    line-height: var(--tw-leading, 1.25);
  }
 diff --git a/src/styles/typography/utilities.css b/src/styles/typography/utilities.css
-index 6516b87..10580d1 100644
+index 6516b87..e25cb99 100644
 --- a/src/styles/typography/utilities.css
 +++ b/src/styles/typography/utilities.css
+@@ -96,7 +96,7 @@
+ /* ═══════════════════════════════════════════════
+    AUX — section label, pane title, kinetic hooks
+    ═══════════════════════════════════════════════ */
+-@layer components {
++@layer components.glass {
+     /* Responsive pane title */
+     .text-pane-title {
+         font-family: var(--font-display);
 @@ -205,7 +205,7 @@
      /* 0.08em: at 0.10 to 0.14em Chromium leaves a descender uncut at 2 or 3 of every 64
         sub-pixel line positions; at 0.08em and under it cuts at all 64. */
@@ -3845,7 +5320,7 @@ index 743855b..46e1a8d 100644
  @import "./utilities/btn.css";
 +@import "./utilities/drag.css";
 diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
-index 2f28665..efe72e3 100644
+index 2f28665..3cfa75f 100644
 --- a/src/styles/utilities/a11y-overrides.css
 +++ b/src/styles/utilities/a11y-overrides.css
 @@ -28,7 +28,7 @@
@@ -3857,6 +5332,15 @@ index 2f28665..efe72e3 100644
       them) keep their animation on its own clock, no longer than 150 ms. Their slide,
       zoom and spin stay at rest, so what is left is the fade (and a blur, which does
       not travel). A state variant (`data-[state=open]:animate-in`, the reka pattern)
+@@ -132,7 +132,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* ── No-transition class (for theme switches, etc.) ──────────────────────────
+        The theme-flip transition-suppression storm: `useGlobalDark.toggleDark()` adds
+        `.no-transition` to `<html>` for the flip's single style recalc so the page's
 @@ -193,50 +193,28 @@
      @media (forced-colors: active) {
          .focus-ring:focus-visible,
@@ -3917,6 +5401,32 @@ index 2f28665..efe72e3 100644
          /* Structural edges borne ONLY by box-shadow (the hairline catch-light + the
             dock SHELL pill edge) also vanish — restore a real border so the silhouette
             survives. CanvasText is the system text/border color. The `.glass-dock`
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index c013b4a..4c467d2 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -11,7 +11,7 @@
+    stay in base.css (source-order BEFORE this partial). See
+    docs/precepts/design-idioms.md §cohesion-aware partials. */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── Depth text (layered offset stamp) ──
+        Composes the `--text-shadow-depth` @theme identity token (the
+        hard offset stack + soft ambient tail) instead of a hand-rolled multi-stop
+diff --git a/src/styles/utilities/base.css b/src/styles/utilities/base.css
+index e93dba0..aab4309 100644
+--- a/src/styles/utilities/base.css
++++ b/src/styles/utilities/base.css
+@@ -47,7 +47,7 @@
+     initial-value: 0px;
+ }
+ 
+-@layer components {
++@layer components.glass {
+     /* ── Section description ──────────────────────────────
+        Canonical recipe for the `<Section>` primitive's description
+        paragraph. Composes the body type + muted-foreground color in
 diff --git a/src/styles/utilities/btn.css b/src/styles/utilities/btn.css
 index ce3f05f..ca499b7 100644
 --- a/src/styles/utilities/btn.css
@@ -3968,9 +5478,18 @@ index ce3f05f..ca499b7 100644
  
  /* ── Rainbow gradient backgrounds ───────────────────────────────────────
 diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
-index 35db6d7..d1d3cf3 100644
+index 35db6d7..ade9bec 100644
 --- a/src/styles/utilities/components.css
 +++ b/src/styles/utilities/components.css
+@@ -2,7 +2,7 @@
+    The @layer components component half — glassmorphic input-bar, hover-lift levels, cartoon shadows, divider utilities.
+    A partial of the utilities.css cascade; @import-ed by utilities.css in
+    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
+-@layer components {
++@layer components.glass {
+     /* ── Input bar — glassmorphic inline input container ──
+        Composes the canonical `floating` glass rung (--glass-plate-floating
+        ≈ 80% α, --glass-blur-floating ≈ 11px) — same surface read as the
 @@ -182,3 +182,15 @@
  @utility shadow-modal {
      box-shadow: var(--shadow-modal);
@@ -3989,7 +5508,7 @@ index 35db6d7..d1d3cf3 100644
 +}
 diff --git a/src/styles/utilities/drag.css b/src/styles/utilities/drag.css
 new file mode 100644
-index 0000000..d411ade
+index 0000000..32a9dfe
 --- /dev/null
 +++ b/src/styles/utilities/drag.css
 @@ -0,0 +1,22 @@
@@ -4004,7 +5523,7 @@ index 0000000..d411ade
 +   follow stays off the main thread's paint. The follow and the squish are inline
 +   `transform` writes; no light rides either class. Neither is motion, so reduced motion
 +   changes nothing here. */
-+@layer components {
++@layer components.glass {
 +    .glass-drag-grabbable {
 +        cursor: grab;
 +        touch-action: none;
@@ -4015,6 +5534,89 @@ index 0000000..d411ade
 +        will-change: transform;
 +    }
 +}
+diff --git a/src/styles/utilities/metal.css b/src/styles/utilities/metal.css
+index 434bc9a..88d2b50 100644
+--- a/src/styles/utilities/metal.css
++++ b/src/styles/utilities/metal.css
+@@ -31,7 +31,7 @@
+    the motion is the only thing gated. The sweep is a slow `--duration-metal` (6s)
+    one-pass — the disco family is GONE and STAYS gone (no sparkle/grain/ripple). */
+ 
+-@layer components {
++@layer components.glass {
+     /* ── The shared metal recipe (the metal-agnostic engine) ─────────────────
+        The stop slots default to gold; each named class rebinds them to its palette. */
+     .metal-gold,
+diff --git a/src/styles/utilities/responsive.css b/src/styles/utilities/responsive.css
+index bf08057..5d4a859 100644
+--- a/src/styles/utilities/responsive.css
++++ b/src/styles/utilities/responsive.css
+@@ -1,6 +1,6 @@
+ /* Interactive faces opt into the shared coarse-pointer floor. Their fine-pointer
+    geometry remains component-owned and byte-for-byte unchanged. */
+-@layer components {
++@layer components.glass {
+     @media (pointer: coarse) {
+         [data-control-target] {
+             min-block-size: var(--touch-target, 2.75rem);
+diff --git a/src/styles/view-transition.css b/src/styles/view-transition.css
+index 1e82300..e9c0554 100644
+--- a/src/styles/view-transition.css
++++ b/src/styles/view-transition.css
+@@ -51,7 +51,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+ 
+     /* ONE CLOCK for every view transition the route grammar does not type: the root's
+      * cross-fade and each named group (a `gl-list-item` row's included) ride the same
+@@ -461,6 +461,6 @@
+ }
+ 
+ /* Keep the non-transitioned UI interactive while the snapshot animates. */
+-@layer components {
++@layer components.glass {
+     ::view-transition { pointer-events: none; }
+ }
+diff --git a/src/styles/viz-reveal.css b/src/styles/viz-reveal.css
+index ccb8121..de520d2 100644
+--- a/src/styles/viz-reveal.css
++++ b/src/styles/viz-reveal.css
+@@ -33,7 +33,7 @@
+     }
+ }
+ 
+-@layer components {
++@layer components.glass {
+     @media (prefers-reduced-motion: no-preference) {
+         /* Until the canvas is first visible it waits at the entrance's own start, so the
+            frames drawn before the reveal fires never show at full strength first. */
+diff --git a/tests/components/_shared/class-merge.test.ts b/tests/components/_shared/class-merge.test.ts
+index 8d3705d..4dbdd80 100644
+--- a/tests/components/_shared/class-merge.test.ts
++++ b/tests/components/_shared/class-merge.test.ts
+@@ -41,6 +41,9 @@ describe("cn: a shorthand covers the longhands before it", () => {
+         ["border-b-2 border-0", "border-0"],
+         ["border-l-2 border-r border-x-4", "border-x-4"],
+         ["border-t-red-500 border-red-600", "border-red-600"],
++        // A site's class for a state replaces the part's for that state.
++        ["aria-invalid:border-(--destructive) aria-invalid:border-border", "aria-invalid:border-border"],
++        ["border-t-border border-border/60 border-[var(--edge)]", "border-[var(--edge)]"],
+         ["top-1 inset-0", "inset-0"],
+         ["inset-x-1 -start-2 inset-0", "inset-0"],
+         ["left-1/2 right-auto inset-x-0", "inset-x-0"],
+@@ -84,6 +87,9 @@ describe("cn: a shorthand covers the longhands before it", () => {
+         "leading-none text-body",
+         "translate-1 translate-x-2",
+         "border-red-500 border-spacing-1",
++        "border-2 border-dashed border-border",
++        "border-border border-[calc(1px+1px)] border-(length:--edge)",
++        "aria-invalid:border-(--destructive) focus-visible:border-border",
+         "top-bar top-left left-pane",
+         "px-2 md:p-4",
+         "hover:px-2 p-4",
 diff --git a/tests/components/_shared/menu/rowClass.test.ts b/tests/components/_shared/menu/rowClass.test.ts
 index 9ab77fa..21e03ae 100644
 --- a/tests/components/_shared/menu/rowClass.test.ts
@@ -4061,6 +5663,19 @@ index b40e639..4a28871 100644
  @source "../../../src/components/dialog";
  @source "../../../src/components/sheet";
  @source "../../../src/components/menu";
+diff --git a/tests/components/a11y/coarse-target.test.ts b/tests/components/a11y/coarse-target.test.ts
+index 8519599..1dca7ea 100644
+--- a/tests/components/a11y/coarse-target.test.ts
++++ b/tests/components/a11y/coarse-target.test.ts
+@@ -180,7 +180,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
+         // whose travel (the track's length less that height) keeps it inside the track,
+         // so it adds no region a pointer could acquire that the track does not already
+         // cover, and the operable target is the track (reka binds the slide to the root).
+-        const thumb = live.match(/\n\.slider-thumb\s*\{([\s\S]*?)\}/);
++        const thumb = live.match(/\n\.glass-slider \.slider-thumb\s*\{(\s*display: block;[\s\S]*?)\}/);
+         expect(thumb).not.toBeNull();
+         expect(thumb![1]).toMatch(/width:\s*var\(--slider-track-height, 0\.375rem\);/);
+         expect(thumb![1]).toMatch(/height:\s*var\(--slider-track-height, 0\.375rem\);/);
 diff --git a/tests/components/a11y/focus-visible.test.ts b/tests/components/a11y/focus-visible.test.ts
 index fea46e8..09f2193 100644
 --- a/tests/components/a11y/focus-visible.test.ts
@@ -4173,9 +5788,19 @@ index 8cc22dc..540ae01 100644
  
          // PRM is ONE FRAME, not a fast sweep: nothing is armed, so no un-drawn state
 diff --git a/tests/components/liquid-fill.tint-tween.browser.test.ts b/tests/components/liquid-fill.tint-tween.browser.test.ts
-index dfc57f6..95df7ed 100644
+index dfc57f6..be8023c 100644
 --- a/tests/components/liquid-fill.tint-tween.browser.test.ts
 +++ b/tests/components/liquid-fill.tint-tween.browser.test.ts
+@@ -1,7 +1,7 @@
+ // A host's range colour change tweens on the fast clock. The slider's fill now paints
+ // `--slider-range-bg` flat and transitions its own `background-color`; the cells below
+-// keep the liquid fill's class on the element, and the slider's unlayered rule is the
+-// one that paints. The register's own history follows.
++// keep the liquid fill's class on the element, and the slider's rule, the later of the
++// two in this page, is the one that paints. The register's own history follows.
+ //
+ // A host's range colour reaches the liquid fill through `--liquid-fill-tint`, and a
+ // change to it tweens on the fast clock. The fill's background is a `color-mix()` over
 @@ -18,7 +18,7 @@ import { readFileSync } from "node:fs";
  import { chromium, type Browser, type Page } from "playwright";
  import { afterAll, beforeAll, describe, expect, it } from "vitest";
@@ -4252,6 +5877,18 @@ index 7c0b4ea..0e5a124 100644
  @source "../../../src/components/dialog";
  @source "../../../src/components/sheet";
  @import "../../../src/styles/index.css";
+diff --git a/tests/components/slider.size-tokens.browser.test.ts b/tests/components/slider.size-tokens.browser.test.ts
+index d51086d..d3080e4 100644
+--- a/tests/components/slider.size-tokens.browser.test.ts
++++ b/tests/components/slider.size-tokens.browser.test.ts
+@@ -1,6 +1,6 @@
+ // O-23 L-3—the slider's size rungs read six tokens from the unlayered token :root.
+ //
+-// The rungs were literals on `.glass-slider[data-size=…]` in a deliberately unlayered
++// The rungs were literals on `.glass-slider[data-size=…]` in what was then an unlayered
+ // file, so no consumer rule, ancestor token or layered utility reached them. They now
+ // read `--slider-track-height-{sm,md,lg}` and `--slider-thumb-size-{sm,md,lg}`. The band
+ // has one height, the track height: the track, the fill and every thumb are that tall,
 diff --git a/tests/components/sortable-list/battery.test.ts b/tests/components/sortable-list/battery.test.ts
 index 7f1675a..0df47eb 100644
 --- a/tests/components/sortable-list/battery.test.ts
@@ -4401,7 +6038,7 @@ index 8e36297..49a66c8 100644
  
      it("has a record for every script entry and no other", () => {
 diff --git a/tests/gates/orphan-css-partial.test.ts b/tests/gates/orphan-css-partial.test.ts
-index a05ec38..a93a91a 100644
+index a05ec38..82b18dc 100644
 --- a/tests/gates/orphan-css-partial.test.ts
 +++ b/tests/gates/orphan-css-partial.test.ts
 @@ -51,6 +51,7 @@ import { describe, expect, it } from "vitest";
@@ -4426,6 +6063,28 @@ index a05ec38..a93a91a 100644
  const reach = publicJsReach();
  const refMap = componentReferenceMap(files);
  // A rescued sheet carries its own `@import` partials with it (the deck substrate's index
+@@ -337,20 +343,13 @@ const orphans = files
+     .filter((file) => !reachable.has(file))
+     .map((file) => relative(REPO_ROOT, file));
+ 
+-// NAMED EXCEPTIONS, each with its grounds. The slider lane is unlayered on purpose
+-// (`slider/styles.css:6-10`): it composes the `@layer components` groove and fill registers and
+-// its sizing and state legs win over them by layer, with no `!important` anywhere (O-20 LEDGER
+-// §A-3-CLASS).
+-const LAYER_EXCEPTIONS = new Set(["src/components/slider/styles.css"]);
+-
+ // The A-3-CLASS domain is this gate's own reach union — every partial either channel carries
+ // into a published entry, plus the inline `<style>` blocks of the public SFC reach set (they ship
+-// in `dist/glass-ui.css`, which both `./styles` and `./styles.css` import).
++// in their part's sheet).
+ const unlayered = [
+     ...[...reachable].filter((file) => file.endsWith(".css")),
+     ...[...reach].filter((file) => file.endsWith(".vue")),
+ ]
+-    .filter((file) => !LAYER_EXCEPTIONS.has(relative(REPO_ROOT, file)))
+     .sort()
+     .flatMap((file) => {
+         const text = readFileSync(file, "utf8");
 diff --git a/tests/public-surface.spec.ts b/tests/public-surface.spec.ts
 index e98f4f6..0a8941d 100644
 --- a/tests/public-surface.spec.ts
@@ -4671,6 +6330,19 @@ index e6e9ac3..0000000
 -        });
 -    });
 -});
+diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
+index 90afd0f..dfb3340 100644
+--- a/tests/styles/dissolve.test.ts
++++ b/tests/styles/dissolve.test.ts
+@@ -457,7 +457,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+             const chain = ancestorAtRules(rule);
+             return (
+                 chain.some((at) => /prefers-reduced-motion:\s*reduce/.test(at.params)) &&
+-                chain.some((at) => at.name === "layer" && at.params.trim() === "components")
++                chain.some((at) => at.name === "layer" && at.params.trim() === "components.glass")
+             );
+         });
+         const rootCarve = carve.find(
 diff --git a/tests/styles/emitted-own-utilities.test.ts b/tests/styles/emitted-own-utilities.test.ts
 index ac0bfba..7619c67 100644
 --- a/tests/styles/emitted-own-utilities.test.ts
@@ -4916,12 +6588,25 @@ index 3e35c78..aab2ca7 100644
      });
  
      it("sizes itself from its own box — one length token, the icon rung, and no pixels", () => {
+diff --git a/tests/styles/mark-register.test.ts b/tests/styles/mark-register.test.ts
+index a0e4143..9fe1396 100644
+--- a/tests/styles/mark-register.test.ts
++++ b/tests/styles/mark-register.test.ts
+@@ -217,7 +217,7 @@ describe("BK #87 · the inert-mark register", () => {
+     // stays its own last block, border-radius only. HEAD: rules outside any layer. RED.]
+     it("layers the whole avatar sheet, the shape seam last", () => {
+         const css = read(AVATAR_CSS);
+-        const layers = css.match(/@layer components\s*\{([\s\S]*?)\n\}/g) ?? [];
++        const layers = css.match(/@layer components\.glass\s*\{([\s\S]*?)\n\}/g) ?? [];
+ 
+         const outside = layers.reduce((rest, block) => rest.replace(block, ""), css);
+         expect(outside).not.toMatch(/\{/);
 diff --git a/tests/styles/part-sheets.test.ts b/tests/styles/part-sheets.test.ts
 new file mode 100644
-index 0000000..aa1d15d
+index 0000000..22a0b7d
 --- /dev/null
 +++ b/tests/styles/part-sheets.test.ts
-@@ -0,0 +1,208 @@
+@@ -0,0 +1,232 @@
 +import { existsSync, readdirSync, readFileSync } from "node:fs";
 +import { join, relative, resolve } from "node:path";
 +
@@ -4993,6 +6678,16 @@ index 0000000..aa1d15d
 +        expect(partOf(join(ROOT, "src/styles/index.css"))).toBeNull();
 +    });
 +
++    // A site's `@layer components` holds its own rules over a sublayer's, wherever each loads.
++    it("writes no rule of glass's in a site's own `components`", () => {
++        const styles = (file: string): string[] =>
++            file.endsWith(".css") ? [readFileSync(file, "utf8")] : [...readFileSync(file, "utf8").matchAll(/^<style[^>]*>\n([\s\S]*?)^<\/style>/gm)].map((match) => match[1]);
++        const bare = [...walk(join(ROOT, "src/styles")), ...walk(COMPONENTS)]
++            .filter((file) => /\.(?:css|vue)$/.test(file) && !file.startsWith(join(COMPONENTS, "dock")))
++            .filter((file) => styles(file).some((css) => /@layer\s+components\s*\{/.test(css.replace(/\/\*[\s\S]*?\*\//g, ""))));
++        expect(bare.map((file) => relative(ROOT, file))).toEqual([]);
++    });
++
 +    it("refuses a stylesheet imported by hand from script", () => {
 +        expect([...collectStyleClosure(ROOT).copySources].filter((file) => !file.startsWith(join(ROOT, "src/styles")) && file.endsWith(".css"))).toEqual([]);
 +    });
@@ -5016,7 +6711,7 @@ index 0000000..aa1d15d
 +        const css = [out].flat(2)[0].output.filter((file) => file.type === "asset").map((file) => String(file.source)).join("\n");
 +        expect(css).toContain(".card.card");
 +        const layers = [...css.matchAll(/@layer ([^{;]+)/g)].flatMap(([, names]) => names.split(",").map((name) => name.trim()));
-+        expect([...new Set(layers)].filter((name) => name !== "properties")).toEqual(["theme", "base", "components", "utilities", "reduced-motion", "print"]);
++        expect([...new Set(layers)].filter((name) => name !== "properties")).toEqual(["theme", "base", "components.glass", "utilities", "reduced-motion", "print"]);
 +        expect(css).not.toContain(".glass-dock-");
 +        expect(css).not.toMatch(/\.button\b/);
 +        expect(css).not.toMatch(/:root\s*\{[^}]*--glass-/);
@@ -5035,6 +6730,20 @@ index 0000000..aa1d15d
 +        for (const part of PARTS) {
 +            expect(read(`styles/${part}.css`).replace(/\s+/g, ""), part).toMatch(new RegExp(`^@layer${LAYERS};`));
 +        }
++    });
++
++    it("puts every rule under a site's own, and a token of `:root` at no weight", () => {
++        const stray: string[] = [];
++        for (const part of PARTS)
++            postcss.parse(read(`styles/${part}.css`)).walkRules((rule) => {
++                const at: postcss.AtRule[] = [];
++                for (let up = rule.parent; up && up.type !== "root"; up = up.parent as typeof up) if (up.type === "atrule") at.push(up as postcss.AtRule);
++                if (at.some(({ name }) => name === "keyframes") || rule.parent?.type === "rule") return;
++                const layer = at.filter(({ name }) => name === "layer").at(-1)?.params;
++                if (layer ? !/^(?:components\.glass|utilities(?:\.glass)?|reduced-motion|properties)$/.test(layer) : rule.selector !== ":where(:root)") stray.push(`${part} ${layer ?? "no layer"} ${rule.selector}`);
++            });
++        expect(stray).toEqual([]);
++        for (const file of walk(join(DIST, "styles")).filter((name) => name.endsWith(".css"))) expect(readFileSync(file, "utf8"), file).not.toMatch(/@layer\s*components\s*\{/);
 +    });
 +
 +    it("has each loaded by a script, and every scope id by the script that owns it", () => {
@@ -5130,6 +6839,24 @@ index 0000000..aa1d15d
 +        expect(named.filter((file) => !existsSync(join(DIST, file)))).toEqual([]);
 +    });
 +});
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index 1b8a26f..fbfcb3b 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -185,11 +185,11 @@ describe("3. exact W1 bindings", () => {
+ 
+     it("Skeleton default → LAYERED --radius-media so caller shape utilities win", () => {
+         const sk = strip(read("src/components/skeleton/Skeleton.vue"));
+-        const layerAt = sk.indexOf("@layer components");
++        const layerAt = sk.indexOf("@layer components.glass");
+         expect(layerAt).toBeGreaterThan(0);
+         // the LAYERED block owns the default radius
+         expect(sk.slice(layerAt)).toMatch(
+-            /@layer components\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*var\(--radius-media\)/,
++            /@layer components\.glass\s*\{[^}]*\.skeleton\s*\{[^}]*border-radius:\s*var\(--radius-media\)/,
+         );
+         // the UNLAYERED .skeleton rule must NOT own a radius (no hard owner)
+         expect(sk.slice(0, layerAt)).not.toContain("border-radius");
 diff --git a/tests/styles/sfc-sheets.test.ts b/tests/styles/sfc-sheets.test.ts
 deleted file mode 100644
 index d4b1016..0000000
@@ -5237,6 +6964,19 @@ index b17bcfa..a9b2191 100644
  // `.glass-drag-lift`. The state hooks are the ones the component already writes and the
  // stylesheet already reads — `[data-held]`, `[data-disabled]` — so this is three rules
  // and no JS.
+diff --git a/tests/styles/slider-thumb-bg.test.ts b/tests/styles/slider-thumb-bg.test.ts
+index bc8c073..5587d66 100644
+--- a/tests/styles/slider-thumb-bg.test.ts
++++ b/tests/styles/slider-thumb-bg.test.ts
+@@ -22,7 +22,7 @@ const body = (selector: string): string => {
+ 
+ describe("slider thumb colour token", () => {
+     it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
+-        expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
++        expect(body(".glass-slider .slider-thumb")).toMatch(/background:\s*none;/);
+         expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
+         expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
+     });
 diff --git a/tests/styles/typed-track-seam.test.ts b/tests/styles/typed-track-seam.test.ts
 index 5fa657e..ee264b9 100644
 --- a/tests/styles/typed-track-seam.test.ts
@@ -5344,7 +7084,7 @@ index 5c94c72..ef3da30 100644
  
 diff --git a/tests/styles/utility-layer.test.ts b/tests/styles/utility-layer.test.ts
 new file mode 100644
-index 0000000..43678c5
+index 0000000..2f5424b
 --- /dev/null
 +++ b/tests/styles/utility-layer.test.ts
 @@ -0,0 +1,200 @@
@@ -5360,8 +7100,8 @@ index 0000000..43678c5
 +/* A part's utilities sit in `utilities.glass`, under every utility a site writes, so a class
 +   a site passes wins and a site's own markup keeps its own rules. That holds while no class
 +   string of glass's needs one of its utilities to beat another. The rules for a disabled or
-+   an invalid control sit in `utilities`, between a site's plain class and its class for
-+   that state. */
++   an invalid control sit in `utilities`, over a site's plain class and its class for one
++   other state. */
 +
 +const ROOT = process.cwd();
 +const SAMPLES = {
@@ -5437,8 +7177,8 @@ index 0000000..43678c5
 +        expect(doubled).toEqual([]);
 +    });
 +
-+    // One class and one element: over `border-border`, under `aria-invalid:border-border`.
-+    const GUARDED = /^\.(?:\\.|[\w-])+:not\(html\):where\(.*(?:disabled|invalid).*\)$/;
++    // Two classes and one element: over `border-border` and `focus-visible:border-border`.
++    const GUARDED = /^\.(?:\\.|[\w-])+:not\(html\.html\):where\(.*(?:disabled|invalid).*\)$/;
 +    const inUtilities = (css: string): string[] => {
 +        const selectors: string[] = [];
 +        postcss.parse(css).walkAtRules("layer", (layer) => {
@@ -5454,7 +7194,7 @@ index 0000000..43678c5
 +        "disabled:opacity-disabled",
 +        "data-[disabled]:pointer-events-none",
 +        "group-data-[disabled]:opacity-50",
-+    ])("lifts %s over a site's plain class and no further", async (name) => {
++    ])("lifts %s over a site's plain class and its class for another state", async (name) => {
 +        const compiled = await compileUtilities(ROOT, new Set([name]), collectStyleClosure(ROOT), theme);
 +        const css = utilitySheet(compiled, [name]);
 +        expect(css).not.toContain("utilities.glass");
@@ -5777,10 +7517,10 @@ index 6d5b2a0..b6d6f40 100644
      "vue",
 diff --git a/vite.part-sheets.ts b/vite.part-sheets.ts
 new file mode 100644
-index 0000000..cf56eff
+index 0000000..66efc79
 --- /dev/null
 +++ b/vite.part-sheets.ts
-@@ -0,0 +1,243 @@
+@@ -0,0 +1,255 @@
 +import { readFileSync } from "node:fs";
 +import { basename, dirname, resolve } from "node:path";
 +
@@ -5825,6 +7565,18 @@ index 0000000..cf56eff
 +    return order[0];
 +}
 +
++/** The dock's files write their rules in `components` and its tokens on `:root`. This gives them
++    what every other part writes for itself: rules in `components.glass`, and tokens a site's own
++    `:root` beats in either order. The dock's own rename makes it a no-op, and then it goes. */
++function settled(css: string): string {
++    const sheet = postcss.parse(css);
++    sheet.walkAtRules("layer", (layer) => {
++        if (layer.nodes && layer.params.trim() === "components") layer.params = "components.glass";
++    });
++    for (const node of sheet.nodes) if (node.type === "rule" && node.selector === ":root") node.selector = ":where(:root)";
++    return sheet.toString();
++}
++
 +/** A part's file with its own relative `@import`s written in place. */
 +const flat = (path: string): string =>
 +    readFileSync(path, "utf8").replace(/^@import\s+["'](\.[^"']+)["'];/gm, (_match, ref: string) => flat(resolve(dirname(path), ref)));
@@ -5857,7 +7609,7 @@ index 0000000..cf56eff
 +            load(id) {
 +                if (!isPartFile(id) || !isBare(id)) return null;
 +                const path = id.split("?", 1)[0];
-+                const css = filled(flat(path), defaults);
++                const css = filled(partOf(path) === "dock" ? settled(flat(path)) : flat(path), defaults);
 +                return `${layerOrderOf(foundation)}\n@reference "${foundation}";\n${css}`;
 +            },
 +            // A template's `<style>` block, which Vue has read and nothing has compiled.
@@ -6434,10 +8186,10 @@ index ce01c35..de95d88 100644
 +    return transform({ filename: "glass.css", code: Buffer.from(css), targets, ...glassLightningcss }).code.toString();
 +}
 diff --git a/vite.utility-emit.ts b/vite.utility-emit.ts
-index ba4bded..0f462b4 100644
+index ba4bded..902fe28 100644
 --- a/vite.utility-emit.ts
 +++ b/vite.utility-emit.ts
-@@ -1,266 +1,136 @@
+@@ -1,266 +1,138 @@
 -import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 +import { readFileSync } from "node:fs";
  import { createRequire } from "node:module";
@@ -6500,8 +8252,10 @@ index ba4bded..0f462b4 100644
 - * The recipe — compile via `@tailwindcss/postcss` with:
 + * One kind sits higher: a rule for a disabled or an invalid control, in `@layer utilities`.
 + * There a site's `border-border` would hide the red edge of an invalid Select. Its selector
-+ * weighs one class and one element (`guarded`): over any class the site writes with no variant,
-+ * under one it writes for the state (`aria-invalid:border-border`), in either load order.
++ * weighs two classes and one element (`guarded`): over a class the site writes plain or for one
++ * other state (`focus-visible:border-border`), in either load order. A class the site writes
++ * for the same state (`aria-invalid:border-border`) replaces glass's: `cn` drops the first of
++ * the two, so a part that wears a guarded class joins its strings and the site's with `cn`.
   *
 - *     @import "tailwindcss" source(none);   // disable file scanning
 - *     @import "<theme.css>";                // glass-ui's own @theme context
@@ -6810,7 +8564,7 @@ index ba4bded..0f462b4 100644
          let output = "";
          for (let index = 0; index < value.length; index++) {
              if (!value.startsWith("var(", index)) {
-@@ -276,95 +146,211 @@ export async function emitComponentUtilities(
+@@ -276,95 +148,211 @@ export async function emitComponentUtilities(
              const body = value.slice(index + 4, end);
              const comma = body.indexOf(",");
              const property = body.slice(0, comma === -1 ? undefined : comma).trim();
@@ -6940,9 +8694,9 @@ index ba4bded..0f462b4 100644
 -        header + kept.toString() + "\n",
 -        "utf-8",
 -    );
-+/** `.name:disabled` as `.name:not(html):where(:disabled)`: the state weighs nothing, the class one element more. */
++/** `.name:disabled` as `.name:not(html.html):where(:disabled)`: two classes and an element, whatever the state is. */
 +const guarded = (rule: Rule): Rule =>
-+    rule.clone({ selector: rule.selector.replace(/^(\.(?:\\.|[^\\\s:.[>+~,()])+)(?!::)([:[](?:(?!::)[^])*)/, "$1:not(html):where($2)") });
++    rule.clone({ selector: rule.selector.replace(/^(\.(?:\\.|[^\\\s:.[>+~,()])+)(?!::)([:[](?:(?!::)[^])*)/, "$1:not(html.html):where($2)") });
 +
 +const CLASS_IN_SELECTOR = /\.((?:\\.|[^\\\s:.[>+~,()])+)/;
 +

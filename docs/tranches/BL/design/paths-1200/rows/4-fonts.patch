@@ -422,7 +422,7 @@ index a795285..2ffb033 100644
          U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF,
          U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF,
 diff --git a/src/styles/tokens/scheme-motion.css b/src/styles/tokens/scheme-motion.css
-index 15c362c..0a87aac 100644
+index 15c362c..7f57bfb 100644
 --- a/src/styles/tokens/scheme-motion.css
 +++ b/src/styles/tokens/scheme-motion.css
 @@ -41,13 +41,14 @@
@@ -445,6 +445,15 @@ index 15c362c..0a87aac 100644
      --font-stack-display: var(--font-stack-text);
      --font-stack-sans: var(--font-stack-text);
      --font-stack-mono: "Fira Code", "Fira Code Fallback", "Fira Mono", monospace;
+@@ -203,7 +204,7 @@
+    what the user drives). CALM OBSERVERS — a programmatic reorder, an auto-advancing
+    carousel — pin it to 0: auto-motion that springs reads cheap. A single
+    element-scoped assignment, the same seam the PRM carve uses, inheriting down. */
+-@layer components {
++@layer components.glass {
+     .liquid-stage {
+         --motion-weight: 1;
+     }
 diff --git a/src/styles/typography/scale.css b/src/styles/typography/scale.css
 index fdea39a..912f9a7 100644
 --- a/src/styles/typography/scale.css

@@ -171,3 +171,49 @@ The demo's parity, the parts one by one, Home Assistant's dashboard, the faces a
 ### Left on disk
 
 In `trees/`: `crit3` (38M, the applied tree, built), `crit3-own` (17M), `crit3-pkg` (6M), `crit3-*.log`, `crit3-unit.json`, `crit3-contend.txt` and the pictures can go. Keep `crit3-slider.mjs`, `crit3-own.mjs`, `crit3-dev.mjs`, `crit3-unlayered.mjs` and `crit3/crit3-contend.mjs` for the next round. No site copy was changed, and the two readings my runs rewrote were put back.
+
+## Round 4
+
+Critic `claude-opus-5-6` (from its own system identity), 2026-12-29, 02:49 to 03:37. **Holds after fixes: two, both of words. No rule has to change.**
+
+I built my own tree from the tag, upkeep-minor's patch and the six rows. Its source is `trees/t`'s (that one also keeps upkeep-minor's one `docs/` file), and its `dist` is byte for byte the one in `trees/t` and in the package the pages load (`pkg/r4d`). `r4b`, built at 13:23 on 12-24, has the same `dist`, so the readings of that day do hold.
+
+### To fix
+
+**1. "Wins at any weight" is false for what a part sets with a utility.** MIGRATION (43 to 48), the README (245), the CHANGELOG ("Your rules win over a part's") and LANDING's ruling 3 say that every rule of a part is in `components.glass`, so a site's rule in `@layer components` wins. A part's own utilities are in `utilities.glass`, which stands over all of `components`. On one page (`trees/crit4-util.mjs`, Chromium):
+
+| the site writes in `@layer components` | base | cure |
+| --- | --- | --- |
+| `.badge { font-weight: 300 }` | 600 | 600 |
+| `.own-tr { padding-left: 33px }`, on a SelectTrigger | 12px | 12px |
+| `.button { padding-left: 33px }` | 33px | 33px |
+
+The cascade is as ruled and as it was on the base, so no site moves. But the four pages promise a site something it won't get, and correcting them was part of this round. Say that what a part sets with a utility class still beats `@layer components`, and is changed with a class on the part or a rule in no layer. In LANDING, item 1 of "What round 4 cured" has the same sentence, and so does the comment in `src/styles/index.css` (21 to 26), which should keep to component classes.
+
+**2. `src/components/slider/styles.css` (1032 to 1036) still says "this sheet is unlayered, so it cannot reach the transitions above".** The sheet is in `components.glass`, under `reduced-motion`. That layer now outranks the Slider's plain declarations. It changes nothing today, because it sets no transition on a slider's parts and the Slider runs no animation. Say that instead.
+
+### What held
+
+- **The Slider in use.** `sliders.mjs` reads every Slider at rest, and the layer change could have shown only in use. `trees/crit4-states.mjs` draws 17 of them (sizes, spectrum, two thumbs, invalid, disabled, marks, readout, knob, vertical, inverted, reduced, a LabeledSlider) under hover, under the keyboard and held, in light, dark, forced colours, more contrast and touch, with motion on and off. In Chromium 420 of 476 cells are the same. The other 56 are all the readout's width, which is set in `ch` and follows the new stand-in face.
+- `own-classes.mjs`: 36 of 36 in Chromium, run again. Round 3's package fails eight of the ten new rows, by its reading.
+- No rule in any part's sheet is outside `components.glass`, `utilities.glass`, `reduced-motion`, `properties` or the guarded `utilities`, but the dock's `:where(:root)`. In the foundation only the token roots, `.dark` and the bodies of `@utility` are.
+- The dock's four tokens hold on a site's `:root`, with no dock file edited.
+- `cn` with border widths, styles, sides and colours, 33 lists: none loses a class it needs. A site's own `border-<word>` that is not a colour would now be dropped beside a colour; no copy has one.
+- `npm run typecheck` 0 errors; `verify:package` CLEAN (262 claims, 475 declarations, 136 stylesheets). Unit: 3,648 pass and 30 fail, in eight files. My log kept the names of six of the 30, in three files that read `docs/`, which my tree has not got; I did not trace the other 24. Round 3's critic also had 30 in a tree without `docs/`, and the lane's own run, with `docs/` there, has one.
+- The one-Button page's built CSS is 32,759 B gzipped, 9 under. I measured the file, on the same `dist`.
+- sci-report's track reads 4px on both branches in both engines, by the readings. Their WebKit phone rows for the other pages say "mouse.wheel is not supported" and were not read; those pages draw no slider in Chromium.
+- `tools/letters.mjs` and `tools/moved-paths.mjs` pass. The register lint is clean on the record and on the patch's added lines.
+- sheets-1200 and corners-1200 have both laid their patches on this cut, by their own records. My tree has no shared history, so I couldn't repeat the `--3way` tries.
+
+### Notes
+
+- `u/school-grades-sci` moved after the sites were read: `3dc96fe61`, 12-29 02:15, 33 commits on. Every line the letter names is where it says, and nothing added touches glass's paths, `animate-in` or a slider's classes. LANDING's "none had moved" was true at 22:55.
+- A site's named sublayer (`@layer components { @layer mine { … } }`) can still lose to glass's: Tailwind writes the site's block first, so `mine` ranks under `glass`. It lost on the base too, and no copy has one.
+
+### Not run
+
+WebKit. My run waited for the lock from 02:57 to 03:37 behind other lanes, and the disk flag came up at 03:13 (26 GB free), so I stopped the wait. The WebKit figures here are the lane's: `own-classes-webkit` 36 of 36, `sliders-cure7-webkit-*` and `site-parity-webkit-*`, which I read. The Slider in use has not been read in WebKit; `node trees/crit4-states.mjs --eng webkit --build 0` does it in a few minutes. I did not repeat the demo's parity, the parts alone, Home Assistant's dashboard or the site builds.
+
+### Left on disk
+
+In `trees/`: `crit4` (44M), `one/crit4-*` and `one/crit4u-*` (2M), `crit4-*.log` can go. Keep `crit4-states.mjs`, `crit4-util.mjs` and `crit4-cn.mjs`. No site copy and no reading was changed.

@@ -5,7 +5,10 @@
 | `cure.patch`, `rows/`, `LANDING.md`, `CHANGELOG-SECTION.md`, `SITES.md` | the deliverable | keep |
 | `readings/`, `witness/`, `tools/` | the readings and the scripts that take them | keep |
 | `trees/t` (44M) | the working tree, its own git root: `tag`, `base`, then the lane's commits on `lane`. The last is `cure.patch` | keep until the lane closes |
-| `trees/demo-r3` (4M) | the demo's build this round's readings name | keep until the lane closes |
+| `trees/demo-r4` (4M) | the demo's build this round's readings name | keep until the lane closes |
+| `trees/demo-r3` (4M) | round 3's | delete |
+| `trees/crit3*` (62M) | the round 3 critic's tree, pages, package, logs and scripts, whose rows are in `own-classes.mjs` and `site-parity.mjs` now | delete |
+| `trees/run*.sh`, `trees/sites7.sh`, `trees/sites8.sh`, `trees/dist-*.sha`, `trees/sample.mjs`, `trees/cp.txt`, `trees/try.*` and the logs numbered 4 to 10 | round 4's queues, logs and scratch | delete |
 | `trees/demo-r2`, `trees/demo-r2b` (4M each) | round 2's builds of it | delete |
 | `trees/check3` (20M) | the base with round 3's six rows applied, the same as `trees/t` | delete |
 | `trees/crit2*` (39M) | the round 2 critic's tree, page, logs and two scripts, whose reads are a test and `own-classes.mjs` rows now | delete |
@@ -13,10 +16,10 @@
 | `trees/worn.json`, `trees/worn.json.out`, `trees/worn.test.ts.txt`, `trees/zz-tmp.test.ts.txt` | round 2's scratch | delete |
 | `trees/crit1*` (45M) | the round 1 critic's tree, pages and two scripts, whose rows are in `witness/own-classes.mjs` now | delete |
 | `trees/packed.tgz` (1.1M) | the package the sites were built on, packed again at the end | keep until the lane closes |
-| `trees/out` (1G by `du`, much of it shared blocks) | each site's built pages, base and cure, for the comparisons; round 2's are the `-cure5` ones and round 3's the `-cure6`. Home Assistant's are `hassio-master-base`, `-cure6g` (with its generated files) and `-control`, the one with a rule changed on purpose | delete when the lane closes |
+| `trees/out` (1G by `du`, much of it shared blocks) | each site's built pages, base and cure, for the comparisons; round 2's are the `-cure5` ones, round 3's the `-cure6` and round 4's the `-cure7`. Home Assistant's are `hassio-master-base`, `-cure6g` and `-cure7g` (with its generated files) and `-control`, the one with a rule changed on purpose | delete when the lane closes |
 | `trees/demo-cure5` (4M) | round 1's last build of it | delete |
 | `trees/demo-cure`, `demo-cure2`, `demo-cure3`, `demo-cure4` (4M each) | earlier builds of it | delete |
-| `trees/one` (40M) | the one-Button page, the parts and classes pages, and the packages unpacked (`pkg/cure` is round 1's, `pkg/r2c` round 2's, `pkg/r3a` this round's) | delete when the lane closes |
+| `trees/one` (40M) | the one-Button page, the parts and classes pages, and the packages unpacked (`pkg/cure` is round 1's, `pkg/r2c` round 2's, `pkg/r3a` round 3's, `pkg/r4c` this round's) | delete when the lane closes |
 | `trees/atlas.tgz` (2M) | atlas packed from its copy, for sci-report | delete when the lane closes |
 | `trees/check` (20M) | the base with the six rows applied, the same as `trees/t` | delete |
 | `trees/canon` | the three `docs/canon/` pages before and after | delete |
@@ -30,7 +33,7 @@ Left in them by the last checks: `value/demo/red.ts` (empty), and `value`, `four
 
 Repeated files in the copies share blocks with one another and with the sites' own checkouts (APFS clones). The checkouts were only read.
 
-Rounds 2 and 3 built all nineteen again. Round 3 built `hassio-master`, `sci-o95` and `sci-grades` on the base package first, then on this one. `hassio-master` holds the letter's lines on this package, with its generated files as the site has them.
+Rounds 2, 3 and 4 built all nineteen again. In round 4 `value` holds one line that `value-431` doesn't, its needle in `::before`, to compare the two. Round 3 built `hassio-master`, `sci-o95` and `sci-grades` on the base package first, then on this one. `hassio-master` holds the letter's lines on this package, with its generated files as the site has them.
 
 ## Not deleted
 

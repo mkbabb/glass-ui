@@ -1,7 +1,7 @@
 {
- "at": "Thu Dec 24 2026 12:10:50 GMT-0500 (Eastern Standard Time)",
- "pass": 26,
- "of": 26,
+ "at": "Mon Dec 28 2026 22:57:15 GMT-0500 (Eastern Standard Time)",
+ "pass": 36,
+ "of": 36,
  "rows": [
   {
    "what": "a site's text-small font-medium sm:font-bold",
@@ -177,6 +177,86 @@
    "want": "none",
    "base": "none",
    "cure": "none",
+   "pass": true
+  },
+  {
+   "what": "a site's @layer components .button",
+   "prop": "borderTopLeftRadius",
+   "want": "3px",
+   "base": "3px",
+   "cure": "3px",
+   "pass": true
+  },
+  {
+   "what": "a site's @layer components .card token",
+   "prop": "--card-pad",
+   "want": "3px",
+   "base": "3px",
+   "cure": "3px",
+   "pass": true
+  },
+  {
+   "what": "a dock token on a site's :root",
+   "prop": "--dock-search-shrink-start",
+   "want": "77px",
+   "base": "77px",
+   "cure": "77px",
+   "pass": true
+  },
+  {
+   "what": "a site's .glass-slider, in no layer",
+   "prop": "--slider-radius",
+   "want": "3px",
+   "base": "3px",
+   "cure": "3px",
+   "pass": true
+  },
+  {
+   "what": "the Configurator's token on a site's :root",
+   "prop": "--configurator-pad-inline",
+   "want": "77px",
+   "base": "1.25rem",
+   "cure": "77px",
+   "pass": true
+  },
+  {
+   "what": "a site's .glass-slider[data-size], in no layer",
+   "prop": "height",
+   "want": "4px",
+   "base": "4px",
+   "cure": "4px",
+   "pass": true
+  },
+  {
+   "what": "the track's own shadow over the groove's",
+   "prop": "boxShadow",
+   "want": "none",
+   "base": "none",
+   "cure": "none",
+   "pass": true
+  },
+  {
+   "what": "a Button's class over a site's @layer components",
+   "prop": "borderTopLeftRadius",
+   "want": "0px",
+   "base": "0px",
+   "cure": "0px",
+   "pass": true
+  },
+  {
+   "what": "<Slider class=\"w-24\">",
+   "prop": "width",
+   "want": "96px",
+   "base": "1280px",
+   "cure": "96px",
+   "pass": true
+  },
+  {
+   "what": "an invalid Select in focus with class=\"focus-visible:border-border\"",
+   "prop": "borderTopColor",
+   "want": "see the witness",
+   "base": "oklch(0.48 0.19 27.5)",
+   "cure": "oklch(0.48 0.19 27.5)",
    "pass": true
   },
   {

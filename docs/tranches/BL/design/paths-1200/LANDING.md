@@ -1,10 +1,29 @@
-# What a site imports: landing record, round 3
+# What a site imports: landing record, round 4
 
-- Seat: build, round 3, `claude-opus-5-6` (from its own system identity), 2026-12-24, from 11:17. It continues round 2's tree and record.
+- Seat: build, round 4, `claude-opus-5-6` (from its own system identity), 2026-12-24 from 13:17, and again from 2026-12-28 22:52 after its session ended and the Mac rebooted. The package built again after the reboot is the same, file for file (`dist/`, 261 files), so the readings of 12-24 from 13:23 on hold for it.
 - Base: the tag `v11.4.0` (`380ec2b57`), `docs/` left out, with upkeep-minor's `cure.patch` (sha256 `46c6ce4221af…`, written 12-24 03:40:52) on it. That patch holds one `docs/` file, so it applies to the archive with `--exclude='docs/*'`. 11.4.1 and 11.5.0 are on their release branches and neither was tagged when the round closed. This lane is first in 12.0.0's merge order, so nothing of the major stands under it.
-- `cure.patch` (sha256 `4e52c70c872c…`, written 12-24 13:04:18 with its rows; `rows/docs-canon.patch` 05:40:42) is the whole change. The six patches in `rows/`, applied in order, give the same tree (`tools/rows.py` refuses to write them otherwise). `2-peers` takes away an import that `5-part-sheets` stops needing, so the rows build together and not one at a time.
+- `cure.patch` (sha256 `7f03c13e1504…`, written 12-29 00:22:32 with its rows; `rows/docs-canon.patch` 00:18:58) is the whole change. The six patches in `rows/`, applied in order, give the same tree (`tools/rows.py` refuses to write them otherwise). `2-peers` takes away an import that `5-part-sheets` stops needing, so the rows build together and not one at a time.
 - `rows/docs-canon.patch` is apart, because the base leaves `docs/` out. It applies to `v11.4.0` and corrects three pages of `docs/canon/`.
 - Nothing under `src/components/dock/` is edited.
+
+## What round 4 cured
+
+One cause, cured in the cascade. A part's sheet loads with its script, after a site's own CSS, so on equal weight glass's rule won where the site's used to.
+
+1. **Every rule of a part, and every component class of the foundation, is in `@layer components.glass`.** The foundation and each part's sheet open with `@layer theme, base, components.glass, utilities, reduced-motion, print;`. A site's rule in `@layer components` or in no layer wins at any weight, in any order. The source says so itself in every file but the dock's.
+2. **The Slider's sheet joins it.** It was the one part sheet outside every layer. Its track and thumb rules name `.glass-slider` too, because `track-well` (one class) and the forced-colours edge for an invalid control (one attribute) set the same properties in the same layer. Its header, the groove's and the README's "one named exception" say what is now true, and the gate's exception list is gone.
+3. **The Configurator's two `:root` tokens are the foundation's** (`tokens/sizing-config.css`, beside its others).
+4. **The dock's files are untouched, and its sheet is settled in the build.** `settled` in `vite.part-sheets.ts` writes the dock's `@layer components` as `components.glass` and its `:root` tokens as `:where(:root)`, which a site's `:root` beats in either order. So the row for a dock token is green now and MIGRATION needs no line for it. The four tokens are listed under "Left for the landing".
+5. **An invalid Select keeps its red edge while it has focus.** A guarded rule weighs two classes and one element, over a site's class for one other state. A site's class for the same state replaces glass's, which `cn` does by dropping the first of two. `cn` knew border colours by palette number only, so `aria-invalid:border-border` did not replace `aria-invalid:border-(--destructive)`; it takes a colour by any name now, as it does for `text-` and `bg-`.
+6. **sci-report's slider is thin again.** On `/school-grades/embed/growth-weight` the track is 4px on both branches, and the page matches the base element by element (`site-parity-chromium-sci-o95`, `-sci-grades`, and the WebKit pair of each). The page is in `site-parity.mjs`. `sliders.mjs` compares every Slider the sites draw, at rest: 122 on 31 pages of six sites, 27 pages the same. The other four are the two changes below and speedtest's disclosure (ruling 9).
+
+**What a site sees move.** A rule of the site's that lost to a heavier one of the Slider's wins now. `contend.cjs` puts every rule of the 19 copies beside the published sheets (`readings/contend.txt`). In `@layer components` the sites write 123 declarations and none of them meets a heavier rule of glass's. On a Slider's parts, in no layer, three sites are reached, and each letter says so:
+
+- **sci-report**: its own focus ring now shows on a slider with two thumbs. No slider of its is ever invalid, so the red edge it would hide has nowhere to show.
+- **Home Assistant**: `[data-tracking] .slider-range { transition: none }` takes hold under a finger, as its comment asks. With motion reduced its `.hp * { transition: none }` reaches the fill, whose colour took 0.1 s. That is every difference in 32 of 48 pages with motion off; with motion on, 48 of 48 are the same.
+- **value.js**, on a touch screen: its needle is drawn in the thumb's `::after`, where glass keeps the touch target, so the two mix. On the base the needle stood 10px off the middle at the lowest value and 32px off at the highest, and the target was 1 by 8px. With no change it is 0 and 22px off. With the letter's one word, `::before`, it stays in the middle and the target is 42 by 42 (`needle.mjs`, read on `value`, which is built with that line; `val-431` is built without it, to compare).
+
+The four rows of the critic's script are in `own-classes.mjs`, with six more: 36 of 36 in Chromium and in WebKit 2287. On round 3's package eight of the ten new rows fail (`readings/own-classes-chromium-states,sheet-round3.json`).
 
 ## What round 3 cured
 
@@ -44,10 +63,10 @@ Of the smaller points: the Table's comment is corrected, MIGRATION names the fiv
 | what it asks | reading |
 | --- | --- |
 | every export resolves | `npm run verify:package` CLEAN: 262 claims, 475 declarations, 136 stylesheets |
-| each site's build at its newest ref, its lines changed | 19 of 19 builds pass, on 13 sites (`readings/sites/`), built again on this round's package. No built sheet names glass-ui, points at a file that isn't there, or holds an uncompiled at-rule, Home Assistant's and sci-report's among them. Atlas ships Tailwind source, so its own four do, as before |
+| each site's build at its newest ref, its lines changed | 19 of 19 builds pass, on 13 sites (`readings/sites/`), built again on this round's package on 12-28. No built sheet names glass-ui, points at a file that isn't there, or holds an uncompiled at-rule, Home Assistant's and sci-report's among them. Atlas ships Tailwind source, so its own four do, as before |
 | W-A.5's gate on each entry | 125 entries inside their bounds (`readings/payload-pair.json`). Round 2 moved two bounds up a step, `./badge` and `./styles/alert`, for the utilities they had been missing |
-| the index sheet | `./styles` 54,546 to 30,427 B gzipped |
-| a page with one Button | 57,167 to 32,738 B of CSS gzipped, 30 under W-G.7's 32,768; no music-staff, deck or carousel rule (`readings/one-button.json`) |
+| the index sheet | `./styles` 54,546 to 30,465 B gzipped |
+| a page with one Button | 57,167 to 32,759 B of CSS gzipped, 9 under W-G.7's 32,768; no music-staff, deck or carousel rule (`readings/one-button.json`) |
 | gregg's first style pass | 8.71 to 7.46 ms at 4x throttle, median of 9 loads each, and 7.73 to 7.20 in round 1's run. Sheets' parse 9.95 to 9.02 ms. See ruling 12 |
 | a moved source file | two files moved in a scratch commit: no script and no stylesheet under `dist/` changes. The base changed three of them (`readings/moved.txt`, `moved-base.txt`). See ruling 8 |
 | Home Assistant's sheet | 44 imports: 16 keep their path, 28 have a row. 43 after, all present; its own route check passes both ways (`readings/ha-sheets.json`), and 1,799 of its 1,805 unit tests pass (`readings/ha-unit.txt`, which says what the six are) |
@@ -55,8 +74,8 @@ Of the smaller points: the Table's comment is corrected, MIGRATION names the fiv
 | the peers | parkway with TypeScript 5: npm stops with ERESOLVE. With 6.0.3 every site installs |
 | red on the base | `readings/red.txt`: Home Assistant's new lines on the base, value.js's and fourier's own lines on the cure, and a part's sheet asked of the base all fail (read in round 1; nothing it crosses has changed) |
 | types | `npm run typecheck`, 0 errors |
-| unit | 3,675 pass, 1 fails: `boot-graph`'s byte ceiling, which the base fails too (below) |
-| browser tests | `npm run test:browser`, 544 of 545; `run-press.browser.test.ts` missed its moment in the full run and passed three times out of three by itself |
+| unit | 3,682 pass, 1 fails: `boot-graph`'s byte ceiling, which the base fails too (below) |
+| browser tests | `npm run test:browser`, 542 of 545 with the machine busy. The three (two in `run-press`, one in `dialog-leave`) missed their moment, and both files passed whole in two more runs |
 
 ## The same page before and after
 
@@ -66,28 +85,31 @@ Of the smaller points: the Table's comment is corrected, MIGRATION names the fiv
 | --- | --- | --- | --- | --- |
 | the parts, all on one page, and four that open | Chromium | off and on | 9 of 15 pages; what differs is under the table | `parts-cure-chromium`, `parts-cure-motion-chromium` |
 | the same | WebKit 2287 | on | 8 of 15, the same list | `parts-cure-motion-webkit` |
-| each entry on a page of its own, 40 in three settings | Chromium and WebKit | on | 94 and 90 of 120; what differs is under the table | `alone-cure-motion-*` |
-| the demo, 80 pages in five settings | Chromium | off | 390 of 400 | `demo-parity-chromium` |
-| the demo, 80 pages, light and phone dark | Chromium | on | 151 of 160 | `demo-parity-motion-chromium` |
-| the demo, 15 pages in two settings | WebKit | off | 30 of 30 | `demo-parity-webkit` |
-| the demo with every sheet in the reverse order | Chromium, WebKit | off | 390 of 400, 30 of 30; the base holds 0 of 80 | `shuffle-*` |
-| Home Assistant's dashboard, 24 pages in two settings | Chromium | off and on | 48 of 48, both | `ha-kit-chromium`, `ha-kit-motion-chromium` |
-| sci-report's two branches, seven pages in two settings | Chromium | off | all, but for `0% 0%` below | `site-parity-chromium-sci-report`, `site-parity-chromium-sci-o95` |
-| eleven more sites, up to five pages | Chromium | off | 30 of 36 | `site-parity-chromium` |
+| each entry on a page of its own, 40 in three settings | Chromium and WebKit | on | 94 and 89 of 120; what differs is under the table | `alone-cure-motion-chromium`, `alone-cure-motion-webkit-{light,phone-dark,forced}` |
+| the demo, 80 pages in five settings | Chromium | off | 388 of 400 | `demo-parity-chromium` |
+| the demo, 80 pages, light and phone dark | Chromium | on | 75 and 73 of 80 | `demo-parity-light-motion-chromium`, `demo-parity-phone-motion-chromium` |
+| the demo, 15 pages in two settings | WebKit | off | 29 of 30 | `demo-parity-webkit` |
+| the demo with every sheet in the reverse order | Chromium, WebKit | off | 387 of 400, 30 of 30; the base holds 0 of 80 | `shuffle-*` |
+| Home Assistant's dashboard, 24 pages in two settings | Chromium | off and on | 16 of 48 and 48 of 48; motion off is its own `.hp *` rule, above | `ha-kit-chromium`, `ha-kit-motion-chromium` |
+| sci-report's two branches, eight pages in two settings | Chromium | off | all, but for `0% 0%` below | `site-parity-chromium-sci-o95`, `site-parity-chromium-sci-grades` |
+| every Slider the sites draw, 31 pages | Chromium | off | 27, the rest above | `sliders-cure7-chromium` |
+| every Slider the sites draw, 25 pages of five sites | WebKit | off | 23, value.js's two above | `sliders-cure7-webkit-…` |
+| sci-report's slider page and front page, both branches | WebKit | off | all, but for `0% 0%` | `site-parity-webkit-sci-o95`, `-sci-grades` |
+| eleven more sites, up to five pages | Chromium | off | 30 of 36, and 33 with the brand face in | `site-parity-chromium-daraksha_…`, `-daraksha_keyframes-kf662` |
 
 - **The parts.** A cursor on disabled rows and Chips, which take no pointer; `background-position: 0% 0%` for `0px 0px` with no picture to place; and a NumberField's face, which on the base was the text face or the mono one by which part's script came first, and now is always the mono one its sheet asks for. WebKit adds a Metric's label 0.7px wider, in the stand-in face, and a toned toast's ground under forced colours, which no WebKit browser ships. On a Select's own page WebKit reads the list's holder at `z-index` 130 where the base left `auto`: the list's script copies the number from the sheet, and the sheet is there in time now. With motion on, two hidden spans at phone width once stood 4 and 8px apart.
-- **The demo, motion off.** A disabled Chip's cursor (5), a notice caught arriving on `/substrates` (3), the landing's centring, which also differs between two reads of one build (1), and the forced-colours cure (1). Reversed: the endless list growing (5), the landing's centring (4), that notice (1).
-- **The demo, motion on.** The Chip's cursor (2) and seven pages caught in the middle of a move: the Dialog's arrival, a progress bar, the springs' discs, a drawn mark. Each is a position or an opacity. No list of transitions, no duration, curve or animation differs.
-- **Home Assistant.** Two cards a page, up to 1,750 elements, with the first menus open: home, climate, the schedule and sixteen rooms are full. Security, plants, presence, settings and other need the engine's own data and draw little more than a frame. One declaration added to the Button's rule in a copy of the build turns every page read red, so the read reaches the shadow roots. WebKit was not run.
-- **sci-report and atlas.** Read on the second load (`--warm 1`). On a first load the base's face, `optional`, often stays out, and every width follows the stand-in; that is the change 12.0.0 makes on purpose. Three elements of one run (an aurora, a dock's status) were caught arriving and matched in two more. Atlas has no pages of its own, so what sci-report doesn't draw of it wasn't seen.
-- **The eleven.** slides' own `.card` loses a fade it took from glass by accident (2, in its letter). keyframes.js's face arrived late once and matched in the next run. The invitation's menu was caught arriving. gregg's page loads its lists as it goes; settled for nine seconds it differs only in `0% 0%` for `0px 0px`.
+- **The demo, motion off.** A disabled Chip's cursor (5), a notice caught arriving on `/substrates` (2), the forced-colours cure (1), and four pages of the Dialog and the tabs read while the machine was at load 200: those pages match in a second run (`demo-parity-again-chromium`). Reversed: the endless list growing (5), the landing's centring (4), that notice (4). WebKit's one is `/dock/chrome`, where the base's `optional` face stayed out and the words are wider in the brand face. It matched in a second run (`demo-parity-chrome-webkit`).
+- **The demo, motion on.** The Chip's cursor (2) and ten pages caught in the middle of a move: the Dialog's arrival, a progress bar, the springs' discs, a drawn mark, that notice. Each is a position or an opacity. No list of transitions, no duration, curve or animation differs.
+- **Home Assistant.** Two cards a page, up to 1,750 elements, with the first menus open: home, climate, the schedule and sixteen rooms are full. Security, plants, presence, settings and other need the engine's own data and draw little more than a frame. One declaration added to the Button's rule in a copy of the build turns every page read red, so the read reaches the shadow roots. WebKit was not run there.
+- **sci-report and atlas.** Read on the second load (`--warm 1`). On a first load the base's face, `optional`, often stays out, and every width follows the stand-in; that is the change 12.0.0 makes on purpose. On `/demand` and `/svf` a few elements of one branch were caught arriving or landed on one of two places a drawn mark takes from load to load; four more loads of each build give the base's values. Atlas has no pages of its own, so what sci-report doesn't draw of it wasn't seen.
+- **The eleven.** value.js's needle on a phone is above. slides' own `.card` loses a fade it took from glass by accident (2, in its letter). daraksha's and keyframes.js's faces arrived late and match on the second load. gregg's page loads its lists as it goes; settled for nine seconds it differs only in `0% 0%` for `0px 0px`.
 - Every comparison gives the two builds one font stack, since the stand-ins changed on purpose. The demo's and the parts' also give both a disclosure's own leading (ruling 9).
 
 ## Rulings
 
 1. **A part's script imports its sheet, which overrides O-118 (2).** That ruling (2026-11-02, kept by W-G.7 section 11) says no script of glass's imports a stylesheet, so plain Node and a server render need no CSS loader, and it has the site write one import for each part it draws. 11.0.0 broke it first (`0f8d6b222`), and `styles` still held fourteen sheets. Moving those the same way asks nothing of a site that draws its parts from scripts, where the ruling's form asks each site for a line a part and paints a part bare when one is missed. The cost: nineteen more entries stop in plain Node with `ERR_UNKNOWN_FILE_EXTENSION` (35 script entries loaded there on the base and 15 do now; the other one is `./sidebar`). MIGRATION names all nineteen and gives the loader, and `witness/plain-node.mjs` holds the list to the package. **The owner's ruling is his to restore**: the exports are there already, so going back means dropping one step of `vite.part-sheets.ts` and giving each letter its import lines.
 2. **A sheet holds only its own rules**, so nothing loads twice. A hand-built sheet lists each part it draws. Home Assistant's route check finds what is missing.
-3. **Order can't matter**, because no site controls it. Foundation rules that a part overrides weigh nothing, and a part that wears a foundation class doubles its own where they contend. The reversed-sheets run is the proof.
+3. **Order can't matter, among glass's sheets or against a site's.** Among glass's own: foundation rules that a part overrides weigh nothing, and a part that wears a foundation class weighs more where they contend. The reversed-sheets run is the proof, with `ties.mjs`, which finds no two rules of one weight in two sheets that set one property of one element (`readings/ties-r4.json`). The reversed run holds no site sheet. Against a site's: glass's rules are in `components.glass`, under the site's `components` and its unlayered rules, and the `sheet` page of `own-classes.mjs` is the proof. `!important` runs the other way: glass's now beats a site's in `components` too.
 4. **Utilities sit in `@layer utilities.glass`**, so a class a site passes wins, and nothing of glass's reaches a site's own markup. The one exception is a rule for a disabled or an invalid control, a layer up and weighing one class and one element. It asks one thing of glass: no class string may hold two utilities that set one property at once, because a site that compiles the first would lift it over the second. The build stops on a string that does.
 5. **A theme value is written with its default as the fallback, and the foundation names it**, so the site's Tailwind declares the site's own value. The names glass bridges to its tokens are left out, except the faces: `--color-primary` declared on `:root` would hold the page's scheme inside a dark region. MIGRATION gives the token to set for each.
 6. **Each sheet's export has a `types` line.** TypeScript 6 refuses `import "@mkbabb/glass-ui/styles/fonts"` in a script when it finds no declaration. All of them point at one empty file.
@@ -106,9 +128,12 @@ Of the smaller points: the Table's comment is corrected, MIGRATION names the fiv
 
 ## Left for the landing
 
-- **`tests/gates/boot-graph.test.ts`**: the demo's eager graph is 569,998 B against a ceiling of 564,224. The base is at 566,033, so 3,965 are this lane's, from the scripts' sheet imports. Rebind it once, after the last lane.
+- **`tests/gates/boot-graph.test.ts`**: the demo's eager graph is 570,057 B against a ceiling of 564,224. The base is at 566,033, so 4,024 are this lane's, from the scripts' sheet imports. Rebind it once, after the last lane.
 - Five public class names now need their part's sheet when a site wears them by hand: `table-container`, `card-scroll-host`, `dark-mode-toggle-button`, `glass-chip` and `glass-liquid-fill`. daraksha wears the second and gaggle the third, and their letters say so.
-- **The one-Button page is 30 B under its bound.** A later lane that adds to the foundation or the Button will meet it.
+- **Lanes cut before 12-28 meet this patch in one word.** Round 4 turned `@layer components {` into `@layer components.glass {` in every file of glass's but the dock's, so a patch cut on an earlier one stops at that line. Run `sed -E 's/^([-+ ].*)@layer components( *\{)/\1@layer components.glass\2/'` over the lane's patch, then `git apply --3way`. By that road names-1200 keeps one conflict (`configurator/styles.css`, whose two `:root` tokens moved to `tokens/sizing-config.css`), scroll-1200 the one it had in `styles/index.css`, corners-1200 the two it had; overlay-1200 applies clean without it. Each was tried with `--cached` on this tree and not built. A rule such a lane adds needs the same word.
+- **The line a later lane follows when it adds a rule to a part's sheet: write it in `@layer components.glass`, never in bare `components` or in no layer, and put a `:root` token in `src/styles/tokens/`.** `tests/styles/part-sheets.test.ts` fails on the first two.
+- **For dock-names-1200, four tokens a site may set stand on `:root` in no layer, in `src/components/dock/styles/density.css`:** `--dock-content-safe-inset` (43), `--dock-morph-max-stretch` (84), `--dock-search-shrink-start` (97) and `--dock-search-shrink-end` (98). They belong in the foundation, and the dock's `@layer components` blocks become `components.glass`. Then `settled` in `vite.part-sheets.ts` does nothing and goes.
+- **The one-Button page is 9 B under its bound.** A later lane that adds to the foundation or the Button will meet it.
 - `src/components/dock/styles/controls.css` (69) names `tabs/styles/drag.css` in a comment. The rule is in `src/styles/utilities/drag.css`; the dock group can correct it.
 - Later lanes that add a stylesheet to a part add its line to `scripts/lib/part-sheets.mjs`. `tests/styles/part-sheets.test.ts` fails on one that is missed.
 - **A class string that holds two utilities for one property stops the build**, and the message names both. The names, overlay and scroll lanes may meet it when they re-apply: write the two so they never hold together (`not-disabled:`, `data-[x=…]:`), or put the rule in the part's sheet.
@@ -121,40 +146,40 @@ Gzipped, base to cure. An entry's figure is what loads with it: script and sheet
 
 | entry | base | cure | of it, sheet |
 | --- | --- | --- | --- |
-| `.` | 112,523 | 125,638 | 8,074 to 22,593 |
-| `./carousel` | 19,322 | 21,408 | 2,474 to 4,885 |
+| `.` | 112,523 | 125,690 | 8,074 to 22,602 |
+| `./carousel` | 19,322 | 21,451 | 2,474 to 4,883 |
 | `./motion-core` | 20,334 | 19,916 | 0 to 0 |
 | `./sidebar` | 4,013 | none | 0 to none |
-| `./infinite-scroll` | 1,481 | 2,404 | 0 to 989 |
-| `./dock-trigger` | 5,635 | 16,949 | 0 to 11,413 |
-| `./alert` | 3,644 | 4,585 | 0 to 967 |
-| `./aurora` | 24,924 | 24,593 | 547 to 642 |
-| `./badge` | 3,528 | 4,129 | 0 to 655 |
-| `./blob` | 52,965 | 52,538 | 573 to 656 |
-| `./button` | 8,795 | 11,076 | 0 to 2,437 |
-| `./card` | 4,869 | 6,518 | 0 to 1,719 |
-| `./chip` | 4,880 | 6,595 | 0 to 1,796 |
-| `./command` | 26,479 | 28,559 | 1,200 to 3,659 |
-| `./configurator` | 17,621 | 18,933 | 2,671 to 4,229 |
-| `./dark-mode-toggle` | 8,930 | 9,562 | 0 to 801 |
-| `./data-table` | 16,599 | 17,327 | 1,793 to 2,532 |
-| `./dialog` | 16,608 | 18,073 | 0 to 1,792 |
-| `./dock` | 49,273 | 58,417 | 0 to 9,761 |
-| `./dot-ring` | 492 | 1,161 | 0 to 714 |
-| `./easing` | 46,179 | 55,722 | 0 to 10,100 |
-| `./fourier-field` | 27,328 | 26,968 | 250 to 301 |
-| `./labeled-field` | 22,637 | 25,673 | 1,722 to 5,084 |
-| `./menu` | 13,756 | 15,080 | 0 to 1,520 |
-| `./number-field` | 11,326 | 13,316 | 1,362 to 3,529 |
-| `./progress` | 2,283 | 2,585 | 637 to 1,019 |
-| `./scroll-progress-rim` | 2,011 | 2,784 | 0 to 841 |
-| `./select` | 12,200 | 14,927 | 0 to 2,927 |
-| `./sheet` | 21,892 | 25,202 | 0 to 3,637 |
-| `./slider` | 15,470 | 18,872 | 0 to 3,625 |
-| `./tabs` | 24,144 | 28,159 | 0 to 4,383 |
-| `./text-mark` | 2,745 | 3,051 | 568 to 927 |
-| `./toast` | 5,931 | 7,365 | 0 to 1,540 |
-| `./styles` | 54,546 | 30,427 | 54,546 to 30,427 |
+| `./infinite-scroll` | 1,481 | 2,406 | 0 to 991 |
+| `./dock-trigger` | 5,635 | 17,006 | 0 to 11,422 |
+| `./alert` | 3,644 | 4,630 | 0 to 970 |
+| `./aurora` | 24,924 | 24,596 | 547 to 645 |
+| `./badge` | 3,528 | 4,172 | 0 to 656 |
+| `./blob` | 52,965 | 52,539 | 573 to 657 |
+| `./button` | 8,795 | 11,129 | 0 to 2,440 |
+| `./card` | 4,869 | 6,571 | 0 to 1,724 |
+| `./chip` | 4,880 | 6,647 | 0 to 1,802 |
+| `./command` | 26,479 | 28,610 | 1,200 to 3,663 |
+| `./configurator` | 17,621 | 18,955 | 2,671 to 4,210 |
+| `./dark-mode-toggle` | 8,930 | 9,613 | 0 to 803 |
+| `./data-table` | 16,599 | 17,377 | 1,793 to 2,531 |
+| `./dialog` | 16,608 | 18,117 | 0 to 1,795 |
+| `./dock` | 49,273 | 58,470 | 0 to 9,765 |
+| `./dot-ring` | 492 | 1,163 | 0 to 716 |
+| `./easing` | 46,179 | 55,789 | 0 to 10,120 |
+| `./fourier-field` | 27,328 | 26,972 | 250 to 304 |
+| `./labeled-field` | 22,637 | 25,721 | 1,722 to 5,089 |
+| `./menu` | 13,756 | 15,129 | 0 to 1,524 |
+| `./number-field` | 11,326 | 13,368 | 1,362 to 3,531 |
+| `./progress` | 2,283 | 2,586 | 637 to 1,020 |
+| `./scroll-progress-rim` | 2,011 | 2,785 | 0 to 842 |
+| `./select` | 12,200 | 14,976 | 0 to 2,932 |
+| `./sheet` | 21,892 | 25,254 | 0 to 3,640 |
+| `./slider` | 15,470 | 18,882 | 0 to 3,635 |
+| `./tabs` | 24,144 | 28,209 | 0 to 4,390 |
+| `./text-mark` | 2,745 | 3,054 | 568 to 930 |
+| `./toast` | 5,931 | 7,411 | 0 to 1,544 |
+| `./styles` | 54,546 | 30,465 | 54,546 to 30,465 |
 | `./styles/fonts` | 100,386 | 371 | 100,386 to 371 |
 | `./styles.css` | 881 | none | 881 to none |
 
@@ -162,25 +187,25 @@ The figures of single entries go up because the sheets they always needed used t
 
 | site | main sheet, base (raw / gzipped) | cure | all CSS gzipped, base | cure |
 | --- | --- | --- | --- | --- |
-| daraksha | 450,932 / 75,660 | 341,746 / 59,343 | 113,516 | 111,169 |
-| fourier | 482,542 / 82,814 | 404,251 / 71,376 | 115,840 | 118,428 |
-| gaggle-site | 589,251 / 178,255 | 382,730 / 64,872 | 197,071 | 86,450 |
-| gaggle-tranche-c | 587,589 / 175,603 | 390,167 / 64,473 | 175,603 | 64,473 |
-| gregg | 510,189 / 83,797 | 333,084 / 58,333 | 99,395 | 87,452 |
-| keyframes-kf662 | 653,769 / 185,986 | 485,343 / 79,320 | 207,401 | 104,279 |
-| parkway | 516,827 / 84,254 | 339,433 / 58,654 | 96,685 | 89,605 |
-| slides | 418,127 / 68,031 | 225,379 / 39,294 | 94,685 | 79,686 |
-| speedtest | 445,830 / 71,598 | 340,529 / 55,164 | 200,771 | 101,774 |
-| value-431 | 458,745 / 74,435 | 272,877 / 47,628 | 212,529 | 115,144 |
-| wedding-refine | 297,667 / 55,165 | 240,691 / 47,394 | 81,308 | 86,944 |
-| sci-o95 | 456,858 / 74,944 | 382,373 / 64,156 | 254,440 | 257,787 |
-| sci-grades | 456,858 / 74,944 | 382,373 / 64,156 | 258,034 | 261,381 |
+| daraksha | 450,932 / 75,660 | 342,051 / 59,288 | 113,516 | 111,145 |
+| fourier | 482,542 / 82,814 | 404,685 / 71,108 | 115,840 | 118,175 |
+| gaggle-site | 589,251 / 178,255 | 383,141 / 64,765 | 197,071 | 86,346 |
+| gaggle-tranche-c | 587,589 / 175,603 | 390,636 / 64,147 | 175,603 | 64,147 |
+| gregg | 510,189 / 83,797 | 333,320 / 58,155 | 99,395 | 87,290 |
+| keyframes-kf662 | 653,769 / 185,986 | 485,530 / 79,235 | 207,401 | 104,203 |
+| parkway | 516,827 / 84,254 | 339,668 / 58,526 | 96,685 | 89,492 |
+| slides | 418,127 / 68,031 | 225,519 / 39,140 | 94,685 | 79,541 |
+| speedtest | 445,830 / 71,598 | 340,702 / 55,096 | 200,771 | 101,750 |
+| value-431 | 458,745 / 74,435 | 273,053 / 47,652 | 212,529 | 115,198 |
+| wedding-refine | 297,667 / 55,165 | 240,928 / 47,209 | 81,308 | 86,768 |
+| sci-o95 | 456,884 / 74,944 | 382,756 / 63,872 | 254,440 | 257,573 |
+| sci-grades | 456,884 / 74,944 | 382,756 / 63,872 | 258,034 | 261,167 |
 
 fourier's, sci-report's and the invitation's totals rise by 3 to 6 KB over all their chunks. The invitation had left out the Card's and the Dialog's sheets, and fourier's lazy pages now carry the parts they draw. The main sheet of each is smaller.
 
 ## The sites
 
-Read at 05:26 to 06:24 on 12-24, and again at 12:08: none had moved.
+Read at 05:26 to 06:24 on 12-24, again at 12:08, and on 12-28 at 22:55: none had moved.
 
 | site | ref | commit | what it is built with |
 | --- | --- | --- | --- |
@@ -362,6 +387,7 @@ The line is where it stands in the site today.
 | value | `vite.config.ts` (436) | `, deferGlassFonts()` | (deleted) |
 | value | `vite.config.ts` (454) | `, deferGlassFonts()` | (deleted) |
 | value | `package.json` (119) | `"tw-animate-css": "^1.4.0",` | (deleted) |
+| value | `demo/picker/controls/ComponentSliders/ComponentSliders.vue` (408) | `.channel-slider .slider-thumb::after {` | `.channel-slider .slider-thumb::before {` (not needed to build) |
 | wedding | `src/styles.css` (11) | `@import "../node_modules/@mkbabb/glass-ui/dist/components/button/styles.css";` | (deleted) |
 | wedding | `src/styles.css` (12) | `@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/index.css";` | (deleted) |
 | wedding | `src/styles.css` (13) | `@import "../node_modules/@mkbabb/glass-ui/dist/components/dock/styles/controls.css";` | (deleted) |
@@ -396,18 +422,21 @@ Run from this folder. Each opens one browser and closes it.
 | command | cells |
 | --- | --- |
 | `tools/pack.sh <name>`, then `node witness/parts.mjs [--eng webkit]` | the published parts, base against cure: 5 pages in 3 settings, 15. The rows a landing edits in a part show here and not in the demo |
-| the same with `--alone 1` | a page for each entry and nothing else on it: 40 in 3 settings, 120. A class that left its wearer's sheet shows here |
+| the same with `--alone 1`, and `--env light` for one setting | a page for each entry and nothing else on it: 40 in 3 settings, 120. A class that left its wearer's sheet shows here |
 | `--motion no-preference` on `parts.mjs`, `demo-parity.mjs`, `site-parity.mjs`, `ha-kit.mjs` | the same cells with motion on |
 | `witness/webkit-parts.sh` | WebKit: the classes, the parts and the parts alone, motion on |
 | `node witness/ha-kit.mjs --cure <name>` | Home Assistant's dashboard, 24 pages in 2 settings. Wants its two builds: `BASE=1 witness/sites.sh hassio-master`, then `tools/ha-base.py` and a build for the base; `witness/sites.sh hassio-master` for the cure; the two codegen scripts run on each |
-| `node witness/own-classes.mjs [--eng webkit]` | a site's classes and theme beside the parts, and a state beside a site's class, 26 |
+| `node witness/own-classes.mjs [--eng webkit]` | a site's classes, theme and own sheet beside the parts, and a state beside a site's class, 36 |
+| `node witness/sliders.mjs [--eng webkit] [--only name]` | every Slider the sites draw, 31 pages. Wants the sites' builds |
+| `node witness/contend.cjs` | the sites' rules beside the published sheets, no browser |
+| `node witness/needle.mjs` | value.js's needle on a touch screen, three builds |
 | `node witness/plain-node.mjs` | every script entry in plain Node, with the loader and without |
 | `node tools/moved-paths.mjs`, `node tools/letters.mjs` | MIGRATION's path table; the letters' numbers |
 | `node witness/worn.mjs --dir <dist-demo>`, then `tools/worn.sh` | the class lists the demo wears, 398, put to the build's own check. What it names today is the demo's own skip link |
 | `witness/chromium.sh` | the demo against the base, 400; reversed sheets, 400; the base reversed, 80. Set `D` to the landed `dist-demo` |
 | `witness/webkit.sh` | the faces, 14; against the base, 30; reversed, 30 |
-| `witness/sites.sh [name]`, `BASE=1` for the base | 19 builds; `RUN=<n>` keeps the output beside the earlier ones |
-| `node witness/site-parity.mjs --max 5` | 36 pages of 11 sites; `--only sci-o95,sci-grades --max 7 --settle 4000 --warm 1` for sci-report, 28 |
+| `witness/sites.sh [name]`, `BASE=1` for the base | 19 builds; `RUN=<n>` keeps the output beside the earlier ones, and `INNER=1` runs them inside one guarded call |
+| `node witness/site-parity.mjs --max 5` | 36 pages of 11 sites; `--only sci-o95,sci-grades --max 7 --settle 4000 --warm 1` for sci-report, 32 |
 | `node witness/fonts.mjs` | 6 first visits, 8 widths |
 | `node witness/brand-face-first-visit.mjs` | 8 first visits of four sites on each package |
 | `node witness/one-part.mjs` | the one-Button page |
@@ -423,3 +452,5 @@ The disk flag refused builds and browser runs from 05:32 to 05:57 and from 06:07
 Round 2: the flag refused the build at 08:17 and again at 08:55, and cleared at 08:57. I waited, with typechecks, single test files and the record in the meantime. Sharing the copies' files again gave nothing back. WebKit runs waited for the lock, one of them for about an hour; each held it for minutes.
 
 Round 3: the flag was up from 11:02 to about 11:47, with 27 GB free. The build and every browser run waited for it; typechecks, single test files and the record went on. WebKit waited for its lock and then ran in under ten minutes a run. No run was refused, since none was started while the flag stood.
+
+Round 4: on 12-24 the machine reached load 200, and the demo with motion on and WebKit's parts were cut off by their own limits; both ran again on 12-28. That night heavy runs waited up to twenty minutes for a slot, so the last fourteen site builds ran inside one guarded call. WebKit's runs waited up to an hour each for their lock, some behind another repository's timed run, and the last ones ran at 02:46 on 12-29. Nothing was refused, no site copy was made, and nothing was deleted.

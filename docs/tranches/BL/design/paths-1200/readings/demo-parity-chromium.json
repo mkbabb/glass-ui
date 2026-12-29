@@ -1,8 +1,8 @@
 {
- "at": "Thu Dec 24 2026 12:44:53 GMT-0500 (Eastern Standard Time)",
+ "at": "Thu Dec 24 2026 13:37:58 GMT-0500 (Eastern Standard Time)",
  "A": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/paths-1200/../upkeep-minor/trees/t/dist-demo",
- "B": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/paths-1200/witness/../trees/demo-r3",
- "same": 390,
+ "B": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/paths-1200/witness/../trees/demo-r4",
+ "same": 388,
  "of": 400,
  "elements": 66956,
  "rows": [
@@ -196,7 +196,7 @@
    "env": "light",
    "url": "/containers/dialog",
    "n": 136,
-   "diffs": 0
+   "diffs": 1
   },
   {
    "env": "light",
@@ -940,7 +940,7 @@
    "env": "dark",
    "url": "/compositions",
    "n": 166,
-   "diffs": 0
+   "diffs": 1
   },
   {
    "env": "dark",
@@ -1450,7 +1450,7 @@
    "env": "forced",
    "url": "/",
    "n": 339,
-   "diffs": 1
+   "diffs": 0
   },
   {
    "env": "forced",
@@ -1900,7 +1900,7 @@
    "env": "forced",
    "url": "/compositions",
    "n": 166,
-   "diffs": 0
+   "diffs": 1
   },
   {
    "env": "forced",
@@ -1978,7 +1978,7 @@
    "env": "contrast",
    "url": "/substrates",
    "n": 114,
-   "diffs": 1
+   "diffs": 0
   },
   {
    "env": "contrast",
@@ -2116,7 +2116,7 @@
    "env": "contrast",
    "url": "/containers/dialog",
    "n": 136,
-   "diffs": 0
+   "diffs": 2
   },
   {
    "env": "contrast",
@@ -2420,21 +2420,29 @@
    ]
   },
   {
-   "k": "p.fourier-notice.fourier-notice-enter-from.fourier-notice-enter-active {\"opacity\":[\"0\",\"1\"],\"transition-duration\":[\"0.15s\",\"0s\"],\"transition-property\":[\"opacity\",\"all\"],\"transition-timing-function\":[\"cubic-bezier(0, 0, 0.2, 1)\",\"ease\"]}",
+   "k": "span.glass-focus-veil {\"transition-delay\":[\"0s\",\"0.1s\"],\"transition-duration\":[\"0s\",\"0.15s\"],\"transition-property\":[\"none\",\"opacity\"],\"transition-timing-function\":[\"ease\",\"cubic-bezier(0.4, 0, 0.2, 1)\"]}",
+   "n": 2,
+   "at": [
+    "light /containers/dialog",
+    "contrast /containers/dialog"
+   ]
+  },
+  {
+   "k": "p.fourier-notice.fourier-notice-enter-active.fourier-notice-enter-to {\"opacity\":[\"0.803388\",\"0.538284\"]}",
    "n": 1,
    "at": [
     "light /substrates"
    ]
   },
   {
-   "k": "header.depth.landing-scene {\"margin-inline-end\":[\"0px\",\"72px\"],\"margin-inline-start\":[\"0px\",\"72px\"],\"margin-left\":[\"0px\",\"72px\"],\"margin-right\":[\"0px\",\"72px\"]}",
+   "k": "div.segmented-tabs__port {\"mask-image\":[\"linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)\",\"linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 5.40417px), rgba(0, 0, 0, 0) 100%)\"]}",
    "n": 1,
    "at": [
-    "forced /"
+    "dark /compositions"
    ]
   },
   {
-   "k": "p.fourier-notice.fourier-notice-enter-active.fourier-notice-enter-to {\"opacity\":[\"0\",\"1\"],\"transition-duration\":[\"0.15s\",\"0s\"],\"transition-property\":[\"opacity\",\"all\"],\"transition-timing-function\":[\"cubic-bezier(0, 0, 0.2, 1)\",\"ease\"]}",
+   "k": "p.fourier-notice.fourier-notice-enter-active.fourier-notice-enter-to {\"opacity\":[\"0.328641\",\"1\"],\"transition-duration\":[\"0.15s\",\"0s\"],\"transition-property\":[\"opacity\",\"all\"],\"transition-timing-function\":[\"cubic-bezier(0, 0, 0.2, 1)\",\"ease\"]}",
    "n": 1,
    "at": [
     "forced /substrates"
@@ -2448,10 +2456,17 @@
    ]
   },
   {
-   "k": "p.fourier-notice.fourier-notice-enter-active.fourier-notice-enter-to {\"opacity\":[\"0.678481\",\"0.338113\"]}",
+   "k": "div.segmented-tabs__port {\"mask-image\":[\"linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 7.73044px), rgba(0, 0, 0, 0) 100%)\",\"linear-gradient(to right, rgba(0, 0, 0, 0) 0px, rgb(0, 0, 0) 0px, rgb(0, 0, 0) calc(100% - 16px), rgba(0, 0, 0, 0) 100%)\"]}",
    "n": 1,
    "at": [
-    "contrast /substrates"
+    "forced /compositions"
+   ]
+  },
+  {
+   "k": "div.fixed.inset-0.z-overlay.bg-overlay-scrim {\"opacity\":[\"0.958567\",\"1\"]}",
+   "n": 1,
+   "at": [
+    "contrast /containers/dialog"
    ]
   }
  ]

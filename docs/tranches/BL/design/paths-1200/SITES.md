@@ -54,7 +54,12 @@ Two tests open glass files by path:
 
 The Button line in that first test will want one more change, but it isn't 12.0.0's doing. 11.4 already rounds a Button by `var(--radius-control)`, and the test looks for half its height.
 
-I compared seven pages of each branch on 11.4 and on 12.0.0, light on a wide screen and dark on a phone. Once the text face is in, they look the same. On a first visit they can differ: 11.4 sometimes left the page in the fallback for good, and 12.0.0 always ends in Plus Jakarta Sans, so a few labels in the dock come out 6 or 8 pixels wider than you may be used to.
+One thing changes under the keyboard. Your sliders' focus ring starts to show on a slider with two thumbs. You wrote it for every slider, but glass's rule for two thumbs was the heavier and drew its own over yours. In 12.0.0 your CSS wins over a part's wherever it loads:
+
+- `dashboards/school-grades/styles/grades-controls.css` (162): `.slider-thumb:focus-visible {` is the rule, and it can stay as it is (on `u/o95-r12-sci`)
+- `dashboards/school-grades/styles/grades-controls.css` (169) is the same rule (on `u/school-grades-sci`)
+
+I compared eight pages of each branch on 11.4 and on 12.0.0, light on a wide screen and dark on a phone, the growth-weight page with its thin slider among them. Once the text face is in, they look the same. On a first visit they can differ: 11.4 sometimes left the page in the fallback for good, and 12.0.0 always ends in Plus Jakarta Sans, so a few labels in the dock come out 6 or 8 pixels wider than you may be used to.
 
 The Plex preload in `dashboards/index.html` (117) keeps its path.
 
@@ -76,6 +81,10 @@ You get the most out of this one. In 12.0.0 the second glass sheet is gone, the 
 - `vite.config.ts` (14), delete: `import { deferGlassFonts } from "./plugins/vite-defer-glass-fonts";`
 - `vite.config.ts` (418, 436, 454): `, deferGlassFonts()` comes out of each plugin list
 - `package.json` (119), delete: `"tw-animate-css": "^1.4.0",`
+
+One more, for phones, and it isn't needed to build. The little needle on your channel thumbs is drawn in `::after`. On a touch screen glass keeps the thumb's touch target there, and the two have been pulling at each other: the needle sits at the thumb's edge today, and slides away from the thumb as the value goes up. Give it the other pseudo-element and it stays in the middle, with the whole touch target back:
+
+- `demo/picker/controls/ComponentSliders/ComponentSliders.vue` (408): `.channel-slider .slider-thumb::after {` becomes `.channel-slider .slider-thumb::before {`
 
 Import the fonts from the script and not from `foundation.css`. You run Tailwind through PostCSS, which pastes an `@import` in place and leaves its font URLs pointing nowhere.
 
@@ -207,7 +216,12 @@ In `frontend/src/core/sheet.css`, where `…` is `../../node_modules/@mkbabb/gla
 | new | | `…/styles/badge.css`, `…/styles/chip.css`, `…/styles/toast.css` |
 | 68 to 147 | `@source "…/<module>.js";` | delete all 80 |
 
-I drew the dashboard on both packages from the registry snapshot in your tests: home, climate, the schedule and each of the sixteen rooms, light and dark, with the first menus open. Every element came out the same. The doors, plants, presence and settings pages need the engine's own data to fill in, so I saw only their frames. Have a look at those four when you install it.
+I drew the dashboard on both packages from the registry snapshot in your tests: home, climate, the schedule and each of the sixteen rooms, light and dark, with the first menus open. With motion on, every element came out the same. The doors, plants, presence and settings pages need the engine's own data to fill in, so I saw only their frames. Have a look at those four when you install it.
+
+Two of your own rules start to work on the sliders, because your CSS wins over a part's in 12.0.0 where glass's heavier rule used to:
+
+- `frontend/src/tiles/css/rooms.css` (98): `[data-tracking] .slider-range` turns the fill's spring off under a finger, so the fill sits where the finger is, as your note there says it should.
+- `frontend/src/tiles/css/pages.css` (451): `.hp *,` and the lines after it stop every transition for someone who asks for less motion. A slider's fill used to keep a tenth of a second on its colour. It changes at once now.
 
 Lines 23 to 29, 35 to 39, 41, 42 and 51 keep their paths. The three new files are parts you already draw, whose styles came in through the scan.
 
@@ -323,6 +337,8 @@ The fonts are what change for you in glass 12.0.0. They're ordinary files now an
 - `src/design/tokens.css` (57): `"Plus Jakarta Sans", "Plus Jakarta Sans Fallback", system-ui, sans-serif;` becomes `var(--font-stack-text);`. The fallback faces have new names and that variable lists them.
 - `src/design/index.css` (7), delete: `@import "tw-animate-css";`
 - `package.json` (91), delete: `"tw-animate-css": "^1.4.0",`
+
+The map's control panel reads a touch tighter. The text inside a glass disclosure has a leading of its own, 1.4, and your build never had it, so the panel took the page's 1.5. Now it gets it.
 
 `loadFonts.ts` can go with them. All your CSS together is 102 KB gzipped, down from 201, and eight fresh phone visits out of eight drew the brand face, where it was six.
 

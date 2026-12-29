@@ -1,5 +1,5 @@
 {
- "at": "Thu Dec 24 2026 12:29:32 GMT-0500 (Eastern Standard Time)",
+ "at": "Mon Dec 28 2026 23:43:38 GMT-0500 (Eastern Standard Time)",
  "rows": [
   {
    "f": "demo/styles/foundation.css",
@@ -56,6 +56,13 @@
    "old": ", deferGlassFonts()",
    "to": "",
    "why": "the same"
+  },
+  {
+   "f": "demo/picker/controls/ComponentSliders/ComponentSliders.vue",
+   "line": 408,
+   "old": ".channel-slider .slider-thumb::after {",
+   "to": ".channel-slider .slider-thumb::before {",
+   "why": "on touch glass draws the thumb's target in ::after; val-431 is built without it, to compare"
   },
   {
    "f": "package.json",

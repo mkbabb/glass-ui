@@ -1,0 +1,159 @@
+{
+ "at": "Thu Dec 24 2026 13:23:46 GMT-0500 (Eastern Standard Time)",
+ "pass": 11,
+ "of": 19,
+ "rows": [
+  {
+   "what": "an invalid Select with class=\"border-border\"",
+   "prop": "borderTopColor",
+   "want": "see the witness",
+   "base": "oklch(0.48 0.19 27.5)",
+   "cure": "oklch(0.48 0.19 27.5)",
+   "pass": true
+  },
+  {
+   "what": "the same with aria-invalid:border-border",
+   "prop": "borderTopColor",
+   "want": "see the witness",
+   "base": "rgb(198, 180, 159)",
+   "cure": "rgb(198, 180, 159)",
+   "pass": true
+  },
+  {
+   "what": "a disabled Select with class=\"opacity-90\"",
+   "prop": "opacity",
+   "want": "see the witness",
+   "base": "0.5",
+   "cure": "0.5",
+   "pass": true
+  },
+  {
+   "what": "a disabled Select with class=\"cursor-pointer\"",
+   "prop": "cursor",
+   "want": "not-allowed",
+   "base": "not-allowed",
+   "cure": "not-allowed",
+   "pass": true
+  },
+  {
+   "what": "a disabled Chip with class=\"opacity-90\"",
+   "prop": "opacity",
+   "want": "see the witness",
+   "base": "0.5",
+   "cure": "0.5",
+   "pass": true
+  },
+  {
+   "what": "the same with disabled:opacity-70",
+   "prop": "opacity",
+   "want": "0.7",
+   "base": "0.7",
+   "cure": "0.7",
+   "pass": true
+  },
+  {
+   "what": "a Chip in use with class=\"opacity-90\"",
+   "prop": "opacity",
+   "want": "0.9",
+   "base": "0.9",
+   "cure": "0.9",
+   "pass": true
+  },
+  {
+   "what": "a list's handle on a page with no tabs",
+   "prop": "cursor",
+   "want": "grab",
+   "base": "grab",
+   "cure": "grab",
+   "pass": true
+  },
+  {
+   "what": "a list's handle under a finger",
+   "prop": "touchAction",
+   "want": "none",
+   "base": "none",
+   "cure": "none",
+   "pass": true
+  },
+  {
+   "what": "a site's @layer components .button",
+   "prop": "borderTopLeftRadius",
+   "want": "3px",
+   "base": "3px",
+   "cure": "6px",
+   "pass": false
+  },
+  {
+   "what": "a site's @layer components .card token",
+   "prop": "--card-pad",
+   "want": "3px",
+   "base": "3px",
+   "cure": ".75rem",
+   "pass": false
+  },
+  {
+   "what": "a dock token on a site's :root",
+   "prop": "--dock-search-shrink-start",
+   "want": "77px",
+   "base": "77px",
+   "cure": "calc(0rem * 1)",
+   "pass": false
+  },
+  {
+   "what": "a site's .glass-slider, in no layer",
+   "prop": "--slider-radius",
+   "want": "3px",
+   "base": "3px",
+   "cure": "calc(1.25rem / 2)",
+   "pass": false
+  },
+  {
+   "what": "the Configurator's token on a site's :root",
+   "prop": "--configurator-pad-inline",
+   "want": "77px",
+   "base": "1.25rem",
+   "cure": "1.25rem",
+   "pass": false
+  },
+  {
+   "what": "a site's .glass-slider[data-size], in no layer",
+   "prop": "height",
+   "want": "4px",
+   "base": "4px",
+   "cure": "20px",
+   "pass": false
+  },
+  {
+   "what": "the track's own shadow over the groove's",
+   "prop": "boxShadow",
+   "want": "none",
+   "base": "none",
+   "cure": "none",
+   "pass": true
+  },
+  {
+   "what": "a Button's class over a site's @layer components",
+   "prop": "borderTopLeftRadius",
+   "want": "0px",
+   "base": "0px",
+   "cure": "0px",
+   "pass": true
+  },
+  {
+   "what": "<Slider class=\"w-24\">",
+   "prop": "width",
+   "want": "96px",
+   "base": "1280px",
+   "cure": "1280px",
+   "pass": false
+  },
+  {
+   "what": "an invalid Select in focus with class=\"focus-visible:border-border\"",
+   "prop": "borderTopColor",
+   "want": "see the witness",
+   "base": "oklch(0.48 0.19 27.5)",
+   "cure": "rgb(198, 180, 159)",
+   "pass": false
+  }
+ ]
+}

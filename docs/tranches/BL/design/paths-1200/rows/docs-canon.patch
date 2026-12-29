@@ -1,6 +1,8 @@
+diff --git a/docs/canon/consumer-wiring.md b/docs/canon/consumer-wiring.md
+index 854dcda0e..af5585fc2 100644
 --- a/docs/canon/consumer-wiring.md
 +++ b/docs/canon/consumer-wiring.md
-@@ -6,9 +6,7 @@
+@@ -6,9 +6,7 @@ Projects import styles via CSS, components and composables via JS.
  
  ```css
  @import "tailwindcss";
@@ -10,7 +12,7 @@
  @variant dark (&:where(.dark, .dark *));
  
  /* then override tokens locally */
-@@ -28,45 +26,23 @@
+@@ -28,45 +26,26 @@ PRIMITIVE (which the composite `--glass-blur-*` reads through `* --glass-level`
  `saturate()` companion), never the composed `--glass-blur-*` directly — the substitution-
  vs-redeclaration discipline. The composed token is generated, never hand-set.
  
@@ -26,7 +28,9 @@
 +`@mkbabb/glass-ui/styles` is the foundation: tokens, theme, type, glass material, shared
 +utilities and accessibility. The script a part is imported from imports the part's stylesheet,
 +`dist/styles/<part>.css`, which opens with the layer order and carries every utility the part's
-+markup wears, compiled. The sheets may come in any order.
++markup wears, compiled. The sheets may come in any order, before a site's own CSS or after it:
++every rule of glass's sits in `@layer components.glass` or `@layer utilities.glass`, under a
++site's `components`, its `utilities` and its rules in no layer.
  
 -## The critical / deferred load strategy (BC.W-CSS-CRITICAL)
 +A place a script's CSS does not reach (a shadow root, a sheet built by hand) imports the part's
@@ -40,9 +44,10 @@
 -over the critical ladder. The library ships the two partitioned files; the consumer chooses
 -the strategy. FOUC-safe (`tests-visual/css-critical.spec.ts`).
 +Tailwind has nothing to scan in the package. The library's own build compiles each part's
-+utilities (`vite.utility-emit.ts`): one alone in `@layer utilities.glass`, under any utility a
-+page writes, and a pair that one element wears together in `@layer utilities`, so the later of
-+the two holds. A theme value that a sheet reads and no foundation file declares is written with
++utilities (`vite.utility-emit.ts`), one class a rule. No class string of glass's may hold two
++utilities that set one property, and the build stops on one that does. A rule for a disabled or
++an invalid control sits a layer up, in `utilities`, and weighs more than a class a site writes for
++no state or for one other. A theme value that a sheet reads and no foundation file declares is written with
 +its default as the fallback, since a site's Tailwind emits only the theme values it sees used.
  
 -## The `@source` must reach the compiled render-functions
@@ -69,9 +74,11 @@
  
  **The `.scroll-gutter-stable` discipline (presets-in-consumers).** An app-shell route
  scroller that HOSTS portaled picker/menu overlays (Select / DropdownMenu / any reka overlay
+diff --git a/docs/canon/dependencies.md b/docs/canon/dependencies.md
+index 9d03d8e53..b0ec0f84b 100644
 --- a/docs/canon/dependencies.md
 +++ b/docs/canon/dependencies.md
-@@ -13,13 +13,13 @@
+@@ -13,13 +13,13 @@ row here that the manifest does not carry is a bug in this file.
  
  | Package | Role |
  |---------|------|
@@ -90,7 +97,7 @@
  | `@mkbabb/value.js` ^4.0.0 | Color, CSS and easing capabilities (optional) |
  | `vue-component-type-helpers` ^3.0.3 | Type closure for reka-ui's emitted declarations — reka-ui imports it and declares it nowhere |
  
-@@ -27,10 +27,8 @@
+@@ -27,10 +27,8 @@ row here that the manifest does not carry is a bug in this file.
  
  - **All deps are peer.** There is no bundled runtime dependency; the consumer owns the
    install and the single-instance resolution.
@@ -103,9 +110,11 @@
  - **The keyframes/value.js spine.** Glass consumes Keyframes 6 and the
    `@mkbabb/value.js/color`, `/css` and `/easing` capabilities from Value 4. The removed
    Value root is neither imported nor externalized.
+diff --git a/docs/canon/exports-and-subpaths.md b/docs/canon/exports-and-subpaths.md
+index 8694ab30c..f9469d024 100644
 --- a/docs/canon/exports-and-subpaths.md
 +++ b/docs/canon/exports-and-subpaths.md
-@@ -20,14 +20,14 @@
+@@ -20,14 +20,14 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
  ## The flat semantic subpaths
  
  Each published component or composable family ships through a flat subpath such

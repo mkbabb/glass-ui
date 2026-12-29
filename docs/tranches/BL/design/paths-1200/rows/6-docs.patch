@@ -88,10 +88,10 @@ index 3331418..83357bc 100644
  **Heavy-peer-bearing subpaths (canon).** Three composable families are
  carved off the root barrel into flat subpaths so consumers opt into the
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 32f87a2..c56ce8c 100644
+index 32f87a2..265e8da 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
-@@ -5,6 +5,167 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
+@@ -5,6 +5,188 @@ records the breaking changes that landed in that cut, newest first. Clean breaks
  — no legacy aliases, no back-compat shims; every break is a one-line
  rename or import re-point per call site.
  
@@ -116,7 +116,8 @@ index 32f87a2..c56ce8c 100644
 +
 +  A site that wears a part's classes on its own markup, with no script of the part's, or that
 +  builds a sheet by hand for a shadow root, imports the part's sheet, and the sheet of each part
-+  drawn inside it, after the foundation. The sheets may come in any order.
++  drawn inside it, after the foundation. The sheets may come in any order, before your own CSS
++  or after it. Import each without a `layer()`: it names its own.
 +
 +  ```diff
 +    @import "@mkbabb/glass-ui/styles";
@@ -128,6 +129,24 @@ index 32f87a2..c56ce8c 100644
 +  (`styles/table`), `card-scroll-host` (`styles/card`), `dark-mode-toggle-button`
 +  (`styles/dark-mode-toggle`), `glass-chip` (`styles/chip`) and `glass-liquid-fill`
 +  (`styles/progress`).
++
++- **Your own CSS beats a part's, whichever loads first.** A part's sheet loads with its
++  script, which is often after your stylesheet. So every rule of a part, and every component
++  class in `styles`, sits in `@layer components.glass`, inside your `components`. A rule of
++  yours in `@layer components`, in `utilities` or in no layer wins at any weight, and your
++  overrides stay as they are. A token of a part's that you set on `:root`, outside any layer,
++  holds in either order too.
++
++  Two things can look different. A rule you wrote in `@layer components` that a heavier one of
++  glass's used to outweigh now takes effect; delete it if you don't want it. And the Slider's
++  rules, which were in no layer, are in this one: a class you pass to it now works
++  (`class="w-24"`), and so does an unlayered rule of yours that a heavier one of glass's beat,
++  a blanket one (`.page * { transition: none }`) with the rest. Look at a rule of yours on a
++  slider's focus ring, its thumb's `::after` (on a touch screen that is glass's touch target)
++  or its transitions.
++  `!important` runs the other way, as it has since 10.0.0: an important declaration of
++  glass's now beats one of yours in `components` too, and the Slider's few beat yours in no
++  layer.
 +
 +- **A part's sheet comes whether or not your CSS names it.** A site that picked glass's
 +  stylesheets one by one and left out a part it renders now gets that part's sheet from the
@@ -148,8 +167,9 @@ index 32f87a2..c56ce8c 100644
 +  glass's utilities reaches your own markup's.
 +
 +  A disabled or an invalid control still shows it. `class="border-border"` on a
-+  `SelectTrigger` keeps the red edge under `aria-invalid`, and `class="opacity-90"` on a Chip
-+  still dims when it is disabled. To change those two, write the state:
++  `SelectTrigger` keeps the red edge under `aria-invalid`, `class="focus-visible:border-border"`
++  keeps it with the focus on it, and `class="opacity-90"` on a Chip still dims when it is
++  disabled. To change those, write the same state, which replaces the part's class:
 +  `aria-invalid:border-border`, `disabled:opacity-90`. Your class now holds through every
 +  other state, where the part's own used to return: a ToastAction with `bg-card` keeps that
 +  ground under the pointer. Give it a hover of its own if you want one:
@@ -161,9 +181,10 @@ index 32f87a2..c56ce8c 100644
 +
 +- **Your `@theme` values still reach the parts, but for the names glass bridges to its own
 +  tokens.** `--font-sans` and the other faces, `--radius-<name>`, `--font-weight-medium`,
-+  `--text-base`, `--spacing` and Tailwind's other defaults work as they did. A name that `@mkbabb/glass-ui/styles` maps to a token used to change glass's
-+  utilities when you set it in `@theme`, because your Tailwind compiled them. It now changes
-+  only your own. Set the token instead, in `:root`:
++  `--text-base`, `--spacing` and Tailwind's other defaults work as they did. A name that
++  `@mkbabb/glass-ui/styles` maps to a token used to change glass's utilities when you set it in
++  `@theme`, because your Tailwind compiled them. It now changes only your own. Set the token
++  instead, in `:root`:
 +
 +  | in your `@theme` | set |
 +  | --- | --- |
@@ -260,7 +281,7 @@ index 32f87a2..c56ce8c 100644
  
  A minor: nothing is removed or renamed, and no step below is needed to build. Each line is
 diff --git a/README.md b/README.md
-index c1c53ba..f26dd22 100644
+index c1c53ba..4073be3 100644
 --- a/README.md
 +++ b/README.md
 @@ -45,10 +45,8 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
@@ -274,7 +295,7 @@ index c1c53ba..f26dd22 100644
  @variant dark (&:where(.dark, .dark *));
  
  /* override tokens locally for your project */
-@@ -61,21 +59,37 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
+@@ -61,21 +59,38 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
  }
  ```
  
@@ -303,7 +324,8 @@ index c1c53ba..f26dd22 100644
  ```
  
 -To land the brand face in the first frame, preload its Latin file. With Vite:
-+The sheets may come in any order. `scripts/lib/part-sheets.mjs` lists them.
++The sheets may come in any order, before your own CSS or after it. Import each without a
++`layer()`: it names its own. `scripts/lib/part-sheets.mjs` lists them.
 +
 +A Slider's colours have tokens of their own: `--slider-range-bg` paints the fill and
 +`--slider-thumb-bg` the knob (`--background` when unset), which a range draws at each end and a
@@ -322,7 +344,7 @@ index c1c53ba..f26dd22 100644
  
  ```ts
  import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-latin.woff2?url";
-@@ -85,12 +99,9 @@ import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-
+@@ -85,12 +100,9 @@ import jakarta from "@mkbabb/glass-ui/fonts/plus-jakarta-sans/plus-jakarta-sans-
  <link rel="preload" as="font" type="font/woff2" crossorigin href="<the jakarta URL>" />
  ```
  
@@ -338,7 +360,7 @@ index c1c53ba..f26dd22 100644
  
  To set your text in IBM Plex Sans:
  
-@@ -173,7 +184,6 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
+@@ -173,7 +185,6 @@ import { Aurora, useAurora } from "@mkbabb/glass-ui/aurora";
  import { Configurator, useConfiguratorState } from "@mkbabb/glass-ui/configurator";
  import { Popover, PopoverTrigger, PopoverContent } from "@mkbabb/glass-ui/popover";
  import { InstrumentChassis } from "@mkbabb/glass-ui/instrument-chassis";
@@ -346,16 +368,16 @@ index c1c53ba..f26dd22 100644
  ```
  
  There is no `/clipboard` subpath. `useClipboard` and `writeClipboard` ship on `/dom` and on
-@@ -231,7 +241,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
+@@ -231,7 +242,7 @@ Convenience classes bundle a tier with a shape: `.glass-card` (resting + `--radi
  
  `src/styles/tokens/` defines the shared `:root` properties consumed by all style modules and components — duration, easing (`--spring-{smooth,snappy,bouncy,gentle}` + `--spring-<name>-duration` clocks, and `--spring-<name>-arrival-duration`, the time to within 1 % of the end, for work that waits on a motion to land), z-index, radius (primitive + semantic), shadows (composed via `color-mix(in srgb, var(--shadow-color) N%, transparent)`), the 5-tier glass ladder, paper/grain textures, the `--surface-tint-*` family, and the warm-chroma color palette. These are declared in a plain unlayered `:root`, which beats every layered consumer `:root`: re-declare one in an unlayered `:root` of your own, or on an element below `:root` in any layer, and every reader downstream follows; a `:root` inside `@theme` or any `@layer` loses to the package root. Font registers are the one exception and live in the theme layer — re-declare `--font-serif-math` in your own `@theme`, and rebrand `--font-text` / `--font-display` there or through `--font-stack-text` / `--font-stack-display` on an unlayered `:root` (`MIGRATION.md`, _The token-root contract_ under 10.0.0).
  
 -**Every other rule the package ships sits in `@layer components`**, and `./styles.css` opens with `@layer theme, base, components, utilities;` (the same order `./styles` declares), so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
-+**Every other rule the package ships sits in `@layer components` or `@layer utilities`**, and `./styles` and each part's sheet open with `@layer theme, base, components, utilities;`, so a rule of yours — unlayered, or in `@layer utilities` — beats a library rule at any specificity. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules, and one named exception, the slider's stylesheet. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
++**Every other rule the package ships sits in `@layer components.glass` or `@layer utilities.glass`**, inside your `components` and `utilities`, and `./styles` and each part's sheet open with `@layer theme, base, components.glass, utilities, reduced-motion, print;`. So a rule of yours in `@layer components`, in `@layer utilities` or in no layer beats a library rule at any specificity, whichever sheet loads first. The rules for a disabled or an invalid control are the exception: they sit in `utilities` and outweigh a class you write for no state or for one other. What stays outside the layer: the token roots above, the `@utility` / `@theme` / `@property` / `@font-face` / `@keyframes` at-rules. `!important` runs the other way across layers: a library `!important` beats yours unless yours sits in a layer ordered before `components`.
  
  **Bridge names are not tokens, and overriding one does nothing.** `src/styles/theme/bridges.css` is a single `@theme inline` block mapping Tailwind theme keys onto those tokens: `--shadow-glass-*`, `--color-*`, `--text-*`, `--spacing-icon-*`, `--blur-glass-*` and nine more families (`--z-*`, `--font-*`, `--leading-*`, `--tracking-*`, `--transition-*`, `--ease-*` among them). Their job is to generate utilities — `shadow-glass-quiet`, `blur-glass-wash`, `size-icon-md` — with the referenced value substituted in place, and `inline` is what stops them minting a second spelling of the same value. A theme key reaches your built CSS as a custom property only when something in that build reads it with `var()`; nothing in this library's own build reads the shadow, blur or icon bridges, so none of them emits here; the shadow family also measures zero in four independently compiled consumer bundles. `var(--shadow-glass-quiet)` therefore resolves to nothing. Override the `tokens/` spelling instead:
  
-@@ -317,17 +327,17 @@ All runtime deps are peer — glass-ui declares them in `peerDependencies` and s
+@@ -317,17 +328,17 @@ All runtime deps are peer — glass-ui declares them in `peerDependencies` and s
  
  | Package                             | Role                                                              |
  | ----------------------------------- | ----------------------------------------------------------------- |
