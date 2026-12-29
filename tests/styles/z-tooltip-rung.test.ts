@@ -11,7 +11,7 @@ const rung = (name: string): number => {
 };
 
 describe("the tooltip's z rung", () => {
-    it.each(["popover", "modal", "fullscreen", "toast"])("is above --z-%s", (name) => {
+    it.each(["popover", "modal", "toast"])("is above --z-%s", (name) => {
         expect(rung("tooltip")).toBeGreaterThan(rung(name));
     });
 });

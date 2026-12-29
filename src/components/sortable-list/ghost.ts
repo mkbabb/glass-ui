@@ -17,6 +17,7 @@
  * 26-line `getComputedStyle` descendant walk that used to guess it is gone.
  */
 
+import { hostOf } from "../_shared/overlay/contract";
 import { tiltFor } from "./motion";
 
 export interface Ghost {
@@ -70,7 +71,8 @@ export function createGhost(source: HTMLElement, rect: DOMRect): Ghost {
 
     writePlate();
     clone.style.rotate = "0deg";
-    document.body.appendChild(plate);
+    // A row in a Dialog is lifted inside the Dialog's layer, which stands over the page.
+    (hostOf(source) ?? document.body).appendChild(plate);
 
     // The promotion runs on the NEXT frame so the transition has a start value to
     // travel from — a class added in the same frame as the element is an initial

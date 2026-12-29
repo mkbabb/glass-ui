@@ -30,6 +30,30 @@ A weight changed while the modal is open cross-fades to the new dim, and a plate
 fades to its new level and ink on the same clock, under Reduce Motion too, since the fade
 moves nothing.
 
+## Over the page, and inside it
+
+A modal Dialog or Sheet is drawn in the browser's top layer: over every `z-index` of the
+page, and out of any box round it that clips, scales or stacks it, in the page or in a
+shadow root. A menu, a list, a popover or a hint opened from inside one is drawn in the same
+layer, and a toast stands over it. A `:modal="false"` one stays on the page, at `--z-modal`,
+unless it opens over a modal one.
+
+Focus, the hidden page behind and the scroll lock are as they are for any reka dialog. A
+native `popover` or `<dialog>` of the page's own opened over a modal is live, and a press in
+it leaves the modal open. A press on a `GlassDock` leaves a `:modal="false"` surface open.
+
+## Its height
+
+A Dialog fits the screen, clear of a notch and of the home bar, and scrolls inside. A plate
+that lays out its own scrolling region sets `overflow: hidden` on `DialogContent` in its own
+class.
+
+## Escape
+
+One Escape closes the newest open overlay and marks the key as handled, so a page's own
+Escape shortcut runs only when nothing was open. An `escapeKeyDown`
+listener that calls `preventDefault()` keeps the surface open. While a modal is open the page's other registered shortcuts rest.
+
 ## When the exit has finished
 
 Each surface emits `leave-finished` once its exit has painted its last frame, once per

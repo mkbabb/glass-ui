@@ -176,11 +176,9 @@
     }
 
     .command__list {
-        /* The bound is the family's ONE measure (`--overlay-max-block`, offsets.css),
-           which now resolves `min(24rem, 60dvh)` — a comfortable ceiling that a short
-           viewport tightens. It used to be a bare `60vh`, which on mobile measures
-           against the *largest* viewport and so let the list run under the URL bar. */
-        max-height: var(--overlay-max-block);
+        /* The overlays' one ceiling (`--overlay-max-block`, offsets.css), held to 60 % of
+           a short viewport: `dvh`, so the list never runs under a phone's URL bar. */
+        max-height: min(var(--overlay-max-block), 60dvh);
         /* The block axis is `.fading-scroll--y`'s (utilities/base-misc.css): the list
            wears it for the edge feather, and that class declares `overflow-y: auto`, so
            only the inline axis is stated here. */

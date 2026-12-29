@@ -1,37 +1,25 @@
-// UseSpringMount composable: spring-driven mount + drag-dismiss state.
-//
-// Validates the load-bearing pieces of the iOS Spring-Dialog/Sheet primitive:
-// (a) `open` flips drive target 0↔1, (b) pointer drag re-seats target by
-// pointer-y delta, (c) release above threshold fires `onDismiss` on settle,
-// (d) release below threshold bounces back to 0, (e) mid-flight pointer
-// re-target preserves spring continuity (no position jump on release —
-// SpringProgress), (f) PRM bracket snaps to target without animating.
+// How a Dialog and a Sheet are present: the entrance rides a spring from where the surface
+// stands, the exit a tween, and the surface leaves the page when its own exit has run.
 
 import { defineComponent, h, nextTick, ref } from "vue";
 import { mount as vueMount } from "@vue/test-utils";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { useSpringMount, type SpringMountRef } from "@glass/composables/motion";
+import { usePresence, type Presence } from "@glass/components/_shared/overlay/presence";
 import * as useSpringModule from "@glass/composables/motion/spring/useSpring";
 import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
 import { springPreset } from "@glass/composables/motion/spring/springPresets";
 
 function mountHost(opts: {
     initialOpen?: boolean;
-    dismissThreshold?: number;
-    onDismiss?: () => void;
-    respectReducedMotion?: boolean;
 }) {
     const open = ref(opts.initialOpen ?? true);
-    const captured: { value: SpringMountRef | null } = { value: null };
+    const captured: { value: Presence | null } = { value: null };
 
     const Host = defineComponent({
         setup() {
-            const sm = useSpringMount({
+            const sm = usePresence({
                 open,
-                preset: "panel",
-                dismissThreshold: opts.dismissThreshold,
-                onDismiss: opts.onDismiss,
-                respectReducedMotion: opts.respectReducedMotion,
+                preset: "bloom",
             });
             captured.value = sm;
             return () => h("div", {
@@ -42,22 +30,8 @@ function mountHost(opts: {
     });
 
     const wrapper = vueMount(Host, { attachTo: document.body });
-    if (!captured.value) throw new Error("useSpringMount did not capture");
+    if (!captured.value) throw new Error("usePresence did not capture");
     return { wrapper, open, sm: captured.value };
-}
-
-function makePointer(type: string, opts: { pointerId: number; clientY: number; button?: number; target: HTMLElement }): PointerEvent {
-    const ev = new PointerEvent(type, {
-        pointerId: opts.pointerId,
-        button: opts.button ?? 0,
-        clientY: opts.clientY,
-        clientX: 0,
-        bubbles: true,
-    });
-    // currentTarget is normally only set during real dispatch; the handlers
-    // read it to find the host element. Stub it directly.
-    Object.defineProperty(ev, "currentTarget", { value: opts.target, configurable: true });
-    return ev;
 }
 
 function stubHostElement(el: HTMLElement, height = 400): void {
@@ -69,7 +43,7 @@ function stubHostElement(el: HTMLElement, height = 400): void {
     el.hasPointerCapture = () => true;
 }
 
-describe("useSpringMount", () => {
+describe("usePresence", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });
@@ -114,123 +88,12 @@ describe("useSpringMount", () => {
         expect(sm.position.value).toBeGreaterThan(0.95);
         wrapper.unmount();
     });
-
-    it("pointer drag re-seats target by delta / sheet height", async () => {
-        const { sm, wrapper } = mountHost({ initialOpen: true });
-        await nextTick();
-        for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(16);
-        const host = wrapper.element as HTMLElement;
-        stubHostElement(host, 400);
-
-        sm.dragHandlers.onPointerdown(makePointer("pointerdown", { pointerId: 1, clientY: 100, target: host }));
-        expect(sm.isDragging.value).toBe(true);
-
-        // Move down 80px → target ~ 80/400 = 0.2.
-        sm.dragHandlers.onPointermove(makePointer("pointermove", { pointerId: 1, clientY: 180, target: host }));
-        for (let i = 0; i < 30; i++) await vi.advanceTimersByTimeAsync(16);
-        expect(sm.position.value).toBeGreaterThan(0.1);
-        expect(sm.position.value).toBeLessThan(0.3);
-        wrapper.unmount();
-    });
-
-    it("releases above threshold fires onDismiss after settle (drag-dismiss path)", async () => {
-        const onDismiss = vi.fn();
-        const { sm, wrapper } = mountHost({ initialOpen: true, dismissThreshold: 0.3, onDismiss });
-        await nextTick();
-        for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(16);
-        const host = wrapper.element as HTMLElement;
-        stubHostElement(host, 400);
-
-        sm.dragHandlers.onPointerdown(makePointer("pointerdown", { pointerId: 1, clientY: 50, target: host }));
-        // Drag down 200px → target 0.5, above the 0.3 threshold.
-        sm.dragHandlers.onPointermove(makePointer("pointermove", { pointerId: 1, clientY: 250, target: host }));
-        sm.dragHandlers.onPointerup(makePointer("pointerup", { pointerId: 1, clientY: 250, target: host }));
-
-        // Spring settles to 1 → onDismiss fires.
-        for (let i = 0; i < 120; i++) await vi.advanceTimersByTimeAsync(16);
-        expect(onDismiss).toHaveBeenCalledTimes(1);
-        expect(sm.position.value).toBeGreaterThan(0.95);
-        wrapper.unmount();
-    });
-
-    it("releases below threshold bounces back to 0 (no dismiss)", async () => {
-        const onDismiss = vi.fn();
-        const { sm, wrapper } = mountHost({ initialOpen: true, dismissThreshold: 0.3, onDismiss });
-        await nextTick();
-        for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(16);
-        const host = wrapper.element as HTMLElement;
-        stubHostElement(host, 400);
-
-        sm.dragHandlers.onPointerdown(makePointer("pointerdown", { pointerId: 1, clientY: 50, target: host }));
-        // Drag down 60px → target 0.15, below 0.3 threshold.
-        sm.dragHandlers.onPointermove(makePointer("pointermove", { pointerId: 1, clientY: 110, target: host }));
-        sm.dragHandlers.onPointerup(makePointer("pointerup", { pointerId: 1, clientY: 110, target: host }));
-
-        for (let i = 0; i < 120; i++) await vi.advanceTimersByTimeAsync(16);
-        expect(onDismiss).not.toHaveBeenCalled();
-        expect(sm.position.value).toBeLessThan(0.05);
-        wrapper.unmount();
-    });
-
-    it("mid-flight pointer re-target preserves spring continuity (no position jump on release)", async () => {
-        const { sm, wrapper } = mountHost({ initialOpen: true });
-        await nextTick();
-        for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(16);
-        const host = wrapper.element as HTMLElement;
-        stubHostElement(host, 400);
-
-        // Drag halfway down (0.5).
-        sm.dragHandlers.onPointerdown(makePointer("pointerdown", { pointerId: 1, clientY: 0, target: host }));
-        sm.dragHandlers.onPointermove(makePointer("pointermove", { pointerId: 1, clientY: 200, target: host }));
-
-        // Let the spring catch up partially.
-        for (let i = 0; i < 8; i++) await vi.advanceTimersByTimeAsync(16);
-        const positionBefore = sm.position.value;
-        // Release below threshold — spring re-targets to 0 from current position.
-        // The hallmark of continuity: the position immediately after release
-        // is essentially unchanged from before; only the target shifts.
-        sm.dragHandlers.onPointerup(makePointer("pointerup", { pointerId: 1, clientY: 50, target: host }));
-        await vi.advanceTimersByTimeAsync(16);
-        const positionAfter = sm.position.value;
-        // The continuity guarantee: no discontinuous jump (no spurious snap
-        // to 0 or 1 on release — the spring keeps integrating from where it was).
-        expect(Number.isFinite(positionBefore)).toBe(true);
-        expect(Number.isFinite(positionAfter)).toBe(true);
-        expect(Math.abs(positionAfter - positionBefore)).toBeLessThan(0.1);
-        wrapper.unmount();
-    });
-
-    it("honours prefers-reduced-motion by snapping past entrance/drag without animation", async () => {
-        const mql: MediaQueryList = {
-            matches: true,
-            media: "(prefers-reduced-motion: reduce)",
-            onchange: null,
-            addEventListener: vi.fn(),
-            removeEventListener: vi.fn(),
-            addListener: vi.fn(),
-            removeListener: vi.fn(),
-            dispatchEvent: vi.fn(() => true),
-        };
-        vi.stubGlobal("matchMedia", vi.fn(() => mql));
-        Object.defineProperty(window, "matchMedia", {
-            configurable: true,
-            writable: true,
-            value: vi.fn(() => mql),
-        });
-
-        const { sm, wrapper } = mountHost({ initialOpen: true, respectReducedMotion: true });
-        await nextTick();
-        await nextTick();
-        // PRM fast-path: the entrance snaps to 0 immediately, no rAF needed.
-        expect(sm.position.value).toBe(0);
-        wrapper.unmount();
-    });
 });
 
 // The `present` mount-hold. The spring, not a
 // keyframe, owns unmount timing: `present` stays true through the exit and releases
 // only once the dismiss-spring settles at the endpoint while the host is closed.
-describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", () => {
+describe("usePresence — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });
@@ -246,9 +109,8 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
         wrapper.unmount();
     });
 
-    it("holds present through the exit, then releases once the dismiss-spring settles — independent of pendingDismiss (no drag)", async () => {
-        const onDismiss = vi.fn();
-        const { sm, open, wrapper } = mountHost({ initialOpen: true, onDismiss });
+    it("holds present through the exit, then releases once the dismiss-spring settles", async () => {
+        const { sm, open, wrapper } = mountHost({ initialOpen: true });
         await nextTick();
         for (let i = 0; i < 80; i++) await vi.advanceTimersByTimeAsync(16);
         expect(sm.present.value).toBe(true);
@@ -263,9 +125,6 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
         for (let i = 0; i < 160; i++) await vi.advanceTimersByTimeAsync(16);
         expect(sm.position.value).toBeGreaterThan(0.95);
         expect(sm.present.value).toBe(false);
-        // No drag ever armed pendingDismiss, so onDismiss never fired — the present
-        // release is a distinct branch from the drag-dismiss settle.
-        expect(onDismiss).not.toHaveBeenCalled();
         wrapper.unmount();
     });
 
@@ -312,7 +171,6 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
     it("entrance interrupt: reversing open→false mid-flight continues from the current position — no snap to either endpoint (the FAIL-1 trace)", async () => {
         const { sm, open, wrapper } = mountHost({
             initialOpen: true,
-            respectReducedMotion: false,
         });
         await nextTick();
         // A few frames into the entrance (position 1 → 0): strictly mid-flight, with
@@ -367,7 +225,6 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
 
         const { sm, open, wrapper } = mountHost({
             initialOpen: true,
-            respectReducedMotion: true,
         });
         await nextTick();
         await nextTick();
@@ -383,18 +240,18 @@ describe("useSpringMount — present mount-hold (SHEET-INTERRUPTIBLE-MOTION)", (
     });
 });
 
-describe("useSpringMount — the row is read at each open", () => {
+describe("usePresence — the row is read at each open", () => {
     afterEach(() => {
         vi.restoreAllMocks();
     });
 
     it("rides the row its preset getter names at the open, from where the surface stands", async () => {
         const spy = vi.spyOn(useSpringModule, "useSpring");
-        const row = ref<"present" | "panel">("present");
+        const row = ref<"present" | "bloom">("present");
         const open = ref(false);
         const Host = defineComponent({
             setup() {
-                useSpringMount({ open, preset: () => row.value });
+                usePresence({ open, preset: () => row.value });
                 return () => h("div");
             },
         });
@@ -407,14 +264,14 @@ describe("useSpringMount — the row is read at each open", () => {
             initial: 1,
         });
 
-        row.value = "panel";
+        row.value = "bloom";
         open.value = true;
         await nextTick();
-        const panel = springPreset("panel");
+        const bloom = springPreset("bloom");
         expect(spy).toHaveBeenCalledTimes(2);
         expect(spy.mock.calls[1][1]).toMatchObject({
-            response: panel.response,
-            dampingFraction: panel.dampingFraction,
+            response: bloom.response,
+            dampingFraction: bloom.dampingFraction,
             initial: 1,
         });
 
@@ -431,7 +288,7 @@ describe("useSpringMount — the row is read at each open", () => {
         const spy = vi.spyOn(useSpringModule, "useSpring");
         const Host = defineComponent({
             setup() {
-                useSpringMount({ open: ref(false) });
+                usePresence({ open: ref(false) });
                 return () => h("div");
             },
         });
@@ -445,7 +302,7 @@ describe("useSpringMount — the row is read at each open", () => {
     });
 });
 
-describe("useSpringMount — a held open", () => {
+describe("usePresence — a held open", () => {
     beforeEach(() => {
         vi.useFakeTimers();
     });
@@ -458,10 +315,10 @@ describe("useSpringMount — a held open", () => {
     it("waits at the dismissed end while held, and enters from there once the hold lets go", async () => {
         const open = ref(false);
         const hold = ref(true);
-        const captured: { value: SpringMountRef | null } = { value: null };
+        const captured: { value: Presence | null } = { value: null };
         const Host = defineComponent({
             setup() {
-                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                captured.value = usePresence({ open, preset: "bloom", hold: () => hold.value });
                 return () => h("div");
             },
         });
@@ -487,10 +344,10 @@ describe("useSpringMount — a held open", () => {
     it("lets a held open go when it closes before the hold does, never leaving the dismissed end", async () => {
         const open = ref(false);
         const hold = ref(true);
-        const captured: { value: SpringMountRef | null } = { value: null };
+        const captured: { value: Presence | null } = { value: null };
         const Host = defineComponent({
             setup() {
-                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                captured.value = usePresence({ open, preset: "bloom", hold: () => hold.value });
                 return () => h("div");
             },
         });
@@ -518,7 +375,7 @@ describe("useSpringMount — a held open", () => {
     });
 });
 
-describe("useSpringMount — a held open's lead", () => {
+describe("usePresence — a held open's lead", () => {
     // Frames run by hand at 30 Hz on a clock that advances, and the row's exit clock is 250 ms
     // on a linear curve, so each frame moves a clock by 2/15.
     let now = 1000;
@@ -550,10 +407,10 @@ describe("useSpringMount — a held open's lead", () => {
     function held() {
         const open = ref(false);
         const hold = ref(true);
-        const captured: { value: SpringMountRef | null } = { value: null };
+        const captured: { value: Presence | null } = { value: null };
         const Host = defineComponent({
             setup() {
-                captured.value = useSpringMount({ open, preset: "panel", hold: () => hold.value });
+                captured.value = usePresence({ open, preset: "bloom", hold: () => hold.value });
                 return () => h("div");
             },
         });

@@ -1,15 +1,5 @@
 import type { Placement } from "../axes";
-
-/**
- * The placement TYPES, and nothing else.
- *
- * This file is what is left of `_shared/floating.ts` after the 38-entry
- * retired-attribute denylist died (#19 W-SHIM-PURGE): four type
- * declarations that every portalled surface's props extend. It moves here
- * because the types belong beside the seam that consumes them
- * (`overlayContentAttrs`), not in a `_shared/` root that no longer has a
- * runtime half to justify its own file.
- */
+import { OVERLAY_EDGE } from "./contract";
 
 /** Edge used to place floating content relative to its trigger. */
 export type FloatingSide = Exclude<Placement, "center">;
@@ -20,7 +10,22 @@ export type FloatingAlign = "start" | "center" | "end";
 /** Placement controls intentionally shared by Glass floating surfaces. */
 export interface FloatingPlacementProps {
     side?: FloatingSide;
+    /** The gap to the trigger, in px. Unset, `--overlay-side-offset`
+     *  (`--overlay-side-offset-hint` for a hint). */
     sideOffset?: number;
     align?: FloatingAlign;
     alignOffset?: number;
+}
+
+/** What an anchored overlay hands its popper: the site's placement, the contract's gap where
+ *  the site names none, and the contract's edge. */
+export function placementOf(props: FloatingPlacementProps, gap: number) {
+    return {
+        side: props.side,
+        sideOffset: props.sideOffset ?? gap,
+        align: props.align,
+        alignOffset: props.alignOffset,
+        avoidCollisions: true,
+        collisionPadding: OVERLAY_EDGE,
+    };
 }

@@ -54,7 +54,8 @@ html[data-capture] * {
  * recipe descendants only, so a
  * real settled transform elsewhere (a centered dialog, the dock morph) is
  * untouched. */
-html[data-capture] [data-reveal] {
+html[data-capture] [data-reveal],
+html[data-capture] [data-glass-reveal] {
     opacity: 1 !important;
     transform: none !important;
     translate: none !important;

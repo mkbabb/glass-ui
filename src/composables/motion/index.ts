@@ -17,7 +17,6 @@
 // exactly ONE entry.
 export * from "./core/constants";
 export * from "./spring/useSpring";
-export * from "./spring/useSpringMount";
 // Single interruptible, coupled spring-press. Composes the
 // private spring driver (the velocity-continuous re-seat) + `useLiquidFlex`
 // (the volume-preserving reciprocal squish) + a `--press-t` drive write into one

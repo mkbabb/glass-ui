@@ -326,3 +326,21 @@
     inherits: true;
     initial-value: 0px;
 }
+
+/* The gap from a trigger to what opens from it (offsets.css), read as px by
+   `gapOf()` (`_shared/overlay/contract.ts`) whatever unit a site writes. */
+@property --overlay-side-offset {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 4px;
+}
+@property --overlay-side-offset-hint {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 8px;
+}
+/* Where one overlay stands (`_shared/overlay/layer.ts`); what it holds states its own. */
+@property --overlay-z {
+    syntax: "*";
+    inherits: false;
+}

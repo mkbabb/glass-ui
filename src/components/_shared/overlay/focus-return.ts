@@ -1,11 +1,12 @@
+import { shallowRef, watch, type Ref } from "vue";
 import { deepActive } from "../focus";
+import { holds, hostOf } from "./contract";
 
 /**
  * THE QUIET RETURN (U/B7b L · O-11, O-19). reka's modal content answers its
- * close-auto-focus with a bare `triggerElement.focus()`. In WebKit a clicked button
- * takes no focus, so reka records the nearest focusable ancestor as the trigger (a
- * figure plate, a section), and the bare focus scrolls the page to it on every close.
- * Glass owns the return instead: the same element, with `preventScroll`. A consumer
+ * close-auto-focus with a bare `triggerElement.focus()`, which scrolls the page to it on
+ * every close. Glass owns the return instead: what opened the surface (`useOpener`), with
+ * `preventScroll`. A consumer
  * that cancels the event (its own `@close-auto-focus` runs first) keeps its say.
  *
  * The return is for focus the plate holds or has dropped: inside the plate, which fires
@@ -20,6 +21,34 @@ export function returnFocusQuietly(trigger: () => HTMLElement | null | undefined
         if (at && at !== document.body && !holdsFocus(event.target as Element)) return;
         trigger()?.focus({ preventScroll: true });
     };
+}
+
+/**
+ * What opened a Dialog or a Sheet, for its focus to go back to.
+ *
+ * reka takes the element that holds the focus as the content mounts for the trigger. In
+ * WebKit a clicked button takes no focus, so that is the box round the button: a Dialog's
+ * plate, an enlarged figure, a section. reka then read every press in that box as a press on
+ * the trigger, and a live Sheet opened from it never closed on one. So a box is not kept as
+ * the trigger: the button the box holds is, where a `DialogTrigger` named one. With none, the
+ * surface has no trigger, and the box is only where the focus returns.
+ */
+export function useOpener(
+    trigger: Ref<HTMLElement | undefined>,
+): () => HTMLElement | undefined {
+    const opener = shallowRef(trigger.value);
+    watch(
+        trigger,
+        (now, was) => {
+            if (!now) return;
+            const button = was?.isConnected && was !== now && holds(now, was) ? was : undefined;
+            opener.value = button ?? now;
+            if (button || now.matches("[data-dismissable-layer]") || hostOf(now) === now)
+                trigger.value = button;
+        },
+        { flush: "sync" },
+    );
+    return () => trigger.value ?? opener.value;
 }
 
 /**

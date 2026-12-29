@@ -98,9 +98,8 @@ describe("DialogContent — focus-return (W1-C)", () => {
         wrapper.unmount = () => {};
     });
 
-    // The MODAL KEYBOARD BARRIER, witnessed through a real mount (O-26 R-8 (e)).
-    // `useModalShortcutBarrier` is wired in DialogContent's setup; the only way to
-    // see it act is to register an app binding BEFORE the plate opens and watch it
+    // A modal rests the page's shortcuts (`_shared/overlay/layer.ts`). The only way to
+    // see it is to register an app binding BEFORE the plate opens and watch it
     // go quiet, come back at the close, and come back again when the plate is torn
     // down while still open.
     it("suspends the app's accelerators while the modal plate is open", async () => {

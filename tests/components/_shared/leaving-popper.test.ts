@@ -296,7 +296,10 @@ describe("useLeavingPopper", () => {
             const plate = /^menu-(sub-)?content$/.test(el.getAttribute("data-slot") ?? "");
             const name = plate && el.getAttribute("data-state") === "closed" ? "lp-leave" : "none";
             return new Proxy(style, {
-                get: (t, k) => (k === "animationName" ? name : Reflect.get(t, k)),
+                get: (t, k) => {
+                    const value = k === "animationName" ? name : Reflect.get(t, k);
+                    return typeof value === "function" ? value.bind(t) : value;
+                },
             });
         });
         const open = ref(true);

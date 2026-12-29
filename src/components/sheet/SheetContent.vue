@@ -3,14 +3,12 @@ import { type HTMLAttributes, computed, type CSSProperties, ref, watch } from "v
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
-    DialogPortal as RekaDialogPortal,
     DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { isRtl } from "../../composables/dom/useDirection";
 import { cn } from "../_shared/class-names";
 import { deepActive } from "../_shared/focus";
-import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "../dialog/ModalOverlay.vue";
 import type { DialogScrim } from "../dialog/DialogContent.vue";
@@ -22,10 +20,13 @@ import {
     keepTriggerPress,
     loopTab,
     returnFocusQuietly,
+    useOpener,
     useExitPress,
-    useModalShortcutBarrier,
+    useOverlayLayer,
     useOverlayOutside,
 } from "../_shared/overlay";
+import ModalPortal from "../_shared/overlay/ModalPortal.vue";
+import { usePresence } from "../_shared/overlay/presence";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
@@ -39,7 +40,6 @@ import {
     type SidePlacement,
 } from "./motion";
 import { useSheetSlide } from "./detents/use";
-import { coveredZ, scrimZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import type { DismissableContentEmits } from "../_shared/interaction";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
@@ -143,11 +143,19 @@ const contentClass = computed(() =>
 );
 
 const dialogRoot = useDialogRoot();
+const opener = useOpener(dialogRoot.triggerElement);
 
-// A sheet is a dialog by root, so it takes the keyboard on the same terms the plate
-// does: while reka is enforcing modality, the app's accelerators are barriered off
-// and only what this sheet registers after this line answers a keystroke.
-useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
+// Its place, its host, its Escape and the page's keyboard are the contract's
+// (`_shared/overlay/contract.ts`), taken in setup, ahead of anything the slot registers.
+const layer = useOverlayLayer({
+    role: "sheet",
+    modal: () => dialogRoot.modal.value,
+    trigger: () => dialogRoot.triggerElement.value ?? deepActive(),
+    open: () => dialogRoot.open.value,
+    element: () => resolveContentEl(),
+    emit: (event) => emits("escapeKeyDown", event),
+    close: () => dialogRoot.onOpenChange(false),
+});
 // A modal sheet holds the page through its scrim. On touch a `modal={false}` sheet
 // holds the page's scroll too, and the page beside it stays live to a tap
 // (`useOverlayOutside`).
@@ -159,7 +167,7 @@ useOverlayOutside(
 // ONE spring mount PER ARM, and the sheet has exactly one arm at a time. The slide's
 // spring is seated only on the SLIDING arm: a detented sheet is driven end to end
 // by its own engine (`detents/use.ts`) — `springStyle`, `held` and `scrimAlpha` all read
-// the rung scalar there and nothing on that path reads `springMount` at all — so its
+// the rung scalar there and nothing on that path reads `presence` at all — so its
 // open edge is gated off `detented` and the kernel never seats a second clock on the one
 // surface whose gesture gate arms G-SPRING-HONEST.
 const slideOpen = computed(() => !detented.value && dialogRoot.open.value);
@@ -179,7 +187,7 @@ const resolveContentEl = (): HTMLElement | null =>
 // it there from its first open.
 const teleportTarget = useTeleportTarget();
 const drawnIn = (): Node | null => contentAnchorEl.value ?? teleportTarget();
-const springMount = useSpringMount({ open: slideOpen, preset: "bloom", within: drawnIn });
+const presence = usePresence({ open: slideOpen, preset: "bloom", within: drawnIn });
 const reducedMotion = useReducedMotion();
 
 // The rung model. Self-controlled so an unbound sheet still has one, mirrored from the
@@ -231,15 +239,13 @@ const sheetDetents = useSheetSlide(
 
 // Under reduced motion the sheet stays where it rests and fades in and out: one opacity,
 // which the plate and its frost sampler both take, so the two leave as one. A detented
-// sheet's engine runs the fade; a sliding sheet's position is the fade's clock, and a
-// drag still moves it. Null when nothing fades.
+// sheet's engine runs the fade; a sliding sheet's position is the fade's clock. Null when
+// nothing fades.
 // Each paints it times the site's own fade of the sheet, `--sheet-fade` (`styles.css`).
 const fade = computed<number | null>(() => {
     if (!live.value) return null;
     if (detented.value) return sheetDetents.opacity.value;
-    return reducedMotion.value && !springMount.isDragging.value
-        ? 1 - springMount.position.value
-        : null;
+    return reducedMotion.value ? 1 - presence.position.value : null;
 });
 const fadeOf = (value: number) => `calc(var(--sheet-fade) * ${value})`;
 
@@ -265,7 +271,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     // set); a reduced register (the OS setting or `motion="reduced"`) draws none.
     // Held at its rest: a sheet docks to an edge and never travels past it, whatever room
     // lies beyond (a sheet as tall as the screen has none).
-    const p = Math.max(0, springMount.position.value);
+    const p = Math.max(0, presence.position.value);
     return {
         translate: sheetSlideTransform(props.side, fade.value === null ? p : 0, edgeGap.value),
         opacity,
@@ -275,20 +281,14 @@ const springStyle = computed<CSSProperties | undefined>(() => {
     };
 });
 
-// The frost sampler takes the plate's fade, and while a later layer covers the sheet it
-// stands with the sheet's own scrim, under the plate.
+// The frost sampler takes the plate's fade.
 const haloStyle = computed<CSSProperties | undefined>(() =>
-    fade.value === null && !layer.covered.value
-        ? undefined
-        : {
-              ...(fade.value === null ? {} : { opacity: fadeOf(fade.value) }),
-              ...(layer.covered.value ? { zIndex: scrimZ(layer.index.value) } : {}),
-          },
+    fade.value === null ? undefined : { opacity: fadeOf(fade.value) },
 );
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
 const held = computed(() =>
-    detented.value ? sheetDetents.present.value : springMount.present.value,
+    detented.value ? sheetDetents.present.value : presence.present.value,
 );
 const contentForceMount = computed(() =>
     live.value ? held.value || dialogRoot.open.value : props.forceMount,
@@ -314,15 +314,10 @@ const scrimAlpha = computed(() => {
     return detented.value
         ? scrimDetentRamp(sheetDetents.t.value, sheetDetents.floor.value) *
               (sheetDetents.opacity.value ?? 1)
-        : scrimOpacity(springMount.position.value);
+        : scrimOpacity(presence.position.value);
 });
 const scrimForceMount = computed(() =>
     live.value ? held.value || dialogRoot.open.value : undefined,
-);
-// A modal sheet takes its place in the modal order for as long as its scrim is present,
-// so a surface opened from it stands above it, and it above one it was opened from.
-const layer = useModalLayer(
-    () => dialogRoot.modal.value && (dialogRoot.open.value || (live.value && held.value)),
 );
 
 // ── the grip: the ladder made visible, and the only thing that carries it ──────────
@@ -390,18 +385,22 @@ try {
 } catch {
     // No replacement: no warning.
 }
-const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
+const shadow = useShadowModal({
+    modal: () => dialogRoot.modal.value,
+    content: resolveContentEl,
+    host: () => layer.to.value,
+});
 watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
         const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
-            dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+            opener()?.focus({ preventScroll: true });
     },
     { flush: "post" },
 );
-const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
+const onCloseAutoFocus = returnFocusQuietly(opener);
 
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
@@ -414,9 +413,14 @@ const leave = useHeldLeaveFinished({
     emit: () => emits("leaveFinished"),
 });
 // The forwarded emits carry the leave emit as a listener; on reka's content it would
-// land on the element and answer the DOM event of the same name a second time.
+// land on the element and answer the DOM event of the same name a second time. Escape is
+// the layer's to ask about.
 const forwardedToContent = computed(() => {
-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<string, unknown>;
+    const {
+        onLeaveFinished: _leave,
+        onEscapeKeyDown: _escape,
+        ...rest
+    } = forwarded.value as Record<string, unknown>;
     return rest;
 });
 
@@ -429,6 +433,11 @@ const exitPress = useExitPress(
         (forwarded.value as { disableOutsidePointerEvents?: boolean })
             .disableOutsidePointerEvents ?? dialogRoot.modal.value,
 );
+
+function onInteractOutside(event: Event) {
+    layer.keepOutside(event);
+    keepTriggerPress(event, dialogRoot.triggerElement.value);
+}
 
 // THE SHEET KEEPS ITS WHEEL. A wheel on the sheet that nothing in it can scroll (on its
 // header, its foot, its padding, a list that fits or a list at its end) went on to the
@@ -542,14 +551,18 @@ const contentStyle = computed<CSSProperties>(() => ({
     "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
-    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
 
 installPress();
 </script>
 
 <template>
-    <RekaDialogPortal :force-mount="contentForceMount">
+    <ModalPortal
+        :to="layer.to.value"
+        :force-mount="contentForceMount"
+        :present="present || !dialogRoot.unmountOnHide.value"
+        :raised="present && layer.raised.value"
+    >
         <!-- The scrim is DIM ONLY here — no `veil`. The focus veil's core is fixed at
              the viewport centre, and a sheet is anchored at an edge: the pool would
              frost the middle of the page with nothing engaged inside it. -->
@@ -557,7 +570,6 @@ installPress();
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
-            :layer="layer.index.value"
         />
         <!-- THE SHEET'S ROOT holds the plate and its frost sampler and lays out no box; a
              site's fade of `--sheet-fade` here takes the frost with the plate. -->
@@ -579,11 +591,12 @@ installPress();
                 :data-surface="props.surface"
                 :data-scrim="dialogRoot.modal.value ? props.scrim : undefined"
                 data-slot="sheet-content"
+                @escape-key-down="layer.onEscapeKeyDown"
                 @close-auto-focus="onCloseAutoFocus"
                 @keydown="loopTab"
                 @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event)"
                 @focus-outside="shadow.focusOutside"
-                @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+                @interact-outside="onInteractOutside"
                 :data-side="props.side"
                 :data-modal="dialogRoot.modal.value ? undefined : 'false'"
                 :data-detents="detented ? '' : undefined"
@@ -690,5 +703,5 @@ installPress();
                 aria-hidden="true"
             />
         </div>
-    </RekaDialogPortal>
+    </ModalPortal>
 </template>

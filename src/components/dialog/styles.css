@@ -28,6 +28,16 @@
         inline-size: min(100% - 2 * var(--space-section), 32rem);
         padding-inline: var(--pad-room);
         padding-block: var(--pad-room);
+        /* It fits the screen, clear of a notch and of the home bar, and scrolls inside. */
+        max-block-size: calc(
+            100dvh - 2 *
+                max(
+                    var(--space-body),
+                    env(safe-area-inset-top, 0px),
+                    env(safe-area-inset-bottom, 0px)
+                )
+        );
+        overflow-y: auto;
         /* A scrolling body keeps its scroll: a wheel or a swipe that reaches its end does
            not move the page behind it. Under a modal dialog the root lock holds the page
            as well; a `modal={false}` dialog can leave the page live, and then this is the

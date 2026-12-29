@@ -7,10 +7,12 @@ import {
     injectTooltipRootContext,
 } from "reka-ui";
 import {
+    OVERLAY_EDGE,
     overlayContentAttrs,
+    placementOf,
     useDockParticipation,
-    useLayerEscape,
     useLeaveFinished,
+    useOverlayLayer,
     type FloatingPlacementProps,
     type FloatingSide,
 } from "../_shared/overlay";
@@ -42,11 +44,9 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<TooltipContentProps>(), {
     side: "top",
-    // The gap between the trigger and the hint, in px.
-    sideOffset: 8,
     align: "center",
     alignOffset: 0,
-    collisionPadding: 16,
+    collisionPadding: OVERLAY_EDGE,
 });
 const emit = defineEmits<TooltipContentEmits>();
 defineSlots<{ default?: () => unknown }>();
@@ -54,11 +54,7 @@ defineSlots<{ default?: () => unknown }>();
 const attrs = useAttrs();
 const forwardedAttrs = computed(() => ({ ...attrs }));
 const placementProps = computed(() => ({
-    side: props.side,
-    sideOffset: props.sideOffset,
-    align: props.align,
-    alignOffset: props.alignOffset,
-    avoidCollisions: true,
+    ...placementOf(props, layer.gap.value),
     collisionPadding: props.collisionPadding,
     reference: props.reference,
 }));
@@ -82,13 +78,19 @@ const leave = useLeaveFinished({
     emit: () => emit("leaveFinished"),
 });
 
-// One Escape closes the hint and nothing under it (`_shared/overlay/escape.ts`): a hint
-// over a Popover leaves the Popover and the page open.
+// Where it stands, what holds it and its Escape are the contract's
+// (`_shared/overlay/contract.ts`): one Escape closes a hint and leaves the Popover under it.
 const contentRef = ref();
-const onEscapeKeyDown = useLayerEscape({
+const layer = useOverlayLayer({
+    role: "hint",
+    trigger: () => {
+        const at = props.reference ?? tooltipRoot.trigger.value;
+        return at && "contextElement" in at ? at.contextElement : at;
+    },
     open: () => tooltipRoot.open.value,
     element: () => unrefElement(contentRef),
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => emit("pointerDownOutside", event),
     close: () => tooltipRoot.onClose(),
 });
 
@@ -159,7 +161,7 @@ function onPlaced(): void {
     placed = true;
     const wrapper = plate.parentElement;
     // The gap a hint that takes the pointer bridges to its trigger (overlay-plate.css).
-    wrapper?.style.setProperty("--_hint-gap", `${props.sideOffset}px`);
+    wrapper?.style.setProperty("--_hint-gap", `${placementProps.value.sideOffset}px`);
     if (wrapper && typeof MutationObserver !== "undefined") {
         placement = new MutationObserver(readCover);
         placement.observe(wrapper, { attributes: true, attributeFilter: ["style"] });
@@ -187,8 +189,7 @@ watch(
 );
 onBeforeUnmount(stopReading);
 
-/* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
-   everything else the plate is. The retired
+/* The retired
    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
    were a SECOND boundary author over `.glass-floating`'s rim (the bare `border`
    resolved to the raw shadcn `--border` ink and painted the 2px black rule the
@@ -205,7 +206,7 @@ const contentAttrs = computed(() =>
 </script>
 
 <template>
-    <RekaTooltipPortal>
+    <RekaTooltipPortal :to="layer.to.value">
         <!-- NO `aria-label`. The content-side override used to replace the very
            node the trigger's `aria-describedby` relation reads, so the hint
            announced text it did not paint. A hint is a DESCRIPTION of its
@@ -221,8 +222,9 @@ const contentAttrs = computed(() =>
                 'data-hoverable': hoverable ? '' : undefined,
             }"
             ref="contentRef"
+            :style="{ '--overlay-z': layer.z.value }"
             @placed="onPlaced"
-            @escape-key-down="onEscapeKeyDown"
+            @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
         >
             <slot />

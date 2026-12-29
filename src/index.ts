@@ -36,7 +36,7 @@
 //   Carousel, CarouselContent,                 @mkbabb/glass-ui/carousel      @vueuse/core
 //   CarouselItem, CarouselPager,
 //   useCarousel, CarouselApi
-//   useSpring, useSpringMount, useLiquidPress, @mkbabb/glass-ui/motion        @mkbabb/keyframes.js
+//   useSpring, useLiquidPress,                 @mkbabb/glass-ui/motion        @mkbabb/keyframes.js
 //   useAnimatedNumber, useAnimatedNumberMap,
 //   DAMPING, SNAP_THRESHOLD
 //   useScrollProgress, useRAFLoop,             @mkbabb/glass-ui/motion-core   (none — keyframes-FREE + vueuse-FREE)
@@ -515,10 +515,6 @@ export {
     type ViewTransitionResult,
 } from "./composables/motion/core/useViewTransition";
 
-// The v-reveal entrance directive. Dependency-free (`vue` type-only — no
-// keyframes, no vueuse), so it is root-barrel safe per the `useViewTransition`
-// precedent; also reachable via `@mkbabb/glass-ui/motion-core`.
-export { vReveal } from "./composables/motion/reveal/vReveal";
 
 // Shared amorphous flex-and-squish primitive.
 // A PURE projection of a caller-driven normalized scalar onto a size span + a

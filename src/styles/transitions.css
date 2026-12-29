@@ -23,13 +23,13 @@
 
     /* `fade-slide` RETIRED (census-dead: 0 src/ consumers; the
        demo showcase tile is deleted with it). Clean break, no alias — an overlay
-       entrance rides `.glass-reveal` + its `data-reveal` register, not a hand-rolled
+       entrance rides `.glass-reveal` + its `data-glass-reveal` register, not a hand-rolled
        Vue-<Transition> recipe. */
 
     /* `dialog-scale` / `pop` / `dropdown` RETIRED (census-dead:
        0 src/ consumers each; the demo showcase tiles are deleted with them). Clean
        break, no alias. The overlay/menu entrances they duplicated now ride the ONE
-       `.glass-reveal` recipe bound by `data-reveal` (enter-overlay / enter-menu) — the
+       `.glass-reveal` recipe bound by `data-glass-reveal` (enter-overlay / enter-menu) — the
        register table replaces the per-recipe fork. `pane-swap` (below, live dock
        consumer) + `fade` / `tab-fade` / `metric-swap` are KEPT. */
 
@@ -97,7 +97,7 @@
     /* ── Toast contract (the overlay register binding) ──
      *
      * `<Toast>` (reka-ui `ToastRoot`, components/toast/Toast.vue) MATERIALIZES on the
-     * ONE overlay register — `.glass-reveal[data-reveal="overlay"]` — the SAME
+     * ONE overlay register — `.glass-reveal[data-glass-reveal="overlay"]` — the SAME
      * spring/transition contract the Dialog/Sheet/Popover ride (F20: the toast enters
      * exactly like the refined dialog; scale-from 0.94 + decongest-blur + fade on the
      * `--enter-overlay-clock`). It blooms FROM its own centre (law 18: an overlay

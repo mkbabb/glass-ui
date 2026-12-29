@@ -793,7 +793,7 @@ export function useDockState(options: UseDockStateOptions): UseDockStateReturn {
     const portalOpen = () =>
         !!dockId &&
         !!globalThis.document?.querySelector(
-            `[data-glass-dock-owner="${dockId}"]:not([data-reveal=tooltip])`,
+            `[data-glass-dock-owner="${dockId}"]:not([data-glass-reveal=tooltip])`,
         );
 
     function scheduleCollapse(ms = linger() ?? idleWindow) {

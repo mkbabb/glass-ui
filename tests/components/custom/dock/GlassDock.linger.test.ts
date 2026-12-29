@@ -105,7 +105,7 @@ function mountDock(collapse: "closed" | "open" = "closed", persistentFace = fals
         const el = document.body.appendChild(document.createElement("div"));
         el.setAttribute("data-glass-dock-portal", "");
         el.setAttribute("data-glass-dock-owner", id);
-        el.setAttribute("data-reveal", reveal);
+        el.setAttribute("data-glass-reveal", reveal);
         return el;
     };
     /** A menu of its own with one item. */

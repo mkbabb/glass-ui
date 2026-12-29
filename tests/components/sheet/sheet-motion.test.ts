@@ -3,7 +3,7 @@
 // The former CSS `slide-*` keyframe restarted an interrupted exit from the
 // resting-open origin, so a reverse-mid-enter snapped the sheet to fully-open
 // then slid out (the V6 FAIL-1). The side sheet now rides the shared spring
-// (`useSpringMount` → velocity-preserving re-target), driving a `translate`
+// (`usePresence` → velocity-preserving re-target), driving a `translate`
 // LONGHAND on the surface and an opacity synced from the SAME scalar on the scrim.
 //
 // These units pin the derivation surface: the two pure helpers (R1's longhand
@@ -26,7 +26,7 @@ import {
     sheetSlideTransform,
     scrimOpacity,
 } from "@glass/components/sheet/motion";
-import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
+import * as presenceModule from "@glass/components/_shared/overlay/presence";
 import { SheetContent, scrimDetentOpacity } from "@glass/components/sheet";
 import {
     Dialog,
@@ -165,7 +165,7 @@ describe("SheetContent arming (SHEET-INTERRUPTIBLE-MOTION)", () => {
     });
 
     it("rides ONE curve — the spring mount takes the travel row, which lands dead, on every side", async () => {
-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+        const spy = vi.spyOn(presenceModule, "usePresence");
         try {
             for (const side of ["top", "right", "bottom", "left"] as const) {
                 spy.mockClear();

@@ -3,7 +3,6 @@ import { computed, type HTMLAttributes } from "vue";
 import { Presence } from "reka-ui";
 import { engagedMark } from "../../composables/motion/engage/engageMarks";
 import { cn } from "../_shared/class-names";
-import { scrimZ } from "../_shared/overlay/modal-layers";
 import ModalScrim from "./ModalScrim.vue";
 import { useDialogRoot } from "../_shared/overlay/shadow-modal";
 import type { DialogScrim } from "./DialogContent.vue";
@@ -61,11 +60,6 @@ interface ModalOverlayProps {
     /** The plate's resting box in viewport coordinates: the veil's frost is centred and
      *  sized on it. */
     veilBox?: OriginBox | null;
-    /**
-     * The surface's place in the modal order (`useModalLayer`). Above the first open
-     * layer the scrim rises with it, so it dims every plate that opened before it.
-     */
-    layer?: number;
     /** The dim's weight, one of the three scrim tokens (`--overlay-scrim-subtle`,
      *  `--overlay-scrim`, `--overlay-scrim-strong`). */
     weight?: DialogScrim;
@@ -75,7 +69,6 @@ const props = withDefaults(defineProps<ModalOverlayProps>(), {
     opacity: null,
     veil: false,
     veilBox: null,
-    layer: 0,
     weight: "default",
 });
 
@@ -86,12 +79,7 @@ const SCRIM_FILL: Record<DialogScrim, string> = {
 };
 
 const scrimStyle = computed(() =>
-    props.opacity == null && props.layer === 0
-        ? undefined
-        : {
-              ...(props.opacity == null ? {} : { opacity: props.opacity }),
-              ...(props.layer === 0 ? {} : { zIndex: scrimZ(props.layer) }),
-          },
+    props.opacity == null ? undefined : { opacity: props.opacity },
 );
 
 /* reka's `DialogOverlay` mounting, kept: a modal root only, present while open (or
@@ -123,7 +111,7 @@ const veilStyle = computed(() => ({
     ...(props.opacity == null || props.opacity >= 1
         ? {}
         : { opacity: props.opacity, transition: "none" }),
-    zIndex: scrimZ(props.layer),
+    zIndex: "var(--z-overlay)",
 }));
 </script>
 

@@ -80,7 +80,7 @@ type ContentContract = [
     Assert<Has<"alignOffset", DropdownMenuContentProps>>,
     // [2026-08-09 · BK #66 CLOSE · RT-40-D] ~~Assert<Has<"surface", DropdownMenuContentProps>>~~ — the `surface`
     // prop is GONE. #89 W-OVERLAY made `.glass-overlay-plate` the ONE overlay
-    // register and put the role on `data-reveal`, written by the single writer
+    // register and put the role on `data-glass-reveal`, written by the single writer
     // `overlayContentAttrs()`; a per-content material prop was the second author
     // that cut removed. The assertion INVERTS rather than disappearing, so a
     // re-minted prop turns this RED instead of sailing past.

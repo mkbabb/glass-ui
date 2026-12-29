@@ -174,7 +174,7 @@
     }
 }
 
-/* THE MENU PLATE GROWS FROM ITS TRIGGER (glass/reveal.css, `data-reveal="menu"`).
+/* THE MENU PLATE GROWS FROM ITS TRIGGER (glass/reveal.css, `data-glass-reveal="menu"`).
  * The plate is laid out at its final size from the first frame; a clip uncovers it from
  * the edge that faces its trigger, starting as a strip the trigger's own height and
  * ending past the plate by `--menu-grow-bleed` on every side, so the plate's shadow is
@@ -268,10 +268,8 @@
  * allow-discrete` + `overlay`.
  *
  * SCOPE: this applies ONLY to elements tagged `.glass-top-layer`. It does NOT
- * touch reka-ui's portaled overlays — those keep their single `sheet-animate`
- * data-state episode. `DialogContent`'s `spring` opt-in
- * (`useSpringMount`) is also untouched — a legitimate iOS-physics variant, not a
- * duplicate of this fade.
+ * touch glass's own overlays: a Dialog's or a Sheet's motion is its presence's
+ * (`_shared/overlay/presence.ts`).
  *
  * Baseline: `@starting-style` and `transition-behavior: allow-discrete` run in Chromium,
  * Safari and Firefox, and the whole grammar is gated on the second; an engine before it

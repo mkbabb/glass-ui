@@ -43,7 +43,7 @@
     .glass-reveal {
         /* ── Register-binding knobs ───────────────────────────────────────────────
            The base binds the `enter-overlay` register (Dialog/Sheet/Popover/Toast — the
-           DEFAULT); a `data-reveal="menu|tooltip"` variant below swaps ONLY
+           DEFAULT); a `data-glass-reveal="menu|tooltip"` variant below swaps ONLY
            these knobs, never the recipe BODY. The knobs source tokens/motion-registers.css
            (which reads the parity-fixed --spring-* clocks without retiming them here).
            Curve parity, not response-shortening, keeps the entrance in band; retain
@@ -60,7 +60,7 @@
            legible band by the generator's clamp), derived from the entering row's own
            settle, on `--exit-curve`. It owns a token instead of retuning
            shared --duration-fast, and it is a RATIO, so it can never drift out of
-           proportion with the entrance it reverses. Each `data-reveal` register binds
+           proportion with the entrance it reverses. Each `data-glass-reveal` register binds
            its OWN row's reader below — a recede never outlasts its arrival. */
         --reveal-exit-clock: var(--exit-overlay-duration);
         --reveal-exit-curve: var(--exit-curve);
@@ -98,13 +98,13 @@
     }
 
     /* ── Register-binding axis ────────────────────────────────────────────────────
-       `data-reveal="overlay|menu|tooltip"` swaps ONLY the register knobs
+       `data-glass-reveal="overlay|menu|tooltip"` swaps ONLY the register knobs
        (spring/clock/scale/blur/slide/exit-clock) — the recipe BODY (@starting-style
-       from-state, data-state legs, coupled channels, PRM carve) stays ONE. `data-reveal`
+       from-state, data-state legs, coupled channels, PRM carve) stays ONE. `data-glass-reveal`
        is distinct from the full/reduced/off `data-motion` axis. Default (no attr) is
        enter-overlay; Toast rides that overlay register too (F20 parity — the same
        spring/transition contract as the Dialog, no bespoke transient fork). */
-    .glass-reveal[data-reveal="overlay"] {
+    .glass-reveal[data-glass-reveal="overlay"] {
         /* Explicit restatement of the base default (legibility — a no-op re-point). */
         --reveal-spring: var(--enter-overlay-spring);
         --reveal-clock: var(--enter-overlay-clock);
@@ -117,7 +117,7 @@
        from its trigger as geometry (the menu rules after the side variants below), so
        every bloom channel is neutral here — no scale, no squish, no blur, no slide —
        and the recipe's shared legs settle without moving. */
-    .glass-reveal[data-reveal="menu"] {
+    .glass-reveal[data-glass-reveal="menu"] {
         --reveal-spring: var(--enter-menu-spring);
         --reveal-clock: var(--enter-menu-clock);
         --reveal-fade-clock: calc(var(--duration-fast) * var(--motion-tempo));
@@ -131,7 +131,7 @@
         --glass-reveal-slide: 0px;
     }
     /* enter-tooltip — tooltip/hover-card, with no overshoot and the fastest arrival. */
-    .glass-reveal[data-reveal="tooltip"] {
+    .glass-reveal[data-glass-reveal="tooltip"] {
         --reveal-spring: var(--enter-tooltip-spring);
         --reveal-clock: var(--enter-tooltip-clock);
         --reveal-fade-clock: var(--enter-tooltip-clock);
@@ -199,7 +199,7 @@
            exit turns the exit around, each from its current value (the engine retargets
            a running transition; a keyframe would restart from its first stop). The
            channels share the named exit register (`--reveal-exit-clock`, which each
-           `data-reveal` variant binds to the exit reader of ITS OWN entering row) on the
+           `data-glass-reveal` variant binds to the exit reader of ITS OWN entering row) on the
            no-overshoot `--reveal-exit-curve`.
 
            reka-ui's `usePresence` unmounts a closing node on `animationend` and has no
@@ -271,7 +271,7 @@
        clip held open: nothing runs back into the strip. Both legs are transitions, so a
        menu turned back mid-way goes on from where it stands. The open clip reaches past
        the plate by `--menu-grow-bleed` on every side, so the plate's shadow is inside it. */
-    .glass-reveal[data-reveal="menu"] {
+    .glass-reveal[data-glass-reveal="menu"] {
         --menu-grow-bleed: 2rem;
         --menu-clip-open: inset(calc(-1 * var(--menu-grow-bleed)) round var(--radius-ctx));
         /* The strip the grow starts from: at least one row's height, so a menu never grows
@@ -288,7 +288,7 @@
         );
     }
     /* A plate on the trigger's top side grows upward, so its travelling edge is the top. */
-    .glass-reveal[data-reveal="menu"][data-side="top"] {
+    .glass-reveal[data-glass-reveal="menu"][data-side="top"] {
         --menu-clip-strip: inset(
             calc(100% - var(--menu-grow-from))
                 calc(-1 * var(--menu-grow-bleed))
@@ -300,7 +300,7 @@
     /* Only the clip travels on the way in; the other channels move only when the menu
        turns back from its exit, and then they retrace the exit on its own clock and
        curve (the sheet form's slide, the fade). */
-    .glass-reveal[data-reveal="menu"][data-state="open"] {
+    .glass-reveal[data-glass-reveal="menu"][data-state="open"] {
         clip-path: var(--menu-clip-open);
         transition-property: scale, translate, opacity, filter, clip-path, display, overlay;
         transition-duration: var(--reveal-exit-clock), var(--reveal-exit-clock),
@@ -318,15 +318,15 @@
        The sheet form leaves the way a sheet does: it slides down past the foot of the
        screen as it fades, on the exit clock, and keeps its full width and its material
        (the closed state's `translate`, above). */
-    .glass-reveal[data-reveal="menu"][data-state="closed"] {
+    .glass-reveal[data-glass-reveal="menu"][data-state="closed"] {
         clip-path: var(--menu-clip-open);
     }
 
     /* ── The `data-motion` reduction axis ─────────────────────────────────────────
        `useMotionAxis` (_shared/useMotionAxis.ts) emits `data-motion="reduced"/"off"`
        from the overlay content SFCs (Dialog + Sheet). These arms consume that signal.
-       It is disjoint from the `data-reveal` register axis above (two attributes, two
-       concerns): `data-reveal` picks the enter-register BUNDLE (overlay/menu/tooltip);
+       It is disjoint from the `data-glass-reveal` register axis above (two attributes, two
+       concerns): `data-glass-reveal` picks the enter-register BUNDLE (overlay/menu/tooltip);
        `data-motion` DEGRADES the whole reveal for a motion-sensitive
        consumer. OS `prefers-reduced-motion` (the @media carve below, ~~unlayered~~) still
        WINS where active — PRM ≥ the prop reduction (the useMotionAxis precedence).
@@ -406,10 +406,10 @@
         }
         /* The menu keeps no geometry under reduced motion: it fades in and out on the
            same short clock as every reveal, its whole plate uncovered. */
-        .glass-reveal.glass-reveal.glass-reveal[data-reveal="menu"][data-state] {
+        .glass-reveal.glass-reveal.glass-reveal[data-glass-reveal="menu"][data-state] {
             clip-path: none;
         }
-        .glass-reveal.glass-reveal[data-reveal="menu"][data-state="open"] {
+        .glass-reveal.glass-reveal[data-glass-reveal="menu"][data-state="open"] {
             transition-property: opacity, display, overlay;
             transition-duration: 150ms !important;
             transition-timing-function: var(--exit-curve) !important;

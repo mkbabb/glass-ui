@@ -331,15 +331,17 @@ Twelve-tier stacking, plus two out-of-band tiers:
 | `--z-header`     | 35    | Headers                             |
 | `--z-dock`       | 40    | Docks                               |
 | `--z-panel`      | 45    | Floating editor panels              |
-| `--z-overlay`    | 50    | Full-screen overlays                |
-| `--z-hovercard`  | 60    | Hover cards                         |
-| `--z-tooltip`    | 60    | Tooltips (coequal with hover cards) |
-| `--z-popover`    | 70    | Popovers, dropdowns                 |
-| `--z-modal`      | 80    | Dialogs, sheets                     |
-| `--z-fullscreen` | 90    | Fullscreen takeovers                |
-| `--z-toast`      | 100   | Toast notifications                 |
+| `--z-overlay`    | 50    | Scrims                              |
+| `--z-popover`    | 130   | Menus, listboxes, popovers          |
+| `--z-modal`      | 140   | Dialogs, sheets, enlarged figures   |
+| `--z-toast`      | 160   | Toast notifications                 |
+| `--z-tooltip`    | 170   | Hints                               |
+| `--z-toggle`     | 9999  | A page's own overlay switch         |
 | `--z-max`        | 9999  | Emergency escape hatch              |
-| `--z-debug`      | 99999 | Debug overlays                      |
+
+A modal Dialog or Sheet stands in the browser's top layer, over all of these. What opens from
+inside an overlay stands one step above it. `src/components/_shared/overlay/contract.ts` holds
+each overlay's rung, gap, host and dismissal.
 
 ---
 

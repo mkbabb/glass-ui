@@ -99,7 +99,7 @@ const leave = useLeaveFinished({
         data-slot="toast"
         :data-tone="tone"
         :data-surface="surface"
-        data-reveal="overlay"
+        data-glass-reveal="overlay"
         data-corner="top-left"
         v-bind="{ ...forwarded, ...leave.attrs }"
         @update:open="isOpen = $event"
@@ -113,7 +113,7 @@ const leave = useLeaveFinished({
                 // (no quotes/parens detail here: this comment lives inside the binding attr).
                 surfaceClass('floating'),
                 // The toast arrives on the ONE overlay register
-                // (`data-reveal=overlay`: a fade on the `--enter-overlay-clock`, with no
+                // (`data-glass-reveal=overlay`: a fade on the `--enter-overlay-clock`, with no
                 // scale and no blur) — the SAME transition contract the Dialog/Sheet/Popover
                 // ride (the toast enters exactly like the dialog, no bespoke transient fork).
                 // It fades in where it sits, never sliding in from a viewport edge. The reka

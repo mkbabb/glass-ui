@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, provide } from "vue";
 import { DialogRoot, useForwardPropsEmits } from "reka-ui";
-import { provideDialogModal, useInShadow } from "../_shared/overlay/shadow-modal";
+import { provideDialogModal } from "../_shared/overlay/shadow-modal";
 import { DIALOG_ORIGIN, type DialogOrigin } from "./origin";
 
 export interface DialogProps {
@@ -36,9 +36,8 @@ const forwarded = useForwardPropsEmits(rootProps, emits);
 // reka's modal content cannot hide a page from inside a shadow root (`shadow-modal.ts`): there
 // reka gets a non-modal dialog and the content holds the page itself.
 const modal = computed(() => (forwarded.value as { modal?: boolean }).modal ?? true);
-provideDialogModal(modal);
-const inShadow = useInShadow();
-const rootBindings = computed(() => ({ ...forwarded.value, modal: modal.value && !inShadow.value }));
+const rekaModal = provideDialogModal(modal);
+const rootBindings = computed(() => ({ ...forwarded.value, modal: rekaModal.value }));
 </script>
 
 <template>

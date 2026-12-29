@@ -229,7 +229,7 @@ describe("W-PICKER lane battery", () => {
         expect(stripComments(lane)).not.toContain("var(--border)");
         // The bound is the family's one token, and it is the honest unit.
         expect(read("src/styles/tokens/offsets.css")).toContain(
-            "--overlay-max-block: min(24rem, 60dvh)",
+            "--overlay-max-block: 24rem",
         );
         expect(read("src/styles/tokens/offsets.css")).toContain("--overlay-pad: var(--pad-plate)");
     });

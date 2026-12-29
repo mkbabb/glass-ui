@@ -2,9 +2,11 @@ import {
     computed,
     inject,
     provide,
+    shallowRef,
     watch,
     type ComputedRef,
     type InjectionKey,
+    type ShallowRef,
 } from "vue";
 import { injectConfigProviderContext, injectDialogRootContext } from "reka-ui";
 
@@ -21,11 +23,16 @@ import { injectConfigProviderContext, injectDialogRootContext } from "reka-ui";
  * and the content hides the page itself, at every level, as aria-hidden hides one: in each
  * shadow root on the way up, everything beside the path to the content; then everything in
  * `body` beside the path's outermost host. A live region and a script stay at every level,
- * with their ancestors. The modal's own reads (the scrim, `aria-modal`, the shortcut barrier, the
+ * with their ancestors. The modal's own reads (the scrim, `aria-modal`, the page's keyboard, the
  * outside press) take the declared modality from `useDialogRoot`.
  */
 
-const DIALOG_MODAL: InjectionKey<ComputedRef<boolean>> = Symbol("glass-dialog-modal");
+interface DialogModal {
+    modal: ComputedRef<boolean>;
+    /** The box the content is drawn in where that isn't the site's target. */
+    host: ShallowRef<Node | undefined>;
+}
+const DIALOG_MODAL: InjectionKey<DialogModal> = Symbol("glass-dialog-modal");
 
 /**
  * The shadow root `node` sits in, or null in the document. Read by the node's own fields,
@@ -51,21 +58,25 @@ export function useTeleportTarget(): () => Node | null {
     };
 }
 
-/** Whether reka's portal puts its content inside a shadow root. */
-export function useInShadow(): ComputedRef<boolean> {
+/** Whether the content is drawn inside a shadow root: in `host`, or in the site's target. */
+function useInShadow(host: () => Node | undefined): ComputedRef<boolean> {
     const target = useTeleportTarget();
-    return computed(() => shadowRootOf(target()) !== null);
+    return computed(() => shadowRootOf(host() ?? target()) !== null);
 }
 
-/** Called by the dialog root: the modality it was declared with, for its content to read. */
-export function provideDialogModal(modal: ComputedRef<boolean>): void {
-    provide(DIALOG_MODAL, modal);
+/** Called by the dialog root with the modality it was declared with, for its content to
+ *  read. Returns the modality for reka: not modal where the content is in a shadow root. */
+export function provideDialogModal(modal: ComputedRef<boolean>): ComputedRef<boolean> {
+    const host = shallowRef<Node>();
+    provide(DIALOG_MODAL, { modal, host });
+    const inShadow = useInShadow(() => host.value);
+    return computed(() => modal.value && !inShadow.value);
 }
 
 /** reka's dialog root, its `modal` the declared one where a glass root declared it. */
 export function useDialogRoot(): NonNullable<ReturnType<typeof injectDialogRootContext>> {
     const root = injectDialogRootContext();
-    const declared = inject(DIALOG_MODAL, null);
+    const declared = inject(DIALOG_MODAL, null)?.modal;
     return declared ? { ...root, modal: declared as unknown as typeof root.modal } : root;
 }
 
@@ -134,11 +145,16 @@ function hideOutside(content: Element): () => void {
 export function useShadowModal(o: {
     modal: () => boolean;
     content: () => Element | null;
+    /** The box the content is drawn in where that isn't the site's target. */
+    host: () => HTMLElement | undefined;
 }): {
     focusOutside: (event: Event) => void;
     pointerDownOutside: (event: Event) => void;
 } {
-    const inShadow = useInShadow();
+    const root = inject(DIALOG_MODAL, null);
+    // The root reads it before it renders the content, so reka's content is of the right kind.
+    watch(o.host, (to) => root && (root.host.value = to), { immediate: true, flush: "sync" });
+    const inShadow = useInShadow(o.host);
     const active = () => o.modal() && inShadow.value;
     watch(
         () => (active() ? o.content() : null),

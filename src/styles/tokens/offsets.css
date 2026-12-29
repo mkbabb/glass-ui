@@ -70,13 +70,14 @@
     /* THE COMMAND LIST AND THE HINT read this bound. The anchored overlays
        (DropdownMenu, Select, Popover) do not: they take the room reka measured,
        with no fixed ceiling (the sizing law, glass/overlay-plate.css, U/B7).
-       `min(24rem, 60dvh)` is a COMFORTABLE ceiling that a short viewport tightens:
-       24rem is the height past which a menu stops being a menu, and `dvh` — not
-       `vh` — is what makes the mobile arm honest, because `vh` measures against the
-       LARGEST viewport and so let a list run under a retracted URL bar. Reka's
-       measured `--reka-popper-available-height` tightens it further where the
-       positioner reports one. */
-    --overlay-max-block: min(24rem, 60dvh);
+       24rem is a comfortable height, and each reader holds it to its room: the hint to
+       the height reka measured, the Command list to 60 % of the viewport. */
+    --overlay-max-block: 24rem;
+    /* THE GAP between a trigger and what opens from it: a menu, a listbox, a popover, a
+       submenu. A hint stands a little further off. The two are registered lengths
+       (property-regs.css), so a site may write them in rem; `sideOffset` on one overlay wins. */
+    --overlay-side-offset: 4px;
+    --overlay-side-offset-hint: 8px;
     /* THE PLATE PAD — one axis for every overlay plate, so the panel, the menu and
        the command list cannot disagree about their own inset. 12 is on the space
        series; the retiring `--panel-padding` 6 was not, and the φ `×1.272` block

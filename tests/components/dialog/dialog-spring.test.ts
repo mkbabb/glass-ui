@@ -22,7 +22,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@glass/components/dialog";
-import * as springMountModule from "@glass/composables/motion/spring/useSpringMount";
+import * as presenceModule from "@glass/components/_shared/overlay/presence";
 import * as exitClockModule from "@glass/composables/motion/spring/exitClock";
 
 function mountDialog(props: Record<string, unknown> = {}, root: Record<string, unknown> = {}) {
@@ -56,7 +56,7 @@ const findDialog = (): HTMLElement | null =>
 
 describe("DialogContent — spring entrance", () => {
     it("presents in place and deploys from an origin, with no consumer choice", async () => {
-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+        const spy = vi.spyOn(presenceModule, "usePresence");
         const mounted: VueWrapper[] = [];
         try {
             mounted.push(mountDialog());
@@ -73,7 +73,7 @@ describe("DialogContent — spring entrance", () => {
     });
 
     it("grows a plate from its origin on bloom at every size, so it never passes its box", async () => {
-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+        const spy = vi.spyOn(presenceModule, "usePresence");
         // jsdom's viewport is 1024 × 768: a small plate, one that fills the room, and a wide
         // short one.
         let box = { x: 312, y: 234, width: 400, height: 300 };
@@ -556,7 +556,7 @@ describe("DialogContent — while a plate waits for its body", () => {
     });
 
     it("grows from the open's rect on the row that rect gives when its opener leaves the page while the plate waits", async () => {
-        const spy = vi.spyOn(springMountModule, "useSpringMount");
+        const spy = vi.spyOn(presenceModule, "usePresence");
         const button = document.createElement("button");
         document.body.appendChild(button);
         opener = button;

@@ -11,12 +11,10 @@ import {
 import {
     DialogClose as RekaDialogClose,
     DialogContent as RekaDialogContent,
-    DialogPortal as RekaDialogPortal,
     DialogTitle as RekaDialogTitle,
     useForwardPropsEmits,
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
-import { useSpringMount } from "../../composables/motion/spring/useSpringMount";
 import { useReducedMotion } from "../../composables/motion/core/useReducedMotion";
 import ModalOverlay from "./ModalOverlay.vue";
 import { DIALOG_ORIGIN } from "./origin";
@@ -26,21 +24,23 @@ import type { Motion, Surface } from "../_shared/axes";
 import { useMotionAxis } from "../_shared/useMotionAxis";
 import { surfaceClass } from "../_shared/surface/resolve";
 import { PLATE_FADE, scrimOpacity } from "../sheet/motion";
-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
 import { deepActive } from "../_shared/focus";
 import {
     holdsFocus,
     keepTriggerPress,
     loopTab,
     returnFocusQuietly,
+    useOpener,
     useExitPress,
-    useModalShortcutBarrier,
+    useOverlayLayer,
     useOverlayOutside,
 } from "../_shared/overlay";
+import ModalPortal from "../_shared/overlay/ModalPortal.vue";
+import { usePresence } from "../_shared/overlay/presence";
 import { useHeldLeaveFinished } from "../_shared/overlay/held-leave";
 import { warnTitleBeside } from "../_shared/overlay/title";
 import { useDialogRoot, useShadowModal, useTeleportTarget } from "../_shared/overlay/shadow-modal";
-import type { DismissableContentEmits } from "../_shared/interaction";
+import type { DismissableContentEmits, PointerDownOutsideEvent } from "../_shared/interaction";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 /**
@@ -65,7 +65,6 @@ export interface DialogContentProps {
     class?: HTMLAttributes["class"];
     surface?: Surface;
     motion?: Motion;
-    scroll?: boolean;
     dismiss?: DialogDismiss;
     /** How heavily the scrim dims the page behind a modal Dialog. */
     scrim?: DialogScrim;
@@ -80,7 +79,6 @@ defineOptions({ inheritAttrs: false });
 
 const props = withDefaults(defineProps<DialogContentProps>(), {
     surface: "glass",
-    scroll: false,
     dismiss: "free",
     scrim: "default",
 });
@@ -91,7 +89,6 @@ const delegatedProps = computed(() => {
         class: _,
         surface: _su,
         motion: _mo,
-        scroll: _sl,
         dismiss: _di,
         scrim: _sc,
         ariaLabel: _al,
@@ -108,12 +105,22 @@ const motionAxis = useMotionAxis(() => props.motion);
 const live = computed(() => motionAxis.resolved.value !== "off");
 
 const dialogRoot = useDialogRoot();
+const opener = useOpener(dialogRoot.triggerElement);
 
-// The app's accelerators go quiet while a MODAL plate is open — reka's own `modal`
-// flag is the measurement, because that is the flag that traps focus and makes the
-// page behind inert; a `modal={false}` dialog leaves the page operable and its
-// keyboard with it. Raised here, in setup, ahead of anything the slot registers.
-useModalShortcutBarrier(() => dialogRoot.open.value && dialogRoot.modal.value);
+// Its place, its host, its Escape and the page's keyboard are the contract's
+// (`_shared/overlay/contract.ts`), taken in setup, ahead of anything the slot registers.
+const layer = useOverlayLayer({
+    role: "dialog",
+    modal: () => dialogRoot.modal.value,
+    trigger: () => dialogRoot.triggerElement.value ?? deepActive(),
+    open: () => dialogRoot.open.value,
+    element: () => resolveContentEl(),
+    emit: (event) => {
+        emits("escapeKeyDown", event);
+        refuse(event);
+    },
+    close: () => dialogRoot.onOpenChange(false),
+});
 // A modal plate holds the page through its scrim. On touch a `modal={false}` one holds
 // the page's scroll too, and the page beside it stays live to a tap
 // (`useOverlayOutside`).
@@ -191,7 +198,7 @@ watch(
 // into, so a plate whose body lays out late still grows from its opener; the scrim comes in
 // meanwhile (the mount's lead), so the page shows that the press took.
 const teleportTarget = useTeleportTarget();
-const springMount = useSpringMount({
+const presence = usePresence({
     open: dialogRoot.open,
     preset: () => (from.value ? "bloom" : "present"),
     hold: () => from.value !== null && rest.value === null,
@@ -221,8 +228,8 @@ const frameAt = (p: number): number =>
 watch(
     () => dialogRoot.open.value,
     (open) => {
-        const p = springMount.position.value;
-        if (open && (!springMount.present.value || p >= 1)) {
+        const p = presence.position.value;
+        if (open && (!presence.present.value || p >= 1)) {
             frameMode.value = "grow";
             return;
         }
@@ -249,7 +256,7 @@ watch(
 // would silence the rebuff, which needs this element's animation channel.
 const springStyle = computed<CSSProperties | undefined>(() => {
     if (!live.value) return undefined;
-    const p = springMount.position.value; // 0 = mounted, 1 = dismissed
+    const p = presence.position.value; // 0 = mounted, 1 = dismissed
     const frame = frameAt(p);
     // Under reduced motion the position is a fade's clock: the plate keeps its size and
     // its place, origin or not.
@@ -277,7 +284,7 @@ const springStyle = computed<CSSProperties | undefined>(() => {
 
 // Mount-hold — the spring, not a keyframe, owns unmount timing.
 const contentForceMount = computed(() =>
-    live.value ? springMount.present.value || dialogRoot.open.value : props.forceMount,
+    live.value ? presence.present.value || dialogRoot.open.value : props.forceMount,
 );
 // A closing plate is inert (non-interactive, untabbable, out of the a11y tree) while it
 // animates out, so the mounted-but-closing window is never tabbable.
@@ -289,18 +296,12 @@ const closingInert = computed(() =>
 // scrim comes in by itself, and the plate takes it back once it has grown past it. A close
 // carries both on one exit clock, so they land together, and the plate mints no literal.
 const scrimAlpha = computed(() =>
-    live.value ? scrimOpacity(springMount.lead.value) : null,
+    live.value ? scrimOpacity(presence.lead.value) : null,
 );
 const scrimForceMount = computed(() =>
-    live.value ? springMount.present.value || dialogRoot.open.value : undefined,
+    live.value ? presence.present.value || dialogRoot.open.value : undefined,
 );
-// A modal plate takes its place in the modal order for as long as its scrim is present,
-// so a dialog opened from another one stands above it wherever either was declared.
-const layer = useModalLayer(
-    () =>
-        dialogRoot.modal.value &&
-        (dialogRoot.open.value || (live.value && springMount.present.value)),
-);
+const present = computed(() => contentForceMount.value || dialogRoot.open.value);
 
 // Focus handoff — the closing plate keeps a mounted-but-inert Presence beyond reka's
 // logical close, stranding focus on `<body>` for the exit window. Hand it to the trigger
@@ -308,18 +309,22 @@ const layer = useModalLayer(
 // then reka's focus trap still holds the plate and pulls a focus moved out of it straight
 // back in. By then focus is still in the plate, or on `<body>` if the inert plate has
 // already dropped it.
-const shadow = useShadowModal({ modal: () => dialogRoot.modal.value, content: resolveContentEl });
+const shadow = useShadowModal({
+    modal: () => dialogRoot.modal.value,
+    content: resolveContentEl,
+    host: () => layer.to.value,
+});
 watch(
     () => dialogRoot.open.value,
     (open) => {
         if (!live.value || open !== false) return;
         const active = deepActive();
         if (!active || active === document.body || holdsFocus(resolveContentEl()))
-            dialogRoot.triggerElement.value?.focus({ preventScroll: true });
+            opener()?.focus({ preventScroll: true });
     },
     { flush: "post" },
 );
-const onCloseAutoFocus = returnFocusQuietly(() => dialogRoot.triggerElement.value);
+const onCloseAutoFocus = returnFocusQuietly(opener);
 
 // A plate mounted by the open is measured once it is laid out, before it first paints.
 watch(
@@ -405,20 +410,36 @@ function refuseOutside(event: Event) {
     else refuse(event);
 }
 
+function onPointerDownOutside(event: PointerDownOutsideEvent) {
+    layer.keepOutside(event);
+    if (event.defaultPrevented) return;
+    shadow.pointerDownOutside(event);
+    if (!exitPress.letThrough(event)) refuseOutside(event);
+}
+function onInteractOutside(event: Event) {
+    layer.keepOutside(event);
+    keepTriggerPress(event, dialogRoot.triggerElement.value);
+}
+
 const forwarded = useForwardPropsEmits(delegatedProps, emits);
 
 // Once the exit has finished, the plate says so (`_shared/overlay/held-leave.ts`).
 const leave = useHeldLeaveFinished({
     kind: "dialog",
     open: () => dialogRoot.open.value,
-    present: () => contentForceMount.value || dialogRoot.open.value,
+    present: () => present.value,
     element: resolveContentEl,
     emit: () => emits("leaveFinished"),
 });
 // The forwarded emits carry the leave emit as a listener; on reka's content it would
-// land on the element and answer the DOM event of the same name a second time.
+// land on the element and answer the DOM event of the same name a second time. Escape is
+// the layer's to ask about.
 const forwardedToContent = computed(() => {
-    const { onLeaveFinished: _leave, ...rest } = forwarded.value as Record<
+    const {
+        onLeaveFinished: _leave,
+        onEscapeKeyDown: _escape,
+        ...rest
+    } = forwarded.value as Record<
         string,
         unknown
     >;
@@ -452,7 +473,6 @@ const contentStyle = computed<CSSProperties>(() => ({
     "--radius-inset": "var(--pad-room)",
     ...((motionAxis.hostStyle.value as CSSProperties | undefined) ?? {}),
     ...(springStyle.value ?? {}),
-    ...(layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : {}),
 }));
 
 // What a live open and a live leave run: the plate, and on a modal one its dim and its veil.
@@ -467,7 +487,6 @@ const contentClass = computed(() =>
     cn(
         "fixed z-modal",
         surfaceClass("floating"),
-        props.scroll ? "max-h-[calc(100dvh_-_--spacing(8))] overflow-y-auto" : "",
         props.class,
     ),
 );
@@ -476,7 +495,12 @@ installPress();
 </script>
 
 <template>
-    <RekaDialogPortal :force-mount="contentForceMount">
+    <ModalPortal
+        :to="layer.to.value"
+        :force-mount="contentForceMount"
+        :present="present || !dialogRoot.unmountOnHide.value"
+        :raised="present && layer.raised.value"
+    >
         <!-- `veil` is passed HERE and nowhere else, with the plate's resting box: the
              veil's frost is centred and sized on the plate, wherever it is seated.
              `sheet/SheetContent.vue` composes the same scrim and passes none. -->
@@ -486,7 +510,6 @@ installPress();
             :weight="props.scrim"
             :opacity="scrimAlpha"
             :force-mount="scrimForceMount"
-            :layer="layer.index.value"
         />
         <RekaDialogContent
             data-engagement="presented"
@@ -510,12 +533,11 @@ installPress();
             @keydown="loopTab"
             :data-dismiss="props.dismiss"
             :data-rebuff="rebuffRung"
-            :data-scroll="props.scroll ? '' : undefined"
             :data-motion="motionAxis.dataMotion.value"
-            @escape-key-down="refuse"
-            @pointer-down-outside="shadow.pointerDownOutside($event); exitPress.letThrough($event) || refuseOutside($event)"
+            @escape-key-down="layer.onEscapeKeyDown"
+            @pointer-down-outside="onPointerDownOutside"
             @focus-outside="shadow.focusOutside"
-            @interact-outside="keepTriggerPress($event, dialogRoot.triggerElement.value)"
+            @interact-outside="onInteractOutside"
         >
             <!-- Hidden anchor — the focus-handoff watch resolves the live content root
                  via `closest`, never a Presence-transient `$el`. -->
@@ -546,5 +568,5 @@ installPress();
             </RekaDialogClose>
             <slot />
         </RekaDialogContent>
-    </RekaDialogPortal>
+    </ModalPortal>
 </template>

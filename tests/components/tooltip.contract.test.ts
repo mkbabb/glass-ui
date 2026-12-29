@@ -130,7 +130,7 @@ describe("Tooltip composition contract", () => {
         expect(trigger.attributes("aria-describedby")).toBeTruthy();
 
         document.body
-            .querySelector<HTMLElement>('[data-reveal="tooltip"]')!
+            .querySelector<HTMLElement>('[data-glass-reveal="tooltip"]')!
             .dispatchEvent(
                 new KeyboardEvent("keydown", { key: "Escape", bubbles: true }),
             );

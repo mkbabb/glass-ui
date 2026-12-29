@@ -48,10 +48,6 @@ export * from "../route/useRouteTransition";
 // Pure data and pure functions: no `vue`, no `@mkbabb/keyframes.js`, no `@vueuse/core`,
 // so it ships on the engine-free `/motion-core` surface beside the route grammar.
 export * from "../dissolve/dissolveGrammar";
-// v-reveal entrance directive. Dependency-free (`vue` type-only —
-// no `@mkbabb/keyframes.js`, no `@vueuse/core`), so it ships on the engine-free
-// `/motion-core` surface AND is re-exported from the root barrel below.
-export * from "../reveal/vReveal";
 // Shared amorphous flex+squish primitive.
 // PURE projection of a caller-driven normalized scalar onto a size span + a
 // volume-preserving squish (the reconcile of the tabs-indicator reciprocal-stretch +

@@ -1,5 +1,5 @@
 <template>
-    <Teleport to="body" :disabled="!placed">
+    <Teleport :to="layer.to.value ?? siteTarget() ?? 'body'" :disabled="!placed">
         <FocusScope
             ref="scope"
             as-child
@@ -19,7 +19,8 @@
                 :role="open ? 'dialog' : undefined"
                 :aria-label="open ? expandLabel : undefined"
                 :aria-modal="open || undefined"
-                :style="layer.covered.value ? { zIndex: coveredZ(layer.index.value) } : undefined"
+                :[OVERLAY_HOST]="placed ? '' : undefined"
+                :style="placed ? { '--overlay-z': layer.z.value } : undefined"
                 v-bind="$attrs"
                 @keydown="open && loopTab($event)"
             >
@@ -80,13 +81,18 @@ import { nextTick, onUnmounted, ref, shallowRef, watch } from "vue";
 import { HitArea } from "../_shared/hit/HitArea";
 import { Maximize2, Minimize2 } from "@lucide/vue";
 import { FocusScope } from "reka-ui";
-import { registerShortcut } from "../../composables/keyboard";
 import type { Surface } from "../_shared/axes";
 import { FOCUSABLE_SELECTOR } from "../_shared/focus";
-import { acquireRootScrollLock, loopTab, releaseRootScrollLock } from "../_shared/overlay";
+import {
+    acquireRootScrollLock,
+    loopTab,
+    releaseRootScrollLock,
+    useOverlayLayer,
+} from "../_shared/overlay";
+import { holds, OVERLAY_HOST } from "../_shared/overlay/contract";
 import { originFrame, readOrigin, type OriginBox, type OriginSource } from "../_shared/overlay/origin";
 import { readReducedMotion } from "../../composables/motion/core/useReducedMotion";
-import { coveredZ, useModalLayer } from "../_shared/overlay/modal-layers";
+import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 defineOptions({ inheritAttrs: false });
@@ -162,7 +168,6 @@ function collapse() {
 }
 
 let holdsRootOverflowLock = false;
-let unregEsc: (() => void) | null = null;
 let restoreTarget: HTMLElement | null = null;
 
 function syncRootOverflowLock(fullscreen: boolean) {
@@ -221,8 +226,8 @@ function onScopeMountAutoFocus(event: Event) {
  * `data-leaving`, while the overlay leaves on the same channels in reverse; it goes
  * back to its in-flow place when the overlay's own transitions have finished. A reopen
  * during the exit (or a close during the entrance) turns the transitions around from
- * where they stand, and the subtree never moves. Escape is registered the moment
- * `open` turns true, so it is live from the entrance's first frame.
+ * where they stand, and the subtree never moves. Escape is live from the entrance's
+ * first frame.
  */
 const placed = ref(open.value);
 let leave = 0;
@@ -259,30 +264,27 @@ function restBox(panel: HTMLElement): OriginBox | null {
     };
     return rect.width >= 1 && rect.height >= 1 ? rect : null;
 }
-/* The enlarged layer takes its place in the modal order while it is placed, so a Dialog
-   opened from inside it stands above it, and its Escape yields to any surface above it:
-   a modal layer that covers it, an open layer that opened after it (a popover, a menu or
-   a list opened from it, which takes the key even while focus stays on its trigger in
-   the figure), or a surface the key was pressed in that it does not contain. The figure
-   is placed at the end of `body`, so a layer that follows it there opened after it. */
-const layer = useModalLayer(() => placed.value);
-
-function onEscape(event: KeyboardEvent) {
-    const container = getContainer();
-    const target = event.target;
-    const elsewhere =
-        target instanceof Node && target !== document.body && !container?.contains(target);
-    const layerAbove =
-        !!container &&
-        [...document.querySelectorAll("[data-dismissable-layer]")].some(
-            (el) =>
-                el.getAttribute("data-state") !== "closed" &&
-                !container.contains(el) &&
-                !!(container.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING),
+/* While it is enlarged it takes its place among the open overlays by the contract
+   (`_shared/overlay/contract.ts`): what opens from inside it is drawn inside it, and its
+   Escape yields to anything open above it. It yields too when the key was pressed in a
+   surface it does not hold, such as a toast. Enlarged from inside a Dialog, it fills that
+   Dialog's layer. */
+const siteTarget = useTeleportTarget();
+const layer = useOverlayLayer({
+    role: "figure",
+    open: () => open.value,
+    element: getContainer,
+    raised: () => placed.value,
+    claims: (event) => {
+        const target = event.composedPath()[0];
+        return (
+            !(target instanceof Node) ||
+            target === document.body ||
+            holds(getContainer() ?? document.body, target)
         );
-    if (layer.covered.value || elsewhere || layerAbove) return;
-    collapse();
-}
+    },
+    close: collapse,
+});
 
 function overlayTransitions(): Animation[] {
     const root = getContainer();
@@ -381,15 +383,8 @@ watch(
                 typeof document !== "undefined" ? document.activeElement : null;
             if (!getContainer()?.contains(active))
                 restoreTarget = active instanceof HTMLElement ? active : null;
-            unregEsc = registerShortcut("Escape", onEscape, {
-                label: "Exit fullscreen",
-                group: "UI",
-                allowInInput: true,
-            });
             void enterFullscreenFocus();
         } else if (!isOpen && wasOpen) {
-            unregEsc?.();
-            unregEsc = null;
             // Reduce Motion turned on while the panel was open: it fades where it is.
             if (grown.value && readReducedMotion()) grown.value = false;
         }
@@ -428,8 +423,6 @@ watch(
 
 onUnmounted(() => {
     leave++;
-    unregEsc?.();
-    unregEsc = null;
     syncRootOverflowLock(false);
 });
 

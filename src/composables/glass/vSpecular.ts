@@ -14,7 +14,7 @@
 // The pointer-following gleam is an OPT-IN: no library control, card or pane carries
 // it. A site arms a large surface that is not a control by name, with this directive
 // and `.glass-specular-track` on the same node. This dependency-free `ObjectDirective`
-// (the `vReveal` playbook) attaches the rAF-coalesced `pointermove` position write to
+// attaches the rAF-coalesced `pointermove` position write to
 // its host on `mounted` and tears it down on `unmounted`, with no
 // `useSpecularTracking` call site and no `:style`/`@pointermove` pair.
 //

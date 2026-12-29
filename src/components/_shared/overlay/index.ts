@@ -7,16 +7,17 @@
  * contracts, stated once, beside each other, with their readers.
  */
 export { restingAnchor, type RestingAnchor } from "./anchor";
-export { overlayContentAttrs, type OverlayAttrs, type OverlayRole } from "./content";
-export { useLayerEscape } from "./escape";
+export { overlayContentAttrs, type OverlayAttrs } from "./content";
+export { OVERLAY_EDGE, OVERLAYS, type OverlayRole, type OverlayRule } from "./contract";
 export { useExitPress } from "./exit-press";
 export {
     useLeaveFinished,
     type LeaveFinishedDetail,
     type LeaveKind,
 } from "./leave-finished";
-export { holdsFocus, returnFocusQuietly } from "./focus-return";
+export { holdsFocus, returnFocusQuietly, useOpener } from "./focus-return";
 export { isTeleportedTarget } from "./isTeleportedTarget";
+export { useOverlayLayer, type OverlayLayer } from "./layer";
 export {
     answerTap,
     keepTriggerPress,
@@ -31,10 +32,11 @@ export {
     type HoldTarget,
     type HoldToken,
 } from "./participation";
-export type {
-    FloatingAlign,
-    FloatingPlacementProps,
-    FloatingSide,
+export {
+    placementOf,
+    type FloatingAlign,
+    type FloatingPlacementProps,
+    type FloatingSide,
 } from "./placement";
 export {
     acquireRootScrollLock,
@@ -42,5 +44,4 @@ export {
     useRootScrollLock,
 } from "./root-scroll-lock";
 export { useSheetWidth } from "./sheet-width";
-export { useModalShortcutBarrier } from "./shortcuts";
 export { loopTab } from "./tab-loop";

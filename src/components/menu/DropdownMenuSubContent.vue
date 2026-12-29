@@ -5,12 +5,14 @@ import type { DismissableContentEmits } from "../_shared/interaction";
 import {
     overlayContentAttrs,
     useDockParticipation,
-    useLayerEscape,
+    OVERLAY_EDGE,
+    useOverlayLayer,
     useSheetWidth,
 } from "../_shared/overlay";
 import { useMenuFamily, useMenuPart } from "./context";
 
 export interface DropdownMenuSubContentProps {
+    /** The gap to its row, in px. Unset, `--overlay-side-offset`. */
     sideOffset?: number;
     alignOffset?: number;
     class?: HTMLAttributes["class"];
@@ -23,7 +25,6 @@ export interface DropdownMenuSubContentEmits extends DismissableContentEmits {
 defineOptions({ name: "DropdownMenuSubContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<DropdownMenuSubContentProps>(), {
-    sideOffset: 0,
     alignOffset: 0,
 });
 const emit = defineEmits<DropdownMenuSubContentEmits>();
@@ -51,14 +52,18 @@ const dock = useDockParticipation();
 /* A dock menu's submenu at sheet width wears its menu's firm plate. */
 const sheetWidth = useSheetWidth(() => menuRoot?.open.value ?? false);
 const firm = computed(() => sheetWidth.value && "data-glass-dock-portal" in dock.portalAttrs.value);
-/* One Escape closes the menu, as reka's submenu does, and nothing under it
-   (`_shared/overlay/escape.ts`). The submenu's element exists only while it is
-   open, so it takes the key only then. */
+/* One Escape closes the menu, as reka's submenu does, and nothing under it. The submenu's
+   element exists only while it is open, so it takes the key only then. */
 const contentRef = ref();
-const onEscapeKeyDown = useLayerEscape({
+const layer = useOverlayLayer({
+    role: "menu",
     open: () => menuRoot?.open.value ?? false,
     element: () => unrefElement(contentRef),
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => {
+        emit("pointerDownOutside", event);
+        emit("interactOutside", event);
+    },
     close: () => menuRoot?.onOpenChange(false),
 });
 const contentAttrs = computed(() =>
@@ -73,17 +78,19 @@ const contentAttrs = computed(() =>
 
 <template>
     <!-- Submenus share the content portal so scroll clipping cannot hide them. -->
-    <component :is="PortalComp">
+    <component :is="PortalComp" :to="layer.to.value">
         <component
             :is="SubContentComp"
             ref="contentRef"
             v-bind="{ ...forwardedAttrs, ...contentAttrs }"
-            :side-offset="sideOffset"
+            :side-offset="sideOffset ?? layer.gap.value"
             :align-offset="alignOffset"
             :avoid-collisions="true"
+            :collision-padding="OVERLAY_EDGE"
+            :style="{ '--overlay-z': layer.z.value }"
             :data-plate="firm ? 'firm' : undefined"
             :inert="menuRoot?.open.value ? undefined : ''"
-            @escape-key-down="onEscapeKeyDown"
+            @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="emit('interactOutside', $event)"

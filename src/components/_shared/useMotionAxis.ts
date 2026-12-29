@@ -32,7 +32,7 @@
 //
 // The JS enrichment gate is `armed` (true iff the RESOLVED motion is `full`). PRM
 // itself is honoured a SECOND time inside every enrichment composable
-// (`useSpring`/`useSpringMount`'s `respectReducedMotion`, `useDragVelocity`'s PRM
+// (`useSpring`'s `respectReducedMotion`, `useDragVelocity`'s PRM
 // pin) — this resolver's `armed` is the PROP door, the composable's own PRM handling
 // is the OS door; belt-and-suspenders, both close to the same CSS floor.
 

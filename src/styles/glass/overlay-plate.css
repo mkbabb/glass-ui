@@ -31,15 +31,14 @@
        shadow and padding that `.glass-floating` already owns. They are ONE
        block now, in ONE layer, and what they re-authored is simply gone.
 
-       THE ROLE RIDES `data-reveal`, the axis that already exists — nothing
-       parallel is minted. `overlayContentAttrs()` (_shared/overlay/content.ts)
+       THE ROLE RIDES `data-glass-reveal`. `overlayContentAttrs()` (_shared/overlay/content.ts)
        is the sole writer of both the class and the attribute:
-         hint  → `data-reveal="tooltip"` — an annotation: the tight pad, the
+         hint  → `data-glass-reveal="tooltip"` — an annotation: the tight pad, the
                  smaller corner, no measure of its own.
-         menu  → `data-reveal="menu"`    — an anchored list: the card corner, the
+         menu  → `data-glass-reveal="menu"`    — an anchored list: the card corner, the
                  minimum measure, the collision ceiling, its own scroll.
-         panel → `data-reveal="overlay"` — a body: the card corner, a real
-                 measure that yields on a narrow viewport.
+         panel → `data-glass-reveal="overlay"` — a body: the card corner, its
+                 content's own width up to a cap.
 
        ONE BOUNDARY AUTHORITY. THE REGISTER — `.glass-overlay-plate` and its
        three roles — declares no `border` and no `box-shadow`: the rung is the
@@ -93,6 +92,27 @@
         overflow: hidden;
     }
 
+    /* WHERE IT STANDS (`_shared/overlay/contract.ts`): its role's rung, or one step above
+       the overlay it was opened from. `useOverlayLayer` writes it; a site's own `z-index`
+       wins. */
+    .glass-overlay-plate,
+    [data-slot="select-content"] {
+        z-index: var(--overlay-z, auto);
+    }
+
+    /* A raised layer (`_shared/overlay/OverlayLayer.vue`) is as large as the screen and
+       takes no press of its own; what it holds does. The toasts' region takes none beside
+       its toasts. While a native popover or dialog of the page's own stands over a modal
+       Dialog, it takes presses too: the modal turns them off on `body`. */
+    :where([data-slot="overlay-layer"][popover] > :not([role="region"])),
+    :where([popover]:popover-open:not([data-slot="overlay-layer"])),
+    :where(dialog:modal) {
+        pointer-events: auto;
+    }
+    [data-slot="overlay-layer"]::backdrop {
+        display: none;
+    }
+
     /* THE INLINE BOUND, one statement for every anchored plate (DropdownMenu, Select,
        Popover). A plate is at least as wide as its anchor and grows to 22rem for its own
        content, but never past the room reka measured from its inline-start edge to the
@@ -115,8 +135,8 @@
        There is no fixed ceiling under it: a list that fits the room shows whole,
        and a longer one scrolls inside the plate without scrolling the page. Before
        reka measures, the plate takes the dynamic viewport height. */
-    .glass-overlay-plate[data-reveal="menu"],
-    .glass-overlay-plate[data-reveal="overlay"] {
+    .glass-overlay-plate[data-glass-reveal="menu"],
+    .glass-overlay-plate[data-glass-reveal="overlay"] {
         max-inline-size: var(--overlay-inline-cap);
         max-block-size: var(--reka-popper-available-height, 100dvh);
         overflow-y: auto;
@@ -124,16 +144,15 @@
     }
 
     /* The MENU role — an anchored list with a minimum measure. */
-    .glass-overlay-plate[data-reveal="menu"] {
+    .glass-overlay-plate[data-glass-reveal="menu"] {
         min-inline-size: var(--overlay-min-width);
     }
 
-    /* The PANEL role — a body with a real measure. The retired `w-72` was a flat
-       18rem that overflowed a 320px viewport; the measure now yields to the
-       viewport minus its own two pads, so the panel is never wider than the room
-       it has. */
-    .glass-overlay-plate[data-reveal="overlay"] {
-        inline-size: min(21rem, calc(100dvw - 2 * var(--overlay-pad)));
+    /* The PANEL role — a body. It is as wide as its content, up to 21rem and never past
+       the inline bound above. */
+    .glass-overlay-plate[data-glass-reveal="overlay"] {
+        inline-size: max-content;
+        max-inline-size: min(21rem, var(--overlay-inline-cap));
     }
 
     /* The HINT role — an annotation. Its pad is the register's
@@ -157,7 +176,7 @@
        measure is PLACEMENT-derived, so a short hint pinned against a viewport edge is
        clamped too. Capping without the scroller would clip the tail silently, which is
        the masking fallback house law bars. */
-    .glass-overlay-plate[data-reveal="tooltip"] {
+    .glass-overlay-plate[data-glass-reveal="tooltip"] {
         --radius-ctx: var(--radius-surface);
         --radius-inset: var(--overlay-pad-hint);
         padding: var(--overlay-pad-hint);
@@ -169,7 +188,7 @@
         max-inline-size: var(--overlay-inline-cap);
         max-block-size: min(
             var(--overlay-max-block),
-            var(--reka-popper-available-height, var(--overlay-max-block))
+            var(--reka-popper-available-height, 100dvh)
         );
         overflow-y: auto;
     }
@@ -185,9 +204,9 @@
        whose text reaches the cap above, so its tail scrolls, and one that covers another
        hint's trigger. Its popper wrapper takes none either. `!important` beats the
        `pointer-events: auto` reka writes on the plate above a page a modal holds. */
-    .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable]),
+    .glass-overlay-plate[data-glass-reveal="tooltip"]:not([data-hoverable]),
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"]:not([data-hoverable])
+            > .glass-overlay-plate[data-glass-reveal="tooltip"]:not([data-hoverable])
         ) {
         pointer-events: none !important;
     }
@@ -199,35 +218,35 @@
        pointer is on no trigger and inside reka's grace area, so the hint stays open.
        `data-side` is physical, so the bridge's sides are too, in either direction. */
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable]
+            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable]
         )::before {
         content: "";
         position: absolute;
         inset: 0;
     }
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="top"]
+            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="top"]
         )::before {
         top: 100%;
         bottom: auto;
         height: var(--_hint-gap, 0px);
     }
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="bottom"]
+            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="bottom"]
         )::before {
         top: auto;
         bottom: 100%;
         height: var(--_hint-gap, 0px);
     }
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="left"]
+            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="left"]
         )::before {
         left: 100%;
         right: auto;
         width: var(--_hint-gap, 0px);
     }
     [data-reka-popper-content-wrapper]:has(
-            > .glass-overlay-plate[data-reveal="tooltip"][data-hoverable][data-side="right"]
+            > .glass-overlay-plate[data-glass-reveal="tooltip"][data-hoverable][data-side="right"]
         )::before {
         left: auto;
         right: 100%;

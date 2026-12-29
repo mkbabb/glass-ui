@@ -18,6 +18,7 @@ export interface SelectContentEmits {
 
 <script setup lang="ts">
 import { computed, shallowRef, useAttrs, useId, watch } from "vue";
+import { cn } from "../_shared/class-names";
 import {
     injectSelectRootContext,
     SelectContent as RekaSelectContent,
@@ -25,16 +26,18 @@ import {
     SelectViewport as RekaSelectViewport,
 } from "reka-ui";
 import SelectScrollButton from "./SelectScrollButton.vue";
-import { cn } from "../_shared/class-names";
 import {
+    OVERLAY_EDGE,
     outsideAttrs,
+    placementOf,
     restingAnchor,
     useDockParticipation,
     useExitPress,
-    useLayerEscape,
     useLeaveFinished,
+    useOverlayLayer,
     useOverlayOutside,
 } from "../_shared/overlay";
+import { useTeleportTarget } from "../_shared/overlay/shadow-modal";
 import { injectSelectOpenInput } from "./openInput";
 
 defineOptions({
@@ -44,10 +47,6 @@ defineOptions({
 
 const props = withDefaults(defineProps<SelectContentProps>(), {
     side: "bottom",
-    /* The 4px gap to the trigger is a placement offset, as it is on the menu and the
-       popover, so the collision measure counts it. It used to be a translate that
-       moved the plate after reka measured, eating 4px of the 16px padding. */
-    sideOffset: 4,
     align: "start",
     alignOffset: 0,
 });
@@ -110,7 +109,6 @@ const sheet = computed(() => narrow.value && long.value);
  * as the foot is for the plain sheet: a page that scrolls under an open list moves the
  * trigger, never the sheet. */
 const SHEET_GAP = 8;
-const EDGE = 16;
 const seat = shallowRef<{ seated: boolean; padTop: number; foot: number; name: string } | null>(
     null,
 );
@@ -125,8 +123,8 @@ watch(
         const seated = shown && Math.min(trigger.bottom, height) > height / 2;
         seat.value = {
             seated,
-            padTop: shown && !seated ? Math.max(EDGE, trigger.bottom + SHEET_GAP) : EDGE,
-            foot: seated ? Math.max(EDGE, trigger.top - SHEET_GAP) : height,
+            padTop: shown && !seated ? Math.max(OVERLAY_EDGE, trigger.bottom + SHEET_GAP) : OVERLAY_EDGE,
+            foot: seated ? Math.max(OVERLAY_EDGE, trigger.top - SHEET_GAP) : height,
             name: fieldName(selectRoot?.triggerElement.value),
         };
     },
@@ -156,7 +154,7 @@ const viewportFoot = {
         const width = document.documentElement.clientWidth;
         const height = window.innerHeight;
         if (!seat.value?.seated) return new DOMRect(0, height, width, 0);
-        return new DOMRect(EDGE, Math.min(seat.value.foot, height), width - 2 * EDGE, 0);
+        return new DOMRect(OVERLAY_EDGE, Math.min(seat.value.foot, height), width - 2 * OVERLAY_EDGE, 0);
     },
 };
 
@@ -176,23 +174,13 @@ const rootAttrs = computed(() => ({
               align: "start" as const,
               alignOffset: 0,
               avoidCollisions: false,
-              collisionPadding: { top: seat.value?.padTop ?? EDGE, right: 0, bottom: 0, left: 0 },
+              collisionPadding: { top: seat.value?.padTop ?? OVERLAY_EDGE, right: 0, bottom: 0, left: 0 },
           }
-        : {
-              side: props.side,
-              sideOffset: props.sideOffset,
-              align: props.align,
-              alignOffset: props.alignOffset,
-              avoidCollisions: true,
-              collisionPadding: 16,
-          }),
+        : placementOf(props, layer.gap.value)),
     reference: leaving.reference.value,
     inert: leaving.inert.value,
 }));
-/* The stamp comes from the ONE module now, not from a hand-copied attribute
-   pair. The listbox PLATE stays #81's (`[data-slot="select-content"]`,
-   glass/overlay-plate.css) — only the portal seam moves here.
-   A listbox a dock seat opened is a dropdown, and it closes when that dock collapses,
+/* A listbox a dock seat opened is a dropdown, and it closes when that dock collapses,
    through the select root's own open channel (O-102 (3)), as the menu does. The
    inject is not the guard against a rootless part: reka's own content injects the
    same context strictly and throws, so a rootless SelectContent still fails loud;
@@ -218,6 +206,18 @@ function onPointerDownOutside(event: PointerDownOutsideEvent): void {
     exitPress.letThrough(event);
     emit("pointerDownOutside", event);
 }
+// The list, in the page or in the shadow root it is drawn in.
+const teleportTarget = useTeleportTarget();
+function content(): HTMLElement | null {
+    const id = selectRoot?.contentId;
+    if (!id || typeof document === "undefined") return null;
+    const trees = [document, layer.to.value?.getRootNode(), teleportTarget()?.getRootNode()];
+    for (const tree of trees) {
+        const el = (tree as Document | ShadowRoot | undefined)?.getElementById?.(id);
+        if (el) return el;
+    }
+    return null;
+}
 // A leaving list holds where it is and takes nothing (`_shared/overlay/leaving-popper.ts`).
 const leaving = useLeavingPopper({
     open: () => selectRoot?.open.value ?? false,
@@ -228,7 +228,7 @@ const leaving = useLeavingPopper({
               // Against the trigger at rest, so a press does not move the list.
               restingAnchor(selectRoot?.triggerElement.value)),
     trigger: () => selectRoot?.triggerElement.value,
-    content: () => document.getElementById(selectRoot?.contentId ?? ""),
+    content,
     // A list opened and picked by a pointer hands the trigger back without the ring.
     quiet: () => openInput?.input.value === "pointer",
 });
@@ -238,18 +238,22 @@ const dock = useDockParticipation({
         if (selectRoot?.open.value) selectRoot.onOpenChange(false);
     },
 });
-// One Escape closes the list and nothing under it (`_shared/overlay/escape.ts`).
-const onEscapeKeyDown = useLayerEscape({
+// Where it stands, what holds it and its Escape are the contract's
+// (`_shared/overlay/contract.ts`).
+const layer = useOverlayLayer({
+    role: "menu",
+    trigger: () => selectRoot?.triggerElement.value,
     open: () => selectRoot?.open.value ?? false,
-    element: () => document.getElementById(selectRoot?.contentId ?? ""),
+    element: content,
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => emit("pointerDownOutside", event),
     close: () => selectRoot?.onOpenChange(false),
 });
 </script>
 
 <template>
-    <RekaSelectPortal>
-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+    <RekaSelectPortal :to="layer.to.value">
+        <div v-if="outsideLayer" v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)" />
         <!--
       THE PLATE IS PRECOMPILED, and it has to be. Every rule that decides how this
       listbox looks and how tall it may grow — the collision bound, the overlay
@@ -269,23 +273,24 @@ const onEscapeKeyDown = useLayerEscape({
                 disableOutsidePointerEvents: exitPress.blockOutside.value,
                 ...leave.attrs,
             }"
-            data-reveal="menu"
             data-slot="select-content"
-            :data-form="sheet ? 'sheet' : undefined"
-            :data-seated="sheet && seat?.seated ? '' : undefined"
-            :data-plate="narrow ? 'firm' : undefined"
-            :data-open-input="openInput?.input.value"
-            :aria-labelledby="sheetName ? nameId : undefined"
+            data-glass-reveal="menu"
             :class="
                 cn(
-                    'relative z-popover overflow-hidden text-popover-foreground glass-reveal',
+                    'relative overflow-hidden text-popover-foreground glass-reveal',
                     sheet && !seat?.seated ? 'rounded-t-card' : 'rounded-card',
                     'glass-floating glass-field-portal',
                     props.class,
                 )
             "
+            :data-form="sheet ? 'sheet' : undefined"
+            :data-seated="sheet && seat?.seated ? '' : undefined"
+            :data-plate="narrow ? 'firm' : undefined"
+            :data-open-input="openInput?.input.value"
+            :aria-labelledby="sheetName ? nameId : undefined"
+            :style="{ '--overlay-z': layer.z.value }"
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
-            @escape-key-down="onEscapeKeyDown"
+            @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="onPointerDownOutside"
             @keydown="openInput?.mark('keyboard')"
         >

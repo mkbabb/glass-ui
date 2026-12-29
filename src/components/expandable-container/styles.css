@@ -6,7 +6,7 @@
     .expandable-container[data-state="expanded"] {
         position: fixed;
         inset: 0;
-        z-index: var(--z-modal);
+        z-index: var(--overlay-z, var(--z-modal));
         display: flex;
         flex-direction: column;
         /* The world scrim: background-only, dim without blur. See the template comment

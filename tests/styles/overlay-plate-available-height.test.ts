@@ -17,7 +17,7 @@
 // SEATS +0 — a plain vitest file in the `tests/styles/*` readFileSync idiom
 // (`focus-veil.test.ts`), no G-id, nothing minted.
 //
-// BORN-RED, measured: at HEAD 2984e377 the `[data-reveal="tooltip"]` block reads
+// BORN-RED, measured: at HEAD 2984e377 the `[data-glass-reveal="tooltip"]` block reads
 //   { --radius-ctx; --radius-inset; padding; font-size }
 // and both arms below fail on it.
 
@@ -46,8 +46,8 @@ const ruleBody = (selector: string): string => {
     return "";
 };
 
-const tooltip = ruleBody('.glass-overlay-plate[data-reveal="tooltip"]');
-const menu = ruleBody('.glass-overlay-plate[data-reveal="menu"]');
+const tooltip = ruleBody('.glass-overlay-plate[data-glass-reveal="tooltip"]');
+const menu = ruleBody('.glass-overlay-plate[data-glass-reveal="menu"]');
 
 describe("overlay plate — the hint role's block ceiling", () => {
     it("caps the hint against reka's measured available height", () => {
@@ -59,8 +59,6 @@ describe("overlay plate — the hint role's block ceiling", () => {
         expect(declaration).not.toBeNull();
         const value = declaration![1].replace(/\s+/g, " ").trim();
         expect(value).toContain("--reka-popper-available-height");
-        // The ceiling stands alone before reka measures: the family's own
-        // `--overlay-max-block` is both the outer bound and the var's fallback.
         expect(value).toContain("--overlay-max-block");
     });
 

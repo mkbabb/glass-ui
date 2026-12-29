@@ -17,12 +17,12 @@ import {
     loopTab,
     outsideAttrs,
     overlayContentAttrs,
+    placementOf,
     restingAnchor,
     useDockParticipation,
     useExitPress,
-    useLayerEscape,
     useLeaveFinished,
-    useModalShortcutBarrier,
+    useOverlayLayer,
     useOverlayOutside,
     useRootScrollLock,
     type FloatingPlacementProps,
@@ -61,7 +61,8 @@ export interface PopoverContentProps extends FloatingPlacementProps {
      * needed.
      */
     reference?: Element | PopoverVirtualElement;
-    /** Teleport content to the document body. */
+    /** Draw the content at the end of the page, or of the open modal, full-screen element or
+     *  native popover its trigger sits in. `false` draws it where it is written. */
     portal?: boolean;
     /**
      * Accessible name. REQUIRED on the HOVER arm — that is the one arm this
@@ -81,7 +82,6 @@ defineOptions({ name: "PopoverContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<PopoverContentProps>(), {
     side: "bottom",
-    sideOffset: 4,
     align: "center",
     alignOffset: 0,
     portal: true,
@@ -99,13 +99,8 @@ defineSlots<{ default?: () => unknown }>();
 const attrs = useAttrs();
 
 const placementProps = computed(() => ({
-    side: props.side,
-    sideOffset: props.sideOffset,
-    align: props.align,
-    alignOffset: props.alignOffset,
+    ...placementOf(props, layer.gap.value),
     reference: props.reference ?? ownTrigger.value,
-    avoidCollisions: true,
-    collisionPadding: 16,
 }));
 
 /* THE HOVER/CLICK FORK IS A COMPONENT SELECTION, and that is ALL it is. Three
@@ -159,13 +154,8 @@ const a11yAttrs = computed(() => ({
     ...(isModal.value ? { "aria-modal": "true" } : {}),
 }));
 
-/* The keyboard follows the SAME axis, and only it. A non-modal popover leaves the
-   page's keyboard live, so the page keeps its accelerators; a modal one has the page inert
-   behind it and the accelerators go with it. The root context is injected with a
-   `null` fallback because the hover arm is under a HoverCardRoot instead — and a
-   hover preview is never modal, so the barrier is dead on that arm by construction. */
+/* Injected with a `null` fallback, because the hover arm is under a HoverCardRoot. */
 const popoverRoot = injectPopoverRootContext(null);
-useModalShortcutBarrier(() => isModal.value && (popoverRoot?.open.value ?? false));
 /* On touch an open click popover takes the touch beside it and holds the page
    (`useOverlayOutside`); a modal one holds it itself (below). The hover arm is
    a hint a fine pointer opened: it holds nothing, and the root it reads is a hover
@@ -292,23 +282,35 @@ const leaving = useLeavingPopper({
     trigger: () => (usesHoverRoot.value ? undefined : popoverRoot?.triggerElement.value),
     content: () => unrefElement(contentRef),
 });
-// One Escape closes the panel and nothing under it (`_shared/overlay/escape.ts`).
-const onEscapeKeyDown = useLayerEscape({
+// Where it stands, what holds it and its Escape are the contract's
+// (`_shared/overlay/contract.ts`).
+const layer = useOverlayLayer({
+    role: "panel",
+    modal: () => isModal.value,
+    portal: () => props.portal,
+    trigger: () => {
+        const at = props.reference ?? ownTrigger.value;
+        return at && "contextElement" in at ? at.contextElement : at;
+    },
     open: () =>
         (usesHoverRoot.value ? hoverRoot?.open.value : popoverRoot?.open.value) ??
         false,
     element: () => unrefElement(contentRef),
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => {
+        emit("pointerDownOutside", event);
+        emit("interactOutside", event);
+    },
     close: () =>
         usesHoverRoot.value ? hoverRoot?.onDismiss() : popoverRoot?.onOpenChange(false),
 });
 </script>
 
 <template>
-    <component :is="PortalComp">
+    <component :is="PortalComp" :to="props.portal ? layer.to.value : undefined">
         <div
             v-if="outsideLayer || exitPress.blockOutside.value"
-            v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)"
+            v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)"
         />
         <component
             data-engagement="presented"
@@ -323,12 +325,15 @@ const onEscapeKeyDown = useLayerEscape({
                 ...leave.attrs,
                 inert: usesHoverRoot ? undefined : leaving.inert.value,
             }"
-            @escape-key-down="onEscapeKeyDown"
+            :style="{ '--overlay-z': layer.z.value }"
+            @escape-key-down="layer.onEscapeKeyDown"
             @keydown="usesHoverRoot || loopTab($event)"
             @pointer-down-outside="onPointerDownOutside"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="
-                emit('interactOutside', $event), isModal || leaving.outside($event)
+                emit('interactOutside', $event),
+                    layer.keepOutside($event),
+                    isModal || leaving.outside($event)
             "
             @open-auto-focus="emit('openAutoFocus', $event)"
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"

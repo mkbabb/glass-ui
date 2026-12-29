@@ -10,12 +10,13 @@ import type {
 } from "../_shared/interaction";
 import {
     outsideAttrs,
+    OVERLAY_EDGE,
     overlayContentAttrs,
+    placementOf,
     restingAnchor,
     useDockParticipation,
-    useLayerEscape,
     useLeaveFinished,
-    useModalShortcutBarrier,
+    useOverlayLayer,
     useOverlayOutside,
     type FloatingPlacementProps,
 } from "../_shared/overlay";
@@ -38,7 +39,6 @@ defineOptions({ name: "DropdownMenuContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<DropdownMenuContentProps>(), {
     side: "bottom",
-    sideOffset: 4,
     align: "start",
     alignOffset: 0,
 });
@@ -60,24 +60,13 @@ const placementProps = computed(() =>
         ? {
               alignOffset: props.alignOffset,
               avoidCollisions: true,
-              collisionPadding: 16,
+              collisionPadding: OVERLAY_EDGE,
           }
-        : {
-              side: props.side,
-              sideOffset: props.sideOffset,
-              align: props.align,
-              alignOffset: props.alignOffset,
-              avoidCollisions: true,
-              collisionPadding: 16,
-          },
+        : placementOf(props, layer.gap.value),
 );
 /* The root overhead publishes `open` and `modal`; the family reads its own reka root
-   context. `modal` is the measurement, as everywhere else: a `modal={false}` menu
-   leaves the page's keyboard live and keeps its accelerators. */
+   context. */
 const menuRoot = family.injectRoot();
-useModalShortcutBarrier(
-    () => (menuRoot?.open.value ?? false) && (menuRoot?.modal.value ?? false),
-);
 
 /* A menu a dock seat opened closes when that dock collapses: the collapse owns the
    close, through the menu root's own open channel (O-102 (3)). */
@@ -122,11 +111,19 @@ const leaving = useLeavingPopper({
     trigger: () => dropdownRoot?.triggerElement.value,
     content: () => unrefElement(contentRef),
 });
-// One Escape closes the menu and nothing under it (`_shared/overlay/escape.ts`).
-const onEscapeKeyDown = useLayerEscape({
+// Where it stands, what holds it and its Escape are the contract's
+// (`_shared/overlay/contract.ts`).
+const layer = useOverlayLayer({
+    role: "menu",
+    modal: () => menuRoot?.modal.value ?? false,
+    trigger: () => (attrs.reference as Element | undefined) ?? dropdownRoot?.triggerElement.value,
     open: () => menuRoot?.open.value ?? false,
     element: () => unrefElement(contentRef),
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => {
+        emit("pointerDownOutside", event);
+        emit("interactOutside", event);
+    },
     close: () => menuRoot?.onOpenChange(false),
 });
 const contentAttrs = computed(() =>
@@ -140,8 +137,8 @@ const contentAttrs = computed(() =>
 </script>
 
 <template>
-    <component :is="PortalComp">
-        <div v-if="outsideLayer" v-bind="outsideAttrs('var(--z-popover)', dock.portalAttrs.value)" />
+    <component :is="PortalComp" :to="layer.to.value">
+        <div v-if="outsideLayer" v-bind="outsideAttrs(layer.z.value, dock.portalAttrs.value)" />
         <component
             :is="ContentComp"
             v-bind="{
@@ -153,12 +150,15 @@ const contentAttrs = computed(() =>
             }"
             :data-plate="firm ? 'firm' : undefined"
             :inert="leaving.inert.value"
+            :style="{ '--overlay-z': layer.z.value }"
             ref="contentRef"
-            @escape-key-down="onEscapeKeyDown"
+            @escape-key-down="layer.onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
             @focus-outside="emit('focusOutside', $event)"
             @interact-outside="
-                emit('interactOutside', $event), menuRoot?.modal.value || leaving.outside($event)
+                emit('interactOutside', $event),
+                    layer.keepOutside($event),
+                    menuRoot?.modal.value || leaving.outside($event)
             "
             @close-auto-focus="emit('closeAutoFocus', $event), leaving.closeAutoFocus($event)"
         >

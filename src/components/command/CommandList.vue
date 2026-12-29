@@ -8,7 +8,7 @@ import {
 } from "reka-ui";
 import { cn } from "../_shared/class-names";
 import { provideRowList } from "../_shared/menu/rowList";
-import { useDockParticipation, useLayerEscape } from "../_shared/overlay";
+import { useDockParticipation, useOverlayLayer } from "../_shared/overlay";
 import type { ComboboxListEmits } from "../_shared/selection";
 import type { CommandListProps } from "./types";
 
@@ -18,7 +18,7 @@ import type { CommandListProps } from "./types";
  * that is itself inside reka's Dialog. It is gone, with `dialogContext.ts`. The list
  * takes its Escape before the page's listeners and closes through the combobox root,
  * the channel reka's own dismissal uses, so a CommandDialog's host still closes the
- * dialog (`_shared/overlay/escape.ts`). `escapeKeyDown` is still emitted first, so a
+ * dialog (`_shared/overlay/layer.ts`). `escapeKeyDown` is still emitted first, so a
  * consumer that wants to intervene calls `preventDefault()` on the real event. */
 defineOptions({ name: "CommandList", inheritAttrs: false });
 
@@ -69,10 +69,16 @@ const listName = computed(() => {
     const input = comboboxRoot?.inputElement.value;
     return input?.getAttribute("aria-label") || input?.labels?.[0]?.textContent?.trim() || input?.placeholder || undefined;
 });
-const onEscapeKeyDown = useLayerEscape({
+const layer = useOverlayLayer({
+    role: "menu",
+    raised: () => false,
     open: () => comboboxRoot?.open.value ?? false,
     element: () => unrefElement(listRef),
     emit: (event) => emit("escapeKeyDown", event),
+    outside: (event) => {
+        emit("pointerDownOutside", event);
+        emit("interactOutside", event);
+    },
     close: () => comboboxRoot?.onOpenChange(false),
 });
 onMounted(() => {
@@ -111,7 +117,7 @@ function revealChecked(list: HTMLElement): void {
         :force-mount="leaving || undefined"
         :data-surface="props.surface"
         :class="cn('command__list fading-scroll fading-scroll--y', props.class)"
-        @escape-key-down="onEscapeKeyDown"
+        @escape-key-down="layer.onEscapeKeyDown"
         @pointer-down-outside="emit('pointerDownOutside', $event)"
         @focus-outside="emit('focusOutside', $event)"
         @interact-outside="emit('interactOutside', $event)"

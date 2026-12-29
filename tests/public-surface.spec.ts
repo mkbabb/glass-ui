@@ -285,7 +285,6 @@ const rootRuntimeExports = [
     "useTokenColor",
     "useUserInvalidAria",
     "useViewportReady",
-    "vReveal",
     "vSpecular",
 ] as const;
 

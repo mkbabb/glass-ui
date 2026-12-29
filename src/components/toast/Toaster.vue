@@ -7,6 +7,8 @@ import ToastTitle from "./ToastTitle.vue";
 import ToastDescription from "./ToastDescription.vue";
 import { useToastQueue, removeToast } from "./use-toast";
 import { cn } from "../_shared/class-names";
+import OverlayLayer from "../_shared/overlay/OverlayLayer.vue";
+import { pageIsCovered } from "../_shared/overlay/layer";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ToasterPosition =
@@ -138,11 +140,15 @@ installPress();
       Primitive, landing on the rendered region element.
     -->
         <ToastPortal>
-            <ToastViewport
-                :class="viewportClass"
-                aria-live="polite"
-                aria-atomic="false"
-            />
+            <!-- Over a modal Dialog or Sheet while one is open, and on the page's own rung
+                 otherwise. -->
+            <OverlayLayer :raised="pageIsCovered()" last>
+                <ToastViewport
+                    :class="viewportClass"
+                    aria-live="polite"
+                    aria-atomic="false"
+                />
+            </OverlayLayer>
         </ToastPortal>
     </ToastProvider>
 </template>
