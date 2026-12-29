@@ -1002,9 +1002,15 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-15.js",
   "launched": "2026-12-24 00:29",
   "runId": "wf_f8a62e20-6b7",
-  "taskId": "w94j2o4z3",
-  "args": {},
-  "state": "live: measure-15 (source done, tip 42c321015)"
+  "taskId": "wwsx7e168",
+  "args": {
+   "resume": {
+    "measure-15": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Nothing has moved on the branch: the harness commit is 31c7cacc3 on the source's 42c321015. Start from measure/logs/m15m/q.log and the rows it names on the wi8 worktree: keep every reading that is complete and was taken on this head, take the rest, and restart the queue from its first unread item. Give your Bash calls to the queue, not to waiting: never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run). If the Mac sleeps through a timed cell, that cell is read again and the rest go on. Never retry a guard refusal in a loop. The kernel zone is near zero again and 55 GB of disk is free."
+   }
+  },
+  "state": "live: measure-15, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "measure-15"
  },
  "bl-1200-overlay.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-overlay.js",
@@ -1026,10 +1032,15 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-paths.js",
   "launched": "2026-12-24 04:15",
   "runId": "wf_7142b6b8-f7c",
-  "taskId": "wtcwwp3tr",
-  "args": {},
-  "state": "live: scoped round 4 build",
-  "resumed": "2026-12-24 13:17"
+  "taskId": "w7cv1pdcb",
+  "args": {
+   "resume": {
+    "paths1200-build-4": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its partial work is in this folder: trees/t holds the source, trees/build4.log and trees/sites7.log say how far the build and the site builds went, and LANDING.md, CHANGELOG-SECTION.md, witness/ and readings/ were edited that day. Read them first, keep what holds on the current tree, and go on from the first thing not done; cut cure.patch and rows/ again from the final tree. The two long git grep processes it saw belonged to another lane and are gone. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run); if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
+   }
+  },
+  "state": "live: paths1200-build-4, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "paths1200-build-4"
  },
  "bl-1150-landing.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1150-landing.js",
@@ -1051,32 +1062,56 @@
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-corners.js",
   "launched": "2026-12-24 09:04",
   "runId": "wf_0c7e07f3-cad",
-  "taskId": "wf0aft4r3",
-  "args": {},
-  "state": "live: round 3 build"
+  "taskId": "wzjrwi0bj",
+  "args": {
+   "resume": {
+    "corners1200-build-3": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its patches were cut at 20:04 that evening (cure.patch, cure-on-1150.patch, cure-on-ahead.patch) and LANDING.md was written at 20:15; readings/r3.log says which cells had been read. Check the patches rebuild your tree, keep every reading taken on them, take the cells still unread, and finish the record. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run); if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
+   }
+  },
+  "state": "live: corners1200-build-3, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "corners1200-build-3"
  },
  "bl-1150-landing-2.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1150-landing-2.js",
   "launched": "2026-12-24 13:16",
   "runId": "wf_d7a99f25-d1a",
-  "taskId": "w2njbmod3",
-  "args": {},
-  "state": "live: round 1 build"
+  "taskId": "wag9f10ij",
+  "args": {
+   "resume": {
+    "land1150b-build-1": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its work stands on disk: release/11.5.0 is clean at 09425567c (the Button contrast cure, the load rebind, and the version with its texts, on ef67abfac), and LANDING.md, SITES.md, tools/, readings/ and the site copies in trees/site are in this folder. Read them first, keep what holds on that head, and go on from the first thing not done. The sites' refs may have moved since 24 December: read them again by commit time. 11.4.0 and 11.4.1 are still not on npm. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run), and do not use tools/awake.sh to hold a run; if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
+   }
+  },
+  "state": "live: land1150b-build-1, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "land1150b-build-1"
  },
  "bl-1200-sheets.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-sheets.js",
   "launched": "2026-12-24 13:35",
   "runId": "wf_d0bf1146-f3a",
-  "taskId": "w7cmyk1po",
-  "args": {},
-  "state": "live: round 1 build"
+  "taskId": "wwoc9pql7",
+  "args": {
+   "resume": {
+    "sheets1200-build-1": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its partial work is in this folder (trees/, witness/, witness-overlay/, readings/): read it first, check it against your base at 09425567c or ef67abfac (record which it was cut from), keep what holds and go on. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run); if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
+   }
+  },
+  "state": "live: sheets1200-build-1, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "sheets1200-build-1"
  },
  "bl-1200-material.js": {
   "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/bl-1200-material.js",
   "launched": "2026-12-24 13:48",
   "runId": "wf_89b39f16-84a",
-  "taskId": "w31pvl6b8",
-  "args": {},
-  "state": "live: round 1 build"
+  "taskId": "wy9io7ywu",
+  "args": {
+   "resume": {
+    "material1200-build-1": "PICKUP (2026-12-28 22:55): an earlier attempt of this seat stopped on 2026-12-24 at 20:44 when its session ended, and the Mac has rebooted since, so every process, server and temporary file of that attempt is gone. Its partial work is in this folder: trees/t is its own git root with the base and a commit named z13, and readings/census-blur.tsv, readings/census-ink.tsv and witness/ hold its censuses and scripts. Read them first, keep what holds, and go on from the first thing not done. When you grep a site's repository, name the ref and the source folders and bound each run, since a whole-history or whole-tree grep of value.js held the machine that evening. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run); if the Mac sleeps through a timed cell, read that cell again and go on. 55 GB of disk is free."
+   }
+  },
+  "state": "live: material1200-build-1, resumed 2026-12-28 22:53",
+  "resumed": "2026-12-28 22:53",
+  "resumeNoteOn": "material1200-build-1"
  }
 }
