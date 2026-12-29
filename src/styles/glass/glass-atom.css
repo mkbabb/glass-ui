@@ -56,7 +56,7 @@
     /* Material changes cross-fade without creating a hover or press affordance. */
     .glass-atom {
         /* The quiet register's tint application reads the SHARED per-instance PLATE
-           recipe `--glass-fill-tinted` (tokens/glass.css) —
+           recipe `--glass-fill-tinted`, declared where it is read (below) —
            NOT a forked `color-mix` re-spell. The plate tints toward the per-instance
            DATA hue (`--glass-fill-tint` at `--glass-fill-strength`), so a semantic
            badge (`destructive`/`success`/`info`) reaches its hue — NOT a
@@ -80,6 +80,11 @@
        fill, UNDER content). The 0-alpha stop is warm `oklch(… / 0)`, never bare
        `transparent` (challenge #1 R4 / #2 R4 — the WebKit desaturation fix). */
     .glass-atom[data-surface="glass"] {
+        --glass-fill-tinted: color-mix(
+            in oklab,
+            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
+            oklch(0.9 0.05 75 / 0)
+        );
         background-image: linear-gradient(
             var(--glass-fill-tinted),
             var(--glass-fill-tinted)

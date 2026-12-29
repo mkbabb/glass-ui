@@ -2,7 +2,6 @@
 import { computed, onBeforeUnmount, onMounted, ref, type HTMLAttributes } from "vue";
 import { cn } from "../_shared/class-names";
 import type { SelectionValue } from "../_shared/selection";
-import { useBarShape } from "../_shared/shape/useBarShape";
 import { LineLabel } from "./lineLabel";
 import { useOptionalToggleGroupContext, type ToggleItemEntry } from "./context";
 
@@ -42,8 +41,6 @@ defineSlots<{
 const el = ref<HTMLElement | null>(null);
 const group = useOptionalToggleGroupContext();
 const shape = computed(() => group?.shape.value);
-/* A tile's corner is its form's, so nothing measures it. */
-const barShape = useBarShape(computed(() => (shape.value === "cell" ? null : el.value)));
 
 /* EITHER disables — never `??`. Vue casts an ABSENT Boolean prop to `false`, not to
  * `undefined`, so a nullish chain (`props.disabled ?? group.disabled.value`) short-
@@ -91,7 +88,7 @@ const isDisabled = computed(() => entry.disabled());
             )
         "
         :data-state="selected ? 'on' : 'off'"
-        :data-shape="shape === 'cell' ? 'cell' : barShape"
+        :data-shape="shape === 'cell' ? 'cell' : undefined"
         :disabled="isDisabled || undefined"
         :tabindex="group?.tabindex(entry) ?? 0"
         v-bind="group?.itemAttrs(props.value)"

@@ -13,14 +13,12 @@
         /* The resting ink lives here rather than in a utility class: a utility outranks
            this layer, and it kept a selected Chip's label in the muted ink on its band. */
         color: var(--muted-foreground);
-        background-image: linear-gradient(
-            var(--glass-fill-tinted),
-            var(--glass-fill-tinted)
-        );
         transition:
             background-color var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard),
             color var(--duration-fast) var(--ease-standard),
+            opacity var(--duration-control) var(--ease-standard),
+            scale var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
         /* Under reduced motion the fill, rim and ink fade on the control clock and the
            ring on its own (utilities/a11y-overrides.css). */
@@ -28,7 +26,38 @@
             background-color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
+            opacity var(--duration-control) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard);
+    }
+
+    /* A Chip nobody presses wears its tone as a tint over the plate. The mix is declared
+       here, on the Chip that reads it, so it takes this Chip's own tint and strength. A
+       Chip that is pressed shows its tone as the selected band instead (accent-tone.css),
+       and a tint over the band would lighten the ground under its words. */
+    .glass-chip:not([data-selectable], [data-action]) {
+        --glass-fill-tinted: color-mix(
+            in oklab,
+            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
+            oklch(0.9 0.05 75 / 0)
+        );
+        background-image: linear-gradient(
+            var(--glass-fill-tinted),
+            var(--glass-fill-tinted)
+        );
+    }
+
+    /* The leave a removable Chip plays before it says `remove`: a fade and a small shrink,
+       or the fade alone under reduced motion. */
+    .glass-chip[data-leaving] {
+        opacity: 0;
+        scale: 0.94;
+        pointer-events: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .glass-chip[data-leaving] {
+            scale: none;
+        }
     }
 
     .dark .glass-chip {
@@ -47,7 +76,7 @@
     /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
        selection, so a full-width Chip never runs wider than its box. The capsule draws
        no border, so the border colour here and in the contrast arm paints nothing. */
-    .glass-chip[data-mode="selectable"][data-state="on"] {
+    .glass-chip[data-selectable][data-state="on"] {
         --chip-flood-t: 1;
         background-color: var(--accent-band);
         border-color: var(--accent-edge);
@@ -59,7 +88,7 @@
        over the dark band it all but vanished. Solved against the dark card it still
        reads under the page's ink, since the flood lifts the band past the band the
        solve works from. */
-    .dark .glass-chip[data-mode="selectable"][data-state="on"] {
+    .dark .glass-chip[data-selectable][data-state="on"] {
         color: var(--foreground);
     }
 
@@ -73,7 +102,7 @@
        light. In light the wash is the band at 60 %. In dark it is a quarter of the
        band, so the page's ink reads 4.5:1 over the band of a light tone: at 60 % an
        untoned Chip's words read 3.8:1 and a pale green one's 3.1:1. */
-    .glass-chip[data-mode="selectable"]::after {
+    .glass-chip[data-selectable]::after {
         --_chip-flood: 60%;
         content: "";
         position: absolute;
@@ -95,19 +124,13 @@
         --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
     }
 
-    .dark .glass-chip[data-mode="selectable"]::after {
+    .dark .glass-chip[data-selectable]::after {
         --_chip-flood: 25%;
         inset: 0;
     }
 
     /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
-       `pill` keeps the pill rung, 16 px, round ends up to 32 px tall; `cell` reads the
-       card corner; `icon` is a square box on the control corner. */
-    .glass-chip--pill,
-    .glass-chip--pill.glass-capsule {
-        border-radius: var(--radius-pill);
-    }
-
+       `cell` reads the card corner; `icon` is a square box on the control corner. */
     .glass-chip--cell,
     .glass-chip--cell.glass-capsule {
         border-radius: var(--radius-card);
@@ -118,8 +141,10 @@
         border-radius: var(--radius-control);
     }
 
-    /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
-    .glass-chip--icon > svg:not([class*="size-"]) {
+    /* An icon Chip's glyph takes the glyph rung, as a Button's does. A Chip with a remove
+       button holds its glyph one box further in. */
+    .glass-chip--icon > svg:not([class*="size-"]),
+    .glass-chip--icon > .glass-chip__content > svg:not([class*="size-"]) {
         flex: none;
         inline-size: var(--ui-glyph);
         block-size: var(--ui-glyph);
@@ -129,7 +154,50 @@
         min-inline-size: 0;
     }
 
+    .glass-chip--icon > .glass-chip__content {
+        display: inline-flex;
+        align-items: center;
+    }
+
+    /* A Chip that is selected and removed holds two buttons. Its toggle is the label, and
+       takes the press anywhere on the Chip but the remove button. */
+    .glass-chip__toggle {
+        display: inline-flex;
+        flex-direction: inherit;
+        align-items: center;
+        justify-content: center;
+        gap: inherit;
+        margin: 0;
+        padding: 0;
+        border: 0;
+        background: none;
+        color: inherit;
+        font: inherit;
+        cursor: inherit;
+        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+    }
+
+    .glass-chip__toggle::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+    }
+
+    /* Its ring goes round the whole Chip. */
+    .glass-chip:has(> .glass-chip__toggle:focus-visible) {
+        outline: var(--focus-ring-width) solid var(--focus-ring-color);
+        outline-offset: var(--focus-ring-offset);
+    }
+
+    @media (forced-colors: active) {
+        .glass-chip:has(> .glass-chip__toggle:focus-visible) {
+            outline-color: Highlight;
+        }
+    }
+
     .glass-chip__remove {
+        position: relative;
         display: inline-grid;
         flex: none;
         place-items: center;
@@ -137,8 +205,8 @@
         block-size: 1.25rem;
         padding: 0;
         border: 0;
-        /* The remove button takes its Chip's corner, clamped by its own box: a disc on a
-           `pill` Chip, the control corner on a `rounded` one. */
+        /* The remove button takes its Chip's corner, clamped by its own box: a disc in a
+           Chip a site rounds to a stadium. */
         border-radius: inherit;
         color: currentColor;
         background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
@@ -147,6 +215,7 @@
 
     .glass-chip[data-disabled] {
         opacity: var(--opacity-disabled);
+        pointer-events: none;
     }
 
     @media (pointer: coarse) {
@@ -155,13 +224,15 @@
             min-block-size: var(--touch-target, 2.75rem);
         }
 
-        .glass-chip[data-mode="removable"] {
+        .glass-chip[data-removable] {
             min-block-size: var(--touch-target, 2.75rem);
         }
 
-        .glass-chip[data-mode="removable"]::after {
+        /* The room the remove button stands in, after the label. */
+        .glass-chip[data-removable]::before {
             content: "";
             flex: none;
+            order: 1;
             inline-size: var(--touch-target, 2.75rem);
         }
 
@@ -175,6 +246,17 @@
             background: transparent;
         }
 
+        /* A cell Chip is a column, so its remove button stands under the label. */
+        .glass-chip--cell[data-removable]::before {
+            content: none;
+        }
+
+        .glass-chip--cell > .glass-chip__remove {
+            position: relative;
+            inset: auto;
+            translate: none;
+        }
+
         .glass-chip__remove > span {
             display: inline-grid;
             inline-size: 1.25rem;
@@ -186,7 +268,7 @@
     }
 
     @media (prefers-contrast: more) {
-        .glass-chip[data-mode="selectable"][data-state="on"] {
+        .glass-chip[data-selectable][data-state="on"] {
             border-color: color-mix(
                 in srgb,
                 var(--foreground) 28%,

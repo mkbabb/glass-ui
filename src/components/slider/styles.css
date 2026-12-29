@@ -433,7 +433,7 @@
 /* THE KNOB. A range draws one at each end, and a single value draws one when its site
    sets `knob` (Slider.vue). It is a child of the thumb that takes no pointer, so a press
    on it is the thumb's and reka's grab box never changes. It paints the page's colour,
-   `--background`, over `--shadow-sm`: the fill is the accent, so the page's colour reads
+   `--background`, over `--glass-shadow-wash`: the fill is the accent, so the page's colour reads
    on it in both themes. A site recolours it with `--slider-thumb-bg`, as it recolours
    the fill with `--slider-range-bg`. */
 .slider-knob {
@@ -441,7 +441,7 @@
     inset: 0;
     border-radius: inherit;
     background: var(--slider-thumb-bg, var(--background));
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--glass-shadow-wash);
     pointer-events: none;
 }
 
@@ -572,7 +572,7 @@
 .glass-slider[data-variant="spectrum"][data-held] .slider-thumb {
     box-shadow:
         0 0 0 6px var(--surface-tint-15),
-        var(--shadow-sm);
+        var(--glass-shadow-wash);
 }
 
 /* ── The gradient-track colour slider (spectrum) ──
@@ -596,7 +596,7 @@
     background: transparent;
     --slider-thumb-edge: 2px;
     border: var(--slider-thumb-edge) solid var(--background);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--glass-shadow-wash);
 }
 
 /* Where the pointer hovers, as the fill's approach above: a tap would leave the ring. */
@@ -604,7 +604,7 @@
     .glass-slider[data-variant="spectrum"]:not([data-touch]):hover .slider-thumb {
         box-shadow:
             0 0 0 4px var(--surface-tint-8),
-            var(--shadow-sm);
+            var(--glass-shadow-wash);
     }
 }
 
@@ -612,7 +612,7 @@
 .glass-slider[data-variant="spectrum"] .slider-thumb:focus-visible {
     outline: var(--focus-ring-width) solid var(--focus-ring-color);
     outline-offset: 2px;
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--glass-shadow-wash);
 }
 
 .glass-slider[data-orientation="vertical"] {
@@ -976,7 +976,7 @@
     border-radius: var(--radius-mark);
     background: color-mix(in oklab, currentColor 6%, var(--card));
     color: var(--foreground);
-    box-shadow: var(--shadow-sm);
+    box-shadow: var(--glass-shadow-wash);
     font: 500 0.75rem / 1.5rem var(--font-sans, system-ui);
     font-variant-numeric: tabular-nums;
     text-align: center;

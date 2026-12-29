@@ -29,16 +29,16 @@ export function writeField(root: HTMLElement, field: WritableField, value: unkno
             return;
         }
         case "radius":
-            s.setProperty("--radius", `${value as number}px`);
+            s.setProperty("--radius-surface", `${value as number}px`);
             return;
         case "cartoonShadow":
             s.setProperty(
                 "--shadow-card-hover",
-                (value as boolean) ? "var(--shadow-cartoon-hover)" : "var(--shadow-md)",
+                (value as boolean) ? "var(--shadow-cartoon-hover)" : "var(--glass-shadow-quiet)",
             );
             s.setProperty(
                 "--shadow-card",
-                (value as boolean) ? "var(--shadow-cartoon)" : "var(--shadow-sm)",
+                (value as boolean) ? "var(--shadow-cartoon)" : "var(--glass-shadow-wash)",
             );
             return;
         case "glassLevel":

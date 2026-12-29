@@ -33,12 +33,11 @@ export const semanticTokens = {
     ],
     radius: [
         "--radius-mark", "--radius-control", "--radius-surface",
-        "--radius", "--radius-sm", "--radius-xl", "--radius-2xl",
-        "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-bar", "--radius-card", "--radius-media",
-        "--radius-button",
+        "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-card", "--radius-media",
     ],
     shadow: [
-        "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-xl",
+        "--glass-shadow-wash", "--glass-shadow-quiet", "--glass-shadow-resting",
+        "--glass-shadow-floating", "--glass-shadow-overlay",
         "--shadow-card", "--shadow-dock", "--shadow-modal",
     ],
     motion: [

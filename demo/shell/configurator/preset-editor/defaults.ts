@@ -80,7 +80,7 @@ export const FIELD_CSS_VARS = {
     hueShift: ["--hue-shift"],
     grain: ["--glass-grain-opacity"],
     density: ["--density-pad", "--density-gap"],
-    radius: ["--radius"],
+    radius: ["--radius-surface"],
     cartoonShadow: ["--shadow-card", "--shadow-card-hover"],
     // The demo surfaces the shipped library knobs. `scale`
     // writes the GLOBAL `--ui-scale` (the dock's `--dock-scale` derives from it),

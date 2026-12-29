@@ -330,7 +330,7 @@ function effectiveFont(slot: keyof FontSlots): string {
 
                         <ConfiguratorRow
                             label="Radius"
-                            name="--radius"
+                            name="--radius-surface"
                             :description="`${cfg.effective('radius')}px`"
                             can-reset
                             @reset="() => cfg.clearField('radius')"

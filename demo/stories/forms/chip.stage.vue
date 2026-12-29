@@ -19,7 +19,7 @@ const on = ref<Record<string, boolean>>({ Fourier: true, Legendre: true });
             v-for="f in FILTERS"
             :key="f.label"
             v-model="on[f.label]"
-            mode="selectable"
+            selectable
             size="lg"
             :tone="f.tone"
         >

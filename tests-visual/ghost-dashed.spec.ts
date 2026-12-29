@@ -14,8 +14,8 @@
 //   (b) THE RADIUS MATCH — the ghost-slot's resolved radius equals the live --radius-card
 //       (the single ghost radius is the semantic card radius, not an ad-hoc value).
 //   (c) THE ROUNDED WITNESSES — a mounted `.rounded-card` plate resolves a non-zero radius
-//       == --radius-card; a `.rounded-panel` plate resolves a non-zero radius ==
-//       --radius-panel (the configurator clip / the home tiles read a semantic radius,
+//       == --radius-card; a `.rounded-surface` plate resolves a non-zero radius ==
+//       --radius-surface (the configurator clip / the home tiles read a semantic radius,
 //       never a square corner).
 //
 // At ≥2 viewports. Fail-CLOSED: a solid/none border-style, a grey dashed (chroma 0), an
@@ -180,20 +180,20 @@ test.describe("ghost-dashed (π — the ONE dashed-ghost register + rounded-ever
                 await setDark(page, mode);
 
                 const radiusCard = await resolveRadiusToken(page, "--radius-card");
-                const radiusPanel = await resolveRadiusToken(page, "--radius-panel");
+                const radiusSurface = await resolveRadiusToken(page, "--radius-surface");
 
                 const cardR = await readClassRadius(page, "rounded-card");
-                const panelR = await readClassRadius(page, "rounded-panel");
+                const surfaceR = await readClassRadius(page, "rounded-surface");
 
                 expect(cardR, "rounded-card must resolve a non-zero radius").toBeGreaterThan(0);
-                expect(panelR, "rounded-panel must resolve a non-zero radius").toBeGreaterThan(0);
+                expect(surfaceR, "rounded-surface must resolve a non-zero radius").toBeGreaterThan(0);
                 expect(
                     Math.abs(cardR - radiusCard),
                     `rounded-card ${cardR}px must equal --radius-card ${radiusCard}px (the home tiles / SectionPreviewCard radius)`,
                 ).toBeLessThanOrEqual(1.5);
                 expect(
-                    Math.abs(panelR - radiusPanel),
-                    `rounded-panel ${panelR}px must equal --radius-panel ${radiusPanel}px (the configurator clip radius)`,
+                    Math.abs(surfaceR - radiusSurface),
+                    `rounded-surface ${surfaceR}px must equal --radius-surface ${radiusSurface}px (the configurator clip radius)`,
                 ).toBeLessThanOrEqual(1.5);
             });
         }

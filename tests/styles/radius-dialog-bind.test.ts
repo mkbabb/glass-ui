@@ -6,10 +6,8 @@ import { describe, expect, it } from "vitest";
 // follow each `var(--x)` chain to its terminal literal. The assertions read the alias
 // GRAPH, not a repainted pixel.
 //
-// SCOPE NOTE. The dialog and sheet plates read `--radius-surface` directly, the role the
-// card reads too (11.4.0), so the dialog's corner and the card's are one value. The
-// `--radius-dialog` alias still binds the card and governs its other readers (the
-// configurator relay, the demo preset knob, the radii story).
+// The dialog and sheet plates read `--radius-surface`, the role `--radius-card` reads too,
+// so the dialog's corner and the card's are one value with no name of the dialog's own.
 
 const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
 
@@ -37,7 +35,7 @@ const resolve = (map: Map<string, string>, token: string): string => {
 };
 
 const radius = declMap(read("src/styles/theme/radius.css"));
-// The demo neutral preset re-pins both corners; merge its overrides over the
+// The demo neutral preset re-pins the surface; merge its overrides over the
 // library primitives so the aliases resolve under the preset.
 const neutral = new Map(radius);
 for (const [k, v] of declMap(read("demo/shell/configurator/presets/neutral.css"))) {
@@ -57,24 +55,21 @@ const borderRadiusIn = (css: string, re: RegExp): string | undefined => {
     return decl ? decl[1].replace(/\s+/g, " ").trim() : undefined;
 };
 
-describe("dialog-corner harmony — the card bind", () => {
-    it("binds --radius-dialog directly onto --radius-card", () => {
-        expect(radius.get("--radius-dialog")).toBe("var(--radius-card)");
+describe("dialog-corner harmony: one surface role", () => {
+    it("declares no corner of the dialog's own", () => {
+        expect(radius.has("--radius-dialog")).toBe(false);
     });
 
-    it("resolves the dialog corner to the same terminal as the card (default)", () => {
-        expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
-        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
-    });
-
-    it("stays value-equal under the demo neutral preset (both --radius-xl)", () => {
-        expect(resolve(neutral, "--radius-dialog")).toBe(resolve(neutral, "--radius-card"));
-        expect(resolve(neutral, "--radius-dialog")).toBe("12px");
+    it("resolves the card to the surface role, under the default and the neutral preset", () => {
+        expect(resolve(radius, "--radius-card")).toBe(resolve(radius, "--radius-surface"));
+        expect(resolve(radius, "--radius-card")).toBe("0.625rem");
+        expect(resolve(neutral, "--radius-card")).toBe(resolve(neutral, "--radius-surface"));
+        expect(resolve(neutral, "--radius-card")).toBe("0.5rem");
     });
 
     it("routes the concentric relay through the card corner", () => {
         expect(radius.get("--radius-ctx")).toBe("var(--radius-card)");
-        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-dialog"));
+        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-surface"));
     });
 });
 

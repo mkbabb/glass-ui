@@ -50,13 +50,13 @@ inside a Dialog or a Sheet:
 ## The room's padding
 
 A Card that floats over the page, such as a tray at the screen's foot or a panel over a
-canvas, sets `corner="room"`. Its padding is then the room's, 20 px on a wide screen and
+canvas, sets `pad="room"`. Its padding is then the room's, 20 px on a wide screen and
 12 px on a narrow one (12 px and 8 px at `size="sm"`), where a Card's is 12 px and 8 px.
 Every Card, a room Card included, draws the surface corner, `--radius-surface` (10 px), as a
-Dialog and a Sheet do, and publishes its corner and padding like any Card. `corner` sets the
+Dialog and a Sheet do, and publishes its corner and padding like any Card. `pad` sets the
 padding only: the plate's material is still `tier`'s, so `tier="floating"` and
-`corner="room"` are two choices, and a Card may take either or both.
+`pad="room"` are two choices, and a Card may take either or both.
 
 ```vue
-<Card corner="room" tier="floating" size="sm">…</Card>
+<Card pad="room" tier="floating" size="sm">…</Card>
 ```

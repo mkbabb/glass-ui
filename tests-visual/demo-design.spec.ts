@@ -150,7 +150,7 @@ test.describe("BB.W-DEMO-DESIGN — the demo presentation designed to SOTA (π)"
 
             const pops = await page.evaluate(() => {
                 const chip = document.querySelector<HTMLElement>(
-                    'article .glass-chip[data-mode="static"][data-shape="icon"]',
+                    'article .glass-chip[data-shape="icon"]',
                 );
                 const refHead = Array.from(
                     document.querySelectorAll<HTMLElement>("article h2"),

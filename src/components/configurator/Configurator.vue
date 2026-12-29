@@ -217,8 +217,8 @@ const shellClass = computed(() =>
     cn(
         // glass-floating is the canonical "studio panel" tier; honors
         // prefers-reduced-transparency via the @media block in glass.css.
-        // Shape geometry is `rounded-panel` (--radius-panel, the surface role):
-        // a floating *panel* carries panel radius, matching every other
+        // Shape geometry is `rounded-surface` (--radius-surface): a floating
+        // *panel* carries the surface corner, matching every other
         // glass-floating surface in the library (HoverCardContent,
         // DropdownMenuContent, ComboboxList, ContextMenuContent, …). Surface
         // tier × shape geometry stay orthogonal (DESIGN.md §Orthogonal
@@ -233,7 +233,7 @@ const shellClass = computed(() =>
         // `detached` paints no shell plate: each region carries its own surface
         // (`regionSurface` below) and the page ground shows between them.
         !detached.value &&
-            "glass-floating rounded-panel border border-border/60 overflow-hidden",
+            "glass-floating rounded-surface border border-border/60 overflow-hidden",
         props.class,
     ),
 );
@@ -303,12 +303,11 @@ const resolvedGalleryPlacement = computed<ConfiguratorGalleryPlacement>(() =>
 // Inline custom props projected onto the SHELL (they inherit to the whole studio).
 //
 // The Configurator shell publishes its resolved panel corner
-// (`--radius-panel`, painted by `rounded-panel`)
-// the containerClass paints) as --radius-ctx + its section inset (--configurator-pad-inline)
+// (`--radius-surface`, painted by `rounded-surface`) as --radius-ctx + its section inset (--configurator-pad-inline)
 // as --radius-inset, so a nested `.configurator-layer` section DERIVES its own corner
 // concentric with the outer:
 //   border-radius: max(var(--radius-floor), calc(var(--radius-ctx) − var(--radius-inset)))
-// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-dialog/-inset).
+// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-surface/-inset).
 //
 // The `asideWidth` prop (when set) projects the aside band pair onto the SAME root; a single
 // length pins the band (min === max), a [min, max] pair sets each rail. When absent the band
@@ -316,7 +315,7 @@ const resolvedGalleryPlacement = computed<ConfiguratorGalleryPlacement>(() =>
 const containerStyle = computed(() => {
     const style: Record<string, string> = {
         // Detached, the nearest enclosing surface of a layer is the aside CARD.
-        "--radius-ctx": detached.value ? "var(--radius-card)" : "var(--radius-panel)",
+        "--radius-ctx": detached.value ? "var(--radius-card)" : "var(--radius-surface)",
         "--radius-inset": "var(--configurator-pad-inline)",
     };
     if (props.asideWidth != null) {

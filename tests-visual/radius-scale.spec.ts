@@ -109,18 +109,22 @@ for (const theme of ["light", "dark"]) {
     });
 }
 
-// U/B7 G1 (7) — past its rung a control is a bar. Button, ToggleGroupItem and
-// SegmentedTabs carry `data-shape="bar"` and take `--radius-bar` (12 px) when the label
-// wraps, the box is taller than its rung, or it is wider than 20rem; on the rung they
-// stay stadiums. On the v10.1.1 tag no control carries the attribute and every bar cell
-// below fails there.
+// A control whose label wraps, or that is wider than 20rem, reads the control corner like
+// any other: Button, ToggleGroupItem and SegmentedTabs carry no shape of their own, and a
+// strip's tab reads the same corner on a phone.
 async function shape(page: Page, sel: string) {
     return page.evaluate((sel) => {
         const el = document.querySelector<HTMLElement>(sel)!;
+        const probe = document.createElement("i");
+        probe.style.cssText = "position:absolute;border-radius:var(--radius-control)";
+        el.parentElement!.append(probe);
+        const control = getComputedStyle(probe).borderTopLeftRadius;
+        probe.remove();
         const r = el.getBoundingClientRect();
         return {
             shape: el.getAttribute("data-shape"),
             radius: getComputedStyle(el).borderTopLeftRadius,
+            control,
             h: r.height,
             w: r.width,
             rung: parseFloat(getComputedStyle(el).minBlockSize),
@@ -129,63 +133,29 @@ async function shape(page: Page, sel: string) {
 }
 
 for (const theme of ["light", "dark"]) {
-    test.describe(`${theme} bar`, () => {
+    test.describe(`${theme} wrapped`, () => {
         test.beforeEach(async ({ page }) => {
             await page.goto(`/tests-visual/b7-shape/harness.html?scene=bar&theme=${theme}`);
             await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
             await page.waitForTimeout(300);
         });
 
-        test("a single-line Button on its rung is a stadium", async ({ page }) => {
-            const c = await shape(page, '[data-witness="btn-line"]');
-            expect(c.shape).toBeNull();
-            expect(c.h).toBeCloseTo(c.rung, 0);
-            expect(parseFloat(c.radius)).toBeGreaterThanOrEqual(c.h / 2 - 0.5);
-        });
+        for (const name of ["btn-line", "btn-wrap", "btn-wide", "toggle-line", "toggle-wrap"]) {
+            test(`${name} reads the control corner`, async ({ page }) => {
+                const c = await shape(page, `[data-witness="${name}"]`);
+                if (name.endsWith("-wrap")) expect(c.h).toBeGreaterThan(c.rung + 1);
+                if (name.endsWith("-wide")) expect(c.w).toBeGreaterThan(320);
+                expect(c.shape).toBeNull();
+                expect(c.radius).toBe(c.control);
+            });
+        }
 
-        test("a Button whose label wraps is a bar", async ({ page }) => {
-            const c = await shape(page, '[data-witness="btn-wrap"]');
-            expect(c.h).toBeGreaterThan(c.rung + 1);
-            expect(c.shape).toBe("bar");
-            expect(c.radius).toBe("12px");
-        });
-
-        test("a Button wider than 20rem is a bar", async ({ page }) => {
-            const c = await shape(page, '[data-witness="btn-wide"]');
-            expect(c.w).toBeGreaterThan(320);
-            expect(c.shape).toBe("bar");
-            expect(c.radius).toBe("12px");
-        });
-
-        test("a ToggleGroupItem on its rung is a stadium, a wrapped one a bar", async ({ page }) => {
-            const line = await shape(page, '[data-witness="toggle-line"]');
-            expect(line.shape).toBeNull();
-            expect(parseFloat(line.radius)).toBeGreaterThanOrEqual(line.h / 2 - 0.5);
-            const wrap = await shape(page, '[data-witness="toggle-wrap"]');
-            expect(wrap.h).toBeGreaterThan(wrap.rung + 1);
-            expect(wrap.shape).toBe("bar");
-            expect(wrap.radius).toBe("12px");
-        });
-
-        test("a SegmentedTabs strip wider than 20rem is a bar; a short one a stadium", async ({ page }) => {
-            const coarse = test.info().project.name === "coarse-touch";
-            const wide = await shape(page, '[data-witness="strip-wide"]');
-            expect(wide.w).toBeGreaterThan(320);
-            expect(wide.shape).toBe("bar");
-            const wideTab = await shape(page, '[data-witness="strip-wide"] .segmented-tab');
-            // The bar's tab takes `--radius-bar` (12 px). Under a coarse pointer the bar
-            // keeps round ends: its corner is half the 44 px control floor, so the tab is
-            // a capsule.
-            expect(wideTab.radius).toBe(coarse ? "22px" : "12px");
-            if (coarse) expect(parseFloat(wideTab.radius)).toBeGreaterThanOrEqual(wideTab.h / 2 - 1);
-            const short = await shape(page, '[data-witness="strip-short"]');
-            expect(short.shape).toBeNull();
-            const shortTab = await shape(page, '[data-witness="strip-short"] .segmented-tab');
-            // The tab reads `--radius-tab` (1rem); a caption tab is about 33 px tall, so
-            // its corner sits within 1 px of a full stadium. Under a coarse pointer the tab
-            // grows to the 44 px control floor and its corner follows it, half of 44.
-            expect(shortTab.radius).toBe(coarse ? "22px" : "16px");
-            expect(parseFloat(shortTab.radius)).toBeGreaterThanOrEqual(shortTab.h / 2 - 1);
-        });
+        for (const name of ["strip-wide", "strip-short"]) {
+            test(`${name}'s tabs read the control corner`, async ({ page }) => {
+                expect((await shape(page, `[data-witness="${name}"]`)).shape).toBeNull();
+                const tab = await shape(page, `[data-witness="${name}"] .segmented-tab`);
+                expect(tab.radius).toBe(tab.control);
+            });
+        }
     });
 }

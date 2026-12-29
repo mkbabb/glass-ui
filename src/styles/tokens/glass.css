@@ -277,21 +277,6 @@
     --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
 }
 
-/* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
-   consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
-   each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
-   consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
-   `background-image` layer over the `.glass-capsule` warm-transmissive body —
-   painting OVER the translucent fill and UNDER content — so the capsule's warm floor
-   carries the idle warmth and this layer is the data-hue event alone.
-   THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
-   WebKit black-premultiply hole).
-   It is declared on each element that reads it as well as on `:root`: declared on
-   `:root` alone it resolved there, against the root's empty tint, and no static Chip's
-   own `--glass-fill-tint` reached its plate. A Chip a person can press is left out: its
-   tone shows as the selected band (chip/accent-tone.css), and a tint over the band
-   would lighten the ground under its words. In the components layer, as the dark
-   arm's per-element declaration is (tokens/dark-arm-glass.css). */
 @layer components.glass {
     /* A DARK SECTION IN A LIGHT PAGE (`.dark` below the root: a deck's dock over a dark
        slide), OR A DARK BOX IN A SHADOW ROOT, whose host always carries the light arm. It
@@ -319,16 +304,6 @@
         --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
         --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
         --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
-    }
-
-    :root,
-    .glass-chip:not(.glass-chip--interactive),
-    .glass-atom {
-        --glass-fill-tinted: color-mix(
-            in oklab,
-            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
-            oklch(0.9 0.05 75 / 0)
-        );
     }
 }
 

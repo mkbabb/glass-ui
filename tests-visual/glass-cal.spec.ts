@@ -164,7 +164,7 @@ test.describe("BA.W-GLASS-CAL — the blur dial-back + the disco retirement (π)
         // Find a selectable Chip in the studio configurator; if present, hover it and
         // read the transition + the on-hover scale (the §6 lift). The chip base now
         // composes a `scale`/`--spring-smooth` transition leg + a hover scale.
-        const chip = page.locator('.glass-chip[data-mode="selectable"]').filter({ hasText: /.+/ }).first();
+        const chip = page.locator('.glass-chip[data-selectable]').filter({ hasText: /.+/ }).first();
         const present = await chip.count();
         if (present > 0) {
             const transition = await chip.first().evaluate((el) => getComputedStyle(el).transition);

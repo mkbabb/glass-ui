@@ -51,9 +51,8 @@
         color: var(--card-foreground);
     }
 
-    /* The room keeps its pad and draws the card's corner, the surface role that
-       Dialog and Sheet read too. */
-    .card[data-corner="room"] {
+    /* The room's pad, a Dialog's and a Sheet's. The corner stays the card's. */
+    .card[data-pad="room"] {
         --card-pad: var(--pad-room); /* 20 */
     }
 
@@ -64,7 +63,7 @@
     }
 
     /* A small room card is one rung down, as a small card is. */
-    .card[data-corner="room"][data-size="sm"] {
+    .card[data-pad="room"][data-size="sm"] {
         --card-pad: var(--pad-plate); /* 12 */
     }
 

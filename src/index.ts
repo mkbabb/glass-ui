@@ -121,7 +121,7 @@ export {
     CardFooter,
     CardHeader,
     CardTitle,
-    type CardCorner,
+    type CardPad,
     type CardProps,
     type CardSize,
 } from "./components/card";

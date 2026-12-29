@@ -87,7 +87,7 @@ const scenes: Record<string, () => Promise<Component>> = {
         });
     },
 
-    // G1-7: past its rung a control is a bar; on its rung it stays a stadium.
+    // A wrapped or a wide control beside one on a single line.
     bar: async () => {
         const { Button } = await import("../../src/components/button");
         const { default: ToggleGroup } = await import("../../src/components/toggle-group/ToggleGroup.vue");
@@ -152,7 +152,7 @@ const scenes: Record<string, () => Promise<Component>> = {
                             h(ToggleGroupItem, { value: "b", "data-witness": "toggle-b" }, () => "ECF"),
                         ],
                     ),
-                    h(Chip, { mode: "action", "data-witness": "chip" }, () => "Download"),
+                    h(Chip, { action: true, "data-witness": "chip" }, () => "Download"),
                 ]);
         });
     },

@@ -49,21 +49,18 @@ const DEAD_NAMES = ["--radius-input", "--corner-k-soft", "--corner-k-sharp"] as 
 // permits). Every live radius/corner rung, classified. A bijection with radius.css. ──
 type RadiusClass =
     | "primitive"
+    | "tailwind"
     | "semantic-role"
     | "context-relay"
-    | "shape-axis"
-    | "public-override";
+    | "shape-axis";
 
 const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.freeze({
-    // primitive — the numeric ladder
-    "--radius": "primitive",
-    "--radius-xs": "primitive",
-    "--radius-sm": "primitive",
-    "--radius-md": "primitive",
-    "--radius-lg": "primitive",
-    "--radius-xl": "primitive",
-    "--radius-2xl": "primitive",
-    "--radius-3xl": "primitive",
+    // tailwind — the four sizes the dock's sheets read, at Tailwind's own values
+    "--radius-xs": "tailwind",
+    "--radius-sm": "tailwind",
+    "--radius-lg": "tailwind",
+    "--radius-3xl": "tailwind",
+    // primitive — the round values
     "--radius-pill": "primitive",
     "--radius-circle": "primitive",
     "--radius-stadium": "primitive",
@@ -74,12 +71,6 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
     "--radius-control": "semantic-role",
     "--radius-field": "semantic-role",
     "--radius-card": "semantic-role",
-    "--radius-dialog": "semantic-role",
-    "--radius-panel": "semantic-role",
-    "--radius-bar": "semantic-role",
-    "--radius-strip": "semantic-role",
-    "--radius-tab": "semantic-role",
-    "--radius-badge": "semantic-role",
     "--radius-dock": "semantic-role",
     "--radius-dock-card": "semantic-role",
     // context-relay — the concentric-nesting channel (law 1)
@@ -92,8 +83,6 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
     "--corner-shape-sheet": "shape-axis",
     "--corner-shape-panel": "shape-axis",
     "--corner-shape-thumb": "shape-axis",
-    // public-override — the explicit consumer override seam (Atlas)
-    "--radius-button": "public-override",
 });
 
 /** Every `--radius-*` / `--corner-*` DECLARATION (LHS) in radius.css. */
@@ -126,10 +115,6 @@ describe("G-RADIUS-ROLE 1. vocabulary — every rung is classified (executable i
             .map(([t]) => t);
         expect(shape).toContain("--corner-k-squircle");
         expect(decl(radius, "--corner-k-squircle")).toBe("2");
-    });
-
-    it("keeps --radius-button classified as the explicit public override seam", () => {
-        expect(RADIUS_ROLE_INVENTORY["--radius-button"]).toBe("public-override");
     });
 });
 
@@ -235,10 +220,10 @@ describe("3. exact W1 bindings", () => {
         // the seam resolves orientation-aware: horizontal → the tab corner (the control
         // role, the same at every pointer), vertical → strip
         expect(rule(seg, "\\.segmented-tabs")).toContain(
-            "--bouncy-slider-radius: var(--radius-tab)",
+            "--bouncy-slider-radius: var(--radius-control)",
         );
         expect(seg).toMatch(
-            /\.segmented-tabs--vertical\s*\{[^}]*--bouncy-slider-radius:\s*var\(--radius-strip\)/,
+            /\.segmented-tabs--vertical\s*\{[^}]*--bouncy-slider-radius:\s*min\(var\(--radius-control\), var\(--radius-pill\)\)/,
         );
     });
 
@@ -286,14 +271,10 @@ describe("3. exact W1 bindings", () => {
         expect(RADIUS_DECLS.get("--radius-field")).toBe(B);
     });
 
-    it("bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there", () => {
-        const B = "min(var(--radius-control), var(--radius-xl))";
-        expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
-        expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
+    it("rounds a control to the stadium line and keeps a field at the pill", () => {
         // Under `--radius-control: var(--radius-stadium)` (a radius past any half-height).
         const stadium = new Map(RADIUS_DECLS).set("--radius-control", "100000px");
-        for (const t of ["--radius-bar", "--radius-strip"]) expect(px(resolveAlias(stadium, t)), t).toBe(12);
-        for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
+        expect(px(resolveAlias(stadium, "--radius-control"))).toBe(100000);
         expect(px(resolveAlias(stadium, "--radius-field"))).toBe(16);
     });
 
@@ -316,15 +297,8 @@ describe("4. canon truth — the executable inventory and the DESIGN.md human ta
         expect(missing).toEqual([]);
     });
 
-    it("explicitly carries the seven rungs the C2 ruling names", () => {
-        for (const t of [
-            "--radius-button",
-            "--radius-strip",
-            "--radius-badge",
-            "--radius-dock",
-            "--radius-tab",
-            "--radius-dock-card",
-        ]) {
+    it("explicitly carries the dock's two rungs", () => {
+        for (const t of ["--radius-dock", "--radius-dock-card"]) {
             expect(hasToken(live, t)).toBe(true);
         }
     });
@@ -342,8 +316,7 @@ describe("5. residue flip — the two segmented raw radii are gone", () => {
 // THE ROLE SPINE (11.4.0) — three roles a theme sets, and the round values.
 //
 // Every corner reads one of three roles: mark 4 · control 6 · surface 10. The round
-// values stay apart (the pill rung 16, the circle, the stadium), and the ladder keeps
-// three rungs no role reads (12, 16, 24) for a site's own use and the big dock's card.
+// values stay apart (the pill rung 16, the circle, the stadium), and Tailwind keeps its scale.
 // This suite enforces the invariant: every live rung belongs to exactly one role, a
 // ladder seat or a round value, and every member of a role resolves to that role's ONE
 // value. A rung that drifts off its role's value fails; a new rung with no seat fails.
@@ -394,24 +367,12 @@ type RadiusRole = "mark" | "control" | "surface" | "pill" | "relay";
 /** The role spine, keyed to the names that carry each role ON DISK. `cell` (0) has no
  *  token by construction — it is the absence of a silhouette. */
 const ROLE_OF: Readonly<Record<string, RadiusRole>> = Object.freeze({
-    "--radius-xs": "mark",
-    "--radius-sm": "mark",
     "--radius-mark": "mark",
-    "--radius-badge": "mark",
     "--radius-floor": "mark",
-    "--radius-md": "control",
     "--radius-control": "control",
-    "--radius-button": "control",
     "--radius-field": "control",
-    "--radius-tab": "control",
-    "--radius-bar": "control",
-    "--radius-strip": "control",
-    "--radius": "surface",
-    "--radius-lg": "surface",
     "--radius-surface": "surface",
     "--radius-card": "surface",
-    "--radius-dialog": "surface",
-    "--radius-panel": "surface",
     "--radius-media": "surface",
     "--radius-pill": "pill",
     "--radius-ctx": "relay",
@@ -438,9 +399,10 @@ const ROLE_PX: Readonly<Record<Exclude<RadiusRole, "relay">, number>> = Object.f
     pill: 16,
 });
 
-/** The ladder rungs no role reads (12, 16, 24), kept for a site's own use, and the big
- *  dock's card shell, which reads the 24 rung until the dock redesign. Named, not hidden. */
-const LADDER_ONLY = ["--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-dock-card"] as const;
+/** Tailwind's sizes the dock's sheets read, at Tailwind's own values, and the big dock's
+ *  card shell, which reads the 24 rung until the dock redesign. Named, not hidden. */
+const TAILWIND = { "--radius-xs": 2, "--radius-sm": 4, "--radius-lg": 8, "--radius-3xl": 24 } as const;
+const LADDER_ONLY = [...Object.keys(TAILWIND), "--radius-dock-card"] as readonly string[];
 
 /** Every paintable source file under `src/`, repo-relative. A census, not a list —
  *  a fourth squircle fork added anywhere is found without editing this suite. */
@@ -515,18 +477,39 @@ describe("6. the role spine — 3 roles, and every member of a role is ONE value
         });
     }
 
+    it("gives no Tailwind size a value of its own, a radius or a shadow", () => {
+        for (const [t, v] of Object.entries(TAILWIND)) expect(px(RADIUS_DECLS.get(t)!), t).toBe(v);
+        const sized = /(?:^|[{;\s])(--radius|--(?:radius|shadow)-(?:2xs|xs|sm|md|lg|xl|[234]xl))\s*:/g;
+        const declared = srcFiles().flatMap((f) => [...strip(read(f)).matchAll(sized)].map((m) => m[1]!));
+        expect([...new Set(declared)].sort()).toEqual(Object.keys(TAILWIND).sort());
+    });
+
+    it("reads no Tailwind size outside the dock", () => {
+        const sized = /var\(\s*--(?:radius|(?:radius|shadow)-(?:2xs|xs|sm|md|lg|xl|[234]xl))\s*[,)]/;
+        const readers = srcFiles().filter((f) => !f.startsWith("src/components/dock/") && sized.test(strip(read(f))));
+        // `--radius-dock-card`, the dock's own token, is declared with the others.
+        expect(readers).toEqual(["src/styles/theme/radius.css"]);
+    });
+
+    // The 12 px rung sat between the control and the surface. Nothing declares it and no
+    // rule under `src/` reads a name that drew it.
+    it("has no 12 px rung, and nothing reads the names that drew one", () => {
+        const twelve = radiusRungs.filter((t) => px(resolveAlias(RADIUS_DECLS, t)) === 12);
+        expect(twelve).toEqual([]);
+        const gone = /--radius-(?:xl|panel|strip)(?![\w-])|\brounded-(?:[trblse]{1,2}-)?(?:xl|panel|strip)(?![\w-])/;
+        expect(srcFiles().filter((f) => gone.test(strip(read(f))))).toEqual([]);
+    });
+
+    // A part names its role. No name stands for one part's corner, so a theme that sets the
+    // three roles reaches them all.
+    it("declares and reads no corner named for a part", () => {
+        const gone = /--radius-(?:badge|tab|button|dialog)(?![\w-])|\brounded-(?:[trblse]{1,2}-)?(?:badge|tab|button|dialog)(?![\w-])/;
+        expect(srcFiles().filter((f) => gone.test(strip(read(f))))).toEqual([]);
+    });
+
     it("keeps the relay channels at their identity defaults (ctx = card, inset = 0)", () => {
         expect(px(resolveAlias(RADIUS_DECLS, "--radius-ctx"))).toBe(ROLE_PX.surface);
         expect(px(resolveAlias(RADIUS_DECLS, "--radius-inset"))).toBe(0);
-    });
-
-    it("seats no role on a ladder-only rung", () => {
-        const ladder = new Set(LADDER_ONLY.map((t) => px(resolveAlias(RADIUS_DECLS, t))));
-        const onLadder = Object.entries(ROLE_OF)
-            .filter(([, r]) => r !== "relay" && r !== "pill")
-            .filter(([t]) => ladder.has(px(resolveAlias(RADIUS_DECLS, t))))
-            .map(([t]) => t);
-        expect(onLadder).toEqual([]);
     });
 });
 
@@ -547,7 +530,7 @@ describe("7. this wave's role bindings", () => {
         // masquerade as a radius regression.
         const toast = read("src/components/toast/Toast.vue");
         expect(toast).toMatch(/[\s'"]rounded-card[\s'"]/);
-        expect(toast).not.toMatch(/[\s'"]rounded-panel[\s'"]/);
+        expect(toast).not.toMatch(/[\s'"]rounded-control[\s'"]/);
     });
 
     it("Dialog close ✕ reads the control role, like every icon button", () => {
@@ -626,13 +609,14 @@ describe("7. this wave's role bindings", () => {
         // …and the sentinel-producing calc goes with it, in EITHER spelling: the
         // literal D-5 recorded and the relay #23 re-expressed it as.
         expect(strippedSheet).not.toMatch(/var\(--radius-pill\)\s*\+/);
-        // One corner, one spelling: the control role, the Button's. Past the rung the
-        // item is a bar.
+        // One corner, one spelling: the control role, the Button's.
         const item = rule(sheet, "\\.toggle-group__item");
         expect(item).toContain("border-radius: var(--radius-control)");
-        expect(strippedSheet).toMatch(
-            /\.toggle-group__item\[data-shape="bar"\]\s*\{\s*border-radius:\s*var\(--radius-bar\);/,
-        );
+    });
+
+    it("draws a wrapped control at the control role, with no shape of its own", () => {
+        const named = srcFiles().filter((f) => /data-shape=\\?"bar|--radius-bar\b|useBarShape/.test(strip(read(f))));
+        expect(named).toEqual([]);
     });
 
     it("mints no radius token to do any of it", () => {
@@ -650,12 +634,12 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
     it("dedupes ROLE radius utilities, not just the shadcn size ladder", () => {
         // Before the bucket widening these BOTH survived and stylesheet order —
         // not call order — decided the corner. That is the O-7 defect.
-        expect(cn("rounded-panel", "rounded-card")).toBe("rounded-card");
+        expect(cn("rounded-surface", "rounded-card")).toBe("rounded-card");
         expect(cn("rounded-card", "rounded-pill")).toBe("rounded-pill");
         expect(cn("rounded-dock-card", "rounded-none")).toBe("rounded-none");
         expect(cn("rounded-card", "rounded-[6px]")).toBe("rounded-[6px]");
-        expect(cn("rounded-card", "rounded-(--radius-panel)")).toBe(
-            "rounded-(--radius-panel)",
+        expect(cn("rounded-card", "rounded-(--radius-surface)")).toBe(
+            "rounded-(--radius-surface)",
         );
     });
 
@@ -675,13 +659,13 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", () 
     });
 
     it("does not mistake a role name for a side (tab/tooltip/badge/lg/sm)", () => {
-        // `rounded-t` must not swallow `rounded-tab`; if it did, a tab radius and a
+        // `rounded-t` must not swallow a site's own `rounded-tile`; if it did, that and a
         // top-corner radius would fight and one would vanish.
-        expect(cn("rounded-tab", "rounded-t-none")).toBe("rounded-tab rounded-t-none");
+        expect(cn("rounded-tile", "rounded-t-none")).toBe("rounded-tile rounded-t-none");
         expect(cn("rounded-tooltip", "rounded-t-none")).toBe(
             "rounded-tooltip rounded-t-none",
         );
-        expect(cn("rounded-badge", "rounded-b-none")).toBe("rounded-badge rounded-b-none");
+        expect(cn("rounded-box", "rounded-b-none")).toBe("rounded-box rounded-b-none");
         expect(cn("rounded-lg", "rounded-l-none")).toBe("rounded-lg rounded-l-none");
         expect(cn("rounded-sm", "rounded-s-none")).toBe("rounded-sm rounded-s-none");
     });

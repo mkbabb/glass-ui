@@ -1,4 +1,4 @@
-// `corner="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
+// `pad="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
 import { mount } from "@vue/test-utils";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -16,14 +16,14 @@ const decls = (selector: string): Record<string, string> => {
     return out;
 };
 
-describe("Card corner", () => {
-    it("stamps data-corner only for the room, and keeps its tier", () => {
-        expect(mount(Card).attributes("data-corner")).toBeUndefined();
-        expect(mount(Card, { props: { corner: "card" } }).attributes("data-corner")).toBeUndefined();
-        const room = mount(Card, { props: { corner: "room", tier: "floating" } });
-        expect(room.attributes("data-corner")).toBe("room");
+describe("Card pad", () => {
+    it("stamps data-pad only for the room, and keeps its tier", () => {
+        expect(mount(Card).attributes("data-pad")).toBeUndefined();
+        expect(mount(Card, { props: { pad: "card" } }).attributes("data-pad")).toBeUndefined();
+        const room = mount(Card, { props: { pad: "room", tier: "floating" } });
+        expect(room.attributes("data-pad")).toBe("room");
         expect(room.classes()).toEqual(expect.arrayContaining(["card", "glass-floating"]));
-        expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
+        expect(mount(Card, { props: { pad: "room" } }).classes()).toContain("glass-resting");
     });
 
     it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
@@ -32,11 +32,11 @@ describe("Card corner", () => {
         expect(card["--radius-inset"]).toBe("var(--card-pad)");
         expect(card["border-radius"]).toBe("var(--radius-ctx)");
         // The room draws the card's corner and keeps only its pad.
-        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
+        expect(decls('.card[data-pad="room"]')["--radius-ctx"]).toBeUndefined();
     });
 
     it("pads the room with the room pad, and a small room with the card", () => {
-        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--pad-room)");
-        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
+        expect(decls('.card[data-pad="room"]')["--card-pad"]).toBe("var(--pad-room)");
+        expect(decls('.card[data-pad="room"][data-size="sm"]')["--card-pad"]).toBe("var(--pad-plate)");
     });
 });

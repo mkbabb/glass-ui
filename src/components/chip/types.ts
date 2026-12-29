@@ -2,8 +2,6 @@ import type { HTMLAttributes } from "vue";
 import type { Surface } from "../_shared/axes";
 import type { ChipVariants } from "./chipVariants";
 
-export type ChipMode = "static" | "selectable" | "action" | "removable";
-
 interface ChipVisualProps {
     /** Geometry only; never changes semantics. */
     shape?: ChipVariants["shape"];
@@ -11,53 +9,71 @@ interface ChipVisualProps {
     tone?: string;
     surface?: Surface;
     class?: HTMLAttributes["class"];
+    name?: never;
+    required?: never;
 }
 
+/** Noninteractive content, the default. */
 export interface StaticChipProps extends ChipVisualProps {
-    /** Noninteractive content is the default. */
-    mode?: "static";
+    selectable?: false;
+    removable?: false;
+    action?: false;
     modelValue?: never;
     defaultValue?: never;
     disabled?: never;
-    name?: never;
-    required?: never;
     removeLabel?: never;
 }
 
+/** A chip that is pressed on and off. */
 export interface SelectableChipProps extends ChipVisualProps {
-    mode: "selectable";
+    selectable: true;
+    removable?: false;
+    action?: false;
     modelValue?: boolean | null;
     defaultValue?: boolean;
     disabled?: boolean;
-    name?: never;
-    required?: never;
     removeLabel?: never;
 }
 
+/** A chip that is pressed on and off, with a remove button beside its label. */
+export interface SelectableRemovableChipProps extends ChipVisualProps {
+    selectable: true;
+    removable: true;
+    action?: false;
+    modelValue?: boolean | null;
+    defaultValue?: boolean;
+    disabled?: boolean;
+    /** Accessible name for the remove button. */
+    removeLabel: string;
+}
+
+/** A chip that runs something: a button. */
 export interface ActionChipProps extends ChipVisualProps {
-    mode: "action";
+    action: true;
+    selectable?: false;
+    removable?: false;
     disabled?: boolean;
     modelValue?: never;
     defaultValue?: never;
-    name?: never;
-    required?: never;
     removeLabel?: never;
 }
 
+/** Static content with a remove button. */
 export interface RemovableChipProps extends ChipVisualProps {
-    mode: "removable";
+    removable: true;
+    selectable?: false;
+    action?: false;
     disabled?: boolean;
-    /** Accessible name for the sole remove button in removable mode. */
+    /** Accessible name for the remove button. */
     removeLabel: string;
     modelValue?: never;
     defaultValue?: never;
-    name?: never;
-    required?: never;
 }
 
-/** Mode-discriminated semantics; visual axes are shared, behavior is not. */
+/** What a chip does, as booleans. `selectable` and `removable` go together; `action` stands alone. */
 export type ChipProps =
     | StaticChipProps
     | SelectableChipProps
+    | SelectableRemovableChipProps
     | ActionChipProps
     | RemovableChipProps;

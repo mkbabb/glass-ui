@@ -72,7 +72,7 @@
         justify-content: center;
         gap: 0.5rem;
         padding-inline: 0.75rem;
-        /* The control role at every size; past the rung the item is a bar (below). */
+        /* The control role, at every size, on one line or several. */
         border-radius: var(--radius-control);
         color: var(--muted-foreground-strong);
         font: inherit;
@@ -83,11 +83,6 @@
         appearance: none;
         touch-action: manipulation;
         user-select: none;
-    }
-
-    /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
-    .toggle-group__item[data-shape="bar"] {
-        border-radius: var(--radius-bar);
     }
 
     .toggle-group[data-size="sm"] .toggle-group__item {
@@ -142,7 +137,7 @@
        selected label widened a word-sized item and pushed its neighbours, so the
        weight no longer changes with the state. It used to be a
        four-carrier slab: an opaque `--accent` fill, a 28%-α `--primary` border, a
-       `--shadow-sm`, and the ink. The shadow was the real defect — it tied the focus
+       `--glass-shadow-wash`, and the ink. The shadow was the real defect — it tied the focus
        ring at (0,2,0) against (0,2,0), so which one a focused-and-selected pill
        showed was decided by bundle order. `box-shadow` is the ring's property here,
        and the resting rim's; a selected state does not get to spend it.

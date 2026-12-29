@@ -270,7 +270,7 @@ test.describe("BC.W-PAGE-CHASSIS — the ONE standardized page idiom (π)", () =
             const readback = await page.evaluate(() => {
                 const cards = [...document.querySelectorAll(".section-preview-card")];
                 const withIcon = cards.filter((c) =>
-                    c.querySelector('.glass-chip[data-mode="static"][data-shape="icon"] svg'),
+                    c.querySelector('.glass-chip[data-shape="icon"] svg'),
                 ).length;
                 const withChip = cards.filter((c) =>
                     c.querySelector(".fira-code, .section-preview-card-subpath"),

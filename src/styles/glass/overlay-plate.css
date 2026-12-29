@@ -141,7 +141,7 @@
        `[--overlay-pad-inline:…]` mints and every √φ block multiplier that rode
        them are gone (block = inline per role — the ~20px popover pad and the ~5px
        hint pad they produced were sub-pixel theatre). The corner is
-       `--radius-panel`, the surface role, so the overlay family has one corner. The
+       `--radius-surface`, so the overlay family has one corner. The
        type is the caption rung, size and leading: `--tooltip-text` with
        `--type-leading-caption`, the pairing `@utility text-caption` applies; the size
        alone let the chip ride body's 1.5.
@@ -158,7 +158,7 @@
        clamped too. Capping without the scroller would clip the tail silently, which is
        the masking fallback house law bars. */
     .glass-overlay-plate[data-reveal="tooltip"] {
-        --radius-ctx: var(--radius-panel);
+        --radius-ctx: var(--radius-surface);
         --radius-inset: var(--overlay-pad-hint);
         padding: var(--overlay-pad-hint);
         font-size: var(--tooltip-text);

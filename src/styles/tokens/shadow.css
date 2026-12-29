@@ -18,14 +18,10 @@
         -4px 4px 0px 0px var(--cartoon-ink-lead),
         0 24px 64px color-mix(in srgb, var(--foreground) 12%, transparent);
 
-    /* Elevation scale */
-    --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
-    --shadow-md: 0 4px 16px color-mix(in srgb, var(--shadow-color) 8%, transparent);
-    --shadow-lg: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);
-    --shadow-xl: 0 8px 24px color-mix(in srgb, var(--shadow-color) 14%, transparent);
-    --shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+    /* Tailwind's `--shadow-*` sizes are Tailwind's: glass's own elevations are the tier
+       shadows, `--glass-shadow-wash` to `--glass-shadow-overlay` (glass-fx.css). */
 
-    /* Cards use the soft elevation scale; cartoon surfaces opt into the
+    /* Cards take the resting tier's shadow; cartoon surfaces opt into the
        separate offset-stamp token. */
     --shadow-card: var(--glass-shadow-resting);
 

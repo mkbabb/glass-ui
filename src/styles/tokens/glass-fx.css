@@ -181,11 +181,11 @@
        outer shadow at most. The plate's edge is the rim's job (inset legs) and is
        declared once. A site flattens a tier by setting its token to a clear zero layer
        (`0 0 #0000`). */
-    --glass-shadow-wash:     var(--shadow-sm);
-    --glass-shadow-quiet:    var(--shadow-md);
-    --glass-shadow-resting:  var(--shadow-lg);
-    --glass-shadow-floating: var(--shadow-xl);
-    --glass-shadow-overlay:  var(--shadow-2xl);
+    --glass-shadow-wash:     0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+    --glass-shadow-quiet:    0 4px 16px color-mix(in srgb, var(--shadow-color) 8%, transparent);
+    --glass-shadow-resting:  0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+    --glass-shadow-floating: 0 8px 24px color-mix(in srgb, var(--shadow-color) 14%, transparent);
+    --glass-shadow-overlay:  0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
     /* The CAPSULE indirection. Chrome carrying a capsule footprint (dock controls, a
        segmented pill) reads THIS name, defaulting to the floating rung — so a chrome
        consumer never resolves a variant, and re-pointing the whole chrome band is one

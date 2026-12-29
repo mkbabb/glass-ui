@@ -6,8 +6,8 @@ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
 defineOptions({ inheritAttrs: false });
 
 export type CardSize = "sm" | "md";
-/** A Card's room: the page card's padding, or the room's wider padding that a Dialog and a Sheet have. Both draw the surface corner. */
-export type CardCorner = "card" | "room";
+/** A Card's padding: the page card's, or the room's wider one that a Dialog and a Sheet have. */
+export type CardPad = "card" | "room";
 
 /**
  * A semantic content group. Material concerns are forwarded to Surface; the card
@@ -40,10 +40,10 @@ export interface CardProps extends SurfaceProps {
     /**
      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
      * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
-     * `"card"`, 12 px (8 px). Both draw the surface corner, `--radius-surface`. The padding
-     * only: the material stays `tier`'s.
+     * `"card"`, 12 px (8 px). The padding only: the corner is the surface's for both, and the
+     * material stays `tier`'s.
      */
-    corner?: CardCorner;
+    pad?: CardPad;
 }
 
 const props = withDefaults(defineProps<CardProps>(), {
@@ -73,7 +73,7 @@ const selectable = computed(() => props.selected !== undefined);
         :as="as"
         :data-shadow="shadow || undefined"
         :data-size="size"
-        :data-corner="corner === 'room' ? 'room' : undefined"
+        :data-pad="pad === 'room' ? 'room' : undefined"
         :data-selected="selected ? 'true' : undefined"
         :role="selectable ? 'option' : undefined"
         :tabindex="selectable ? 0 : undefined"

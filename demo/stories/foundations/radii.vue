@@ -5,7 +5,7 @@ import StoryCode from "../../chassis/code/StoryCode.vue";
 import RadiiStage from "./radii.stage.vue";
 
 const snippet = `<template>
-    <Surface class="rounded-3xl">
+    <Surface class="rounded-surface">
         <slot />
     </Surface>
 </template>`;

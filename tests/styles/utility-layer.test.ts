@@ -170,9 +170,9 @@ describe("the classes a string names", () => {
 
 describe("a site's theme values", () => {
     it("are named where the site's Tailwind reads, and a bridge to a token is not", () => {
-        const css = utilitySheet(utilities, words("font-medium px-4 [&_p]:leading-relaxed")) + ".x{border-radius:var(--radius-button);font-family:var(--font-text, serif);color:var(--color-primary, red);transition-duration:var(--default-transition-duration, 1s)}";
+        const css = utilitySheet(utilities, words("font-medium px-4 [&_p]:leading-relaxed")) + ".x{border-radius:var(--radius-media);font-family:var(--font-text, serif);color:var(--color-primary, red);transition-duration:var(--default-transition-duration, 1s)}";
         const names = theme.names(css);
-        expect(names).toEqual(expect.arrayContaining(["--font-weight-medium", "--leading-relaxed", "--radius-button", "--spacing"]));
+        expect(names).toEqual(expect.arrayContaining(["--font-weight-medium", "--leading-relaxed", "--radius-media", "--spacing"]));
         expect(names).toContain("--font-text");
         expect(names).not.toContain("--color-primary");
         expect(names).not.toContain("--default-transition-duration");
@@ -189,12 +189,12 @@ describe("a site's theme values", () => {
         const { default: tailwindcss } = await import("@tailwindcss/postcss");
         const site = async (reads: string): Promise<string> =>
             (await postcss([tailwindcss({ optimize: false })]).process(
-                `@import "tailwindcss" source(none);\n@import "${join(ROOT, "src/styles/theme.css")}";\n${reads}\n@theme { --text-base: 2rem; --radius-button: 3px; }`,
+                `@import "tailwindcss" source(none);\n@import "${join(ROOT, "src/styles/theme.css")}";\n${reads}\n@theme { --text-base: 2rem; --radius-media: 3px; }`,
                 { from: join(ROOT, "src/styles/site.css") },
             )).css;
-        const declared = await site(themeReads(["--radius-button", "--text-base"]));
+        const declared = await site(themeReads(["--radius-media", "--text-base"]));
         expect(declared).toContain("--text-base: 2rem");
-        expect(declared).toContain("--radius-button: 3px");
-        expect(await site("")).not.toMatch(/--text-base: 2rem|--radius-button: 3px/);
+        expect(declared).toContain("--radius-media: 3px");
+        expect(await site("")).not.toMatch(/--text-base: 2rem|--radius-media: 3px/);
     });
 });

@@ -107,7 +107,7 @@ describe("the conservative CSS minifier", () => {
             [
                 String.raw`@source "../*.js";`,
                 "@theme inline { --color-panel: var(--panel); }",
-                "@utility glass-panel { @apply rounded-panel border ; }",
+                "@utility glass-panel { @apply rounded-surface border ; }",
                 "@supports (backdrop-filter: blur(1px)) {",
                 "  .panel { backdrop-filter: blur(calc(4px + var(--step))) saturate(var(--sat)) !important; }",
                 "}",
@@ -127,7 +127,7 @@ name}`, /Invalid CSS name escape/],
         const normalized = normalizeBackdropFilterPairs(input);
         const output = minifyCss(normalized);
         expect(projection(output)).toEqual(projection(normalized));
-        expect(output).toContain("@utility glass-panel{@apply rounded-panel border;}");
+        expect(output).toContain("@utility glass-panel{@apply rounded-surface border;}");
         expect(declarationsFor(output, ".panel")).toEqual([
             ["-webkit-backdrop-filter", "blur(calc(4px + var(--step))) saturate(var(--sat))", true],
             ["backdrop-filter", "blur(calc(4px + var(--step))) saturate(var(--sat))", true],

@@ -58,7 +58,7 @@ describe("Configurator detached layout", () => {
         const wrapper = mountStudio();
         const shell = wrapper.get(".configurator-shell");
         expect(shell.classes()).toEqual(
-            expect.arrayContaining(["glass-floating", "rounded-panel", "border"]),
+            expect.arrayContaining(["glass-floating", "rounded-surface", "border"]),
         );
         expect(wrapper.get('[data-slot="configurator"]').attributes("data-layout")).toBe(
             "attached",
@@ -66,13 +66,13 @@ describe("Configurator detached layout", () => {
         for (const r of REGIONS) {
             expect(wrapper.get(r).classes()).not.toContain("glass-floating");
         }
-        expect(shell.attributes("style")).toContain("--radius-ctx: var(--radius-panel)");
+        expect(shell.attributes("style")).toContain("--radius-ctx: var(--radius-surface)");
     });
 
     it("detached: no shell plate, border or cast; every region is its own card", () => {
         const wrapper = mountStudio("detached");
         const shell = wrapper.get(".configurator-shell");
-        for (const c of ["glass-floating", "rounded-panel", "border", "overflow-hidden"]) {
+        for (const c of ["glass-floating", "rounded-surface", "border", "overflow-hidden"]) {
             expect(shell.classes()).not.toContain(c);
         }
         expect(wrapper.get('[data-slot="configurator"]').attributes("data-layout")).toBe(

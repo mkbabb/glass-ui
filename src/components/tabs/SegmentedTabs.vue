@@ -7,7 +7,6 @@
 // markup and the measured position.
 import { ref, computed, onBeforeUpdate } from "vue";
 import { cn } from "../_shared/class-names";
-import { useBarShape } from "../_shared/shape/useBarShape";
 import {
     Select,
     SelectContent,
@@ -45,9 +44,6 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
 const model = defineModel<T>({ required: true });
 
 const containerRef = ref<HTMLElement | null>(null);
-/* Past 20rem the strip is a bar (U/B7 G1-7): the track, the tabs and the indicator
- * take `--radius-bar` through the one `--bouncy-slider-radius` seam. */
-const barShape = useBarShape(containerRef);
 const indicatorRef = ref<HTMLElement | null>(null);
 const buttonRefs = ref<HTMLElement[]>([]);
 
@@ -181,7 +177,6 @@ installPress();
         :aria-orientation="
             isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
         "
-        :data-shape="barShape"
         :data-overflow="strip.overflow.value"
         :class="
             cn(

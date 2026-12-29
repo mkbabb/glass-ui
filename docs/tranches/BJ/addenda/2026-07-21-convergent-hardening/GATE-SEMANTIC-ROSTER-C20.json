@@ -568,7 +568,7 @@
       "owner": "BJ.W-GATE-COLLAPSE",
       "predicate": "The dialog radius directly binds to the card radius.",
       "sourcePath": "tests/styles/radius-dialog-bind.test.ts",
-      "currentRegistration": "binds --radius-dialog directly onto --radius-card",
+      "currentRegistration": "declares no corner of the dialog's own",
       "semanticClass": "base-product-tooling"
     },
     {
@@ -808,7 +808,7 @@
       "owner": "BJ.W-GATE-COLLAPSE",
       "predicate": "Selectable-to-action-to-static transitions begin with correct pressed selectable semantics, clear pressed/data-state in action mode, and finish as a static Span whose static host has no forwarded role, tabindex, pressed/state relation, descendant Button, or hostile consumer click listener.",
       "sourcePath": "tests/components/chip.contract.test.ts",
-      "currentRegistration": "does not retain stale pressed semantics when mode changes",
+      "currentRegistration": "does not retain stale pressed semantics when its booleans change",
       "semanticClass": "component-behavior",
       "requiredDetectorRedress": {
         "phase": "pre-binding",

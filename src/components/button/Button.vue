@@ -33,7 +33,6 @@ import { HitArea } from "../_shared/hit/HitArea";
 import DotRing from "../_shared/feedback/DotRing.vue";
 import { asElement } from "../../composables/motion/core/asElement";
 import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
-import { useBarShape } from "../_shared/shape/useBarShape";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
@@ -114,8 +113,6 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
 }
 
-const barShape = useBarShape(hostEl);
-
 // A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
 const press = useLiquidPress({
     el: hostEl,
@@ -185,7 +182,6 @@ installPress();
         :data-tone="tone"
         :data-size="size"
         :data-icon-only="iconOnly || undefined"
-        :data-shape="barShape"
         data-control-target=""
         :data-loading="loading || undefined"
         :data-press-armed="press.armed ? '' : undefined"

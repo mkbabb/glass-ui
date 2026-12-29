@@ -99,7 +99,7 @@ export const COMPONENT_CLASS = {
     "infinite-scroll": "INTERNAL",
     // PUBLISH (25) — the custom/glass-native set.
     aurora: "PUBLISH",
-    // BI.W-CHIP-FOLD: the one explicit-mode <Chip> family.
+    // BI.W-CHIP-FOLD: the one <Chip> family.
     chip: "PUBLISH",
     // BI.W-DIALOG-PLACEMENT demoted confirm-dialog to a consumer Dialog preset.
     configurator: "PUBLISH", constellation: "PUBLISH",

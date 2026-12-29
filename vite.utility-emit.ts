@@ -12,7 +12,7 @@ const require_ = createRequire(import.meta.url);
 /**
  * vite.utility-emit — glass's own utilities, compiled in glass's build.
  *
- * A part's class strings name Tailwind utilities (`rounded-panel`, `px-4`), and Tailwind
+ * A part's class strings name Tailwind utilities (`rounded-surface`, `px-4`), and Tailwind
  * writes a rule only for a class it scans. A site's scan does not reach a package in
  * `node_modules`, so glass compiles the classes its parts use against its own theme and
  * ships the rules: each part's in the part's sheet, the shared modules' in the

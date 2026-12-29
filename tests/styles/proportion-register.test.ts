@@ -387,8 +387,7 @@ describe("the CWT-2:1533 tranche-wide register — per-component rows", () => {
         const radiusCss = read("src/styles/theme/radius.css");
         const pad = num(decl(desktopArm, "--space-body")) * 16;
         expect(decl(radiusCss, "--radius-card")).toBe("var(--radius-surface)");
-        expect(decl(radiusCss, "--radius-surface")).toBe("var(--radius)");
-        const card = num(decl(radiusCss, "--radius")) * 16;
+        const card = num(decl(radiusCss, "--radius-surface")) * 16;
         const floor = num(decl(desktopArm, "--space-residue")) * 16;
         expect(Math.max(floor, card - pad)).toBe(floor);
     });

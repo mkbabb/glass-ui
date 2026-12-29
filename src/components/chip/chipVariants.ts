@@ -16,15 +16,15 @@ const SIZE = {
  * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
 const SHAPE = {
     rounded: "",
-    pill: "glass-chip--pill",
     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro font-sans",
-    icon: "glass-chip--icon aspect-square p-0",
+    icon: "glass-chip--icon not-data-removable:aspect-square not-data-removable:p-0 data-removable:px-1.5",
 } as const;
+/* An icon Chip's box is square, and widens for a remove button. */
 const ICON_SIZE = {
-    xs: "size-6 text-micro font-sans",
-    sm: "size-8 text-caption",
-    md: "size-10 text-small",
-    lg: "size-12 text-[length:var(--type-body)]/(--type-leading-body) font-sans font-normal",
+    xs: "h-6 not-data-removable:w-6 text-micro font-sans",
+    sm: "h-8 not-data-removable:w-8 text-caption",
+    md: "h-10 not-data-removable:w-10 text-small",
+    lg: "h-12 not-data-removable:w-12 text-[length:var(--type-body)]/(--type-leading-body) font-sans font-normal",
 } as const;
 
 export interface ChipVariants {

@@ -2,27 +2,39 @@ import type { ChipProps } from "@glass/components/chip";
 
 const staticChip = {} satisfies ChipProps;
 const selectableChip = {
-    mode: "selectable",
+    selectable: true,
     defaultValue: true,
     disabled: true,
 } satisfies ChipProps;
-const actionChip = { mode: "action", disabled: true } satisfies ChipProps;
+const actionChip = { action: true, disabled: true } satisfies ChipProps;
 const removableChip = {
-    mode: "removable",
+    removable: true,
     disabled: true,
+    removeLabel: "Remove filter",
+} satisfies ChipProps;
+
+const composedChip = {
+    selectable: true,
+    removable: true,
     removeLabel: "Remove filter",
 } satisfies ChipProps;
 
 // @ts-expect-error static chips do not own selection state
 const statefulStaticChip = { modelValue: true } satisfies ChipProps;
 // @ts-expect-error action chips are not form selection controls
-const namedActionChip = { mode: "action", name: "action" } satisfies ChipProps;
+const namedActionChip = { action: true, name: "action" } satisfies ChipProps;
 // @ts-expect-error selectable chips own boolean selection, not form submission
-const namedSelectableChip = { mode: "selectable", name: "filter" } satisfies ChipProps;
+const namedSelectableChip = { selectable: true, name: "filter" } satisfies ChipProps;
 // @ts-expect-error removable chips require a named remove action
-const unnamedRemovableChip = { mode: "removable" } satisfies ChipProps;
+const unnamedRemovableChip = { removable: true } satisfies ChipProps;
+// @ts-expect-error an action chip is one button, never a toggle
+const selectableActionChip = { action: true, selectable: true } satisfies ChipProps;
+// @ts-expect-error an action chip is one button, with no remove button beside it
+const removableActionChip = { action: true, removable: true, removeLabel: "x" } satisfies ChipProps;
+// @ts-expect-error the pill shape is gone
+const pillChip = { shape: "pill" } satisfies ChipProps;
 // @ts-expect-error selection chips do not expose the remove-action contract
-const removableSelectionChip = { mode: "selectable", removeLabel: "Remove filter" } satisfies ChipProps;
+const removableSelectionChip = { selectable: true, removeLabel: "Remove filter" } satisfies ChipProps;
 
 export type ChipContractFixtures = [
     typeof staticChip,
@@ -34,4 +46,8 @@ export type ChipContractFixtures = [
     typeof namedSelectableChip,
     typeof unnamedRemovableChip,
     typeof removableSelectionChip,
+    typeof composedChip,
+    typeof selectableActionChip,
+    typeof removableActionChip,
+    typeof pillChip,
 ];

@@ -152,7 +152,7 @@ useClickDelegate({
 .toc-stage-doc {
     min-block-size: 0;
     overflow-y: auto;
-    border-radius: var(--radius-panel);
+    border-radius: var(--radius-surface);
     scrollbar-width: thin;
 }
 

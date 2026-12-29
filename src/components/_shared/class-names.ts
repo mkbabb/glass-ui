@@ -224,10 +224,10 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
     // segment. The prior single rule enumerated only shadcn's size ladder
     // (`none|sm|md|lg|xl|2xl|3xl|full` + bare sides), which had two holes:
     //   1. every ROLE utility Tailwind emits from a `--radius-*` theme key
-    //      (`rounded-card`, `rounded-pill`, `rounded-panel`, `rounded-dialog`,
-    //      `rounded-tab`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
+    //      (`rounded-card`, `rounded-pill`, `rounded-surface`, `rounded-control`,
+    //      `rounded-mark`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
     //      matched nothing, so it never conflicted — a consumer's `rounded-card`
-    //      and a recipe's `rounded-panel` BOTH survived `cn()` and the winner was
+    //      and a recipe's `rounded-surface` BOTH survived `cn()` and the winner was
     //      decided by stylesheet order, not call order. That is the O-7 defect:
     //      the override silently no-ops. Same for arbitrary values
     //      (`rounded-[6px]`) and the v4 var shorthand (`rounded-(--radius-card)`).
@@ -239,8 +239,8 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
     // corner (2 letters) → side (1 letter) → shorthand, because `^rounded-t…`
     // would otherwise swallow `rounded-tl-…`. Role names that merely START with a
     // side letter are safe by construction: the side rules require `-` or
-    // end-of-token right after the letter, so `rounded-tab`, `rounded-tooltip`,
-    // `rounded-badge`, `rounded-lg` and `rounded-sm` all fall through to the
+    // end-of-token right after the letter, so a site's own
+    // `rounded-tile` or `rounded-box`, `rounded-lg` and `rounded-sm` fall through to the
     // shorthand bucket, which is correct — they set all four corners.
     ...sided("rounded", (side) => `rounded${side && `-${side}`}(?:-.+)?$`, CORNERS),
 

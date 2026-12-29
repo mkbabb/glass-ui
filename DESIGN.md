@@ -348,66 +348,60 @@ Twelve-tier stacking, plus two out-of-band tiers:
 The radius grammar is a **role-keyed** scale (iOS-27 codex law 4). The source of record is
 `src/styles/theme/radius.css`; this table is the human mirror and is checked against it by
 `tests/styles/radius-role-canon.test.ts` (every rung classified; the executable inventory and
-this table must agree). Five classes: **primitive** (the numeric ladder), **semantic role**
-(what a surface IS), **context relay** (the concentric-nesting channel), **shape axis** (the
-`corner-shape` superellipse), and **public-only override seam**.
+this table must agree). Four classes: **primitive** (the numeric ladder), **semantic role**
+(what a surface IS), **context relay** (the concentric-nesting channel) and **shape axis** (the
+`corner-shape` superellipse).
 
 ### The three roles
 
 Every corner reads one of three role tokens. A theme sets these three and reaches every
 corner except a value named for the round shape.
 
-| Role    | Token              | Reads          | Pixel | On                                                         |
+| Role    | Token              | Value          | Pixel | On                                                         |
 | ------- | ------------------ | -------------- | ----- | ---------------------------------------------------------- |
-| mark    | `--radius-mark`    | var(--radius-sm) | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
-| control | `--radius-control` | var(--radius-md) | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
-| surface | `--radius-surface` | var(--radius)  | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
+| mark    | `--radius-mark`    | 4px            | 4 px | A badge, the keycap, the checkbox's box, the Metric's loading bar, the Slider's readout, the relay's floor |
+| control | `--radius-control` | 6px            | 6 px | Button (its icon arm too), ToggleGroup item, a SegmentedTabs tab and indicator, Input, Textarea, SelectTrigger, the Command field, the Chip's `rounded` and `icon` shapes, `.glass-capsule`, `.input-pill`; a menu row, bounded by the relay so it never rounds past its plate (4 px in a menu) |
+| surface | `--radius-surface` | 0.625rem       | 10 px | Card, the room card, Dialog, Sheet, Popover, menu, Select listbox, hint, Toast, a table's card, panel, a media tile, the Chip's `cell` shape |
 
 A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
 root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
 height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
 `.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
-element, so it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
-(`--radius-strip`) read `min(var(--radius-control), var(--radius-xl))`, so they keep 11.3's
-12 px rather than turning into capsules. A menu row and a Select option stay within their plate.
+element, so it keeps 16 px. A control whose label wraps rounds the same way, half its taller
+height. A vertical strip is bounded at the pill, as a field is. A menu row and a Select option stay within their plate.
 `--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
 32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
 `--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
 pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
-Chip's `shape="pill"`, the dock's `shape="pill"`).
+dock's `shape="pill"`).
 
-### Primitives — the numeric ladder
+### Tailwind's scale, and the round values
+
+Tailwind's `--radius-xs` to `--radius-4xl` are Tailwind's: `rounded-lg` is 0.5rem. Glass gives no
+size a value of its own and no part of it reads one, but the dock, whose sheets read four
+(`--radius-xs`, `--radius-sm`, `--radius-lg`, `--radius-3xl`), so `radius.css` keeps those four on
+the root at Tailwind's values, under `@theme default`.
 
 | Token           | Value    | Pixel (16px base) | Note                          |
 | --------------- | -------- | ----------------- | ----------------------------- |
-| `--radius`      | 0.625rem | 10 px             | Base; the surface role reads it |
-| `--radius-xs`   | 4px      | 4 px              | Floor rung                    |
-| `--radius-sm`   | 4px      | 4 px              | The mark role reads it        |
-| `--radius-md`   | 6px      | 6 px              | The control role reads it     |
-| `--radius-lg`   | var(--radius)   | 10 px      | Alias of base                 |
-| `--radius-xl`   | 12px     | 12 px             | Ladder rung, no role          |
-| `--radius-2xl`  | 1rem     | 16 px             | Ladder rung, no role          |
-| `--radius-3xl`  | 1.5rem   | 24 px             | The big dock's card shell     |
-| `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above (U/B7) |
-| `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars (U/B7) |
+| `--radius-xs`   | 0.125rem | 2 px              | Tailwind's; the dock reads it |
+| `--radius-sm`   | 0.25rem  | 4 px              | Tailwind's; the dock reads it |
+| `--radius-lg`   | 0.5rem   | 8 px              | Tailwind's; the dock reads it |
+| `--radius-3xl`  | 1.5rem   | 24 px             | Tailwind's; the big dock's card shell |
+| `--radius-pill` | 1rem     | 16 px             | Pill rung: a stadium up to 32 px tall, a 16 px corner above |
+| `--radius-circle` | 50%    | circle            | Icons, dots, thumbs, avatars |
 | `--radius-stadium` | unbounded | stadium        | Round ends at any width, a circle on a square box |
 
 ### Semantic roles — what the surface IS
 
 | Token               | Resolves to        | Pixel | Role                                                        |
 | ------------------- | ------------------ | ----- | ---------------------------------------------------------- |
-| `--radius-mark`     | var(--radius-sm)   | 4 px  | The mark role                                              |
-| `--radius-control`  | var(--radius-md)   | 6 px  | The control role                                           |
-| `--radius-surface`  | var(--radius)      | 10 px | The surface role                                           |
+| `--radius-mark`     | 4px                | 4 px  | The mark role                                              |
+| `--radius-control`  | 6px                | 6 px  | The control role                                           |
+| `--radius-surface`  | 0.625rem           | 10 px | The surface role                                           |
 | `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
 | `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields and a ToggleGroup's tiles (`shape="cell"`) read the same bound at their element |
 | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
-| `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
-| `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
-| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`); never past 12 px |
-| `--radius-strip`    | min(var(--radius-control), var(--radius-xl)) | 6 px | The vertical segmented track; never past 12 px             |
-| `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
-| `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
 | `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
 | `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
 
@@ -431,20 +425,14 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
 | `--corner-shape-panel`   | superellipse(var(--corner-k-squircle)) | Group box                           |
 | `--corner-shape-thumb`   | superellipse(var(--corner-k-squircle)) | Spectrum slider knob                |
 
-### Public-only override seam
-
-| Token             | Value         | Pixel | Note                                                          |
-| ----------------- | ------------- | ----- | ------------------------------------------------------------ |
-| `--radius-button` | var(--radius-control) | 6 px | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
-
-**φ-derivation + the concentric rule.** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ (6px, the control role), `--radius`/`lg` ≈ base·φ (10px, the surface role), `xl` ≈ base·φ·√φ (12px), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
+**The three values and the concentric rule.** The roles step by about √φ: 4 px, 6 px (4·√φ) and 10 px (4·φ²). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
 
 ### 8.0 CSS-token ledger — the radius delta (clean break, no alias)
 
 | Change | Token             | Was → Is                        | Reason                                                     |
 | ------ | ----------------- | ------------------------------- | --------------------------------------------------------- |
-| REMOVE | `--radius-input`  | var(--radius) (10px) → gone     | Misnamed a media-tile rung (Skeleton/Avatar/Command), never the Input (which reads `--radius-pill`). Renamed, no legacy alias. |
-| ADD    | `--radius-media`  | — → var(--radius) (10px)        | The true media-tile role for the retained 10px rung.      |
+| REMOVE | `--radius-input`  | 10px → gone                     | Misnamed a media-tile rung (Skeleton/Avatar/Command), never the Input (which reads `--radius-pill`). Renamed, no legacy alias. |
+| ADD    | `--radius-media`  | — → `--radius-surface` (10px)   | The true media-tile role for the retained 10px rung.      |
 | REMOVE | `--corner-k-soft` | 1.2 → gone                      | Zero runtime `var()` consumers; only "pinned" by an absent gate. |
 | REMOVE | `--corner-k-sharp`| 4 → gone                        | Same — dead k-rung, no consumer.                          |
 | RETAIN | `--corner-k-squircle` | 2 (unchanged)               | The sole surviving squircle exponent vocab.               |
@@ -457,13 +445,15 @@ The value.js consumer migration (three `--radius-input`/`rounded-input` readers 
 
 ### Elevation scale
 
+One shadow a glass tier, declared in `src/styles/tokens/glass-fx.css`. Tailwind's `--shadow-sm` to
+`--shadow-2xl` are Tailwind's, and no part of glass reads one.
+
 ```
---shadow-xs:   0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
---shadow-sm:   0 2px 8px rgba(0,0,0,0.06);
---shadow-md:   0 4px 16px rgba(0,0,0,0.08);
---shadow-lg:   0 4px 20px rgba(0,0,0,0.12);
---shadow-xl:   0 8px 24px rgba(0,0,0,0.14);
---shadow-2xl:  0 25px 50px -12px rgba(0,0,0,0.25);
+--glass-shadow-wash:     0 2px 8px        color-mix(in srgb, var(--shadow-color)  6%, transparent);
+--glass-shadow-quiet:    0 4px 16px       color-mix(in srgb, var(--shadow-color)  8%, transparent);
+--glass-shadow-resting:  0 4px 20px       color-mix(in srgb, var(--shadow-color) 12%, transparent);
+--glass-shadow-floating: 0 8px 24px       color-mix(in srgb, var(--shadow-color) 14%, transparent);
+--glass-shadow-overlay:  0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
 ```
 
 ### Uniform-cast shadow (offset 0)
@@ -512,12 +502,7 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
 
 ### Glass-tier shadows
 
-```
---glass-shadow-subtle:   var(--shadow-sm), var(--glass-highlight);
---glass-shadow-default:  var(--shadow-md), var(--glass-highlight);
---glass-shadow-medium:   var(--shadow-lg), var(--glass-highlight);
---glass-shadow-elevated: var(--shadow-xl), 0 0 0 0.5px color-mix(in srgb, var(--shadow-color) 5%, transparent), var(--glass-highlight);
-```
+The five `--glass-shadow-*` values are listed above, beside the elevation scale.
 
 ---
 
