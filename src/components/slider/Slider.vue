@@ -61,7 +61,6 @@ const props = withDefaults(defineProps<SliderProps>(), {
     variant: "scrubber",
     size: "md",
     invalid: false,
-    loupe: false,
     knob: undefined,
     expand: true,
 });
@@ -93,9 +92,8 @@ const delegatedProps = computed(() => {
         valueText: _______,
         modelValue: ________,
         defaultValue: _________,
-        loupe: __________,
-        knob: ___________,
-        expand: ____________,
+        knob: __________,
+        expand: ___________,
         ...delegated
     } = props;
     // The containment law: reka's `contain` alignment clamps the thumb's value-follow

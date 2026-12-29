@@ -32,7 +32,6 @@ describe("Configurator material regions", () => {
         expect(preset.classes()).toEqual(
             expect.arrayContaining([
                 "glass-capsule",
-                "glass-capsule-hover",
                 "is-active",
             ]),
         );

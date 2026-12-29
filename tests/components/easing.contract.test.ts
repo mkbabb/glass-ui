@@ -13,7 +13,7 @@ import {
     STEP_COUNT_MAX,
     VIEW_BOX,
 } from "@glass/components/easing/constants";
-import type { EasingPickerValue } from "@glass/components/easing/usePicker";
+import { useEasingPicker, type EasingPickerValue } from "@glass/components/easing/usePicker";
 import { bezierPresets } from "@mkbabb/value.js/easing";
 
 const EASING_DIR = resolve(__dirname, "../../src/components/easing");
@@ -633,6 +633,35 @@ describe("G-E6 SPLIT — the display unit is addressable and the vacuous registe
         expect(wrapper.findAll("button, input, select, textarea, a[href]")).toHaveLength(0);
         expect(wrapper.findAll("[tabindex], [role='slider']")).toHaveLength(0);
         expect(source("EasingCurve.vue")).not.toMatch(/\buse[A-Z]\w*\(/);
+        wrapper.unmount();
+    });
+
+    it("sits the marker on the stroke it is given, at `progress`, and draws none without one", async () => {
+        const picker = useEasingPicker();
+        const wrapper = mount(EasingCurve, {
+            props: { strokes: [{ d: picker.bezierPathD.value, tone: "ink" }] },
+        });
+        const dot = () => wrapper.find('[data-slot="easing-curve-travel"]');
+        expect(dot().exists()).toBe(false);
+        for (const x of [0, 0.2, 0.5, 0.8, 1]) {
+            await wrapper.setProps({ progress: x });
+            expect(Number(dot().attributes("cx"))).toBe(x);
+            // The path is written to a few decimals; the reading is as close as the ink.
+            expect(Number(dot().attributes("cy"))).toBeCloseTo(1 - picker.easingFn.value(x), 2);
+        }
+        // A staircase: each tread, then the riser it lands on.
+        picker.mode.value = "steps";
+        for (const term of picker.terms) {
+            picker.term.value = term;
+            await wrapper.setProps({ strokes: [{ d: picker.stepPathD.value, tone: "ink" }] });
+            for (const x of [0.1, 0.25, 0.6, 1]) {
+                await wrapper.setProps({ progress: x });
+                expect(Number(dot().attributes("cy")), `${term} at ${x}`).toBeCloseTo(
+                    1 - picker.easingFn.value(x),
+                    2,
+                );
+            }
+        }
         wrapper.unmount();
     });
 

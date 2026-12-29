@@ -18,10 +18,6 @@
 //       --spring-snappy on --spring-snappy-duration, the dialog open --spring-bouncy,
 //       the dock morph --spring-dock, the button press --spring-smooth — each on its
 //       OWN --spring-<name>-duration clock, never a generic --duration-*.
-//   (b) MID-FLIGHT RE-PRESS ABSORB — a rapid re-press on the button re-seats velocity-
-//       continuously (no transition-restart jump — the SpringProgress set-target
-//       re-seat, W-PRESS-UNIFY P2). The captured drive trace shows no discontinuity at
-//       the re-press instant.
 //   (c) PRM keeps the FADE, drops the TRANSFORM — under emulated reduced-motion every
 //       surface snaps to its endpoint with the opacity/fade KEPT + the transform
 //       dropped (P6); zero in-between transform-interpolation frames on the trace.
@@ -134,56 +130,6 @@ for (const scheme of SCHEMES) {
                 expect(clock).toBeLessThan(1.2);
             });
         }
-
-        // ── (b) mid-flight re-press ABSORB (the velocity-continuous re-seat) ────────
-        test("(b) ABSORB — a rapid re-press on the button re-seats velocity-continuously (no restart jump)", async ({
-            page,
-        }) => {
-            await page.goto("/display/buttons");
-            await page.waitForLoadState("networkidle");
-            await setScheme(page, scheme);
-
-            const btn = page
-                .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
-                .first();
-            if ((await btn.count()) === 0) test.skip();
-            const box = await btn.boundingBox();
-            if (!box) test.skip();
-            if (!box) return;
-
-            const cx = box.x + box.width / 2;
-            const cy = box.y + box.height / 2;
-            const driveOf = () =>
-                btn.evaluate((el) =>
-                    parseFloat(
-                        getComputedStyle(el as Element).getPropertyValue("--glass-btn-press-t").trim(),
-                    ),
-                );
-
-            // The `press` spring (0.15/0.86) is FAST (settles ~80ms, decays just as
-            // fast). Let the release decay ~40ms (mid lands ≈ 0.3-0.45, well off the
-            // peak), then re-press and read ~55ms later — the velocity-continuous
-            // re-seat re-targets the LIVE spring to 1, so `afterRepress` climbs ABOVE
-            // the mid-release by ≈ +0.35-0.48 (a jitter-proof gap). A restart-to-0 would
-            // read lower. Driven via the real pointer handler (fires under both projects).
-            await page.mouse.move(cx, cy);
-            await pressDown(btn);
-            await page.waitForTimeout(60);
-            await pressUp(btn);
-            await page.waitForTimeout(40); // the release spring is mid-flight (0 < t < 1)
-            const midRelease = await driveOf();
-            await pressDown(btn); // RE-PRESS mid-flight
-            await page.waitForTimeout(55);
-            const afterRepress = await driveOf();
-            await pressUp(btn);
-
-            if (!Number.isNaN(midRelease) && !Number.isNaN(afterRepress)) {
-                expect(
-                    afterRepress,
-                    `re-press climbed the drive from the live mid-release ${midRelease} toward 1 (${afterRepress}) — the velocity-continuous SpringProgress re-seat, no restart-to-0 jump`,
-                ).toBeGreaterThan(midRelease);
-            }
-        });
 
         // ── (c) PRM keeps the FADE, drops the TRANSFORM (zero transform frames) ─────
         test("(c) PRM — every surface snaps to its endpoint with the fade kept + the transform dropped", async ({

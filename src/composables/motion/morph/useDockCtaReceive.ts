@@ -3,8 +3,8 @@
 // An EXTERNAL CTA — a button/control OUTSIDE the dock — MORPHS INTO a dock control: it
 // flies + reshapes from its own rect onto the target dock control's rect (a continuous
 // compositor-flat morph), is absorbed (fades + congests into the glass), and the dock
-// control takes over. Where `useLiquidReveal` blooms a surface FROM a trigger onto its OWN
-// settled rect (the open), this morphs the CTA FROM its own rect TO a FOREIGN target: the
+// control takes over. Where a surface that opens blooms FROM a trigger onto its OWN
+// settled rect, this morphs the CTA FROM its own rect TO a FOREIGN target: the
 // reveal's inverse. CTA-rect → fly+reshape → land-on-dock-control → hand-off.
 //
 // This is a thin wrapper over `useElementMorph` (the one compositor

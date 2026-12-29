@@ -1,7 +1,7 @@
 /**
- * A held Slider mounts no lens and no frost, with or without `loupe`, and is never
- * raised over the page by an inline z-index. `loupe` does nothing: the expanded view is
- * the held view, and its body floats in the top layer.
+ * A held Slider mounts no lens and no frost, and is never raised over the page by an
+ * inline z-index: the expanded view is the held view, and its body floats in the top
+ * layer.
  */
 import { mount } from "@vue/test-utils";
 import { nextTick } from "vue";
@@ -31,8 +31,7 @@ afterEach(() => {
 describe("Slider · no lens", () => {
     for (const [name, props] of [
         ["by default", {}],
-        ["with loupe", { loupe: true }],
-        ["with loupe, vertical", { loupe: true, orientation: "vertical" }],
+        ["vertical", { orientation: "vertical" }],
     ] as const) {
         it(`${name}: a grasp mounts no lens and no frost, and the root is not raised`, async () => {
             const { wrapper, root } = await grasp(props);
@@ -41,7 +40,6 @@ describe("Slider · no lens", () => {
             expect(count(".glass-focus-veil")).toBe(0);
             expect(root.hasAttribute("data-focus-veil")).toBe(false);
             expect(root.style.zIndex).toBe("");
-            expect(root.hasAttribute("loupe")).toBe(false);
             expect(root.hasAttribute("data-expand")).toBe(true);
             wrapper.unmount();
         });

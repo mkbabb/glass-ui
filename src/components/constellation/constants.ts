@@ -41,14 +41,6 @@ export const DEFAULT_PALETTE: ConstellationPalette = {
 };
 
 /**
- * Warp spring DEFAULTS — `--constellation-warp-*` tokens override these on mount.
- * `WARP_RESPONSE` is the keyframes.js angular PERIOD (s, NOT a settle-duration);
- * `WARP_ZETA = 1.0` is critically damped so a focal mark never rings/overshoots.
- */
-export const WARP_RESPONSE = 0.55;
-export const WARP_ZETA = 1.0;
-
-/**
  * Gravity-well tuning defaults. The `--constellation-well-*` tokens
  * override these on mount via `field.well.cfg`; these stay the fallback. SET by the
  * §6 egg-live π readback (the field-perturbs-then-cools capture is the binding

@@ -16,8 +16,7 @@
 //   (c) SETTLES-NOT-SNAPS — a live toggle drives the caret's computed `rotate` through
 //       INTERMEDIATE angles (strictly between the 0°/180° endpoints) rather than jumping in
 //       one frame — the binding "it animates" truth the source alone cannot see.
-//   PRM — `--ease-cartoon-punch` self-re-aliases to the no-overshoot `--ease-standard` under
-//       reduce (scheme-motion.css), so the caret still flips (no vestibular concern on a
+//   PRM — the present spring's clock is 0s under reduce, so the caret still flips (no vestibular concern on a
 //       tiny rotation); this spec runs the fine-pointer default (motion on).
 //
 // LOCAL-ONLY (real browser + demo). It LOADS :5199 (the harness auto-spawns + reuses the

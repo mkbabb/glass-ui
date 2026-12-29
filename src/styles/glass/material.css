@@ -214,23 +214,9 @@
            (tokens.css §specular-intensity), default 0 so a static, unwired
            surface is CLEAN and the @property `initial-value: 0` dormancy is no
            longer defeated by a floor. Hover/active lift it through the same
-           cohort (the interaction-light state machine below).
-
-           The press-COUPLED magnitude. The specular reads the ONE
-           `--glass-btn-press-t` spring drive, which an armed surface's own press
-           spring may write (`useLiquidPress`), so on RELEASE — after the binary CSS
-           `:active` lets go — the gleam SETTLES with the spring instead of snapping to
-           rest. `--glass-btn-press-t` defaults 0 (property-regs.css), so an unwritten
-           surface reads `max(rest, 0.16*0) = rest`. The `<number> * <number>` calc is
-           engine-safe (NOT a registered var nested in an hsl() alpha — the
-           Chromium-computes-to-0 class the `opacity` path deliberately avoids). */
-        --specular-intensity: max(
-            var(--glass-specular-intensity-rest, 0),
-            calc(
-                var(--glass-specular-intensity-active, 0.16) *
-                    var(--glass-btn-press-t, 0)
-            )
-        );
+           cohort (the interaction-light state machine below), and it settles on release by
+           the opacity transition. */
+        --specular-intensity: var(--glass-specular-intensity-rest, 0);
         /* A thin, BOUNDED, pointer-anchored EDGE gleam (not a
            full-plate central disc that would wash small tiles muddy). The geometry is a
            dimension-normalized footprint bounded by `--glass-specular-size` (36% on
@@ -283,17 +269,8 @@
            `.dark` cohort runs a lower hover/active rung (tokens.css §specular-
            intensity `.dark` arm); the rest rung is already 0 so the dark arm only
            softens hover/active via the cohort. The rest rung re-reads the (dark)
-           token here so a dark `:root` override resolves. The
-           dark arm mirrors the base press-couple `max()` so the `--glass-btn-press-t`
-           release-settle is NOT dropped in dark (the base opacity floor + the neutral
-           box-shadow hairline are inherited unchanged). */
-        --specular-intensity: max(
-            var(--glass-specular-intensity-rest, 0),
-            calc(
-                var(--glass-specular-intensity-active, 0.16) *
-                    var(--glass-btn-press-t, 0)
-            )
-        );
+           token here so a dark `:root` override resolves. */
+        --specular-intensity: var(--glass-specular-intensity-rest, 0);
     }
 
     /* (c) Hover/active lift the armed surface's intensity. Settles back on leave

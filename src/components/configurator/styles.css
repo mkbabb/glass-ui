@@ -18,6 +18,13 @@
  * SFC class lists for the rules here).]
  */
 
+/* A length, so a gap set to a bare `0` still works in the row it is taken from (§4). */
+@property --configurator-detached-gap {
+    syntax: "<length>";
+    inherits: true;
+    initial-value: 0px;
+}
+
 /* ── §0 · THE SHELL: the material envelope AND the size container ─────────────
  *
  * A Configurator is one material envelope around three sibling regions: gallery,
@@ -299,27 +306,32 @@
      * stretches to the taller column. */
     /* The MOBILE / base placement of the three section-level children (the gallery
      * moved OUT of the aside to a grid sibling). Single
-     * column, three rows: gallery → stage → aside. The base `grid-template-rows`
-     * (`auto minmax(stage-min,auto) 1fr`) ships from ~~the SFC~~ [2026-09-22 · BK
-     * register wave 10-1 — the base rule below]; these rules pin each
+     * column: gallery → stage → aside. These rules pin each
      * child to its row so the source order (gallery, stage, aside) reads correctly.
      * When no gallery renders the `auto` row collapses to 0 (an empty track). */
     /* The base template — the ONE source the `@container (inline-size >= 64rem)` arm
-     * below overrides. A single column; the stage row is a definite
-     * `--configurator-stage-min` floor so an `h-full` stage child cannot collapse to 0,
-     * and the aside takes the remainder and scrolls internally. */
+     * below overrides. THE STAGE GIVES WAY TO THE CONTROLS: in a bounded shell the
+     * controls keep three control rows or 40% of it, whichever is less, and scroll inside
+     * that. The stage takes what is left, up to its own content or 18rem, whichever is
+     * more, and the controls take the rest. The stage spans two rows for it: the first
+     * reaches 18rem whatever the stage holds, so a stage whose child is `h-full` has a
+     * height in a shell with none of its own, and the second takes content past that.
+     * Nothing else is in the grid, so a page may lay the regions out its own way. */
     [data-slot="configurator"] {
         grid-template-columns: minmax(0, 1fr);
         grid-template-rows:
             auto
-            minmax(var(--configurator-stage-min, 18rem), auto)
-            minmax(0, 1fr);
+            minmax(0, var(--_configurator-stage-row, 18rem))
+            minmax(0, auto)
+            minmax(min(3 * var(--control-h-md), 40%), 1fr);
     }
     /* `layout="detached"`: no shell plate, so the regions are separate cards and the
      * grid gap is the page ground between them. The seam rules below still set their
      * widths, but a detached region's own `border` utility (all sides) outranks them
      * from the utilities layer, so each card keeps a whole edge. */
     [data-slot="configurator"][data-layout="detached"] {
+        /* The gap between the stage's own two rows is inside the stage. */
+        --_configurator-stage-row: calc(18rem - var(--configurator-detached-gap));
         gap: var(--configurator-detached-gap);
     }
     [data-slot="configurator"] > [data-gallery-dock] {
@@ -327,11 +339,11 @@
         grid-column: 1;
     }
     [data-slot="configurator"] > .configurator-stage {
-        grid-row: 2;
+        grid-row: 2 / span 2;
         grid-column: 1;
     }
     [data-slot="configurator"] > .configurator-aside {
-        grid-row: 3;
+        grid-row: 4;
         grid-column: 1;
     }
 

@@ -97,8 +97,8 @@ function boundCurve(terms: readonly BasisComponent[]): {
 }
 
 /**
- * Mint a raw spectrum into the shipped one. The input is anything `dftFromPoints`,
- * `makeHarmonicFigure` or `makeEllipticSpectrum` produced; the output is what the GPU
+ * Mint a raw spectrum into the shipped one. The input is anything `makeHarmonicFigure`
+ * or `makeEllipticSpectrum` produced, or a list in `@mkbabb/fourier`'s `BasisComponent`; the output is what the GPU
  * ever sees.
  *
  * Deterministic: the same input array yields the same output, term for term. An empty or

@@ -428,14 +428,12 @@ the consumer's preset — the single legitimate preset boundary.
 
 #### The numeric interaction cohort
 
-The warp / well / wander mechanics read a 9-member numeric token cohort (the interaction tuning, NOT
+The well / wander mechanics read a 7-member numeric token cohort (the interaction tuning, NOT
 legibility — these are physics constants, not color). All ship as library defaults; a consumer
 overrides a token to retune the mechanic without touching the engine.
 
 | Token | Default | Role |
 |---|---|---|
-| `--constellation-warp-response` | `0.55` | the warp spring's keyframes.js ANGULAR PERIOD (the ω convention — NOT a settle-duration) |
-| `--constellation-warp-zeta` | `1.0` | critically damped — a focal mark must NOT ring |
 | `--constellation-well-gain` | `22000` | inverse-square force scale (the held-pull gain) |
 | `--constellation-well-reach` | `340` | base-width px — the well's reach (k-scaled at step) |
 | `--constellation-well-ramp` | `8.0` | 1/s arm rate (≈0.12s bloom; release is the fixed brisk field-cools invariant, not consumer-tunable) |
@@ -444,8 +442,8 @@ overrides a token to retune the mechanic without touching the engine.
 | `--constellation-wander-idle` | `8000` | ms — min idle between auto re-targets (the wander cadence) |
 | `--constellation-wander-jitter` | `8000` | ms — random extra idle per cadence (so the rhythm is not metronomic) |
 
-Note the keyframes.js convention: `--constellation-warp-response` is an ANGULAR period (the ω the
-spring runtime consumes), NOT a settle duration — a smaller value is a STIFFER spring.
+The warp rides a named spring, `world`: critically damped, so a focal mark does not ring. A
+field you step yourself takes another by name, `field.warpCfg = { spring: "bloom" }`.
 
 **Recessive-by-default calibration.** `--constellation-alpha` ships tuned to the legible-but-RECESSIVE
 midpoint, NOT maximum legibility — the lattice must RECEDE behind type while staying visible on both

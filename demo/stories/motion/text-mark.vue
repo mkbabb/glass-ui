@@ -2,15 +2,15 @@
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StoryStage from "../../chassis/stage/StoryStage.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
-import HandmarkStage from "./handmark.stage.vue";
+import TextMarkStage from "./text-mark.stage.vue";
 
 const snippet = `<script setup lang="ts">
-import { HandMark } from "@mkbabb/glass-ui/handmark";
+import { TextMark } from "@mkbabb/glass-ui/text-mark";
 <\/script>
 
 <template>
-    <p>Who <HandMark>pays in</HandMark> gets connected</p>
-    <p>Up <HandMark shape="circle">threefold</HandMark> since spring</p>
+    <p>Who <TextMark>pays in</TextMark> gets connected</p>
+    <p>The part that <TextMark shape="highlight">really matters</TextMark></p>
 </template>`;
 </script>
 
@@ -18,7 +18,7 @@ import { HandMark } from "@mkbabb/glass-ui/handmark";
     <StoryPage>
         <template #stage>
             <StoryStage size="fit">
-                <HandmarkStage />
+                <TextMarkStage />
             </StoryStage>
         </template>
 

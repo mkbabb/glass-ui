@@ -27,7 +27,7 @@ import * as TextareaSurface from "@glass/components/textarea";
 import * as CheckboxSurface from "@glass/components/checkbox";
 import * as RadioGroupSurface from "@glass/components/radio-group";
 import * as SheetSurface from "@glass/components/sheet";
-import * as HandMarkSurface from "@glass/components/handmark";
+import * as TextMarkSurface from "@glass/components/text-mark";
 import * as InfiniteScrollSurface from "@glass/components/infinite-scroll";
 import * as Keyboard from "@glass/composables/keyboard";
 import * as LabeledFieldSurface from "@glass/components/labeled-field";
@@ -331,7 +331,7 @@ const subpathRuntimeExports = [
     { subpath: "accordion", surface: AccordionSurface, name: "AccordionContent" },
     { subpath: "accordion", surface: AccordionSurface, name: "AccordionItem" },
     { subpath: "accordion", surface: AccordionSurface, name: "AccordionTrigger" },
-    { subpath: "handmark", surface: HandMarkSurface, name: "HandMark" },
+    { subpath: "text-mark", surface: TextMarkSurface, name: "TextMark" },
     // ToggleChip + SelectableChip FOLDED onto the ONE <Chip>
     // (shape × tone; clean break, no alias). Chip ships subpath-ONLY (/chip, OFF the
     // value.js-free root barrel — the value.js-bearing ink solve rides the dynamic
@@ -433,7 +433,6 @@ const retiredSubpathRuntimeMembers = [
     { subpath: "progress", surface: ProgressSurface, name: "ProgressGradient" },
     { subpath: "progress", surface: ProgressSurface, name: "ProgressLiquid" },
     { subpath: "progress", surface: ProgressSurface, name: "ProgressSectioned" },
-    { subpath: "handmark", surface: HandMarkSurface, name: "InkMark" },
     { subpath: "select", surface: SelectSurface, name: "SelectScrollUpButton" },
     { subpath: "select", surface: SelectSurface, name: "SelectScrollDownButton" },
     // [2026-09-22 · register wave 10-2/10-3] Off the barrels at 10.0.0: `ringsAt` stays
@@ -460,8 +459,6 @@ const exactSubpathRuntimeSurfaces = [
         // not re-derived at each call site.
         names: [
             "Metric",
-            "MetricRow",
-            "MetricStack",
             "coalesceMetric",
             "metricPolarity",
         ],
@@ -588,6 +585,8 @@ describe("public runtime surface", () => {
             "metric-badge",
             "metric-cell",
             "metric-stack",
+            "handmark",
+            "fourier-math",
             // [2026-08-25 · BK #42 W-SEARCH] `search` — the POSITIVE proof of this
             // unit's cut, and the only proof left: the `subpathRuntimeExports` row that
             // used to assert `useFuzzySearch` behind `./search` is struck with the door

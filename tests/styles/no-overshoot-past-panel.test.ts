@@ -3,8 +3,7 @@ import { join } from "node:path";
 import { describe, expect, it } from "vitest";
 
 // Nothing overshoots past the panel spring, and no control or entrance passes its rest.
-// The loud register is the panel spring itself, not a raw curve with a dip below zero and
-// a 1.22 peak, and glass reads it nowhere: the cartoon cast follows its press on the
+// There is no loud curve beside the springs: the cartoon cast follows its press on the
 // present spring. The disclosure caret turns on the present spring over its own settle
 // clock, which lands without passing its rest.
 const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, "");
@@ -58,15 +57,8 @@ describe("no overshoot past panel", () => {
         expect(y2).toBeLessThanOrEqual(1);
     });
 
-    it("--ease-cartoon-punch aliases the panel spring at :root", () => {
-        const decls = [...motion.matchAll(/--ease-cartoon-punch:\s*([^;]+);/g)].map((m) => m[1].trim());
-        expect(decls[0]).toBe("var(--spring-panel)");
-        // the only other declaration is the reduced-motion floor
-        expect(decls.slice(1)).toEqual(["var(--ease-standard)"]);
-        expect(motion).not.toMatch(/--ease-cartoon-punch:\s*linear\(/);
-    });
-
-    it("glass plays the loud register nowhere", () => {
+    it("glass declares and plays no curve outside the springs' names", () => {
+        expect(motion).not.toMatch(/--ease-cartoon-punch/);
         const loud = motionItems().filter(({ item }) => item.includes("--ease-cartoon-punch"));
         expect(loud.map(({ file, item }) => `${file}: ${item}`)).toEqual([]);
     });

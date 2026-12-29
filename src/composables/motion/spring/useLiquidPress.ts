@@ -64,11 +64,10 @@ export interface UseLiquidPressOptions extends UseSpringPressOptions {
     /**
      * The custom-property NAME the live press value (0..1) is written under, for the
      * surface CSS to read for the coupled brightness/specular leg. Default
-     * `"--press-t"`. Button passes `"--glass-btn-press-t"`, which only a surface
-     * armed with `.glass-specular-track` reads (glass/material.css); the dock
-     * control passes `"--dock-press-t"`.
+     * `"--press-t"`; the dock control passes `"--dock-press-t"`. `null` writes none:
+     * a Button's press is its scale and its `:active` tone.
      */
-    pressVar?: string;
+    pressVar?: string | null;
     /**
      * The press-tower collapse toggle. `true` (default) is the coupled
      * squishy register: `useLiquidFlex`'s volume-preserving X/Y reciprocal deform rides the
@@ -152,7 +151,7 @@ export function useLiquidPress(
     options: UseLiquidPressOptions = {},
 ): UseLiquidPressReturn {
     const shrinkDepth = options.shrinkDepth ?? 0.03;
-    const pressVar = options.pressVar ?? "--press-t";
+    const pressVar = options.pressVar === undefined ? "--press-t" : options.pressVar;
     const engageThreshold = options.engageThreshold ?? 0.001;
     // The press-tower collapse: squish ON (default) is the coupled
     // reciprocal deform; OFF is the bare uniform-shrink press (the calmer register). The
@@ -335,11 +334,9 @@ export function useLiquidPress(
         const shrink = 1 - t * shrinkDepth;
         const scaleX = (restX * shrink * stretch).toFixed(4);
         const scaleY = ((restY * shrink) / stretch).toFixed(4);
-        const style: CSSProperties = {
-            // The ONE press drive scalar the coupled brightness/specular leg reads. The
-            // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
-            [pressVar]: t.toFixed(4),
-        } as CSSProperties;
+        // The ONE press drive scalar the coupled brightness/specular leg reads. The
+        // var NAME is consumer-chosen so a surface routes it onto its own gleam token.
+        const style = (pressVar ? { [pressVar]: t.toFixed(4) } : {}) as CSSProperties;
         // The saturating press velocity term, emitted for the squishy
         // register only) so the surface CSS can ride the local `--motion-weight` boost. 0 at
         // rest; self-extinguishing as the spring settles. A pure projection of the term

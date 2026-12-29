@@ -95,7 +95,6 @@ const {
     steps,
     term,
     terms,
-    easingFn,
     readout: readoutLiteral,
     reparseOk,
     value,
@@ -176,8 +175,8 @@ const strokes = computed<EasingStroke[]>(() => [
     { d: mode.value === "steps" ? stepPathD.value : bezierPathD.value, tone: "ink" },
 ]);
 
-const travel = computed<number | null>(() =>
-    props.playback && playbackState.value !== "idle" ? easingFn.value(progress.value) : null,
+const marker = computed<number | null>(() =>
+    props.playback && playbackState.value !== "idle" ? progress.value : null,
 );
 
 // ── the handle overlay (self-contained pointer capture, no external seam) ──────
@@ -433,8 +432,7 @@ onUnmounted(() => {
         <div class="relative">
             <EasingCurve
                 :strokes="strokes"
-                :progress="progress"
-                :travel="travel"
+                :progress="marker"
                 :clipped="excursion.clipped"
                 :drawn="drawn"
                 :label="label"

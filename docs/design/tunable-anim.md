@@ -132,7 +132,6 @@ them is kind 1.
 
 | drive | token | default | range | re-tune |
 |---|---|---|---|---|
-| button press | `--glass-btn-press-t` | 0 | [0,1] | the spring (kind 1) + the surface CSS |
 | cartoon cast press | `--cartoon-press-t` | 0 | [0,1] | the consumer's own driver — `useLiquidPress({ pressVar: "--cartoon-press-t" })` |
 | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
 | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |

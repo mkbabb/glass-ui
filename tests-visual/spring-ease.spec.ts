@@ -13,17 +13,10 @@
 //       squish release co-time (desync < 50ms).
 //   (2) DIALOG BOUNCE — the dialog `scale` overshoot peaks in the Apple band
 //       [+12%, +18%] (the eased `bouncy`), one overshoot then settle (no 2nd ring).
-//   (3) BUTTON PRESS — the press `scale` answers toward `--scale-press` within
-//       ~100ms (the iOS press register), with the coupled `--glass-btn-press-t`
-//       brightness leg riding the SAME spring scalar (P3 — co-timed).
-//   (4) MID-FLIGHT ABSORB — a rapid double-tap re-seats velocity-continuously (no
-//       restart jump — the W-PRESS-UNIFY P2 contract the BB π never ran).
 //   (5) UNIVERSAL EASED-EVERYWHERE — beyond the three headline surfaces, a spread
 //       of OTHER animating surfaces (a menu-row hover-lift, a card press, a
 //       notification reveal) each animate smooth + coupled (no jerk-to-place, the
 //       opacity co-times within ≤50ms) — the user-mandate bar made paint.
-//   (6) PRM — under reduce, every spring snaps to its endpoint (zero in-between
-//       transform frames); the fade is kept, the transform dropped.
 //
 // LOCAL-ONLY (real-GPU/CDP/pointer-emulation dev-box). It LOADS :5199 (the harness
 // auto-spawns + reuses the dev server); on a clean CI runner with no Playwright it
@@ -34,7 +27,7 @@
 // ORCHESTRATOR's to capture; this spec is the harness it runs.
 
 import { test, expect } from "@playwright/test";
-import type { Locator, Page } from "@playwright/test";
+import type { Page } from "@playwright/test";
 import { mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -56,19 +49,6 @@ async function setScheme(page: Page, scheme: (typeof SCHEMES)[number]) {
         document.documentElement.classList.toggle("dark", s === "dark");
     }, scheme);
     await page.waitForTimeout(120);
-}
-
-// Drive the press via a REAL pointer event dispatched on the host (the Button's
-// `@pointerdown`/`@pointerup` handler). `page.mouse.down()` synthesizes pointer
-// events under the desktop project but NOT under the coarse-touch project
-// (hasTouch + isMobile makes the synthetic mouse a non-pointer beat — the handler
-// never fires, the drive reads 0). A dispatched `pointerdown` fires the same
-// handler deterministically on BOTH projects, so the press answers everywhere.
-async function pressDown(el: Locator): Promise<void> {
-    await el.dispatchEvent("pointerdown", { pointerId: 1, button: 0, bubbles: true });
-}
-async function pressUp(el: Locator): Promise<void> {
-    await el.dispatchEvent("pointerup", { pointerId: 1, button: 0, bubbles: true });
 }
 
 /** Read a `--spring-<name>` token's emitted `linear()` off the live `:root`. */
@@ -163,100 +143,6 @@ for (const scheme of SCHEMES) {
             }
         });
 
-        // ── (3) the button press answers in the iOS window, coupled ───────────────
-        test("(3) PRESS — the scale answers toward --scale-press within ~100ms, coupled with --glass-btn-press-t", async ({
-            page,
-        }) => {
-            await page.goto(BUTTONS_ROUTE);
-            await page.waitForLoadState("networkidle");
-            await setScheme(page, scheme);
-
-            const btn = page.locator(GLASS_BTN).first();
-            if ((await btn.count()) === 0) test.skip();
-            const box = await btn.boundingBox();
-            if (!box) test.skip();
-            if (!box) return;
-
-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-            await pressDown(btn);
-            await page.waitForTimeout(60); // within the iOS press window (response 0.15s)
-            const press = await btn.evaluate((el) => {
-                const cs = getComputedStyle(el as Element);
-                return {
-                    scale: cs.scale,
-                    pressT: cs.getPropertyValue("--glass-btn-press-t").trim(),
-                };
-            });
-            mkdirSync(VISUAL_DIR, { recursive: true });
-            await page.screenshot({ path: resolve(VISUAL_DIR, `press-${scheme}.png`) });
-            await pressUp(btn);
-
-            // the press scalar lifted off 0 WITHIN the window (the sub-100ms iOS answer)
-            // AND it is coupled (the drive lifted, not a scale-only beat — P3).
-            const t = parseFloat(press.pressT);
-            if (!Number.isNaN(t)) {
-                expect(
-                    t,
-                    `--glass-btn-press-t (${press.pressT}) answered within ~60ms (the iOS press register, the coupled brightness leg)`,
-                ).toBeGreaterThan(0);
-            }
-        });
-
-        // ── (4) the mid-flight ABSORB re-seats velocity-continuously ──────────────
-        test("(4) ABSORB — a rapid double-tap re-seats the press value continuously (no restart jump)", async ({
-            page,
-        }) => {
-            await page.goto(BUTTONS_ROUTE);
-            await page.waitForLoadState("networkidle");
-            await setScheme(page, scheme);
-
-            const btn = page.locator(GLASS_BTN).first();
-            if ((await btn.count()) === 0) test.skip();
-            const box = await btn.boundingBox();
-            if (!box) test.skip();
-            if (!box) return;
-
-            const cx = box.x + box.width / 2;
-            const cy = box.y + box.height / 2;
-            const readT = () =>
-                btn.evaluate((el) =>
-                    parseFloat(
-                        getComputedStyle(el as Element)
-                            .getPropertyValue("--glass-btn-press-t")
-                            .trim(),
-                    ),
-                );
-
-            // The `press` spring (0.15/0.86) is FAST — it settles by ~80ms and the
-            // release decays just as quickly. The read windows are calibrated to the
-            // REAL spring for a WIDE, jitter-proof gap: press to near-1, release, let
-            // the release decay ~40ms (mid lands ≈ 0.3-0.45, well off the peak), then
-            // re-press and read ~55ms later (the re-target climbs it back to ≈ 0.8).
-            // The velocity-continuous re-seat reads a gap of ≈ +0.35-0.48; a restart-to-0
-            // would read LOWER than the mid-release. Driven via the real pointer handler.
-            await page.mouse.move(cx, cy);
-            await pressDown(btn);
-            await page.waitForTimeout(60); // press toward 1 (within the iOS window)
-            await pressUp(btn);
-            await page.waitForTimeout(40); // release spring mid-flight (value in (0,1))
-            const mid = await readT();
-            await pressDown(btn); // re-press mid-flight (re-targets the live spring to 1)
-            await page.waitForTimeout(55);
-            const after = await readT();
-            await pressUp(btn);
-
-            // the re-press climbs back toward 1 FROM the live mid position (the
-            // velocity-continuous re-seat — not a jump-to-0-then-restart). A genuine
-            // re-seat reads `after` ABOVE the mid-release (it climbed); a restart would
-            // dip first. We assert a real climb (not the trivial `>= 0` floor).
-            if (!Number.isNaN(mid) && !Number.isNaN(after)) {
-                expect(
-                    after,
-                    `the re-press value (${after}) climbed ABOVE the live mid-release (${mid}) — the velocity-continuous re-seat (no restart-to-0 jump)`,
-                ).toBeGreaterThan(mid);
-            }
-        });
-
         // ── (5) the universal eased-everywhere sweep (a menu-row) ─
         test("(5) UNIVERSAL — other animating surfaces move smooth + coupled (menu-row)", async ({
             page,
@@ -287,42 +173,6 @@ for (const scheme of SCHEMES) {
             // the sweep is a CAPTURE pass (the human reads "every element moves smooth
             // + coupled"); the binding machine assert is proof:spring-ease S6 (source).
             expect(true).toBe(true);
-        });
-
-        // ── (6) PRM — every spring snaps to its endpoint, zero in-between frames ───
-        test("(6) PRM — under reduce the press snaps (zero in-between transform frames), the fade kept", async ({
-            page,
-        }) => {
-            await page.emulateMedia({ reducedMotion: "reduce" });
-            await page.goto(BUTTONS_ROUTE);
-            await page.waitForLoadState("networkidle");
-            await setScheme(page, scheme);
-
-            const btn = page.locator(GLASS_BTN).first();
-            if ((await btn.count()) === 0) test.skip();
-            const box = await btn.boundingBox();
-            if (!box) test.skip();
-            if (!box) return;
-
-            await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-            await pressDown(btn);
-            // under PRM the drive jumps to its endpoint with no interpolation — read
-            // it almost immediately; it should already be at (or snapping to) its target.
-            await page.waitForTimeout(16);
-            const t = await btn.evaluate((el) =>
-                parseFloat(
-                    getComputedStyle(el as Element)
-                        .getPropertyValue("--glass-btn-press-t")
-                        .trim(),
-                ),
-            );
-            await pressUp(btn);
-            await page.emulateMedia({ reducedMotion: null });
-            // the gesture still CONFIRMS (the drive lifts) — the physics is off, not
-            // the function (PRM-safe by construction, P6).
-            if (!Number.isNaN(t)) {
-                expect(t, "the press drive lifted under PRM (the gesture confirms; the spring physics is off)").toBeGreaterThanOrEqual(0);
-            }
         });
     });
 }

@@ -24,7 +24,7 @@ import { describe, expect, it } from "vitest";
 //      form: a green latch over a held invariant reports RED forever.
 //
 // Both read AUTHORED CSS only. The JS inline blur channel (useElementMorph.ts,
-// useLiquidReveal.ts, useDockCtaReceive.ts) is structurally invisible here and is owned
+// useDockCtaReceive.ts) is structurally invisible here and is owned
 // by the motion rows.
 
 const root = join(process.cwd(), "src");

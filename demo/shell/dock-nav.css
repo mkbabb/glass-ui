@@ -115,5 +115,6 @@
 /* A keyboard navigation marks the new page's title. */
 .demo-main-scroller[data-route-focus="keyboard"]:focus [data-story-title] {
     border-radius: var(--radius-sm);
-    box-shadow: var(--focus-ring-shadow);
+    outline: var(--focus-ring-width) solid var(--focus-ring-color);
+    outline-offset: var(--focus-ring-offset);
 }

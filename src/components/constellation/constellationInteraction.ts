@@ -6,6 +6,7 @@
 // per-frame `stepField`; this module imports only the field TYPES from the core
 // (`import type` — no runtime cycle).
 
+import { springPreset, type SpringPresetName } from "../../composables/motion/spring/springPresets";
 import type {
     ConstellationField,
     ConstellationPinnedDrift,
@@ -16,28 +17,24 @@ import {
     DEFAULT_WANDER_IDLE,
     DEFAULT_WANDER_JITTER,
     DEFAULT_WELL_CONFIG,
-    WARP_RESPONSE,
-    WARP_ZETA,
     DEFAULT_PINNED_DRIFT_FRAC,
     DEFAULT_PINNED_DRIFT_DUR,
     DEFAULT_PINNED_DRIFT_IDLE,
     DEFAULT_PINNED_DRIFT_JITTER,
 } from "./constants";
 
-// The CONFIG-DEFAULT constants (the warp spring + gravity-well + wander cadence
-// defaults the `--constellation-*` tokens override) live in the feature-dir constants
-// home and ship from THERE — this module consumes them and holds no barrel-freezing
-// re-export (BK #19 W-SHIM-PURGE). The algorithm-LOCAL physics tuning below (the well
-// cool/ramp rates, the dt-clamp, the settle band) stays INTERNAL — it travels with the
-// algorithm, not the package config surface.
+// The config defaults (the gravity well's and the wander cadence's, which the
+// `--constellation-*` tokens override) live in the folder's constants and ship from there.
+// The physics tuning below (the well's cool and ramp rates, the dt clamp, the settle band)
+// stays internal: it travels with the algorithm, not the package's config surface.
 
 /**
- * Read the NUMERIC interaction-tuning tokens (the warp spring + the gravity-well
- * gains) off a canvas's resolved custom properties once on mount,
- * via `parseFloat`, NOT per-frame `getComputedStyle` (the hot loop stays clean).
- * Returns `{ warp, well }` configs the field carries; every member falls back to
+ * Read the NUMERIC interaction-tuning tokens (the gravity-well gains and the wander
+ * cadence) off a canvas's resolved custom properties once on mount, via
+ * `parseFloat`, NOT per-frame `getComputedStyle` (the hot loop stays clean).
+ * Returns the `{ warp, well, wander }` configs the field carries; every member falls back to
  * the shipped default when the token is absent (an SSR / no-token mount reads the
- * byte-identical spring). The tokens are PLAIN numbers (`0.55`, `12000`), immune
+ * byte-identical spring). The tokens are PLAIN numbers (`340`, `12000`), immune
  * to the `light-dark()`-into-Canvas2D leak (they never reach a `fillStyle`).
  */
 export function readInteractionConfig(canvas: HTMLCanvasElement): {
@@ -45,7 +42,7 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
     well: ConstellationWellConfig;
     wander: { minIdle: number; jitter: number };
 } {
-    const warp: ConstellationWarpConfig = { response: WARP_RESPONSE, zeta: WARP_ZETA };
+    const warp: ConstellationWarpConfig = { spring: WARP_SPRING };
     const well: ConstellationWellConfig = { ...DEFAULT_WELL_CONFIG };
     const wander = { minIdle: DEFAULT_WANDER_IDLE, jitter: DEFAULT_WANDER_JITTER };
     if (typeof window === "undefined") return { warp, well, wander };
@@ -56,8 +53,6 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
         const n = Number.parseFloat(raw);
         return Number.isFinite(n) ? n : fallback;
     };
-    warp.response = readNum("--constellation-warp-response", WARP_RESPONSE);
-    warp.zeta = readNum("--constellation-warp-zeta", WARP_ZETA);
     well.gain = readNum("--constellation-well-gain", DEFAULT_WELL_CONFIG.gain);
     well.reach = readNum("--constellation-well-reach", DEFAULT_WELL_CONFIG.reach);
     well.ramp = readNum("--constellation-well-ramp", DEFAULT_WELL_CONFIG.ramp);
@@ -82,17 +77,9 @@ export function readInteractionConfig(canvas: HTMLCanvasElement): {
 // the substrate's ONE rAF. The keyframes.js `(response, dampingFraction)` PARAM
 // model is reused (ω₀ = 2π/response, ζ = dampingFraction) but NOT its rAF.
 
-// The warp-spring DEFAULTS (`WARP_RESPONSE`/`WARP_ZETA`) live in `./constants`.
-//
-// `WARP_RESPONSE` is the keyframes.js `(response, dampingFraction)` model's ANGULAR
-// PERIOD (the SwiftUI `.spring(response:)` axis), `ω₀ = 2π/response` — NOT a
-// settle-duration. At ζ=1 the 2%-settle lands at `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`
-// (the `(1 + ω₀t)e^(−ω₀t)` critically-damped envelope); the shipped 0.55 settles
-// at ≈0.51s. The engine keeps the keyframes.js
-// `ω₀ = 2π/response` convention (the shared house model — `regen-spring-tokens.mjs`,
-// `keyframes.d.ts:860-882`) and mints NO second ω formula; the SEMANTIC honesty
-// (period, not settle) lives in this doc + the token comment + the settle-time unit
-// assertion, so a consumer setting the token gets the documented behaviour at ANY ζ.
+/** The warp's spring: the `world` row, critically damped, so a focal mark never rings.
+ *  The integrator reads the row as keyframes.js does (`ω₀ = 2π/response`). */
+const WARP_SPRING: SpringPresetName = "world";
 
 /** dt clamp (s) — guards a tab-throttle / offscreen-park-resume gap from teleporting. */
 const WARP_DT_CLAMP = 0.05; // ≈50ms; a clamped dt resolves the park-mid-warp teleport for free.
@@ -138,8 +125,8 @@ export function nearestNode(
  *
  *   x += v·dt ;  v += (−2ζω·v − ω²·(x − target))·dt
  *
- * Reads `(response, ζ)` from `field.warpCfg` (the tokenised override),
- * falling back to the shipped `WARP_RESPONSE`/`WARP_ZETA` defaults. `ω = 2π/response`
+ * Reads `(response, ζ)` off the preset `field.warpCfg.spring` names, `world` when it
+ * names none. `ω = 2π/response`
  * is the keyframes.js `(response, dampingFraction)` convention (the SHARED house
  * model — `ω₀` is the angular frequency, `response` its ANGULAR PERIOD, NOT a
  * settle-duration; at ζ=1 the 2%-settle is `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`). NO
@@ -153,10 +140,9 @@ export function warpStep(field: ConstellationField, dt: number): void {
     if (!warp || warp.targetIdx < 0 || warp.targetIdx >= nodes.length) return;
     if (!(dt > 0)) return;
     const h = Math.min(dt, WARP_DT_CLAMP);
-    // ω/ζ from the tokenised config, else the shipped defaults —
-    // `ω = 2π/response` (the keyframes.js angular-period convention, unchanged).
-    const response = field.warpCfg?.response ?? WARP_RESPONSE;
-    const zeta = field.warpCfg?.zeta ?? WARP_ZETA;
+    // ω/ζ off the preset's row — `ω = 2π/response` (the keyframes.js angular-period
+    // convention).
+    const { response, dampingFraction: zeta } = springPreset(field.warpCfg?.spring ?? WARP_SPRING);
     const omega = (2 * Math.PI) / response;
     const target = nodes[warp.targetIdx];
     // Per-axis critically-damped step (semi-implicit Euler — velocity first,

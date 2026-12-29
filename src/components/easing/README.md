@@ -101,10 +101,11 @@ change the ink stroke reveals left to right over `--duration-slow` on
 sweep. A DRAG is deliberately exempt: it is a continuous edit of one curve, not the
 arrival of a new one. `<EasingCurve>` takes the sweep as the `drawn` prop and keeps no
 state of its own; the default is `true`, so a plot that is merely shown is shown
-finished.
+finished. `progress`, 0 to 1, puts a marker on the first ink stroke. Its height is read off
+that stroke's path, so the path keeps to absolute `M`, `L`, `H`, `V` and `C`; one with any other
+command is drawn with no marker.
 
-The mechanism is the `clip-path` WIPE — `<HandMark>`'s second draw-on arm — and not
-its `stroke-dashoffset` one, because every stroke here carries
+The mechanism is a `clip-path` WIPE and not a `stroke-dashoffset` one, because every stroke here carries
 `vector-effect: non-scaling-stroke` and Chrome does not gate the paint by
 `stroke-dashoffset` under it. Measured by rasterizing the stroke and counting painted
 pixels: untouched **2998**, `pathLength="1"` + `dashoffset: 1` **2827**, the same sweep

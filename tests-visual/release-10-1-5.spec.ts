@@ -16,7 +16,7 @@
 //
 // Critique round 1 (docs/release-10.1.5/critique-1.md), RED on the round-0 branch
 // (0162d71cf) and GREEN after the fix round:
-//   c1  (D1) a value mark is the thumb's centre at that value; the loupe's value point too
+//   c1  (D1) a value mark is the thumb's centre at that value
 //   c2  (D2) coarse: the `-sm` rung stays below the default for every non-field reader;
 //       an sm field still floors at 16px
 //   c3  (D3) the disabled scrubber dims its thumb with its fill
@@ -435,9 +435,7 @@ test("g5 the DropdownMenuItem icon-to-label gap is the icon-slot token, the dock
 
 /* ── critique round 1 ───────────────────────────────────────────────────────── */
 
-test("c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre", async ({
-    page,
-}) => {
+test("c1 a value mark is the thumb's centre at that value, on every axis", async ({ page }) => {
     await open(page, "scene=marks");
     const rows = await page.evaluate(() =>
         [...document.querySelectorAll<HTMLElement>("[data-witness]")].map((row) => {
@@ -470,35 +468,6 @@ test("c1 a value mark is the thumb's centre at that value, on every axis; the lo
         expect(on, `${cell}: a mark at the value`).toBeTruthy();
         expect(Math.abs(on.at - row.thumbCentre), `${cell}: mark = thumb centre`).toBeLessThanOrEqual(0.5);
     }
-
-    // The loupe: grasp the on-25 thumb and read the lens's value point against it.
-    const thumb = page.locator('[data-witness="on-25"] .slider-thumb');
-    const box = (await thumb.boundingBox())!;
-    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-    await page.mouse.down();
-    await settle(page, 400);
-    const loupe = await page.evaluate(() => {
-        const lens = document.querySelector<HTMLElement>(".glass-loupe");
-        const row = document.querySelector('[data-witness="on-25"]')!;
-        const track = row.querySelector<HTMLElement>(".slider-track")!;
-        const thumb = row.querySelector<HTMLElement>(".slider-thumb")!;
-        // Layout, not the held squish: the lane's centre law from the live value.
-        const p = Number(thumb.getAttribute("aria-valuenow")) / 100;
-        const d = thumb.offsetWidth;
-        const centre = d / 2 + p * (track.offsetWidth - d);
-        return {
-            mounted: !!lens,
-            p,
-            x: lens ? Number.parseFloat(lens.style.getPropertyValue("--loupe-x")) : NaN,
-            fillW: lens ? Number.parseFloat(lens.style.getPropertyValue("--loupe-fill-w")) : NaN,
-            centre,
-            fillEnd: centre + d / 2,
-        };
-    });
-    await page.mouse.up();
-    expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);
-    expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
-    expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);
 });
 
 test.describe("coarse phone, round 1", () => {

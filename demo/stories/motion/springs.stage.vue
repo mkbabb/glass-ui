@@ -92,7 +92,6 @@ defineExpose({ play });
             class="springs-plot"
             :strokes="[{ d: path }]"
             :progress="t"
-            :travel="value"
             :clipped="clipped"
             :drawn="drawn"
             label="Response over time"

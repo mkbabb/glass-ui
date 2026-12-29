@@ -14,7 +14,7 @@ import { describe, expect, it } from "vitest";
 // SCOPE, and why it is not the ledger's wording. The disposition ledger proposed
 // "every Kind-5 drive token carries an `@property` registration under
 // `src/styles/tokens/property-regs*.css`". Measured, that assertion is RED on ELEVEN
-// of the table's twelve rows, not on `--card-press-t` alone: only `--glass-btn-press-t`
+// of the table's twelve rows, not on `--card-press-t` alone: none
 // is registered there, `--dock-morph-t` is registered in `components/dock/styles/index.css`,
 // and the remaining ten are choreography knobs the table's own preamble distinguishes
 // from the registered 0..1 scalars (`--scroll-cascade-rise` is a length; registering it

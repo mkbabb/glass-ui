@@ -40,14 +40,6 @@
     --configurator-section-size: var(--type-heading);    /* 25.9px — φ section rung (F10 widen) */
     --configurator-section-weight: 400;                   /* the heading weight */
 
-    /* The SINGLE-COLUMN stage-row FLOOR. Below `lg` the
-       Configurator stacks stage-over-aside; a percentage stage height against
-       an INDEFINITE auto-row resolves to 0 (the GooBlob hero painted 0×0 on a
-       phone). The single-column band's `grid-template-rows` floors the stage
-       row at this DEFINITE `minmax(…)` minimum so the percentage resolves;
-       the aside row takes the remainder and scrolls internally. */
-    --configurator-stage-min: 18rem;                      /* 288px — the mobile live-specimen stage floor */
-
     /* 2. Preset-row PRIMARY-AFFORDANCE lift. The preset picker is the primary
           interaction (C6-10); D6-3's defect is the preset row being spatially
           CRAMPED. This token's binding SEMANTIC is the preset row's SPATIAL

@@ -51,7 +51,7 @@ PRM behavior.
    follow at their own size and write no squish. PRM: the gesture still functions, the
    squish is off, the release is an instant nearest-snap.
 5. **FOCUS-RING** — *the keyboard-reachable cue,* the non-motion a11y affordance distinct
-   from hover. The `.focus-ring` utility keyed off `--focus-ring-shadow`
+   from hover. The `.focus-ring` utility keyed off `--focus-ring-color`
    (`utilities/base.css`), consumed at every interactive atom's CVA base. EVERY
    keyboard-operable element carries it (WCAG 2.4.7 / 2.1.1). NOT a motion register; it
    is the always-present a11y floor beside the four motion affordances — F is NEVER `—`
@@ -59,7 +59,7 @@ PRM behavior.
 
 **The sixth register is OUT of this set by design (the reveal-surface bloom).** The
 top-layer reveal surfaces (Tooltip/Popover/Dialog/Drawer/HoverCard/menu content) carry
-the `.glass-reveal` SURFACE-BLOOM (`glass/reveal.css` + `useLiquidReveal`) — a SURFACE
+the `.glass-reveal` SURFACE-BLOOM (`glass/reveal.css`) — a SURFACE
 that APPEARS, not an ELEMENT a pointer touches. It is recorded in the map (the
 reveal-surface row) so the gate does not red a Dialog for "no hover-lift," but it is NOT
 one of the five pointer affordances; it carries the bloom + focus-trap as its own floor.
@@ -76,7 +76,7 @@ the SFC template + the CVA `index.ts`).
 
 | element class | dir | H | G | P | D | F | delivering primitive(s) / source |
 |---|---|---|---|---|---|---|---|
-| **Button** (glass: default/glass/primary-audacious) | ui/button | ✓ `scale-hover` | ✓ `v-specular` auto-arm | ✓ `useSpringPress`+`tap-squish` `--glass-btn-press-t` | — | ✓ `.focus-ring` | `useSpringPress.ts`·`vSpecular.ts`·`index.ts` CVA base; press reads the eased `press` register (`BC.W-SPRING-EASE`) |
+| **Button** (glass: default/glass/primary-audacious) | ui/button | ✓ `scale-hover` | ✓ `v-specular` auto-arm | ✓ `useSpringPress`+`tap-squish` | — | ✓ `.focus-ring` | `useSpringPress.ts`·`vSpecular.ts`·`index.ts` CVA base; press reads the eased `press` register (`BC.W-SPRING-EASE`) |
 | **Button** (solid/destructive/link/secondary/outline/ghost) | ui/button | ✓ `scale-hover` | — (opaque, no glass-tier `::before`) | ✓ `.tap-squish` `:active` + `useSpringPress` | — | ✓ `.focus-ring` | `index.ts` `transition-control`; the gleam is glass-tier-only (recorded) |
 | **DockIconButton** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `tap-squish`/`:active` | — | ✓ `.focus-ring` | `DockIconButton.vue`·`dock/styles/controls/icon-button.css` |
 | **DockTabButton / DockSelectTrigger / DockDropdownTrigger** | custom/dock | — (no hover scale, U/B8r I-2) | ✓ `v-specular` | ✓ `:active` press | — | ✓ `.focus-ring` (`dock.css`) | `dock/styles/controls/triggers.css`·`dock/styles/controls/tab-button.css` |
@@ -95,7 +95,7 @@ the SFC template + the CVA `index.ts`).
 | **AccordionTrigger** (clickable header) | ui/accordion | ✓ `transition-control` hover | — | ✓ `.tap-squish` `:active` | — | ✓ `.focus-ring` | `AccordionTrigger.vue` (`tap-squish focus-ring transition-control`); the content REVEAL is the surface-bloom |
 | **CollapsibleTrigger** (clickable header) | ui/collapsible | ✓ `transition-control` hover | — | ✓ `.tap-squish` `:active` | — | ✓ `.focus-ring` | `CollapsibleTrigger.vue` (`tap-squish focus-ring transition-control`); the content REVEAL is the surface-bloom (the AccordionTrigger twin) |
 | **composed-Button host** (CarouselNext/Previous, DataTable sort+pagination, MultiSelect chips, NumberField steppers) | ui/carousel, ui/data-table, ui/multi-select, ui/number-field | ✓ (inherits Button `scale-hover`) | ✓ (Button glass gleam) | ✓ (inherits Button `useSpringPress`+`tap-squish`) | — | ✓ (inherits Button `.focus-ring`) | the operable child composes `<Button>` (`from '../button'`) → it IS a Button, inheriting the full Button floor (the routing fence — no second affordance engine) |
-| **Tooltip / Popover / HoverCard / Dialog / Drawer / Sheet content** (top-layer reveals) | ui/tooltip, ui/popover, ui/hover-card, ui/dialog, ui/drawer, ui/sheet | — (a surface BLOOMS, it does not hover-lift) | — | — | (Drawer: ✓ snap-drag) | ✓ (the trigger carries focus; the surface traps it) | `glass/reveal.css`·`useLiquidReveal.ts` — the SIXTH-register SURFACE-BLOOM (recorded, off the five-pointer-affordance set) |
+| **Tooltip / Popover / HoverCard / Dialog / Drawer / Sheet content** (top-layer reveals) | ui/tooltip, ui/popover, ui/hover-card, ui/dialog, ui/drawer, ui/sheet | — (a surface BLOOMS, it does not hover-lift) | — | — | (Drawer: ✓ snap-drag) | ✓ (the trigger carries focus; the surface traps it) | `glass/reveal.css` — the SIXTH-register SURFACE-BLOOM (recorded, off the five-pointer-affordance set) |
 
 A `—` cell is recorded-not-befitting (the proportion fence — the gate does NOT demand
 every affordance on every element, it demands the MAPPED floor). The reveal-surface row
@@ -110,7 +110,7 @@ it is NOT counted against the "no inert pointer-element" floor.
   source carries NO such class reds (the map-says-yes / source-says-no catch).
 - **The FOCUS-RING is the HARD a11y floor (WCAG 2.4.7 / 2.1.1, never `—`).** Every
   keyboard-operable (non-reveal-surface) element resolves a visible focus indicator
-  (`.focus-ring`'s `--focus-ring-shadow`, OR reka's roving-tabindex focus). F is NEVER
+  (`.focus-ring`'s outline, OR reka's roving-tabindex focus). F is NEVER
   `—` on an operable element; only the reveal-surface sixth-register set is exempt.
 - **No desynced AND no abrupt affordance (the §F lag root + the no-abrupt bar).** The
   hover-visual channel (bg/border/color/shadow + scale) rides ONE register (`--spring-smooth`),

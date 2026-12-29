@@ -3,7 +3,7 @@
 // The slider is the library's most-consumed dragging surface and the only one that did
 // not speak the house drag idiom: a full census of the published CSS found 47 cursor
 // rules and not one whose selector matched `.glass-slider`, `.slider-track`,
-// `.slider-range`, `.slider-thumb` or `.glass-loupe`. The scrubber rendered the default
+// `.slider-range` or `.slider-thumb`. The scrubber rendered the default
 // arrow, so nothing on screen said "pull me".
 //
 // The idiom is already in the tree and is adopted verbatim rather than invented:

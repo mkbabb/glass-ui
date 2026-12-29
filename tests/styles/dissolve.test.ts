@@ -34,12 +34,10 @@ import { describe, expect, it } from "vitest";
 import { FRAME_MS } from "../../src/composables/motion/core/constants";
 import {
     CORNER_AFFORDANCE,
-    DISSOLVE_DIALECTS,
     VAPORIZE_CONSTANTS,
     backdropOutlivesPanel,
     channelFraction,
     cornerAffordanceOffset,
-    dissolveDialect,
     inkBlurFraction,
 } from "../../src/composables/motion/dissolve/dissolveGrammar";
 
@@ -637,20 +635,7 @@ describe("the census — who releases a backdrop, and how many of them there are
     });
 });
 
-describe("the dialect table — five exits, one built here", () => {
-    it("names an owner for every dialect this row does not build", () => {
-        expect(DISSOLVE_DIALECTS).toHaveLength(5);
-        for (const row of DISSOLVE_DIALECTS) {
-            expect(row.owner, row.dialect).toMatch(/#\d+/);
-            expect(row.comment.length).toBeGreaterThan(0);
-        }
-        const built = DISSOLVE_DIALECTS.filter((row) => row.built).map((row) => row.dialect);
-        // The row dissolve is not a sixth recipe: TR#30 folds it into the vaporize as two
-        // of the four amendments, so both rows point at the same built mechanism.
-        expect(built.sort()).toEqual(["row-dissolve", "vaporize"]);
-        expect(dissolveDialect("vaporize").owner).toBe("#30 W-DISSOLVE");
-    });
-
+describe("the measured ratio", () => {
     it("keeps the measured ratio in ONE place — the table, and nowhere in src/", () => {
         // The census that matters: the measurement lives in the table, and the cascade
         // SPENDS it as the stop each channel lands on (checked against `channelFraction`

@@ -47,8 +47,7 @@
    (text surfaces · bits · the shared edge) in one place, same `@layer components`.
    The source-order move is SAFE by census, not by hope — no element composes both
    `.glass-capsule` (the only other `(0,1,0)` box-shadow rule downstream) and
-   `.glass-control-edge`; the three that compose `.glass-capsule-hover` collide only
-   at `:hover`, which outranks both. */
+   `.glass-control-edge`. */
 @layer components.glass {
     .glass-control-edge {
         box-shadow:

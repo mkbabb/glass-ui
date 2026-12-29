@@ -79,7 +79,7 @@ The keyframes.js `useSpringOrchestrator` composable (§Composables) accepts both
 
 The `--spring-gentle` curve (ζ=0.85, < 1% overshoot) lives alongside as the patient-settle variant for scroll-driven choreography and ambient transitions; it is the smooth-bouncy bridge for cases where `smooth` reads as too inert. See §Easing → Spring curves for the full `linear()` interpolation values.
 
-**The Cartoon punch — `--ease-cartoon-punch` (§Easing).** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) names its loud arrival `--ease-cartoon-punch`, which is the panel spring itself. Its exaggeration lives in a surface's keyframe stops (the cel slam's anticipation and punch) and in `--motion-weight`, not in a curve past the spring fence. A line that plays the token takes the panel's own clock, `--spring-panel-duration`. PRM collapses it to `--ease-standard` (§L5).
+**The Cartoon punch.** The springs are the calm Liquid-Glass vocabulary, and nothing in glass overshoots past the panel spring (about 4%). The Cartoon register (§L4; §Shadows, the moving cast) has no curve of its own: its exaggeration lives in a surface's keyframe stops (the cel slam's anticipation and punch) and in `--motion-weight`, not in a curve past the spring fence. A spatial morph that should overshoot plays `--spring-panel` on `--spring-panel-duration`, and an arrival plays `--spring-present`.
 
 **Two cubic-bezier fallbacks** coexist as the substrate-cheap path for micro-interactions and the iOS-native decelerate register:
 
@@ -122,9 +122,9 @@ Disney's 12 principles are the canonical taxonomy for UI motion. **The library s
 | 2   | **Anticipation**             | a control dips before it launches; a sheet pulls back before sliding up                    | the cel slam's sink-and-squish keyframe stop (§L2); `--motion-weight`                                                          |
 | 5   | **Follow-through / overlap** | a child glyph settles _after_ its parent; a label cross-fades trailing the indicator glide | `useStagger` / `useStaggerReveal` per-element delay (× `--motion-weight`)                                                      |
 | 6   | **Slow in / slow out**       | every non-spring decelerates                                                               | `--ease-standard`; springs carry it intrinsically                                                                              |
-| 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useLiquidReveal` source-rect FLIP path — a real curve, not a line |
+| 7   | **Arc**                      | a morph travels a curved path, not a straight lerp                                         | the fission `--split-dx`/`--split-dy` two-axis travel + the `useElementMorph` source-rect FLIP path — a real curve, not a line |
 | 9   | **Timing**                   | tap < 250ms; transition 400–600ms; modal 500–800ms                                         | `--duration-fast` / `-base` / `-slow` (§Duration)                                                                              |
-| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2), capped at the panel spring, which `--ease-cartoon-punch` names                                        |
+| 10  | **Exaggeration**             | spring overshoot; pull-to-refresh elastic; the cartoon PUNCH                               | `--spring-bouncy` (§L2), capped at the panel spring                                        |
 | 11  | **Solid drawing**            | glass depth conveys z; the cartoon layered-offset shadow gives a 2.5-D pop                 | the §L1 seven-tier ladder + `--z-*`; the §Shadows Cartoon register                                                             |
 | 12  | **Appeal**                   | distinctive personality — refraction, blob/meatball morph, technicolor punch               | `<Aurora>` + the meatball goo (§L7) + the Cartoon register                                                                     |
 
@@ -176,7 +176,7 @@ Every glass, motion, and meatball precept must render **identically perfect in C
 **Sanctioned (identical on both engines):**
 
 - **Compositor channels only for steady-state animation** — `transform`, `opacity`, and a surface's OWN `filter` (blur-settle, brightness) are GPU-composited on both engines.
-- **Meatball goo = a STATIC inline-SVG `filter: url()` over a frozen layer** — the `feGaussianBlur` + `feColorMatrix` alpha-threshold goo (`DockGooFilter` / `GlassGooFilter` / `#glass-goo`, `fission-bridge.css`) is applied to a layer whose _children_ move on `transform`; the filter element itself is static. The merge is a **real metaball** — two blurred shapes whose alpha thresholds fuse at the waist (necks stretch, thin, and SNAP), **never a naive ellipsoid tween**. **`color-interpolation-filters: sRGB` is mandatory**: WebKit renders SVG filters in sRGB _regardless_ of the `color-interpolation-filters` value (a known WebKit limitation ~~— see `WatercolorDot.vue`~~ [BK #55 · 2026-08-07: the provenance citation is REMOVED and deliberately NOT re-pointed — `WatercolorDot.vue` relocated to value.js and a citation may not point at an absent component. Stated standalone: the limitation is the engine's, not one component's, and the surviving in-repo declarations of `color-interpolation-filters="sRGB"` are `src/components/handmark/texture.ts:46` and `src/styles/paper.css:97`]), while Chrome/FF honor `linearRGB`; declaring `sRGB` forces Chrome to match WebKit's forced-sRGB threshold so the waist reads identically on both (the live filters already set it).
+- **Meatball goo = a STATIC inline-SVG `filter: url()` over a frozen layer** — the `feGaussianBlur` + `feColorMatrix` alpha-threshold goo (`DockGooFilter` / `GlassGooFilter` / `#glass-goo`, `fission-bridge.css`) is applied to a layer whose _children_ move on `transform`; the filter element itself is static. The merge is a **real metaball** — two blurred shapes whose alpha thresholds fuse at the waist (necks stretch, thin, and SNAP), **never a naive ellipsoid tween**. **`color-interpolation-filters: sRGB` is mandatory**: WebKit renders SVG filters in sRGB _regardless_ of the `color-interpolation-filters` value (a known WebKit limitation ~~— see `WatercolorDot.vue`~~ [BK #55 · 2026-08-07: the provenance citation is REMOVED and deliberately NOT re-pointed — `WatercolorDot.vue` relocated to value.js and a citation may not point at an absent component. Stated standalone: the limitation is the engine's, not one component's, and the surviving in-repo declaration of `color-interpolation-filters="sRGB"` is in `src/styles/paper.css`]), while Chrome/FF honor `linearRGB`; declaring `sRGB` forces Chrome to match WebKit's forced-sRGB threshold so the waist reads identically on both (the live filters already set it).
 - **`@supports` + PRM floors** — every glass / motion / goo precept ships its degraded arm (`@supports not (backdrop-filter)` solid arm; PRM → instant topology swap, zero neck frames).
 
 **Forbidden (breaks or janks on WebKit):**
@@ -308,12 +308,6 @@ Generated from damped spring physics. Use `easing-function: var(--spring-*)` or 
            0.9964, 1.0038, 1.0061, 1.006, 1.0049, 1.0036, 1.0024, 1.0015,
            1.0008, 1.0004, 1.0002, 1.0001, 1, 1, 1, 1)
     ```
-
-### Cartoon punch (the panel spring)
-
-The Cartoon register's motion half (§L2, §Shadows). `--ease-cartoon-punch` is `var(--spring-panel)`: it overshoots about 4% and never dips below origin. A transition pairs it with `--spring-panel-duration`; over a shorter length the curve plays faster than its spring. PRM → `--ease-standard`. Not a `SPRING_PRESETS` row of its own.
-
-- **`--ease-cartoon-punch`**: `var(--spring-panel)`
 
 ### Cubic-bezier (fallback, exits, non-spring)
 
@@ -482,7 +476,7 @@ Offset-0 elevation token, no directional Y bias. Use case: dock-hosted icons (ri
 
 ### Cartoon shadows (offset, layered) — the Cartoon register
 
-The cartoon shadow is not just an elevation token — it is the **visual half of the Cartoon register** (its motion half is `--ease-cartoon-punch`, §L2). The 1940s-technicolor reading: a surface pops off the page in bold, layered offset planes that **punch** when it moves. The live token source (`src/styles/tokens/shadow.css`) is the `color-mix` form below — **never raw `rgba(0,0,0,…)`** (the prior doc showed stale hardcoded black). The cast rides `--shadow-color` (which resolves to `var(--foreground)`), so it re-tints by construction across light/dark — a near-black ink stamp in light, near-white in dark:
+The cartoon shadow is not just an elevation token — it is the **visual half of the Cartoon register** (its motion half is the cel slam's keyframes, §L2). The 1940s-technicolor reading: a surface pops off the page in bold, layered offset planes that **punch** when it moves. The live token source (`src/styles/tokens/shadow.css`) is the `color-mix` form below — **never raw `rgba(0,0,0,…)`** (the prior doc showed stale hardcoded black). The cast rides `--shadow-color` (which resolves to `var(--foreground)`), so it re-tints by construction across light/dark — a near-black ink stamp in light, near-white in dark:
 
 ```
 --shadow-cartoon-sm: -3px 2px 1px color-mix(in srgb, var(--shadow-color) 10%, transparent),
@@ -623,7 +617,7 @@ Every interactive element implements the four-state contract plus focus and togg
 | Hover                         | Scale up, or bg tint               | `--scale-hover` (1.08) · `--scale-hover-dock` (1.1)                                                                                             |
 | Active / pressed              | Scale down                         | `--scale-press` (0.96, the canonical iOS rung — see §L3) · `--scale-press-btn` (0.97; aliases `--scale-press-sm`) · `--scale-press-dock` (0.92) |
 | Disabled                      | Reduced opacity, no pointer events | `--opacity-disabled` (0.50)                                                                                                                     |
-| Focus-visible                 | Ring + glow                        | `--focus-ring-shadow`: 0 0 0 2px rgba(ring, 0.30), 0 0 8px rgba(ring, 0.15)                                                                     |
+| Focus-visible                 | An outline outside the edge        | `--focus-ring-width` of `--focus-ring-color`, `--focus-ring-offset` clear of the edge                                                           |
 | `aria-pressed` / `.is-active` | Tinted bg, full-opacity text       | Component-scoped                                                                                                                                |
 
 ### Composable base classes
@@ -631,7 +625,7 @@ Every interactive element implements the four-state contract plus focus and togg
 - `.interactive-item`—bg-tint four-state (50% accent) + focus ring
 - `.active-scale`—atomic `:active { transform: scale(0.97) }`
 - `.disabled-base`—atomic `:disabled { opacity + pointer-events }`
-- `.focus-ring`—atomic `:focus-visible { box-shadow: var(--focus-ring-shadow) }`
+- `.focus-ring`—atomic `:focus-visible { outline: var(--focus-ring-width) solid var(--focus-ring-color) }` at `--focus-ring-offset`
 
 ### Press-scale tokens
 
@@ -1010,7 +1004,7 @@ paired with `<Badge variant="outline" size="md">`. The `outline` variant supplie
 - Color `var(--muted-foreground)`
 - Hover: 85% bg lighten, 20% foreground border, 15% foreground color, `transform: scale(1.08)`
 - Active: `transform: scale(0.95)`
-- Focus-visible: `box-shadow: var(--focus-ring-shadow)`
+- Focus-visible: the `.focus-ring` outline
 - Disabled: 50% opacity, `cursor: not-allowed`
 - `.is-active` / `[aria-pressed="true"]`: 10% foreground bg, 25% foreground border
 
@@ -1328,7 +1322,7 @@ The canonical mechanism for letting a consumer retint or reshape a primitive's i
 2. **Primitive surfaces the token in DESIGN.md**: a token row in the component's section, with the property name, accepted value type, and default. This is the contract.
 3. **Consumer overrides via inline style OR a wrapper class**: `<Primitive :style="{ '--token-name': '...' }">` or `.consumer-wrap { --token-name: ...; }`. Either form reaches every descendant via the cascade.
 
-**Worked example—Metric ledger geometry.** `MetricStack` owns the shared responsive grid and each `MetricRow` reads it through subgrid. Product-specific phase tint and animation stay outside the static metric family, so no internal selector or compatibility token is required.
+**Worked example—Metric ledger geometry.** A ledger's page owns the shared responsive grid, and each `Metric` with `posture="row"` reads its columns through subgrid. Product-specific phase tint and tabular columns are the page's own.
 
 **Worked example—Timeline groove thickness.** `<Timeline>` reads `var(--timeline-track-h)` on its `.tl__track` selector. The consumer sets the variable on the wrapping context (`.timeline-wrap { --timeline-track-h: 0; }` collapses the groove to a bare marker strip) and the cascade flows into the primitive's internal selectors — no `:deep()` reach, and one knob rather than a private dialect of fourteen. [2026-08-07 · BK #46] ~~the `--timeline-continuous-fill-opacity` example~~ struck with its variant.
 

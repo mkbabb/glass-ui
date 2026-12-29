@@ -1,17 +1,11 @@
 # Metric
 
-One static numeric-readout atom, plus two layout composers, at
-`@mkbabb/glass-ui/metric`.
+One static numeric-readout atom, at `@mkbabb/glass-ui/metric`.
 
 ```vue
 <Metric value="94.2" unit="Mbps" label="Download" />
 <Metric posture="cell" :value="18" unit="ms" label="Latency" :delta="-3" />
 <Metric :value="12400" compact label="Requests" />
-
-<MetricStack density="compact">
-    <MetricRow><Metric posture="row" label="Download" value="94.2" unit="Mbps" /></MetricRow>
-    <MetricRow><Metric posture="row" label="Upload" value="11.8" unit="Mbps" /></MetricRow>
-</MetricStack>
 ```
 
 `Metric` is the only thing here that paints. Its four parts are **value · unit ·
@@ -19,8 +13,8 @@ label · delta**, and `posture` — `inline` (default) · `stacked` · `cell` ·
 is how it arranges them. A cell is a posture of one readout, not a second
 component; so is a row.
 
-`MetricRow` and `MetricStack` are pure layout composers: subgrid placement and one
-density axis, zero visual authority of their own.
+A stack of labelled readings is the page's own grid: give each `posture="row"` readout the
+grid's columns with `grid-template-columns: subgrid`.
 
 Finite numbers including `0` and `-0`, plus nonblank strings, are readings. Blank
 strings, non-finite numbers, `null`, and `undefined` use the placeholder. `loading`

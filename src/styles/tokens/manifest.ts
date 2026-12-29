@@ -39,7 +39,7 @@ export const semanticTokens = {
     ],
     shadow: [
         "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-xl",
-        "--shadow-card", "--shadow-dock", "--shadow-modal", "--focus-ring-shadow",
+        "--shadow-card", "--shadow-dock", "--shadow-modal",
     ],
     motion: [
         "--duration-fast", "--duration-normal", "--duration-slow",

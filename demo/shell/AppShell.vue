@@ -251,7 +251,7 @@ onMounted(() => {
              nothing, then paints as a real control at the rail's own inset. -->
         <a
             href="#demo-main"
-            class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-pill focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:font-medium focus-visible:text-foreground focus-visible:shadow-[var(--focus-ring-shadow)]"
+            class="sr-only focus-visible:not-sr-only focus-visible:absolute focus-visible:left-4 focus-visible:top-4 focus-visible:z-50 focus-visible:rounded-pill focus-visible:bg-card focus-visible:px-4 focus-visible:py-2 focus-visible:text-small focus-visible:font-medium focus-visible:text-foreground focus-ring"
             data-shell-region="skip-to-content"
             @click.prevent="onSkipToContent"
             >Skip to content</a

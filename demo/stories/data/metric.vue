@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Metric, MetricRow, MetricStack } from "@glass/components/metric";
+import { Metric } from "@glass/components/metric";
 import StoryPage from "../../chassis/page/StoryPage.vue";
 import StoryStage from "../../chassis/stage/StoryStage.vue";
 import StoryVariants from "../../chassis/variants/StoryVariants.vue";
@@ -29,14 +29,10 @@ import { Metric } from "@mkbabb/glass-ui/metric";
             <StoryVariants>
                 <StoryVariantRow label="Layouts">
                     <Metric posture="cell" label="Queue" :value="18" :delta="-4" class="metric-cell" />
-                    <MetricStack density="compact" class="metric-ledger">
-                        <MetricRow>
-                            <Metric posture="row" label="Latency" :value="42.8" unit="ms" />
-                        </MetricRow>
-                        <MetricRow>
-                            <Metric posture="row" label="Uptime" :value="99.9" unit="%" />
-                        </MetricRow>
-                    </MetricStack>
+                    <div class="metric-ledger">
+                        <Metric posture="row" label="Latency" :value="42.8" unit="ms" />
+                        <Metric posture="row" label="Uptime" :value="99.9" unit="%" />
+                    </div>
                 </StoryVariantRow>
             </StoryVariants>
         </template>
@@ -55,7 +51,17 @@ import { Metric } from "@mkbabb/glass-ui/metric";
     align-self: flex-start;
 }
 
+/* One grid for the ledger, its two columns shared by every row. */
 .metric-ledger {
+    display: grid;
+    grid-template-columns: minmax(7rem, 1fr) minmax(0, auto);
+    gap: 1rem;
     inline-size: 14rem;
+}
+
+.metric-ledger > * {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
 }
 </style>

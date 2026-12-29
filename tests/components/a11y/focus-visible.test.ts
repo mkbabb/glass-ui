@@ -124,8 +124,7 @@ describe("W2-E — the Slider's two focus registers agree on what focus means", 
 });
 
 describe("every focus ring is an outline", () => {
-    // The 30 % shadow ring measured 1.91:1; each reader moved to the outline in one
-    // change. The token and its two aliases stay defined for the sites that read them.
+    // The 30 % shadow ring measured 1.91:1, so its token and its aliases are gone.
     const files = (dir: string): string[] =>
         readdirSync(dir, { withFileTypes: true }).flatMap((e) =>
             e.isDirectory()
@@ -135,16 +134,23 @@ describe("every focus ring is an outline", () => {
                   : [],
         );
 
-    it("no rule under src reads var(--focus-ring-shadow)", () => {
-        const readers = files("src").filter((f) =>
-            /var\(--focus-ring-shadow/.test(read(f).replace(/\/\*[\s\S]*?\*\//g, "")),
+    it("no sheet under src or demo names the shadow ring", () => {
+        const named = [...files("src"), ...files("demo")].filter((f) =>
+            /--focus-ring-shadow|shadow-focus-ring/.test(
+                read(f).replace(/\/\*[\s\S]*?\*\//g, ""),
+            ),
         );
-        expect(readers).toEqual([
-            "src/styles/theme/bridges.css",
-            "src/styles/tokens/sizing.css",
-        ]);
-        expect(read("src/styles/theme/bridges.css")).toMatch(/--shadow-focus-ring:\s*var\(--focus-ring-shadow\);/);
-        expect(read("src/styles/tokens/sizing.css")).toMatch(/--dock-ring:\s*var\(--focus-ring-shadow\);/);
-        expect(read("src/styles/tokens/scale-paper.css")).toMatch(/--focus-ring-shadow:\s*0 0 0 var\(--focus-ring-width\)/);
+        expect(named).toEqual([]);
+    });
+
+    it("the house ring stands `--focus-ring-offset` clear of the edge", () => {
+        const rule = read("src/styles/utilities/base.css")
+            .replace(/\/\*[\s\S]*?\*\//g, "")
+            .match(/\.focus-ring:focus-visible\s*\{([^}]*)\}/)![1]
+            .replace(/\s+/g, " ")
+            .trim();
+        expect(rule).toBe(
+            "outline: var(--focus-ring-width) solid var(--focus-ring-color); outline-offset: var(--focus-ring-offset);",
+        );
     });
 });

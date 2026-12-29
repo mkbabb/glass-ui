@@ -109,8 +109,8 @@ export const COMPONENT_CLASS = {
     easing: "PUBLISH", "expandable-container": "PUBLISH",
     // BI.W-GLASS-DEDUP retired glass-panel (FAM-10; the Surface/Card axis is the one plate).
     "fading-scroll": "PUBLISH", "fourier-field": "PUBLISH",
-    blob: "PUBLISH", handmark: "PUBLISH",
-    // The typographic mark: the `mark-*` classes' draw (HandMark's successor).
+    blob: "PUBLISH",
+    // The typographic mark: the `mark-*` classes' draw.
     "text-mark": "PUBLISH",
     // BI.W-OVERLAY-UNION retired hover-popover (folded onto <Popover trigger="hover">).
     "labeled-field": "PUBLISH",
@@ -190,7 +190,7 @@ export const CURATED = {
     // BI.W-BLOB-SEAMS (RP-2 / L20) — the value.js-FREE `/blob-config` config leaf.
     // This maps directly to the real config barrel so `namedExports` + fidelity
     // read the concrete surface
-    // (the `canvas`/`fourier-math` name≠leaf pattern). A config-only consumer imports
+    // (its name is not its source file's). A config-only consumer imports
     // the `BlobConfig` shape + hero preset WITHOUT Blob.vue's value.js `/color` eager
     // weight (~−33 KiB), the established dynamic color-leaf discipline.
     "blob-config": "src/components/blob/config.ts",
@@ -213,7 +213,6 @@ export const COMPOSABLE_SUBPATHS = {
     // removes zero reachable names. G-RELAY walk at the cut: zero consumers across the
     // 15 generated roots, zero in-repo readers of the package specifier. `canvas2d` stays
     // INTERNAL substrate, unmoved — this deletes a door, never a room.
-    "fourier-math": "src/components/fourier-field/math.ts", // nested, name ≠ leaf
 };
 
 /**

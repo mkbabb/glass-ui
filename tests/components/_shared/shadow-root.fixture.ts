@@ -19,7 +19,7 @@ import { SegmentedTabs } from "@glass/components/tabs";
 import { Slider } from "@glass/components/slider";
 import { PagerDots } from "@glass/components/pager-dots";
 import { Popover, PopoverContent } from "@glass/components/popover";
-import { useLiquidReveal } from "@glass/composables/motion/reveal/useLiquidReveal";
+import { useElementMorph } from "@glass/composables/motion/morph/useElementMorph";
 
 export type Scene = "dialog" | "sheet" | "detented" | "reveal" | "menu" | "popover" | "tabs" | "slider" | "pager";
 export type Mode = "trigger" | "prop" | "mounted" | "together";
@@ -146,7 +146,12 @@ function scene(name: Scene, mode: Mode, layer: Ref<HTMLElement | undefined>) {
 const Reveal = {
     setup() {
         const surface = ref<HTMLElement | null>(null);
-        reveal = useLiquidReveal(surface, { trigger: source }).reveal;
+        reveal = useElementMorph(surface, {
+            source,
+            destination: "self",
+            preset: "bloom",
+            channels: { opacity: true, blur: 4 },
+        }).play;
         return () =>
             h("div", {
                 ref: surface,

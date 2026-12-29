@@ -288,7 +288,8 @@
        ring from a single `:root` override. A dock control hosting consumer indicator
        content in its active seat carries `data-ring-yield`, and the dock's own
        ring/accent defers so the consumer's indicator reads. */
-    --dock-ring: var(--focus-ring-shadow);
+    --dock-ring: 0 0 0 var(--focus-ring-width) color-mix(in srgb, var(--focus-ring-color) 30%, transparent),
+        0 0 8px color-mix(in srgb, var(--focus-ring-color) 15%, transparent);
 
     /* The press DARKEN — a tier BELOW resting, read on `:active` alongside the
        scale-press so a press lands a brief glass-darken rather than scaling alone. */

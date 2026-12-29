@@ -52,7 +52,6 @@ export const CANON_HOMES = Object.freeze({
     // ── per-component READMEs (colocated; DRY beside the code) ──
     "component:dock": "src/components/dock/README.md",
     "component:easing": "src/components/easing/README.md",
-    "component:handmark": "src/components/handmark/README.md",
     "component:text-mark": "src/components/text-mark/README.md",
 });
 

@@ -354,7 +354,6 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         for (const composed of [
             "control-surface",
             "glass-control-edge",
-            "glass-capsule-hover",
             "focus-ring",
         ]) {
             expect(item, `the item must compose .${composed}`).toContain(composed);

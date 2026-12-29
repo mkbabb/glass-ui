@@ -1,5 +1,5 @@
 /* tokens/property-regs-specular.css
-   §11b the pointer-anchored moving-specular :root/.dark magnitude cohort + the interaction/scroll DRIVE @property registrations (glass-btn-press-t, the native scroll-ramp / chrome-collapse customs).
+   §11b the pointer-anchored moving-specular :root/.dark magnitude cohort + the interaction/scroll DRIVE @property registrations (the native scroll-ramp / chrome-collapse customs).
    A partial held under the no-god-module 500-line bound; @import-ed by tokens.css IMMEDIATELY AFTER property-regs.css. Same :root cascade context as its sibling — the @property registrations are order-invariant and the specular-intensity :root/.dark cohort is the sole writer. */
 /* ── The specular-intensity magnitude cohort ──────────────────────
    The catch-light alpha multiplier at each interaction state, as a SINGLE
@@ -31,22 +31,6 @@
 .dark {
     --glass-specular-intensity-hover: 0.08;
     --glass-specular-intensity-active: 0.12;
-}
-
-/* The press DRIVE scalar. ONE typed 0..1 custom
-   property Button.vue writes off the `useLiquidPress` spring (0 released → 1
-   pressed, with the ~5% overshoot the spring carries). It is the SINGLE drive the
-   press SQUISH (the `useLiquidFlex` reciprocal X/Y deform) and the coupled specular/
-   brightness lift both read — the "one drive, the glass deforms under press" read.
-   Registered typed so a `transition`/
-   downstream `calc()` interpolates the VALUE (number), not the text. `inherits:
-   true` so the host-written value reaches the material-group `::before` pseudo +
-   the coupled rules. `initial-value: 0` so an unwired/SSR button is the static
-   rest frame (the no-JS CSS `.tap-squish` scale floor still presses). */
-@property --glass-btn-press-t {
-    syntax: "<number>";
-    inherits: true;
-    initial-value: 0;
 }
 
 /* The floating-chrome COLLAPSE fraction. `--chrome-collapse-t`

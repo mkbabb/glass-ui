@@ -45,9 +45,4 @@ export interface SliderProps extends FormFieldProps {
      * takes the drag. On by default; `false` keeps the slider at its resting size.
      */
     expand?: boolean;
-    /**
-     * @deprecated Does nothing: the lens and the frost around a held slider are gone,
-     * and the expanded view (`expand`) is the held view. The name leaves in 12.0.0.
-     */
-    loupe?: boolean;
 }

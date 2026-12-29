@@ -1,6 +1,5 @@
-// U/B8 N-1 (atlas REPORT-B7E §6, MO-05): dist/handmark.css carried
-// `--hm-band: var(--lightningcss-light, …) var(--lightningcss-dark, …)` and no dist sheet declared
-// either variable, so the band was invalid at computed-value time and the highlight painted black.
+// A dist sheet once carried `var(--lightningcss-light, …) var(--lightningcss-dark, …)` and no
+// sheet declared either variable, so the colour was invalid at computed-value time and painted black.
 // Reads the built dist (`npm run build` first): any sheet that references a lightningcss light-dark
 // polyfill variable must have a declaration of it somewhere in the shipped CSS.
 import { existsSync, readdirSync, readFileSync, statSync } from "node:fs";

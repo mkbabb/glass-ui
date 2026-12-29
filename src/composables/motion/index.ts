@@ -39,16 +39,9 @@ export * from "./morph/useElementMorph";
 // `asElement` ships from its OWN home — never a re-export shim held on a
 // neighbouring module to freeze a barrel path (BK #19 W-SHIM-PURGE).
 export { asElement } from "./core/asElement";
-// iOS-style bloom-from-source-rect open primitive. A thin wrapper over
-// `useElementMorph`: an explicit source→surface FLIP
-// blooming FROM the trigger (scale+fade+filter-blur-settle), compositor-only + PRM-snap.
-// The CSS `.glass-reveal` recipe is the zero-JS floor the ≥8 overlays compose; this leaf
-// is the source-rect REFINEMENT (the dialog-from-button, the dock-from-pill).
-export * from "./reveal/useLiquidReveal";
 // External-CTA-to-dock morph. Composes the same
-// kf `ElementMorph` + `springTimingFunction` substrate useLiquidReveal activates,
-// driven FORWARD (the reveal's inverse): an EXTERNAL CTA flies + reshapes from its
-// own rect ONTO a dock control's rect, fades + congests into the glass, then hands
+// kf `ElementMorph` + `springTimingFunction` substrate `useElementMorph` runs: an EXTERNAL CTA
+// flies + reshapes from its own rect ONTO a dock control's rect, fades + congests into the glass, then hands
 // off beside the dock morph family without changing `useDockMorph` or `DOCK_SPRING`.
 // Keyframes-bearing → `/motion` ONLY, never the root barrel (the SCC-trap
 // discipline). Compositor-only + PRM-seats.

@@ -1,11 +1,10 @@
 /* ════════════════════════════════════════════════════════════════════════
-   Metric — the numeric-readout atom + its two layout composers
+   Metric — the numeric-readout atom
    (BK #87 W-MARKS · SL-2)
 
    ONE ATOM, FOUR POSTURES. `inline` · `stacked` · `cell` · `row`. The `cell`
-   posture is what `MetricCell.vue` was a whole component for; the `row` posture
-   is what `MetricRow.vue` was. Both re-implemented the atom's readout markup
-   verbatim, so the family carried three copies of one thing.
+   posture is what `MetricCell.vue` was a whole component for. A stack of rows is
+   the page's own grid.
 
    ZERO LOCAL TYPE MINTS. The label rides `--control-label` (PROPORTION §6's
    budgeted ratio rung — the same rung `<Label>` reads, and for the same reason:
@@ -150,52 +149,12 @@
         color: var(--muted-foreground-strong);
     }
 
-    /* ── The two layout composers — placement only, zero visual authority ──────── */
-    .metric-stack {
-        container: metric-stack / inline-size;
-        display: grid;
-        grid-template-columns: minmax(7rem, 1fr) minmax(0, auto);
-        inline-size: 100%;
-        gap: 0.75rem 1.25rem;
-    }
-
-    .metric-stack[data-density="compact"] {
-        gap: 0.5rem 1rem;
-    }
-
-    .metric-row {
-        display: grid;
-        grid-column: 1 / -1;
-        grid-template-columns: subgrid;
-        align-items: baseline;
-        padding-block: 0.25rem;
-    }
-
-    /* The ROW posture spreads its own parts across the stack's subgrid: the label
-       (and any context) take the term column, the reading takes the value column. */
-    .metric-row > .metric[data-posture="row"] {
-        display: grid;
-        grid-column: 1 / -1;
-        grid-template-columns: subgrid;
-    }
-
+    /* ── The ROW posture — the reading at the end of the line ───────────────────── */
     .metric[data-posture="row"] > .metric__reading {
         justify-self: end;
     }
 
     .metric[data-posture="row"] > .metric__context {
         grid-column: 1;
-    }
-
-    @container metric-stack (max-width: 24rem) {
-        .metric-row,
-        .metric-row > .metric[data-posture="row"] {
-            grid-template-columns: minmax(0, 1fr);
-            gap: 0.25rem;
-        }
-
-        .metric[data-posture="row"] > .metric__reading {
-            justify-self: start;
-        }
     }
 }

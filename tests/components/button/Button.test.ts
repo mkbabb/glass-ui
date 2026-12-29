@@ -70,23 +70,15 @@ describe("Button — the command contract", () => {
             expect(button.attributes("data-press-armed")).toBe("");
             await button.trigger("keydown", { key: "Enter" });
             await vi.advanceTimersByTimeAsync(400);
-            expect(
-                Number(
-                    (button.element as HTMLElement).style.getPropertyValue(
-                        "--glass-btn-press-t",
-                    ),
-                ),
-            ).toBeGreaterThan(0.9);
+            const drawn = () => Number.parseFloat((button.element as HTMLElement).style.scale || "1");
+            expect(drawn()).toBeLessThan(0.975);
+            // The press is the scale and the `:active` tone: it writes no custom property.
+            expect(button.attributes("style") ?? "").not.toContain("--");
 
             await button.trigger("blur");
             await vi.advanceTimersByTimeAsync(600);
-            expect(
-                Number(
-                    (button.element as HTMLElement).style.getPropertyValue(
-                        "--glass-btn-press-t",
-                    ),
-                ),
-            ).toBeLessThan(0.1);
+            expect(drawn()).toBeGreaterThan(0.997);
+            expect(button.attributes("style") ?? "").not.toContain("--");
         } finally {
             wrapper.unmount();
             vi.useRealTimers();
@@ -117,7 +109,7 @@ describe("Button — the command contract", () => {
         expect(link.attributes("href")).toBe("/docs");
         expect(link.attributes("data-slot")).toBe("button");
         expect(link.attributes("type")).toBeUndefined();
-        expect(link.classes()).toContain("glass-capsule-hover");
+        expect(link.classes()).toContain("glass-capsule");
 
         const disabled = mount({
             components: { Button },
@@ -127,7 +119,6 @@ describe("Button — the command contract", () => {
         const event = new MouseEvent("click", { bubbles: true, cancelable: true });
         disabledLink.element.dispatchEvent(event);
         expect(disabledLink.attributes("aria-disabled")).toBe("true");
-        expect(disabledLink.classes()).not.toContain("glass-capsule-hover");
         expect(event.defaultPrevented).toBe(true);
     });
 });

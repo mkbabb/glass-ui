@@ -35,7 +35,7 @@ struct ComputeUniforms {
 @group(0) @binding(3) var<storage, read_write> chainTips: array<vec4<f32>>;
 
 // The truncated inverse DFT at parameter t over the first n terms — the transcription of
-// math.ts partialSumAt:  c += vec2(re*cos - im*sin, re*sin + im*cos), angle = TAU*index*t.
+// The partial sum:  c += vec2(re*cos - im*sin, re*sin + im*cos), angle = TAU*index*t.
 fn partialSumAt(t: f32, n: i32) -> vec2<f32> {
   var c = vec2<f32>(0.0, 0.0);
   let lim = min(n, i32(arrayLength(&phasors)));

@@ -6,7 +6,7 @@
 //   THE RINGS  — a ring is drawn only when it can be seen as a ring.
 //   THE CLOCK  — the head never runs backward and one gesture is one impulse.
 //   THE A11Y   — interactive, the host is a real slider; ambient, it is nothing.
-//   /fourier-math — the published subpath still reconstructs what it transformed.
+//   THE MATHS  — the transform is the package's, and its terms feed the field unchanged.
 //
 // The point of the battery is that every number it asserts is one the shipped code
 // produces, not one restated beside it.
@@ -15,12 +15,13 @@ import { describe, expect, it } from "vitest";
 import { mount } from "@vue/test-utils";
 import { readFileSync, readdirSync, statSync } from "node:fs";
 import { join } from "node:path";
-import * as fourierMath from "@mkbabb/glass-ui/fourier-math";
-import { dftFromPoints, makeEllipticSpectrum, positionsAt } from "@mkbabb/glass-ui/fourier-math";
+import { chainAt, spectrumOf, toComponents } from "@mkbabb/fourier";
+import * as fourierField from "@glass/components/fourier-field";
 import {
     DEFAULT_FOURIER_CONFIG,
     FourierField,
     FOURIER_FIGURES,
+    makeEllipticSpectrum,
     makeHarmonicFigure,
     mintSpectrum,
     type MintedSpectrum,
@@ -420,47 +421,50 @@ describe("fourier-field — THE SURFACE", () => {
     });
 });
 
-describe("/fourier-math leaf (the published subpath consumer-#1)", () => {
-    it("builds a spectrum and reconstructs the chain through the published subpath", () => {
-        let s = 0x9e3779b9;
-        const rng = () => {
-            s = (s + 0x6d2b79f5) | 0;
-            let t = Math.imul(s ^ (s >>> 15), 1 | s);
-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-        };
-        const spectrum = makeEllipticSpectrum(rng, 0.4);
-        expect(spectrum.some((c) => c.index === 1)).toBe(true);
-        expect(spectrum.some((c) => c.index === -1)).toBe(true);
-        const chain = positionsAt(spectrum, 0.25);
-        expect(chain[0]).toEqual([0, 0]);
-        expect(chain.length).toBe(spectrum.length + 1);
+describe("the maths is @mkbabb/fourier's", () => {
+    // The transform and the truncated sum as glass published them, in frequency order
+    // (0, +1, -1, +2, -2, ...): what a page that imported them has to get from the package.
+    const N = 64;
+    const points = Array.from({ length: N }, (_, n): [number, number] => {
+        const t = (2 * Math.PI * n) / N;
+        return [
+            2 * Math.cos(t) + 0.3 * Math.cos(2 * t) + 0.1,
+            0.7 * Math.sin(t) + 0.2 * Math.sin(2 * t),
+        ];
+    });
+    const order = [0];
+    for (let f = 1; f <= N / 2; f++) order.push(f, ...(f === N - f ? [] : [-f]));
+    const glassTerms = order.map((k) => {
+        let re = 0;
+        let im = 0;
+        points.forEach(([x, y], n) => {
+            const a = (-2 * Math.PI * k * n) / N;
+            re += (x * Math.cos(a) - y * Math.sin(a)) / N;
+            im += (x * Math.sin(a) + y * Math.cos(a)) / N;
+        });
+        return { index: k, coefficient: [re, im] as [number, number], amplitude: Math.hypot(re, im), phase: Math.atan2(im, re) };
     });
 
-    it("does not ship the retired names", () => {
-        expect("evalFourier" in fourierMath).toBe(false);
-        expect("EllipticSpectrumOptions" in fourierMath).toBe(false);
-        expect(typeof fourierMath.positionsAt).toBe("function");
-        expect(typeof fourierMath.comp).toBe("function");
+    it("exports no transform and no sum of its own", () => {
+        for (const name of ["dftFromPoints", "partialSumAt", "positionsAt", "comp"])
+            expect(fourierField, name).not.toHaveProperty(name);
     });
 
-    it("dftFromPoints is the inverse of positionsAt", () => {
-        const N = 64;
-        const pts: [number, number][] = [];
-        for (let n = 0; n < N; n++) {
-            const t = (2 * Math.PI * n) / N;
-            pts.push([
-                2 * Math.cos(t) + 0.3 * Math.cos(2 * t),
-                0.7 * Math.sin(t) + 0.2 * Math.sin(2 * t),
-            ]);
-        }
-        const spectrum = dftFromPoints(pts);
-        for (const n of [0, 7, 16, 31, 48]) {
-            const chain = positionsAt(spectrum, n / N);
-            const [rx, ry] = chain[chain.length - 1]!;
-            expect(rx).toBeCloseTo(pts[n][0], 6);
-            expect(ry).toBeCloseTo(pts[n][1], 6);
-        }
+    it("spectrumOf and chainAt in frequency order give the sums the removed names gave", () => {
+        const spectrum = spectrumOf(Float64Array.from(points.flat()), Math.floor(N / 2));
+        for (const t of [0, 0.11, 0.25, 0.7])
+            for (const k of [1, 2, 3, 5, 9]) {
+                const chain = chainAt(spectrum, t, k, { order: "frequency" });
+                const [x, y] = evaluate(glassTerms, t, k);
+                expect(chain.at(-2)).toBeCloseTo(x, 9);
+                expect(chain.at(-1)).toBeCloseTo(y, 9);
+            }
+    });
+
+    it("a transformed curve's terms mint and draw", () => {
+        const spectrum = spectrumOf(Float64Array.from(points.flat()), 8);
+        expect(mintSpectrum(toComponents(spectrum)).terms.length).toBeGreaterThan(1);
+        expect(makeEllipticSpectrum(() => 0.5, 0.4).map((c) => c.index)).toEqual(expect.arrayContaining([1, -1]));
     });
 });
 

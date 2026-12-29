@@ -243,7 +243,6 @@ describe("gate:G-TABS-SEAM — one selected-state seam, one indicator, one glide
 
         it("the SFC carries no press animation and no capsule hover, and deforms nothing", () => {
             expect(sfc).not.toMatch(/animate\(/);
-            expect(sfc).not.toContain("glass-capsule-hover");
             expect(sfc).not.toContain("animatePress");
             expect(sfc).not.toContain("onSelect");
             expect(sfc).not.toMatch(/deform:/);

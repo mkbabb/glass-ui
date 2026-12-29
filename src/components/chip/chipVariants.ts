@@ -3,7 +3,7 @@ import { joinClassValues, type ClassValue } from "../_shared/class-names";
 const BASE =
     "glass-chip glass-capsule accent-tone inline-flex items-center justify-center";
 const INTERACTIVE =
-    "glass-chip--interactive glass-capsule-hover focus-ring cursor-pointer select-none disabled:pointer-events-none disabled:opacity-disabled";
+    "glass-chip--interactive focus-ring cursor-pointer select-none disabled:pointer-events-none disabled:opacity-disabled";
 /* The face is named beside each size whose class sets none: `text-caption` and `text-small`
  * carry their own. */
 const SIZE = {

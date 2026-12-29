@@ -264,24 +264,9 @@ const containerClass = computed(() =>
         // in configurator/styles.css; once that sheet is layered a utility here
         // would beat its `@container` arm.]
         "grid",
-        // the single-column band sets EXPLICIT rows so the
-        // stage row is a DEFINITE track (a `--configurator-stage-min` floor),
-        // not a content-auto row that collapses to 0 when its child sizes off a
-        // percentage/`h-full` height (the mobile 0×0 live-specimen collapse —
-        // a GooBlob hero painting nothing on a phone). The aside row takes the
-        // remainder (`minmax(0,1fr)`) and scrolls its controls internally. At
-        // `lg`+ the two-COLUMN layout (configurator.css) owns the geometry, so
-        // the explicit rows reset to `none` there (one auto row stretched to the
-        // taller column) — the `grid-template-rows: none` arm rides the same
-        // precompiled desktop rule.
-        // Mobile rows: gallery (auto) → stage (a definite `--configurator-stage-min`
-        // floor so a percentage/`h-full` stage child cannot collapse to 0 — the
-        //  mobile 0×0 fix) → controls (the 1fr remainder, scrolls
-        // internally). When no gallery renders the first `auto` row collapses to 0.
-        // Past the fork the configurator.css rules reset the template to the
-        // two-column geometry (per `data-gallery`).
-        // [2026-09-22 · BK register wave 10-1 — these rows ship from the same
-        // sheet base rule, not from a utility here.]
+        // One column: gallery, stage, controls. The controls keep a floor and
+        // the stage gives way to it; both ship from the sheet's base rule
+        // (configurator/styles.css), whose `@container` arm sets the wide layout.
         "min-h-0",
     ),
 );
@@ -426,12 +411,10 @@ installPress();
                                 // The warm-glass cel: `.glass-capsule` is the
                                 // shared warm-transmissive lozenge register (the
                                 // §3 field reads THROUGH, never a flat bg-card
-                                // scrim). `.glass-capsule-hover` names a
-                                // hover-answering capsule. `shadow-cartoon`
-                                // adds the static technicolor cel cast (a direct
-                                // box-shadow utility — the cast is static on a
-                                // chip, not the moving inert-child caster).
-                                'configurator-preset-chip glass-capsule glass-capsule-hover shadow-cartoon focus-ring shrink-0 px-3 py-1 text-micro font-medium text-foreground',
+                                // scrim). `shadow-cartoon` adds the static
+                                // technicolor cel cast (a direct box-shadow
+                                // utility: the cast is static on a chip, not the moving inert-child caster).
+                                'configurator-preset-chip glass-capsule shadow-cartoon focus-ring shrink-0 px-3 py-1 text-micro font-medium text-foreground',
                                 p.key === activePreset && 'is-active',
                             )
                         "

@@ -9,14 +9,13 @@ export const glassCssTarget = [
     "ios16.4",
 ];
 
-// U/B8 N-1 (atlas REPORT-B7E §6) — never lower `light-dark()`. Below the floor (firefox114,
+// Never lower `light-dark()`. Below the floor (firefox114,
 // safari16.4) lightningcss rewrites `light-dark(a, b)` into
 // `var(--lightningcss-light, a) var(--lightningcss-dark, b)` and defines those two variables only
 // on the `color-scheme` rule of the SAME sheet. Glass declares `color-scheme` in its raw token
 // sheets, which are never lowered, so the variables never exist: a lowered value is two colours
-// in a row, invalid at computed-value time. HandMark's highlight band (`--hm-band`, the one
-// `light-dark()` in an SFC sheet) painted `fill: rgb(0, 0, 0)` on atlas /demand in Chromium and
-// WebKit. The polyfill also keys off `prefers-color-scheme`, not the `.dark` class glass toggles,
+// in a row, invalid at computed-value time. A `light-dark()` colour in an
+// SFC sheet once shipped that way and painted black in Chromium and WebKit. The polyfill also keys off `prefers-color-scheme`, not the `.dark` class glass toggles,
 // so it can never be right here. Glass ships `light-dark()` native everywhere, as its tokens do.
 import { browserslistToTargets, Features, transform } from "lightningcss";
 export const glassLightningcss = { exclude: Features.LightDark };

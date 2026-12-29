@@ -56,7 +56,6 @@ export const PART_SHEETS = {
     "expandable-container": [],
     field: [],
     "fourier-field": [],
-    handmark: [],
     "infinite-scroll": [],
     label: [],
     "labeled-field": [],

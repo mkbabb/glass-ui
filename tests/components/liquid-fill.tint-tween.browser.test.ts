@@ -26,7 +26,7 @@ const SLIDER = readFileSync("src/components/slider/styles.css", "utf8");
 // read the other motion tokens too, and one unset token voids a whole list.
 const CLOCK = `:root {
     --duration-fast: 400ms; --duration-normal: 300ms; --ease-standard: linear;
-    --ease-cartoon-punch: linear; --motion-tempo: 1;
+    --motion-tempo: 1;
     --spring-press-duration: 200ms; --spring-press: linear;
     --spring-present-duration: 200ms; --spring-present: linear;
 }`;

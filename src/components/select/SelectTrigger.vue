@@ -48,9 +48,8 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
        `.glass-control-edge` (the keyed two-stop warm rim,
        glass/control-edge.css — it fixes the `box-shadow: none` cream-on-cream melt, so
        the trigger reads as a lifted glass plate with a defined warm edge over the
-       field) + `.glass-capsule-hover` (names a hover-answering capsule; the hover is
-       the control surface's fill step, control-surfaces.css, the "ready to open" lift
-       a flat cream pill lacks).
+       field) and answers hover with the control surface's fill step
+       (control-surfaces.css), the "ready to open" lift a flat cream pill lacks.
        `cursor-pointer` because this is a `role="combobox"` BUTTON: the rows inside
        are `cursor-default`, the thing you click to open them is not. -->
     <!-- `data-control-target` and `HitArea` are the shared coarse-pointer 44px target
@@ -67,7 +66,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
         @keydown="openInput?.mark('keyboard')"
         :class="
             cn(
-                'control-surface glass-control-edge glass-capsule-hover',
+                'control-surface glass-control-edge',
                 // The at-rest destructive border reads before focus; the RING is
                 // focus-gated (`focus-visible:aria-invalid:`) so a long form is not a
                 // wall of always-on red. Both read the SHARED `--invalid-ring` token —

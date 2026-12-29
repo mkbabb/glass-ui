@@ -13,9 +13,6 @@
 //       button self-darken path) resolves a foreground/background contrast ≥ 4.5:1 (the
 //       AA floor — the "both at once" proven: glassmorphism up, legibility up). The
 //       lit fill carries the W55 darken because the oklab-tinted pair reaches it.
-//   (b) PRESS SQUISH — a press (pointerdown) drives a non-1 `scale` with X≠Y (the
-//       volume-preserving reciprocal deform) + the `--glass-btn-press-t` drive lifts
-//       off 0 (the coupled beat) — the press reads as DEFORMING, not a uniform shrink.
 //   (c) GLEAM TRACKS — a pointermove writes `--mouse-x`/`--mouse-y` off the centred
 //       50% (the dead-centre static fallback fixed — the gleam slides toward the pointer).
 //   (d) REFRACT DEGRADE — a `:liquid` button paints a real backdrop-filter blur base
@@ -128,68 +125,6 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
                 path: resolve(VISUAL_DIR, `W-BUTTON-GLASS-aa-${scheme}.png`),
                 fullPage: true,
             });
-        }
-    });
-
-    test("(b) PRESS SQUISH — pointerdown drives a reciprocal X≠Y deform + the press drive", async ({
-        page,
-    }) => {
-        await page.goto(BUTTONS_ROUTE);
-        await page.waitForLoadState("networkidle");
-        await setScheme(page, "light");
-
-        const btn = page
-            .locator('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]')
-            .first();
-        const present = await btn.count();
-        if (present > 0) {
-            const box = await btn.first().boundingBox();
-            if (box) {
-                // pointerdown to engage the press spring; sample the scale mid-press.
-                await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
-                await page.mouse.down();
-                await page.waitForTimeout(40); // the spring ramps toward 1
-                const press = await btn.first().evaluate((el) => {
-                    const cs = getComputedStyle(el as Element);
-                    return {
-                        scale: cs.scale,
-                        pressT: cs.getPropertyValue("--glass-btn-press-t").trim(),
-                    };
-                });
-                await page.mouse.up();
-                // GEOMETRY arm (runs now) — the scale is a reciprocal X Y pair (two distinct
-                // numbers): the volume-preserving squish. This is minted + lands here.
-                const nums = (press.scale || "")
-                    .split(/\s+/)
-                    .map((n) => parseFloat(n))
-                    .filter((n) => !Number.isNaN(n));
-                if (nums.length >= 2) {
-                    expect(
-                        Math.abs(nums[0] - nums[1]),
-                        `press scale (${press.scale}) is a reciprocal X≠Y deform (the volume-preserving squish)`,
-                    ).toBeGreaterThan(0);
-                }
-
-                // PRESS-SPRING-READING arm — BOOKED (R1 consume-after-mint). The
-                // `--glass-btn-press-t` drive (the 0.15/0.86 'press' SPRING_PRESETS + the
-                // coupled-beat lift off 0) is MINTED by BC.W-SPRING-EASE (Band 7, Tier 7') —
-                // a wave that has NOT landed yet. This is the sanctioned consume-after-mint:
-                // the orchestrator RE-RUNS this arm after Band 7 mints the press preset, at
-                // which point `--glass-btn-press-t` lifts off 0 mid-press and the assertion
-                // below fires for real. Until the register exists it resolves to 0 (the
-                // @property floor), so we BOOK the reading rather than red a not-yet-minted
-                // dependency. The GEOMETRY + GLASS-MATERIAL arms above/below still RUN + PASS.
-                const t = parseFloat(press.pressT);
-                const pressRegisterMinted = !Number.isNaN(t) && t > 0;
-                test.skip(
-                    !pressRegisterMinted,
-                    `BOOKED: the press arm verifies after BC.W-SPRING-EASE mints the press preset (R1 consume-after-mint) — --glass-btn-press-t resolved "${press.pressT}" (the not-yet-minted @property floor). The orchestrator re-runs this arm after Band 7.`,
-                );
-                expect(
-                    t,
-                    `--glass-btn-press-t (${press.pressT}) lifted off 0 mid-press (the coupled beat)`,
-                ).toBeGreaterThan(0);
-            }
         }
     });
 

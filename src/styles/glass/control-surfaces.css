@@ -326,8 +326,7 @@
        invalid field shows the destructive ring on focus too. */
     .input-pill:where(:user-invalid, [aria-invalid="true"]):focus-visible {
         border-color: var(--destructive);
-        /* The shared destructive ring register (the
-           --focus-ring-shadow sibling). The byte-identical recipe is now ONE
+        /* The shared destructive ring register. The byte-identical recipe is now ONE
            token; the `8%` at-rest bg arm above stays `.input-pill`-local (a
            glass-tint substrate the bare-ring surfaces do not carry). */
         box-shadow: var(--invalid-ring);

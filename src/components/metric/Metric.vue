@@ -6,13 +6,9 @@ import type { MetricProps } from "./types";
 
 defineOptions({ name: "Metric" });
 
-// ONE ATOM (BK #87 W-MARKS · SL-2). The family shipped as FOUR components —
-// Metric, MetricCell, MetricRow, MetricStack — and three of them re-implemented the
-// same readout: the same `coalesceMetric` call, the same `metric__reading` /
-// `metric__value` / `metric__unit` markup, the same empty/loading stamps, three
-// times. A cell is not a second readout; it is a readout with a heading row and a
-// plate around it. A row is not a third; it is a readout whose term and reading
-// sit on a shared grid. Both are POSTURES, and this is the atom that takes them.
+// ONE ATOM. A cell is not a second readout: it is a readout with a heading row and a plate
+// around it. A row is not a third: it is a readout whose term and reading sit at the two ends
+// of its line. Both are POSTURES, and this is the atom that takes them.
 const props = withDefaults(defineProps<MetricProps>(), {
     loading: false,
     posture: "inline",

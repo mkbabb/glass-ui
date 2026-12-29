@@ -5,7 +5,7 @@ import { describe, expect, it } from "vitest";
 import * as MetricSurface from "@glass/components/metric";
 import { coalesceMetric, metricPolarity } from "@glass/components/metric/coalesce-metric";
 
-const { Metric, MetricRow, MetricStack } = MetricSurface;
+const { Metric } = MetricSurface;
 
 describe("metric value truth", () => {
     it.each([
@@ -87,16 +87,10 @@ describe("metric value truth", () => {
 });
 
 describe("metric family contract", () => {
-    // BORN-RED at HEAD (SL-2). The family shipped FOUR components and three of them
-    // re-implemented one readout — the same `coalesceMetric` call, the same
-    // `metric__reading`/`__value`/`__unit` markup, the same empty/loading stamps.
-    // HEAD reading: `Object.keys(MetricSurface)` included `MetricCell`, and
-    // `MetricRow` declared `label`/`value`/`unit`/`context` props of its own.
-    it("publishes ONE atom and TWO layout composers", () => {
+    // A cell and a row are postures of the one readout; a stack of rows is the page's grid.
+    it("publishes ONE atom", () => {
         expect(Object.keys(MetricSurface).sort()).toEqual([
             "Metric",
-            "MetricRow",
-            "MetricStack",
             "coalesceMetric",
             "metricPolarity",
         ]);
@@ -217,55 +211,16 @@ describe("metric family contract", () => {
         expect(text("+2%", "up")).toBe("+2%");
     });
 
-    // BORN-RED at HEAD. `MetricRow` rendered a whole metric; it now places one.
-    it("makes MetricRow a pure layout composer with zero readout of its own", () => {
+    it("the row posture carries its label, context and reading, with no box of its own", () => {
         const label = "Extraordinarily long checkpoint description";
-        const wrapper = mount(MetricRow, {
-            slots: {
-                default: () =>
-                    h(Metric, {
-                        posture: "row",
-                        context: "Current window",
-                        label,
-                        value: 12048,
-                        unit: "events",
-                    }),
-            },
+        const metric = mount(Metric, {
+            props: { posture: "row", context: "Current window", label, value: 12048, unit: "events" },
         });
-
-        expect(wrapper.element.tagName).toBe("DIV");
-        expect(wrapper.attributes("tabindex")).toBeUndefined();
-        // It stamps NOTHING of its own — no empty, no loading, no aria-busy: those
-        // belong to the readout, and a composer that mirrored them was a second
-        // source of truth for the same fact.
-        expect(wrapper.attributes("data-empty")).toBeUndefined();
-        expect(wrapper.attributes("data-loading")).toBeUndefined();
-        expect(wrapper.attributes("aria-busy")).toBeUndefined();
-        expect(wrapper.get(".metric__label").text()).toBe(label);
-        expect(wrapper.get(".metric__context").text()).toBe("Current window");
-        expect(wrapper.get(".metric__value").text()).toBe("12048");
-        expect(wrapper.get(".metric").attributes("data-posture")).toBe("row");
-    });
-
-    it("makes MetricStack only a density-bearing div grid", () => {
-        const wrapper = mount(MetricStack, {
-            props: { density: "compact" },
-            slots: {
-                default: () => [
-                    h(MetricRow, null, {
-                        default: () => h(Metric, { posture: "row", label: "A", value: 1 }),
-                    }),
-                    h(MetricRow, null, {
-                        default: () => h(Metric, { posture: "row", label: "B", value: 2 }),
-                    }),
-                ],
-            },
-        });
-
-        expect(wrapper.element.tagName).toBe("DIV");
-        expect(wrapper.attributes("data-density")).toBe("compact");
-        expect(wrapper.findAll(":scope > .metric-row")).toHaveLength(2);
-        expect(wrapper.attributes("data-register")).toBeUndefined();
-        expect(wrapper.attributes("data-variant")).toBeUndefined();
+        expect(metric.attributes("data-posture")).toBe("row");
+        expect(metric.get(".metric__label").text()).toBe(label);
+        expect(metric.get(".metric__context").text()).toBe("Current window");
+        expect(metric.get(".metric__value").text()).toBe("12048");
+        const sheet = readFileSync("src/components/metric/styles.css", "utf8");
+        expect(sheet).not.toMatch(/metric-(stack|row)\b/);
     });
 });

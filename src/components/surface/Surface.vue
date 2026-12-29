@@ -65,7 +65,7 @@ const forwardedAttrs = computed(() => {
         :as="as"
         :data-slot="attrs['data-slot'] ?? 'surface'"
         :data-surface="surface"
-        :data-backdrop-mode="backdropMode === 'static' ? 'static' : undefined"
+        :data-backdrop-mode="backdropMode === 'live' ? undefined : backdropMode"
         :class="cn(surfaceClass(tier, deep), props.class)"
     >
         <slot />

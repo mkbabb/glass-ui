@@ -86,10 +86,3 @@ behind the real text, `aria-hidden` and `inert`, so a selection or a screen read
 words once. The host's `textContent` holds the copies too until the draw lands, one frame
 before `drawn`. At rest the copies are gone and the host is the class alone. The draw reads
 layout once, inside its observer's callback, and animates `transform` alone.
-
-## HandMark
-
-`TextMark` succeeds `HandMark` (`./handmark`), which stays unchanged through 11.x and leaves
-in 12.0.0 with its strike and ring shapes. `color` becomes the token `--mark-ink`, `weight`
-the token `--mark-weight`, and `--hm-band` becomes `--mark-band`. `seed`, `trigger` and
-`play()` have no successor: the rule is straight and the draw runs on entry.

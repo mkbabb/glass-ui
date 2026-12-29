@@ -9,6 +9,8 @@
 // barrel (`index.ts`) re-exports the `Constellation*` types from here; the
 // public surface is unchanged.
 
+import type { SpringPresetName } from "../../composables/motion/spring/springPresets";
+
 export interface ConstellationNode {
     x: number;
     y: number;
@@ -169,24 +171,10 @@ export interface ConstellationPinnedDrift {
     jitter: number;
 }
 
-/**
- * The warp-spring tuning the integrator reads. Tokenised numeric (the
- * `--constellation-warp-*` cohort) so a consumer retunes the warp WITHOUT editing
- * src — read ONCE on mount via `parseFloat`, threaded onto the field.
- *
- * `response` is the keyframes.js `(response, dampingFraction)` model's ANGULAR
- * PERIOD (the SwiftUI `.spring(response:)` axis): `ω₀ = 2π/response`. It is NOT a
- * settle-duration — at ζ=1 the 2%-settle lands at `t₂ ≈ 5.83/ω₀ ≈ 0.93·response`
- * (the `(1 + ω₀t)e^(−ω₀t)` critically-damped envelope). Documented here + in the
- * `--constellation-warp-response` token comment so the token semantics are honest
- * at ANY ζ (the ω-reconcile; the engine keeps the keyframes.js convention,
- * mints NO second ω formula).
- */
+/** The spring the warp rides, by its preset name: one row of `SPRING_PRESETS`. */
 export interface ConstellationWarpConfig {
-    /** keyframes.js angular period (s) — `ω₀ = 2π/response`, NOT a settle-duration. */
-    response: number;
-    /** damping ratio ζ — 1 critically damped (a focal mark must NOT ring). */
-    zeta: number;
+    /** `world` when absent: critically damped, so a focal mark never rings. */
+    spring: SpringPresetName;
 }
 
 /**

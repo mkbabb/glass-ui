@@ -102,9 +102,6 @@ watch(
 const glassMaterial = computed(
     () => props.emphasis === "primary" || props.emphasis === "secondary",
 );
-const interactiveGlass = computed(
-    () => glassMaterial.value && !activationBlocked.value,
-);
 const hostAttrs = computed(() => ({
     type: nativeButton.value ? (props.type ?? "button") : undefined,
     disabled: nativeButton.value ? nativelyDisabled.value : undefined,
@@ -123,7 +120,7 @@ const barShape = useBarShape(hostEl);
 const press = useLiquidPress({
     el: hostEl,
     disabled: () => activationBlocked.value,
-    pressVar: "--glass-btn-press-t",
+    pressVar: null,
     squish: false,
 });
 const hostStyle = computed<CSSProperties>(() => press.pressStyle.value);
@@ -132,7 +129,6 @@ const hostClass = computed(() =>
         "button tap-squish focus-ring",
         glassMaterial.value && "glass-capsule",
         props.emphasis === "primary" && "glass-deep",
-        interactiveGlass.value && "glass-capsule-hover",
         props.class,
     ),
 );

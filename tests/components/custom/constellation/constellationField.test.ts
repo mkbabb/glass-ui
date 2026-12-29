@@ -29,10 +29,12 @@ import {
 import { stepWell } from "@glass/components/constellation/constellationWell";
 import {
     DEFAULT_WELL_CONFIG,
-    WARP_RESPONSE,
-    WARP_ZETA,
 } from "@glass/components/constellation/constants";
 import { DEFAULT_PALETTE } from "@glass/components/constellation/constants";
+import {
+    springPreset,
+    type SpringPresetName,
+} from "@glass/composables/motion/spring/springPresets";
 
 /** A complete `ConstellationField` (focalIndex + warp) */
 function makeField(
@@ -443,19 +445,18 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
 
     /**
      * Integrate the warp spring from a known start over a step target and return
-     * the per-frame |x−target| gap. `response`/`zeta` ride field.warpCfg (the
-     * tokenised override seam). Still nodes so the target does not drift.
+     * the per-frame |x−target| gap. `spring` rides field.warpCfg, and with none the
+     * warp takes its default. Still nodes so the target does not drift.
      */
     function warpGapTrace(
-        response: number,
-        zeta: number,
+        spring: SpringPresetName | undefined,
         frames: number,
     ): { gap: number[]; startGap: number } {
         const field = makeField([
             { x: 0, y: 0, vx: 0, vy: 0, r: 2, dim: false },
             { x: 600, y: 0, vx: 0, vy: 0, r: 2, dim: false },
         ]);
-        field.warpCfg = { response, zeta };
+        if (spring) field.warpCfg = { spring };
         field.warp.x = 0; // start at node 0
         field.warp.y = 0;
         setWarpTarget(field, 1); // chase node 1 at (600, 0)
@@ -477,9 +478,10 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
         // frame of discretization lag — so assert the integrated gap crosses below 2%
         // of the initial gap WITHIN ±2 frames of the model frame, and that the
         // discrete/model ratio is ≈ 1.0 (NOT "looks springy", NOT off by a factor).
-        const response = 0.55;
-        const f = settleFrames(response); // ≈ 31
-        const { gap, startGap } = warpGapTrace(response, 1.0, f + 12);
+        const { response, dampingFraction } = springPreset("world");
+        expect(dampingFraction).toBe(1);
+        const f = settleFrames(response); // ≈ 27
+        const { gap, startGap } = warpGapTrace(undefined, f + 12);
         const thresh = startGap * 0.02;
         const firstUnder = gap.findIndex((g) => g <= thresh);
         expect(firstUnder).toBeGreaterThan(0);
@@ -497,38 +499,13 @@ describe("constellation warp ω-reconcile + gravity-well", () => {
         expect(gap[early]!).toBeGreaterThan(thresh);
     });
 
-    it("warp-settle-SCALES-with-response — halving response ≈ halves the settle frame (the token semantics)", () => {
-        // The proof the token is the ANGULAR PERIOD: a SHORTER response settles
-        // PROPORTIONALLY sooner (not "stays ~0.55"). Settle = first frame the gap
-        // drops below 2%, measured at two response values.
-        const firstUnder = (response: number) => {
-            const { gap, startGap } = warpGapTrace(response, 1.0, 120);
-            const thresh = startGap * 0.02;
-            return gap.findIndex((g) => g <= thresh);
-        };
-        const settle55 = firstUnder(0.55);
-        const settle30 = firstUnder(0.3);
-        expect(settle55).toBeGreaterThan(0);
-        expect(settle30).toBeGreaterThan(0);
-        // 0.30/0.55 ≈ 0.545 — the settle frame scales with response (±20% tolerance
-        // for the discrete-step rounding). A response-independent settle would FAIL.
-        const ratio = settle30 / settle55;
-        expect(
-            ratio,
-            `the settle frame did not scale with response: response 0.55 → ${settle55}f, 0.30 → ${settle30}f (ratio ${ratio.toFixed(2)}, expected ≈ 0.545) — `,
-        ).toBeGreaterThan(0.4);
-        expect(ratio).toBeLessThan(0.72);
-    });
-
-    it("interaction-config-overrides-spring — a response:0.30 field settles FASTER than the 0.55 default", () => {
-        const fast = warpGapTrace(0.3, 1.0, 60).gap;
-        const slow = warpGapTrace(WARP_RESPONSE, WARP_ZETA, 60).gap;
-        // at the SAME frame, the faster (shorter-period) spring is closer to target.
-        const at = 18;
-        expect(
-            fast[at]! < slow[at]!,
-            `the tokenised override did not reach the integrator: at frame ${at} response-0.30 gap ${fast[at]!.toFixed(1)}px should be < response-0.55 gap ${slow[at]!.toFixed(1)}px`,
-        ).toBe(true);
+    it("a named spring reaches the integrator: `dock` closes sooner than the default", () => {
+        const fast = warpGapTrace("dock", 60).gap;
+        const slow = warpGapTrace(undefined, 60).gap;
+        expect(springPreset("dock").response).toBeLessThan(springPreset("world").response);
+        expect(fast[8]!).toBeLessThan(slow[8]!);
+        // and the default IS `world`, frame for frame
+        expect(warpGapTrace("world", 60).gap).toEqual(slow);
     });
 
     // ── gravity-well ────────────────────────────────────────────────────────────

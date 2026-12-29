@@ -12,9 +12,10 @@
 // Every stroke weight is a whole CSS pixel carried by `vector-effect`, so the plot
 // scales without the ink scaling with it — the defect that made two plots on one page
 // 9% apart while the page invited you to compare them.
-import type { HTMLAttributes } from "vue";
+import { computed, type HTMLAttributes } from "vue";
 import { cn } from "../_shared/class-names";
-import { FRAME_MAX, FRAME_MIN, SVG_FLIP, VIEW_BOX } from "./constants";
+import { FRAME_MAX, FRAME_MIN, VIEW_BOX } from "./constants";
+import { strokeY } from "./strokeY";
 
 /** `ink` is the subject; `ghost` is the same plot's other reading, held back. */
 export type EasingStrokeTone = "ink" | "ghost";
@@ -42,10 +43,11 @@ const props = withDefaults(
     defineProps<{
         /** The plotted curves, drawn in order. */
         strokes: EasingStroke[];
-        /** Normalized travel position; the dot rides the FIRST `ink` stroke's curve. */
-        progress?: number;
-        /** The travelling dot's value at `progress`, in curve space (0 bottom). */
-        travel?: number | null;
+        /**
+         * Where the marker sits, 0 to 1 along the first `ink` stroke. None when absent, and
+         * none on a path drawn with anything but absolute `M`, `L`, `H`, `V` and `C`.
+         */
+        progress?: number | null;
         /** Marks the plot as leaving the frame — the crossed edges take the accent. */
         clipped?: boolean;
         /**
@@ -60,8 +62,7 @@ const props = withDefaults(
         class?: HTMLAttributes["class"];
     }>(),
     {
-        progress: 0,
-        travel: null,
+        progress: null,
         clipped: false,
         drawn: true,
         label: "Easing curve",
@@ -70,6 +71,14 @@ const props = withDefaults(
 );
 
 const GRID = [0.25, 0.5, 0.75];
+
+/** The marker, read off the drawn path itself, so it can never leave the stroke. */
+const marker = computed(() => {
+    if (props.progress === null) return null;
+    const ink = props.strokes.find((stroke) => stroke.tone !== "ghost");
+    const y = ink ? strokeY(ink.d, props.progress) : null;
+    return y === null ? null : { x: props.progress, y };
+});
 
 /**
  * The SUBJECT's wipe, as one class string per state.
@@ -132,10 +141,8 @@ function wipe(tone: EasingStrokeTone | undefined): string | false {
             </template>
 
             <!-- the plotted curves — ghosts first so the subject reads on top.
-                 THE DRAW-ON, and the mechanism it is NOT. `<HandMark>` draws by
-                 pulling a dash shut inside a MASK over the centreline, where the dash
-                 is never gated by the ink's own paint. This lane cannot use that
-                 mechanism, and the reason is measured rather than assumed:
+                 THE DRAW-ON is a wipe and not a dash pulled shut, and the reason is
+                 measured rather than assumed:
                  every stroke here carries `vector-effect: non-scaling-stroke` — the
                  law that makes the ink a whole CSS pixel independent of the frame —
                  and under it Chrome does not gate the paint by `stroke-dashoffset` at
@@ -174,9 +181,9 @@ function wipe(tone: EasingStrokeTone | undefined): string | false {
             <circle cx="1" cy="0" r="0.018" class="fill-muted-foreground/50" />
 
             <!-- the travelling dot + its fading trail (a fade, never a cut) -->
-            <template v-if="props.travel !== null">
-                <line :x1="0" :y1="SVG_FLIP(0)" :x2="props.progress" :y2="SVG_FLIP(props.travel)" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke" />
-                <circle :cx="props.progress" :cy="SVG_FLIP(props.travel)" r="0.03" fill="currentColor" data-slot="easing-curve-travel" />
+            <template v-if="marker">
+                <line x1="0" y1="1" :x2="marker.x" :y2="marker.y" stroke="currentColor" stroke-opacity="0.16" stroke-width="2" vector-effect="non-scaling-stroke" />
+                <circle :cx="marker.x" :cy="marker.y" r="0.03" fill="currentColor" data-slot="easing-curve-travel" />
             </template>
         </svg>
 

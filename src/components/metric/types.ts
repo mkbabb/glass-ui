@@ -2,12 +2,12 @@ import type { HTMLAttributes } from "vue";
 
 export type MetricValue = string | number | null | undefined;
 export type MetricSize = "sm" | "md" | "lg" | "xl";
-export type MetricDensity = "default" | "compact";
 
 /**
  * How the atom arranges its own four parts. This axis is what `MetricCell` used to
  * be a separate component for: a cell is a POSTURE of one readout, not a second
- * readout. `row` is the term/reading split a `<MetricStack>` subgrid aligns on.
+ * readout. `row` puts the term at the start and the reading at the end, and a page's own
+ * grid can align several rows by handing them its columns.
  */
 export type MetricPosture = "inline" | "stacked" | "cell" | "row";
 
@@ -39,13 +39,4 @@ export interface MetricProps extends MetricValueProps {
     delta?: MetricValue;
     /** Override the derived polarity (for a string delta, or a reversed metric). */
     polarity?: MetricPolarity;
-}
-
-export interface MetricRowProps {
-    class?: HTMLAttributes["class"];
-}
-
-export interface MetricStackProps {
-    density?: MetricDensity;
-    class?: HTMLAttributes["class"];
 }

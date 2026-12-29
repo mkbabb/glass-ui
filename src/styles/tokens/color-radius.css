@@ -183,7 +183,7 @@
     --feedback-tone-strength: 18%;
     /* The house focus-accent register, off the shadcn
        `--ring` token (clean break, no alias — the de-shadcn break). Every
-       `.focus-ring`/`--focus-ring-shadow` reader + the input-fold + the
+       `.focus-ring` reader + the input-fold + the
        configurator crown resolve THIS token; the theme-bridge `--color-ring`
        (the shadcn `ring`/`outline-ring` utility surface) is DELETED. */
     --focus-ring-color: hsl(24 10% 10%);
@@ -301,18 +301,12 @@
     --constellation-edge-floor:          0;
     --constellation-edge-accent-alpha:   0.30;
 
-    /* §interaction — the warp spring + the gravity-well tunings (NUMERIC, NOT
+    /* §interaction — the gravity-well and wander tunings (NUMERIC, NOT
        colors — read ONCE on mount via parseFloat, never reach a Canvas2D
        fillStyle, so immune to the light-dark()/Canvas2D leak).
        Mode-INVARIANT, declared ONCE in :root (the .dark arm needs no numeric
        re-declare — a per-mode value SPLIT is what proof:constellation-tokens
-       clause (c) flags, and these tunings are identical in both modes).
-       `--constellation-warp-response` is the keyframes.js ANGULAR PERIOD (the
-       SwiftUI .spring(response:) axis), NOT a settle-duration — at ζ=1 the 2%
-       settle lands at t₂ ≈ 5.83/ω₀ ≈ 0.93·response (the engine keeps the
-       keyframes.js ω₀ = 2π/response convention, mints no second ω). */
-    --constellation-warp-response:    0.55;   /* s — keyframes.js angular period (NOT a settle) */
-    --constellation-warp-zeta:        1.0;    /* critically damped — a focal mark must NOT ring */
+       clause (c) flags, and these tunings are identical in both modes). */
     --constellation-well-gain:        19000;  /* inverse-square force scale (the held-pull gain). Lifted 14000→19000: the GPU substrate's high-refresh frame loop ramps the held strength to only ~0.70 within the egg-live π perturb window, so the weaker effective force (fought by the |v|→speed ease-back) fell under the gate's ≥20% perturb floor — a stronger pull restores the heat. Held-physics only; rest is byte-untouched. Mirrors DEFAULT_WELL_CONFIG.gain. */
     --constellation-well-reach:       340;    /* base-width px — the well's reach (k-scaled at step) */
     --constellation-well-ramp:        8.0;    /* 1/s — the ARM rate. Doubled 4→8 so the strength reaches near-full power within the gate's 40-frame perturb window at the GPU substrate's high refresh (~0.12s bloom); release is the fixed brisk WELL_RELEASE_RAMP — the field-cools invariant, not consumer-tunable. Mirrors DEFAULT_WELL_CONFIG.ramp. */
