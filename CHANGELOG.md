@@ -27,7 +27,7 @@ at rest looks as it did.
   control set closer than that gives up a little of its near edge to it. The thumb's part is
   its `::after`. If you draw a mark there, your rule wins and the mark stays where it was;
   the thumb's own target is then the mark's.
-- A spectrum slider's thumb takes its full 44px on touch, where it had 40.
+- On touch nothing changes: the target is the 44px it was.
 
 ### Select
 

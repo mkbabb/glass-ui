@@ -209,36 +209,36 @@
     }
 
     .glass-slider:not([data-orientation="vertical"]) .slider-thumb::after {
-        inset-block: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        inset-block: calc(-0.5 * var(--slider-end-slop));
     }
 
     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):not(:dir(rtl)) .slider-thumb::after,
     .glass-slider:not([data-orientation="vertical"])[data-inverted]:dir(rtl) .slider-thumb::after {
-        left: calc(-1 * var(--slider-thumb-edge, 0px));
-        right: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        left: 0;
+        right: calc(-1 * var(--slider-end-slop));
         translate: calc(-1 * var(--slider-end-shift)) 0;
     }
 
     .glass-slider:not([data-orientation="vertical"])[data-inverted]:not(:dir(rtl)) .slider-thumb::after,
     .glass-slider:not([data-orientation="vertical"]):not([data-inverted]):dir(rtl) .slider-thumb::after {
-        right: calc(-1 * var(--slider-thumb-edge, 0px));
-        left: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        right: 0;
+        left: calc(-1 * var(--slider-end-slop));
         translate: var(--slider-end-shift) 0;
     }
 
     .glass-slider[data-orientation="vertical"] .slider-thumb::after {
-        inset-inline: calc(-0.5 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        inset-inline: calc(-0.5 * var(--slider-end-slop));
     }
 
     .glass-slider[data-orientation="vertical"]:not([data-inverted]) .slider-thumb::after {
-        bottom: calc(-1 * var(--slider-thumb-edge, 0px));
-        top: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        bottom: 0;
+        top: calc(-1 * var(--slider-end-slop));
         translate: 0 var(--slider-end-shift);
     }
 
     .glass-slider[data-orientation="vertical"][data-inverted] .slider-thumb::after {
-        top: calc(-1 * var(--slider-thumb-edge, 0px));
-        bottom: calc(-1 * var(--slider-end-slop) - var(--slider-thumb-edge, 0px));
+        top: 0;
+        bottom: calc(-1 * var(--slider-end-slop));
         translate: 0 calc(-1 * var(--slider-end-shift));
     }
 }
