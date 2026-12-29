@@ -344,6 +344,10 @@ name.
   on focus. An outline that is absent at rest cannot ease: it appears in one frame, in the
   text's colour, and goes in one. The same holds wherever the element's `transition` covers
   `outline-color`, as `all`, Tailwind's `transition-colors` and Glass's own slider track do.
+  For a ring drawn inside the box, put the inset offset on the element at rest too, so the ring
+  does not travel. Glass's own `CollapsibleTrigger` already rests as a clear outline, 2 px
+  outside its box: a class of yours that draws its ring inside sets
+  `outline-offset: calc(-1 * var(--focus-ring-width))` at rest.
 
   ```diff
     .thing {
