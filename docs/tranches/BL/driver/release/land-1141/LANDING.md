@@ -199,3 +199,7 @@ At `9898ed065`, logs in `readings/head6/`:
 ## The orchestrator's close (2026-12-24 04:55)
 
 The landing (`wf_4fb3fea8-77b`) closed CLEAN in round 3 at `9898ed065`. One correction, from its critic: "One cut-off case remains, and v11.4.0 has it too" is wrong. A second, narrow case remains that v11.4.0 mostly does not have: a run with no current seat rests at its far end, a press or focus lands on a seat whole in view that does not share the end, and the port narrows; the head holds the end and that seat leaves the view. It ships as ruled (the run keeps its end), and following such a seat is the dock redesign's to consider. 11.4.1 is tagged and published only after 11.4.0 is on npm; its CHANGELOG date is then set to the day.
+
+## Published, 2026-12-29 (the orchestrator)
+
+v11.4.1 is tag object 369eaf6b5 on c7432612c, which is 9898ed065 with its CHANGELOG dated that day. CI 52605774485 and release.yml 52607139009 are green. npm has served it since 20:33:58Z as latest (next 11.2.0-rc.5, release-10 10.1.6), published through the trusted publisher with provenance; integrity sha512-gY1ErAqa8+xAcbP7qnjXhWYxs9/GWhq3U3SIO1oMGmIRVOp82PVfngdmSSS2J3E4DK2mJmxc/WLzYxiQ6u38xA==. The local merge into master is 84aeea632, not pushed. deploy-demo is run 52607741738; 11.4.0's own deploy, 52606357777, passed.
