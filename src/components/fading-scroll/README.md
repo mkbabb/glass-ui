@@ -75,6 +75,14 @@ clips 8px above and below its content, so a port in one sets `--fade-scroll-widt
 Or draw a hard edge there with `:fade-start="false"`: under a sticky header, for example,
 whose own edge already says that more is above.
 
+### Set each side once
+
+`fadeStart` and `fadeEnd` say which ends have a feather, for as long as the port is on the
+page. Leave both on where the content scrolls past both. A side takes its room with its
+feather, so switching one as the port scrolls moves the rows and what stands beside the port
+by that width in one frame, and there is nothing to gain by it: a feather lies over empty
+padding at rest and fades content only once it has scrolled past that end.
+
 ### Margins, sizes and padding of your own
 
 The reach is a negative margin, so a margin of yours on the scroll axis takes it away and the
@@ -106,10 +114,6 @@ passes it: over 8px of padding a 1rem feather fades for those 8px and stops. Kee
 A block whose text or tracks run past its own box, such as a `<pre>`, a formula or a grid of
 fixed columns, leaves its end under the feather, since the port's padding follows the
 block's box. Size the block by its content: `width: max-content; min-width: 100%`.
-
-An inline box does the same in Safari, which leaves the port's end padding out past an
-`inline-flex`, `inline-grid` or `inline-block` child that overflows. Give such a row
-`display: flex` or `grid` and `width: max-content`, or make the port itself a flex row.
 
 ### Bringing something into view
 

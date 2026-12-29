@@ -495,6 +495,7 @@ name.
   | has its height or cap written by a script from `clientHeight` or `offsetHeight` | `box-sizing: border-box` on the port |
   | takes a margin of your own on the axis it scrolls, or stands in a `space-y-*` or `space-x-*` column, which sets one | `gap` in place of `space-y-*`, or a plain `<div>` around the port. For a margin of 1rem on the port alone, `calc(1rem - var(--fade-scroll-width))`. As it is, the content moves by a feather and what follows by two |
   | has a set size and padding or a border on the other axis: `w-full px-4` on a `y` port, a height with block padding on an `x` port | delete the `w-full`; or `box-sizing: border-box`, and then a size or cap on the axis it scrolls counts the feathers too. As it is, the port is larger by that padding |
+  | switches `fadeStart` or `fadeEnd` as it scrolls | delete the switch and leave both on. A feather already waits over empty room until content has scrolled past that end, and a side that comes or goes takes its room with it, so the rows jump by the feather's width |
   | is measured by script for what is in clear view, with `getBoundingClientRect()`, `clientWidth` or `clientHeight` | the box less the port's padding, on each side. `scrollIntoView()` needs nothing: the port sets `scroll-padding` |
 
   ```diff
