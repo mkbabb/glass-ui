@@ -1,5 +1,52 @@
 # Changelog
 
+## 11.4.2 — 2026-12-29
+
+A patch on 11.4.1. Nothing is added, removed or renamed, and at the usual text sizes a page
+at rest looks as it did.
+
+### DataTable
+
+- **The row a key moves to comes into view.** ArrowDown, ArrowUp, Home and End moved the
+  focus and scrolled nothing, so in a long table the focused row went out of sight. Now the
+  row is scrolled in by the least distance: first in the table's own box, clear of the header
+  that sticks there, then in each box around it, and last in the page. It holds in the table
+  and in the cards. A row already in view moves nothing, nothing moves sideways, and a held
+  key scrolls at once, whatever `scroll-behavior` you set. Your `scroll-padding` and the row's
+  `scroll-margin` count; a margin that already clears the header isn't added to it. If your
+  page has a bar fixed over it, `scroll-padding-top` on the root keeps rows out from under
+  that too.
+- A press on a row still scrolls nothing.
+- If you scrolled the row in yourself, from `focusin` say, you can drop that.
+
+### Slider
+
+- **A Slider's pointer target is at least 24px under a mouse**, on its band and on each
+  thumb. The small slider's was 12px and the medium's 20px. The box, the band and the thumb
+  keep their size. The target reaches 6px past the small slider's box above and below, so a
+  control set closer than that gives up a little of its near edge to it. The thumb's part is
+  its `::after`; if you draw there, set `inset` and the place is yours.
+- A spectrum slider's thumb takes its full 44px on touch, where it had 40.
+
+### Select
+
+- **A Select grows with its text.** Text a reader had enlarged was cut at the trigger's
+  height. Now that height is the least one: at twice the text size the value wraps and the
+  trigger gets taller. At the usual sizes every height is the one you had, whether from the
+  rung, a class (`h-8`, `h-auto`) or your CSS.
+  - A trigger with a `min-height` of your own and no height keeps to it when the text grows;
+    add `h-auto` and it grows.
+  - Under a mouse a trigger with a set height no longer takes block padding from your CSS. It
+    painted nothing there, since the value is centred. If your CSS sets `height: auto` on a
+    trigger, use the class `h-auto`, or its padding goes.
+
+### Motion
+
+- The motion README says that `v-latch` writes `data-latch` under Reduce Motion, in print and
+  in forced colours too, while glass hides nothing there, and gives the media query to put
+  round a rule of yours that leaves something undrawn while a unit is out:
+  `screen and (prefers-reduced-motion: no-preference) and (forced-colors: none)`.
+
 ## 11.4.1 — 2026-12-24
 
 A patch on 11.4.0. Nothing is removed or renamed.
