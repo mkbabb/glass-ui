@@ -21,7 +21,7 @@ Glass now blurs by 4, 6 and 8px on its three resting rungs, not at all on a floa
 Three more places:
 
 - `src/design/tokens/color.css` (427) `--glass-veil-ink: var(--card);`, delete with its rule. A firm plate on White is the card already.
-- `src/design/recipes/containers.css` (138) and (143) `--control-surface-blur: none;`, delete. On `u/r13-g-atlas` they're at 139 and 144.
+- `src/design/recipes/containers.css` (138) and (143) `--control-surface-blur: none;`, delete. On `u/o95-r13-latch-atlas`, your newest branch, they're at 139 and 144, and every other line here is the same.
 - `src/contract/theme.ts` (211) `"--control-surface-blur",`, delete, and the same name in `tests/unit/contract/theme-facility.spec.ts` (128).
 
 `tests/unit/design/tokens/rc1-blur-register.spec.ts` reads the block, so it shrinks with it. Its first five cases go, from (20) to (51): the rungs, the zeroed ones, the overlay's blur, the paper at (43) and the dark base at (50). The last, at (52), reads the dock's rim and stays, though it finds the block by its `§BLUR-REGISTER` heading, so leave that word over the rim. `rc1-dock-rim.spec.ts` and `dp6-dock-paper.spec.ts` read the three rim lines and pass as they are.
@@ -37,7 +37,7 @@ Mike
 
 Hi,
 
-One line in school-grades stops reaching its target on glass 12.0.0, and it fails without a word, so I'd do it first. I read `u/school-grades-p3`; on `u/school-grades-sci` the line is 231 and its test is at 261, and the others are the same.
+One line in school-grades stops reaching its target on glass 12.0.0, and it fails without a word, so I'd do it first. I read `u/school-grades-p3`; on `u/school-grades-sci` and on your newest branch, `u/o95-r13-latch-sci`, the line is 231 and its test is at 261, and the others are the same.
 
 - `dashboards/school-grades/styles/grades-tokens.css` (234) `--glass-blur-quiet: none;` sits on an ancestor. Glass now works a surface's blur out on the surface itself, so that a level set on one card reaches it. Your value needs to be there too. Add `.glass-quiet { --glass-blur-quiet: none; }` inside the page's scope. If you leave it, a quiet plate gets a 6px blur, over a plate that is 93% card.
 

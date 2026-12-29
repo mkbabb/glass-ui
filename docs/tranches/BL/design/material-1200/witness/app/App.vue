@@ -18,7 +18,9 @@ import { Surface } from "@glass/components/surface";
 import { SegmentedTabs } from "@glass/components/tabs";
 import { Checkbox } from "@glass/components/checkbox";
 import Items from "./Items.vue";
-import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandShortcut } from "@glass/components/command";
+import RowWords from "./RowWords.vue";
+import { Textarea } from "@glass/components/textarea";
+import { Command, CommandInput, CommandList, CommandGroup, CommandItem, CommandShortcut, CommandDialog } from "@glass/components/command";
 
 const q = new URLSearchParams(location.search);
 const scene = q.get("scene") ?? "plates";
@@ -27,6 +29,7 @@ for (const [k, v] of Object.entries(JSON.parse(q.get("vars") ?? "{}"))) document
 if (q.get("css")) document.head.append(Object.assign(document.createElement("style"), { textContent: q.get("css") }));
 const RUNGS = ["glass-wash", "glass-quiet", "glass-resting", "glass-card", "glass-floating", "glass-overlay"];
 const open = ref(false);
+const menuName = `${q.get("solid") ? "solid " : q.get("firm") ? "firm " : ""}menu${q.get("cur") ? ", current page" : ""}`;
 const WORD_RUNGS = ["glass-wash", "glass-quiet", "glass-card", "glass-floating", "glass-overlay"], WORDS = ["primary", "destructive", "info", "success", "warning", "muted-foreground"];
 const TONES = ["success", "warning", "info", "destructive"] as const;
 (window as unknown as { __close: () => void }).__close = () => { open.value = false; };
@@ -248,7 +251,30 @@ if (G) document.body.style.background = G;
         <!-- A menu's own rows, each with a coloured word, a word of the row's own and a shortcut. -->
         <template v-else-if="scene === 'hostmenu'">
             <DropdownMenu v-model:open="open"><DropdownMenuTrigger as-child><button type="button">Open</button></DropdownMenuTrigger>
-                <DropdownMenuContent style="width: 320px"><DropdownMenuItem v-for="w in WORDS" :key="w" :data-row="w" @select.prevent><span :data-t="`menu|row-${w}`" :style="{ color: `var(--${w})` }">Word</span><span data-t="menu|row-own">Own</span><DropdownMenuShortcut data-t="menu|row-shortcut">Cmd K</DropdownMenuShortcut></DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+                <DropdownMenuContent style="width: 320px" :data-surface="q.get('solid') ? 'opaque' : undefined" :data-plate="q.get('firm') ? 'firm' : undefined"><DropdownMenuItem v-for="w in [...WORDS, 'self']" :key="w" :data-row="w" :aria-current="q.get('cur') ? 'page' : undefined" :style="w === 'self' ? { color: 'var(--destructive)' } : {}" @select.prevent><RowWords :host="menuName" :w="w" /></DropdownMenuItem></DropdownMenuContent></DropdownMenu>
+        </template>
+        <template v-else-if="scene === 'hostselect'">
+            <Select v-model:open="open"><SelectTrigger aria-label="s"><SelectValue placeholder="Pick" /></SelectTrigger><SelectContent><SelectItem v-for="w in WORDS" :key="w" :value="w" :data-row="w"><RowWords host="select" :w="w" /></SelectItem></SelectContent></Select>
+        </template>
+        <!-- A Command on the page, on every rung, in a Sheet and as the palette. -->
+        <template v-else-if="scene === 'hostcmds'">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, 300px); gap: 16px"><Command v-for="h in ['page', ...WORD_RUNGS]" :key="h" :class="h === 'page' ? '' : h" style="height: auto"><CommandInput placeholder="Find" /><CommandList><CommandGroup heading="All"><CommandItem v-for="w in [...WORDS, 'self']" :key="w" :value="w" :data-row="w" :style="w === 'self' ? { color: 'var(--destructive)' } : {}"><RowWords :host="`command on ${h}`" :w="w" /></CommandItem></CommandGroup></CommandList></Command></div>
+        </template>
+        <template v-else-if="scene === 'hostcmdsheet'">
+            <Dialog v-model:open="open"><SheetContent side="bottom" :detents="[0.7, 1]"><DialogTitle>Title</DialogTitle><Command style="height: auto; width: 320px"><CommandInput placeholder="Find" /><CommandList><CommandGroup heading="All"><CommandItem v-for="w in WORDS" :key="w" :value="w" :data-row="w"><RowWords host="command in a sheet" :w="w" /></CommandItem></CommandGroup></CommandList></Command></SheetContent></Dialog>
+        </template>
+        <template v-else-if="scene === 'hostpalette'">
+            <CommandDialog v-model:open="open"><DialogTitle>Title</DialogTitle><CommandInput placeholder="Find" /><CommandList><CommandGroup heading="All"><CommandItem v-for="w in WORDS" :key="w" :value="w" :data-row="w" @select.prevent><RowWords host="palette" :w="w" /></CommandItem></CommandGroup></CommandList></CommandDialog>
+        </template>
+        <!-- A field's words, its value and its placeholder, valid and invalid, on the page and on every rung. -->
+        <template v-else-if="scene === 'hostfields'">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, 300px); gap: 16px"><div v-for="h in ['page', ...WORD_RUNGS]" :key="h" :class="h === 'page' ? '' : h" style="padding: 12px; display: grid; gap: 10px">
+                <template v-for="bad in [false, true]" :key="`${bad}`"><Input v-model="text" aria-label="a" :aria-invalid="bad || undefined" :data-f="`${h}|${bad ? 'invalid' : 'valid'} value`" /><Input placeholder="Holder" aria-label="b" :aria-invalid="bad || undefined" :data-f="`${h}|${bad ? 'invalid' : 'valid'} placeholder`" /><Textarea placeholder="Holder" aria-label="c" :aria-invalid="bad || undefined" :data-f="`${h}|${bad ? 'invalid' : 'valid'} area placeholder`" /></template>
+            </div></div>
+        </template>
+        <!-- A primary Button beside its secondary, both tones: order.mjs. -->
+        <template v-else-if="scene === 'order'">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, 230px); gap: 16px"><div v-for="h in ['page', 'glass-resting', ...WORD_RUNGS]" :key="h" :class="h === 'page' ? '' : h" style="padding: 14px; display: grid; grid-template-columns: 90px 90px; gap: 10px"><template v-for="t in (['neutral', 'destructive'] as const)" :key="t"><Button v-for="e in (['primary', 'secondary'] as const)" :key="e" size="sm" :emphasis="e" :tone="t" :data-b="`${h}|${t}|${e}`">Save it</Button></template></div></div>
         </template>
         <template v-else-if="scene === 'overwords'">
             <Popover v-model:open="open"><PopoverTrigger as-child><button type="button">Open</button></PopoverTrigger>

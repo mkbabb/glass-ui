@@ -43,11 +43,11 @@ index 94647c277..be6e80e9e 100644
 +one surface scales its plate and its blur together: 1 is the rung, 0 a solid card.
  
 -## The OPT-IN deep-glass tier (BB.W-DEEP-GLASS)
-+One plate, one blur. A filter inside a plate, a mask or a solid surface sees only that, so a
-+plate hands its children `--_glass-sample: none` and the rungs read it. A piece that has to blur
-+the page is mounted beside the plate. `npm run perf:lenses` opens every page of the demo and
-+names a filter that shows nothing. A field in a plate is `--glass-well`, a tone deeper than the
-+card, with no filter.
++One plate, one blur. Inside a plate that blurs, a mask or a solid surface a filter sees only that,
++and inside a floating plate a tenth of the page, so a plate hands its children
++`--_glass-sample: none` and the rungs read it. A piece that has to blur the page is mounted beside
++the plate. `npm run perf:lenses` opens every page of the demo and names a filter that shows nothing.
++A field in a plate is `--glass-well`, a tone deeper than the card, with no filter.
  
 -Above the calm default sits an opt-in maximal-iOS-27 register — the separate
 -`--glass-blur-deep-*` family the calm ladder never reads (deep-endpoint radius 16px,

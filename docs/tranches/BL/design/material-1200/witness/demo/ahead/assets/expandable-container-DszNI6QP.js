@@ -1,0 +1,5 @@
+import{D as e,g as t,k as n,mt as r,qt as i,v as a,vn as o}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as s,t as c}from"./StoryCode-B6VBEKlI.js";import{t as l}from"./StoryPage-C5_0_5Gn.js";import{n as u,t as d}from"./StoryVariantRow-Bxswst8r.js";import{t as f}from"./expandable-container.stage-Dj1uoJ6V.js";var p=`<ExpandableContainer v-model:open="open">
+    <Surface tier="floating">
+        <Table>…</Table>
+    </Surface>
+</ExpandableContainer>`,m=n({__name:`expandable-container`,setup(n){let m=o(!1),h=t({get:()=>m.value?`full`:`inline`,set:e=>m.value=e===`full`}),g=[{value:`inline`,label:`In place`},{value:`full`,label:`Full screen`}];return(t,n)=>(r(),a(l,null,{stage:i(()=>[e(s,{size:`tall`},{default:i(()=>[e(f,{open:m.value,"onUpdate:open":n[0]||=e=>m.value=e},null,8,[`open`])]),_:1})]),variants:i(()=>[e(u,null,{default:i(()=>[e(d,{modelValue:h.value,"onUpdate:modelValue":n[1]||=e=>h.value=e,label:`Shown`,options:g},null,8,[`modelValue`])]),_:1})]),code:i(()=>[e(c,{code:p})]),_:1}))}});export{m as default};

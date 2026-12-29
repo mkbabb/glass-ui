@@ -46,8 +46,32 @@ index 22fa5f2ba093aebf445b0664db433576ff5bf367..2f96897d4106233c193ebcc72891f13f
      }
  
      /* The glyph helper — the leading status glyph carries the FULL-chroma tone (the one
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index fc631b334a1f516176ad13df2163b60a16455070..36449ef9cf36e4a8fec9980b71bd14f5299cc587 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -202,7 +202,8 @@
+        muted ink made for that fill rather than the muted ink of whatever surface holds
+        the field: 4.5:1 or more on the resting, hovered and focused fill, light and dark. */
+     .field-control::placeholder {
+-        color: var(--on-glass-muted);
++        color: var(--_field-holder, var(--on-glass-muted));
++        transition: color var(--duration-fast) var(--ease-standard);
+     }
+ 
+     /* ── HOVER — the well deepens by one ink rung, the blur by one radius rung.
+@@ -248,6 +249,9 @@
+         );
+         --control-edge-ring: var(--invalid-ring);
+         border-color: var(--destructive);
++        /* The red wash darkens a light fill, which over a dark page took the placeholder to
++           4.2:1, so it takes the strong muted ink with it. */
++        --_field-holder: var(--on-glass-muted-strong);
+     }
+ 
+     .field-control:is(:user-invalid, [data-state="invalid"]):focus-visible {
 diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
-index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4055326bf 100644
+index 73040e54ead80ca46bbba66332e85b015c422937..169878e9f5bbefecb8353f56bf880e9eb4206be3 100644
 --- a/src/components/_shared/menu/menu.css
 +++ b/src/components/_shared/menu/menu.css
 @@ -1,6 +1,6 @@
@@ -118,7 +142,7 @@ index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4
              background-color var(--engage-control-engage-attack) var(--ease-standard),
              color var(--engage-control-engage-attack) var(--ease-standard),
              border-color var(--engage-control-engage-attack) var(--ease-standard),
-@@ -90,26 +122,39 @@
+@@ -90,26 +122,47 @@
  
      /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
         shortcut, an option's description), so on a tinted row `--muted-foreground` is the
@@ -150,19 +174,30 @@ index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4
          --muted-foreground: var(--muted-foreground-strong);
      }
 -    /* The red on a tinted row of a dark plate at the bound (glass/overlay-plate.css). */
-+    /* The coloured words on a tinted row of a dark plate at the bound (glass/overlay-plate.css).
-+       The warning holds on the plate without a lift, and over a white page the tint takes it to
-+       4.2:1. The success holds on both. */
-     :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
-         .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
-         --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
-+        --primary: oklch(from var(--_plate-primary) max(l, 0.87) min(c, 0.08) h);
-+        --info: oklch(from var(--_plate-info) max(l, 0.87) min(c, 0.08) h);
-+        --warning: oklch(from var(--_plate-warning) max(l, 0.87) min(c, 0.13) h);
+-    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+-        .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
+-        --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
++    /* THE COLOURED WORDS ON A TINTED ROW, in dark. The tint takes them under 4.5:1 on any
++       ground a list can stand on (a menu, a Select, a Command on a Card, on glass or in a
++       Dialog, solid or not), so the lift follows the row and asks nothing of the plate. A
++       property cannot read its own inherited value, so the box a row stands in holds the
++       lifted colours, each made from the colour that box has, and the row takes them. The
++       box is found by the row, so a row is never without one. */
++    :where(.dark, .dark *):where(:has(> .glass-menu-row)) {
++        --_lit-red: oklch(from var(--destructive) max(l, 0.87) min(c, 0.08) h);
++        --_lit-primary: oklch(from var(--primary) max(l, 0.87) min(c, 0.08) h);
++        --_lit-info: oklch(from var(--info) max(l, 0.87) min(c, 0.08) h);
++        --_lit-warning: oklch(from var(--warning) max(l, 0.87) min(c, 0.13) h);
++    }
++    :where(.dark) .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"], [aria-current="page"]):not([data-disabled]) {
++        --destructive: var(--_lit-red);
++        --primary: var(--_lit-primary);
++        --info: var(--_lit-info);
++        --warning: var(--_lit-warning);
      }
  
      /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
-@@ -158,6 +203,10 @@
+@@ -158,6 +211,10 @@
              transition:
                  --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
                  --_row-red var(--engage-control-engage-attack) var(--ease-standard),
@@ -173,7 +208,20 @@ index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4
                  background-color var(--engage-control-engage-attack)
                      var(--ease-standard),
                  color var(--engage-control-engage-attack) var(--ease-standard),
-@@ -180,6 +229,10 @@
+@@ -167,6 +224,12 @@
+                 translate var(--spring-dock-duration) var(--spring-dock),
+                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
+         }
++        :where(.dark) .glass-menu-row:hover:not([data-disabled]) {
++            --destructive: var(--_lit-red);
++            --primary: var(--_lit-primary);
++            --info: var(--_lit-info);
++            --warning: var(--_lit-warning);
++        }
+     }
+ 
+     @media (prefers-reduced-motion: reduce) {
+@@ -180,6 +243,10 @@
              transition:
                  --_row-muted var(--engage-control-engage-release) var(--ease-standard),
                  --_row-red var(--engage-control-engage-release) var(--ease-standard),
@@ -184,7 +232,7 @@ index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4
                  background-color var(--engage-control-engage-release) var(--ease-standard),
                  color var(--engage-control-engage-release) var(--ease-standard),
                  border-color var(--engage-control-engage-release) var(--ease-standard),
-@@ -193,6 +246,10 @@
+@@ -193,6 +260,10 @@
          .glass-menu-row:active:not([data-disabled]) {
              --muted-foreground: var(--accent-foreground);
              --destructive: var(--accent-foreground);
@@ -196,7 +244,7 @@ index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4
          }
      }
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 858a9fe64965eba3be27c80b407dae10066a433a..885f6393385f909fcb95520e9586468a8121ca34 100644
+index 858a9fe64965eba3be27c80b407dae10066a433a..7caa373a39e84626f1458568196d413b752f881d 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -10,11 +10,12 @@
@@ -214,7 +262,30 @@ index 858a9fe64965eba3be27c80b407dae10066a433a..885f6393385f909fcb95520e9586468a
     and the private `--_button-plate-ink` (the glass arms' words over the tone's plate;
     unset, they take `--button-tone`).
     Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
-@@ -276,15 +277,20 @@
+@@ -210,7 +211,13 @@
+         );
+     }
+ 
++    /* A red primary takes over half as much red again as the secondary, whose plate is the
++       more solid of the two: at the same share it stood off less, on the page and on a Card.
++       The red is a fifth darker and stronger there, so the plate stands off by its colour
++       and its words keep their ground. */
+     .button[data-emphasis="primary"]:where(.dark *) {
++        --_button-tone-weight: 1.6;
++        --_button-tone-fill: oklch(from var(--destructive) calc(l * 0.82) calc(c * 1.2) h);
+         --_glass-capsule-own: color-mix(in oklab, var(--glass-veil), var(--glass-capsule-warm) 50%);
+     }
+ 
+@@ -252,7 +259,7 @@
+         --glass-capsule-fill: color-mix(
+             in oklab,
+             var(--glass-veil),
+-            var(--destructive) calc(var(--feedback-tone-strength) * var(--_button-tone-weight))
++            var(--_button-tone-fill, var(--destructive)) calc(var(--feedback-tone-strength) * var(--_button-tone-weight))
+         );
+     }
+ 
+@@ -276,15 +283,22 @@
      :where(.dark) .button {
          --_button-hover-step: 8%;
          --_button-hover-rung: 0;
@@ -230,13 +301,15 @@ index 858a9fe64965eba3be27c80b407dae10066a433a..885f6393385f909fcb95520e9586468a
 -       or a press adds to it, so there they step to 50%: 4.8:1 and up while held. */
 +       or a press adds to it, so there they step to 50%, and further while held. */
      .button[data-tone="destructive"]:where(.dark *) {
++        /* On a Card over a white page the edge at the perimeter's share read 2.9:1. */
++        --button-edge: color-mix(in oklab, var(--destructive) calc((var(--ink-perimeter) + 0.08) * 100%), transparent);
          --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 20%);
          --button-accent: var(--button-quiet-ink);
 +        --_button-held-ink: color-mix(in oklab, var(--destructive), var(--foreground) 80%);
      }
  
      .button[data-tone="destructive"][aria-pressed="true"]:where(.dark *) {
-@@ -421,6 +427,7 @@
+@@ -421,6 +435,7 @@
              [aria-disabled="true"],
              [data-loading]
          ) {
@@ -279,11 +352,14 @@ index 94866e4cfec1769bdb1fcc2e2395adaf178e27df..c0c536036f482ab5631dbbe5be491bb1
   * The other three are TR#30's amendments, stated there verbatim: the ink collapses by 40%
   * of the travel, its alpha floors at 0.30 on the way, and its blur peaks at half the
 diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
-index 6604f1757c7cf25e67fd3c4886235b3013b15dc0..0d558af8d217976080a3d2a59a50a7afbf2dc4a1 100644
+index 6604f1757c7cf25e67fd3c4886235b3013b15dc0..54403f58b63117f055bfe3719fc3c4e7c553929c 100644
 --- a/src/styles/glass/control-surfaces.css
 +++ b/src/styles/glass/control-surfaces.css
-@@ -309,6 +309,10 @@
+@@ -307,8 +307,13 @@
+     .input-pill:where(:user-invalid, [aria-invalid="true"]) {
+         border-color: var(--destructive);
          background: color-mix(in srgb, var(--destructive) 8%, var(--glass-well));
++        --muted-foreground: var(--on-glass-muted-strong);
      }
      .input-pill:where(:user-valid) {
 +        /* An edge, so it reads 3:1 on a light plate over a dark page too. */
@@ -294,10 +370,10 @@ index 6604f1757c7cf25e67fd3c4886235b3013b15dc0..0d558af8d217976080a3d2a59a50a7af
      }
      /* Invalid + keyboard-focused → destructive ring (overrides the accent
 diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
-index 7324bda12cc9d8687429ffbe1b1da52cfc6de29e..9733611446e5be7e45254121664a74883c8c4309 100644
+index 7324bda12cc9d8687429ffbe1b1da52cfc6de29e..c1ce8c3b667744f1b57094de6a17ba126145d306 100644
 --- a/src/styles/glass/overlay-plate.css
 +++ b/src/styles/glass/overlay-plate.css
-@@ -60,29 +60,39 @@
+@@ -60,29 +60,38 @@
         rather than a second `border-radius` — one declaration paints, and the
         concentric relay (Law 1) still publishes the resolved corner + inset to
         nested cards instead of being bypassed. */
@@ -325,21 +401,19 @@ index 7324bda12cc9d8687429ffbe1b1da52cfc6de29e..9733611446e5be7e45254121664a7488
 +       stays that site's, and a colour already this light is left as it is. The words on a fill
 +       of any go dark with it. The plate holds the colours and its children take them, since a
 +       property cannot read its own inherited value. A resting plate (a Card) and a solid one
-+       (a Dialog, a firm list) hold all three as the page has them, and so does light. */
-+    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-plate="firm"], [data-surface="opaque"], [data-slot="dialog-content"])) {
++       (a Dialog) hold all three as the page has them, and so does light. A menu's
++       tinted row lifts its own further (_shared/menu/menu.css). */
++    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-surface="opaque"], [data-slot="dialog-content"])) {
          --_plate-red: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
          --_plate-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
--    }
--    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
--        > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
 +        --_plate-primary: oklch(from var(--primary) max(l, 0.8) min(c, 0.12) h);
 +        --_plate-on-primary: oklch(from var(--primary-foreground) min(l, 0.22) c h);
 +        --_plate-info: oklch(from var(--info) max(l, 0.8) min(c, 0.12) h);
 +        --_plate-on-info: oklch(from var(--info-foreground) min(l, 0.22) c h);
-+        /* Held for a menu's tinted row alone (_shared/menu/menu.css). */
-+        --_plate-warning: var(--warning);
-+    }
-+    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-plate="firm"], [data-surface="opaque"], [data-slot="dialog-content"]))
+     }
+-    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+-        > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
++    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-surface="opaque"], [data-slot="dialog-content"]))
 +        > :where(:not(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay)) {
          --destructive: var(--_plate-red);
          --destructive-foreground: var(--_plate-on-red);
@@ -350,6 +424,19 @@ index 7324bda12cc9d8687429ffbe1b1da52cfc6de29e..9733611446e5be7e45254121664a7488
      }
  
      .glass-overlay-plate {
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 89c41acb4376ad2f23a416989970766d9c3737a1..477d269f8d8fbaceee1b4fb47d09a398045ff0a8 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -157,7 +157,7 @@
+     /* The firm plate and the light glass Dialog seat the error red beside their muted ink,
+        no lighter than it, so a field's error line and a quiet destructive Button's words
+        hold 4.5:1 wherever the muted line does. The page's red reads under 3.5:1 on the
+-       light Dialog's plate. In dark the page's red holds as it stands. */
++       light Dialog's plate. In dark the plate lifts its own (glass/overlay-plate.css). */
+     :where([data-plate="firm"]:not(.dark *), [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+         --destructive: oklch(0.36 0.13 27.5);
+     }
 diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
 index 91e0ff94a72812646441af9d22019946a2b6de97..a6be54fae69f8f04f752f5a1403c9d138b14e2b4 100644
 --- a/src/styles/tokens/dark-arm.css

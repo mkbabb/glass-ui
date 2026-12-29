@@ -11,7 +11,7 @@ const root = path.join(HERE, "builds", label);
 fs.mkdirSync(root, { recursive: true });
 const app = path.join(wt, ".witness-app");
 fs.mkdirSync(app, { recursive: true });
-for (const f of ["index.html", "main.ts", "App.vue", "Items.vue"]) fs.copyFileSync(path.join(HERE, "app", f), path.join(app, f));
+for (const f of ["index.html", "main.ts", "App.vue", "Items.vue", "RowWords.vue"]) fs.copyFileSync(path.join(HERE, "app", f), path.join(app, f));
 fs.writeFileSync(path.join(app, "probe.css"), `@import "tailwindcss" source("./");
 @source "${wt}/src/components/**/*.vue";
 @source "${wt}/src/components/**/*.ts";

@@ -146,3 +146,44 @@
 - The style, gate, Button, menu, Command, Toast and Surface tests on the lanes ahead: 822 pass, 30 fail. I read the failing titles, and they are about files under `docs/`, a built `dist` or a built demo, none of which my tree had.
 - Reduced transparency switched on over a drawing Aurora paints the page's ground, and the field comes back when it is switched off, with no error either way.
 - No dock file is edited.
+
+# Round 4
+
+- Critic: `claude-opus-5-6`, 2026-12-29 12:16 to 12:40. Read against `cure.patch` `36722afad99a…`, `cure-on-ahead.patch` `fa2a0f1e5989…` and the ten rows, on my own `git archive` of `222fe6487`, and on `release/12.0.0` at `3f849818a` (still its head) with sheets-1200's 10:39 cut (`85326efa1d8a…`, still its newest).
+- Verdict: holds after fixes. Two blocking, both about a filled mark on a row, and both have one cure. Round 3's four are closed as they were written.
+- **What I could not run.** WebKit: my run waited for the lock from 12:17 to 12:38 and I stopped it. The inks of rounds 3 and 4 are still unread there, as LANDING says. I built no site, timed no frame and did not run the lens finder or the captures again.
+- My probe, its scenes and its logs are in `readings/critic4/`. "The cure" below is the lanes ahead with this lane on them.
+
+## Blocking
+
+1. **A Badge's words vanish on a held row in light, under Reduce Motion.** Put `<Badge tone="info">`, `"success"` or `"warning"` in a `DropdownMenuItem` or a `CommandItem`, with glass's own theme, and hold the row. The plate and the words are both `#1c1917`: 1.00:1. It is so for all three tones and every Badge variant I read (default, secondary, outline), in a glass menu, a solid one and the palette. On 11.5.0 every one of those cells passes (`c4-base-badge.log`, `c4-stack-badge.log`).
+
+   The held row sets `--info`, `--success`, `--warning` and `--primary` to `--accent-foreground` (`menu.css`, the `:active` rule under `prefers-reduced-motion`). Those tokens are fills as well as words, and in light the three tones' `-foreground` is the same dark ink as `--accent-foreground`. It came in with round 2's cure of the held row; no critic had put a fill on a row. `material-bound.test.ts` ("every ink a row carries takes the row's own while it is pressed") pins it, and `hosts.mjs` reads words on a row and never a fill. The brief holds 4.5:1 for every label at rest, hovered, pressed and focused.
+
+2. **On a solid plate or a Card, the row lifts a fill and leaves its words behind.** The row takes `--primary`, `--destructive`, `--info` and `--warning` to lightness 0.87 in dark. Only the glass plates' own lift moves the matching `-foreground`, so where there is none, a theme whose dark `--primary-foreground` is white loses the label. With school-grades' dark pair (`#cc0000` under `#ffffff`, `grades-tokens.css`), a `--primary` fill with `--primary-foreground` words, on a highlighted row:
+
+   | on | 11.5.0 | the cure |
+   | --- | --- | --- |
+   | a solid menu | 5.89 | 1.55 |
+   | the palette | 5.89 | 1.55 |
+   | a Command on a Card | 5.89 | 1.55 |
+   | a glass menu | 5.89 | 11.12 |
+
+   Held under Reduce Motion, the first three read 1.24. That breaks this round's ruling that no cell on a solid plate reads lower than on 11.5.0 unless it still passes. MIGRATION tells a site the matching token is what its words have to be, because it "goes dark with it"; on these rows it doesn't, and the bullet speaks only of the glass plates. Glass's own theme is safe here, since its dark `-foreground`s are dark already. I found no site that draws such a fill in a row today; the pair is a site's, the row is mine.
+
+   One cure serves both: wherever a row moves one of these colours, it moves that colour's `-foreground` with it, on the same clock and from the same box, to a dark ink where the fill is lifted and to one that reads on `--accent-foreground` where the row is held. Then read a Badge of each tone, and a fill under a white `-foreground`, in `hosts.mjs`: in a glass menu, a solid one, the palette and a Command on a Card, at rest, highlighted and held, light and dark. Correct the MIGRATION bullet and the "held under Reduce Motion" one to say what the fills do.
+
+## Smaller
+
+- `witness/order.mjs` lists light over black at 36 of 42 in both tones. LANDING speaks of light over the theme's page only, which is right, but MIGRATION's and CHANGELOG's sentences on the order are headed "in dark", so nothing says light over another page isn't promised either.
+- A site whose dark `--destructive-foreground` is white reads 2.81 on a red fill in a solid menu at rest, where it read 8.72 on 11.5.0. The solid menu no longer lifts the red, and that pair already fails on the page (2.87), so it is the site's own.
+
+## What held
+
+- The ten rows in order and `cure.patch` give one tree (`94bd0cd80185`), the one LANDING names. `cure-on-ahead.patch` applies clean to the lanes ahead and gives the lane's own tree (`41ec45cb3d41`). My archive of `3f849818a` without `docs/` is the tree they built on. No dock file is edited.
+- Round 3's items 1 and 2: `hosts.mjs` on my own build, every new scene, light and dark, 1440: 4,566 of 4,566. No word computes clear. Checked and radio items, a highlighted row in a group, and motion on, read with my own probe, hold as well.
+- Item 3: `order.mjs` on my build, 36 of 36 gated pairs. The words and the edge figures for a white page are the ones LANDING gives, and the three documents say the ruling.
+- Item 4: a field in error holds in hosts the lane did not read: a Popover, a Sheet, a Dialog solid and glass, a NumberField, a Select's trigger and `.input-pill`, at rest, hovered, focused and both. The lowest field reading is 4.83, a valid placeholder in a Popover.
+- The reason for one filter a plate is corrected in MIGRATION and the CHANGELOG.
+- The style and gate tests on the lanes ahead: 694 pass, 30 fail. By title the failures want files under `docs/`, a built `dist` or a built demo, which my tree lacked. Types are clean.
+- `site-check.py`: 162 lines, no file missing. I read the ones it prints, and each is what its letter says.

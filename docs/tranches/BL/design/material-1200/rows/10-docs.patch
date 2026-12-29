@@ -1,5 +1,5 @@
 diff --git a/DESIGN.md b/DESIGN.md
-index 05676b33775ea0207715e44dd03d800134ea52af..78b475ca1fa013bd4a6f0f244380950d230cc07a 100644
+index 05676b33775ea0207715e44dd03d800134ea52af..4103b54c6d990696b8ff72f36cdfe01faadf5bff 100644
 --- a/DESIGN.md
 +++ b/DESIGN.md
 @@ -530,19 +530,19 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
@@ -7,7 +7,7 @@ index 05676b33775ea0207715e44dd03d800134ea52af..78b475ca1fa013bd4a6f0f244380950d
  ## Glass Surfaces
  
 -Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dark mode boosts opacity and shifts grain blend (`overlay` → `soft-light`) for legibility. v0.8.0 renamed and extended the ladder: the prior four-rung ladder (subtle / default / medium / elevated) becomes a five-rung ladder (wash / quiet / resting / floating / overlay)—`quiet` is a new mid-low rung, `overlay` is a new modal-over-modal rung, and the others are renamed for tier semantics rather than utility-class register.
-+Five tiers compose a plate, a backdrop blur, a border and a shadow. The plate is the theme's `--card` at the tier's alpha, the same number in light and dark: `--glass-bound` for wash and floating, one `--glass-veil-step` more for quiet and overlay, two for resting. The two floating tiers draw no blur, and a tier placed inside another draws none either: a filter there could see only the plate it stands in.
++Five tiers compose a plate, a backdrop blur, a border and a shadow. The plate is the theme's `--card` at the tier's alpha, the same number in light and dark: `--glass-bound` for wash and floating, one `--glass-veil-step` more for quiet and overlay, two for resting. The two floating tiers draw no blur, and a tier placed inside another draws none either: inside a tier that blurs, a filter could see only the plate it stands in, and inside a floating one only the tenth of the page that shows through.
  
  | Tier     | Class             | Light opacity | Dark opacity | Blur                        | Border         | Shadow                    | Use                                                         |
  | -------- | ----------------- | ------------- | ------------ | --------------------------- | -------------- | ------------------------- | ----------------------------------------------------------- |
@@ -49,7 +49,7 @@ index 05676b33775ea0207715e44dd03d800134ea52af..78b475ca1fa013bd4a6f0f244380950d
  frosted panel" should reach for `<Surface>` (or `<Card>` for structured card
  anatomy) without a tier override. `content`, `elevated`, `functional`, and
 diff --git a/README.md b/README.md
-index 4631486432e27297652131ed250db977aa214001..5c8e87dfd2a6e6a65e1b9ec449257c728caa527d 100644
+index 4631486432e27297652131ed250db977aa214001..c67c89592364c4303a1fd3f104a078d03d7ff1f8 100644
 --- a/README.md
 +++ b/README.md
 @@ -54,9 +54,9 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
@@ -71,7 +71,7 @@ index 4631486432e27297652131ed250db977aa214001..5c8e87dfd2a6e6a65e1b9ec449257c72
 -**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
 +**The plate.** Every glass surface is the theme's `--card`, in light and in dark, at one alpha a rung: `--glass-bound` (0.892) and up by `--glass-veil-step` (0.04). Set `--card` and every plate follows. Set one rung, `--glass-veil-quiet: 0.85`, or the bound to move them together; `--glass-bound: 1` makes every plate solid. Behind a wash, quiet or resting plate the page is blurred by 4, 6 or 8px (`--glass-blur-<rung>-radius`). A floating or overlay plate has no blur; give it one with a whole filter, `--glass-blur-floating: blur(12px)`. `--glass-level`, at the root or on one surface, scales both: 1 is the rung, 0 a solid card with no blur.
 +
-+**One plate, one blur.** A filter inside a plate can see only the plate, so a glass rung placed inside another draws its colour and no blur, and a field in a plate is a well (`--glass-well`), a tone deeper than the card, with no filter. A piece that has to blur the page is mounted beside the plate, not in it. `npm run perf:lenses` opens every page of this repo's demo and names any blur that shows nothing.
++**One plate, one blur.** A glass rung placed inside another draws its colour and no blur. Inside a wash, quiet or resting plate, which blurs the page itself, a second filter would see only that plate. A floating or overlay plate has no blur, so a filter in one could see the page, but only the tenth of it the plate lets through, and it is left off there too. So a field in a plate is a well (`--glass-well`), a tone deeper than the card, with no filter. A piece that has to blur the page is mounted beside the plate, not in it. `npm run perf:lenses` opens every page of this repo's demo and names any blur that shows nothing.
 +
 +**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks, the error red and `--primary`, which plates over a page lift in dark to hold it, in their own hue. In dark `--success`, `--warning` and `--info` hold it too. In light those three are for a glyph or a rule, not for words: they read about 3.3:1 on the solid card. A text colour of your own is yours to check. Give the bound to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
  

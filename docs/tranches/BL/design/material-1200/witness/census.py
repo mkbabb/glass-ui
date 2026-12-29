@@ -2,7 +2,7 @@
 """census.py <out.tsv> name...   every line at every site's newest ref that names a glass token by its bare name."""
 import re, subprocess, sys
 P = "/Users/mkbabb/Programming/"
-REFS = [("atlas","atlas","u/r13-m-atlas"),("sci-report","sci-report","u/school-grades-p3"),("sci-report","sci-report","u/eddiediff-readers"),
+REFS = [("atlas","atlas","u/r13-m-atlas"),("atlas","atlas","u/o95-r13-latch-atlas"),("sci-report","sci-report","u/school-grades-p3"),("sci-report","sci-report","u/o95-r13-latch-sci"),("sci-report","sci-report","u/eddiediff-readers"),
  ("value.js","value.js","origin/master"),("value.js","value.js","val-431"),("keyframes.js","keyframes.js","origin/master"),("keyframes.js","keyframes.js","kf662"),
  ("fourier","fourier-analysis","origin/master"),("fourier","fourier-analysis","f62g"),("daraksha","daraksha","origin/master"),
  ("gaggle","gaggle","tranche-c"),("gaggle","gaggle","site-r-w6"),("home-assistant","hassio-config","master"),("home-assistant","hassio-config","apx/regain-restore"),

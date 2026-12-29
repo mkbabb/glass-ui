@@ -72,9 +72,11 @@ There is no veil ink and no base under it.
   Reading the token in a rule of your own is unchanged.
 
 - **A glass surface inside another draws no blur**, nor does one inside `.fading-scroll` or a solid
-  surface. In Chromium a filter there sees only the plate it stands in, so it cost a pass and showed
-  nothing. We could not draw it in Safari, so look at a nested plate there once. A piece that has to
-  blur the page is mounted beside the plate, not in it.
+  surface. In Chromium a filter inside a plate that blurs, or inside a mask, sees only that plate, so
+  it cost a pass and showed nothing. A floating or an overlay plate has no blur now, so a filter in
+  one would see the page, though only the tenth of it or less that shows through; it is off there as
+  well, so a part looks the same in every plate. We could not draw either in Safari, so look at a
+  nested plate there once. A piece that has to blur the page is mounted beside the plate, not in it.
 
 - **`--glass-focus-veil-blur` is removed.** The veil behind a modal Dialog dims and does not blur:
   `--glass-focus-veil-filter`, `none` in light and `contrast(1.03) brightness(0.8)` in dark. For the
@@ -93,9 +95,11 @@ There is no veil ink and no base under it.
 
   Under `prefers-contrast: more` the two muted inks are the foreground at 84% and 92%. In dark, the
   words you paint with `--primary`, `--destructive` or `--info` inside a wash, a quiet, a floating or
-  an overlay plate, a Sheet included, are lifted to 4.5:1 in their own hue. `--success` and
-  `--warning` read that without a lift, and on a menu's highlighted row `--warning` is lifted too. A
-  colour of your own set on the word is left alone.
+  an overlay plate, a Sheet included, are lifted to 4.5:1 in their own hue. A resting plate and a
+  solid one leave them as your theme has them. `--success` and `--warning` read 4.5:1 without a lift.
+  On a highlighted, held or current-page row of a menu, a Select's list or a Command, those three and
+  `--warning` are lifted further, whatever the list stands on, a Card, a Dialog and
+  `data-surface="opaque"` included. A colour of your own set on the word is left alone.
 
 - **A fill made of `--primary`, `--destructive` or `--info` is lifted with the word**, to lightness 0.8,
   inside those same dark plates. Its words have to be the matching token, `--primary-foreground`,
@@ -109,6 +113,15 @@ There is no veil ink and no base under it.
 
 - **A menu row held under Reduce Motion** paints every coloured word on it in the row's own ink. On 11.5
   only the quieter ink and the red did.
+
+- **A primary destructive Button takes more red in dark**, 29% of a red a fifth darker and stronger,
+  where it took 18% of `--destructive`. So it stands off the page, a Card and a resting plate
+  further than the secondary one does, over your theme's own page. Over another page, such as a
+  white one, the words and the red edge hold, and that order isn't promised, for the neutral pair
+  either.
+
+- **A field in error draws its placeholder in `--on-glass-muted-strong`.** A `::placeholder` colour of
+  your own, unlayered or a utility, still wins.
 
 - **An Alert's and a Toast's `--tone`** is the tone's colour, darkened in light and lifted in dark so
   that a glyph in it reads 3:1 or more. For the plain colour, read `--success` and its kin. In light

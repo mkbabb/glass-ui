@@ -1,31 +1,23 @@
 
  RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t
 
- ❯ tests/gates/boot-graph.test.ts (14 tests | 2 failed) 103ms
-     × the dist-demo it measures is NEWER than every source it is built from 25ms
-     × the eager graph stays under the modulepreload and byte ceilings 5ms
-(node:68261) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 89ms
+     × the eager graph stays under the modulepreload and byte ceilings 2ms
+(node:43300) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:68292) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:43567) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:68507) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:43875) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:68570) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:43890) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
-(node:69580) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
+(node:45505) ExperimentalWarning: localStorage is not available because --localstorage-file was not provided.
 (Use `node --trace-warnings ...` to show where the warning was created)
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
-AssertionError: dist-demo/index.html is STALE (built 2026-12-29T12:50:24.216Z, newest source 2026-12-29T12:54:58.687Z) — run `npm run demo:dist:build`; a stale build greens a regressed graph: expected 1798548624216.8188 to be greater than 1798548898687.1614
- ❯ tests/gates/boot-graph.test.ts:723:11
-
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
-AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 584456 B: expected 584456 to be less than or equal to 577536
+AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 584225 B: expected 584225 to be less than or equal to 577536
  ❯ tests/gates/boot-graph.test.ts:744:44
     742|
     743|         expect(graph.modulepreloads, report).toBeLessThanOrEqual(MAX_M…
@@ -34,11 +26,11 @@ AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 584456 B: 
     745|     });
     746| });
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
 
 
  Test Files  1 failed | 416 passed (417)
-      Tests  2 failed | 3819 passed | 3 expected fail | 1 skipped (3825)
-   Start at  08:33:36
-   Duration  124.25s (transform 4.14s, setup 12.10s, import 41.18s, tests 100.76s, environment 50.83s)
+      Tests  1 failed | 3824 passed | 3 expected fail | 1 skipped (3829)
+   Start at  12:06:46
+   Duration  145.76s (transform 5.44s, setup 14.41s, import 52.15s, tests 110.45s, environment 62.77s)
 

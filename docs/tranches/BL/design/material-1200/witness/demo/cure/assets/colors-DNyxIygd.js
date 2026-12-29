@@ -1,0 +1,6 @@
+import{D as e,k as t,mt as n,qt as r,v as i,vn as a}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as o,t as s}from"./StoryCode-yZFflabX.js";import{t as c}from"./StoryPage-DVcsFhNA.js";import{n as l,t as u}from"./StoryVariantRow-D1DMXeVr.js";import{t as d}from"./colors.stage-qUFpKqBR.js";var f=`<template>
+    <div class="bg-card text-foreground border border-border">
+        <span class="text-primary">Primary ink</span>
+        <span :style="{ color: 'var(--chart-download)' }">Download</span>
+    </div>
+</template>`,p=t({__name:`colors`,setup(t){let p=a(`palette`),m=[{value:`palette`,label:`Palette`},{value:`tints`,label:`Tints`},{value:`chart`,label:`Chart`}];return(t,a)=>(n(),i(c,null,{stage:r(()=>[e(o,{size:`fit`},{default:r(()=>[e(d,{set:p.value},null,8,[`set`])]),_:1})]),variants:r(()=>[e(l,null,{default:r(()=>[e(u,{modelValue:p.value,"onUpdate:modelValue":a[0]||=e=>p.value=e,label:`Set`,options:m},null,8,[`modelValue`])]),_:1})]),code:r(()=>[e(s,{code:f})]),_:1}))}});export{p as default};

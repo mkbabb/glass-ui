@@ -1,0 +1,6 @@
+import{D as e,k as t,mt as n,qt as r,v as i,vn as a}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{t as o}from"./accordion.stage-29stkwbw.js";import{n as s,t as c}from"./StoryCode-yZFflabX.js";import{t as l}from"./StoryPage-DVcsFhNA.js";import{n as u,t as d}from"./StoryVariantRow-D1DMXeVr.js";var f=`<Accordion type="single" collapsible default-value="ship">
+    <AccordionItem value="ship">
+        <AccordionTrigger>When will my order arrive?</AccordionTrigger>
+        <AccordionContent>In three to five working days.</AccordionContent>
+    </AccordionItem>
+</Accordion>`,p=t({__name:`accordion`,setup(t){let p=a(`single`),m=[{value:`single`,label:`Single`},{value:`multiple`,label:`Multiple`},{value:`one`,label:`One panel`}];return(t,a)=>(n(),i(l,null,{stage:r(()=>[e(s,{size:`tall`},{default:r(()=>[e(o,{mode:p.value},null,8,[`mode`])]),_:1})]),variants:r(()=>[e(u,null,{default:r(()=>[e(d,{modelValue:p.value,"onUpdate:modelValue":a[0]||=e=>p.value=e,label:`Opens`,options:m},null,8,[`modelValue`])]),_:1})]),code:r(()=>[e(c,{code:f})]),_:1}))}});export{p as default};

@@ -1,5 +1,5 @@
 diff --git a/src/components/button/styles.css b/src/components/button/styles.css
-index 885f6393385f909fcb95520e9586468a8121ca34..309c7ef5ed846141eb8843a15742abfa3d6efc91 100644
+index 7caa373a39e84626f1458568196d413b752f881d..388ec89f234e56fc70b25f8222b1d35df9c58a48 100644
 --- a/src/components/button/styles.css
 +++ b/src/components/button/styles.css
 @@ -197,7 +197,7 @@
@@ -1566,7 +1566,7 @@ index 3afcdb6445c034f431b1a52e30d721788b845d96..b1bb1d6d1292af42b394cd302a69c9dc
  
      it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
 diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
-index 7711eb6e61258dd1ce3b0989986e8b6302e9fb07..7458b4de05654589b755135babe1e39ed1f30cfe 100644
+index 7711eb6e61258dd1ce3b0989986e8b6302e9fb07..68ab13c60ac4362ce239adb2a3793c4309e91ff2 100644
 --- a/tests/styles/contrast-computed.test.ts
 +++ b/tests/styles/contrast-computed.test.ts
 @@ -1137,10 +1137,10 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
@@ -1583,7 +1583,21 @@ index 7711eb6e61258dd1ce3b0989986e8b6302e9fb07..7458b4de05654589b755135babe1e39e
          };
  
          /** The base `.segmented-tab` recipe — the inactive label every variant inherits. */
-@@ -1313,7 +1313,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+@@ -1306,14 +1306,20 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+         // Command field's, on its translucent fill, the strong rung of the surface's ink.
+         it("the field placeholder reads --on-glass-muted and the Command field's the strong rung", () => {
+             const field = stripComments(read("src/components/_shared/field/control.css"));
+-            expect(field).toMatch(/\.field-control::placeholder\s*\{\s*color:\s*var\(--on-glass-muted\);\s*\}/);
++            expect(field).toMatch(
++                /\.field-control::placeholder\s*\{\s*color:\s*var\(--_field-holder, var\(--on-glass-muted\)\);/,
++            );
++            // On an invalid field's red wash, the strong one.
++            expect(field).toMatch(
++                /\.field-control:is\(:user-invalid, \[data-state="invalid"\]\)\s*\{[^}]*--_field-holder:\s*var\(--on-glass-muted-strong\);/,
++            );
+             const command = stripComments(read("src/components/command/styles.css"));
+             expect(command).toMatch(
+                 /\.command__input-wrapper\[data-register="field"\] \.command__input::placeholder\s*\{\s*color:\s*var\(--muted-foreground-strong\);\s*\}/,
              );
          });
  
@@ -1592,7 +1606,7 @@ index 7711eb6e61258dd1ce3b0989986e8b6302e9fb07..7458b4de05654589b755135babe1e39e
          // rung over the page, the ground a field's error line sits on in a Card.
          for (const [arm, scope] of glassArms) {
              it(`--destructive clears ${TEXT_FLOOR}:1 as ink on the resting plate over the page [${arm}]`, () => {
-@@ -1322,9 +1322,9 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+@@ -1322,9 +1328,9 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
                          /@property --glass-level\s*\{[^}]*initial-value:\s*([\d.]+)/,
                      )![1],
                  );
@@ -2086,7 +2100,7 @@ index f11cbff7644eba1eb2abcb8baeced01b0b4f9667..ee00cc0da97d224731dbc7f6168d06be
  
      it("fades on the dock row's seen settle, a bezier off the spring's clock", () => {
 diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
-index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b05de7bfc0 100644
+index 179aa7e79680048cba260c094cc48101562e98bb..b0b7dc85ef92b96e3f7526fdf0ed2268541dce2d 100644
 --- a/tests/styles/material-bound.test.ts
 +++ b/tests/styles/material-bound.test.ts
 @@ -1,7 +1,7 @@
@@ -2098,7 +2112,7 @@ index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b0
  // the least alpha at which the muted ink a glass surface
  // rebinds holds 4.5:1 on a plate over the worst ground.
  // This solves it again from the declared colours, so a retune of a card, an ink or a bound
-@@ -54,38 +54,69 @@ const colours = css("color-radius.css");
+@@ -54,38 +54,86 @@ const colours = css("color-radius.css");
  const dark = css("dark-arm.css");
  const onGlass = css("on-glass-fg.css");
  
@@ -2148,7 +2162,7 @@ index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b0
 +            expect(contrast(ink, plate)).toBeGreaterThanOrEqual(4.5);
 +        });
 +        it(`the ${name} on a highlighted row`, () => {
-+            const ink = lift(strip("src/components/_shared/menu/menu.css"), token, token);
++            const ink = lift(strip("src/components/_shared/menu/menu.css"), `--_lit-${name}`, token);
 +            const fill = Number(read(colours, "--fill-selected"));
 +            const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
 +            expect(contrast(ink, row)).toBeGreaterThanOrEqual(4.5);
@@ -2163,11 +2177,28 @@ index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b0
 +    const fill = Number(read(colours, "--fill-selected"));
 +
 +    it("the warning on a highlighted row", () => {
-+        const [, l, c] = /--warning: oklch\(from var\(--_plate-warning\) max\(l, ([\d.]+)\) min\(c, ([\d.]+)\) h\)/.exec(menu)!;
++        const [, l, c] = /--_lit-warning: oklch\(from var\(--warning\) max\(l, ([\d.]+)\) min\(c, ([\d.]+)\) h\)/.exec(menu)!;
 +        const [L, C, h] = read(dark, "--warning").match(/[\d.]+/g)!.map(Number);
          const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
 -        expect(contrast(red, row)).toBeGreaterThanOrEqual(4.5);
 +        expect(contrast(rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`), row)).toBeGreaterThanOrEqual(4.5);
++    });
++
++    // A name read where nothing declares it computes to the registered colour's `transparent`,
++    // and the word is gone: a solid menu's highlighted row lost four of its words that way.
++    it("the box that holds a row's lifted inks is found by the row, and by nothing else", () => {
++        const holder = /([^{}]*)\{([^{}]*--_lit-red:[^{}]*)\}/.exec(menu)!;
++        expect(holder[1].trim()).toBe(":where(.dark, .dark *):where(:has(> .glass-menu-row))");
++        const readers = [...menu.matchAll(/([^{}]*)\{([^{}]*var\(--_lit-[^{}]*)\}/g)];
++        expect(readers.length).toBeGreaterThan(0);
++        for (const [, selector, body] of readers) {
++            expect(selector.trim().startsWith(":where(.dark) .glass-menu-row:")).toBe(true);
++            for (const [, name] of body.matchAll(/var\((--_lit-\w+)\)/g)) expect(holder[2]).toContain(`${name}: `);
++        }
++        const plates = strip("src/styles/glass/overlay-plate.css");
++        expect(menu).not.toContain("--_plate-");
++        const [declares, reads] = [/([^{}]*)\{[^{}]*--_plate-red:/.exec(plates)![1], /([^{}]*)\{[^{}]*var\(--_plate-red\)/.exec(plates)![1]];
++        expect(reads.trim().startsWith(declares.trim())).toBe(true);
 +    });
 +
 +    it("every ink a row carries takes the row's own while it is pressed", () => {
@@ -2185,7 +2216,7 @@ index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b0
      });
  });
  
-@@ -107,7 +138,7 @@ const toLch = (c: Rgb): Lch => {
+@@ -107,7 +155,7 @@ const toLch = (c: Rgb): Lch => {
      ];
  };
  const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
@@ -2194,7 +2225,7 @@ index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b0
  const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
      const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
      return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
-@@ -119,49 +150,50 @@ const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
+@@ -119,49 +167,50 @@ const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
      const [l, c, h] = toLch(tint);
      return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
  };
@@ -2313,10 +2344,10 @@ index d9c215b4eee9cf8ea45c7cee1a6584f0892d28ff..4e62ed6a7c2eb56ca9e0805f69377b09
  });
  
 diff --git a/tests/styles/token-graph.test.ts b/tests/styles/token-graph.test.ts
-index 61cb2400bcacb4ee43609d31729611b7099c35a7..11b0787ad2216050cfd9d1f290e240231a188277 100644
+index 61cb2400bcacb4ee43609d31729611b7099c35a7..3b2b328c41daa98841097263b78df608a89aeb7f 100644
 --- a/tests/styles/token-graph.test.ts
 +++ b/tests/styles/token-graph.test.ts
-@@ -20,10 +20,10 @@ const css = sourceFiles(join(process.cwd(), "src"))
+@@ -20,10 +20,11 @@ const css = sourceFiles(join(process.cwd(), "src"))
      .join("\n")
      .replace(/\/\*[\s\S]*?\*\//g, "");
  
@@ -2324,10 +2355,11 @@ index 61cb2400bcacb4ee43609d31729611b7099c35a7..11b0787ad2216050cfd9d1f290e24023
 -// inks. Each is written on the parent and read only by what stands in it, so the pair of
 -// declarations sits on two elements and closes no cycle on either.
 -const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
-+// Two registers hand a parent's private colour down: a plate its error red, primary, info and
-+// warning, a row its six inks. Each is written on the parent and read only by what stands in
-+// it, so the pair of declarations sits on two elements and closes no cycle on either.
-+const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|plate-primary|plate-on-primary|plate-info|plate-on-info|plate-warning|row-muted|row-red|row-primary|row-info|row-success|row-warning)\)/;
++// Three registers hand a parent's private colour down: a plate its error red, primary and info,
++// the box of a menu's rows the four lifted inks its tinted row takes, a row its six inks. Each
++// is written on the parent and read only by what stands in it, so the pair of declarations sits
++// on two elements and closes no cycle on either.
++const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|plate-primary|plate-on-primary|plate-info|plate-on-info|lit-red|lit-primary|lit-info|lit-warning|row-muted|row-red|row-primary|row-info|row-success|row-warning)\)/;
  const perElement = css
      .split(";")
      .filter((declaration) => !HANDED_DOWN.test(declaration))

@@ -2,7 +2,7 @@
 """site-check.py: every `file` (line) in SITES.md, read at the ref; the quoted code beside it has to be on that line."""
 import re,subprocess
 P="/Users/mkbabb/Programming/"
-REF={"atlas":[("atlas","u/r13-m-atlas")],"sci-report":[("sci-report","u/school-grades-p3")],"value.js":[("value.js","origin/master"),("value.js","val-431")],"keyframes.js":[("keyframes.js","origin/master"),("keyframes.js","kf662")],"fourier-analysis":[("fourier-analysis","f62g")],"daraksha":[("daraksha","origin/master")],"gaggle":[("gaggle","site-r-w6")],"Home Assistant":[("hassio-config","apx/regain-restore"),("hassio-config","master")],"slides":[("slides","npig")],"the invitation":[("wedding","refine"),("wedding","notes-1223")],"speedtest":[("speedtest","glass-10.1")],"parkway":[("parkway","npig/v3")],"gregg":[("gregg",None)]}
+REF={"atlas":[("atlas","u/r13-m-atlas"),("atlas","u/o95-r13-latch-atlas")],"sci-report":[("sci-report","u/school-grades-p3"),("sci-report","u/o95-r13-latch-sci")],"value.js":[("value.js","origin/master"),("value.js","val-431")],"keyframes.js":[("keyframes.js","origin/master"),("keyframes.js","kf662")],"fourier-analysis":[("fourier-analysis","f62g")],"daraksha":[("daraksha","origin/master")],"gaggle":[("gaggle","site-r-w6")],"Home Assistant":[("hassio-config","apx/regain-restore"),("hassio-config","master")],"slides":[("slides","npig")],"the invitation":[("wedding","refine"),("wedding","notes-1223")],"speedtest":[("speedtest","glass-10.1")],"parkway":[("parkway","npig/v3")],"gregg":[("gregg",None)]}
 bad=0;n=0
 for sec in open("SITES.md").read().split("\n---\n")[1:]:
     name=re.search(r"^## (.*)$",sec,re.M)[1]

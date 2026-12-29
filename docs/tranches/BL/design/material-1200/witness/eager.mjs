@@ -1,0 +1,4 @@
+// eager.mjs <demo dir>...: the scripts a page loads at boot, by tests/gates/boot-graph.test.ts's own rule: entry and modulepreloads, in bytes
+import fs from "node:fs"; import path from "node:path"; const all = [];
+for (const d of process.argv.slice(2)) { const h = fs.readFileSync(path.join(d, "index.html"), "utf8"); const f = [...new Set([...h.matchAll(/<link[^>]*rel="modulepreload"[^>]*href="([^"]+)"|<script[^>]*type="module"[^>]*src="([^"]+)"/g)].map((m) => m[1] ?? m[2]))].filter((x) => x.endsWith(".js")); const by = {}; for (const x of f) { const n = path.basename(x).replace(/-[\w-]{8}\.js$/, ""); by[n] = (by[n] ?? 0) + fs.statSync(path.join(d, x.replace(/^\.?\//, ""))).size; } all.push(by); console.log(d, f.length, "files", Object.values(by).reduce((a, b) => a + b, 0), "bytes"); }
+if (all.length > 1) for (const k of new Set(all.flatMap(Object.keys))) { const v = all.map((a) => a[k] ?? 0); if (new Set(v).size > 1) console.log(k, v.join(" ")); }

@@ -799,10 +799,10 @@ index 6b572c760128187de859095580357a4d4098652a..59621a76acbb08cf73f572949eb4a3d7
             accent-composed `--glass-border-accent` (ladder.css rim group); byte-
             identical at 0% strength. The focus rung still re-points `--card-focus-
 diff --git a/src/styles/glass/veil.css b/src/styles/glass/veil.css
-index e42f6d28438a50030d348a80401e0245ba99c83e..6eed1d2498b180167c25cb8d5ef43de5f2389a72 100644
+index e42f6d28438a50030d348a80401e0245ba99c83e..e3672589bf75e276295076fe47b776b421bf90fb 100644
 --- a/src/styles/glass/veil.css
 +++ b/src/styles/glass/veil.css
-@@ -1,144 +1,77 @@
+@@ -1,144 +1,80 @@
  /* glass/veil.css
 -   The INK-VEIL register — the plate paint, composed AT the element.
 +   The plate's paint, composed at the element: the card at the rung's alpha.
@@ -976,10 +976,13 @@ index e42f6d28438a50030d348a80401e0245ba99c83e..6eed1d2498b180167c25cb8d5ef43de5
 +
 +    /* ONE PLATE, ONE FROST. A plate that blurs what is behind it hides the page from a
 +       filter inside it, and so do a mask and a solid plate; the inner filter then costs a
-+       pass and shows nothing. So inside a plate, a solid surface (glass/surface-axis.css,
-+       glass/ladder-undershadow.css) or a scroll fade (utilities/base-misc.css) every rung
-+       reads `none` for its blur. A piece that has to blur the page is mounted beside the
-+       plate, not in it. */
++       pass and shows nothing. A floating or an overlay plate has no filter, so a rung inside
++       one would see the page, but only the tenth of it or less the plate lets through: 8px
++       of blur there moved no pixel by more than 14 in 255. It is off there as well, so a
++       part looks the same in every plate. So inside a plate, a solid surface
++       (glass/surface-axis.css, glass/ladder-undershadow.css) or a scroll fade
++       (utilities/base-misc.css) every rung reads `none` for its blur. A piece that has to
++       blur the page is mounted beside the plate, not in it. */
 +    :where(
 +            .glass-wash,
 +            .glass-quiet,
