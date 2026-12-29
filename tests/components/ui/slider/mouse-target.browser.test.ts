@@ -59,7 +59,7 @@ const read = (page: Page) =>
         );
     });
 
-const DRAWN: Record<string, number> = { medium: 20, large: 28 };
+const DRAWN: Record<string, number> = { medium: 20, large: 28, marked: 36 };
 
 describe("a Slider under a mouse", () => {
     for (const scheme of ["light", "dark"] as const)
@@ -75,16 +75,25 @@ describe("a Slider under a mouse", () => {
                     expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(false);
 
                     const all = await read(page);
-                    expect(Object.keys(all)).toHaveLength(11);
+                    expect(Object.keys(all)).toHaveLength(12);
                     for (const [name, slider] of Object.entries(all)) {
                         const drawn = DRAWN[name] ?? 12;
                         expect(slider.box, `${name}: its box`).toBe(drawn);
                         expect(slider.band, `${name}: its band's target`).toBeGreaterThanOrEqual(23.5);
+                        // A site's own mark there is the thumb's reach.
+                        if (name === "marked") continue;
                         for (const thumb of slider.thumbs) {
                             expect(thumb.drawn, `${name}: a thumb`).toBe(drawn);
                             expect(Math.min(thumb.wide, thumb.tall), `${name}: a thumb's target`).toBeGreaterThanOrEqual(23.5);
                         }
                     }
+
+                    // A site's mark in a thumb's pseudo-element stands where the site put it.
+                    const mark = await page.evaluate(() => {
+                        const { left, top, width, height } = getComputedStyle(document.querySelector("#marked .slider-thumb")!, "::after");
+                        return [left, top, width, height].map(parseFloat);
+                    });
+                    expect(mark).toEqual([16, 16, 1, expect.closeTo(13.4, 0)]);
 
                     // A press 11 px from the small band's middle, 5 px past its edge, is the slider's.
                     const small = page.locator("#small .glass-slider");

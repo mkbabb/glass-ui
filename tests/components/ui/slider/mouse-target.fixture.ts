@@ -18,10 +18,16 @@ export const SLIDERS: Record<string, Props> = {
     vertical: { size: "sm", modelValue: [30], orientation: "vertical" },
     "vertical inverted": { size: "sm", modelValue: [30], orientation: "vertical", inverted: true },
     spectrum: { size: "sm", variant: "spectrum" },
+    marked: { size: "lg", variant: "spectrum", class: "marked" },
 };
 
 export function mount(dark: boolean): void {
     document.documentElement.classList.toggle("dark", dark);
+    // A mark a site draws in the thumb's pseudo-element, its sheet ahead of glass's.
+    const own = document.createElement("style");
+    own.textContent =
+        '.marked .slider-thumb::after { content: ""; position: absolute; left: 50%; top: 50%; width: 1px; height: 42%; background: currentColor }';
+    document.head.prepend(own);
     const host = document.body.appendChild(document.createElement("main"));
     createApp(() =>
         h(

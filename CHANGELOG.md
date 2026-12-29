@@ -25,7 +25,8 @@ at rest looks as it did.
   thumb. The small slider's was 12px and the medium's 20px. The box, the band and the thumb
   keep their size. The target reaches 6px past the small slider's box above and below, so a
   control set closer than that gives up a little of its near edge to it. The thumb's part is
-  its `::after`; if you draw there, set `inset` and the place is yours.
+  its `::after`. If you draw a mark there, your rule wins and the mark stays where it was;
+  the thumb's own target is then the mark's.
 - A spectrum slider's thumb takes its full 44px on touch, where it had 40.
 
 ### Select
