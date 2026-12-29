@@ -13,7 +13,8 @@ if [ "$F" != tip ]; then python3 -I "$H/m15m/plant15mm.py" "$T" "$F" apply >> "$
 if [ "$F" != tip ]; then python3 -I "$H/m15m/plant15mm.py" "$T" "$F" revert >> "$LG" 2>&1; fi
 CLEAN_REF="$(cat "$T/.s13-ref")" python3 -I "$H/pm/clean.py" "$T" >> "$LG" 2>&1 || exit 3
 [ $brc = 0 ] || exit $brc
-$G --exclusive webkit --timeout 45 -- bash -c '
+X=(--exclusive webkit); [ "${WK_HELD:-0}" = 1 ] && X=(--cpu-cores 0)
+$G "${X[@]}" --timeout 45 -- bash -c '
   cd "$0" && (ROLOOP_OUT="$1" exec node node_modules/vite/bin/vite.js preview --config m12m-roloop.config.ts --host 127.0.0.1 --port 5597 --strictPort) > /dev/null 2>&1 &
   SP=$!; trap "kill $SP 2>/dev/null" EXIT
   for _ in $(seq 1 60); do curl -sf -o /dev/null -m 3 http://127.0.0.1:5597/tests-visual/ro-loop/ro-harness.html && break; sleep 0.5; done

@@ -17,7 +17,7 @@ for pair in "tip:$W/.s13-tree"; do
   echo '<!doctype html><title>mix build</title>' > "$T/dist-mix13/index.html"
   case "$lab" in tip) ENGS="chromium webkit webkit-2370";; *) ENGS="chromium webkit";; esac
   for e in $ENGS; do
-    case "$e" in chromium) FL=(--cpu-cores 0);; *) FL=(--exclusive webkit);; esac
+    case "$e" in chromium) FL=(--cpu-cores 0);; *) FL=(--exclusive webkit); [ "${WK_HELD:-0}" = 1 ] && FL=(--cpu-cores 0);; esac
     $G "${FL[@]}" --timeout 30 -- "$H/m10/at10.sh" "m15m-mix-$lab-$e" bash -c '
       cd "$0" && (MIX_OUT=dist-mix13 exec node node_modules/vite/bin/vite.js preview --config mix.config.ts --host 127.0.0.1 --port 5671 --strictPort) > /dev/null 2>&1 &
       SP=$!; trap "kill $SP 2>/dev/null" EXIT

@@ -75,7 +75,7 @@ if __name__ == "__main__":
             rx = "|".join(re.escape(t) for t in titles)
             jo = os.path.join(OUT, f"{k:02d}-{e}-{fi.replace('/', '_')}.json")
             if os.path.exists(jo) and os.path.getsize(jo) > 0: print("read", jo); continue
-            fl = ["--exclusive", "webkit"] if e == "webkit" else []
+            fl = ["--exclusive", "webkit"] if e == "webkit" and os.environ.get("WK_HELD") != "1" else []
             cmd = [G, *fl, "--timeout", "60", "--", "bash", os.path.join(H, "m15m", "dev15m.sh"), M, "5596", "--", "sh", "-c", 'cd "$0" && exec "$@"', M, "node", "node_modules/@playwright/test/cli.js", "test", "-c", f"tests-visual/{cfgm}", fi, "-g", rx,
                    *[f"--project={p}" for p in projs], "--workers=1", "--retries=0", "--reporter=list,json", f"--output={M}/.pw-out"]
             env = {**os.environ, "NODE_OPTIONS": "" if e == "webkit" else f"--require {H}/m15/gpu15.cjs", "GPU14_LOG": f"{L}/m15m/renderer-g14.log", "GLASS_UI_DEMO_URL": "http://127.0.0.1:5596", "PLAYWRIGHT_JSON_OUTPUT_NAME": jo, "RO_LOOP_WEBKIT": "1"}

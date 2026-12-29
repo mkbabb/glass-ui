@@ -87,10 +87,9 @@ def clamshell():
     except Exception: return False
     return bool(ev) and ev[-1] != "Wake"
 def wake_wait(name):
-    if not clamshell(): return
-    t = time.time(); log(f"a sleep or dark wake is the last power event before {name}: waiting for a full wake")
-    while clamshell(): time.sleep(60)
-    log(f"full wake after {int(time.time() - t)} s; {name} runs")
+    # 2026-12-28: no wait. The owner's rule is that power and the battery never hold a run; a run a sleep crosses is void
+    # by sw() below and is read again, so the state is only logged here.
+    if clamshell(): log(f"a sleep or dark wake is the last power event before {name}; it runs all the same")
 BANK = os.path.join(sp, "banked.json")
 def banked():
     try: return json.load(open(BANK))
@@ -101,32 +100,59 @@ def void(done, name, span):
     log(f"VOID {name}: {span}; its done files renamed .void-{stamp}, not banked; taken again")
     chk = os.environ.get("Q14_CHECK")
     if chk: r = subprocess.run(["sh", "-c", chk], cwd=H, capture_output=True, text=True); log(f"build checked again after the void ({name}): rc={r.returncode} {r.stdout.strip()[-160:]}")
-log(f"spool {sp} up (pid {os.getpid()})")
+# two lanes on one spool (2026-12-28), one heavy run of this seat at a time: LANE=wk runs the WebKit items a held lock can
+# carry (engine webkit, and plantrun15mm.sh's legs, which guard themselves plainly under WK_HELD=1) inside wkhold15m.sh's one
+# `guarded --exclusive webkit` run; LANE=main runs the rest. The seat's lock (m15m/q/.seat.lock) is held for the wk lane's
+# whole sitting and for each main item, and the main lane yields while the wk lane wants it (m15m/q/wk.want).
+LANE = os.environ.get("LANE", "all"); SEAT = open(os.path.join(H, "m15m", "q", ".seat.lock"), "w"); WANT = os.path.join(H, "m15m", "q", "wk.want")
+def held_ok(n):
+    try: t = open(os.path.join(sp, n)).read()
+    except FileNotFoundError: return False
+    return t.split(None, 1)[0] == "webkit" or ("plantrun15mm.sh" in t and "PLANT_ENGINES=webkit" in t) or n.split("-", 1)[-1] in ("mixcrash.item", "orch5c-tip.item", "orch5c-noguard.item", "g14-snapshot-run.item", "pmix-static.item")
+log(f"spool {sp} up (pid {os.getpid()}, lane {LANE})")
+def main_takes_wk():   # the main lane's running item takes the WebKit lock itself (a raw item): the sitting gives its lock back at once
+    try: l = [x for x in open(logf) if re.search(r" run \d+ \[", x)][-1]
+    except Exception: return False
+    m = re.search(r" run \d+ \[(\w+)\] (\S+\.item)", l)
+    return bool(m) and m[1] == "raw" and os.path.exists(os.path.join(sp, m[2])) and not held_ok(m[2])
+if LANE == "wk":
+    open(WANT, "w").write(str(os.getpid()))
+    while True:
+        try: fcntl.flock(SEAT, fcntl.LOCK_EX | fcntl.LOCK_NB); break
+        except OSError: pass
+        if main_takes_wk(): log("the main lane's raw item needs the WebKit lock: the sitting gives it back"); os.remove(WANT); sys.exit(0)
+        time.sleep(2)
+    os.remove(WANT)
 while True:
     if os.path.exists(os.path.join(sp, "STOP")): log("stopped (STOP)"); break
     # the resumed measure (2026-12-23): Q14_UNTIL (epoch seconds) ends this sitting before its next item (wkhold14mr.sh)
     if time.time() > float(os.environ.get("Q14_UNTIL", "inf")): log("the sitting ends (Q14_UNTIL)"); break
-    items = sorted(f for f in os.listdir(sp) if f.endswith(".item"))
+    items = sorted(f for f in os.listdir(sp) if f.endswith(".item") and (LANE == "all" or held_ok(f) == (LANE == "wk")))
+    if LANE == "wk" and not items: log("no item left for the wk lane"); break
+    if LANE == "main":
+        fcntl.flock(SEAT, fcntl.LOCK_UN); time.sleep(1)
+        while os.path.exists(WANT): time.sleep(2)
+        fcntl.flock(SEAT, fcntl.LOCK_EX)
     if not items:
         if os.path.exists(os.path.join(sp, "END")): log("spool empty, END"); break
         time.sleep(10); continue
     name = items[0]
-    if wk_item(name) and wk_busy():
+    if LANE != "wk" and wk_item(name) and wk_busy():
         alt = next((n for n in items if not wk_item(n)), None)
         if alt: log(f"the WebKit lock is held: {name} waits, {alt} runs first"); name = alt
     path = os.path.join(sp, name)
     eng, mins, done, cmd = open(path).read().strip().split(None, 3)
     if read(done): log(f"skip (read) {name}")
     else:
-        attempt = 0
+        attempt = 0; voids = 0; again = False
         while attempt < 3:
             if eng != "light": disk_wait(name)
             attempt += 1
             lab = f"m15mm-{name[:-5]}#{attempt}"
-            flags = {"webkit": ["--exclusive", "webkit"], "gpu": ["--cpu-cores", "0"], "chromium": ["--cpu-cores", "0"], "light": ["--light"]}.get(eng, [])
+            flags = {"webkit": [] if LANE == "wk" else ["--exclusive", "webkit"], "gpu": ["--cpu-cores", "0"], "chromium": ["--cpu-cores", "0"], "light": ["--light"]}.get(eng, [])
             log(f"run {attempt} [{eng}] {name}: {cmd[:200]}")
             argv = ["sh", "-c", cmd] if eng == "raw" else [G, *flags, "--timeout", mins, "--", os.path.join(H, "m10", "at10.sh"), lab, "sh", "-c", cmd]
-            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1"}
+            env = {**os.environ, "PYTHONDONTWRITEBYTECODE": "1", **({"WK_HELD": "1"} if LANE == "wk" else {})}
             if "pw13m.sh" not in cmd and "pw15m.sh" not in cmd and "pw14.sh" not in cmd: env["NODE_OPTIONS"] = "--require " + os.path.join(H, "m14", "gpu.cjs"); env["GPU14_LOG"] = os.path.join(H, "..", "logs", "m15m", "renderer.log")
             wake_wait(name); s0 = sw()
             t0 = time.time(); r = subprocess.run(argv, cwd=H, env=env); rs = refusals_since(t0)
@@ -134,7 +160,9 @@ while True:
             if os.environ.get("Q14_FAKE_WAKE") == name and not os.path.exists(os.path.join(sp, name + ".faked")): open(os.path.join(sp, name + ".faked"), "w").write("1"); s1 = s1 + "+planted"
             bt = banked().get(name)
             if s1 != s0 or (bt and dur > 3 * bt):
-                void(done, name, f"sleep/wake {s0} -> {s1}" if s1 != s0 else f"took {int(dur)} s against its banked {int(bt)} s (over three times)"); attempt -= 1; continue
+                void(done, name, f"sleep/wake {s0} -> {s1}" if s1 != s0 else f"took {int(dur)} s against its banked {int(bt)} s (over three times)"); voids += 1
+                if voids >= 2: again = True; break
+                attempt -= 1; continue
             if r.returncode == 75:
                 if disk_only(rs): log(f"guard REFUSED (rc 75) {name} for the disk: waits, then runs again"); attempt -= 1; continue
                 log(f"guard REFUSED (rc 75) {name}: STOP written ({(rs or ['no refuse line'])[-1][20:200]})"); open(os.path.join(sp, "STOP"), "w").write(f"guard refused at {name}\n"); break
@@ -145,5 +173,7 @@ while True:
                 log(f"read rc={r.returncode} {name} ({int(time.time() - t0)} s)"); break
             log(f"NOT READ rc={r.returncode} {name} ({int(time.time() - t0)} s)")
     if os.path.exists(os.path.join(sp, "STOP")): break
+    if not read(done) and "again" in dir() and again and not name.startswith("8"):
+        os.rename(path, os.path.join(sp, "8" + name)); log(f"{name} void twice: read again at the back of the queue as 8{name}"); continue
     try: os.rename(path, os.path.join(sp, "done", name))
     except FileNotFoundError: pass
