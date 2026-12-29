@@ -1,0 +1,7577 @@
+{
+ "label": "base",
+ "engine": "chromium",
+ "at": "Thu Dec 24 2026 09:29:34 GMT-0500 (Eastern Standard Time)",
+ "cells": {
+  "wrap 390 light fine": {
+   "green": false,
+   "fails": [
+    "each wraps",
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ]
+   }
+  },
+  "chips 390 light fine": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 32,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       125,
+       32
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       123,
+       32
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       70,
+       32
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 32,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 34,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       34
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       34
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       34
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "cards 390 light fine": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".25rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "shadows 390 light fine": {
+   "green": true,
+   "fails": [],
+   "reading": {
+    "shadow-wash": "color(srgb 0.109804 0.0980392 0.0901961 / 0.06) 0px 2px 8px 0px",
+    "shadow-quiet": "color(srgb 0.109804 0.0980392 0.0901961 / 0.08) 0px 4px 16px 0px",
+    "shadow-resting": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 4px 20px 0px",
+    "shadow-floating": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14) 0px 8px 24px 0px",
+    "shadow-overlay": "color(srgb 0.109804 0.0980392 0.0901961 / 0.25) 0px 25px 50px -12px",
+    "shadow-card": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 4px 20px 0px"
+   }
+  },
+  "stadium 390 light fine": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 12,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ]
+   }
+  },
+  "wrap 390 light coarse": {
+   "green": false,
+   "fails": [
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "chips 390 light coarse": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       125,
+       44
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       123,
+       44
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       70,
+       44
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       44
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       44
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       44
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    }
+   }
+  },
+  "cards 390 light coarse": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".25rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "stadium 390 light coarse": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "strip": [
+     {
+      "r": 22,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "wrap 1440 light fine": {
+   "green": false,
+   "fails": [
+    "each wraps",
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ]
+   }
+  },
+  "chips 1440 light fine": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 35,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       142,
+       35
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       139,
+       35
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       77,
+       35
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 35,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       60
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       60
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       60
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "cards 1440 light fine": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": "1.25rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "shadows 1440 light fine": {
+   "green": true,
+   "fails": [],
+   "reading": {
+    "shadow-wash": "color(srgb 0.109804 0.0980392 0.0901961 / 0.06) 0px 2px 8px 0px",
+    "shadow-quiet": "color(srgb 0.109804 0.0980392 0.0901961 / 0.08) 0px 4px 16px 0px",
+    "shadow-resting": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 4px 20px 0px",
+    "shadow-floating": "color(srgb 0.109804 0.0980392 0.0901961 / 0.14) 0px 8px 24px 0px",
+    "shadow-overlay": "color(srgb 0.109804 0.0980392 0.0901961 / 0.25) 0px 25px 50px -12px",
+    "shadow-card": "color(srgb 0.109804 0.0980392 0.0901961 / 0.12) 0px 4px 20px 0px"
+   }
+  },
+  "stadium 1440 light fine": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 13.95,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ]
+   }
+  },
+  "wrap 1440 light coarse": {
+   "green": false,
+   "fails": [
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "chips 1440 light coarse": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       142,
+       44
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       139,
+       44
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       77,
+       44
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       44
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       44
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(28, 25, 23)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       44
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.673443 0.0210928 0.0746619 / 0.244)",
+     "ink": "rgb(91, 70, 51)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    }
+   }
+  },
+  "cards 1440 light coarse": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": "1.25rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "stadium 1440 light coarse": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 22,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "wrap 390 dark fine": {
+   "green": false,
+   "fails": [
+    "each wraps",
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ]
+   }
+  },
+  "chips 390 dark fine": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 32,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       125,
+       32
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       123,
+       32
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 32,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       70,
+       32
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 32,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 34,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       34
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       34
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 34,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       34
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "cards 390 dark fine": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".25rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "shadows 390 dark fine": {
+   "green": true,
+   "fails": [],
+   "reading": {
+    "shadow-wash": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.06) 0px 2px 8px 0px",
+    "shadow-quiet": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.08) 0px 4px 16px 0px",
+    "shadow-resting": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 4px 20px 0px",
+    "shadow-floating": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.14) 0px 8px 24px 0px",
+    "shadow-overlay": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.25) 0px 25px 50px -12px",
+    "shadow-card": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 4px 20px 0px"
+   }
+  },
+  "stadium 390 dark fine": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 12,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     },
+     {
+      "r": 0,
+      "h": 24
+     }
+    ]
+   }
+  },
+  "wrap 390 dark coarse": {
+   "green": false,
+   "fails": [
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "chips 390 dark coarse": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       125,
+       44
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       123,
+       44
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       70,
+       44
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       44
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       44
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       44
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    }
+   }
+  },
+  "cards 390 dark coarse": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".25rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "stadium 390 dark coarse": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 48,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 50,
+     "shape": null
+    },
+    "strip": [
+     {
+      "r": 22,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "wrap 1440 dark fine": {
+   "green": false,
+   "fails": [
+    "each wraps",
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ]
+   }
+  },
+  "chips 1440 dark fine": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 35,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       142,
+       35
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       139,
+       35
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 35,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       77,
+       35
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 35,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 40,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       40,
+       40
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       60
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       60
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 60,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       60
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 60,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       20,
+       20
+      ]
+     ]
+    }
+   }
+  },
+  "cards 1440 dark fine": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": "1.25rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "shadows 1440 dark fine": {
+   "green": true,
+   "fails": [],
+   "reading": {
+    "shadow-wash": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.06) 0px 2px 8px 0px",
+    "shadow-quiet": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.08) 0px 4px 16px 0px",
+    "shadow-resting": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 4px 20px 0px",
+    "shadow-floating": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.14) 0px 8px 24px 0px",
+    "shadow-overlay": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.25) 0px 25px 50px -12px",
+    "shadow-card": "color(srgb 0.00540465 0.00490196 0.00441177 / 0.12) 0px 4px 20px 0px"
+   }
+  },
+  "stadium 1440 dark fine": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 13.95,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     },
+     {
+      "r": 0,
+      "h": 28
+     }
+    ]
+   }
+  },
+  "wrap 1440 dark coarse": {
+   "green": false,
+   "fails": [
+    "6 px, every one",
+    "no shape written on them"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 6,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "chips 1440 dark coarse": {
+   "green": false,
+   "fails": [
+    "rounded static attributes",
+    "rounded selectable-off corner",
+    "rounded selectable-off attributes",
+    "rounded selectable-off tint only where nobody presses",
+    "rounded selectable-on corner",
+    "rounded selectable-on attributes",
+    "rounded selectable-on tint only where nobody presses",
+    "rounded action corner",
+    "rounded action attributes",
+    "rounded action tint only where nobody presses",
+    "rounded removable attributes",
+    "rounded both-off there",
+    "rounded both-on there",
+    "icon static attributes",
+    "icon selectable-off corner",
+    "icon selectable-off attributes",
+    "icon selectable-off tint only where nobody presses",
+    "icon selectable-on corner",
+    "icon selectable-on attributes",
+    "icon selectable-on tint only where nobody presses",
+    "icon action corner",
+    "icon action attributes",
+    "icon action tint only where nobody presses",
+    "icon removable attributes",
+    "icon both-off there",
+    "icon both-on there",
+    "cell static attributes",
+    "cell selectable-off corner",
+    "cell selectable-off attributes",
+    "cell selectable-off tint only where nobody presses",
+    "cell selectable-on corner",
+    "cell selectable-on attributes",
+    "cell selectable-on tint only where nobody presses",
+    "cell action corner",
+    "cell action attributes",
+    "cell action tint only where nobody presses",
+    "cell removable attributes",
+    "cell both-off there",
+    "cell both-on there"
+   ],
+   "reading": {
+    "rounded-static": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "rounded-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       142,
+       44
+      ]
+     ]
+    },
+    "rounded-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       139,
+       44
+      ]
+     ]
+    },
+    "rounded-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       77,
+       44
+      ]
+     ]
+    },
+    "rounded-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-static": {
+     "r": 6,
+     "h": 40,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "icon-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "icon-removable": {
+     "r": 6,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    },
+    "cell-static": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": []
+    },
+    "cell-selectable-off": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "false",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       92,
+       44
+      ]
+     ]
+    },
+    "cell-selectable-on": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": "true",
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       90,
+       44
+      ]
+     ]
+    },
+    "cell-action": {
+     "r": 0,
+     "h": 44,
+     "tag": "BUTTON",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 0,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0 0 0 / 0), oklab(0 0 0 / 0))",
+     "bg": "rgba(0, 0, 0, 0)",
+     "ink": "rgb(233, 230, 226)",
+     "op": "1",
+     "hit": [
+      [
+       49,
+       44
+      ]
+     ]
+    },
+    "cell-removable": {
+     "r": 10,
+     "h": 44,
+     "tag": "SPAN",
+     "attrs": [
+      "data-mode"
+     ],
+     "pressed": null,
+     "buttons": 1,
+     "nested": false,
+     "tint": "linear-gradient(oklab(0.49016 -0.0791881 0.0313675 / 0.12), oklab(0.49016 -0.0791881 0.0313675 / 0.12))",
+     "bg": "oklab(0.286009 0.0127054 0.0420027 / 0.3448)",
+     "ink": "rgb(213, 208, 200)",
+     "op": "1",
+     "hit": [
+      [
+       44,
+       44
+      ]
+     ]
+    }
+   }
+  },
+  "cards 1440 dark coarse": {
+   "green": false,
+   "fails": [
+    "room pads wider"
+   ],
+   "reading": {
+    "card": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room": {
+     "r": 10,
+     "pad": "1.25rem",
+     "px": "0px",
+     "attr": "room"
+    },
+    "card-sm": {
+     "r": 10,
+     "pad": ".5rem",
+     "px": "0px",
+     "attr": null
+    },
+    "card-room-sm": {
+     "r": 10,
+     "pad": ".75rem",
+     "px": "0px",
+     "attr": "room"
+    }
+   }
+  },
+  "stadium 1440 dark coarse": {
+   "green": false,
+   "fails": [
+    "a wrapped Button and toggle round by half their height or width",
+    "the vertical strip at 16 px or half its tab"
+   ],
+   "reading": {
+    "button": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "toggle2": {
+     "r": 0,
+     "h": 56,
+     "shape": "bar"
+    },
+    "strip": [
+     {
+      "r": 22,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ],
+    "vertical": [
+     {
+      "r": 12,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     },
+     {
+      "r": 0,
+      "h": 44
+     }
+    ]
+   }
+  },
+  "leave 390 light": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms",
+    "it shrinks a little"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       5,
+       1,
+       "none"
+      ],
+      [
+       15,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       30,
+       1,
+       "none"
+      ],
+      [
+       36,
+       1,
+       "none"
+      ],
+      [
+       44,
+       1,
+       "none"
+      ],
+      [
+       52,
+       1,
+       "none"
+      ],
+      [
+       60,
+       1,
+       "none"
+      ],
+      [
+       65,
+       1,
+       "none"
+      ],
+      [
+       73,
+       1,
+       "none"
+      ],
+      [
+       80,
+       1,
+       "none"
+      ],
+      [
+       90,
+       1,
+       "none"
+      ],
+      [
+       97,
+       1,
+       "none"
+      ],
+      [
+       103,
+       1,
+       "none"
+      ],
+      [
+       111,
+       1,
+       "none"
+      ],
+      [
+       119,
+       1,
+       "none"
+      ],
+      [
+       127,
+       1,
+       "none"
+      ],
+      [
+       132,
+       1,
+       "none"
+      ],
+      [
+       139,
+       1,
+       "none"
+      ],
+      [
+       146,
+       1,
+       "none"
+      ],
+      [
+       155,
+       1,
+       "none"
+      ],
+      [
+       165,
+       1,
+       "none"
+      ],
+      [
+       168,
+       1,
+       "none"
+      ],
+      [
+       176,
+       1,
+       "none"
+      ],
+      [
+       186,
+       1,
+       "none"
+      ],
+      [
+       192,
+       1,
+       "none"
+      ],
+      [
+       198,
+       1,
+       "none"
+      ],
+      [
+       206,
+       1,
+       "none"
+      ],
+      [
+       215,
+       1,
+       "none"
+      ],
+      [
+       223,
+       1,
+       "none"
+      ],
+      [
+       231,
+       1,
+       "none"
+      ],
+      [
+       236,
+       1,
+       "none"
+      ],
+      [
+       244,
+       1,
+       "none"
+      ],
+      [
+       251,
+       1,
+       "none"
+      ],
+      [
+       261,
+       1,
+       "none"
+      ],
+      [
+       265,
+       1,
+       "none"
+      ],
+      [
+       271,
+       1,
+       "none"
+      ],
+      [
+       280,
+       1,
+       "none"
+      ],
+      [
+       290,
+       1,
+       "none"
+      ],
+      [
+       297,
+       1,
+       "none"
+      ],
+      [
+       303,
+       1,
+       "none"
+      ],
+      [
+       311,
+       1,
+       "none"
+      ],
+      [
+       319,
+       1,
+       "none"
+      ],
+      [
+       325,
+       1,
+       "none"
+      ],
+      [
+       331,
+       1,
+       "none"
+      ],
+      [
+       339,
+       1,
+       "none"
+      ],
+      [
+       348,
+       1,
+       "none"
+      ],
+      [
+       356,
+       1,
+       "none"
+      ],
+      [
+       364,
+       1,
+       "none"
+      ],
+      [
+       372,
+       1,
+       "none"
+      ],
+      [
+       382,
+       1,
+       "none"
+      ],
+      [
+       388,
+       1,
+       "none"
+      ],
+      [
+       398,
+       1,
+       "none"
+      ],
+      [
+       402,
+       1,
+       "none"
+      ],
+      [
+       412,
+       1,
+       "none"
+      ],
+      [
+       419,
+       1,
+       "none"
+      ],
+      [
+       427,
+       1,
+       "none"
+      ],
+      [
+       431,
+       1,
+       "none"
+      ],
+      [
+       439,
+       1,
+       "none"
+      ],
+      [
+       448,
+       1,
+       "none"
+      ],
+      [
+       455,
+       1,
+       "none"
+      ],
+      [
+       465,
+       1,
+       "none"
+      ],
+      [
+       469,
+       1,
+       "none"
+      ],
+      [
+       477,
+       1,
+       "none"
+      ],
+      [
+       483,
+       1,
+       "none"
+      ],
+      [
+       493,
+       1,
+       "none"
+      ],
+      [
+       499,
+       1,
+       "none"
+      ],
+      [
+       506,
+       1,
+       "none"
+      ],
+      [
+       515,
+       1,
+       "none"
+      ],
+      [
+       523,
+       1,
+       "none"
+      ],
+      [
+       530,
+       1,
+       "none"
+      ],
+      [
+       535,
+       1,
+       "none"
+      ],
+      [
+       545,
+       1,
+       "none"
+      ],
+      [
+       552,
+       1,
+       "none"
+      ],
+      [
+       560,
+       1,
+       "none"
+      ],
+      [
+       565,
+       1,
+       "none"
+      ],
+      [
+       572,
+       1,
+       "none"
+      ],
+      [
+       581,
+       1,
+       "none"
+      ],
+      [
+       589,
+       1,
+       "none"
+      ],
+      [
+       597,
+       1,
+       "none"
+      ],
+      [
+       603,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 390 light reduced": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       9,
+       1,
+       "none"
+      ],
+      [
+       17,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       30,
+       1,
+       "none"
+      ],
+      [
+       38,
+       1,
+       "none"
+      ],
+      [
+       46,
+       1,
+       "none"
+      ],
+      [
+       51,
+       1,
+       "none"
+      ],
+      [
+       59,
+       1,
+       "none"
+      ],
+      [
+       66,
+       1,
+       "none"
+      ],
+      [
+       76,
+       1,
+       "none"
+      ],
+      [
+       83,
+       1,
+       "none"
+      ],
+      [
+       88,
+       1,
+       "none"
+      ],
+      [
+       97,
+       1,
+       "none"
+      ],
+      [
+       105,
+       1,
+       "none"
+      ],
+      [
+       110,
+       1,
+       "none"
+      ],
+      [
+       118,
+       1,
+       "none"
+      ],
+      [
+       125,
+       1,
+       "none"
+      ],
+      [
+       134,
+       1,
+       "none"
+      ],
+      [
+       140,
+       1,
+       "none"
+      ],
+      [
+       151,
+       1,
+       "none"
+      ],
+      [
+       154,
+       1,
+       "none"
+      ],
+      [
+       163,
+       1,
+       "none"
+      ],
+      [
+       171,
+       1,
+       "none"
+      ],
+      [
+       178,
+       1,
+       "none"
+      ],
+      [
+       184,
+       1,
+       "none"
+      ],
+      [
+       191,
+       1,
+       "none"
+      ],
+      [
+       200,
+       1,
+       "none"
+      ],
+      [
+       207,
+       1,
+       "none"
+      ],
+      [
+       217,
+       1,
+       "none"
+      ],
+      [
+       222,
+       1,
+       "none"
+      ],
+      [
+       230,
+       1,
+       "none"
+      ],
+      [
+       238,
+       1,
+       "none"
+      ],
+      [
+       246,
+       1,
+       "none"
+      ],
+      [
+       250,
+       1,
+       "none"
+      ],
+      [
+       260,
+       1,
+       "none"
+      ],
+      [
+       265,
+       1,
+       "none"
+      ],
+      [
+       274,
+       1,
+       "none"
+      ],
+      [
+       284,
+       1,
+       "none"
+      ],
+      [
+       288,
+       1,
+       "none"
+      ],
+      [
+       296,
+       1,
+       "none"
+      ],
+      [
+       305,
+       1,
+       "none"
+      ],
+      [
+       311,
+       1,
+       "none"
+      ],
+      [
+       316,
+       1,
+       "none"
+      ],
+      [
+       326,
+       1,
+       "none"
+      ],
+      [
+       332,
+       1,
+       "none"
+      ],
+      [
+       340,
+       1,
+       "none"
+      ],
+      [
+       350,
+       1,
+       "none"
+      ],
+      [
+       357,
+       1,
+       "none"
+      ],
+      [
+       365,
+       1,
+       "none"
+      ],
+      [
+       376,
+       1,
+       "none"
+      ],
+      [
+       383,
+       1,
+       "none"
+      ],
+      [
+       388,
+       1,
+       "none"
+      ],
+      [
+       396,
+       1,
+       "none"
+      ],
+      [
+       403,
+       1,
+       "none"
+      ],
+      [
+       413,
+       1,
+       "none"
+      ],
+      [
+       417,
+       1,
+       "none"
+      ],
+      [
+       424,
+       1,
+       "none"
+      ],
+      [
+       434,
+       1,
+       "none"
+      ],
+      [
+       441,
+       1,
+       "none"
+      ],
+      [
+       450,
+       1,
+       "none"
+      ],
+      [
+       455,
+       1,
+       "none"
+      ],
+      [
+       462,
+       1,
+       "none"
+      ],
+      [
+       472,
+       1,
+       "none"
+      ],
+      [
+       478,
+       1,
+       "none"
+      ],
+      [
+       485,
+       1,
+       "none"
+      ],
+      [
+       492,
+       1,
+       "none"
+      ],
+      [
+       499,
+       1,
+       "none"
+      ],
+      [
+       509,
+       1,
+       "none"
+      ],
+      [
+       516,
+       1,
+       "none"
+      ],
+      [
+       522,
+       1,
+       "none"
+      ],
+      [
+       528,
+       1,
+       "none"
+      ],
+      [
+       537,
+       1,
+       "none"
+      ],
+      [
+       546,
+       1,
+       "none"
+      ],
+      [
+       551,
+       1,
+       "none"
+      ],
+      [
+       558,
+       1,
+       "none"
+      ],
+      [
+       567,
+       1,
+       "none"
+      ],
+      [
+       575,
+       1,
+       "none"
+      ],
+      [
+       582,
+       1,
+       "none"
+      ],
+      [
+       587,
+       1,
+       "none"
+      ],
+      [
+       597,
+       1,
+       "none"
+      ],
+      [
+       604,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 1440 light": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms",
+    "it shrinks a little"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       7,
+       1,
+       "none"
+      ],
+      [
+       13,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       31,
+       1,
+       "none"
+      ],
+      [
+       36,
+       1,
+       "none"
+      ],
+      [
+       43,
+       1,
+       "none"
+      ],
+      [
+       52,
+       1,
+       "none"
+      ],
+      [
+       60,
+       1,
+       "none"
+      ],
+      [
+       65,
+       1,
+       "none"
+      ],
+      [
+       74,
+       1,
+       "none"
+      ],
+      [
+       80,
+       1,
+       "none"
+      ],
+      [
+       89,
+       1,
+       "none"
+      ],
+      [
+       97,
+       1,
+       "none"
+      ],
+      [
+       102,
+       1,
+       "none"
+      ],
+      [
+       109,
+       1,
+       "none"
+      ],
+      [
+       118,
+       1,
+       "none"
+      ],
+      [
+       125,
+       1,
+       "none"
+      ],
+      [
+       133,
+       1,
+       "none"
+      ],
+      [
+       140,
+       1,
+       "none"
+      ],
+      [
+       146,
+       1,
+       "none"
+      ],
+      [
+       156,
+       1,
+       "none"
+      ],
+      [
+       163,
+       1,
+       "none"
+      ],
+      [
+       168,
+       1,
+       "none"
+      ],
+      [
+       178,
+       1,
+       "none"
+      ],
+      [
+       183,
+       1,
+       "none"
+      ],
+      [
+       193,
+       1,
+       "none"
+      ],
+      [
+       199,
+       1,
+       "none"
+      ],
+      [
+       205,
+       1,
+       "none"
+      ],
+      [
+       215,
+       1,
+       "none"
+      ],
+      [
+       221,
+       1,
+       "none"
+      ],
+      [
+       231,
+       1,
+       "none"
+      ],
+      [
+       236,
+       1,
+       "none"
+      ],
+      [
+       245,
+       1,
+       "none"
+      ],
+      [
+       252,
+       1,
+       "none"
+      ],
+      [
+       259,
+       1,
+       "none"
+      ],
+      [
+       265,
+       1,
+       "none"
+      ],
+      [
+       274,
+       1,
+       "none"
+      ],
+      [
+       280,
+       1,
+       "none"
+      ],
+      [
+       290,
+       1,
+       "none"
+      ],
+      [
+       296,
+       1,
+       "none"
+      ],
+      [
+       304,
+       1,
+       "none"
+      ],
+      [
+       310,
+       1,
+       "none"
+      ],
+      [
+       319,
+       1,
+       "none"
+      ],
+      [
+       327,
+       1,
+       "none"
+      ],
+      [
+       331,
+       1,
+       "none"
+      ],
+      [
+       340,
+       1,
+       "none"
+      ],
+      [
+       347,
+       1,
+       "none"
+      ],
+      [
+       357,
+       1,
+       "none"
+      ],
+      [
+       363,
+       1,
+       "none"
+      ],
+      [
+       369,
+       1,
+       "none"
+      ],
+      [
+       376,
+       1,
+       "none"
+      ],
+      [
+       384,
+       1,
+       "none"
+      ],
+      [
+       393,
+       1,
+       "none"
+      ],
+      [
+       397,
+       1,
+       "none"
+      ],
+      [
+       408,
+       1,
+       "none"
+      ],
+      [
+       414,
+       1,
+       "none"
+      ],
+      [
+       423,
+       1,
+       "none"
+      ],
+      [
+       429,
+       1,
+       "none"
+      ],
+      [
+       437,
+       1,
+       "none"
+      ],
+      [
+       444,
+       1,
+       "none"
+      ],
+      [
+       451,
+       1,
+       "none"
+      ],
+      [
+       461,
+       1,
+       "none"
+      ],
+      [
+       465,
+       1,
+       "none"
+      ],
+      [
+       473,
+       1,
+       "none"
+      ],
+      [
+       481,
+       1,
+       "none"
+      ],
+      [
+       489,
+       1,
+       "none"
+      ],
+      [
+       496,
+       1,
+       "none"
+      ],
+      [
+       503,
+       1,
+       "none"
+      ],
+      [
+       509,
+       1,
+       "none"
+      ],
+      [
+       517,
+       1,
+       "none"
+      ],
+      [
+       527,
+       1,
+       "none"
+      ],
+      [
+       532,
+       1,
+       "none"
+      ],
+      [
+       538,
+       1,
+       "none"
+      ],
+      [
+       546,
+       1,
+       "none"
+      ],
+      [
+       556,
+       1,
+       "none"
+      ],
+      [
+       564,
+       1,
+       "none"
+      ],
+      [
+       568,
+       1,
+       "none"
+      ],
+      [
+       577,
+       1,
+       "none"
+      ],
+      [
+       586,
+       1,
+       "none"
+      ],
+      [
+       592,
+       1,
+       "none"
+      ],
+      [
+       598,
+       1,
+       "none"
+      ],
+      [
+       605,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 1440 light reduced": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       7,
+       1,
+       "none"
+      ],
+      [
+       14,
+       1,
+       "none"
+      ],
+      [
+       21,
+       1,
+       "none"
+      ],
+      [
+       28,
+       1,
+       "none"
+      ],
+      [
+       37,
+       1,
+       "none"
+      ],
+      [
+       43,
+       1,
+       "none"
+      ],
+      [
+       53,
+       1,
+       "none"
+      ],
+      [
+       59,
+       1,
+       "none"
+      ],
+      [
+       65,
+       1,
+       "none"
+      ],
+      [
+       75,
+       1,
+       "none"
+      ],
+      [
+       82,
+       1,
+       "none"
+      ],
+      [
+       87,
+       1,
+       "none"
+      ],
+      [
+       96,
+       1,
+       "none"
+      ],
+      [
+       102,
+       1,
+       "none"
+      ],
+      [
+       110,
+       1,
+       "none"
+      ],
+      [
+       119,
+       1,
+       "none"
+      ],
+      [
+       125,
+       1,
+       "none"
+      ],
+      [
+       132,
+       1,
+       "none"
+      ],
+      [
+       140,
+       1,
+       "none"
+      ],
+      [
+       148,
+       1,
+       "none"
+      ],
+      [
+       153,
+       1,
+       "none"
+      ],
+      [
+       160,
+       1,
+       "none"
+      ],
+      [
+       169,
+       1,
+       "none"
+      ],
+      [
+       179,
+       1,
+       "none"
+      ],
+      [
+       186,
+       1,
+       "none"
+      ],
+      [
+       192,
+       1,
+       "none"
+      ],
+      [
+       198,
+       1,
+       "none"
+      ],
+      [
+       208,
+       1,
+       "none"
+      ],
+      [
+       215,
+       1,
+       "none"
+      ],
+      [
+       221,
+       1,
+       "none"
+      ],
+      [
+       228,
+       1,
+       "none"
+      ],
+      [
+       235,
+       1,
+       "none"
+      ],
+      [
+       243,
+       1,
+       "none"
+      ],
+      [
+       252,
+       1,
+       "none"
+      ],
+      [
+       262,
+       1,
+       "none"
+      ],
+      [
+       268,
+       1,
+       "none"
+      ],
+      [
+       277,
+       1,
+       "none"
+      ],
+      [
+       286,
+       1,
+       "none"
+      ],
+      [
+       291,
+       1,
+       "none"
+      ],
+      [
+       298,
+       1,
+       "none"
+      ],
+      [
+       305,
+       1,
+       "none"
+      ],
+      [
+       315,
+       1,
+       "none"
+      ],
+      [
+       320,
+       1,
+       "none"
+      ],
+      [
+       327,
+       1,
+       "none"
+      ],
+      [
+       336,
+       1,
+       "none"
+      ],
+      [
+       346,
+       1,
+       "none"
+      ],
+      [
+       351,
+       1,
+       "none"
+      ],
+      [
+       358,
+       1,
+       "none"
+      ],
+      [
+       365,
+       1,
+       "none"
+      ],
+      [
+       373,
+       1,
+       "none"
+      ],
+      [
+       382,
+       1,
+       "none"
+      ],
+      [
+       387,
+       1,
+       "none"
+      ],
+      [
+       394,
+       1,
+       "none"
+      ],
+      [
+       403,
+       1,
+       "none"
+      ],
+      [
+       409,
+       1,
+       "none"
+      ],
+      [
+       419,
+       1,
+       "none"
+      ],
+      [
+       425,
+       1,
+       "none"
+      ],
+      [
+       431,
+       1,
+       "none"
+      ],
+      [
+       441,
+       1,
+       "none"
+      ],
+      [
+       447,
+       1,
+       "none"
+      ],
+      [
+       454,
+       1,
+       "none"
+      ],
+      [
+       463,
+       1,
+       "none"
+      ],
+      [
+       469,
+       1,
+       "none"
+      ],
+      [
+       479,
+       1,
+       "none"
+      ],
+      [
+       486,
+       1,
+       "none"
+      ],
+      [
+       492,
+       1,
+       "none"
+      ],
+      [
+       499,
+       1,
+       "none"
+      ],
+      [
+       508,
+       1,
+       "none"
+      ],
+      [
+       515,
+       1,
+       "none"
+      ],
+      [
+       521,
+       1,
+       "none"
+      ],
+      [
+       527,
+       1,
+       "none"
+      ],
+      [
+       537,
+       1,
+       "none"
+      ],
+      [
+       544,
+       1,
+       "none"
+      ],
+      [
+       550,
+       1,
+       "none"
+      ],
+      [
+       558,
+       1,
+       "none"
+      ],
+      [
+       566,
+       1,
+       "none"
+      ],
+      [
+       572,
+       1,
+       "none"
+      ],
+      [
+       582,
+       1,
+       "none"
+      ],
+      [
+       587,
+       1,
+       "none"
+      ],
+      [
+       596,
+       1,
+       "none"
+      ],
+      [
+       603,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 390 dark": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms",
+    "it shrinks a little"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       9,
+       1,
+       "none"
+      ],
+      [
+       16,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       29,
+       1,
+       "none"
+      ],
+      [
+       35,
+       1,
+       "none"
+      ],
+      [
+       45,
+       1,
+       "none"
+      ],
+      [
+       51,
+       1,
+       "none"
+      ],
+      [
+       59,
+       1,
+       "none"
+      ],
+      [
+       65,
+       1,
+       "none"
+      ],
+      [
+       74,
+       1,
+       "none"
+      ],
+      [
+       82,
+       1,
+       "none"
+      ],
+      [
+       87,
+       1,
+       "none"
+      ],
+      [
+       97,
+       1,
+       "none"
+      ],
+      [
+       103,
+       1,
+       "none"
+      ],
+      [
+       112,
+       1,
+       "none"
+      ],
+      [
+       116,
+       1,
+       "none"
+      ],
+      [
+       123,
+       1,
+       "none"
+      ],
+      [
+       133,
+       1,
+       "none"
+      ],
+      [
+       141,
+       1,
+       "none"
+      ],
+      [
+       150,
+       1,
+       "none"
+      ],
+      [
+       154,
+       1,
+       "none"
+      ],
+      [
+       164,
+       1,
+       "none"
+      ],
+      [
+       170,
+       1,
+       "none"
+      ],
+      [
+       177,
+       1,
+       "none"
+      ],
+      [
+       184,
+       1,
+       "none"
+      ],
+      [
+       191,
+       1,
+       "none"
+      ],
+      [
+       199,
+       1,
+       "none"
+      ],
+      [
+       209,
+       1,
+       "none"
+      ],
+      [
+       216,
+       1,
+       "none"
+      ],
+      [
+       220,
+       1,
+       "none"
+      ],
+      [
+       228,
+       1,
+       "none"
+      ],
+      [
+       238,
+       1,
+       "none"
+      ],
+      [
+       245,
+       1,
+       "none"
+      ],
+      [
+       251,
+       1,
+       "none"
+      ],
+      [
+       257,
+       1,
+       "none"
+      ],
+      [
+       266,
+       1,
+       "none"
+      ],
+      [
+       275,
+       1,
+       "none"
+      ],
+      [
+       282,
+       1,
+       "none"
+      ],
+      [
+       288,
+       1,
+       "none"
+      ],
+      [
+       296,
+       1,
+       "none"
+      ],
+      [
+       304,
+       1,
+       "none"
+      ],
+      [
+       312,
+       1,
+       "none"
+      ],
+      [
+       316,
+       1,
+       "none"
+      ],
+      [
+       325,
+       1,
+       "none"
+      ],
+      [
+       332,
+       1,
+       "none"
+      ],
+      [
+       340,
+       1,
+       "none"
+      ],
+      [
+       347,
+       1,
+       "none"
+      ],
+      [
+       355,
+       1,
+       "none"
+      ],
+      [
+       362,
+       1,
+       "none"
+      ],
+      [
+       370,
+       1,
+       "none"
+      ],
+      [
+       378,
+       1,
+       "none"
+      ],
+      [
+       383,
+       1,
+       "none"
+      ],
+      [
+       392,
+       1,
+       "none"
+      ],
+      [
+       400,
+       1,
+       "none"
+      ],
+      [
+       407,
+       1,
+       "none"
+      ],
+      [
+       416,
+       1,
+       "none"
+      ],
+      [
+       420,
+       1,
+       "none"
+      ],
+      [
+       428,
+       1,
+       "none"
+      ],
+      [
+       437,
+       1,
+       "none"
+      ],
+      [
+       444,
+       1,
+       "none"
+      ],
+      [
+       450,
+       1,
+       "none"
+      ],
+      [
+       457,
+       1,
+       "none"
+      ],
+      [
+       466,
+       1,
+       "none"
+      ],
+      [
+       475,
+       1,
+       "none"
+      ],
+      [
+       482,
+       1,
+       "none"
+      ],
+      [
+       491,
+       1,
+       "none"
+      ],
+      [
+       498,
+       1,
+       "none"
+      ],
+      [
+       508,
+       1,
+       "none"
+      ],
+      [
+       515,
+       1,
+       "none"
+      ],
+      [
+       522,
+       1,
+       "none"
+      ],
+      [
+       529,
+       1,
+       "none"
+      ],
+      [
+       537,
+       1,
+       "none"
+      ],
+      [
+       545,
+       1,
+       "none"
+      ],
+      [
+       551,
+       1,
+       "none"
+      ],
+      [
+       559,
+       1,
+       "none"
+      ],
+      [
+       566,
+       1,
+       "none"
+      ],
+      [
+       574,
+       1,
+       "none"
+      ],
+      [
+       582,
+       1,
+       "none"
+      ],
+      [
+       591,
+       1,
+       "none"
+      ],
+      [
+       597,
+       1,
+       "none"
+      ],
+      [
+       607,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 390 dark reduced": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       1,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       7,
+       1,
+       "none"
+      ],
+      [
+       17,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       30,
+       1,
+       "none"
+      ],
+      [
+       38,
+       1,
+       "none"
+      ],
+      [
+       47,
+       1,
+       "none"
+      ],
+      [
+       51,
+       1,
+       "none"
+      ],
+      [
+       59,
+       1,
+       "none"
+      ],
+      [
+       68,
+       1,
+       "none"
+      ],
+      [
+       76,
+       1,
+       "none"
+      ],
+      [
+       84,
+       1,
+       "none"
+      ],
+      [
+       88,
+       1,
+       "none"
+      ],
+      [
+       98,
+       1,
+       "none"
+      ],
+      [
+       105,
+       1,
+       "none"
+      ],
+      [
+       113,
+       1,
+       "none"
+      ],
+      [
+       118,
+       1,
+       "none"
+      ],
+      [
+       126,
+       1,
+       "none"
+      ],
+      [
+       135,
+       1,
+       "none"
+      ],
+      [
+       142,
+       1,
+       "none"
+      ],
+      [
+       151,
+       1,
+       "none"
+      ],
+      [
+       155,
+       1,
+       "none"
+      ],
+      [
+       164,
+       1,
+       "none"
+      ],
+      [
+       170,
+       1,
+       "none"
+      ],
+      [
+       180,
+       1,
+       "none"
+      ],
+      [
+       185,
+       1,
+       "none"
+      ],
+      [
+       193,
+       1,
+       "none"
+      ],
+      [
+       200,
+       1,
+       "none"
+      ],
+      [
+       210,
+       1,
+       "none"
+      ],
+      [
+       216,
+       1,
+       "none"
+      ],
+      [
+       223,
+       1,
+       "none"
+      ],
+      [
+       231,
+       1,
+       "none"
+      ],
+      [
+       238,
+       1,
+       "none"
+      ],
+      [
+       247,
+       1,
+       "none"
+      ],
+      [
+       251,
+       1,
+       "none"
+      ],
+      [
+       259,
+       1,
+       "none"
+      ],
+      [
+       268,
+       1,
+       "none"
+      ],
+      [
+       276,
+       1,
+       "none"
+      ],
+      [
+       284,
+       1,
+       "none"
+      ],
+      [
+       288,
+       1,
+       "none"
+      ],
+      [
+       295,
+       1,
+       "none"
+      ],
+      [
+       304,
+       1,
+       "none"
+      ],
+      [
+       313,
+       1,
+       "none"
+      ],
+      [
+       318,
+       1,
+       "none"
+      ],
+      [
+       326,
+       1,
+       "none"
+      ],
+      [
+       335,
+       1,
+       "none"
+      ],
+      [
+       341,
+       1,
+       "none"
+      ],
+      [
+       351,
+       1,
+       "none"
+      ],
+      [
+       355,
+       1,
+       "none"
+      ],
+      [
+       364,
+       1,
+       "none"
+      ],
+      [
+       372,
+       1,
+       "none"
+      ],
+      [
+       380,
+       1,
+       "none"
+      ],
+      [
+       388,
+       1,
+       "none"
+      ],
+      [
+       392,
+       1,
+       "none"
+      ],
+      [
+       401,
+       1,
+       "none"
+      ],
+      [
+       409,
+       1,
+       "none"
+      ],
+      [
+       417,
+       1,
+       "none"
+      ],
+      [
+       423,
+       1,
+       "none"
+      ],
+      [
+       429,
+       1,
+       "none"
+      ],
+      [
+       439,
+       1,
+       "none"
+      ],
+      [
+       447,
+       1,
+       "none"
+      ],
+      [
+       454,
+       1,
+       "none"
+      ],
+      [
+       460,
+       1,
+       "none"
+      ],
+      [
+       467,
+       1,
+       "none"
+      ],
+      [
+       475,
+       1,
+       "none"
+      ],
+      [
+       482,
+       1,
+       "none"
+      ],
+      [
+       491,
+       1,
+       "none"
+      ],
+      [
+       501,
+       1,
+       "none"
+      ],
+      [
+       508,
+       1,
+       "none"
+      ],
+      [
+       517,
+       1,
+       "none"
+      ],
+      [
+       523,
+       1,
+       "none"
+      ],
+      [
+       530,
+       1,
+       "none"
+      ],
+      [
+       539,
+       1,
+       "none"
+      ],
+      [
+       547,
+       1,
+       "none"
+      ],
+      [
+       555,
+       1,
+       "none"
+      ],
+      [
+       558,
+       1,
+       "none"
+      ],
+      [
+       568,
+       1,
+       "none"
+      ],
+      [
+       574,
+       1,
+       "none"
+      ],
+      [
+       584,
+       1,
+       "none"
+      ],
+      [
+       588,
+       1,
+       "none"
+      ],
+      [
+       595,
+       1,
+       "none"
+      ],
+      [
+       605,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 1440 dark": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms",
+    "it shrinks a little"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       8,
+       1,
+       "none"
+      ],
+      [
+       16,
+       1,
+       "none"
+      ],
+      [
+       22,
+       1,
+       "none"
+      ],
+      [
+       30,
+       1,
+       "none"
+      ],
+      [
+       37,
+       1,
+       "none"
+      ],
+      [
+       44,
+       1,
+       "none"
+      ],
+      [
+       52,
+       1,
+       "none"
+      ],
+      [
+       58,
+       1,
+       "none"
+      ],
+      [
+       66,
+       1,
+       "none"
+      ],
+      [
+       75,
+       1,
+       "none"
+      ],
+      [
+       83,
+       1,
+       "none"
+      ],
+      [
+       87,
+       1,
+       "none"
+      ],
+      [
+       96,
+       1,
+       "none"
+      ],
+      [
+       102,
+       1,
+       "none"
+      ],
+      [
+       112,
+       1,
+       "none"
+      ],
+      [
+       117,
+       1,
+       "none"
+      ],
+      [
+       124,
+       1,
+       "none"
+      ],
+      [
+       134,
+       1,
+       "none"
+      ],
+      [
+       141,
+       1,
+       "none"
+      ],
+      [
+       148,
+       1,
+       "none"
+      ],
+      [
+       156,
+       1,
+       "none"
+      ],
+      [
+       163,
+       1,
+       "none"
+      ],
+      [
+       171,
+       1,
+       "none"
+      ],
+      [
+       178,
+       1,
+       "none"
+      ],
+      [
+       185,
+       1,
+       "none"
+      ],
+      [
+       191,
+       1,
+       "none"
+      ],
+      [
+       199,
+       1,
+       "none"
+      ],
+      [
+       209,
+       1,
+       "none"
+      ],
+      [
+       216,
+       1,
+       "none"
+      ],
+      [
+       223,
+       1,
+       "none"
+      ],
+      [
+       229,
+       1,
+       "none"
+      ],
+      [
+       235,
+       1,
+       "none"
+      ],
+      [
+       246,
+       1,
+       "none"
+      ],
+      [
+       250,
+       1,
+       "none"
+      ],
+      [
+       260,
+       1,
+       "none"
+      ],
+      [
+       266,
+       1,
+       "none"
+      ],
+      [
+       274,
+       1,
+       "none"
+      ],
+      [
+       284,
+       1,
+       "none"
+      ],
+      [
+       289,
+       1,
+       "none"
+      ],
+      [
+       295,
+       1,
+       "none"
+      ],
+      [
+       303,
+       1,
+       "none"
+      ],
+      [
+       312,
+       1,
+       "none"
+      ],
+      [
+       318,
+       1,
+       "none"
+      ],
+      [
+       324,
+       1,
+       "none"
+      ],
+      [
+       333,
+       1,
+       "none"
+      ],
+      [
+       341,
+       1,
+       "none"
+      ],
+      [
+       350,
+       1,
+       "none"
+      ],
+      [
+       354,
+       1,
+       "none"
+      ],
+      [
+       362,
+       1,
+       "none"
+      ],
+      [
+       371,
+       1,
+       "none"
+      ],
+      [
+       379,
+       1,
+       "none"
+      ],
+      [
+       384,
+       1,
+       "none"
+      ],
+      [
+       393,
+       1,
+       "none"
+      ],
+      [
+       399,
+       1,
+       "none"
+      ],
+      [
+       407,
+       1,
+       "none"
+      ],
+      [
+       416,
+       1,
+       "none"
+      ],
+      [
+       420,
+       1,
+       "none"
+      ],
+      [
+       430,
+       1,
+       "none"
+      ],
+      [
+       436,
+       1,
+       "none"
+      ],
+      [
+       445,
+       1,
+       "none"
+      ],
+      [
+       450,
+       1,
+       "none"
+      ],
+      [
+       459,
+       1,
+       "none"
+      ],
+      [
+       465,
+       1,
+       "none"
+      ],
+      [
+       476,
+       1,
+       "none"
+      ],
+      [
+       483,
+       1,
+       "none"
+      ],
+      [
+       488,
+       1,
+       "none"
+      ],
+      [
+       495,
+       1,
+       "none"
+      ],
+      [
+       505,
+       1,
+       "none"
+      ],
+      [
+       511,
+       1,
+       "none"
+      ],
+      [
+       518,
+       1,
+       "none"
+      ],
+      [
+       526,
+       1,
+       "none"
+      ],
+      [
+       532,
+       1,
+       "none"
+      ],
+      [
+       542,
+       1,
+       "none"
+      ],
+      [
+       548,
+       1,
+       "none"
+      ],
+      [
+       556,
+       1,
+       "none"
+      ],
+      [
+       562,
+       1,
+       "none"
+      ],
+      [
+       570,
+       1,
+       "none"
+      ],
+      [
+       579,
+       1,
+       "none"
+      ],
+      [
+       584,
+       1,
+       "none"
+      ],
+      [
+       593,
+       1,
+       "none"
+      ],
+      [
+       600,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  },
+  "leave 1440 dark reduced": {
+   "green": false,
+   "fails": [
+    "said once",
+    "after its fade",
+    "a fade with frames between",
+    "within 250 ms"
+   ],
+   "reading": {
+    "one": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": false
+    },
+    "kept": {
+     "frames": [
+      [
+       0,
+       1,
+       "none"
+      ],
+      [
+       5,
+       1,
+       "none"
+      ],
+      [
+       15,
+       1,
+       "none"
+      ],
+      [
+       20,
+       1,
+       "none"
+      ],
+      [
+       27,
+       1,
+       "none"
+      ],
+      [
+       36,
+       1,
+       "none"
+      ],
+      [
+       42,
+       1,
+       "none"
+      ],
+      [
+       53,
+       1,
+       "none"
+      ],
+      [
+       56,
+       1,
+       "none"
+      ],
+      [
+       66,
+       1,
+       "none"
+      ],
+      [
+       73,
+       1,
+       "none"
+      ],
+      [
+       81,
+       1,
+       "none"
+      ],
+      [
+       87,
+       1,
+       "none"
+      ],
+      [
+       94,
+       1,
+       "none"
+      ],
+      [
+       102,
+       1,
+       "none"
+      ],
+      [
+       111,
+       1,
+       "none"
+      ],
+      [
+       119,
+       1,
+       "none"
+      ],
+      [
+       124,
+       1,
+       "none"
+      ],
+      [
+       132,
+       1,
+       "none"
+      ],
+      [
+       139,
+       1,
+       "none"
+      ],
+      [
+       148,
+       1,
+       "none"
+      ],
+      [
+       153,
+       1,
+       "none"
+      ],
+      [
+       160,
+       1,
+       "none"
+      ],
+      [
+       170,
+       1,
+       "none"
+      ],
+      [
+       176,
+       1,
+       "none"
+      ],
+      [
+       186,
+       1,
+       "none"
+      ],
+      [
+       189,
+       1,
+       "none"
+      ],
+      [
+       199,
+       1,
+       "none"
+      ],
+      [
+       205,
+       1,
+       "none"
+      ],
+      [
+       215,
+       1,
+       "none"
+      ],
+      [
+       219,
+       1,
+       "none"
+      ],
+      [
+       227,
+       1,
+       "none"
+      ],
+      [
+       236,
+       1,
+       "none"
+      ],
+      [
+       242,
+       1,
+       "none"
+      ],
+      [
+       252,
+       1,
+       "none"
+      ],
+      [
+       256,
+       1,
+       "none"
+      ],
+      [
+       266,
+       1,
+       "none"
+      ],
+      [
+       272,
+       1,
+       "none"
+      ],
+      [
+       282,
+       1,
+       "none"
+      ],
+      [
+       286,
+       1,
+       "none"
+      ],
+      [
+       295,
+       1,
+       "none"
+      ],
+      [
+       303,
+       1,
+       "none"
+      ],
+      [
+       311,
+       1,
+       "none"
+      ],
+      [
+       319,
+       1,
+       "none"
+      ],
+      [
+       323,
+       1,
+       "none"
+      ],
+      [
+       331,
+       1,
+       "none"
+      ],
+      [
+       341,
+       1,
+       "none"
+      ],
+      [
+       348,
+       1,
+       "none"
+      ],
+      [
+       352,
+       1,
+       "none"
+      ],
+      [
+       362,
+       1,
+       "none"
+      ],
+      [
+       369,
+       1,
+       "none"
+      ],
+      [
+       377,
+       1,
+       "none"
+      ],
+      [
+       386,
+       1,
+       "none"
+      ],
+      [
+       390,
+       1,
+       "none"
+      ],
+      [
+       400,
+       1,
+       "none"
+      ],
+      [
+       407,
+       1,
+       "none"
+      ],
+      [
+       415,
+       1,
+       "none"
+      ],
+      [
+       420,
+       1,
+       "none"
+      ],
+      [
+       428,
+       1,
+       "none"
+      ],
+      [
+       434,
+       1,
+       "none"
+      ],
+      [
+       443,
+       1,
+       "none"
+      ],
+      [
+       452,
+       1,
+       "none"
+      ],
+      [
+       458,
+       1,
+       "none"
+      ],
+      [
+       466,
+       1,
+       "none"
+      ],
+      [
+       473,
+       1,
+       "none"
+      ],
+      [
+       481,
+       1,
+       "none"
+      ],
+      [
+       486,
+       1,
+       "none"
+      ],
+      [
+       495,
+       1,
+       "none"
+      ],
+      [
+       502,
+       1,
+       "none"
+      ],
+      [
+       510,
+       1,
+       "none"
+      ],
+      [
+       517,
+       1,
+       "none"
+      ],
+      [
+       524,
+       1,
+       "none"
+      ],
+      [
+       532,
+       1,
+       "none"
+      ],
+      [
+       539,
+       1,
+       "none"
+      ],
+      [
+       548,
+       1,
+       "none"
+      ],
+      [
+       553,
+       1,
+       "none"
+      ],
+      [
+       561,
+       1,
+       "none"
+      ],
+      [
+       568,
+       1,
+       "none"
+      ],
+      [
+       578,
+       1,
+       "none"
+      ],
+      [
+       586,
+       1,
+       "none"
+      ],
+      [
+       590,
+       1,
+       "none"
+      ],
+      [
+       597,
+       1,
+       "none"
+      ],
+      [
+       607,
+       1,
+       "none"
+      ]
+     ],
+     "log": [
+      {
+       "op": 1,
+       "ms": 0
+      },
+      {
+       "op": 1,
+       "ms": 0
+      }
+     ],
+     "there": true
+    }
+   }
+  }
+ }
+}

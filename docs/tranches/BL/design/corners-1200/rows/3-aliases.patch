@@ -1,0 +1,438 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index fd4f98c..0faedb7 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -355,9 +355,9 @@ Twelve-tier stacking, plus two out-of-band tiers:
+ The radius grammar is a **role-keyed** scale (iOS-27 codex law 4). The source of record is
+ `src/styles/theme/radius.css`; this table is the human mirror and is checked against it by
+ `tests/styles/radius-role-canon.test.ts` (every rung classified; the executable inventory and
+-this table must agree). Five classes: **primitive** (the numeric ladder), **semantic role**
+-(what a surface IS), **context relay** (the concentric-nesting channel), **shape axis** (the
+-`corner-shape` superellipse), and **public-only override seam**.
++this table must agree). Four classes: **primitive** (the numeric ladder), **semantic role**
++(what a surface IS), **context relay** (the concentric-nesting channel) and **shape axis** (the
++`corner-shape` superellipse).
+ 
+ ### The three roles
+ 
+@@ -407,9 +407,6 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
+ | `--radius-media`    | var(--radius-surface) | 10 px | Media tile — Skeleton default, Avatar square             |
+ | `--radius-field`    | min(var(--radius-control), var(--radius-pill)) | 6 px | The field corner, for a field of a site's own; glass's fields read the same bound at their element |
+ | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
+-| `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
+-| `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
+-| `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
+ | `--radius-dock`     | var(--radius-stadium) | half the cross extent | Dock container: a capsule in every posture (a host sets `1rem` for the bar) |
+ | `--radius-dock-card`| var(--radius-3xl)  | 24 px | Big-dock card shell (density-scaled)                       |
+ 
+@@ -433,12 +430,6 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
+ | `--corner-shape-panel`   | superellipse(var(--corner-k-squircle)) | Group box                           |
+ | `--corner-shape-thumb`   | superellipse(var(--corner-k-squircle)) | Spectrum slider knob                |
+ 
+-### Public-only override seam
+-
+-| Token             | Value         | Pixel | Note                                                          |
+-| ----------------- | ------------- | ----- | ------------------------------------------------------------ |
+-| `--radius-button` | var(--radius-control) | 6 px | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
+-
+ **φ-derivation + the concentric rule.** The primitive ladder is the √φ family, not arbitrary px: read `sm` (4px) as the base, `md` ≈ base·√φ (6px, the control role), `--radius`/`lg` ≈ base·φ (10px, the surface role), `2xl` ≈ base·φ² (16px). **Nested surfaces share a boundary concentrically** via the relay above — an inner corner is `max(floor, ctx − inset)` so a plate inside a card stays parallel to the card's. This is the **boundary-sharing** law, not an absolute silhouette ban: a discrete child control (a pill `<Chip>`) strictly inset inside a near-rect field is a legitimate role composition, not a defect. A new free radius earns a √φ-indexed rung, never a magic number.
+ 
+ ### 8.0 CSS-token ledger — the radius delta (clean break, no alias)
+diff --git a/src/components/_shared/class-names.ts b/src/components/_shared/class-names.ts
+index 07d7984..d5b87ac 100644
+--- a/src/components/_shared/class-names.ts
++++ b/src/components/_shared/class-names.ts
+@@ -224,8 +224,8 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
+     // segment. The prior single rule enumerated only shadcn's size ladder
+     // (`none|sm|md|lg|xl|2xl|3xl|full` + bare sides), which had two holes:
+     //   1. every ROLE utility Tailwind emits from a `--radius-*` theme key
+-    //      (`rounded-card`, `rounded-pill`, `rounded-surface`, `rounded-dialog`,
+-    //      `rounded-tab`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
++    //      (`rounded-card`, `rounded-pill`, `rounded-surface`, `rounded-control`,
++    //      `rounded-mark`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
+     //      matched nothing, so it never conflicted — a consumer's `rounded-card`
+     //      and a recipe's `rounded-surface` BOTH survived `cn()` and the winner was
+     //      decided by stylesheet order, not call order. That is the O-7 defect:
+@@ -239,8 +239,8 @@ const RULES: ReadonlyArray<readonly [string, RegExp]> = [
+     // corner (2 letters) → side (1 letter) → shorthand, because `^rounded-t…`
+     // would otherwise swallow `rounded-tl-…`. Role names that merely START with a
+     // side letter are safe by construction: the side rules require `-` or
+-    // end-of-token right after the letter, so `rounded-tab`, `rounded-tooltip`,
+-    // `rounded-badge`, `rounded-lg` and `rounded-sm` all fall through to the
++    // end-of-token right after the letter, so a site's own
++    // `rounded-tile` or `rounded-box`, `rounded-lg` and `rounded-sm` fall through to the
+     // shorthand bucket, which is correct — they set all four corners.
+     ...sided("rounded", (side) => `rounded${side && `-${side}`}(?:-.+)?$`, CORNERS),
+ 
+diff --git a/src/components/badge/index.ts b/src/components/badge/index.ts
+index 8ec8b5b..0cc2855 100644
+--- a/src/components/badge/index.ts
++++ b/src/components/badge/index.ts
+@@ -44,7 +44,7 @@ export { default as Badge } from "./Badge.vue";
+ // afford. The request series is 4/8 · 6/12 · 8/12 on the spacing
+ // series, off `--ui-scale`.
+ const BASE =
+-    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
++    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-mark font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink-0 [&_svg]:pointer-events-none";
+ const VARIANT = {
+     default: "bg-primary text-primary-foreground",
+     secondary: "bg-secondary text-secondary-foreground",
+diff --git a/src/components/configurator/Configurator.vue b/src/components/configurator/Configurator.vue
+index 766f613..b15d046 100644
+--- a/src/components/configurator/Configurator.vue
++++ b/src/components/configurator/Configurator.vue
+@@ -322,7 +322,7 @@ const resolvedGalleryPlacement = computed<ConfiguratorGalleryPlacement>(() =>
+ // as --radius-inset, so a nested `.configurator-layer` section DERIVES its own corner
+ // concentric with the outer:
+ //   border-radius: max(var(--radius-floor), calc(var(--radius-ctx) − var(--radius-inset)))
+-// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-dialog/-inset).
++// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-surface/-inset).
+ //
+ // The `asideWidth` prop (when set) projects the aside band pair onto the SAME root; a single
+ // length pins the band (min === max), a [min, max] pair sets each rail. When absent the band
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 725aa7a..5b7c9ab 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -142,7 +142,7 @@
+          * hairline block (Law 2). The section derives its own corner concentric
+          * with its PARENT ctx — the <Configurator> root (site #1, publishes
+          * --radius-ctx=--radius-surface) OR the gear Sheet (site #3,
+-         * publishes --radius-ctx=--radius-dialog) — across the parent's inner pad:
++         * publishes --radius-ctx=--radius-surface) — across the parent's inner pad:
+          *   border-radius = max(floor, ctx − inset)
+          * so the inner corner stays concentric with the outer and never rounds below the
+          * 4px floor. The section is a full (all-side) bordered card with a concentric
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index 50b117a..9f511f7 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -69,7 +69,7 @@ stops; everything else changes state without moving.
+ | Focus | The house focus ring, instant. |
+ | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
+ | Phone (`:responsive`) | The `<Select>` form, unchanged. |
+-| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every width and pointer, and the track that corner plus its trim. A vertical strip bounds the control corner at the pill (`--radius-pill`, 16px), as a field does. |
++| Shape | Each tab and the indicator take the control corner (`--radius-control`, 6px), at every width and pointer, and the track that corner plus its trim. A vertical strip bounds the control corner at the pill (`--radius-pill`, 16px), as a field does. |
+ 
+ The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
+ reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 2b77e1a..ee6feb6 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -45,11 +45,11 @@
+            `z-index: 1` fixed header paints over the strip whatever material it wears. */
+         isolation: isolate;
+         --bouncy-track-trim: 0.1875rem;
+-        /* A tab and the indicator read `--radius-tab`, the control corner, at every
++        /* A tab and the indicator read the control corner at every
+            pointer: under a coarse pointer a tab grows to `--control-floor` (44px) and
+            keeps the desktop tab's corner. The TRACK corner is CONCENTRIC with the tab
+            (Apple's `.containerConcentric`): the tab's corner plus the trim inset. */
+-        --bouncy-slider-radius: var(--radius-tab);
++        --bouncy-slider-radius: var(--radius-control);
+         --bouncy-track-radius: calc(var(--bouncy-slider-radius) + var(--bouncy-track-trim));
+         /* The strip's padding, which the port's feather reads (below). */
+         --_strip-pad: var(--bouncy-track-trim);
+@@ -256,7 +256,7 @@
+     @media (min-width: 640px) {
+         .segmented-tabs {
+             /* Only the trim (pad) axis bumps at the wider breakpoint; the tab's
+-               corner is viewport-invariant (--radius-tab), so the track's corner
++               corner is viewport-invariant (--radius-control), so the track's corner
+                re-resolves concentric off the bigger trim by construction. */
+             --bouncy-track-trim: 0.25rem;
+         }
+@@ -361,7 +361,7 @@
+            grows to a target a finger can hold. */
+         min-block-size: var(--control-floor);
+         /* The button silhouette reads the SAME orientation-aware seam the indicator does
+-           (`--bouncy-slider-radius`): horizontal → `--radius-tab`, vertical → the
++           (`--bouncy-slider-radius`): horizontal → `--radius-control`, vertical → the
+            parent's rebind (the control corner bounded at the pill).
+            The default-pill button/hit/focus box stays co-geometric with the measured
+            indicator — one role decision, not a second raw radius. */
+@@ -469,7 +469,7 @@
+         font-size: var(--type-subheading);
+         letter-spacing: var(--type-tracking-display);
+         /* Same orientation-aware seam as the pill tab button (see `.segmented-tab`):
+-           horizontal underline → `--radius-tab`, vertical → the column's bounded corner. The paper
++           horizontal underline → `--radius-control`, vertical → the column's bounded corner. The paper
+            label paints no plate, so this governs only its focus/hit box — kept co-geometric
+            with the material's contextual radius rather than a raw `0.25rem`. */
+         border-radius: var(--bouncy-slider-radius);
+diff --git a/src/components/toast/ToastAction.vue b/src/components/toast/ToastAction.vue
+index 5ec8595..24e3a53 100644
+--- a/src/components/toast/ToastAction.vue
++++ b/src/components/toast/ToastAction.vue
+@@ -19,7 +19,7 @@ const props = defineProps<ToastActionProps>();
+                 // The 32px toast-action height rides the ONE `--ui-scale`
+                 // comfort axis inline (a single-consumer rung, scaled without minting a
+                 // dedicated token per the no-overfit discipline).
+-                'focus-ring inline-flex h-[calc(2rem*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
++                'focus-ring inline-flex h-[calc(2rem*var(--ui-scale))] shrink-0 items-center justify-center rounded-control border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground',
+                 props.class,
+             )
+         "
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index 14e0246..649515f 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -4,7 +4,7 @@
+    Plain (not inline) on purpose — the radius scale has no tokens.css twin, so
+    each `--radius-*` is the lone declaration + single override point. Inline is
+    WRONG here: it substitutes the VALUE, so two aliases resolving to one
+-   primitive (`--radius-card` → `--radius-2xl`, `--radius-dialog` → `--radius-card`) collapse
++   primitive (`--radius-card` and `--radius-media`, both → `--radius-surface`) collapse
+    to an identical value and v4 drops one `rounded-*` utility when both are
+    scanned. Plain mints each alias's own var, so value-identical siblings never
+    collide. This partial MUST @import BEFORE theme/bridges.css (the inline
+@@ -34,10 +34,9 @@
+                                                           panel, a media tile, the Chip's
+                                                           `cell` shape
+ 
+-   The aliases read their role: `--radius-tab`, `--radius-button` and
+-   `--radius-field` read `--radius-control` (the last bounded); `--radius-badge` and
+-   `--radius-floor` read `--radius-mark`; `--radius-card` and `--radius-media` read
+-   `--radius-surface`, and `--radius-dialog` follows `--radius-card`. A theme sets the three role tokens and reaches every corner
++   Four names stay beside the roles, each for one kind of thing: `--radius-card` and
++   `--radius-media` read `--radius-surface`, `--radius-field` reads `--radius-control`,
++   bounded at the pill, and the relay's `--radius-floor` reads `--radius-mark`. A theme sets the three role tokens and reaches every corner
+    except a value named for the round shape. `--radius-control: var(--radius-stadium)`
+    at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
+    the Dialog's close button draws half its own height, and a field (Input, Textarea,
+@@ -132,31 +131,24 @@
+     --radius-surface: var(--radius);
+ 
+     /* Semantic radius aliases — plain @theme (not inline; see header note).
+-       Value-identical siblings (e.g. --radius-card + --radius-dialog) would
++       Value-identical siblings (--radius-card + --radius-media) would
+        collapse + drop a rounded-* utility under inline; plain mints each
+        alias's own var. */
+     --radius-lg:      var(--radius);
+     --radius-card:    var(--radius-surface);
+-    /* The dialog's corner follows the card's. */
+-    --radius-dialog:  var(--radius-card);
+     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
+     --radius-media:   var(--radius-surface);
+-    --radius-button:  var(--radius-control);
+     /* The field corner: the control corner, bounded at the pill, as glass's own fields
+        draw it at their element (_shared/field/control.css). */
+     --radius-field:   min(var(--radius-control), var(--radius-pill));
+     /* The control role: a finite corner on every control at every height, the
+-       touch floor included. A badge is a count or a tag, so it reads the mark role. */
++       touch floor included. */
+     --radius-control: var(--radius-md);
+-    --radius-badge:   var(--radius-mark);
+     /* The dock rests as a capsule: its corner is half its cross extent in every
+        posture (a stadium open, a circle collapsed square, a capsule collapsed wide), so
+        the morph between postures changes no silhouette. A host that wants the bar
+        corner sets `--radius-dock: 1rem` on itself. */
+     --radius-dock:    var(--radius-stadium);
+-    /* A SegmentedTabs tab and its indicator. A consumer retunes the tab geometry
+-       via `:root { --radius-tab }`. */
+-    --radius-tab:     var(--radius-control);
+     /* The big-dock card shell's default (comfortable-density) radius.
+        The density-scaled --dock-card-radius (dock.css) resolves through this. */
+     --radius-dock-card: var(--radius-3xl);
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index 0e26ef2..1f63809 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -35,7 +35,6 @@ export const semanticTokens = {
+         "--radius-mark", "--radius-control", "--radius-surface",
+         "--radius", "--radius-sm", "--radius-2xl",
+         "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-card", "--radius-media",
+-        "--radius-button",
+     ],
+     shadow: [
+         "--shadow-sm", "--shadow-md", "--shadow-lg", "--shadow-xl",
+diff --git a/tests/styles/radius-dialog-bind.test.ts b/tests/styles/radius-dialog-bind.test.ts
+index 3ef4969..1708b4f 100644
+--- a/tests/styles/radius-dialog-bind.test.ts
++++ b/tests/styles/radius-dialog-bind.test.ts
+@@ -6,10 +6,8 @@ import { describe, expect, it } from "vitest";
+ // follow each `var(--x)` chain to its terminal literal. The assertions read the alias
+ // GRAPH, not a repainted pixel.
+ //
+-// SCOPE NOTE. The dialog and sheet plates read `--radius-surface` directly, the role the
+-// card reads too (11.4.0), so the dialog's corner and the card's are one value. The
+-// `--radius-dialog` alias still binds the card and governs its other readers (the
+-// configurator relay, the demo preset knob, the radii story).
++// The dialog and sheet plates read `--radius-surface`, the role `--radius-card` reads too,
++// so the dialog's corner and the card's are one value with no name of the dialog's own.
+ 
+ const read = (rel: string): string => readFileSync(join(process.cwd(), rel), "utf8");
+ 
+@@ -37,7 +35,7 @@ const resolve = (map: Map<string, string>, token: string): string => {
+ };
+ 
+ const radius = declMap(read("src/styles/theme/radius.css"));
+-// The demo neutral preset re-pins both corners; merge its overrides over the
++// The demo neutral preset re-pins the surface; merge its overrides over the
+ // library primitives so the aliases resolve under the preset.
+ const neutral = new Map(radius);
+ for (const [k, v] of declMap(read("demo/shell/configurator/presets/neutral.css"))) {
+@@ -57,24 +55,21 @@ const borderRadiusIn = (css: string, re: RegExp): string | undefined => {
+     return decl ? decl[1].replace(/\s+/g, " ").trim() : undefined;
+ };
+ 
+-describe("dialog-corner harmony — the card bind", () => {
+-    it("binds --radius-dialog directly onto --radius-card", () => {
+-        expect(radius.get("--radius-dialog")).toBe("var(--radius-card)");
++describe("dialog-corner harmony: one surface role", () => {
++    it("declares no corner of the dialog's own", () => {
++        expect(radius.has("--radius-dialog")).toBe(false);
+     });
+ 
+-    it("resolves the dialog corner to the same terminal as the card (default)", () => {
+-        expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
+-        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
+-    });
+-
+-    it("stays value-equal under the demo neutral preset (both the surface role)", () => {
+-        expect(resolve(neutral, "--radius-dialog")).toBe(resolve(neutral, "--radius-card"));
+-        expect(resolve(neutral, "--radius-dialog")).toBe("0.5rem");
++    it("resolves the card to the surface role, under the default and the neutral preset", () => {
++        expect(resolve(radius, "--radius-card")).toBe(resolve(radius, "--radius-surface"));
++        expect(resolve(radius, "--radius-card")).toBe("0.625rem");
++        expect(resolve(neutral, "--radius-card")).toBe(resolve(neutral, "--radius-surface"));
++        expect(resolve(neutral, "--radius-card")).toBe("0.5rem");
+     });
+ 
+     it("routes the concentric relay through the card corner", () => {
+         expect(radius.get("--radius-ctx")).toBe("var(--radius-card)");
+-        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-dialog"));
++        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-surface"));
+     });
+ });
+ 
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index de20d54..af6a09f 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -51,8 +51,7 @@ type RadiusClass =
+     | "primitive"
+     | "semantic-role"
+     | "context-relay"
+-    | "shape-axis"
+-    | "public-override";
++    | "shape-axis";
+ 
+ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.freeze({
+     // primitive — the numeric ladder
+@@ -73,9 +72,6 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
+     "--radius-control": "semantic-role",
+     "--radius-field": "semantic-role",
+     "--radius-card": "semantic-role",
+-    "--radius-dialog": "semantic-role",
+-    "--radius-tab": "semantic-role",
+-    "--radius-badge": "semantic-role",
+     "--radius-dock": "semantic-role",
+     "--radius-dock-card": "semantic-role",
+     // context-relay — the concentric-nesting channel (law 1)
+@@ -88,8 +84,6 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
+     "--corner-shape-sheet": "shape-axis",
+     "--corner-shape-panel": "shape-axis",
+     "--corner-shape-thumb": "shape-axis",
+-    // public-override — the explicit consumer override seam (Atlas)
+-    "--radius-button": "public-override",
+ });
+ 
+ /** Every `--radius-*` / `--corner-*` DECLARATION (LHS) in radius.css. */
+@@ -123,10 +117,6 @@ describe("G-RADIUS-ROLE 1. vocabulary — every rung is classified (executable i
+         expect(shape).toContain("--corner-k-squircle");
+         expect(decl(radius, "--corner-k-squircle")).toBe("2");
+     });
+-
+-    it("keeps --radius-button classified as the explicit public override seam", () => {
+-        expect(RADIUS_ROLE_INVENTORY["--radius-button"]).toBe("public-override");
+-    });
+ });
+ 
+ describe("2. clean break — dead names absent from source/manifest/live docs; ledger names the delta", () => {
+@@ -231,7 +221,7 @@ describe("3. exact W1 bindings", () => {
+         // the seam resolves orientation-aware: horizontal → the tab corner (the control
+         // role, the same at every pointer), vertical → strip
+         expect(rule(seg, "\\.segmented-tabs")).toContain(
+-            "--bouncy-slider-radius: var(--radius-tab)",
++            "--bouncy-slider-radius: var(--radius-control)",
+         );
+         expect(seg).toMatch(
+             /\.segmented-tabs--vertical\s*\{[^}]*--bouncy-slider-radius:\s*min\(var\(--radius-control\), var\(--radius-pill\)\)/,
+@@ -285,7 +275,7 @@ describe("3. exact W1 bindings", () => {
+     it("rounds a control to the stadium line and keeps a field at the pill", () => {
+         // Under `--radius-control: var(--radius-stadium)` (a radius past any half-height).
+         const stadium = new Map(RADIUS_DECLS).set("--radius-control", "100000px");
+-        for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
++        expect(px(resolveAlias(stadium, "--radius-control"))).toBe(100000);
+         expect(px(resolveAlias(stadium, "--radius-field"))).toBe(16);
+     });
+ 
+@@ -308,14 +298,8 @@ describe("4. canon truth — the executable inventory and the DESIGN.md human ta
+         expect(missing).toEqual([]);
+     });
+ 
+-    it("explicitly carries the seven rungs the C2 ruling names", () => {
+-        for (const t of [
+-            "--radius-button",
+-            "--radius-badge",
+-            "--radius-dock",
+-            "--radius-tab",
+-            "--radius-dock-card",
+-        ]) {
++    it("explicitly carries the dock's two rungs", () => {
++        for (const t of ["--radius-dock", "--radius-dock-card"]) {
+             expect(hasToken(live, t)).toBe(true);
+         }
+     });
+@@ -388,18 +372,14 @@ const ROLE_OF: Readonly<Record<string, RadiusRole>> = Object.freeze({
+     "--radius-xs": "mark",
+     "--radius-sm": "mark",
+     "--radius-mark": "mark",
+-    "--radius-badge": "mark",
+     "--radius-floor": "mark",
+     "--radius-md": "control",
+     "--radius-control": "control",
+-    "--radius-button": "control",
+     "--radius-field": "control",
+-    "--radius-tab": "control",
+     "--radius": "surface",
+     "--radius-lg": "surface",
+     "--radius-surface": "surface",
+     "--radius-card": "surface",
+-    "--radius-dialog": "surface",
+     "--radius-media": "surface",
+     "--radius-pill": "pill",
+     "--radius-ctx": "relay",
+@@ -512,6 +492,13 @@ describe("6. the role spine — 3 roles, and every member of a role is ONE value
+         expect(srcFiles().filter((f) => gone.test(strip(read(f))))).toEqual([]);
+     });
+ 
++    // A part names its role. No name stands for one part's corner, so a theme that sets the
++    // three roles reaches them all.
++    it("declares and reads no corner named for a part", () => {
++        const gone = /--radius-(?:badge|tab|button|dialog)(?![\w-])|\brounded-(?:[trblse]{1,2}-)?(?:badge|tab|button|dialog)(?![\w-])/;
++        expect(srcFiles().filter((f) => gone.test(strip(read(f))))).toEqual([]);
++    });
++
+     it("keeps the relay channels at their identity defaults (ctx = card, inset = 0)", () => {
+         expect(px(resolveAlias(RADIUS_DECLS, "--radius-ctx"))).toBe(ROLE_PX.surface);
+         expect(px(resolveAlias(RADIUS_DECLS, "--radius-inset"))).toBe(0);
+@@ -673,13 +660,13 @@ describe("8. O-7 — a role utility that cannot conflict is a silent no-op", ()
+     });
+ 
+     it("does not mistake a role name for a side (tab/tooltip/badge/lg/sm)", () => {
+-        // `rounded-t` must not swallow `rounded-tab`; if it did, a tab radius and a
++        // `rounded-t` must not swallow a site's own `rounded-tile`; if it did, that and a
+         // top-corner radius would fight and one would vanish.
+-        expect(cn("rounded-tab", "rounded-t-none")).toBe("rounded-tab rounded-t-none");
++        expect(cn("rounded-tile", "rounded-t-none")).toBe("rounded-tile rounded-t-none");
+         expect(cn("rounded-tooltip", "rounded-t-none")).toBe(
+             "rounded-tooltip rounded-t-none",
+         );
+-        expect(cn("rounded-badge", "rounded-b-none")).toBe("rounded-badge rounded-b-none");
++        expect(cn("rounded-box", "rounded-b-none")).toBe("rounded-box rounded-b-none");
+         expect(cn("rounded-lg", "rounded-l-none")).toBe("rounded-lg rounded-l-none");
+         expect(cn("rounded-sm", "rounded-s-none")).toBe("rounded-sm rounded-s-none");
+     });

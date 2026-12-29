@@ -1,0 +1,109 @@
+diff --git a/.published-roster b/.published-roster
+index 5e9b36a..7096f48 100644
+--- a/.published-roster
++++ b/.published-roster
+@@ -137,17 +137,11 @@ theme --leading-small
+ theme --min-width-input-sm
+ theme --opacity-disabled
+ theme --opacity-icon-muted
+-theme --radius
+-theme --radius-2xl
+ theme --radius-3xl
+-theme --radius-badge
+-theme --radius-bar
+-theme --radius-button
+ theme --radius-card
+ theme --radius-circle
+ theme --radius-control
+ theme --radius-ctx
+-theme --radius-dialog
+ theme --radius-dock
+ theme --radius-dock-card
+ theme --radius-field
+@@ -155,16 +149,11 @@ theme --radius-floor
+ theme --radius-inset
+ theme --radius-lg
+ theme --radius-mark
+-theme --radius-md
+ theme --radius-media
+-theme --radius-panel
+ theme --radius-pill
+ theme --radius-sm
+ theme --radius-stadium
+-theme --radius-strip
+ theme --radius-surface
+-theme --radius-tab
+-theme --radius-xl
+ theme --radius-xs
+ theme --shadow-focus-ring
+ theme --shadow-glass-floating
+diff --git a/DESIGN.md b/DESIGN.md
+index 8ba5aea..4fd4399 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -438,8 +438,8 @@ A nested card-class surface derives `max(--radius-floor, calc(--radius-ctx − -
+ 
+ | Change | Token             | Was → Is                        | Reason                                                     |
+ | ------ | ----------------- | ------------------------------- | --------------------------------------------------------- |
+-| REMOVE | `--radius-input`  | var(--radius) (10px) → gone     | Misnamed a media-tile rung (Skeleton/Avatar/Command), never the Input (which reads `--radius-pill`). Renamed, no legacy alias. |
+-| ADD    | `--radius-media`  | — → var(--radius) (10px)        | The true media-tile role for the retained 10px rung.      |
++| REMOVE | `--radius-input`  | 10px → gone                     | Misnamed a media-tile rung (Skeleton/Avatar/Command), never the Input (which reads `--radius-pill`). Renamed, no legacy alias. |
++| ADD    | `--radius-media`  | — → `--radius-surface` (10px)   | The true media-tile role for the retained 10px rung.      |
+ | REMOVE | `--corner-k-soft` | 1.2 → gone                      | Zero runtime `var()` consumers; only "pinned" by an absent gate. |
+ | REMOVE | `--corner-k-sharp`| 4 → gone                        | Same — dead k-rung, no consumer.                          |
+ | RETAIN | `--corner-k-squircle` | 2 (unchanged)               | The sole surviving squircle exponent vocab.               |
+@@ -509,12 +509,7 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
+ 
+ ### Glass-tier shadows
+ 
+-```
+---glass-shadow-subtle:   var(--shadow-sm), var(--glass-highlight);
+---glass-shadow-default:  var(--shadow-md), var(--glass-highlight);
+---glass-shadow-medium:   var(--shadow-lg), var(--glass-highlight);
+---glass-shadow-elevated: var(--shadow-xl), 0 0 0 0.5px color-mix(in srgb, var(--shadow-color) 5%, transparent), var(--glass-highlight);
+-```
++The five `--glass-shadow-*` values are listed above, beside the elevation scale.
+ 
+ ---
+ 
+diff --git a/tests-visual/ghost-dashed.spec.ts b/tests-visual/ghost-dashed.spec.ts
+index 60034f1..c01d475 100644
+--- a/tests-visual/ghost-dashed.spec.ts
++++ b/tests-visual/ghost-dashed.spec.ts
+@@ -14,8 +14,8 @@
+ //   (b) THE RADIUS MATCH — the ghost-slot's resolved radius equals the live --radius-card
+ //       (the single ghost radius is the semantic card radius, not an ad-hoc value).
+ //   (c) THE ROUNDED WITNESSES — a mounted `.rounded-card` plate resolves a non-zero radius
+-//       == --radius-card; a `.rounded-panel` plate resolves a non-zero radius ==
+-//       --radius-panel (the configurator clip / the home tiles read a semantic radius,
++//       == --radius-card; a `.rounded-surface` plate resolves a non-zero radius ==
++//       --radius-surface (the configurator clip / the home tiles read a semantic radius,
+ //       never a square corner).
+ //
+ // At ≥2 viewports. Fail-CLOSED: a solid/none border-style, a grey dashed (chroma 0), an
+@@ -180,20 +180,20 @@ test.describe("ghost-dashed (π — the ONE dashed-ghost register + rounded-ever
+                 await setDark(page, mode);
+ 
+                 const radiusCard = await resolveRadiusToken(page, "--radius-card");
+-                const radiusPanel = await resolveRadiusToken(page, "--radius-panel");
++                const radiusSurface = await resolveRadiusToken(page, "--radius-surface");
+ 
+                 const cardR = await readClassRadius(page, "rounded-card");
+-                const panelR = await readClassRadius(page, "rounded-panel");
++                const surfaceR = await readClassRadius(page, "rounded-surface");
+ 
+                 expect(cardR, "rounded-card must resolve a non-zero radius").toBeGreaterThan(0);
+-                expect(panelR, "rounded-panel must resolve a non-zero radius").toBeGreaterThan(0);
++                expect(surfaceR, "rounded-surface must resolve a non-zero radius").toBeGreaterThan(0);
+                 expect(
+                     Math.abs(cardR - radiusCard),
+                     `rounded-card ${cardR}px must equal --radius-card ${radiusCard}px (the home tiles / SectionPreviewCard radius)`,
+                 ).toBeLessThanOrEqual(1.5);
+                 expect(
+-                    Math.abs(panelR - radiusPanel),
+-                    `rounded-panel ${panelR}px must equal --radius-panel ${radiusPanel}px (the configurator clip radius)`,
++                    Math.abs(surfaceR - radiusSurface),
++                    `rounded-surface ${surfaceR}px must equal --radius-surface ${radiusSurface}px (the configurator clip radius)`,
+                 ).toBeLessThanOrEqual(1.5);
+             });
+         }

@@ -1,0 +1,586 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 3331418..f324e43 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -374,9 +374,8 @@ A site that wants 11.3's round ends back sets `--radius-control: var(--radius-st
+ root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
+ height, and every field (Input, Textarea, NumberField, SelectTrigger, the Command field,
+ `.input-pill`, `.input-bar`) reads `min(var(--radius-control), var(--radius-pill))` at its
+-element, so it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+-(`--radius-strip`) read `min(var(--radius-control), var(--radius-xl))`, so they keep 11.3's
+-12 px rather than turning into capsules. A menu row and a Select option stay within their plate.
++element, so it keeps 16 px. A control whose label wraps rounds the same way, half its taller
++height. The vertical strip (`--radius-strip`) is bounded at `--radius-xl`, 12 px. A menu row and a Select option stay within their plate.
+ `--radius-control: var(--radius-pill)` instead rounds every control to 16 px, a full pill up to
+ 32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
+ `--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
+@@ -411,7 +410,6 @@ Chip's `shape="pill"`, the dock's `shape="pill"`).
+ | `--radius-card`     | var(--radius-surface) | 10 px | Content card, the room card                              |
+ | `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
+ | `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
+-| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`); never past 12 px |
+ | `--radius-strip`    | min(var(--radius-control), var(--radius-xl)) | 6 px | The vertical segmented track; never past 12 px             |
+ | `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
+ | `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
+diff --git a/src/components/_shared/shape/useBarShape.ts b/src/components/_shared/shape/useBarShape.ts
+deleted file mode 100644
+index 5a482e1..0000000
+--- a/src/components/_shared/shape/useBarShape.ts
++++ /dev/null
+@@ -1,58 +0,0 @@
+-import { onBeforeUnmount, shallowRef, watch, type Ref } from "vue";
+-
+-/* THE BAR SHAPE (U/B7 G1-7). A control on its rung is a stadium. Past its rung it
+- * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
+- * owner's order of 2026-10-19 says a pill that large is too round.
+- *
+- * A control is past its rung when its label wraps, when its box is taller than the
+- * rung (its own `min-block-size`, which every rung-sized control declares), or when
+- * it is wider than 20rem. The element carries `data-shape="bar"` while that holds;
+- * the component's own CSS maps the attribute to the corner. A ResizeObserver keeps
+- * it live, so a label that wraps at a narrow viewport and unwraps at a wide one
+- * changes shape with it, and takes the first reading too. */
+-
+-/** The inline size past which a control reads as a bar, in rem. */
+-const BAR_INLINE_REM = 20;
+-
+-/** Whether `el` is past its rung. */
+-function isPastRung(el: HTMLElement): boolean {
+-    const style = getComputedStyle(el);
+-    const rect = el.getBoundingClientRect();
+-    const rem = parseFloat(getComputedStyle(el.ownerDocument.documentElement).fontSize) || 16;
+-    if (rect.width > BAR_INLINE_REM * rem + 0.5) return true;
+-    const rung = parseFloat(style.minBlockSize);
+-    return Number.isFinite(rung) && rung > 0 && rect.height > rung + 0.5;
+-}
+-
+-/** `"bar"` while the element is past its rung, `undefined` otherwise: bind it to
+- *  `data-shape`. */
+-export function useBarShape(target: Ref<HTMLElement | null>): Readonly<Ref<"bar" | undefined>> {
+-    const shape = shallowRef<"bar" | undefined>(undefined);
+-    let observer: ResizeObserver | null = null;
+-
+-    const measure = (el: HTMLElement) => {
+-        shape.value = isPastRung(el) ? "bar" : undefined;
+-    };
+-
+-    watch(
+-        target,
+-        (el) => {
+-            observer?.disconnect();
+-            observer = null;
+-            if (!el || typeof ResizeObserver === "undefined") return;
+-            // The observer's first delivery comes for every element it starts to observe,
+-            // after layout and before paint, and that is where the first read happens. A read
+-            // here, in the mount's post-flush, forced a layout per control (U/B7d M1).
+-            observer = new ResizeObserver(() => measure(el));
+-            observer.observe(el);
+-        },
+-        { flush: "post", immediate: true },
+-    );
+-
+-    onBeforeUnmount(() => {
+-        observer?.disconnect();
+-        observer = null;
+-    });
+-
+-    return shape;
+-}
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index d74a281..ad6c520 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -32,7 +32,6 @@ import type { PrimitiveProps } from "../_shared/primitive";
+ import DotRing from "../_shared/feedback/DotRing.vue";
+ import { asElement } from "../../composables/motion/core/asElement";
+ import { useLiquidPress } from "../../composables/motion/spring/useLiquidPress";
+-import { useBarShape } from "../_shared/shape/useBarShape";
+ 
+ export type ButtonEmphasis = "primary" | "secondary" | "quiet" | "text";
+ export type ButtonSize = Extract<Size, "xs" | "sm" | "md" | "lg">;
+@@ -115,8 +114,6 @@ function captureHost(value: Element | ComponentPublicInstance | null): void {
+     hostEl.value = asElement(value as HTMLElement | ComponentPublicInstance | null);
+ }
+ 
+-const barShape = useBarShape(hostEl);
+-
+ // A press is a uniform shrink, the same on both axes, from the scale the Button is drawn at.
+ const press = useLiquidPress({
+     el: hostEl,
+@@ -184,7 +181,6 @@ function guardDisabledActivation(event: MouseEvent): void {
+         :data-tone="tone"
+         :data-size="size"
+         :data-icon-only="iconOnly || undefined"
+-        :data-shape="barShape"
+         data-control-target=""
+         :data-loading="loading || undefined"
+         :data-press-armed="press.armed ? '' : undefined"
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 09f75fe..ddba87b 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -75,10 +75,8 @@
+            toned arm makes the toned box 2px narrower in its content than the neutral
+            box beside it, at the same `size`. */
+         border: 1px solid var(--button-edge);
+-        /* The control role, at every size and on the icon arm: an icon-only button is
+-           a rounded square. Past its rung (a wrapped label, a box taller than
+-           `--button-size`, or wider than 20rem) the button carries `data-shape="bar"`
+-           and reads `--radius-bar`, the control corner bounded at 12 px. */
++        /* The control role, at every size, on one line or several, and on the icon arm:
++           an icon-only button is a rounded square. */
+         border-radius: var(--radius-control);
+         color: var(--button-ink);
+         font: inherit;
+@@ -508,11 +506,6 @@
+         padding: 0;
+     }
+ 
+-    /* Past its rung the button is a bar (U/B7 G1-7, `useBarShape`). */
+-    .button[data-shape="bar"] {
+-        border-radius: var(--radius-bar);
+-    }
+-
+     /* ── Disabled — DIM, and dim is not desaturate ────────────────────────────
+        The blanket `opacity` is gone: it dimmed the geometry, the rim and the edge along
+        with the label, which is how a disabled command stopped reading as a command at
+diff --git a/src/components/tabs/README.md b/src/components/tabs/README.md
+index fed32a7..71788e4 100644
+--- a/src/components/tabs/README.md
++++ b/src/components/tabs/README.md
+@@ -69,7 +69,7 @@ stops; everything else changes state without moving.
+ | Focus | The house focus ring, instant. |
+ | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
+ | Phone (`:responsive`) | The `<Select>` form, unchanged. |
+-| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, the control corner bounded at 12px. A vertical strip reads `--radius-strip`, bounded the same way. |
++| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every width and pointer, and the track that corner plus its trim. A vertical strip reads `--radius-strip`, bounded the same way. |
+ 
+ The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
+ reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
+diff --git a/src/components/tabs/SegmentedTabs.vue b/src/components/tabs/SegmentedTabs.vue
+index 3d2839d..688f40e 100644
+--- a/src/components/tabs/SegmentedTabs.vue
++++ b/src/components/tabs/SegmentedTabs.vue
+@@ -7,7 +7,6 @@
+ // markup and the measured position.
+ import { ref, computed, onBeforeUpdate } from "vue";
+ import { cn } from "../_shared/class-names";
+-import { useBarShape } from "../_shared/shape/useBarShape";
+ import {
+     Select,
+     SelectContent,
+@@ -50,9 +49,6 @@ const motionAxis = useMotionAxis(() => props.motion);
+ const model = defineModel<T>({ required: true });
+ 
+ const containerRef = ref<HTMLElement | null>(null);
+-/* Past 20rem the strip is a bar (U/B7 G1-7): the track, the tabs and the indicator
+- * take `--radius-bar` through the one `--bouncy-slider-radius` seam. */
+-const barShape = useBarShape(containerRef);
+ const indicatorRef = ref<HTMLElement | null>(null);
+ const buttonRefs = ref<HTMLElement[]>([]);
+ 
+@@ -205,7 +201,6 @@ function onMobileUpdate(value: unknown) {
+             isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
+         "
+         :data-motion="motionAxis.dataMotion.value"
+-        :data-shape="barShape"
+         :data-overflow="strip.overflow.value"
+         :style="motionAxis.hostStyle.value"
+         :class="
+diff --git a/src/components/tabs/styles/segmented.css b/src/components/tabs/styles/segmented.css
+index 3fcdb9f..d63944b 100644
+--- a/src/components/tabs/styles/segmented.css
++++ b/src/components/tabs/styles/segmented.css
+@@ -221,13 +221,6 @@
+         }
+     }
+ 
+-    /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
+-       radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
+-       concentric track follow it, under a coarse pointer too. */
+-    .segmented-tabs[data-shape="bar"]:not(.segmented-tabs--vertical) {
+-        --bouncy-slider-radius: var(--radius-bar);
+-    }
+-
+     /* ── The vertical orientation axis (the block stack) ── */
+     .segmented-tabs--vertical {
+         display: inline-flex;
+diff --git a/src/components/toggle-group/ToggleGroupItem.vue b/src/components/toggle-group/ToggleGroupItem.vue
+index 035608d..01b1e0e 100644
+--- a/src/components/toggle-group/ToggleGroupItem.vue
++++ b/src/components/toggle-group/ToggleGroupItem.vue
+@@ -2,7 +2,6 @@
+ import { computed, onBeforeUnmount, onMounted, ref, type HTMLAttributes } from "vue";
+ import { cn } from "../_shared/class-names";
+ import type { SelectionValue } from "../_shared/selection";
+-import { useBarShape } from "../_shared/shape/useBarShape";
+ import { useOptionalToggleGroupContext, type ToggleItemEntry } from "./context";
+ 
+ /* A BOUNDED PILL, and nothing else. The item owns its own silhouette and composes
+@@ -40,7 +39,6 @@ defineSlots<{
+ }>();
+ 
+ const el = ref<HTMLElement | null>(null);
+-const barShape = useBarShape(el);
+ const group = useOptionalToggleGroupContext();
+ 
+ /* EITHER disables — never `??`. Vue casts an ABSENT Boolean prop to `false`, not to
+@@ -88,7 +86,6 @@ const isDisabled = computed(() => entry.disabled());
+             )
+         "
+         :data-state="selected ? 'on' : 'off'"
+-        :data-shape="barShape"
+         :disabled="isDisabled || undefined"
+         :tabindex="group?.tabindex(entry) ?? 0"
+         v-bind="group?.itemAttrs(props.value)"
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 8ad6185..fca6c26 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -62,7 +62,7 @@
+         justify-content: center;
+         gap: 0.5rem;
+         padding-inline: 0.75rem;
+-        /* The control role at every size; past the rung the item is a bar (below). */
++        /* The control role, at every size, on one line or several. */
+         border-radius: var(--radius-control);
+         color: var(--muted-foreground);
+         font: inherit;
+@@ -75,11 +75,6 @@
+         user-select: none;
+     }
+ 
+-    /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
+-    .toggle-group__item[data-shape="bar"] {
+-        border-radius: var(--radius-bar);
+-    }
+-
+     .toggle-group[data-size="sm"] .toggle-group__item {
+         --toggle-group-item-size: var(--control-h-sm);
+         padding-inline: 0.5rem;
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index bceaf65..320f461 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -34,19 +34,18 @@
+                                                           panel, a media tile, the Chip's
+                                                           `cell` shape
+ 
+-   The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`,
+-   `--radius-bar` and `--radius-strip` read `--radius-control` (the last three
+-   bounded); `--radius-badge` and
+-   `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
++   The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`
++   and `--radius-strip` read `--radius-control` (the last two bounded);
++   `--radius-badge` and `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
+    `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
+    `--radius-card`. A theme sets the three role tokens and reaches every corner
+    except a value named for the round shape. `--radius-control: var(--radius-stadium)`
+    at a root brings back 11.3's round ends: every Button, icon Button, toggle item and
+    the Dialog's close button draws half its own height, and a field (Input, Textarea,
+    the Select trigger, the Command field, `--radius-field`) is bounded at the pill, so
+-   it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+-   (`--radius-strip`) are bounded at `--radius-xl`, so they keep 11.3's 12 px rather
+-   than round ends. A menu row and a Select option stay within their plate
++   it keeps 16 px. A control whose label wraps rounds the same way, half its taller
++   height. The vertical strip (`--radius-strip`) is bounded at `--radius-xl`, 12 px.
++   A menu row and a Select option stay within their plate
+    (utilities/base.css). `--radius-control: var(--radius-pill)` instead gives 16 px
+    corners: a full pill only on a control 32 px tall or less.
+ 
+@@ -142,11 +141,6 @@
+     --radius-lg:      var(--radius);
+     --radius-card:    var(--radius-surface);
+     --radius-panel:   var(--radius-surface);
+-    /* The bar: a Button, ToggleGroupItem or SegmentedTabs past its rung (a wrapped
+-       label, a box taller than its rung, or wider than 20rem) carries
+-       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
+-       so a control that rounds its ends does not round a bar into a capsule. */
+-    --radius-bar:     min(var(--radius-control), var(--radius-xl));
+     /* The dialog's corner follows the card's. */
+     --radius-dialog:  var(--radius-card);
+     /* The media tile's corner (Skeleton, Avatar `shape="square"`): the surface role. */
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index 33e4147..4720802 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -34,7 +34,7 @@ export const semanticTokens = {
+     radius: [
+         "--radius-mark", "--radius-control", "--radius-surface",
+         "--radius", "--radius-sm", "--radius-xl", "--radius-2xl",
+-        "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-bar", "--radius-card", "--radius-media",
++        "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-card", "--radius-media",
+         "--radius-button",
+     ],
+     shadow: [
+diff --git a/tests-visual/b7-shape/harness.ts b/tests-visual/b7-shape/harness.ts
+index baefa5d..dbb3c1d 100644
+--- a/tests-visual/b7-shape/harness.ts
++++ b/tests-visual/b7-shape/harness.ts
+@@ -87,7 +87,7 @@ const scenes: Record<string, () => Promise<Component>> = {
+         });
+     },
+ 
+-    // G1-7: past its rung a control is a bar; on its rung it stays a stadium.
++    // A wrapped or a wide control beside one on a single line.
+     bar: async () => {
+         const { Button } = await import("../../src/components/button");
+         const { default: ToggleGroup } = await import("../../src/components/toggle-group/ToggleGroup.vue");
+diff --git a/tests-visual/radius-scale.spec.ts b/tests-visual/radius-scale.spec.ts
+index 650ec7a..e0aba25 100644
+--- a/tests-visual/radius-scale.spec.ts
++++ b/tests-visual/radius-scale.spec.ts
+@@ -109,18 +109,22 @@ for (const theme of ["light", "dark"]) {
+     });
+ }
+ 
+-// U/B7 G1 (7) — past its rung a control is a bar. Button, ToggleGroupItem and
+-// SegmentedTabs carry `data-shape="bar"` and take `--radius-bar` (12 px) when the label
+-// wraps, the box is taller than its rung, or it is wider than 20rem; on the rung they
+-// stay stadiums. On the v10.1.1 tag no control carries the attribute and every bar cell
+-// below fails there.
++// A control whose label wraps, or that is wider than 20rem, reads the control corner like
++// any other: Button, ToggleGroupItem and SegmentedTabs carry no shape of their own, and a
++// strip's tab reads the same corner on a phone.
+ async function shape(page: Page, sel: string) {
+     return page.evaluate((sel) => {
+         const el = document.querySelector<HTMLElement>(sel)!;
++        const probe = document.createElement("i");
++        probe.style.cssText = "position:absolute;border-radius:var(--radius-control)";
++        el.parentElement!.append(probe);
++        const control = getComputedStyle(probe).borderTopLeftRadius;
++        probe.remove();
+         const r = el.getBoundingClientRect();
+         return {
+             shape: el.getAttribute("data-shape"),
+             radius: getComputedStyle(el).borderTopLeftRadius,
++            control,
+             h: r.height,
+             w: r.width,
+             rung: parseFloat(getComputedStyle(el).minBlockSize),
+@@ -129,63 +133,29 @@ async function shape(page: Page, sel: string) {
+ }
+ 
+ for (const theme of ["light", "dark"]) {
+-    test.describe(`${theme} bar`, () => {
++    test.describe(`${theme} wrapped`, () => {
+         test.beforeEach(async ({ page }) => {
+             await page.goto(`/tests-visual/b7-shape/harness.html?scene=bar&theme=${theme}`);
+             await page.waitForFunction(() => (window as unknown as { __ready?: boolean }).__ready);
+             await page.waitForTimeout(300);
+         });
+ 
+-        test("a single-line Button on its rung is a stadium", async ({ page }) => {
+-            const c = await shape(page, '[data-witness="btn-line"]');
+-            expect(c.shape).toBeNull();
+-            expect(c.h).toBeCloseTo(c.rung, 0);
+-            expect(parseFloat(c.radius)).toBeGreaterThanOrEqual(c.h / 2 - 0.5);
+-        });
+-
+-        test("a Button whose label wraps is a bar", async ({ page }) => {
+-            const c = await shape(page, '[data-witness="btn-wrap"]');
+-            expect(c.h).toBeGreaterThan(c.rung + 1);
+-            expect(c.shape).toBe("bar");
+-            expect(c.radius).toBe("12px");
+-        });
+-
+-        test("a Button wider than 20rem is a bar", async ({ page }) => {
+-            const c = await shape(page, '[data-witness="btn-wide"]');
+-            expect(c.w).toBeGreaterThan(320);
+-            expect(c.shape).toBe("bar");
+-            expect(c.radius).toBe("12px");
+-        });
+-
+-        test("a ToggleGroupItem on its rung is a stadium, a wrapped one a bar", async ({ page }) => {
+-            const line = await shape(page, '[data-witness="toggle-line"]');
+-            expect(line.shape).toBeNull();
+-            expect(parseFloat(line.radius)).toBeGreaterThanOrEqual(line.h / 2 - 0.5);
+-            const wrap = await shape(page, '[data-witness="toggle-wrap"]');
+-            expect(wrap.h).toBeGreaterThan(wrap.rung + 1);
+-            expect(wrap.shape).toBe("bar");
+-            expect(wrap.radius).toBe("12px");
+-        });
++        for (const name of ["btn-line", "btn-wrap", "btn-wide", "toggle-line", "toggle-wrap"]) {
++            test(`${name} reads the control corner`, async ({ page }) => {
++                const c = await shape(page, `[data-witness="${name}"]`);
++                if (name.endsWith("-wrap")) expect(c.h).toBeGreaterThan(c.rung + 1);
++                if (name.endsWith("-wide")) expect(c.w).toBeGreaterThan(320);
++                expect(c.shape).toBeNull();
++                expect(c.radius).toBe(c.control);
++            });
++        }
+ 
+-        test("a SegmentedTabs strip wider than 20rem is a bar; a short one a stadium", async ({ page }) => {
+-            const coarse = test.info().project.name === "coarse-touch";
+-            const wide = await shape(page, '[data-witness="strip-wide"]');
+-            expect(wide.w).toBeGreaterThan(320);
+-            expect(wide.shape).toBe("bar");
+-            const wideTab = await shape(page, '[data-witness="strip-wide"] .segmented-tab');
+-            // The bar's tab takes `--radius-bar` (12 px). Under a coarse pointer the bar
+-            // keeps round ends: its corner is half the 44 px control floor, so the tab is
+-            // a capsule.
+-            expect(wideTab.radius).toBe(coarse ? "22px" : "12px");
+-            if (coarse) expect(parseFloat(wideTab.radius)).toBeGreaterThanOrEqual(wideTab.h / 2 - 1);
+-            const short = await shape(page, '[data-witness="strip-short"]');
+-            expect(short.shape).toBeNull();
+-            const shortTab = await shape(page, '[data-witness="strip-short"] .segmented-tab');
+-            // The tab reads `--radius-tab` (1rem); a caption tab is about 33 px tall, so
+-            // its corner sits within 1 px of a full stadium. Under a coarse pointer the tab
+-            // grows to the 44 px control floor and its corner follows it, half of 44.
+-            expect(shortTab.radius).toBe(coarse ? "22px" : "16px");
+-            expect(parseFloat(shortTab.radius)).toBeGreaterThanOrEqual(shortTab.h / 2 - 1);
+-        });
++        for (const name of ["strip-wide", "strip-short"]) {
++            test(`${name}'s tabs read the control corner`, async ({ page }) => {
++                expect((await shape(page, `[data-witness="${name}"]`)).shape).toBeNull();
++                const tab = await shape(page, `[data-witness="${name}"] .segmented-tab`);
++                expect(tab.radius).toBe(tab.control);
++            });
++        }
+     });
+ }
+diff --git a/tests/components/_shared/shape/useBarShape.test.ts b/tests/components/_shared/shape/useBarShape.test.ts
+deleted file mode 100644
+index 09718f7..0000000
+--- a/tests/components/_shared/shape/useBarShape.test.ts
++++ /dev/null
+@@ -1,83 +0,0 @@
+-// U/B7d M1 · O-7. Every Button reads its shape. The read ran in the post-flush of the mount,
+-// where the patch has just changed the DOM, so each Button forced a synchronous layout: on
+-// sci's /usf-integrity phone scroll walk, 92 ms of `getBoundingClientRect` inside Vue's flush,
+-// as each figure's corner dock mounted its buttons. A ResizeObserver delivers an initial
+-// observation for every element it starts observing, after layout and before paint, so the
+-// first read now happens there and the shape is still set before the first frame paints.
+-import { afterEach, describe, expect, it, vi } from "vitest";
+-import { defineComponent, h, nextTick, ref } from "vue";
+-import { createApp } from "vue";
+-import { useBarShape } from "@glass/components/_shared/shape/useBarShape";
+-
+-let deliver: (() => void) | null = null;
+-class ManualResizeObserver {
+-    constructor(private readonly callback: ResizeObserverCallback) {}
+-    observe() {
+-        deliver = () => this.callback([], this as unknown as ResizeObserver);
+-    }
+-    disconnect() {}
+-}
+-
+-afterEach(() => {
+-    vi.unstubAllGlobals();
+-    deliver = null;
+-});
+-
+-function mount(width: number) {
+-    vi.stubGlobal("ResizeObserver", ManualResizeObserver);
+-    const el = ref<HTMLElement | null>(null);
+-    let shape!: ReturnType<typeof useBarShape>;
+-    const reads = { n: 0 };
+-    const host = document.createElement("div");
+-    document.body.append(host);
+-    const app = createApp(
+-        defineComponent({
+-            setup() {
+-                shape = useBarShape(el);
+-                return () =>
+-                    h("button", {
+-                        ref: (node) => {
+-                            const b = node as HTMLElement | null;
+-                            if (b && !b.dataset.spied) {
+-                                b.dataset.spied = "";
+-                                b.getBoundingClientRect = () => {
+-                                    reads.n++;
+-                                    return { width, height: 40 } as DOMRect;
+-                                };
+-                            }
+-                            el.value = b;
+-                        },
+-                    });
+-            },
+-        }),
+-    );
+-    app.mount(host);
+-    return { shape: () => shape.value, reads, unmount: () => (app.unmount(), host.remove()) };
+-}
+-
+-describe("useBarShape", () => {
+-    it("does not read layout while the mount flushes", async () => {
+-        const run = mount(400);
+-        await nextTick();
+-        expect(run.reads.n).toBe(0);
+-        run.unmount();
+-    });
+-
+-    it("reads on the observer's first delivery and sets the shape there", async () => {
+-        const run = mount(400);
+-        await nextTick();
+-        expect(deliver).not.toBeNull();
+-        deliver!();
+-        expect(run.reads.n).toBe(1);
+-        expect(run.shape()).toBe("bar");
+-        run.unmount();
+-    });
+-
+-    it("a control on its rung stays a stadium", async () => {
+-        const run = mount(120);
+-        await nextTick();
+-        deliver!();
+-        expect(run.shape()).toBeUndefined();
+-        run.unmount();
+-    });
+-});
+diff --git a/tests/styles/radius-role-canon.test.ts b/tests/styles/radius-role-canon.test.ts
+index 1b8a26f..5da50c4 100644
+--- a/tests/styles/radius-role-canon.test.ts
++++ b/tests/styles/radius-role-canon.test.ts
+@@ -76,7 +76,6 @@ const RADIUS_ROLE_INVENTORY: Readonly<Record<string, RadiusClass>> = Object.free
+     "--radius-card": "semantic-role",
+     "--radius-dialog": "semantic-role",
+     "--radius-panel": "semantic-role",
+-    "--radius-bar": "semantic-role",
+     "--radius-strip": "semantic-role",
+     "--radius-tab": "semantic-role",
+     "--radius-badge": "semantic-role",
+@@ -286,13 +285,12 @@ describe("3. exact W1 bindings", () => {
+         expect(RADIUS_DECLS.get("--radius-field")).toBe(B);
+     });
+ 
+-    it("bounds a bar and the vertical strip at 12 px, so the stadium line keeps 11.3's corner there", () => {
++    it("bounds the vertical strip at 12 px, so the stadium line keeps 11.3's corner there", () => {
+         const B = "min(var(--radius-control), var(--radius-xl))";
+-        expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
+         expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
+         // Under `--radius-control: var(--radius-stadium)` (a radius past any half-height).
+         const stadium = new Map(RADIUS_DECLS).set("--radius-control", "100000px");
+-        for (const t of ["--radius-bar", "--radius-strip"]) expect(px(resolveAlias(stadium, t)), t).toBe(12);
++        expect(px(resolveAlias(stadium, "--radius-strip"))).toBe(12);
+         for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
+         expect(px(resolveAlias(stadium, "--radius-field"))).toBe(16);
+     });
+@@ -404,7 +402,6 @@ const ROLE_OF: Readonly<Record<string, RadiusRole>> = Object.freeze({
+     "--radius-button": "control",
+     "--radius-field": "control",
+     "--radius-tab": "control",
+-    "--radius-bar": "control",
+     "--radius-strip": "control",
+     "--radius": "surface",
+     "--radius-lg": "surface",
+@@ -626,13 +623,14 @@ describe("7. this wave's role bindings", () => {
+         // …and the sentinel-producing calc goes with it, in EITHER spelling: the
+         // literal D-5 recorded and the relay #23 re-expressed it as.
+         expect(strippedSheet).not.toMatch(/var\(--radius-pill\)\s*\+/);
+-        // One corner, one spelling: the control role, the Button's. Past the rung the
+-        // item is a bar.
++        // One corner, one spelling: the control role, the Button's.
+         const item = rule(sheet, "\\.toggle-group__item");
+         expect(item).toContain("border-radius: var(--radius-control)");
+-        expect(strippedSheet).toMatch(
+-            /\.toggle-group__item\[data-shape="bar"\]\s*\{\s*border-radius:\s*var\(--radius-bar\);/,
+-        );
++    });
++
++    it("draws a wrapped control at the control role, with no shape of its own", () => {
++        const named = srcFiles().filter((f) => /data-shape=\\?"bar|--radius-bar\b|useBarShape/.test(strip(read(f))));
++        expect(named).toEqual([]);
+     });
+ 
+     it("mints no radius token to do any of it", () => {

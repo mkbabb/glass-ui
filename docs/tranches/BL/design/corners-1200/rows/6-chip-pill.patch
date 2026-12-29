@@ -1,0 +1,101 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index f89854c..8ba5aea 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -380,7 +380,7 @@ height. A vertical strip is bounded at the pill, as a field is. A menu row and a
+ 32 px tall and a rounded rectangle on a taller one. Round stays round where the shape is the meaning: `--radius-pill`,
+ `--radius-circle` and `--radius-stadium` keep their values for true capsules (the Slider's band,
+ pager dots, the status dot, scrollbars, a sheet's grip, avatars with `shape="circle"`, the
+-Chip's `shape="pill"`, the dock's `shape="pill"`).
++dock's `shape="pill"`).
+ 
+ ### Tailwind's scale, and the round values
+ 
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 805d38e..1d98a72 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -48,7 +48,6 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
+                     </span>
+                 </StoryVariantRow>
+                 <StoryVariantRow label="Shapes">
+-                    <Chip shape="pill">Pill</Chip>
+                     <Chip shape="cell">
+                         <Circle class="size-5" aria-hidden="true" />
+                         <span>Cell</span>
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 01f2dd0..4d904ad 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -16,11 +16,11 @@ independent from geometry:
+ - `mode: static | selectable | action | removable` — `static` is the noninteractive
+   default; selectable uses Toggle and `aria-pressed`; action is a native button;
+   removable is static content with one separately named remove button.
+-- `shape: rounded | pill | cell | icon` — geometry only. It never changes role, focus,
++- `shape: rounded | cell | icon` — geometry only. It never changes role, focus,
+   state, or events. `rounded`, the default, takes the control corner
+-  (`--radius-control`); `pill` keeps `--radius-pill`, 16 px, round ends up to 32 px
+-  tall; `icon` is a square box sized to its glyph, on the control corner; `cell` is a
+-  column chip on the card corner (`--radius-card`).
++  (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner;
++  `cell` is a column chip on the card corner (`--radius-card`). For round ends, set
++  `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+   `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
+   default. On a coarse pointer an INTERACTIVE chip still takes the 44px touch floor
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 7a3e80c..936adc2 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -12,7 +12,6 @@ const SIZE = {
+ } as const;
+ const SHAPE = {
+     rounded: "",
+-    pill: "glass-chip--pill",
+     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
+     icon: "glass-chip--icon aspect-square p-0",
+ } as const;
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index 0a5fc30..cbf872f 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -101,13 +101,7 @@
+     }
+ 
+     /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
+-       `pill` keeps the pill rung, 16 px, round ends up to 32 px tall; `cell` reads the
+-       card corner; `icon` is a square box on the control corner. */
+-    .glass-chip--pill,
+-    .glass-chip--pill.glass-capsule {
+-        border-radius: var(--radius-pill);
+-    }
+-
++       `cell` reads the card corner; `icon` is a square box on the control corner. */
+     .glass-chip--cell,
+     .glass-chip--cell.glass-capsule {
+         border-radius: var(--radius-card);
+@@ -137,8 +131,8 @@
+         block-size: 1.25rem;
+         padding: 0;
+         border: 0;
+-        /* The remove button takes its Chip's corner, clamped by its own box: a disc on a
+-           `pill` Chip, the control corner on a `rounded` one. */
++        /* The remove button takes its Chip's corner, clamped by its own box: a disc in a
++           Chip a site rounds to a stadium. */
+         border-radius: inherit;
+         color: currentColor;
+         background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
+diff --git a/src/styles/theme/radius.css b/src/styles/theme/radius.css
+index 049be59..58f78a0 100644
+--- a/src/styles/theme/radius.css
++++ b/src/styles/theme/radius.css
+@@ -54,8 +54,7 @@
+ 
+    ONE TEST FOR A PUBLIC VALUE NAMED FOR A SHAPE. A value whose name names a shape,
+    and whose own documentation defines it by that shape, means that shape: it keeps
+-   it, and a new shape for it waits for a major (the Chip's and the dock's
+-   `shape="pill"`, Avatar's `shape="circle"`). A value named for a material, a role or
++   it, and a new shape for it waits for a major (the dock's `shape="pill"`, Avatar's `shape="circle"`). A value named for a material, a role or
+    a content means that, and its corner is one of its looks, which a minor may move
+    (`.glass-capsule`, SegmentedTabs' `variant="pill"`, the Chip's `icon` and `cell`,
+    Avatar's `shape="square"`, which reads `--radius-media`).

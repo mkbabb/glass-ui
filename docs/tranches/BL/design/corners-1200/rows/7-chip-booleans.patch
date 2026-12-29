@@ -1,0 +1,1290 @@
+diff --git a/demo/stories/forms/chip.stage.vue b/demo/stories/forms/chip.stage.vue
+index e7887c3..8a4f8e8 100644
+--- a/demo/stories/forms/chip.stage.vue
++++ b/demo/stories/forms/chip.stage.vue
+@@ -19,7 +19,7 @@ const on = ref<Record<string, boolean>>({ Fourier: true, Legendre: true });
+             v-for="f in FILTERS"
+             :key="f.label"
+             v-model="on[f.label]"
+-            mode="selectable"
++            selectable
+             size="lg"
+             :tone="f.tone"
+         >
+diff --git a/demo/stories/forms/chip.vue b/demo/stories/forms/chip.vue
+index 1d98a72..907eead 100644
+--- a/demo/stories/forms/chip.vue
++++ b/demo/stories/forms/chip.vue
+@@ -9,20 +9,20 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
+ import StoryCode from "../../chassis/code/StoryCode.vue";
+ import ChipStage from "./chip.stage.vue";
+ 
+-// A removed chip fades out in place, then fades back after a pause; its seat is kept so
+-// nothing beside it moves.
+-const removed = ref(false);
++// A removed chip has faded when it says so. Its seat stays empty for a pause, so nothing
++// beside it moves, then the chip fades back.
++const removed = ref<"draft" | "year" | null>(null);
+ let timer = 0;
+-function remove(): void {
+-    removed.value = true;
++function remove(which: "draft" | "year"): void {
++    removed.value = which;
+     window.clearTimeout(timer);
+-    timer = window.setTimeout(() => (removed.value = false), 1600);
++    timer = window.setTimeout(() => (removed.value = null), 1600);
+ }
+ 
+-const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fourier)">
++const snippet = `<Chip v-model="fourier" selectable tone="var(--viz-fourier)">
+     Fourier
+ </Chip>
+-<Chip mode="removable" remove-label="Remove filter" @remove="remove">
++<Chip removable remove-label="Remove filter" @remove="remove">
+     Draft
+ </Chip>`;
+ </script>
+@@ -39,13 +39,35 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
+             <StoryVariants>
+                 <StoryVariantRow label="Kinds">
+                     <Chip>Static</Chip>
+-                    <Chip mode="action">Run</Chip>
+-                    <Chip mode="selectable" disabled>Disabled</Chip>
+-                    <span class="chip-seat" :data-removed="removed || undefined" :inert="removed">
+-                        <Chip mode="removable" remove-label="Remove the draft filter" @remove="remove">
++                    <Chip action>Run</Chip>
++                    <Chip selectable disabled>Disabled</Chip>
++                    <span
++                        class="chip-seat"
++                        :data-removed="removed === 'draft' || undefined"
++                        :inert="removed === 'draft'"
++                    >
++                        <Chip
++                            removable
++                            remove-label="Remove the draft filter"
++                            @remove="remove('draft')"
++                        >
+                             Draft
+                         </Chip>
+                     </span>
++                    <span
++                        class="chip-seat"
++                        :data-removed="removed === 'year' || undefined"
++                        :inert="removed === 'year'"
++                    >
++                        <Chip
++                            selectable
++                            removable
++                            remove-label="Remove 2024"
++                            @remove="remove('year')"
++                        >
++                            2024
++                        </Chip>
++                    </span>
+                 </StoryVariantRow>
+                 <StoryVariantRow label="Shapes">
+                     <Chip shape="cell">
+@@ -68,12 +90,10 @@ const snippet = `<Chip v-model="fourier" mode="selectable" tone="var(--viz-fouri
+ <style scoped>
+ .chip-seat {
+     display: inline-flex;
+-    transition:
+-        opacity var(--duration-fast, 160ms) var(--ease-out),
+-        scale var(--duration-fast, 160ms) var(--ease-out);
++    transition: opacity var(--duration-fast) var(--ease-out);
+ }
+ .chip-seat[data-removed] {
+     opacity: 0;
+-    scale: 0.92;
++    transition: none;
+ }
+ </style>
+diff --git a/scripts/lib/subpath-policy.mjs b/scripts/lib/subpath-policy.mjs
+index fa98973..ca2f5eb 100644
+--- a/scripts/lib/subpath-policy.mjs
++++ b/scripts/lib/subpath-policy.mjs
+@@ -97,7 +97,7 @@ export const COMPONENT_CLASS = {
+     "infinite-scroll": "INTERNAL",
+     // PUBLISH (25) — the custom/glass-native set.
+     aurora: "PUBLISH",
+-    // BI.W-CHIP-FOLD: the one explicit-mode <Chip> family.
++    // BI.W-CHIP-FOLD: the one <Chip> family.
+     chip: "PUBLISH",
+     // BI.W-DIALOG-PLACEMENT demoted confirm-dialog to a consumer Dialog preset.
+     configurator: "PUBLISH", constellation: "PUBLISH",
+diff --git a/src/components/chip/Chip.vue b/src/components/chip/Chip.vue
+index 7673229..8aec698 100644
+--- a/src/components/chip/Chip.vue
++++ b/src/components/chip/Chip.vue
+@@ -2,6 +2,8 @@
+ import {
+     computed,
+     type CSSProperties,
++    nextTick,
++    ref,
+     type StyleValue,
+     useAttrs,
+     watchEffect,
+@@ -10,7 +12,7 @@ import { Toggle } from "reka-ui";
+ import { cn } from "../_shared/class-names";
+ import { useAccentTone } from "../../composables/color/useAccentTone";
+ import { chipVariants } from "./chipVariants";
+-import type { ChipMode, ChipProps } from "./types";
++import type { ChipProps } from "./types";
+ 
+ defineOptions({ name: "Chip", inheritAttrs: false });
+ 
+@@ -20,7 +22,7 @@ defineOptions({ name: "Chip", inheritAttrs: false });
+  * `:default-value` never seeded. Giving `defaultValue` the same treatment is a
+  * REGRESSION, not a symmetry: with both undefined, `Toggle` resolves no pressed state
+  * at all and Vue omits the attribute, stripping `aria-pressed` from a plain
+- * `<Chip mode="selectable">`. One key, measured. */
++ * `<Chip selectable>`. One key, measured. */
+ const props: Readonly<ChipProps> = withDefaults(defineProps<ChipProps>(), {
+     modelValue: undefined,
+ });
+@@ -31,7 +33,6 @@ const emit = defineEmits<{
+ }>();
+ 
+ const attrs = useAttrs();
+-const mode = computed<ChipMode>(() => props.mode ?? "static");
+ const shape = computed(() => props.shape ?? "rounded");
+ const size = computed(() => props.size ?? "md");
+ const controlAttrs = computed(() =>
+@@ -61,7 +62,7 @@ const { toneStyle } = useAccentTone(() => props.tone ?? "var(--primary)");
+ const chipClass = computed(() =>
+     cn(
+         chipVariants({
+-            interactive: mode.value === "selectable" || mode.value === "action",
++            interactive: props.selectable || props.action,
+             shape: shape.value,
+             size: size.value,
+         }),
+@@ -82,25 +83,91 @@ const mergedStyle = computed<StyleValue>(() => [
+     attrs.style as StyleValue,
+ ]);
+ 
++/* A chip that is both selected and removed is two controls side by side, so its root is
++ * no button: the root carries the state its toggle holds, for the paint. */
++const pressed = ref(props.defaultValue ?? false);
++const on = computed(() =>
++    props.modelValue === undefined ? pressed.value : props.modelValue === true,
++);
++function select(value: boolean): void {
++    pressed.value = value;
++    emit("update:modelValue", value);
++}
++
++/* The chip owns its leave: it fades and shrinks, then says `remove`, so the list that
++ * drops it on that event drops a chip already gone. A list that waits on a route or a
++ * store has a moment to answer; a chip it still keeps then comes back. */
++const RETURN_MS = 250;
++const root = ref<HTMLElement | null>(null);
++const leaving = ref(false);
++async function remove(event: MouseEvent): Promise<void> {
++    const el = root.value;
++    if (leaving.value || !el) return;
++    leaving.value = true;
++    await nextTick();
++    const fade = el
++        .getAnimations?.()
++        .filter((a) => (a as CSSTransition).transitionProperty === "opacity");
++    // With no fade to wait for, it says so in this same tick.
++    if (fade?.length) await Promise.allSettled(fade.map((a) => a.finished));
++    if (!root.value) return;
++    emit("remove", event);
++    await new Promise((resolve) => setTimeout(resolve, RETURN_MS));
++    leaving.value = false;
++}
++
+ watchEffect(() => {
+-    if (props.mode === "removable" && !props.removeLabel?.trim()) {
+-        throw new TypeError(
+-            '[Chip] mode="removable" requires a non-empty removeLabel.',
+-        );
++    if (props.removable && !props.removeLabel?.trim()) {
++        throw new TypeError("[Chip] removable requires a non-empty removeLabel.");
+     }
+ });
+ </script>
+ 
+ <template>
++    <span
++        v-if="removable"
++        ref="root"
++        v-bind="selectable ? undefined : staticAttrs"
++        :class="chipClass"
++        :style="mergedStyle"
++        data-removable=""
++        :data-selectable="selectable ? '' : undefined"
++        :data-state="selectable ? (on ? 'on' : 'off') : undefined"
++        :data-shape="shape"
++        :data-surface="surface"
++        :data-disabled="disabled || undefined"
++        :data-leaving="leaving ? '' : undefined"
++    >
++        <Toggle
++            v-if="selectable"
++            v-bind="controlAttrs"
++            class="glass-chip__content glass-chip__toggle"
++            :model-value="on"
++            :disabled="disabled"
++            @update:model-value="select"
++        >
++            <slot />
++        </Toggle>
++        <span v-else class="glass-chip__content"><slot /></span>
++        <button
++            type="button"
++            class="glass-chip__remove focus-ring"
++            :aria-label="removeLabel"
++            :disabled="disabled"
++            @click="remove"
++        >
++            <span aria-hidden="true">×</span>
++        </button>
++    </span>
+     <Toggle
+-        v-if="mode === 'selectable'"
++        v-else-if="selectable"
+         v-bind="controlAttrs"
+         :model-value="modelValue"
+         :default-value="defaultValue"
+         :disabled="disabled"
+         :class="chipClass"
+         :style="mergedStyle"
+-        :data-mode="mode"
++        data-selectable=""
+         :data-shape="shape"
+         :data-surface="surface"
+         @update:model-value="emit('update:modelValue', $event)"
+@@ -108,45 +175,23 @@ watchEffect(() => {
+         <slot />
+     </Toggle>
+     <button
+-        v-else-if="mode === 'action'"
++        v-else-if="action"
+         v-bind="controlAttrs"
+         type="button"
+         :disabled="disabled"
+         :class="chipClass"
+         :style="mergedStyle"
+-        :data-mode="mode"
++        data-action=""
+         :data-shape="shape"
+         :data-surface="surface"
+     >
+         <slot />
+     </button>
+-    <span
+-        v-else-if="mode === 'removable'"
+-        v-bind="staticAttrs"
+-        :class="chipClass"
+-        :style="mergedStyle"
+-        :data-mode="mode"
+-        :data-shape="shape"
+-        :data-surface="surface"
+-        :data-disabled="disabled || undefined"
+-    >
+-        <span class="glass-chip__content"><slot /></span>
+-        <button
+-            type="button"
+-            class="glass-chip__remove focus-ring"
+-            :aria-label="removeLabel"
+-            :disabled="disabled"
+-            @click="emit('remove', $event)"
+-        >
+-            <span aria-hidden="true">×</span>
+-        </button>
+-    </span>
+     <span
+         v-else
+         v-bind="staticAttrs"
+         :class="chipClass"
+         :style="mergedStyle"
+-        :data-mode="mode"
+         :data-shape="shape"
+         :data-surface="surface"
+     >
+diff --git a/src/components/chip/README.md b/src/components/chip/README.md
+index 4d904ad..83d1b97 100644
+--- a/src/components/chip/README.md
++++ b/src/components/chip/README.md
+@@ -5,20 +5,29 @@ independent from geometry:
+ 
+ ```vue
+ <Chip>Static label</Chip>
+-<Chip v-model="selected" mode="selectable">Filter</Chip>
+-<Chip mode="action" @click="run">Run</Chip>
+-<Chip mode="removable" remove-label="Remove Fourier" @remove="remove">Fourier</Chip>
++<Chip v-model="selected" selectable>Filter</Chip>
++<Chip action @click="run">Run</Chip>
++<Chip removable remove-label="Remove Fourier" @remove="remove">Fourier</Chip>
++<Chip v-model="on" selectable removable remove-label="Remove 2024" @remove="remove">2024</Chip>
+ <Chip shape="icon"><Sparkles aria-hidden="true" /></Chip>
+ ```
+ 
+ ## Axes
+ 
+-- `mode: static | selectable | action | removable` — `static` is the noninteractive
+-  default; selectable uses Toggle and `aria-pressed`; action is a native button;
+-  removable is static content with one separately named remove button.
++- What it does is three booleans. A Chip with none is static content. `selectable` is a
++  Toggle with `aria-pressed`; `action` is a native button; `removable` adds one separately
++  named remove button. `selectable` and `removable` go together: the label is the toggle,
++  the remove button stands beside it, and attributes such as `aria-label` go to the toggle.
++  `action` stands alone. The root carries `data-selectable`, `data-action` or
++  `data-removable`.
++- `@remove` comes once the Chip has faded, about 0.12 s after the click, with the click's
++  event. Take the item out of the list then. A Chip still in the list a quarter of a
++  second later comes back. Key the list by its items: under an index key Vue gives the
++  leaving Chip to the next item, which then stands unseen until it comes back.
+ - `shape: rounded | cell | icon` — geometry only. It never changes role, focus,
+   state, or events. `rounded`, the default, takes the control corner
+-  (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner;
++  (`--radius-control`); `icon` is a square box sized to its glyph, on the control corner,
++  and widens for its remove button where it has one;
+   `cell` is a column chip on the card corner (`--radius-card`). For round ends, set
+   `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
+ - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
+diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
+index 936adc2..a68d83d 100644
+--- a/src/components/chip/chipVariants.ts
++++ b/src/components/chip/chipVariants.ts
+@@ -13,15 +13,16 @@ const SIZE = {
+ const SHAPE = {
+     rounded: "",
+     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
+-    icon: "glass-chip--icon aspect-square p-0",
++    icon: "glass-chip--icon not-data-removable:aspect-square not-data-removable:p-0 data-removable:px-1.5",
+ } as const;
+ /* An icon Chip takes its box and type from here, never SIZE's padding: joined, SIZE's
+- * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. */
++ * inline padding outlasted the icon shape's `p-0` and squeezed the glyph. The box is
++ * square, and widens for a remove button. */
+ const ICON_SIZE = {
+-    xs: "size-6 text-micro",
+-    sm: "size-8 text-caption",
+-    md: "size-10 text-small",
+-    lg: "size-12 text-base",
++    xs: "h-6 not-data-removable:w-6 text-micro",
++    sm: "h-8 not-data-removable:w-8 text-caption",
++    md: "h-10 not-data-removable:w-10 text-small",
++    lg: "h-12 not-data-removable:w-12 text-base",
+ } as const;
+ 
+ export interface ChipVariants {
+diff --git a/src/components/chip/index.ts b/src/components/chip/index.ts
+index 4cb4461..48758b0 100644
+--- a/src/components/chip/index.ts
++++ b/src/components/chip/index.ts
+@@ -1,3 +1,3 @@
+ export { default as Chip } from "./Chip.vue";
+ export { chipVariants, type ChipVariants } from "./chipVariants";
+-export type { ChipMode, ChipProps } from "./types";
++export type { ChipProps } from "./types";
+diff --git a/src/components/chip/types.ts b/src/components/chip/types.ts
+index e8f6bf6..d652801 100644
+--- a/src/components/chip/types.ts
++++ b/src/components/chip/types.ts
+@@ -2,8 +2,6 @@ import type { HTMLAttributes } from "vue";
+ import type { Surface } from "../_shared/axes";
+ import type { ChipVariants } from "./chipVariants";
+ 
+-export type ChipMode = "static" | "selectable" | "action" | "removable";
+-
+ interface ChipVisualProps {
+     /** Geometry only; never changes semantics. */
+     shape?: ChipVariants["shape"];
+@@ -11,53 +9,71 @@ interface ChipVisualProps {
+     tone?: string;
+     surface?: Surface;
+     class?: HTMLAttributes["class"];
++    name?: never;
++    required?: never;
+ }
+ 
++/** Noninteractive content, the default. */
+ export interface StaticChipProps extends ChipVisualProps {
+-    /** Noninteractive content is the default. */
+-    mode?: "static";
++    selectable?: false;
++    removable?: false;
++    action?: false;
+     modelValue?: never;
+     defaultValue?: never;
+     disabled?: never;
+-    name?: never;
+-    required?: never;
+     removeLabel?: never;
+ }
+ 
++/** A chip that is pressed on and off. */
+ export interface SelectableChipProps extends ChipVisualProps {
+-    mode: "selectable";
++    selectable: true;
++    removable?: false;
++    action?: false;
+     modelValue?: boolean | null;
+     defaultValue?: boolean;
+     disabled?: boolean;
+-    name?: never;
+-    required?: never;
+     removeLabel?: never;
+ }
+ 
++/** A chip that is pressed on and off, with a remove button beside its label. */
++export interface SelectableRemovableChipProps extends ChipVisualProps {
++    selectable: true;
++    removable: true;
++    action?: false;
++    modelValue?: boolean | null;
++    defaultValue?: boolean;
++    disabled?: boolean;
++    /** Accessible name for the remove button. */
++    removeLabel: string;
++}
++
++/** A chip that runs something: a button. */
+ export interface ActionChipProps extends ChipVisualProps {
+-    mode: "action";
++    action: true;
++    selectable?: false;
++    removable?: false;
+     disabled?: boolean;
+     modelValue?: never;
+     defaultValue?: never;
+-    name?: never;
+-    required?: never;
+     removeLabel?: never;
+ }
+ 
++/** Static content with a remove button. */
+ export interface RemovableChipProps extends ChipVisualProps {
+-    mode: "removable";
++    removable: true;
++    selectable?: false;
++    action?: false;
+     disabled?: boolean;
+-    /** Accessible name for the sole remove button in removable mode. */
++    /** Accessible name for the remove button. */
+     removeLabel: string;
+     modelValue?: never;
+     defaultValue?: never;
+-    name?: never;
+-    required?: never;
+ }
+ 
+-/** Mode-discriminated semantics; visual axes are shared, behavior is not. */
++/** What a chip does, as booleans. `selectable` and `removable` go together; `action` stands alone. */
+ export type ChipProps =
+     | StaticChipProps
+     | SelectableChipProps
++    | SelectableRemovableChipProps
+     | ActionChipProps
+     | RemovableChipProps;
+diff --git a/src/styles/accessibility.css b/src/styles/accessibility.css
+index 30e0249..191d2a2 100644
+--- a/src/styles/accessibility.css
++++ b/src/styles/accessibility.css
+@@ -5,7 +5,8 @@
+ @import "./utilities/a11y-overrides.css";
+ 
+ /* Selection and validation keep a non-hue boundary when contrast is requested.
+-   The system-color arm yields fully to the user's forced palette. */
++   The system-color arm yields fully to the user's forced palette. A Chip that is selected
++   and removed is marked once, on its root, and its toggle inside takes no mark. */
+ @layer components {
+     @media (prefers-contrast: more) {
+         :is(
+@@ -15,7 +16,7 @@
+             [aria-checked="true"],
+             [data-state="checked"],
+             [data-state="on"]
+-        ) {
++        ):where(:not(.glass-chip__toggle)) {
+             border-color: currentColor !important;
+             border-style: solid !important;
+             border-width: 2px !important;
+@@ -45,11 +46,12 @@
+             :is([data-state="checked"], [data-state="on"]):not(
+                 :is([aria-selected="true"], [aria-pressed="true"], [aria-checked="true"]) *
+             )
+-        ):not(.control-bit) {
++        ):not(.control-bit, .glass-chip__toggle) {
+             outline: 2px solid Highlight !important;
+             outline-offset: -2px !important;
+ 
+-            &:is(:focus-visible, [data-highlighted]) {
++            &:is(:focus-visible, [data-highlighted]),
++            &:has(> .glass-chip__toggle:focus-visible) {
+                 outline: 6px double Highlight !important;
+             }
+ 
+diff --git a/src/styles/glass.css b/src/styles/glass.css
+index e8c5a3e..905cf1b 100644
+--- a/src/styles/glass.css
++++ b/src/styles/glass.css
+@@ -113,8 +113,8 @@
+    up believing a re-order is safe because "the tokens are all declared anyway". */
+ @import "./glass/glass-capsule.css";
+ /* The chip + atom capsule-composers (`.glass-chip`, `.glass-atom`/`.badge-atom`/
+-   `.cartoon-cast`). Both compose `.glass-capsule` and read the `--glass-fill-tinted`
+-   plate axis + `--glass-material-rim`, so @import-ed IMMEDIATELY AFTER glass-capsule.css
++   `.cartoon-cast`). Both compose `.glass-capsule` and declare the `--glass-fill-tinted`
++   plate tint where they read it, over `--glass-material-rim`, so @import-ed IMMEDIATELY AFTER glass-capsule.css
+    (same `@layer components`, source-order-after so their tinted-fill layers win at equal
+    specificity) and BEFORE the consuming Chip/Badge/Combobox recipes. glass-chip.css
+    also reads the accent axis (`--accent-band`/`-edge`/`-ink`) from accent-tone.css above.
+diff --git a/src/styles/glass/glass-atom.css b/src/styles/glass/glass-atom.css
+index 7e2e90b..b3fc45a 100644
+--- a/src/styles/glass/glass-atom.css
++++ b/src/styles/glass/glass-atom.css
+@@ -56,7 +56,7 @@
+     /* Material changes cross-fade without creating a hover or press affordance. */
+     .glass-atom {
+         /* The quiet register's tint application reads the SHARED per-instance PLATE
+-           recipe `--glass-fill-tinted` (tokens/glass.css) —
++           recipe `--glass-fill-tinted`, declared where it is read (below) —
+            NOT a forked `color-mix` re-spell. The plate tints toward the per-instance
+            DATA hue (`--glass-fill-tint` at `--glass-fill-strength`), so a semantic
+            badge (`destructive`/`success`/`info`) reaches its hue — NOT a
+@@ -80,6 +80,11 @@
+        fill, UNDER content). The 0-alpha stop is warm `oklch(… / 0)`, never bare
+        `transparent` (challenge #1 R4 / #2 R4 — the WebKit desaturation fix). */
+     .glass-atom[data-surface="glass"] {
++        --glass-fill-tinted: color-mix(
++            in oklab,
++            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
++            oklch(0.9 0.05 75 / 0)
++        );
+         background-image: linear-gradient(
+             var(--glass-fill-tinted),
+             var(--glass-fill-tinted)
+diff --git a/src/styles/glass/glass-chip.css b/src/styles/glass/glass-chip.css
+index cbf872f..1b79749 100644
+--- a/src/styles/glass/glass-chip.css
++++ b/src/styles/glass/glass-chip.css
+@@ -13,14 +13,12 @@
+         /* The resting ink lives here rather than in a utility class: a utility outranks
+            this layer, and it kept a selected Chip's label in the muted ink on its band. */
+         color: var(--muted-foreground);
+-        background-image: linear-gradient(
+-            var(--glass-fill-tinted),
+-            var(--glass-fill-tinted)
+-        );
+         transition:
+             background-color var(--duration-fast) var(--ease-standard),
+             border-color var(--duration-fast) var(--ease-standard),
+             color var(--duration-fast) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
++            scale var(--duration-control) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+         /* Under reduced motion the fill, rim and ink fade on the control clock and the
+            ring on its own (utilities/a11y-overrides.css). */
+@@ -28,9 +26,40 @@
+             background-color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
++            opacity var(--duration-control) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+     }
+ 
++    /* A Chip nobody presses wears its tone as a tint over the plate. The mix is declared
++       here, on the Chip that reads it, so it takes this Chip's own tint and strength. A
++       Chip that is pressed shows its tone as the selected band instead (accent-tone.css),
++       and a tint over the band would lighten the ground under its words. */
++    .glass-chip:not([data-selectable], [data-action]) {
++        --glass-fill-tinted: color-mix(
++            in oklab,
++            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
++            oklch(0.9 0.05 75 / 0)
++        );
++        background-image: linear-gradient(
++            var(--glass-fill-tinted),
++            var(--glass-fill-tinted)
++        );
++    }
++
++    /* The leave a removable Chip plays before it says `remove`: a fade and a small shrink,
++       or the fade alone under reduced motion. */
++    .glass-chip[data-leaving] {
++        opacity: 0;
++        scale: 0.94;
++        pointer-events: none;
++    }
++
++    @media (prefers-reduced-motion: reduce) {
++        .glass-chip[data-leaving] {
++            scale: none;
++        }
++    }
++
+     .dark .glass-chip {
+         --chip-tint-floor: 15%;
+     }
+@@ -47,7 +76,7 @@
+     /* A selected Chip keeps its size: the fill, the ink and the flood below carry the
+        selection, so a full-width Chip never runs wider than its box. The capsule draws
+        no border, so the border colour here and in the contrast arm paints nothing. */
+-    .glass-chip[data-mode="selectable"][data-state="on"] {
++    .glass-chip[data-selectable][data-state="on"] {
+         --chip-flood-t: 1;
+         background-color: var(--accent-band);
+         border-color: var(--accent-edge);
+@@ -59,7 +88,7 @@
+        over the dark band it all but vanished. Solved against the dark card it still
+        reads under the page's ink, since the flood lifts the band past the band the
+        solve works from. */
+-    .dark .glass-chip[data-mode="selectable"][data-state="on"] {
++    .dark .glass-chip[data-selectable][data-state="on"] {
+         color: var(--foreground);
+     }
+ 
+@@ -73,7 +102,7 @@
+        light. In light the wash is the band at 60 %. In dark it is a quarter of the
+        band, so the page's ink reads 4.5:1 over the band of a light tone: at 60 % an
+        untoned Chip's words read 3.8:1 and a pale green one's 3.1:1. */
+-    .glass-chip[data-mode="selectable"]::after {
++    .glass-chip[data-selectable]::after {
+         --_chip-flood: 60%;
+         content: "";
+         position: absolute;
+@@ -95,7 +124,7 @@
+         --_transition-reduced: opacity var(--duration-control) var(--ease-standard);
+     }
+ 
+-    .dark .glass-chip[data-mode="selectable"]::after {
++    .dark .glass-chip[data-selectable]::after {
+         --_chip-flood: 25%;
+         inset: 0;
+     }
+@@ -112,8 +141,10 @@
+         border-radius: var(--radius-control);
+     }
+ 
+-    /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
+-    .glass-chip--icon > svg:not([class*="size-"]) {
++    /* An icon Chip's glyph takes the glyph rung, as a Button's does. A Chip with a remove
++       button holds its glyph one box further in. */
++    .glass-chip--icon > svg:not([class*="size-"]),
++    .glass-chip--icon > .glass-chip__content > svg:not([class*="size-"]) {
+         flex: none;
+         inline-size: var(--ui-glyph);
+         block-size: var(--ui-glyph);
+@@ -123,7 +154,50 @@
+         min-inline-size: 0;
+     }
+ 
++    .glass-chip--icon > .glass-chip__content {
++        display: inline-flex;
++        align-items: center;
++    }
++
++    /* A Chip that is selected and removed holds two buttons. Its toggle is the label, and
++       takes the press anywhere on the Chip but the remove button. */
++    .glass-chip__toggle {
++        display: inline-flex;
++        flex-direction: inherit;
++        align-items: center;
++        justify-content: center;
++        gap: inherit;
++        margin: 0;
++        padding: 0;
++        border: 0;
++        background: none;
++        color: inherit;
++        font: inherit;
++        cursor: inherit;
++        outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
++    }
++
++    .glass-chip__toggle::before {
++        content: "";
++        position: absolute;
++        inset: 0;
++        border-radius: inherit;
++    }
++
++    /* Its ring goes round the whole Chip. */
++    .glass-chip:has(> .glass-chip__toggle:focus-visible) {
++        outline: var(--focus-ring-width) solid var(--focus-ring-color);
++        outline-offset: var(--focus-ring-offset);
++    }
++
++    @media (forced-colors: active) {
++        .glass-chip:has(> .glass-chip__toggle:focus-visible) {
++            outline-color: Highlight;
++        }
++    }
++
+     .glass-chip__remove {
++        position: relative;
+         display: inline-grid;
+         flex: none;
+         place-items: center;
+@@ -141,6 +215,7 @@
+ 
+     .glass-chip[data-disabled] {
+         opacity: var(--opacity-disabled);
++        pointer-events: none;
+     }
+ 
+     @media (pointer: coarse) {
+@@ -149,13 +224,15 @@
+             min-block-size: var(--touch-target, 2.75rem);
+         }
+ 
+-        .glass-chip[data-mode="removable"] {
++        .glass-chip[data-removable] {
+             min-block-size: var(--touch-target, 2.75rem);
+         }
+ 
+-        .glass-chip[data-mode="removable"]::after {
++        /* The room the remove button stands in, after the label. */
++        .glass-chip[data-removable]::before {
+             content: "";
+             flex: none;
++            order: 1;
+             inline-size: var(--touch-target, 2.75rem);
+         }
+ 
+@@ -169,6 +246,17 @@
+             background: transparent;
+         }
+ 
++        /* A cell Chip is a column, so its remove button stands under the label. */
++        .glass-chip--cell[data-removable]::before {
++            content: none;
++        }
++
++        .glass-chip--cell > .glass-chip__remove {
++            position: relative;
++            inset: auto;
++            translate: none;
++        }
++
+         .glass-chip__remove > span {
+             display: inline-grid;
+             inline-size: 1.25rem;
+@@ -180,7 +268,7 @@
+     }
+ 
+     @media (prefers-contrast: more) {
+-        .glass-chip[data-mode="selectable"][data-state="on"] {
++        .glass-chip[data-selectable][data-state="on"] {
+             border-color: color-mix(
+                 in srgb,
+                 var(--foreground) 28%,
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 1d225cf..c0546bb 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -250,33 +250,6 @@
+     --control-surface-bg-hover:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / calc(0.65 * var(--glass-veil-quiet) + 0.35 * var(--glass-veil-resting))) calc(var(--glass-level) * 100%), var(--card));
+ }
+ 
+-/* `--glass-fill-tinted` is the ONE per-instance data-hue plate the fill-tint
+-   consumers (Badge-glass · Chip via `.glass-atom`/`.glass-chip`) READ instead of
+-   each re-spelling the mix. It reads the tint/strength axis DIRECTLY, so a
+-   consumer's `:tone`/`:section` hue reaches the plate. It is the LATER
+-   `background-image` layer over the `.glass-capsule` warm-transmissive body —
+-   painting OVER the translucent fill and UNDER content — so the capsule's warm floor
+-   carries the idle warmth and this layer is the data-hue event alone.
+-   THE TRAP: the 0-alpha stop is warm `oklch(… / 0)`, NEVER bare `transparent` (the
+-   WebKit black-premultiply hole).
+-   It is declared on each element that reads it as well as on `:root`: declared on
+-   `:root` alone it resolved there, against the root's empty tint, and no static Chip's
+-   own `--glass-fill-tint` reached its plate. A Chip a person can press is left out: its
+-   tone shows as the selected band (chip/accent-tone.css), and a tint over the band
+-   would lighten the ground under its words. In the components layer, as the dark
+-   arm's per-element declaration is (tokens/dark-arm-glass.css). */
+-@layer components {
+-    :root,
+-    .glass-chip:not(.glass-chip--interactive),
+-    .glass-atom {
+-        --glass-fill-tinted: color-mix(
+-            in oklab,
+-            var(--glass-fill-tint, oklch(0.9 0.05 75 / 0)) var(--glass-fill-strength, 0%),
+-            oklch(0.9 0.05 75 / 0)
+-        );
+-    }
+-}
+-
+ /* The typed per-instance axes — @property no-op floors. Registered here beside the §8
+    ladder they compose (the canonical @property home is tokens/property-regs.css) so the
+    foundation is one self-contained partial. Each is a `<color>` HUE + a `<percentage>`
+diff --git a/src/styles/utilities/a11y-overrides.css b/src/styles/utilities/a11y-overrides.css
+index 2f28665..0cfca88 100644
+--- a/src/styles/utilities/a11y-overrides.css
++++ b/src/styles/utilities/a11y-overrides.css
+@@ -126,7 +126,7 @@
+                 .glass-chip
+             ),
+         :where(:root:not([data-glass-scheme-flip]))
+-            :where(.glass-chip[data-mode="selectable"])::after {
++            :where(.glass-chip[data-selectable])::after {
+             transition: var(--_transition-reduced);
+         }
+     }
+diff --git a/tests-visual/b7-shape/harness.ts b/tests-visual/b7-shape/harness.ts
+index dbb3c1d..df83061 100644
+--- a/tests-visual/b7-shape/harness.ts
++++ b/tests-visual/b7-shape/harness.ts
+@@ -152,7 +152,7 @@ const scenes: Record<string, () => Promise<Component>> = {
+                             h(ToggleGroupItem, { value: "b", "data-witness": "toggle-b" }, () => "ECF"),
+                         ],
+                     ),
+-                    h(Chip, { mode: "action", "data-witness": "chip" }, () => "Download"),
++                    h(Chip, { action: true, "data-witness": "chip" }, () => "Download"),
+                 ]);
+         });
+     },
+diff --git a/tests-visual/demo-design.spec.ts b/tests-visual/demo-design.spec.ts
+index 6e1808a..b0f0432 100644
+--- a/tests-visual/demo-design.spec.ts
++++ b/tests-visual/demo-design.spec.ts
+@@ -150,7 +150,7 @@ test.describe("BB.W-DEMO-DESIGN — the demo presentation designed to SOTA (π)"
+ 
+             const pops = await page.evaluate(() => {
+                 const chip = document.querySelector<HTMLElement>(
+-                    'article .glass-chip[data-mode="static"][data-shape="icon"]',
++                    'article .glass-chip[data-shape="icon"]',
+                 );
+                 const refHead = Array.from(
+                     document.querySelectorAll<HTMLElement>("article h2"),
+diff --git a/tests-visual/glass-cal.spec.ts b/tests-visual/glass-cal.spec.ts
+index c25752a..ac687cf 100644
+--- a/tests-visual/glass-cal.spec.ts
++++ b/tests-visual/glass-cal.spec.ts
+@@ -164,7 +164,7 @@ test.describe("BA.W-GLASS-CAL — the blur dial-back + the disco retirement (π)
+         // Find a selectable Chip in the studio configurator; if present, hover it and
+         // read the transition + the on-hover scale (the §6 lift). The chip base now
+         // composes a `scale`/`--spring-smooth` transition leg + a hover scale.
+-        const chip = page.locator('.glass-chip[data-mode="selectable"]').filter({ hasText: /.+/ }).first();
++        const chip = page.locator('.glass-chip[data-selectable]').filter({ hasText: /.+/ }).first();
+         const present = await chip.count();
+         if (present > 0) {
+             const transition = await chip.first().evaluate((el) => getComputedStyle(el).transition);
+diff --git a/tests-visual/page-chassis.spec.ts b/tests-visual/page-chassis.spec.ts
+index c55af9a..6333f63 100644
+--- a/tests-visual/page-chassis.spec.ts
++++ b/tests-visual/page-chassis.spec.ts
+@@ -270,7 +270,7 @@ test.describe("BC.W-PAGE-CHASSIS — the ONE standardized page idiom (π)", () =
+             const readback = await page.evaluate(() => {
+                 const cards = [...document.querySelectorAll(".section-preview-card")];
+                 const withIcon = cards.filter((c) =>
+-                    c.querySelector('.glass-chip[data-mode="static"][data-shape="icon"] svg'),
++                    c.querySelector('.glass-chip[data-shape="icon"] svg'),
+                 ).length;
+                 const withChip = cards.filter((c) =>
+                     c.querySelector(".fira-code, .section-preview-card-subpath"),
+diff --git a/tests/components/chip.contract.test.ts b/tests/components/chip.contract.test.ts
+index 0d8bdaf..0481719 100644
+--- a/tests/components/chip.contract.test.ts
++++ b/tests/components/chip.contract.test.ts
+@@ -1,8 +1,14 @@
+-import { mount } from "@vue/test-utils";
++import { readFileSync } from "node:fs";
++import { join } from "node:path";
++import { flushPromises, mount } from "@vue/test-utils";
+ import { describe, expect, it, vi } from "vitest";
++import { nextTick } from "vue";
+ import { Chip, chipVariants } from "@glass/components/chip";
+ 
+-describe("Chip semantic modes", () => {
++const sheet = readFileSync(join(process.cwd(), "src/styles/glass/glass-chip.css"), "utf8");
++const accessibility = readFileSync(join(process.cwd(), "src/styles/accessibility.css"), "utf8");
++
++describe("Chip semantics", () => {
+     it("defaults to static content with no false control affordance", async () => {
+         const click = vi.fn();
+         const wrapper = mount(Chip, {
+@@ -34,9 +40,9 @@ describe("Chip semantic modes", () => {
+         expect(wrapper.attributes("aria-live")).toBe("polite");
+     });
+ 
+-    it("uses Toggle semantics only for selectable mode", async () => {
++    it("uses Toggle semantics only for a selectable Chip", async () => {
+         const wrapper = mount(Chip, {
+-            props: { mode: "selectable", modelValue: false },
++            props: { selectable: true, modelValue: false },
+             slots: { default: "Selectable" },
+         });
+         const button = wrapper.get("button");
+@@ -56,7 +62,7 @@ describe("Chip semantic modes", () => {
+     // only `modelValue` takes a default.
+     it("honours default-value when the controlled prop is absent", () => {
+         const wrapper = mount(Chip, {
+-            props: { defaultValue: true, mode: "selectable" },
++            props: { defaultValue: true, selectable: true },
+             slots: { default: "Selectable" },
+         });
+         const button = wrapper.get("button");
+@@ -69,7 +75,7 @@ describe("Chip semantic modes", () => {
+ 
+     it("keeps aria-pressed on a bare selectable chip", () => {
+         const wrapper = mount(Chip, {
+-            props: { mode: "selectable" },
++            props: { selectable: true },
+             slots: { default: "Selectable" },
+         });
+         const button = wrapper.get("button");
+@@ -89,7 +95,7 @@ describe("Chip semantic modes", () => {
+                 name: "filter",
+                 required: true,
+             },
+-            props: { mode: "selectable", modelValue: false },
++            props: { selectable: true, modelValue: false },
+             slots: { default: "Selectable" },
+         });
+         const button = wrapper.get("button");
+@@ -102,11 +108,11 @@ describe("Chip semantic modes", () => {
+         expect(wrapper.find("input").exists()).toBe(false);
+     });
+ 
+-    it("renders action mode as an ordinary button without pressed state", async () => {
++    it("renders an action Chip as an ordinary button without pressed state", async () => {
+         const click = vi.fn();
+         const wrapper = mount(Chip, {
+             attrs: { "aria-pressed": "true", onClick: click, role: "switch" },
+-            props: { mode: "action" },
++            props: { action: true },
+             slots: { default: "Run" },
+         });
+ 
+@@ -120,7 +126,7 @@ describe("Chip semantic modes", () => {
+ 
+     it("keeps removable content static with one named remove button", async () => {
+         const wrapper = mount(Chip, {
+-            props: { mode: "removable", removeLabel: "Remove Fourier" },
++            props: { removable: true, removeLabel: "Remove Fourier" },
+             slots: { default: "Fourier" },
+         });
+ 
+@@ -129,14 +135,16 @@ describe("Chip semantic modes", () => {
+         expect(buttons).toHaveLength(1);
+         expect(buttons[0]!.attributes("aria-label")).toBe("Remove Fourier");
+         expect(wrapper.attributes("aria-pressed")).toBeUndefined();
++        expect(wrapper.attributes("data-removable")).toBe("");
+         await buttons[0]!.trigger("click");
++        await flushPromises();
+         expect(wrapper.emitted("remove")).toHaveLength(1);
+     });
+ 
+-    it("refuses removable mode without a usable action name", () => {
++    it("refuses a removable Chip without a usable action name", () => {
+         expect(() =>
+             mount(Chip, {
+-                props: { mode: "removable", removeLabel: "  " },
++                props: { removable: true, removeLabel: "  " },
+                 slots: { default: "Fourier" },
+             }),
+         ).toThrow(/removeLabel/);
+@@ -146,7 +154,7 @@ describe("Chip semantic modes", () => {
+         const wrapper = mount(Chip, {
+             props: {
+                 disabled: true,
+-                mode: "removable",
++                removable: true,
+                 removeLabel: "Remove Fourier",
+             },
+             slots: { default: "Fourier" },
+@@ -165,7 +173,27 @@ describe("Chip semantic modes", () => {
+         expect(wrapper.element.tagName).toBe("SPAN");
+         expect(wrapper.attributes("data-shape")).toBe("icon");
+         expect(wrapper.attributes("aria-pressed")).toBeUndefined();
+-        expect(chipVariants({ shape: "icon", size: "sm" })).toContain("size-8");
++        expect(chipVariants({ shape: "icon", size: "sm" })).toContain("h-8 not-data-removable:w-8");
++    });
++
++    // The glyph of a Chip with a remove button sits in the Chip's content box, so a rule
++    // that names only the root's own child leaves it at the size its file has.
++    it.each([
++        ["static", {}],
++        ["selectable", { selectable: true }],
++        ["action", { action: true }],
++        ["removable", { removable: true, removeLabel: "Remove" }],
++        ["selectable and removable", { selectable: true, removable: true, removeLabel: "Remove" }],
++    ] as const)("sizes the glyph of an icon Chip that is %s", (_kind, props) => {
++        const rule = [...sheet.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{}]*)\{([^{}]*)\}/g)].find((m) =>
++            m[2]!.includes("var(--ui-glyph)"),
++        )!;
++        const wrapper = mount(Chip, {
++            props: { shape: "icon", ...props },
++            slots: { default: "<svg />" },
++        });
++        expect(wrapper.get("svg").element.matches(rule[1]!.trim())).toBe(true);
++        wrapper.unmount();
+     });
+ 
+     // The `xs` rung — the static micro-pill. `sm` is 10/4px at 12-16px fluid and
+@@ -181,7 +209,7 @@ describe("Chip semantic modes", () => {
+         expect(pill).toContain("px-1");
+         expect(pill).toContain("py-0.5");
+         expect(pill).not.toContain("text-caption");
+-        expect(chipVariants({ shape: "icon", size: "xs" })).toContain("size-6");
++        expect(chipVariants({ shape: "icon", size: "xs" })).toContain("h-6 not-data-removable:w-6");
+         // The union widened; it did not move. `md` is still the bare default.
+         expect(chipVariants()).toContain("text-small");
+     });
+@@ -199,11 +227,11 @@ describe("Chip semantic modes", () => {
+     });
+ 
+     // Mounted with HOSTILE caller attrs — a caller asserting every semantic the component
+-    // owns — and driven across all three modes. The component's semantics must stay
++    // owns — and driven across all three kinds. The component's semantics must stay
+     // authoritative at each step, and the stale ones must CLEAR rather than survive the
+     // transition. The prior body only checked the post-transition attributes on a bare
+     // mount, so component-owns-semantics-against-consumer went untested through the change.
+-    it("does not retain stale pressed semantics when mode changes", async () => {
++    it("does not retain stale pressed semantics when its booleans change", async () => {
+         const hostile = vi.fn();
+         const wrapper = mount(Chip, {
+             attrs: {
+@@ -213,33 +241,140 @@ describe("Chip semantic modes", () => {
+                 "data-state": "caller-state",
+                 onClick: hostile,
+             },
+-            props: { mode: "selectable", modelValue: true },
++            props: { selectable: true, modelValue: true },
+             slots: { default: "Mutable" },
+         });
+ 
+-        const selectable = wrapper.get("[data-mode]").element;
++        const kinds = (el: Element) =>
++            ["data-selectable", "data-action", "data-removable"].filter((a) => el.hasAttribute(a));
++        const selectable = wrapper.get(".glass-chip").element;
+         expect(selectable.tagName).toBe("BUTTON");
+-        expect(selectable.getAttribute("data-mode")).toBe("selectable");
++        expect(kinds(selectable)).toEqual(["data-selectable"]);
+         expect(selectable.getAttribute("aria-pressed")).toBe("true");
+         expect(selectable.getAttribute("data-state")).toBe("on");
+ 
+-        await wrapper.setProps({ mode: "action", modelValue: undefined });
+-        const action = wrapper.get("[data-mode]").element;
++        await wrapper.setProps({ selectable: false, action: true, modelValue: undefined });
++        const action = wrapper.get(".glass-chip").element;
+         expect(action.tagName).toBe("BUTTON");
+-        expect(action.getAttribute("data-mode")).toBe("action");
++        expect(kinds(action)).toEqual(["data-action"]);
+         expect(action.getAttribute("aria-pressed")).toBeNull();
+         expect(action.getAttribute("data-state")).toBeNull();
+ 
+-        await wrapper.setProps({ mode: "static" });
+-        const staticHost = wrapper.get("[data-mode]").element;
++        await wrapper.setProps({ action: false });
++        const staticHost = wrapper.get(".glass-chip").element;
+         expect(staticHost.tagName).toBe("SPAN");
+-        expect(staticHost.getAttribute("data-mode")).toBe("static");
++        expect(kinds(staticHost)).toEqual([]);
+         expect(staticHost.getAttribute("role")).toBeNull();
+         expect(staticHost.getAttribute("tabindex")).toBeNull();
+         expect(staticHost.getAttribute("aria-pressed")).toBeNull();
+         expect(staticHost.getAttribute("data-state")).toBeNull();
+         expect(staticHost.querySelector("button")).toBeNull();
+-        // the hostile onClick spy must never have been invoked by mode transitions alone
++        // the hostile onClick spy must never have been invoked by the changes alone
+         expect(hostile).not.toHaveBeenCalled();
+     });
++
++    it("composes selectable and removable as two controls in one static root", async () => {
++        const wrapper = mount(Chip, {
++            attrs: { "aria-label": "Year 2024" },
++            props: { selectable: true, removable: true, removeLabel: "Remove 2024" },
++            slots: { default: "2024" },
++        });
++        expect(wrapper.element.tagName).toBe("SPAN");
++        expect(wrapper.attributes("data-selectable")).toBe("");
++        expect(wrapper.attributes("data-removable")).toBe("");
++        expect(wrapper.attributes("aria-pressed")).toBeUndefined();
++        expect(wrapper.attributes("aria-label")).toBeUndefined();
++        const [toggle, remove] = wrapper.findAll("button");
++        expect(toggle!.attributes("aria-label")).toBe("Year 2024");
++        expect(toggle!.attributes("aria-pressed")).toBe("false");
++        expect(toggle!.find("button").exists()).toBe(false);
++        await toggle!.trigger("click");
++        expect(wrapper.emitted("update:modelValue")).toEqual([[true]]);
++        expect(toggle!.attributes("aria-pressed")).toBe("true");
++        expect(wrapper.attributes("data-state")).toBe("on");
++        await remove!.trigger("click");
++        await flushPromises();
++        expect(wrapper.emitted("remove")).toHaveLength(1);
++        expect(wrapper.emitted("update:modelValue")).toHaveLength(1);
++    });
++
++    it("follows a controlled value on the composed root", async () => {
++        const wrapper = mount(Chip, {
++            props: { selectable: true, removable: true, removeLabel: "Remove 2024", modelValue: false },
++        });
++        await wrapper.findAll("button")[0]!.trigger("click");
++        expect(wrapper.attributes("data-state")).toBe("off");
++        await wrapper.setProps({ modelValue: true });
++        expect(wrapper.attributes("data-state")).toBe("on");
++    });
++
++    it("says remove once, after its own fade, and comes back if its list keeps it", async () => {
++        const wrapper = mount(Chip, {
++            props: { removable: true, removeLabel: "Remove Fourier" },
++            slots: { default: "Fourier" },
++        });
++        let done!: () => void;
++        const fade = { transitionProperty: "opacity", finished: new Promise<void>((r) => (done = r)) };
++        // An animation of the site's own never ends, and does not hold the leave.
++        const pulse = { finished: new Promise(() => {}) };
++        (wrapper.element as HTMLElement).getAnimations = () => [fade, pulse] as unknown as Animation[];
++        const button = wrapper.get("button");
++        await button.trigger("click");
++        await button.trigger("click");
++        await flushPromises();
++        expect(wrapper.attributes("data-leaving")).toBe("");
++        expect(wrapper.emitted("remove")).toBeUndefined();
++        done();
++        await flushPromises();
++        expect(wrapper.emitted("remove")).toHaveLength(1);
++        // Its list may answer a moment later, so it does not come back at once.
++        expect(wrapper.attributes("data-leaving")).toBe("");
++        await vi.waitFor(() => expect(wrapper.attributes("data-leaving")).toBeUndefined());
++    });
++
++    // A Chip that draws no fade (a DOM without transitions, or a site that keeps a leave of
++    // its own) holds nobody up: one tick after the click its list has heard.
++    it.each([
++        ["removable", { removable: true }],
++        ["selectable and removable", { selectable: true, removable: true }],
++    ] as const)("says remove within one tick when it has no fade: %s", async (_kind, props) => {
++        const wrapper = mount(Chip, { props: { ...props, removeLabel: "Remove Fourier" } });
++        wrapper.get<HTMLButtonElement>(".glass-chip__remove").element.click();
++        await nextTick();
++        expect(wrapper.emitted("remove")).toHaveLength(1);
++        wrapper.unmount();
++    });
++
++    it("says nothing when its list drops it during the fade", async () => {
++        const removed = vi.fn();
++        const wrapper = mount(Chip, {
++            props: { removable: true, removeLabel: "Remove Fourier", onRemove: removed },
++        });
++        let done!: () => void;
++        const fade = { transitionProperty: "opacity", finished: new Promise<void>((r) => (done = r)) };
++        (wrapper.element as HTMLElement).getAnimations = () => [fade] as unknown as Animation[];
++        await wrapper.get("button").trigger("click");
++        await flushPromises();
++        wrapper.unmount();
++        done();
++        await flushPromises();
++        expect(removed).not.toHaveBeenCalled();
++    });
++
++    // The root carries the state for the paint and the toggle inside it carries it for the
++    // reader, so a rule that marks what is on could mark both.
++    it("is marked once, on its root, under more contrast and forced colours", () => {
++        const wrapper = mount(Chip, {
++            props: { selectable: true, removable: true, removeLabel: "Remove 2024", modelValue: true },
++        });
++        const toggle = wrapper.get(".glass-chip__toggle").element;
++        const marks = [...accessibility.replace(/\/\*[\s\S]*?\*\//g, "").matchAll(/([^{};]*)\{\s*(?:border-color: currentColor|outline: 2px solid Highlight)/g)];
++        expect(marks).toHaveLength(2);
++        for (const [, text] of marks) {
++            const selector = text!.trim().replace(/\s+/g, " ").replace(/\( | (?=\))/g, (m) => m.trim());
++            expect(wrapper.element.matches(selector)).toBe(true);
++            expect(toggle.matches(selector)).toBe(false);
++        }
++        wrapper.unmount();
++    });
+ });
+diff --git a/tests/components/chip.public-contracts.test-d.ts b/tests/components/chip.public-contracts.test-d.ts
+index f76ad97..a5bda26 100644
+--- a/tests/components/chip.public-contracts.test-d.ts
++++ b/tests/components/chip.public-contracts.test-d.ts
+@@ -2,27 +2,39 @@ import type { ChipProps } from "@glass/components/chip";
+ 
+ const staticChip = {} satisfies ChipProps;
+ const selectableChip = {
+-    mode: "selectable",
++    selectable: true,
+     defaultValue: true,
+     disabled: true,
+ } satisfies ChipProps;
+-const actionChip = { mode: "action", disabled: true } satisfies ChipProps;
++const actionChip = { action: true, disabled: true } satisfies ChipProps;
+ const removableChip = {
+-    mode: "removable",
++    removable: true,
+     disabled: true,
+     removeLabel: "Remove filter",
+ } satisfies ChipProps;
+ 
++const composedChip = {
++    selectable: true,
++    removable: true,
++    removeLabel: "Remove filter",
++} satisfies ChipProps;
++
+ // @ts-expect-error static chips do not own selection state
+ const statefulStaticChip = { modelValue: true } satisfies ChipProps;
+ // @ts-expect-error action chips are not form selection controls
+-const namedActionChip = { mode: "action", name: "action" } satisfies ChipProps;
++const namedActionChip = { action: true, name: "action" } satisfies ChipProps;
+ // @ts-expect-error selectable chips own boolean selection, not form submission
+-const namedSelectableChip = { mode: "selectable", name: "filter" } satisfies ChipProps;
++const namedSelectableChip = { selectable: true, name: "filter" } satisfies ChipProps;
+ // @ts-expect-error removable chips require a named remove action
+-const unnamedRemovableChip = { mode: "removable" } satisfies ChipProps;
++const unnamedRemovableChip = { removable: true } satisfies ChipProps;
++// @ts-expect-error an action chip is one button, never a toggle
++const selectableActionChip = { action: true, selectable: true } satisfies ChipProps;
++// @ts-expect-error an action chip is one button, with no remove button beside it
++const removableActionChip = { action: true, removable: true, removeLabel: "x" } satisfies ChipProps;
++// @ts-expect-error the pill shape is gone
++const pillChip = { shape: "pill" } satisfies ChipProps;
+ // @ts-expect-error selection chips do not expose the remove-action contract
+-const removableSelectionChip = { mode: "selectable", removeLabel: "Remove filter" } satisfies ChipProps;
++const removableSelectionChip = { selectable: true, removeLabel: "Remove filter" } satisfies ChipProps;
+ 
+ export type ChipContractFixtures = [
+     typeof staticChip,
+@@ -34,4 +46,8 @@ export type ChipContractFixtures = [
+     typeof namedSelectableChip,
+     typeof unnamedRemovableChip,
+     typeof removableSelectionChip,
++    typeof composedChip,
++    typeof selectableActionChip,
++    typeof removableActionChip,
++    typeof pillChip,
+ ];
+diff --git a/tests/styles/per-instance-composite.test.ts b/tests/styles/per-instance-composite.test.ts
+new file mode 100644
+index 0000000..90cf3ee
+--- /dev/null
++++ b/tests/styles/per-instance-composite.test.ts
+@@ -0,0 +1,29 @@
++// A token whose value reads an input a component sets on itself (a tint, a tone) is declared
++// on the class that reads it. Declared on the root it resolves against the root's input, and
++// every instance paints one colour.
++import { readdirSync, readFileSync } from "node:fs";
++import { join } from "node:path";
++import postcss from "postcss";
++import { describe, expect, it } from "vitest";
++
++const sheets = (dir: string): string[] =>
++    readdirSync(join(process.cwd(), dir), { withFileTypes: true }).flatMap((e) =>
++        e.isDirectory() ? sheets(`${dir}/${e.name}`) : e.name.endsWith(".css") ? [`${dir}/${e.name}`] : [],
++    );
++
++const INPUT = /var\(\s*--(?:glass-fill-tint|glass-fill-strength|tone|accent-(?:band|edge|ink)[\w-]*|chip-[\w-]+)\b/;
++
++describe("per-instance composites", () => {
++    it("declares none of them on the root", () => {
++        const onRoot: string[] = [];
++        for (const file of sheets("src")) {
++            postcss.parse(readFileSync(join(process.cwd(), file), "utf8")).walkDecls(/^--/, (d) => {
++                const rule = d.parent;
++                if (rule?.type !== "rule") return;
++                const root = (rule as postcss.Rule).selectors.some((s) => /^(?::root|:host|html)\b[^\s>]*$/.test(s));
++                if (root && INPUT.test(d.value)) onRoot.push(`${file} ${d.prop}`);
++            });
++        }
++        expect(onRoot).toEqual([]);
++    });
++});

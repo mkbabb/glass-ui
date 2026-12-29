@@ -1,0 +1,158 @@
+diff --git a/src/components/card/Card.vue b/src/components/card/Card.vue
+index 75f09cd..21e5b15 100644
+--- a/src/components/card/Card.vue
++++ b/src/components/card/Card.vue
+@@ -6,8 +6,8 @@ import Surface, { type SurfaceProps } from "../surface/Surface.vue";
+ defineOptions({ inheritAttrs: false });
+ 
+ export type CardSize = "sm" | "md";
+-/** A Card's room: the page card's padding, or the room's wider padding that a Dialog and a Sheet have. Both draw the surface corner. */
+-export type CardCorner = "card" | "room";
++/** A Card's padding: the page card's, or the room's wider one that a Dialog and a Sheet have. */
++export type CardPad = "card" | "room";
+ 
+ /**
+  * A semantic content group. Material concerns are forwarded to Surface; the card
+@@ -40,10 +40,10 @@ export interface CardProps extends SurfaceProps {
+     /**
+      * `"room"` gives a card that floats over the page (a tray, a panel over a canvas) the
+      * room's padding, 20 px (12 px on a narrow screen), as a Dialog and a Sheet have. Default
+-     * `"card"`, 12 px (8 px). Both draw the surface corner, `--radius-surface`. The padding
+-     * only: the material stays `tier`'s.
++     * `"card"`, 12 px (8 px). The padding only: the corner is the surface's for both, and the
++     * material stays `tier`'s.
+      */
+-    corner?: CardCorner;
++    pad?: CardPad;
+ }
+ 
+ const props = withDefaults(defineProps<CardProps>(), {
+@@ -72,7 +72,7 @@ const selectable = computed(() => props.selected !== undefined);
+         :as="as"
+         :data-shadow="shadow || undefined"
+         :data-size="size"
+-        :data-corner="corner === 'room' ? 'room' : undefined"
++        :data-pad="pad === 'room' ? 'room' : undefined"
+         :data-selected="selected ? 'true' : undefined"
+         :role="selectable ? 'option' : undefined"
+         :tabindex="selectable ? 0 : undefined"
+diff --git a/src/components/card/README.md b/src/components/card/README.md
+index f17f032..bdc6086 100644
+--- a/src/components/card/README.md
++++ b/src/components/card/README.md
+@@ -50,13 +50,13 @@ inside a Dialog or a Sheet:
+ ## The room's padding
+ 
+ A Card that floats over the page, such as a tray at the screen's foot or a panel over a
+-canvas, sets `corner="room"`. Its padding is then the room's, 20 px on a wide screen and
++canvas, sets `pad="room"`. Its padding is then the room's, 20 px on a wide screen and
+ 12 px on a narrow one (12 px and 8 px at `size="sm"`), where a Card's is 12 px and 8 px.
+ Every Card, a room Card included, draws the surface corner, `--radius-surface` (10 px), as a
+-Dialog and a Sheet do, and publishes its corner and padding like any Card. `corner` sets the
++Dialog and a Sheet do, and publishes its corner and padding like any Card. `pad` sets the
+ padding only: the plate's material is still `tier`'s, so `tier="floating"` and
+-`corner="room"` are two choices, and a Card may take either or both.
++`pad="room"` are two choices, and a Card may take either or both.
+ 
+ ```vue
+-<Card corner="room" tier="floating" size="sm">…</Card>
++<Card pad="room" tier="floating" size="sm">…</Card>
+ ```
+diff --git a/src/components/card/index.ts b/src/components/card/index.ts
+index 02a3037..5be878a 100644
+--- a/src/components/card/index.ts
++++ b/src/components/card/index.ts
+@@ -1,4 +1,4 @@
+-export { default as Card, type CardCorner, type CardProps, type CardSize } from "./Card.vue";
++export { default as Card, type CardPad, type CardProps, type CardSize } from "./Card.vue";
+ export { default as CardHeader } from "./CardHeader.vue";
+ export { default as CardTitle } from "./CardTitle.vue";
+ export { default as CardDescription } from "./CardDescription.vue";
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index 6cdea36..e1ff36f 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -46,9 +46,8 @@
+         color: var(--card-foreground);
+     }
+ 
+-    /* The room keeps its pad and draws the card's corner, the surface role that
+-       Dialog and Sheet read too. */
+-    .card[data-corner="room"] {
++    /* The room's pad, a Dialog's and a Sheet's. The corner stays the card's. */
++    .card[data-pad="room"] {
+         --card-pad: var(--space-family); /* 20 */
+     }
+ 
+@@ -59,7 +58,7 @@
+     }
+ 
+     /* A small room card is one rung down, as a small card is. */
+-    .card[data-corner="room"][data-size="sm"] {
++    .card[data-pad="room"][data-size="sm"] {
+         --card-pad: var(--space-body); /* 12 */
+     }
+ 
+diff --git a/src/index.ts b/src/index.ts
+index 9ee2b82..3ba2cb7 100644
+--- a/src/index.ts
++++ b/src/index.ts
+@@ -121,7 +121,7 @@ export {
+     CardFooter,
+     CardHeader,
+     CardTitle,
+-    type CardCorner,
++    type CardPad,
+     type CardProps,
+     type CardSize,
+ } from "./components/card";
+diff --git a/tests/components/card/card-corner.test.ts b/tests/components/card/card-pad.test.ts
+similarity index 57%
+rename from tests/components/card/card-corner.test.ts
+rename to tests/components/card/card-pad.test.ts
+index fd82277..5eed64e 100644
+--- a/tests/components/card/card-corner.test.ts
++++ b/tests/components/card/card-pad.test.ts
+@@ -1,4 +1,4 @@
+-// `corner="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
++// `pad="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
+ import { mount } from "@vue/test-utils";
+ import { readFileSync } from "node:fs";
+ import { resolve } from "node:path";
+@@ -16,14 +16,14 @@ const decls = (selector: string): Record<string, string> => {
+     return out;
+ };
+ 
+-describe("Card corner", () => {
+-    it("stamps data-corner only for the room, and keeps its tier", () => {
+-        expect(mount(Card).attributes("data-corner")).toBeUndefined();
+-        expect(mount(Card, { props: { corner: "card" } }).attributes("data-corner")).toBeUndefined();
+-        const room = mount(Card, { props: { corner: "room", tier: "floating" } });
+-        expect(room.attributes("data-corner")).toBe("room");
++describe("Card pad", () => {
++    it("stamps data-pad only for the room, and keeps its tier", () => {
++        expect(mount(Card).attributes("data-pad")).toBeUndefined();
++        expect(mount(Card, { props: { pad: "card" } }).attributes("data-pad")).toBeUndefined();
++        const room = mount(Card, { props: { pad: "room", tier: "floating" } });
++        expect(room.attributes("data-pad")).toBe("room");
+         expect(room.classes()).toEqual(expect.arrayContaining(["card", "glass-floating"]));
+-        expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
++        expect(mount(Card, { props: { pad: "room" } }).classes()).toContain("glass-resting");
+     });
+ 
+     it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
+@@ -32,11 +32,11 @@ describe("Card corner", () => {
+         expect(card["--radius-inset"]).toBe("var(--card-pad)");
+         expect(card["border-radius"]).toBe("var(--radius-ctx)");
+         // The room draws the card's corner and keeps only its pad.
+-        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
++        expect(decls('.card[data-pad="room"]')["--radius-ctx"]).toBeUndefined();
+     });
+ 
+     it("pads the room one rung wider than the card, and a small room one rung down", () => {
+-        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+-        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
++        expect(decls('.card[data-pad="room"]')["--card-pad"]).toBe("var(--space-family)");
++        expect(decls('.card[data-pad="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
+     });
+ });

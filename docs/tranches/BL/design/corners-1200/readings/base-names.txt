@@ -1,0 +1,271 @@
+vite.utility-emit.ts:17: * utility classes (`rounded-panel`, `text-muted-foreground`, `h-full`,
+vite.utility-emit.ts:21: * glass-ui's `node_modules` `.vue`/`dist/*.js`, so `rounded-panel` &c. resolve
+vite.utility-emit.ts:52: * listed utilities against glass-ui's `@theme`, so `rounded-panel` resolves to
+vite.utility-emit.ts:53: * `border-radius: var(--radius-panel)`. Non-utility tokens in the scan
+vite.utility-emit.ts:335:        "/* P9 — component-utility rules (rounded-panel, text-muted-foreground,\n" +
+DESIGN.md:377:element, so it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+DESIGN.md:378:(`--radius-strip`) read `min(var(--radius-control), var(--radius-xl))`, so they keep 11.3's
+DESIGN.md:395:| `--radius-xl`   | 12px     | 12 px             | Ladder rung, no role          |
+DESIGN.md:412:| `--radius-dialog`   | var(--radius-card) | 10 px | Follows the card; no part reads it (the Dialog reads `--radius-surface`) |
+DESIGN.md:413:| `--radius-panel`    | var(--radius-surface) | 10 px | Panel, configurator, Command panel, the hint            |
+DESIGN.md:414:| `--radius-bar`      | min(var(--radius-control), var(--radius-xl)) | 6 px | Button, ToggleGroupItem, SegmentedTabs past their rung (`data-shape="bar"`); never past 12 px |
+DESIGN.md:415:| `--radius-strip`    | min(var(--radius-control), var(--radius-xl)) | 6 px | The vertical segmented track; never past 12 px             |
+DESIGN.md:416:| `--radius-tab`      | var(--radius-control) | 6 px | Segmented control (horizontal)                           |
+DESIGN.md:417:| `--radius-badge`    | var(--radius-mark) | 4 px  | Badge                                                      |
+DESIGN.md:445:| `--radius-button` | var(--radius-control) | 6 px | The explicit utility-button corner override seam. Consumers retune it. **Documented public exception; never silently repointed or retired.** |
+CHANGELOG.md:75:  `--radius-surface`, `var(--radius)`, through `--radius-card`, `--radius-panel` and
+CHANGELOG.md:95:  (`data-shape="bar"`) reads `--radius-bar`, now the control corner bounded at 12 px,
+CHANGELOG.md:96:  `min(var(--radius-control), var(--radius-xl))` (12 px before); the vertical strip's
+CHANGELOG.md:97:  `--radius-strip` the same. Both names stay until 12.0.0, and `--radius-bar` set at a root
+CHANGELOG.md:208:  class and attributes, `data-overflow`, `data-shape`, the scroll and its `scrollWidth`. No
+CHANGELOG.md:3169:  If you used `--radius-pill` (or `--radius-control`, `--radius-tab`, `--radius-badge`,
+CHANGELOG.md:3175:  20rem carries `data-shape="bar"` and the new `--radius-bar` (12 px). If your CSS keyed
+CHANGELOG.md:3176:  on such a control's round corner, select `[data-shape="bar"]` instead.
+CHANGELOG.md:3236:- A closed dock with a control beside its summary keeps the rounded-bar corner instead
+CHANGELOG.md:4855:    -   **The `/styles` bundle now ships glass-ui's own component-utility rules (`dist/styles/components.css`).** A bare consumer that imports `@mkbabb/glass-ui/styles` without an `@source` gl
+CHANGELOG.md:4874:    Consumer-correctness folds: `ConfiguratorLayer` applies `inert` to its collapsed body (closes an `aria-hidden-focus` violation — the focusable children no longer sit under `aria-hidden`); 
+MIGRATION.md:29:| `--radius-button` | `var(--radius)`, 10 px | `var(--radius-control)`, 6 px | `--radius-button: var(--radius);` (the `rounded-button` utility only) |
+MIGRATION.md:31:| `--radius-tab` | `var(--radius-pill)`, 16 px | `var(--radius-control)`, 6 px | `--radius-tab: var(--radius-pill);` |
+MIGRATION.md:32:| `--radius-badge` | `var(--radius-pill)`, a stadium | `var(--radius-mark)`, 4 px | `--radius-badge: var(--radius-pill);` |
+MIGRATION.md:33:| `--radius-bar` | `var(--radius-panel)`, 12 px | `min(var(--radius-control), var(--radius-xl))`, 6 px | `--radius-bar: var(--radius-xl);`; under the stadium line it is 12 px already (the name l
+MIGRATION.md:34:| `--radius-strip` | `0.75rem`, 12 px | `min(var(--radius-control), var(--radius-xl))`, 6 px | `--radius-strip: 0.75rem;`; under the stadium line it is 12 px already (the name leaves in 12.0.0) 
+MIGRATION.md:36:| `--radius-dialog` | `var(--radius-card)`, 16 px | `var(--radius-card)`, 10 px | follows `--radius-card`; no part reads it |
+MIGRATION.md:37:| `--radius-panel` | `var(--radius-xl)`, 12 px | `var(--radius-surface)`, 10 px | `--radius-panel: var(--radius-xl);` |
+MIGRATION.md:45:  12 px, as 11.3 drew them, since their corners are bounded at `--radius-xl`. Each of these
+MIGRATION.md:48:    `--radius-badge: var(--radius-pill);`.
+MIGRATION.md:56:  - A Toast's action button (`rounded-button`) takes round ends, where 11.3 drew 10 px:
+MIGRATION.md:57:    `--radius-button: var(--radius);`.
+MIGRATION.md:276:  than 32 px that read `--radius-pill`, `--radius-control`, `--radius-tab`,
+MIGRATION.md:277:  `--radius-badge` or `--radius-dock` now shows corners, and a circle of yours that used
+MIGRATION.md:310:- **There is a new `--radius-bar` token and a `data-shape="bar"` attribute.**
+MIGRATION.md:311:  `--radius-bar` is `var(--radius-panel)` (12 px). `Button`, `ToggleGroupItem` and
+MIGRATION.md:312:  `SegmentedTabs` carry `data-shape="bar"` and take `--radius-bar` when the label wraps,
+MIGRATION.md:316:  round corner of a wide or wrapping button, select `[data-shape="bar"]` instead.
+MIGRATION.md:481:`<Configurator>`'s presets, `rounded-dialog` on `<DialogContent>` (the corner goes 24 →
+MIGRATION.md:540:| `components/handmark/HandMark.vue` | 10 | `.hm` · `.hm del` · `.hm mark` · `.hm-mark` · `.hm[data-shape="highlight"] .hm-mark` · `.hm-mark--settling` · `.hm-ink` · `.hm-mark` · `.hm-mark--set
+MIGRATION.md:1291:| `--radius-tooltip` | `bca22bd9` (2026-08-08) | Removed, no successor. It aliased `--radius-lg` → `--radius`, which gave the overlay family THREE corners (menu/panel 16, plate 12, hint 10). A
+MIGRATION.md:2076:`--radius-dialog` now binds `var(--radius-card)` (was `var(--radius-2xl)`) — one
+tests/styles/radius-dialog-bind.test.ts:11:// `--radius-dialog` alias still binds the card and governs its other readers (the
+tests/styles/radius-dialog-bind.test.ts:61:    it("binds --radius-dialog directly onto --radius-card", () => {
+tests/styles/radius-dialog-bind.test.ts:62:        expect(radius.get("--radius-dialog")).toBe("var(--radius-card)");
+tests/styles/radius-dialog-bind.test.ts:66:        expect(resolve(radius, "--radius-dialog")).toBe(resolve(radius, "--radius-card"));
+tests/styles/radius-dialog-bind.test.ts:67:        expect(resolve(radius, "--radius-dialog")).toBe("0.625rem");
+tests/styles/radius-dialog-bind.test.ts:70:    it("stays value-equal under the demo neutral preset (both --radius-xl)", () => {
+tests/styles/radius-dialog-bind.test.ts:71:        expect(resolve(neutral, "--radius-dialog")).toBe(resolve(neutral, "--radius-card"));
+tests/styles/radius-dialog-bind.test.ts:72:        expect(resolve(neutral, "--radius-dialog")).toBe("12px");
+tests/styles/radius-dialog-bind.test.ts:77:        expect(resolve(radius, "--radius-ctx")).toBe(resolve(radius, "--radius-dialog"));
+tests/styles/radius-dialog-bind.test.ts:92:    it("drops the .glass-floating.rounded-dialog @supports arm, keeps .sheet-animate", () => {
+tests/styles/radius-dialog-bind.test.ts:93:        expect(/\.glass-floating\.rounded-dialog\s*\{/.test(squircle)).toBe(false);
+demo/stories/dock/_parts/ScenePage.vue:15:    <Card class="scene-page" :data-shape="shape">
+demo/stories/dock/_parts/ScenePage.vue:35:.scene-page[data-shape="column"] {
+demo/stories/dock/_parts/ScenePage.vue:40:.scene-page[data-shape="figure"] {
+src/components/badge/index.ts:47:    "badge-atom inline-flex items-center justify-center gap-1.5 rounded-badge font-semibold whitespace-nowrap [&_svg:not([class*=size-])]:size-[var(--mark-glyph)] [&_svg]:shrink
+tests/styles/radius-role-canon.test.ts:64:    "--radius-xl": "primitive",
+tests/styles/radius-role-canon.test.ts:77:    "--radius-dialog": "semantic-role",
+tests/styles/radius-role-canon.test.ts:78:    "--radius-panel": "semantic-role",
+tests/styles/radius-role-canon.test.ts:79:    "--radius-bar": "semantic-role",
+tests/styles/radius-role-canon.test.ts:80:    "--radius-strip": "semantic-role",
+tests/styles/radius-role-canon.test.ts:81:    "--radius-tab": "semantic-role",
+tests/styles/radius-role-canon.test.ts:82:    "--radius-badge": "semantic-role",
+tests/styles/radius-role-canon.test.ts:96:    "--radius-button": "public-override",
+tests/styles/radius-role-canon.test.ts:131:    it("keeps --radius-button classified as the explicit public override seam", () => {
+tests/styles/radius-role-canon.test.ts:132:        expect(RADIUS_ROLE_INVENTORY["--radius-button"]).toBe("public-override");
+tests/styles/radius-role-canon.test.ts:182:            /\[data-shape="square"\][^{]*\{\s*border-radius:\s*var\(--radius-media\)/,
+tests/styles/radius-role-canon.test.ts:238:            "--bouncy-slider-radius: var(--radius-tab)",
+tests/styles/radius-role-canon.test.ts:241:            /\.segmented-tabs--vertical\s*\{[^}]*--bouncy-slider-radius:\s*var\(--radius-strip\)/,
+tests/styles/radius-role-canon.test.ts:290:        const B = "min(var(--radius-control), var(--radius-xl))";
+tests/styles/radius-role-canon.test.ts:291:        expect(RADIUS_DECLS.get("--radius-bar")).toBe(B);
+tests/styles/radius-role-canon.test.ts:292:        expect(RADIUS_DECLS.get("--radius-strip")).toBe(B);
+tests/styles/radius-role-canon.test.ts:295:        for (const t of ["--radius-bar", "--radius-strip"]) expect(px(resolveAlias(stadium, t)), t).toBe(12);
+tests/styles/radius-role-canon.test.ts:296:        for (const t of ["--radius-button", "--radius-tab"]) expect(px(resolveAlias(stadium, t)), t).toBe(100000);
+tests/styles/radius-role-canon.test.ts:321:            "--radius-button",
+tests/styles/radius-role-canon.test.ts:322:            "--radius-strip",
+tests/styles/radius-role-canon.test.ts:323:            "--radius-badge",
+tests/styles/radius-role-canon.test.ts:325:            "--radius-tab",
+tests/styles/radius-role-canon.test.ts:400:    "--radius-badge": "mark",
+tests/styles/radius-role-canon.test.ts:404:    "--radius-button": "control",
+tests/styles/radius-role-canon.test.ts:406:    "--radius-tab": "control",
+tests/styles/radius-role-canon.test.ts:407:    "--radius-bar": "control",
+tests/styles/radius-role-canon.test.ts:408:    "--radius-strip": "control",
+tests/styles/radius-role-canon.test.ts:413:    "--radius-dialog": "surface",
+tests/styles/radius-role-canon.test.ts:414:    "--radius-panel": "surface",
+tests/styles/radius-role-canon.test.ts:443:const LADDER_ONLY = ["--radius-xl", "--radius-2xl", "--radius-3xl", "--radius-dock-card"] as const;
+tests/styles/radius-role-canon.test.ts:550:        expect(toast).not.toMatch(/[\s'"]rounded-panel[\s'"]/);
+tests/styles/radius-role-canon.test.ts:586:            expect(body).not.toContain("--radius-xl");
+tests/styles/radius-role-canon.test.ts:591:        expect(props).not.toContain("`--radius-xl`");
+tests/styles/radius-role-canon.test.ts:634:            /\.toggle-group__item\[data-shape="bar"\]\s*\{\s*border-radius:\s*var\(--radius-bar\);/,
+tests/styles/radius-role-canon.test.ts:653:        expect(cn("rounded-panel", "rounded-card")).toBe("rounded-card");
+tests/styles/radius-role-canon.test.ts:657:        expect(cn("rounded-card", "rounded-(--radius-panel)")).toBe(
+tests/styles/radius-role-canon.test.ts:658:            "rounded-(--radius-panel)",
+tests/styles/radius-role-canon.test.ts:678:        // `rounded-t` must not swallow `rounded-tab`; if it did, a tab radius and a
+tests/styles/radius-role-canon.test.ts:680:        expect(cn("rounded-tab", "rounded-t-none")).toBe("rounded-tab rounded-t-none");
+tests/styles/radius-role-canon.test.ts:684:        expect(cn("rounded-badge", "rounded-b-none")).toBe("rounded-badge rounded-b-none");
+demo/stories/foundations/radii.stage.vue:9:    { cls: "rounded-xl", label: "12" },
+tests/styles/minify-css.test.ts:110:                "@utility glass-panel { @apply rounded-panel border ; }",
+tests/styles/minify-css.test.ts:130:        expect(output).toContain("@utility glass-panel{@apply rounded-panel border;}");
+tests-visual/ghost-dashed.spec.ts:17://       == --radius-card; a `.rounded-panel` plate resolves a non-zero radius ==
+tests-visual/ghost-dashed.spec.ts:18://       --radius-panel (the configurator clip / the home tiles read a semantic radius,
+tests-visual/ghost-dashed.spec.ts:183:                const radiusPanel = await resolveRadiusToken(page, "--radius-panel");
+tests-visual/ghost-dashed.spec.ts:186:                const panelR = await readClassRadius(page, "rounded-panel");
+tests-visual/ghost-dashed.spec.ts:189:                expect(panelR, "rounded-panel must resolve a non-zero radius").toBeGreaterThan(0);
+tests-visual/ghost-dashed.spec.ts:196:                    `rounded-panel ${panelR}px must equal --radius-panel ${radiusPanel}px (the configurator clip radius)`,
+tests-visual/config-in-sheet.spec.ts:126:                // sheet (ctx = --radius-dialog, inset = --overlay-pad-inline) it floors to the
+demo/stories/navigation/toc-tracking.stage.vue:149:    border-radius: var(--radius-panel);
+tests-visual/handmark.spec.ts:68:                    const el = page.locator(`span.hm[data-shape="${shape}"]`).first();
+tests-visual/handmark.spec.ts:95:                const hl = page.locator('span.hm[data-shape="highlight"]').first();
+tests-visual/handmark.spec.ts:143:        const ring = page.locator('span.hm[data-shape="circle"]').first();
+tests-visual/handmark.spec.ts:176:            .locator('span.hm[data-shape="underline"]')
+tests-visual/sheet-radius.spec.ts:14://   S-π1 — per side, the INNER corners resolve ≈ --radius-dialog (16px) and the
+tests-visual/sheet-radius.spec.ts:20://   S-π3 — the Law-1 relay resolves on the content root: --radius-ctx = --radius-dialog
+tests-visual/sheet-radius.spec.ts:34:// --radius-dialog → --radius-2xl → 1rem = 16px. TOL carries sub-px bounding + the
+tests-visual/sheet-radius.spec.ts:43:// Per side, which corners are INNER (round to --radius-dialog) and which are FLUSH
+tests-visual/sheet-radius.spec.ts:107:        test(`per-side inner corners round to --radius-dialog, flush edge square; squircle reads; relay resolves (${mode})`, async ({
+tests-visual/sheet-radius.spec.ts:132:                // S-π1 — inner corners ≈ --radius-dialog.
+tests-visual/sheet-radius.spec.ts:159:                // S-π3 — the Law-1 relay resolves: --radius-ctx = --radius-dialog.
+tests-visual/_wdelta0-capture.spec.ts:40:// Dialog (.glass-floating.rounded-dialog), Sheet (.glass-floating.sheet-animate),
+tests-visual/_wdelta0-capture.spec.ts:97:    // Dialog open → read .glass-floating.rounded-dialog.
+tests-visual/_wdelta0-capture.spec.ts:101:    const dialog = await read(".glass-floating.rounded-dialog");
+tests-visual/demo-design.spec.ts:153:                    'article .glass-chip[data-mode="static"][data-shape="icon"]',
+tests-visual/w1-radius-redress.spec.ts:16://                        --radius-tab (the 1rem pill); vertical resolve --radius-strip (12px);
+tests-visual/w1-radius-redress.spec.ts:33://                        panel owns --radius-panel (12px).
+tests-visual/w1-radius-redress.spec.ts:147:    test("tabs — horizontal → --radius-tab (the 1rem pill), vertical → --radius-strip (12px), button co-geometric with indicator", async ({
+tests-visual/w1-radius-redress.spec.ts:164:                    bar: s.getAttribute("data-shape") === "bar",
+tests-visual/w1-radius-redress.spec.ts:167:                    radiusTab: cs.getPropertyValue("--radius-tab").trim(),
+tests-visual/w1-radius-redress.spec.ts:168:                    radiusStrip: cs.getPropertyValue("--radius-strip").trim(),
+tests-visual/w1-radius-redress.spec.ts:187:        // Horizontal reads the control-stadium rung (--radius-tab = 1rem pill); a strip
+tests-visual/w1-radius-redress.spec.ts:188:        // wider than 20rem is a bar and reads --radius-bar (12px, U/B7 G1-7).
+tests-visual/w1-radius-redress.spec.ts:199:        // Vertical inherits the bounded column-stack corner (--radius-strip = 12px),
+tests-visual/w1-radius-redress.spec.ts:344:                    shape: a.getAttribute("data-shape"),
+tests-visual/w1-radius-redress.spec.ts:482:    test("command — .command__input has NO border-radius (computed 0px); the panel owns --radius-panel (12px)", async ({
+tests-visual/w1-radius-redress.spec.ts:495:                panelRadiusPanel: pcs ? pcs.getPropertyValue("--radius-panel").trim() : null,
+tests-visual/w1-radius-redress.spec.ts:505:        // The panel owns --radius-panel = 12px (it clips the composition + owns the corner).
+tests-visual/page-chassis.spec.ts:273:                    c.querySelector('.glass-chip[data-mode="static"][data-shape="icon"] svg'),
+demo/shell/configurator/presets/neutral.css:53:    --radius-card: var(--radius-xl);
+demo/shell/configurator/presets/neutral.css:54:    --radius-panel: var(--radius);
+demo/shell/configurator/presets/neutral.css:55:    --radius-dialog: var(--radius-xl);
+tests-visual/config-right.spec.ts:19://       var(--radius-panel) (12px) AND the corner cell is clipped (no child overrun past
+tests-visual/config-right.spec.ts:191:                // (c) ROUNDED panel — the inline root resolves --radius-panel (12px) AND
+tests-visual/config-right.spec.ts:196:                    `${studio.id}: the inline studio root must read a rounded corner (--radius-panel ≈ 12px); was ${L.borderRadius}`,
+tests-visual/viz-configurator-suite.spec.ts:18://       (--radius-panel) AND the #stage canvas wrapper carries a rounded clip reaching
+tests-visual/viz-configurator-suite.spec.ts:199:                    `${studio.id}: the studio root reads a rounded corner (--radius-panel); was ${L.borderRadius}`,
+tests/components/avatar.contract.test.ts:76:                "data-shape": "square",
+tests/components/chip.contract.test.ts:166:        expect(wrapper.attributes("data-shape")).toBe("icon");
+src/components/toggle-group/ToggleGroupItem.vue:5:import { useBarShape } from "../_shared/shape/useBarShape";
+src/components/toggle-group/ToggleGroupItem.vue:43:const barShape = useBarShape(el);
+src/components/toggle-group/ToggleGroupItem.vue:91:        :data-shape="barShape"
+src/components/toggle-group/styles.css:78:    /* Past its rung the item is a bar (U/B7 G1-7, `useBarShape`). */
+src/components/toggle-group/styles.css:79:    .toggle-group__item[data-shape="bar"] {
+src/components/toggle-group/styles.css:80:        border-radius: var(--radius-bar);
+src/components/handmark/HandMark.vue:134:    const kin = Array.from(scope.querySelectorAll<HTMLElement>(`.hm[data-shape="${props.shape}"]`));
+src/components/handmark/HandMark.vue:435:        :data-shape="shape"
+src/components/handmark/HandMark.vue:556:    .hm[data-shape="highlight"] .hm-reveal {
+src/components/handmark/HandMark.vue:586:        .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-reveal {
+src/components/handmark/HandMark.vue:589:        .hm[data-ink="draw"]:not([data-shape="circle"]) .hm-mark {
+src/components/handmark/HandMark.vue:592:        .hm[data-ink="draw"][data-shape="circle"] .hm-guide {
+src/components/handmark/HandMark.vue:595:        .hm[data-ink="wait"]:not([data-shape="circle"]) .hm-reveal {
+src/components/handmark/HandMark.vue:598:        .hm[data-ink="wait"]:not([data-shape="circle"]) .hm-mark {
+tests/components/dialog/dialog-room.test.ts:14://   radius        `rounded-dialog` → --radius-card → 16, not the room rung (11.4.0: the
+tests-visual/radius-scale.spec.ts:113:// SegmentedTabs carry `data-shape="bar"` and take `--radius-bar` (12 px) when the label
+tests-visual/radius-scale.spec.ts:122:            shape: el.getAttribute("data-shape"),
+tests-visual/radius-scale.spec.ts:176:            // The bar's tab takes `--radius-bar` (12 px). Under a coarse pointer the bar
+tests-visual/radius-scale.spec.ts:184:            // The tab reads `--radius-tab` (1rem); a caption tab is about 33 px tall, so
+tests/components/custom/configurator/Configurator.material.test.ts:62:            expect.arrayContaining(["glass-floating", "rounded-panel", "border"]),
+tests/components/custom/configurator/Configurator.material.test.ts:70:        expect(shell.attributes("style")).toContain("--radius-ctx: var(--radius-panel)");
+tests/components/custom/configurator/Configurator.material.test.ts:76:        for (const c of ["glass-floating", "rounded-panel", "border", "overflow-hidden"]) {
+tests/components/_shared/shape/useBarShape.test.ts:10:import { useBarShape } from "@glass/components/_shared/shape/useBarShape";
+tests/components/_shared/shape/useBarShape.test.ts:29:    let shape!: ReturnType<typeof useBarShape>;
+tests/components/_shared/shape/useBarShape.test.ts:36:                shape = useBarShape(el);
+tests/components/_shared/shape/useBarShape.test.ts:58:describe("useBarShape", () => {
+tests/components/custom/handmark/g-hm-layer.test.ts:249:        expect(styleBlock()).toMatch(/\[data-shape="highlight"\][^{]*\{[^}]*z-index:\s*-1/s);
+tests-visual/w1-radius-redress.webkit.spec.ts:50:  <!-- command: input owns NO corner; panel owns --radius-panel -->
+tests-visual/w1-radius-redress.webkit.spec.ts:56:  <div id="av-square" class="avatar" data-shape="square" data-size="md"><div class="avatar__identity"></div></div>
+tests-visual/w1-radius-redress.webkit.spec.ts:57:  <div id="av-circle" class="avatar" data-shape="circle" data-size="md"><div class="avatar__identity"></div></div>
+tests-visual/w1-radius-redress.webkit.spec.ts:70:  <!-- segmented orientation seam: horizontal → --radius-tab; vertical → --radius-strip -->
+tests-visual/w1-radius-redress.webkit.spec.ts:168:                        panel: root.getPropertyValue("--radius-panel").trim(),
+tests-visual/w1-radius-redress.webkit.spec.ts:169:                        tab: root.getPropertyValue("--radius-tab").trim(),
+tests-visual/w1-radius-redress.webkit.spec.ts:170:                        strip: root.getPropertyValue("--radius-strip").trim(),
+tests-visual/w1-radius-redress.webkit.spec.ts:213:        // ── command: input NO radius; panel owns --radius-panel ─────────────────
+tests-visual/w1-radius-redress.webkit.spec.ts:215:        expect(parsePx(probe.command.panel), "command panel → --radius-panel").toBeCloseTo(12, 0);
+tests-visual/w1-radius-redress.webkit.spec.ts:242:        expect(parsePx(probe.segmented.hpBtn), "horizontal pill → --radius-tab").toBeGreaterThanOrEqual(9999 - EPS);
+tests-visual/w1-radius-redress.webkit.spec.ts:243:        expect(parsePx(probe.segmented.huBtn), "horizontal underline → --radius-tab").toBeGreaterThanOrEqual(9999 - EPS);
+tests-visual/w1-radius-redress.webkit.spec.ts:244:        expect(parsePx(probe.segmented.vpBtn), "vertical pill → --radius-strip").toBeCloseTo(12, 0);
+tests-visual/w1-radius-redress.webkit.spec.ts:245:        expect(parsePx(probe.segmented.vuBtn), "vertical underline → --radius-strip").toBeCloseTo(12, 0);
+src/components/tabs/styles/segmented.css:48:        /* A tab and the indicator read `--radius-tab`, the control corner, at every
+src/components/tabs/styles/segmented.css:52:        --bouncy-slider-radius: var(--radius-tab);
+src/components/tabs/styles/segmented.css:224:    /* Past 20rem the horizontal strip is a bar (U/B7 G1-7, `useBarShape`): the one
+src/components/tabs/styles/segmented.css:225:       radius seam re-binds to `--radius-bar`, so the tabs, the indicator and the
+src/components/tabs/styles/segmented.css:227:    .segmented-tabs[data-shape="bar"]:not(.segmented-tabs--vertical) {
+src/components/tabs/styles/segmented.css:228:        --bouncy-slider-radius: var(--radius-bar);
+src/components/tabs/styles/segmented.css:238:        /* The vertical arm reads `--radius-strip`, the control corner bounded at 12 px;
+src/components/tabs/styles/segmented.css:241:        --bouncy-slider-radius: var(--radius-strip);
+src/components/tabs/styles/segmented.css:252:       Law-1 relay `inner = max(floor, ctx − inset)` (= --radius-strip, the shipped calc
+src/components/tabs/styles/segmented.css:265:               corner is viewport-invariant (--radius-tab), so the track's corner
+src/components/tabs/styles/segmented.css:370:           (`--bouncy-slider-radius`): horizontal → `--radius-tab` (the control stadium),
+src/components/tabs/styles/segmented.css:371:           vertical → the parent's `--radius-strip` rebind (the bounded column-stack corner).
+src/components/tabs/styles/segmented.css:478:           horizontal underline → `--radius-tab`, vertical → `--radius-strip`. The paper
+src/components/tabs/README.md:72:| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries
+src/components/tabs/SegmentedTabs.vue:10:import { useBarShape } from "../_shared/shape/useBarShape";
+src/components/tabs/SegmentedTabs.vue:54: * take `--radius-bar` through the one `--bouncy-slider-radius` seam. */
+src/components/tabs/SegmentedTabs.vue:55:const barShape = useBarShape(containerRef);
+src/components/tabs/SegmentedTabs.vue:208:        :data-shape="barShape"
+src/styles/tokens/manifest.ts:36:        "--radius", "--radius-sm", "--radius-xl", "--radius-2xl",
+src/styles/tokens/manifest.ts:37:        "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-bar", "--radius-card", "--radius-media",
+src/styles/tokens/manifest.ts:38:        "--radius-button",
+src/components/chip/Chip.vue:104:        :data-shape="shape"
+src/components/chip/Chip.vue:118:        :data-shape="shape"
+src/components/chip/Chip.vue:129:        :data-shape="shape"
+src/components/chip/Chip.vue:150:        :data-shape="shape"
+src/components/configurator/Configurator.vue:220:        // Shape geometry is `rounded-panel` (--radius-panel, the surface role):
+src/components/configurator/Configurator.vue:236:            "glass-floating rounded-panel border border-border/60 overflow-hidden",
+src/components/configurator/Configurator.vue:321:// (`--radius-panel`, painted by `rounded-panel`)
+src/components/configurator/Configurator.vue:326:// (the gear Sheet is the sibling site #3 — SheetContent publishes --radius-dialog/-inset).
+src/components/configurator/Configurator.vue:334:        "--radius-ctx": detached.value ? "var(--radius-card)" : "var(--radius-panel)",
+src/components/configurator/styles.css:144:         * --radius-ctx=--radius-panel) OR the gear Sheet (site #3,
+src/components/configurator/styles.css:145:         * publishes --radius-ctx=--radius-dialog) — across the parent's inner pad:
+src/components/music-staff/styles.css:64:        border-radius: var(--radius-panel);
+src/components/_shared/class-names.ts:227:    //      (`rounded-card`, `rounded-pill`, `rounded-panel`, `rounded-dialog`,
+src/components/_shared/class-names.ts:228:    //      `rounded-tab`, `rounded-dock-card`, `rounded-media`, `rounded-xs`, …)
+src/components/_shared/class-names.ts:230:    //      and a recipe's `rounded-panel` BOTH survived `cn()` and the winner was
+src/components/_shared/class-names.ts:242:    // end-of-token right after the letter, so `rounded-tab`, `rounded-tooltip`,
+src/components/_shared/class-names.ts:243:    // `rounded-badge`, `rounded-lg` and `rounded-sm` all fall through to the
+src/components/_shared/shape/useBarShape.ts:4: * is a bar, and a bar takes `--radius-bar` (the control corner, bounded at 12px): the
+src/components/_shared/shape/useBarShape.ts:9: * it is wider than 20rem. The element carries `data-shape="bar"` while that holds;
+src/components/_shared/shape/useBarShape.ts:28: *  `data-shape`. */
+src/components/_shared/shape/useBarShape.ts:29:export function useBarShape(target: Ref<HTMLElement | null>): Readonly<Ref<"bar" | undefined>> {
+src/styles/utilities/base.css:75:        border-radius: var(--radius-panel);
+src/styles/theme/radius.css:7:   primitive (`--radius-card` → `--radius-2xl`, `--radius-dialog` → `--radius-card`) collapse
+src/styles/theme/radius.css:37:   The aliases read their role: `--radius-tab`, `--radius-button`, `--radius-field`,
+src/styles/theme/radius.css:38:   `--radius-bar` and `--radius-strip` read `--radius-control` (the last three
+src/styles/theme/radius.css:39:   bounded); `--radius-badge` and
+src/styles/theme/radius.css:40:   `--radius-floor` read `--radius-mark`; `--radius-card`, `--radius-panel` and
+src/styles/theme/radius.css:41:   `--radius-media` read `--radius-surface`, and `--radius-dialog` follows
+src/styles/theme/radius.css:47:   it keeps 16 px. A control past its rung (`--radius-bar`) and the vertical strip
+src/styles/theme/radius.css:48:   (`--radius-strip`) are bounded at `--radius-xl`, so they keep 11.3's 12 px rather
+src/styles/theme/radius.css:120:    --radius-xl: 12px;
+src/styles/theme/radius.css:139:       Value-identical siblings (e.g. --radius-card + --radius-dialog) would
+src/styles/theme/radius.css:144:    --radius-panel:   var(--radius-surface);
+src/styles/theme/radius.css:147:       `data-shape="bar"` and takes this corner: the control corner, bounded at 12 px,
+src/styles/theme/radius.css:149:    --radius-bar:     min(var(--radius-control), var(--radius-xl));
+src/styles/theme/radius.css:151:    --radius-dialog:  var(--radius-card);
+src/styles/theme/radius.css:154:    --radius-button:  var(--radius-control);
+src/styles/theme/radius.css:161:    --radius-strip:   min(var(--radius-control), var(--radius-xl));
+src/styles/theme/radius.css:165:    --radius-badge:   var(--radius-mark);
+src/styles/theme/radius.css:172:       via `:root { --radius-tab }`. */
+src/styles/theme/radius.css:173:    --radius-tab:     var(--radius-control);
+src/styles/theme/radius.css:181:       `--radius-panel`, declared once by the overlay register
+src/styles/theme/radius.css:225:       ~--radius-xl/12px and up). The SQUIRCLE set = bigdock, sheet, panel
+src/components/button/Button.vue:35:import { useBarShape } from "../_shared/shape/useBarShape";
+src/components/button/Button.vue:118:const barShape = useBarShape(hostEl);
+src/components/button/Button.vue:187:        :data-shape="barShape"
+src/components/button/styles.css:80:           `--button-size`, or wider than 20rem) the button carries `data-shape="bar"`
+src/components/button/styles.css:81:           and reads `--radius-bar`, the control corner bounded at 12 px. */
+src/components/button/styles.css:511:    /* Past its rung the button is a bar (U/B7 G1-7, `useBarShape`). */
+src/components/button/styles.css:512:    .button[data-shape="bar"] {
+src/components/button/styles.css:513:        border-radius: var(--radius-bar);
+src/components/avatar/Avatar.vue:50:        :data-shape="shape"
+src/components/avatar/styles.css:132:    .avatar[data-shape="circle"] .avatar__identity {
+src/components/avatar/styles.css:136:    .avatar[data-shape="square"] .avatar__identity {
+src/components/toast/ToastAction.vue:22:                'focus-ring inline-flex h-[calc(2rem*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medi
+src/styles/glass/squircle.css:31:   sits AT or ABOVE the ~--radius-xl threshold where the superellipse READS — the
+src/styles/glass/overlay-plate.css:119:       `--radius-panel`, the surface role, so the overlay family has one corner. The
+src/styles/glass/overlay-plate.css:136:        --radius-ctx: var(--radius-panel);

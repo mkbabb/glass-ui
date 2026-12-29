@@ -1,0 +1,171 @@
+== 11:48:17 /Users/mkbabb/.claude/guard/guarded --timeout 30 -- tools/build.sh onahead6 ahead-6
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+
+a:b referenced in a:b didn't resolve at build time, it will remain unchanged to be resolved at runtime
+[lightningcss minify] 'highlight' is not recognized as a valid pseudo-element. Did you mean ':highlight' (pseudo-class) or is this a typo?
+214 |  
+215 |      /* The letters a query matched, marked where they are drawn (`rank.ts`). */
+216 |  ::highlight(glass-command-match) {
+    |              ^
+217 |          color: var(--foreground);
+218 |          background-color: color-mix(in oklab, var(--foreground) 16%, transparent);
+built onahead6 (0675c3c) -> trees/dist-ahead-6 3.6M
+== exit 0
+== 11:48:23 /Users/mkbabb/.claude/guard/guarded --timeout 30 -- tools/lib.sh onahead6 ahead-6
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+declaration entries: projected 66 public entries
+{"type":"glass-ui:ready","generation":"079d226c51236fc722022dd905849336a083ce856f29eb0dcd8d4a98f731e035","output":"/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/corners-1200/trees/t/dist","tuple":"js/part-sheets/declarations/relays/styles/fonts"}
+built onahead6 -> trees/lib-ahead-6
+== exit 0
+== 11:48:34 python3 tools/dist.py lib-ahead-6
+ok   --radius-bar: none
+ok   --radius-badge: none
+ok   --radius-tab: none
+ok   --radius-button: none
+ok   --radius-dialog: none
+ok   --radius-strip: none
+ok   --radius-panel: none
+ok   rounded-panel/badge/button/dialog/tab/bar/strip class: none
+ok   data-shape="bar": none
+ok   useBarShape: none
+ok   glass-chip--pill: none
+ok   a Chip's data-mode: none
+ok   ChipMode, CardCorner: none
+ok   Tailwind radius and shadow sizes declared outside the dock's four: none
+ok   the dock's four, at Tailwind's own values: styles/theme/radius.css:4
+ok   read outside the dock: none
+css 459193 bytes, gzip 75792
+js 1120857 bytes, gzip 342865
+GREEN
+== exit 0
+== 11:48:34 /Users/mkbabb/.claude/guard/guarded --timeout 25 -- node tools/witness.mjs --engine chromium --dist trees/dist-ahead-6 --label ahead6-parts --cells parts
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+green wrap 390 light fine
+green chips 390 light fine
+green cards 390 light fine
+green shadows 390 light fine
+green stadium 390 light fine
+green wrap 390 light coarse
+green chips 390 light coarse
+green cards 390 light coarse
+green stadium 390 light coarse
+green wrap 1440 light fine
+green chips 1440 light fine
+green cards 1440 light fine
+green shadows 1440 light fine
+green stadium 1440 light fine
+green wrap 1440 light coarse
+green chips 1440 light coarse
+green cards 1440 light coarse
+green stadium 1440 light coarse
+green wrap 390 dark fine
+green chips 390 dark fine
+green cards 390 dark fine
+green shadows 390 dark fine
+green stadium 390 dark fine
+green wrap 390 dark coarse
+green chips 390 dark coarse
+green cards 390 dark coarse
+green stadium 390 dark coarse
+green wrap 1440 dark fine
+green chips 1440 dark fine
+green cards 1440 dark fine
+green shadows 1440 dark fine
+green stadium 1440 dark fine
+green wrap 1440 dark coarse
+green chips 1440 dark coarse
+green cards 1440 dark coarse
+green stadium 1440 dark coarse
+green leave 390 light
+green leave 390 light reduced
+green leave 1440 light
+green leave 1440 light reduced
+green leave 390 dark
+green leave 390 dark reduced
+green leave 1440 dark
+green leave 1440 dark reduced
+GREEN 0 of 44
+== exit 0
+== 11:49:05 /Users/mkbabb/.claude/guard/guarded --timeout 25 -- node tools/witness.mjs --engine chromium --dist trees/dist-ahead-6 --label ahead6-theme --cells theme
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+green theme 390 light
+green theme 1440 light
+green theme 390 dark
+green theme 1440 dark
+GREEN 0 of 4
+== exit 0
+== 11:51:45 /Users/mkbabb/.claude/guard/guarded --timeout 25 -- node tools/witness.mjs --engine chromium --dist trees/dist-ahead-6 --label ahead6-twelve --cells twelve
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+green twelve 390 light
+green twelve 1440 light
+green twelve 390 dark
+green twelve 1440 dark
+GREEN 0 of 4
+== exit 0
+== 11:54:26 /Users/mkbabb/.claude/guard/guarded --exclusive webkit --timeout 25 -- node tools/witness.mjs --engine webkit --dist trees/dist-ahead-6 --label ahead6-parts --cells parts
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+green wrap 390 light fine
+green chips 390 light fine
+green cards 390 light fine
+green shadows 390 light fine
+green stadium 390 light fine
+green wrap 390 light coarse
+green chips 390 light coarse
+green cards 390 light coarse
+green stadium 390 light coarse
+green wrap 1440 light fine
+green chips 1440 light fine
+green cards 1440 light fine
+green shadows 1440 light fine
+green stadium 1440 light fine
+green wrap 1440 light coarse
+green chips 1440 light coarse
+green cards 1440 light coarse
+green stadium 1440 light coarse
+green wrap 390 dark fine
+green chips 390 dark fine
+green cards 390 dark fine
+green shadows 390 dark fine
+green stadium 390 dark fine
+green wrap 390 dark coarse
+green chips 390 dark coarse
+green cards 390 dark coarse
+green stadium 390 dark coarse
+green wrap 1440 dark fine
+green chips 1440 dark fine
+green cards 1440 dark fine
+green shadows 1440 dark fine
+green stadium 1440 dark fine
+green wrap 1440 dark coarse
+green chips 1440 dark coarse
+green cards 1440 dark coarse
+green stadium 1440 dark coarse
+green leave 390 light
+green leave 390 light reduced
+green leave 1440 light
+green leave 1440 light reduced
+green leave 390 dark
+green leave 390 dark reduced
+green leave 1440 dark
+green leave 1440 dark reduced
+GREEN 0 of 44
+== exit 0
+== 11:57:12 /Users/mkbabb/.claude/guard/guarded --exclusive webkit --timeout 25 -- node tools/witness.mjs --engine webkit --dist trees/dist-ahead-6 --label ahead6-theme --cells theme
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+green theme 390 light
+green theme 1440 light
+green theme 390 dark
+green theme 1440 dark
+GREEN 0 of 4
+== exit 0
+== 12:03:24 /Users/mkbabb/.claude/guard/guarded --exclusive webkit --timeout 25 -- node tools/witness.mjs --engine webkit --dist trees/dist-ahead-6 --label ahead6-twelve --cells twelve
+[guarded] WARNING: the kernel zone leak is ARMED (armed 1798042351 slope=57.5/s inuse=37011 net=- kext=nfs); see ~/.claude/guard/ZONE-ARMED. A warning only (owner, 2026-11-09): carry on, long runs included; only a REFUSED line stops a run.
+[guarded] waiting for the 'webkit' lock
+green twelve 390 light
+green twelve 1440 light
+green twelve 390 dark
+green twelve 1440 dark
+GREEN 0 of 4
+== exit 0
