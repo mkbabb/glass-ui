@@ -86,15 +86,9 @@ export * from "../pointer/pointerFieldMappings";
 // bearing `/motion` barrel; the dock-search consumer reaches it here. The CONTINUOUS
 // `useScrollProgress` + the ToC `useScrollTracker` remain separate consumers.
 export * from "../scroll/useScrollTrigger";
-// useScrollChrome is the floating-chrome collapse-state machine
-// (shrink-on-down / expand-on-up / velocity-flick / snap-to-nearest-on-stop), a THIN
-// machine OVER useScrollTrigger (the ONE reader — no second listener). PERSISTENT by
-// default (collapseOnScroll: false — the iOS-27 lesson). It ramps a 0..1 collapseT off
-// the reader's direction + a px range, snaps to a discrete endpoint on scroll-stop, and
-// writes the `--chrome-collapse-t` custom the .scroll-chrome recipe reads for the
-// compositor shrink/quiet. Imports `vue` only — engine-FREE + vueuse-FREE, so it ships on
-// the engine-free /motion-core surface (the useScrollTrigger precedent). The dock-search
-// consumer and demo scroll-system header reach it here.
+// A floating bar's collapse, as a state: `data-collapsed`, set once per change of scroll
+// direction over useScrollTrigger, and played by `.scroll-chrome`. Off unless the page asks
+// for it (`collapseOnScroll`). It imports `vue` only.
 export * from "../scroll/useScrollChrome";
 // The two-way scroll latch: a unit is in or out, flipped by two IntersectionObservers a
 // scroll root, never on a scroll frame. `useScrollLatch` is the headless observer and
@@ -119,14 +113,10 @@ export { vLatch, type ScrollLatchKind } from "../scroll/vLatch";
 // read the cap through `effectiveCap` + fold the velocity boost via
 // `writeVelocityWeight`.
 export * from "./writeVelocityWeight";
-// Single traveling-indicator writer + headless
-// selection engine (the dock IS SegmentedTabs/ToggleGroup wearing chrome). Both
-// import `vue` only (via `useLiquidFlex`/`writeVelocityWeight`/`useTabRovingFocus`,
-// all engine-FREE + vueuse-FREE), so they ship on the `/motion-core` surface. The
-// CSS-anchor dual path retired — `useSelectionIndicator` is Safari-identical by
-// construction; `useSelectionGroup` composes the roving machine + the indicator +
-// the scrollIntoView recenter, reka-free.
-export * from "../morph/useSelectionIndicator";
+// The headless selection engine: the roving machine, the one indicator writer and the
+// recenter call. It imports `vue` only. The writer (`useSelectionIndicator`) stays inside
+// glass; `SelectionOption` is the option shape the engine's own signature names.
+export type { SelectionOption } from "../morph/useSelectionIndicator";
 export * from "../morph/useSelectionGroup";
 // The strip's overflow reading, each end apart, and its pan by members: SegmentedTabs'
 // own, and a site's door for a strip of its own on `useSelectionGroup`. It imports `vue`

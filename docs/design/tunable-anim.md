@@ -136,9 +136,7 @@ them is kind 1.
 | dock morph | `--dock-morph-t` | 0 | [0,1] | `DOCK_SPRING` (`springPreset("dock")`) |
 | dock expand | `--dock-expand-t` | 0 | [0,1] | the dock morph scalar |
 | reveal blur | `--glass-reveal-blur` | per-register: overlay 6px / menu 2px / tooltip 0px / transient 8px | [0,8px] | per-instance |
-| cascade rise | `--scroll-cascade-rise` | 1.25rem | per-instance | override |
-| cascade window | `--scroll-cascade-range-end` | 45% | [0%,100%] | override |
-| latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise and the `[data-scroll-reveal]` lift |
+| latch rise | `--scroll-reveal-rise` | 6px | [0,8px]; 8px is P0a's ceiling, 0 a fade alone | override; `v-latch`'s rise |
 
 `--glass-reveal-blur` has NO single default: `reveal.css` binds it per enter-register from
 `--enter-{overlay,menu,tooltip,transient}-blur` (`motion-registers.css`). The literal `4px`

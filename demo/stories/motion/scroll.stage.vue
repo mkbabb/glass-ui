@@ -1,14 +1,14 @@
 <script setup lang="ts">
 // Scroll Progress' stage: one column that scrolls inside the stage. `bar` draws a
 // progress bar across its top, `rim` the progress rim along its foot with a dot per
-// chapter, `reveal` lifts each block in as it enters, `latch` shows each chapter as it
-// arrives from either edge and hides it once it is out of view.
+// chapter, `latch` shows each chapter as it arrives from either edge and hides it once it
+// is out of view.
 import { ref } from "vue";
 import { Skeleton } from "@glass/components/skeleton";
 import { ScrollProgressRim } from "@glass/components/scroll-progress-rim";
 import { useScrollLatch, vLatch } from "@glass/composables/motion/core";
 
-withDefaults(defineProps<{ mode?: "bar" | "rim" | "reveal" | "latch" }>(), { mode: "rim" });
+withDefaults(defineProps<{ mode?: "bar" | "rim" | "latch" }>(), { mode: "rim" });
 
 const CHAPTERS = 8;
 const LINES = [100, 92, 97, 64];
@@ -36,7 +36,7 @@ function onScroll(e: Event): void {
                 @scroll.passive="onScroll"
             >
                 <div v-if="mode === 'bar'" class="scroll-stage-bar scroll-progress" aria-hidden="true" />
-                <div class="scroll-stage-body" :data-scroll-reveal="mode === 'reveal' ? '' : undefined">
+                <div class="scroll-stage-body">
                     <template v-if="mode === 'latch'">
                         <section v-for="c in CHAPTERS" :key="c" v-latch class="scroll-stage-chapter">
                             <Skeleton class="scroll-stage-heading" />

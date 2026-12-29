@@ -21,7 +21,7 @@
 //      exactly the build-time `../glass-ui.css` SFC fold that lands in DEFERRED), and
 //      (b) the deferred-component-recipe rules in the union sheet (matched by the
 //      deferred-partial selector signatures — `.glass-menu-*`, `.feedback-tone-*`,
-//      `.dock-*`, `.configurator-*`, `.cartoon-*`, `.scroll-build/-cascade/-chrome`,
+//      `.dock-*`, `.configurator-*`, `.cartoon-*`, `.scroll-chrome`,
 //      `.scroll-progress-rim`, `.segmented-tab`, `.glass-chip`, `.paper-*`,
 //      `.floating-panel`) — KEEPING the critical token cascade + glass ladder + typography
 //      + theme AND the consumer's own Tailwind layout (which a real consumer ships
@@ -106,7 +106,7 @@ async function disableDeferredCascade(page: Page): Promise<{ sfcSheets: number; 
         // .glass-wash/.glass-quiet/.glass-resting/.glass-btn are critical glass.css rules,
         // NOT matched here) and the consumer Tailwind layout.
         const DEFERRED_SIG =
-            /\.(glass-menu|feedback-tone|dock-|configurator|cartoon|floating-panel|scroll-build|scroll-cascade|scroll-chrome|scroll-progress-rim|segmented-tab|glass-chip|paper-texture|paper-grain|paper-underpaint|hover-popover|drawer-)/;
+            /\.(glass-menu|feedback-tone|dock-|configurator|cartoon|floating-panel|scroll-chrome|scroll-progress-rim|segmented-tab|glass-chip|paper-texture|paper-grain|paper-underpaint|hover-popover|drawer-)/;
         for (const sheet of Array.from(document.styleSheets)) {
             let rules: CSSRuleList;
             try {

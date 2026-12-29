@@ -17,11 +17,9 @@
     --lift-lg: -4px;
 
     /* Layout tokens */
-    /* `--fade-scroll-width` is the public edge-fade ramp
-       width knob for `<FadingScroll>` (inheriting, retunable on any ancestor).
-       It superseded the scroll-BLIND `.scroll-fade-*` static masks' knob
-       `--mask-fade-width`, which retired in a CLEAN BREAK (no alias) at the
-       4.1.0 cut — alongside the static utilities. */
+    /* How wide a scroller's edge feathers: a FadingScroll's two ends, and the room its port
+       pads and reaches by; a panning SegmentedTabs strip's cut end; `.card-scroll-host`'s
+       foot. Set it on any ancestor; 0px draws a hard edge. */
     --fade-scroll-width: 1rem;
     /* Dock content overflow caps. When dock content exceeds
        these dimensions, the inner `.dock-layers` (horizontal) /

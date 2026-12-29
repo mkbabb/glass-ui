@@ -11,30 +11,16 @@
    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
 
 /* ═══════════════════════════════════════════════
-   §FADING-SCROLL — the per-edge mask-width interpolation customs
+   §FADING-SCROLL — each edge's feather width
 
-   `<FadingScroll>`'s scroll-state-driven edge fade is a `mask-image` whose two
-   per-edge ramp widths are these registered `@property <length-percentage>`
-   customs. Registered (not bare custom props) so they INTERPOLATE smoothly off
-   the `scroll(self)` timeline below — an unregistered custom would jump between
-   the textual `0px` / `var(--fade-scroll-width)` endpoints rather than feathering.
-   `inherits: false`: each scroll port owns its own edge state (an ancestor must
-   never push a fade-width onto an unrelated descendant strip — the retired
-   `--progress-crescendo` / `--ripple-radius` registrations followed the same rule).
-   `initial-value: 0px` = the SHARP floor: an at-rest, no-overflow edge has NO
-   feather (the "Shy" defect — the static `.scroll-fade-*` mask half-erased
-   the first card's chrome at rest — is structurally impossible because the
-   default is sharp and the timeline OPENS the feather only on real scroll).
+   A feathering port masks its two ends by these registered lengths, 0 by default, which
+   is a hard edge. `.fading-scroll` (base-misc.css) sets them once, from
+   `--fade-scroll-width`, on each side that feathers. They are registered so that the two
+   parts whose feather does change can tween them: a panning SegmentedTabs strip
+   (components/tabs/styles/segmented.css) and `.card-scroll-host` (components/card/scroll.css).
+   `inherits: false`, so a port never passes its feather to a port inside it.
 
-   These customs are INTERNAL (not a public token). The public knob is
-   `--fade-scroll-width` (offsets-sizing.css). Co-registered HERE (the consuming
-   CSS file) per the `@property --dock-morph-t` in dock.css precedent — a
-   component's typed property rides its own recipe file.
-
-   Co-written by the `useFadingScroll` JS fallback (the dual-path single writer):
-   the native `scroll(self)` timeline below owns these customs on a supporting
-   engine, the composable writes the SAME two customs when it is absent. Never
-   both — the composable feature-detect-gates OFF under timeline support.
+   They are internal. The public knob is `--fade-scroll-width` (tokens/offsets.css).
    ═══════════════════════════════════════════════ */
 @property --fade-start {
     syntax: "<length-percentage>";

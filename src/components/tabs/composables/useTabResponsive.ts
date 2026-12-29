@@ -6,7 +6,7 @@ import type { SegmentedTabOption, SegmentedTabsResponsive } from "../types";
  * Package-private composable for `SegmentedTabs.vue` (the
  * roving-focus/responsive carve). The responsive-collapse concern
  * (the `<Select>`-below-the-breakpoint fold) lives here, held under
- * the no-god-module bound — the `useTabIndicator`/`useTabDragMorph` colocation-sibling
+ * the no-god-module bound — the `useTabRovingFocus` colocation-sibling
  * pattern. The SFC IMPORTS it and binds `stripValue`/`stripOptions`/`showMobileSelect`
  * in its template + feeds `stripValue`/`stripOptions` to the indicator/roving concerns.
  *

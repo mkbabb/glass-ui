@@ -111,6 +111,16 @@
     .configurator-presets [role="group"] {
         gap: var(--configurator-preset-row-gap);
     }
+    /* The track's feathers reach into the row's own padding (`px-3`), so they are as wide
+       as it. */
+    .configurator-presets .configurator-gallery-track {
+        --fade-scroll-width: 0.75rem;
+    }
+    /* The controls port fills the aside, with the footer right under it: its foot takes no
+       reach, and the feather there lies over the port's own padding. */
+    .configurator-aside > .configurator-controls {
+        margin-block-end: 0;
+    }
 
     /* 3. The DIVIDER register — dark-adaptive. The
      *    section + inter-row dividers must survive the dark glass-floating plate:

@@ -1,50 +1,15 @@
 /*
- * scroll-driven.css — native scroll-driven CSS animations.
+ * scroll-driven.css: a progress bar on the browser's own scroll timeline
  *
- * Cascade rung after animations.css. Two token-first recipe families that move
- * the scroll-progress + stagger-reveal work OFF the main thread (the consumer
- * INP lever): the browser runs them on the compositor instead of a rAF/IO
- * listener loop in JS.
+ *   .scroll-progress — a 0..1 scaleX bar that a `scroll()` timeline drives, with no
+ *                      script. A page that wants the number in JS asks `useScrollProgress`,
+ *                      which is another instrument and not this one's fallback.
  *
- *   .scroll-progress      — a 0..1 scaleX bar driven by a `scroll()` timeline.
- *                           The `useScrollProgress` composable replacement.
- *   [data-scroll-reveal]  — fade + lift on entry, one `view()` timeline PER
- *                           child (the stagger is implicit — no setTimeout
- *                           cascade). It plays with the scroll, on the way in
- *                           only. The two-way reveal, a unit shown at a line and
- *                           hidden once it is out of view, is `v-latch`
- *                           (scroll-choreography.css).
+ * A unit that shows as it arrives and hides once it is out of view is `v-latch`
+ * (scroll-choreography.css), whose observer writes a unit's state when it flips.
  *
- * THESE RECIPES ARE THE WHOLE AXIS — there is no JS twin gating itself off behind
- * them (BK #19 W-SHIM-PURGE). The prior arrangement called itself "dual-path with a
- * single writer": `useScrollProgress` re-derived `supportsScrollTimeline()` at module
- * load and, when it held, attached NOTHING — so the composable's ref froze at its
- * mount value while reading alive at every call site. That is an inert arm, not a
- * fallback, and its one consumer opted out of it. The composable now always attaches
- * and is simply a DIFFERENT instrument: a caller who wants the NUMBER in JS asks for
- * the number; a caller who wants the compositor axis writes the class here and no JS
- * runs at all. This reveal has no JS writer; `v-latch`'s is an observer that writes a
- * unit's state when it flips, and no frame of the scroll runs script.
- *
- * Baseline: `scroll-driven-animations` = Newly Available.
- *
- * Reduced-motion is the OUTER gate: the whole `@supports` block sits under
- * `prefers-reduced-motion: no-preference`, so under PRM no scroll animation
- * attaches at all and content renders in its terminal state (the `from`
- * keyframe is never applied because the animation never binds).
- *
- * MEMBERSHIP, read off the tree. #18 deleted `ScrollNativeBody.vue`, the repo's only
- * markup writer of both selectors, and routed the missing specimen to #19 as RT-18B;
- * #19 PAID it — `demo/stories/motion/scroll.vue` mounts BOTH registers alongside the
- * `useScrollScene` spine, so the axis has one in-repo specimen showing all three
- * writers at once. The live cross-repo writers that kept both registers off the dead
- * list in the first place (RATIFICATION §1.1) stand:
- *   .scroll-progress     → fourier-analysis `web/src/components/paper/PaperView.vue:314`
- *                          (`class="paper-progress-bar scroll-progress"`).
- *   [data-scroll-reveal] → speedtest `src/components/survey/SurveyWizard.vue:88`
- *                          (the FadingScroll host; its `:641` cascade table names
- *                          `[data-scroll-reveal] > *` by rule).
- * Reach is read off the tree, never off this comment.
+ * Under `prefers-reduced-motion: reduce`, and where the browser has no scroll timelines,
+ * the bar rests at nothing.
  */
 
 /* ── Scroll progress (scroll() timeline) — drives a 0..1 scaleX bar.
@@ -81,32 +46,6 @@
             .scroll-progress {
                 animation: gl-scroll-grow auto linear;
                 animation-timeline: var(--scroll-progress-timeline, scroll(nearest block));
-            }
-        }
-    }
-}
-
-/* ── View-driven entry (view() timeline) — the reveal bound to the scroll.
- * Each child of a `[data-scroll-reveal]` scroller fades + lifts on entry. The
- * stagger is implicit in the per-element view-timeline (each child owns its
- * own timeline), so NO setTimeout cascade is needed. Horizontal scrollers add
- * `.scroll-reveal--inline` for a `view(inline)` axis. */
-@media (prefers-reduced-motion: no-preference) {
-    @supports ((animation-timeline: view()) and (animation-range: entry)) {
-        @keyframes gl-reveal-in {
-            from {
-                opacity: 0;
-                transform: translateY(var(--scroll-reveal-rise, 6px));
-            }
-        }
-        @layer components.glass {
-            [data-scroll-reveal] > * {
-                animation: gl-reveal-in auto linear both;
-                animation-timeline: view(block);
-                animation-range: entry 0% entry var(--scroll-reveal-range-end, 60%);
-            }
-            [data-scroll-reveal].scroll-reveal--inline > * {
-                animation-timeline: view(inline);
             }
         }
     }

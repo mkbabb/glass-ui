@@ -309,6 +309,10 @@
     [data-slot="select-viewport"] {
         padding: var(--overlay-viewport-inset);
         overscroll-behavior: contain;
+        /* The feather (`.fading-scroll`, which the viewport wears) lies over the inset and
+           no further, so an option at rest at an end stands clear of it. */
+        --fade-start: min(var(--fade-scroll-width), var(--overlay-viewport-inset));
+        --fade-end: min(var(--fade-scroll-width), var(--overlay-viewport-inset));
     }
 
     /* THE SHEET FORM (U/B7 D-6): below 30rem the listbox rises from the foot of

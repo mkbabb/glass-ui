@@ -5,7 +5,6 @@
 // infers its own `T` from `options` and the model.
 import type { HTMLAttributes } from "vue";
 
-import type { Motion } from "../_shared/axes";
 import type { TabActivation } from "./composables/useTabRovingFocus";
 
 /** The canonical tab/option shape — one descriptor across both materials. */
@@ -84,14 +83,5 @@ export interface SegmentedTabsProps<V extends string = string> {
      * accessible name.
      */
     responsive?: boolean | SegmentedTabsResponsive<V>;
-    /**
-     * Motion weight. `full` (default) lets the pill indicator follow a pointer
-     * and settle to the nearest tab, at its own size. Drag supplements the
-     * fully operable click and keyboard path; it is never the sole selection method.
-     * `reduced` and `off` use the click-only strip while preserving roving focus.
-     * Underline has no draggable indicator. Reduced-motion preference forces
-     * `full → reduced`.
-     */
-    motion?: Motion;
     class?: HTMLAttributes["class"];
 }

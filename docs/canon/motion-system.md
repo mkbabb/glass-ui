@@ -97,7 +97,6 @@ sourced from `springPreset("dock")` (the SPRING_PRESETS row — defined ONCE, re
 The SOTA scroll-driven CHOREOGRAPHY rides the NATIVE `scroll()`/`view()`/`timeline-scope`
 substrate — glass-ui ships the native register; **the no-Lenis/GSAP/Locomotive fence is
 binding** (a 20-40KB JS runtime the native-first identity refuses). `src/styles/scroll-
-choreography.css` mints `.scroll-build` (route-enter page-build), `.scroll-cascade` (section
-cascade), `.scroll-pin`/`.scroll-pin-stage` (scroll-pinned), and `.smooth-scroll` (native
-`scroll-behavior: smooth`, not a rAF momentum loop). All compositor-only and reduced-motion
-aware.
+choreography.css` carries the hidden state of `v-latch`, the two-way latch that shows a unit as
+it arrives and hides it once it is out of view, and `.smooth-scroll` (native `scroll-behavior:
+smooth`, not a rAF momentum loop). `src/styles/scroll-driven.css` carries `.scroll-progress`.

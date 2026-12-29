@@ -98,8 +98,8 @@ function revealChecked(list: HTMLElement): void {
 </script>
 
 <template>
-    <!-- The list is the scroll port AND the fade port, one element — so the edge
-       feather reads the same scroll state the rows scroll in. The `role="presentation"`
+    <!-- The list is the scroll port and the fade port, one element: the feather lies over
+       its own pad (styles.css), and the rows pass under it. The `role="presentation"`
        wrapper div that used to sit inside is gone: it named nothing, and an extra
        node between a listbox and its options is a node the a11y tree has to walk. -->
     <RekaComboboxContent
@@ -107,8 +107,6 @@ function revealChecked(list: HTMLElement): void {
         :aria-label="listName"
         v-bind="{ ...forwardedAttrs, ...dock.portalAttrs.value }"
         data-slot="command-list"
-        data-fade-start
-        data-fade-end
         :disable-outside-pointer-events="false"
         :force-mount="leaving || undefined"
         :data-surface="props.surface"

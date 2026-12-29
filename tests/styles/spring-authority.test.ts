@@ -241,7 +241,7 @@ describe("G-SPRING-ONE-JOB · the clock-fence arm — a spring owns its own cloc
     //     scope entirely. That row's `ContinuousMarkers.vue` site was that shape and
     //     was found by hand, NOT by this arm (the file itself died at BK #46).
     //   · a curve ALIAS other than `--transition-liquid-spatial`: only that one
-    //     indirection resolves, so `--ease-scroll-spring` · `--vt-ease` ·
+    //     indirection resolves, so `--vt-ease` ·
     //     `--dock-resize-spring` · `--enter-overlay-spring` · `--enter-menu-spring`
     //     each hide a foreign clock beside them.
     // `SOURCES` is `src` only — `demo/` is unfenced (swept clean by hand at this cut).

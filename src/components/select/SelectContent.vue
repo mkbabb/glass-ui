@@ -299,19 +299,17 @@ const onEscapeKeyDown = useLayerEscape({
                 {{ sheetName }}
             </div>
             <!-- The scroll buttons serve a mouse resting over the anchored list. The phone
-                 sheet scrolls by touch and wheel, and its fade edges show there is more, so it
+                 sheet scrolls by touch and wheel, and a row its edge cuts shows there is more, so it
                  opens without them: on an overflowing sheet they were a mount in its first
                  frame and a row of its room. -->
             <SelectScrollButton v-if="!sheet" direction="up" />
-            <!-- The viewport is the scroll port AND the fade port: one element, so the
-                 edge feather reads the SAME scroll state reka scrolls. Its inset and
+            <!-- The viewport is the scroll port and the fade port, one element: the
+                 feather lies over its own inset. That inset, the feather's width and
                  the option corner derived from it are precompiled together in
                  glass/overlay-plate.css — the law lives beside the plate it measures
                  against, not in a utility here. -->
             <RekaSelectViewport
                 data-slot="select-viewport"
-                data-fade-start
-                data-fade-end
                 :class="
                     cn(
                         'fading-scroll fading-scroll--y w-full',

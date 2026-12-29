@@ -7,8 +7,8 @@
 //     family of real-twin polylines (the SVG <polyline> grid, not a 10-row stub).
 //   · SPRING-PLAYGROUND-LIVE — dragging the response/ζ slider CHANGES the linear()
 //     readout (a runtime observation, not a static witness).
-//   · SCROLL-REGISTER — the specimen story mounts both native registers
-//     (`.scroll-progress` + `[data-scroll-reveal]`) AND the `useScrollScene` spine.
+//   · SCROLL-REGISTER — the specimen story mounts the progress bar (`.scroll-progress`)
+//     and the two-way latch (`v-latch`).
 //   · PURPLE-IDENTITY — the dominant motion accent (the plot stroke + the driven dot)
 //     resolves to the violet --viz-legendre family (oklch ~317.5°), NOT warm-red.
 //
@@ -117,27 +117,15 @@ test.describe("motion-demo (π lane — the robust /motion render, fail-CLOSED)"
         expect(after).toContain("linear(");
     });
 
-    // ── SCROLL-REGISTER DEMO: the specimen page mounts all three writers ─────────
-    // #18 deleted the merged scroll/VT story whole (route + `ScrollNativeBody`), which
-    // left this arm navigating a route that no longer existed and asserting a
-    // View-Transition reorder list that went with it. #19 rebuilt the SPECIMEN at
-    // `/motion/scroll` (RT-18B + RT-18H(b)) — the two CSS registers plus the
-    // `useScrollScene` spine — so the arm is re-trued to what the page now IS: the
-    // reorder-list clause is struck with its subject, not re-pointed at a stand-in.
-    test("the scroll-register story mounts both native registers + the JS spine", async ({ page }) => {
+    // ── SCROLL-REGISTER DEMO: the specimen page mounts the bar and the latch ─────
+    test("the scroll-register story mounts the progress bar and the latch", async ({ page }) => {
         await page.setViewportSize({ width: 1280, height: 900 });
         await page.goto("/motion/scroll", { waitUntil: "networkidle" });
 
-        const text = await page.locator("body").innerText();
-        expect(text).toContain("scroll-progress");
-        expect(text).toContain("data-scroll-reveal");
-        expect(text).toContain("useScrollScene");
-
+        await page.getByRole("button", { name: "Bar", exact: true }).click();
         await expect(page.locator(".scroll-progress")).toBeAttached();
-        await expect(page.locator("[data-scroll-reveal]")).toBeAttached();
-        // The spine WRITES its damped value — the property is present on its host,
-        // which no native timeline can produce.
-        await expect(page.locator('[style*="--scene-t"]')).toBeAttached();
+        await page.getByRole("button", { name: "Latch", exact: true }).click();
+        await expect(page.locator("[data-latch]").first()).toBeAttached();
     });
 
     // ── G-CLOSE: capture the DELTA pair (gallery, springs, scroll, bezier) ────────

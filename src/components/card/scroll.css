@@ -25,11 +25,11 @@
        (This was the contract from the class's first cut: "apply to the scroll
        wrapper inside a `<Card>`".)
 
-       THE FEATHER is the ONE edge-fade register (utilities/base-misc.css
-       §FADING-SCROLL): the same registered ramp custom, the same
-       `--fade-scroll-width` (16px) public knob, the same keyframe. Only the mask
-       shape is restated — that register's own idiom, stated three times in its
-       own file for its three axes.
+       THE FEATHER reads the edge register (utilities/base.css §FADING-SCROLL): the
+       same registered width and the same `--fade-scroll-width` (16px) public knob. A
+       FadingScroll's feather is fixed over the port's own padding; this host has none to
+       lay it over, so its feather closes over the last of the scroll instead. A port that is
+       both (`<FadingScroll class="card-scroll-host">`) keeps the FadingScroll's.
 
        THE TRAILING EDGE ONLY. A mask is fixed to the padding box, not to the
        scrolled content, so a leading ramp would feather the STICKY header this
@@ -44,6 +44,8 @@
            answers by moving the scroll back across the threshold, which flips the
            header again. The host keeps its scroll where the reader put it. */
         overflow-anchor: none;
+    }
+    .card-scroll-host:where(:not(.fading-scroll)) {
         mask-image: linear-gradient(
             to bottom,
             black calc(100% - var(--fade-end)),
@@ -52,7 +54,15 @@
     }
 
     @supports (animation-timeline: scroll()) {
-        .card-scroll-host {
+        @keyframes gl-fade-end-out {
+            from {
+                --fade-end: var(--fade-scroll-width);
+            }
+            to {
+                --fade-end: 0px;
+            }
+        }
+        .card-scroll-host:where(:not(.fading-scroll)) {
             animation: gl-fade-end-out linear both;
             animation-timeline: scroll(self block);
             animation-range: calc(100% - var(--fade-scroll-width)) 100%;

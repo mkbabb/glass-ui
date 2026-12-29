@@ -13,7 +13,7 @@ import { installPress } from "../../composables/motion/engage/engageMarks";
  * Scroll behavior for the controls column.
  *
  * - `auto`   — the controls column renders a <FadingScroll axis="y"> scroll-port
- *              (sharp at rest, feathered while overflowing); controls scroll when
+ *              (a hard edge at its head, a feather at its foot); controls scroll when
  *              their intrinsic height exceeds the host. Default.
  * - `always` — same <FadingScroll> scroll-port + thin scrollbar. Use when
  *              authors want a fixed-height studio regardless of content.
@@ -344,8 +344,7 @@ const containerStyle = computed(() => {
 // The controls column uses <FadingScroll axis="y">. The
 // `never` mode does NOT scroll (the host owns overflow — a popover/sheet host),
 // so it renders a plain `<div>`; `auto`/`always` render the FadingScroll
-// scroll-port (which sets `overflow-y: auto` itself + drives the per-edge
-// scroll-state mask — sharp at rest, feathered while overflowing). `scrollMode`
+// scroll port, which sets `overflow-y: auto` itself. `scrollMode`
 // thus selects the wrapper element, not a class.
 const controlsScrolls = computed(() => props.scrollMode !== "never");
 
@@ -444,12 +443,14 @@ installPress();
         >
             <!-- Controls column (layered config body) —
                  the `auto`/`always` scroll modes render the <FadingScroll axis="y">
-                 scroll-port (sharp at rest, feathered while overflowing) off the
-                 retired `.scroll-fade-y` mask; `never` renders a plain div (the
-                 host owns overflow). -->
+                 scroll port; `never` renders a plain div (the host owns overflow). The
+                 port fills the aside from edge to edge, so its first section stands at
+                 the aside's own edge, hard, and its foot feathers over its own padding
+                 (styles.css). -->
             <FadingScroll
                 v-if="controlsScrolls"
                 axis="y"
+                :fade-start="false"
                 class="configurator-controls flex-1 min-h-0 scrollbar-thin"
             >
                 <slot

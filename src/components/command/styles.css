@@ -181,11 +181,9 @@
            viewport tightens. It used to be a bare `60vh`, which on mobile measures
            against the *largest* viewport and so let the list run under the URL bar. */
         max-height: var(--overlay-max-block);
-        /* The BLOCK axis is `.fading-scroll--y`'s (utilities/base-misc.css) — the list
-           composes it for the edge feather, and that class already declares
-           `overflow-y: auto`. Re-declaring it here was a same-value duplicate: one
-           authority per axis, so only the inline axis this component actually owns is
-           stated. */
+        /* The block axis is `.fading-scroll--y`'s (utilities/base-misc.css): the list
+           wears it for the edge feather, and that class declares `overflow-y: auto`, so
+           only the inline axis is stated here. */
         overflow-x: hidden;
         /* A scroll that reaches the list's end stops there: the page behind it, or the
            Dialog's body around it, does not take the rest. */
@@ -194,6 +192,11 @@
         /* The plate pad — one axis, `--overlay-pad` 12, shared with the menu family.
            `--panel-padding`'s 6 was a fourth number off the space series. */
         padding: var(--overlay-pad);
+        /* The feather is as wide as that pad, so the first and last rows stand clear of it
+           where the list rests at an end. A list given less padding of its own fades over
+           what it has (`.fading-scroll`, utilities/base-misc.css). */
+        --fade-start: min(var(--fade-scroll-width), var(--overlay-pad));
+        --fade-end: min(var(--fade-scroll-width), var(--overlay-pad));
     }
 
     .command__group {

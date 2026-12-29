@@ -1,31 +1,26 @@
 <script setup lang="ts">
-// FadingScroll — the library's single scroll-state-driven edge-fade primitive
-// A thin default-slotted scroll-port wrapper: the root IS
-// the scroll port, the default slot IS the scrolled content. The start edge
-// feathers ONLY past `scroll > 0`, the end edge ONLY while trailing overflow
-// remains — so the at-rest no-overflow edge is SHARP (the "Shy" defect,
-// where the static `.scroll-fade-*` mask half-erased the first card's chrome at
-// rest, is structurally impossible here).
-//
-// DUAL-PATH, single writer (mirrors `scroll-driven.css` / `useScrollProgress`):
-//   - NATIVE PRIMARY: the `.fading-scroll` CSS recipe (utilities/base.css) drives
-//     the per-edge `--fade-start` / `--fade-end` mask-width customs off a
-//     `scroll(self inline|block)` timeline inside an `@supports
-//     (animation-timeline: scroll())` block — ZERO JS on a supporting engine.
-//   - JS FALLBACK: `useFadingScroll` writes the SAME customs, feature-detect-gated
-//     OFF when the native timeline is supported (no double-feather).
-// The CSS axis is selected by `data-fade-axis` (the root attr); the fallback
-// reads the same `axis` prop.
-import { computed, ref, toRef, watch } from "vue";
-import { useFadingScroll } from "./composables/useFadingScroll";
+// FadingScroll: a scroll port with a fixed feather at each end. The root is the port and
+// the default slot its content. The feathers never change: each covers padding of the
+// port's own, so content at rest at an end stands clear of it and content that scrolls
+// passes under it. The stylesheet draws it all (`.fading-scroll`, utilities/base-misc.css);
+// no script reads the scroll and nothing is written while it moves.
+import { computed } from "vue";
 
 const props = withDefaults(
     defineProps<{
         /** Scroll axis. `"x"` is the horizontal strip, `"y"` the vertical column. Default `"x"`. */
         axis?: "x" | "y";
-        /** Feather the start edge once scrolled past the start. Default `true`. */
+        /**
+         * Feather the start edge: content that has scrolled past the start fades under it,
+         * and at the start it stands clear. `false` draws a hard edge there and leaves the
+         * port no room of its own on that side. Default `true`.
+         */
         fadeStart?: boolean;
-        /** Feather the end edge while trailing overflow remains. Default `true`. */
+        /**
+         * Feather the end edge: content still to come fades under it, and at the end the
+         * last of it stands clear. `false` draws a hard edge there and leaves the port no
+         * room of its own on that side. Default `true`.
+         */
         fadeEnd?: boolean;
         /** Name the scroll port and expose it as a region. */
         ariaLabel?: string;
@@ -35,27 +30,11 @@ const props = withDefaults(
     { axis: "x", fadeStart: true, fadeEnd: true },
 );
 
-const rootRef = ref<HTMLElement | null>(null);
 const namedRegion = computed(() => Boolean(props.ariaLabel || props.ariaLabelledby));
-
-// The JS fallback. On a native-`scroll(self)`-supporting engine this attaches
-// nothing (the CSS recipe is the sole writer); otherwise it writes the per-edge
-// customs off the live scroll state. Single writer either way.
-const fadingScroll = useFadingScroll(rootRef, {
-    axis: toRef(props, "axis"),
-    fadeStart: toRef(props, "fadeStart"),
-    fadeEnd: toRef(props, "fadeEnd"),
-});
-
-watch(
-    () => [props.axis, props.fadeStart, props.fadeEnd],
-    fadingScroll.measure,
-);
 </script>
 
 <template>
     <div
-        ref="rootRef"
         class="fading-scroll"
         :class="axis === 'y' ? 'fading-scroll--y' : 'fading-scroll--x'"
         :data-fade-axis="axis"

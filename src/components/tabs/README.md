@@ -77,9 +77,8 @@ deforms the indicator.
 
 State is `[data-active]`, presence-gated, on both semantics. `[aria-pressed]` and
 `[aria-selected]` are two spellings of one fact, and a paint rule that picks one is
-dead on the other — which is how the drag bootstrap came to key `aria-pressed` and
-leave the liquid tab dead on every `role="tablist"` strip. The ARIA attributes
-themselves are untouched: they are the accessibility contract, not the paint hook.
+dead on the other. The ARIA attributes themselves are untouched: they are the
+accessibility contract, not the paint hook.
 
 ---
 
@@ -182,11 +181,10 @@ src/components/tabs/
 ├── composables/
 │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
-│   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
-│   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
+│   └── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
 ├── styles/
 │   ├── segmented.css          # the material grammar, the glide and the rest paint
-│   └── drag.css               # the liquid-tab drag affordance + travel occlusion
+│   └── drag.css               # the grab affordance of the dock's layer switcher
 └── index.ts                   # the package barrel
 ```
 
@@ -197,7 +195,7 @@ neither did when the map was written. The engine is the library-wide
 `useSelectionIndicator`, not a tabs-local leaf. The `styles/` pair was on disk and
 absent from the map, so the map understated the dir in both directions.]
 
-The SFC is the carved shell: the responsive-collapse, roving-focus and drag concerns
+The SFC is the carved shell: the responsive-collapse, roving-focus and overflow concerns
 live in their colocated `composables/` leaves, which the SFC IMPORTS back — it does
 not inline them.
 
@@ -223,8 +221,9 @@ edit. A consumer row that wants the same colour-only hover writes
 - `useTabRovingFocus` — the WAI-ARIA tablist/toolbar roving-tabindex machine
   (exactly one `tabindex="0"`, axis-derived arrows, Home/End, disabled-skip). Do
   not hand-roll a second keyboard handler.
-- `useTabDragMorph` — the `:draggable` pull/drag-to-morph liquid-tab gesture,
-  composing the shared `useDragMorph` primitive. Do not fork a second drag engine.
+
+A tab is chosen by a press or by the arrow keys. The strip takes no drag: a swipe over
+one that overflows pans it.
 
 ---
 

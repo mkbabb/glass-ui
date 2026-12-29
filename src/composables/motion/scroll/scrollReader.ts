@@ -71,8 +71,8 @@ function readExtent(source: ScrollSource): number {
  * Attach ONE rAF-coalesced scroll listener to the source and call `onTick(reader)`
  * once per scroll burst (a single in-flight frame). The `onTick` callback reads the
  * live `position()`/`extent()` off the returned reader. The listener is the SAME
- * `{ passive: true }` scroll listener `useScrollTracker` and `useFadingScroll`
- * already used — factored to ONE site.
+ * `{ passive: true }` scroll listener `useScrollTracker` already used — factored to ONE
+ * site.
  *
  * @param source the scroll source (element / Window / null)
  * @param onTick called once per coalesced scroll frame with the live reader
@@ -86,7 +86,7 @@ export function createScrollReader(
 
     function schedule(): void {
         // The one-shot coalescing guard — at most one in-flight frame per burst (the
-        // `useScrollProgress`/`useFadingScroll` fallback idiom, NOT a free-running loop).
+        // `useScrollProgress` fallback idiom, NOT a free-running loop).
         if (rafId) return;
         if (typeof requestAnimationFrame !== "function") {
             // SSR / a test runner with no rAF: run synchronously (the listener still

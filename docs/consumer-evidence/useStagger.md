@@ -20,5 +20,5 @@ bar. `useStagger` ships unchanged on the `/motion-core` engine-free surface.
 ## Note
 
 `useStaggerReveal` (the IO-gated cousin) is DELETED at REDUCTION W3 (A11 ∩ R6) — zero
-consumers anywhere, its `[data-scroll-reveal]` CSS recipe is the replacement. `useStagger` is
+consumers anywhere; `v-latch` shows a unit as it arrives. `useStagger` is
 the keeper, never the reverse.

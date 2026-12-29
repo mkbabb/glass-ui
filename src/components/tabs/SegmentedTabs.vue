@@ -27,12 +27,9 @@ import {
 // indicator always measures via JS, so Chrome and Safari paint the same pixels by
 // construction.
 import { useSelectionGroup } from "../../composables/motion/morph/useSelectionGroup";
-import { useTabDragMorph } from "./composables/useTabDragMorph";
 import { useTabResponsive } from "./composables/useTabResponsive";
 import { useStripReading } from "./composables/useStripOverflow";
 import type { SegmentedTabOption, SegmentedTabsProps } from "./types";
-// Motion weight is the sole drag-enrichment axis.
-import { useMotionAxis } from "../_shared/useMotionAxis";
 import { installPress } from "../../composables/motion/engage/engageMarks";
 
 const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
@@ -41,9 +38,6 @@ const props = withDefaults(defineProps<SegmentedTabsProps<T>>(), {
     activation: "automatic",
     responsive: false,
 });
-
-// Resolved `full` motion arms drag enrichment; the other modes keep selection intact.
-const motionAxis = useMotionAxis(() => props.motion);
 
 // Vue 3.5 defineModel — single-select, typed by the options' value union `T`
 // (`string` by default). (The multi-select array model retired with the
@@ -135,26 +129,6 @@ onBeforeUpdate(() => {
     buttonRefs.value = [];
 });
 
-
-// ── Liquid tab motion ───────────────────────────────────────────────────
-//
-// The drag-morph wiring (the center-anchored snap targets, the `useDragMorph` call,
-// the option/axis refresh watchers) lives in the colocated
-// `useTabDragMorph` composable. The SFC binds `drag.dragging` and `dragEnabled`;
-// useElementMorph owns
-// the gesture transform.
-// template; the drag is the `pill` material ONLY + the `:draggable` opt-in.
-const { dragEnabled, drag } = useTabDragMorph({
-    indicatorRef,
-    isVertical,
-    isUnderline,
-    // Drag arms only for resolved `full` motion.
-    draggable: () => motionAxis.armed.value,
-    stripOptions,
-    buttonRefs,
-    model,
-});
-
 // The mobile Select emits an untyped value; it resolves through the options, so
 // the model only ever receives one of them.
 function onMobileUpdate(value: unknown) {
@@ -207,10 +181,8 @@ installPress();
         :aria-orientation="
             isTabsSemantic ? (isVertical ? 'vertical' : 'horizontal') : undefined
         "
-        :data-motion="motionAxis.dataMotion.value"
         :data-shape="barShape"
         :data-overflow="strip.overflow.value"
-        :style="motionAxis.hostStyle.value"
         :class="
             cn(
                 'segmented-tabs',
@@ -253,9 +225,7 @@ installPress();
         >
             <!-- THE ONE indicator node — both materials, every engine, always present.
                  `aria-hidden` because it is pure decoration and would otherwise be a
-                 non-`tab` element child of a `role="tablist"`. When draggable it carries
-                 the `.glass-drag-grabbable` rest affordance + the `.glass-drag-lift`
-                 grabbed state; the shared morph engine owns its compositor offset. -->
+                 non-`tab` element child of a `role="tablist"`. -->
             <div
                 ref="indicatorRef"
                 aria-hidden="true"
@@ -268,8 +238,6 @@ installPress();
                     // pill is glass; the underline composes the shared paper ink-mark
                     // register, which this makes its FIRST real class consumer.
                     isUnderline ? 'paper-ink-mark' : 'glass-capsule',
-                    dragEnabled && 'glass-drag-grabbable',
-                    dragEnabled && drag.dragging.value && 'glass-drag-lift',
                 ]"
                 :style="singleSliderStyle"
             />

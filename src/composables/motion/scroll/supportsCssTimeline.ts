@@ -47,8 +47,8 @@ export function supportsScrollTimeline(): boolean {
 }
 
 /**
- * Genuine support for a `view()` timeline + `animation-range` (the
- * `[data-scroll-reveal]` recipe). The `view()` value carries the range probe
+ * Genuine support for a `view()` timeline + `animation-range`. The `view()` value
+ * carries the range probe
  * implicitly — an engine new enough for `view()` carries `animation-range`.
  */
 export function supportsViewTimeline(): boolean {

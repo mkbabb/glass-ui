@@ -222,6 +222,10 @@ onBeforeUnmount(() => mql?.removeEventListener("change", onPointerChange));
     max-inline-size: min(60vw, 42rem);
     flex: 1 1 auto;
     white-space: nowrap;
+    /* The seats beside the strip stand closer than its feather is wide, so the feather is
+       narrower and lies over the strip's own padding. */
+    --fade-scroll-width: 0.5rem;
+    margin-inline: 0;
 }
 .demo-bottom-dock__tabs > * {
     flex: 0 0 auto;

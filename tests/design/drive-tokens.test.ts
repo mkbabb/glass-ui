@@ -17,7 +17,7 @@ import { describe, expect, it } from "vitest";
 // of the table's twelve rows, not on `--card-press-t` alone: none
 // is registered there, `--dock-morph-t` is registered in `components/dock/styles/index.css`,
 // and the remaining ten are choreography knobs the table's own preamble distinguishes
-// from the registered 0..1 scalars (`--scroll-cascade-rise` is a length; registering it
+// from the registered 0..1 scalars (`--scroll-reveal-rise` is a length; registering it
 // would be a fiction). So the assertion is scoped to what was measured and to what the
 // defect actually is: EXISTENCE. The registration gap is recorded in the lane record,
 // not asserted here.

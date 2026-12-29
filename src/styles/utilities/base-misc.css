@@ -1,8 +1,7 @@
 /* utilities/base-misc.css
    The @layer components FORM/INTERACTION TAIL — depth-text,
-   preserve-3d, ios input fix, fading-scroll (scroll-state-driven edge fade) +
-   the @supports (animation-timeline: scroll()) native path, deferred-section,
-   gold-shimmer, kbd.
+   preserve-3d, ios input fix, fading-scroll (the fixed edge feather),
+   deferred-section, gold-shimmer, kbd.
    this partial holds the post-tap-squish tail so
    each partial stays under the no-god-module 500-line bound. @import-ed by
    utilities.css IMMEDIATELY AFTER base.css — two adjacent same-`@layer
@@ -37,26 +36,30 @@
         font-size: max(1rem, 1em);
     }
 
-    /* ── Fading scroll — the scroll-STATE-driven edge fade ──
-       `<FadingScroll>`'s recipe. Each edge's ramp width is a registered
-       `--fade-start` / `--fade-end` custom (above, default 0px = SHARP), driven
-       by the
-       `scroll(self)` timeline so the start edge feathers only past `scroll > 0`
-       and the end edge only while trailing overflow remains.
+    /* ── Fading scroll: a scroll port with a fixed feather at each end ──
+       `<FadingScroll>`'s recipe; the root is the port. The feathers never change. On each
+       side that feathers (`data-fade-start`, `data-fade-end`) the port pads itself by the
+       feather's width, `--fade-scroll-width`, and reaches out of its place by as much, so
+       at rest the feather covers empty padding and the content keeps its place, whole.
+       Scrolled content passes under it. Native scroll alone: no timeline, no script, and
+       nothing to animate.
 
-       The root IS the scroll port (the component sets overflow via the consumer's
-       utilities — `overflow-x-auto` / `overflow-y-auto` come from the class the
-       consumer passes; the axis floor below sets the OTHER axis). The 4-stop
-       mask reads the two customs; at rest both are 0px so the gradient is a flat
-       opaque pass-through (no feather). */
+       A port that feathers measures its content (`content-box`), so a width, height or cap
+       set on it leaves the content the room it names, whatever the feather adds outside.
+
+       Where the port has no room to reach into (it fills a plate, or a neighbour stands
+       closer than the feather is wide), take the reach back with a margin of 0 on that
+       side; the feather then lies over the port's own padding, inside its place. A part
+       whose list pads itself (the Select's, the Command's) wears the class without the two
+       attributes and sets the internal widths to its own pad.
+
+       The second mask layer keeps the port's content box opaque, so a feather never passes
+       the padding under it: a port padded by less than its feather is wide fades over that
+       padding alone, and its content at rest is still whole. */
     .fading-scroll {
-        /* The start is the edge the row reads from. */
-        --_fade-to: to right;
-        /* The base mask is axis-specialized by the modifier classes below. The
-           default-x case uses the inline ramp; the y case the block ramp. */
         mask-image:
             linear-gradient(
-                var(--_fade-to),
+                var(--_fade-direction),
                 transparent 0,
                 black var(--fade-start),
                 black calc(100% - var(--fade-end)),
@@ -65,40 +68,49 @@
             linear-gradient(black, black),
             linear-gradient(black, black),
             linear-gradient(black, black),
+            linear-gradient(black, black),
             linear-gradient(black, black);
+        mask-clip: border-box, content-box, border-box, border-box, border-box, border-box;
     }
-    .fading-scroll:dir(rtl) {
-        --_fade-to: to left;
+    .fading-scroll:where([data-fade-start], [data-fade-end]) {
+        box-sizing: content-box;
+    }
+    .fading-scroll:where([data-fade-start]) {
+        --fade-start: var(--fade-scroll-width);
+    }
+    .fading-scroll:where([data-fade-end]) {
+        --fade-end: var(--fade-scroll-width);
     }
     .fading-scroll--x {
+        --_fade-direction: to right;
         overflow-x: auto;
-        mask-image:
-            linear-gradient(
-                var(--_fade-to),
-                transparent 0,
-                black var(--fade-start),
-                black calc(100% - var(--fade-end)),
-                transparent 100%
-            ),
-            linear-gradient(black, black),
-            linear-gradient(black, black),
-            linear-gradient(black, black),
-            linear-gradient(black, black);
+    }
+    .fading-scroll--x:where(:dir(rtl)) {
+        --_fade-direction: to left;
+    }
+    .fading-scroll--x:where([data-fade-start]) {
+        margin-inline-start: calc(-1 * var(--fade-scroll-width));
+        padding-inline-start: var(--fade-scroll-width);
+        scroll-padding-inline-start: var(--fade-scroll-width);
+    }
+    .fading-scroll--x:where([data-fade-end]) {
+        margin-inline-end: calc(-1 * var(--fade-scroll-width));
+        padding-inline-end: var(--fade-scroll-width);
+        scroll-padding-inline-end: var(--fade-scroll-width);
     }
     .fading-scroll--y {
+        --_fade-direction: to bottom;
         overflow-y: auto;
-        mask-image:
-            linear-gradient(
-                to bottom,
-                transparent 0,
-                black var(--fade-start),
-                black calc(100% - var(--fade-end)),
-                transparent 100%
-            ),
-            linear-gradient(black, black),
-            linear-gradient(black, black),
-            linear-gradient(black, black),
-            linear-gradient(black, black);
+    }
+    .fading-scroll--y:where([data-fade-start]) {
+        margin-block-start: calc(-1 * var(--fade-scroll-width));
+        padding-block-start: var(--fade-scroll-width);
+        scroll-padding-block-start: var(--fade-scroll-width);
+    }
+    .fading-scroll--y:where([data-fade-end]) {
+        margin-block-end: calc(-1 * var(--fade-scroll-width));
+        padding-block-end: var(--fade-scroll-width);
+        scroll-padding-block-end: var(--fade-scroll-width);
     }
 
     /* The port is a Tab stop. Its ring is the house ring, drawn inside the port, since
@@ -109,8 +121,8 @@
     .fading-scroll {
         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
         outline-offset: calc(-1 * var(--focus-ring-width));
-        mask-size: 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
-        mask-position: 0 0, top, bottom, left, right;
+        mask-size: 100% 100%, 100% 100%, 100% 0, 100% 0, 0 100%, 0 100%;
+        mask-position: 0 0, 0 0, top, bottom, left, right;
         mask-repeat: no-repeat;
         /* Its legs under reduced motion too (utilities/a11y-overrides.css). */
         --_transition-reduced:
@@ -124,86 +136,11 @@
         outline: var(--focus-ring-width) solid var(--focus-ring-color);
         mask-size:
             100% 100%,
+            100% 100%,
             100% var(--focus-ring-width),
             100% var(--focus-ring-width),
             var(--focus-ring-width) 100%,
             var(--focus-ring-width) 100%;
-    }
-
-    /* The NATIVE primary path: drive the per-edge customs off a `scroll(self)`
-       timeline — ZERO JS on a supporting engine (the `scroll-driven.css` /
-       Baseline-Newly-Available bar). UNLIKE `scroll-driven.css` this is NOT
-       wrapped in `prefers-reduced-motion: no-preference` — the fade is a
-       LEGIBILITY cue, not motion, so it stays present under PRM (it merely stops
-       interpolating; the discrete overflow-edge presence stays correct, and the
-       registered customs make even the static endpoints land right). */
-    @supports (animation-timeline: scroll()) {
-        /* The start edge: from sharp (0) to feathered, completing within the
-           first `--fade-scroll-width` of scroll — so at `scroll = 0` the start is
-           SHARP and it ramps in only once the user genuinely scrolls past. */
-        @keyframes gl-fade-start-in {
-            from {
-                --fade-start: 0px;
-            }
-            to {
-                --fade-start: var(--fade-scroll-width);
-            }
-        }
-        /* The end edge: feathered while trailing overflow remains, ramping OUT to
-           sharp over the last `--fade-scroll-width` of scroll — so at the scroll
-           end (no trailing overflow) the end is SHARP. */
-        @keyframes gl-fade-end-out {
-            from {
-                --fade-end: var(--fade-scroll-width);
-            }
-            to {
-                --fade-end: 0px;
-            }
-        }
-        /* x axis — `scroll(self inline)`; two animations on the ONE element, each
-           gated by `animation-range` to the start / end sliver of the scroll
-           distance. `fadeStart`/`fadeEnd` props toggle their respective
-           animation off via the `[data-fade-*]` presence attrs. */
-        .fading-scroll--x[data-fade-start] {
-            animation: gl-fade-start-in linear both;
-            animation-timeline: scroll(self inline);
-            animation-range: 0 var(--fade-scroll-width);
-        }
-        .fading-scroll--x[data-fade-end] {
-            animation: gl-fade-end-out linear both;
-            animation-timeline: scroll(self inline);
-            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
-        }
-        /* BOTH edges on one element compose as two named animations. */
-        .fading-scroll--x[data-fade-start][data-fade-end] {
-            animation:
-                gl-fade-start-in linear both,
-                gl-fade-end-out linear both;
-            animation-timeline: scroll(self inline), scroll(self inline);
-            animation-range:
-                0 var(--fade-scroll-width),
-                calc(100% - var(--fade-scroll-width)) 100%;
-        }
-        /* y axis — `scroll(self block)`. */
-        .fading-scroll--y[data-fade-start] {
-            animation: gl-fade-start-in linear both;
-            animation-timeline: scroll(self block);
-            animation-range: 0 var(--fade-scroll-width);
-        }
-        .fading-scroll--y[data-fade-end] {
-            animation: gl-fade-end-out linear both;
-            animation-timeline: scroll(self block);
-            animation-range: calc(100% - var(--fade-scroll-width)) 100%;
-        }
-        .fading-scroll--y[data-fade-start][data-fade-end] {
-            animation:
-                gl-fade-start-in linear both,
-                gl-fade-end-out linear both;
-            animation-timeline: scroll(self block), scroll(self block);
-            animation-range:
-                0 var(--fade-scroll-width),
-                calc(100% - var(--fade-scroll-width)) 100%;
-        }
     }
 
     /* ── Deferred section — render-skip an offscreen subtree ──────

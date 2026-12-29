@@ -11,43 +11,11 @@
    view-transition.css — every visual knob a token so a consumer retunes without
    editing library source. */
 :root {
-    /* SCROLL-DRIVEN (scroll-driven.css). These are the recipes' OWN knobs — the
-       registers have no JS twin to stay in step with (BK #19 struck
-       `useScrollProgress`'s inert CSS-primary arm; the composable is now simply a
-       different instrument, not a fallback path).
-       `--scroll-progress-scroller` is RETIRED (clean break,
-       no alias): the recipe reads a FULL-value `--scroll-progress-timeline` (default
-       `scroll(nearest block)`), never a `<dashed-ident>` fragment inside `scroll()`. */
+    /* The latch's rise (`v-latch`): how far a unit travels from the edge it comes in by.
+       A progress bar's timeline is `--scroll-progress-timeline`, a whole value
+       (default `scroll(nearest block)`). */
     --scroll-reveal-rise: 6px;
-    --scroll-reveal-range-end: 60%;
 
-    /* The scroll-CHOREOGRAPHY register knobs (the page-build /
-       section-cascade recipes in scroll-choreography.css). These
-       EXTEND the --scroll-reveal-* substrate above; the existing three are READ-ONLY
-       (the cascade COMPOSES them, it never re-tunes them). All distances are
-       compositor (transform) channels; the clocks are the per-spring settle clocks
-       (scheme-motion.css), threaded, never re-tuned. */
-    /* The page-build `.scroll-build` recipe is RETIRED; route navigation is owned
-       by the native View Transition substrate, not a per-child stagger. The
-       `--scroll-build-rise`/`--scroll-build-step` tokens are deleted with it; the ONE
-       surviving reader (the StoryHero `<h1>` entrance rise) owns its own
-       `--story-hero-rise` distance with an inline fallback default
-       (`translateY(var(--story-hero-rise, 1.5rem))` in demo/stories/story-hero.css),
-       so the library mints no src token here (the demo register's own knob). */
-    /* .scroll-cascade — the orchestrated section cascade (the per-child view()
-       timeline, the spring-clocked coupled build). The rise lifts the bare
-       --scroll-reveal-rise 6px to a perceptible SOTA build; the range-end is the
-       reveal window (a touch tighter than the bare reveal so each section lands
-       crisply rather than dragging a long fade tail). The build rides the world
-       curve over that range, and the range is the curve's whole length, so the build
-       lands at 45 % of the entry. The column-stagger delay is the opt-in
-       .scroll-cascade--columns grid-variant knob, a range PERCENTAGE, NOT a time: it
-       is ADDED to the `%` range-end and scaled by the per-child `--col` index, so a
-       `60ms` time would make the calc invalid `% + ms`. Column N lands at 45 % plus
-       6 % a column. */
-    --scroll-cascade-rise: 1.25rem;
-    --scroll-cascade-range-end: 45%;
-    --scroll-cascade-column-stagger: 6%;
     /* TOP-LAYER (animations.css §TOP-LAYER). The `@starting-style` entry/exit
        grammar for native `<dialog>` / `[popover]` glass surfaces. The backdrop dim
        uses the house alpha-derivative `color-mix(in srgb, var(--background) Npct,

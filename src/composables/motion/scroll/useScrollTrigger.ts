@@ -25,7 +25,7 @@
 // is the legitimate JS-on-a-native-engine case: the ramp is native, the EVENTS are
 // JS, one reader.
 //
-// PRM (the discrete-events-survive model, the useFadingScroll precedent). Under
+// PRM (the discrete-events-survive model). Under
 // `prefers-reduced-motion: reduce` the continuous `progress` ramp drops to a
 // DISCRETE snap (the native CSS ramp's interpolation drops via the outer PRM gate;
 // the JS `progress` snaps to the nearest endpoint) — but `onCross`/`onEnter`/
@@ -230,8 +230,8 @@ export function useScrollTrigger(
         // storm); the crossing direction is read off the position delta (so a tiny
         // jitter at the boundary does not re-fire — the trigger is below `flipDeltaPx`
         // tolerance only matters for the `direction` ref, the crossing itself is the
-        // strict past/not-past flip). The crossing events fire under PRM too (the
-        // useFadingScroll discrete-survives model) — they are NOT gated on `reduced`.
+        // strict past/not-past flip). The crossing events fire under PRM too — they are
+        // NOT gated on `reduced`.
         for (let i = 0; i < triggers.length; i++) {
             const t = triggers[i];
             const px = resolveTriggerPx(t.at, reader);

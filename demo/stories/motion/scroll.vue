@@ -8,7 +8,7 @@ import StoryVariantRow from "../../chassis/variants/StoryVariantRow.vue";
 import StoryCode from "../../chassis/code/StoryCode.vue";
 import ScrollStage from "./scroll.stage.vue";
 
-const mode = ref<"bar" | "rim" | "reveal" | "latch">("rim");
+const mode = ref<"bar" | "rim" | "latch">("rim");
 
 const snippet = `<script setup>
 import { ref } from "vue";
@@ -59,7 +59,6 @@ useScrollLatch({ root: column });
                     :options="[
                         { value: 'bar', label: 'Bar' },
                         { value: 'rim', label: 'Rim' },
-                        { value: 'reveal', label: 'Reveal' },
                         { value: 'latch', label: 'Latch' },
                     ]"
                 />
