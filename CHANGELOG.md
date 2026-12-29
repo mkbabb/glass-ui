@@ -3,7 +3,7 @@
 ## 11.4.2 — 2026-12-29
 
 A patch on 11.4.1. Nothing is added, removed or renamed, and at the usual text sizes a page
-at rest looks as it did.
+at rest looks as it did, but for a few Select triggers styled in ways listed under Select.
 
 ### DataTable
 
@@ -27,19 +27,32 @@ at rest looks as it did.
   control set closer than that gives up a little of its near edge to it. The thumb's part is
   its `::after`. If you draw a mark there, your rule wins and the mark stays where it was;
   the thumb's own target is then the mark's.
+- In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
 - On touch nothing changes: the target is the 44px it was.
 
 ### Select
 
 - **A Select grows with its text.** Text a reader had enlarged was cut at the trigger's
   height. Now that height is the least one: at twice the text size the value wraps and the
-  trigger gets taller. At the usual sizes every height is the one you had, whether from the
-  rung, a class (`h-8`, `h-auto`) or your CSS.
-  - A trigger with a `min-height` of your own and no height keeps to it when the text grows;
-    add `h-auto` and it grows.
-  - Under a mouse a trigger with a set height no longer takes block padding from your CSS. It
-    painted nothing there, since the value is centred. If your CSS sets `height: auto` on a
-    trigger, use the class `h-auto`, or its padding goes.
+  trigger gets taller. At the usual sizes a trigger keeps the height it had from the rung or
+  from a class (`h-8`, `h-auto`, `h-full`), with four exceptions, all from what your page adds:
+  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.**
+    It reads as enlarged text, so a long value wraps and the trigger grows: 24px type on a
+    32px line goes from 40px to 102px where the value takes three lines. The type classes
+    `text-heading`, `text-title`, `text-display*` and `text-2xl` and up don't do this: the
+    trigger keeps its height and its one line, and doesn't grow with the text either. For one
+    line in type of your own, set `-webkit-line-clamp: 1` on the trigger's `span`.
+  - **`height: auto` in your own CSS, or a percentage of a parent with no height.** Under a
+    mouse the trigger loses its block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps
+    its height, or set a `min-height`.
+  - **Content taller than the trigger**, such as two lines of your own markup. It stood out
+    past the edge, and now the trigger holds it: 40px becomes 51.2px for two lines.
+  - **A height less than one line and the border.** `h-6` goes from 24px to 26.6px.
+- Under a mouse a trigger with a set height no longer takes block padding from your CSS or
+  your class. Even padding painted nothing there, since the value is centred. If yours is
+  uneven, to move the value up or down, it no longer does.
+- A trigger with a `min-height` of your own and no height keeps to it when the text grows;
+  add `h-auto` and it grows. One with `h-full` grows only where its parent does.
 
 ### Motion
 
