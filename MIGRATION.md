@@ -145,7 +145,7 @@ name.
   matches the text allows for the compiled form: an attribute's value has no quotes
   (`[data-side=bottom]`), and spaces may differ.
 
-  | 11.4 path under `dist/` | 12.0.0 |
+  | 11.5 path under `dist/` | 12.0.0 |
   | --- | --- |
   | `components/<part>/styles.css` | `styles/<part>.css` |
   | `components/card/scroll.css` | in `styles/card.css` |
@@ -337,7 +337,8 @@ name.
 
   For a ring drawn inside the box (`inset var(--focus-ring-shadow)`), the offset is
   `calc(-1 * var(--focus-ring-width))`. A site that declares `--focus-ring-shadow` itself
-  keeps it. `--focus-ring-offset` is not in 11.4.0, so make this change with the upgrade.
+  keeps it. `--focus-ring-offset` comes with 11.5.0: on an older version, make this change with
+  the upgrade.
 
   **A ring that eases rests as a clear outline.** Where the rule had a transition on
   `box-shadow`, move the outline to the element itself, transparent, and change only its colour
