@@ -510,3 +510,10 @@ was deployed from this Mac. `land-1140-3/SITES.md` was not edited, since 11.4.0 
 - No server, browser or script of this seat is running (checked at 09:10:37; `seat.lock` and
   `seat.want` gone, no guard run marker names the seat). No push was made, and master was not
   merged or pushed.
+
+## Published, 2026-12-29 (the orchestrator)
+
+- The owner connected npm's trusted publisher (GitHub, mkbabb/glass-ui, release.yml; id 9a15395f-a099-45c9-babd-04cca7025358, read back from the registry). release.yml run 50916493122, attempt 3, started 15:19 and published 11.4.0 through it, with provenance. Attempts 1 and 2 were refused on the token (E404, EOTP).
+- The registry served 11.4.0 from 20:27:38Z: latest 11.4.0, next 11.2.0-rc.5, release-10 10.1.6; integrity sha512-sOYfVvXg5rUZFafLC54mjkvXjby8PJCSNK9ixgOOYJzbbeHyViZ9Wy82uZa8PRPplDHC3n5mf/UqeBHA5J+gIQ==; gitHead 380ec2b57. npm took about four minutes to show it after the publish step ended.
+- The local merge into master is 8ca2c2ea6, not pushed. deploy-demo is run 52606357777.
+- Still to do: the letters from land-1140-3/SITES.md, read again against each site's refs. atlas was told at 15:28.
