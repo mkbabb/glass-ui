@@ -1,0 +1,391 @@
+diff --git a/package.json b/package.json
+index 9f70a1ab42fbdc92012882297a1f15d939e76a2a..49ebe702c2005361dbc6b746a52fbf88ae962c9b 100644
+--- a/package.json
++++ b/package.json
+@@ -527,6 +527,7 @@
+         "iter-test": "vitest run --reporter=verbose",
+         "iter-test-watch": "vitest --watch",
+         "perf:count": "node scripts/perf/count.mjs",
++        "perf:lenses": "node scripts/perf/lenses.mjs",
+         "prepare": "npm run build",
+         "prepublishOnly": "npm run typecheck && npm run build && npm test",
+         "payload": "node scripts/payload.mjs",
+diff --git a/scripts/perf/budget.json b/scripts/perf/budget.json
+index 840ae8662d4b50dc8956e2eced2d262013b8393f..83852b48537290d69a4b2c55fbb7799e7e5b683c 100644
+--- a/scripts/perf/budget.json
++++ b/scripts/perf/budget.json
+@@ -2,17 +2,17 @@
+     "about": "The most render passes a frame and blurred surfaces on screen each route may draw at 1440x900 (scripts/perf/count.mjs). A budget only goes down.",
+     "routes": [
+         {"route": "/", "onScreen": 2, "perFrame": 2},
+-        {"route": "/dock/nav", "onScreen": 6, "perFrame": 5},
+-        {"route": "/dock/rail", "onScreen": 6, "perFrame": 5},
+-        {"route": "/foundations/typography", "onScreen": 4, "perFrame": 4},
+-        {"route": "/forms/select", "onScreen": 7, "perFrame": 4},
+-        {"route": "/display/surface", "onScreen": 7, "perFrame": 5},
+-        {"route": "/substrates/aurora", "onScreen": 15, "perFrame": 8},
+-        {"route": "/substrates/blob", "onScreen": 13, "perFrame": 8},
+-        {"route": "/substrates/constellation", "onScreen": 9, "perFrame": 6},
+-        {"route": "/substrates/fourier-field", "onScreen": 14, "perFrame": 8},
+-        {"route": "/containers/sheet", "state": "sheet open", "onScreen": 11, "perFrame": 7},
+-        {"route": "/containers/sheet", "state": "sheet closed", "steps": ["Escape"], "onScreen": 7, "perFrame": 5},
+-        {"route": "/containers/sheet", "state": "detented sheet open", "steps": ["Escape", "On"], "onScreen": 11, "perFrame": 9}
++        {"route": "/dock/nav", "onScreen": 4, "perFrame": 4},
++        {"route": "/dock/rail", "onScreen": 4, "perFrame": 4},
++        {"route": "/foundations/typography", "onScreen": 2, "perFrame": 2},
++        {"route": "/forms/select", "onScreen": 2, "perFrame": 2},
++        {"route": "/display/surface", "onScreen": 3, "perFrame": 3},
++        {"route": "/substrates/aurora", "onScreen": 2, "perFrame": 5},
++        {"route": "/substrates/blob", "onScreen": 2, "perFrame": 3},
++        {"route": "/substrates/constellation", "onScreen": 2, "perFrame": 3},
++        {"route": "/substrates/fourier-field", "onScreen": 2, "perFrame": 4},
++        {"route": "/containers/sheet", "state": "sheet open", "onScreen": 2, "perFrame": 2},
++        {"route": "/containers/sheet", "state": "sheet closed", "steps": ["Escape"], "onScreen": 2, "perFrame": 2},
++        {"route": "/containers/sheet", "state": "detented sheet open", "steps": ["Escape", "On"], "onScreen": 2, "perFrame": 5}
+     ]
+ }
+diff --git a/scripts/perf/count.mjs b/scripts/perf/count.mjs
+index 0891999235db185668cee0b3d09c380b9fdc4c28..5eef68441ff1689acef0c35d0b9f0b3b2a2ff2cb 100644
+--- a/scripts/perf/count.mjs
++++ b/scripts/perf/count.mjs
+@@ -13,37 +13,15 @@
+ //
+ // `--use-angle=metal` and `--ignore-gpu-blocklist` are the GPU: without them headless
+ // Chromium rasterizes in software and draws other passes than a reader's browser does.
+-import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
+-import { createServer } from "node:http";
+-import { extname, join, resolve } from "node:path";
++import { readFileSync } from "node:fs";
+ import { chromium } from "playwright";
++import { serveDemo } from "./demo.mjs";
+ 
+-const ROOT = resolve(import.meta.dirname, "../..");
+-const DIST = join(ROOT, "dist-demo");
+ const plant = process.argv.includes("--plant");
+ const write = process.argv.includes("--write");
+ const { routes } = JSON.parse(readFileSync(new URL("./budget.json", import.meta.url), "utf8"));
+-const TYPES = {
+-    ".css": "text/css",
+-    ".html": "text/html",
+-    ".js": "text/javascript",
+-    ".svg": "image/svg+xml",
+-    ".woff2": "font/woff2",
+-};
+ 
+-if (!existsSync(join(DIST, "index.html"))) {
+-    console.error("no dist-demo: run `npm run demo:dist:build` first");
+-    process.exit(1);
+-}
+-
+-const server = createServer((req, res) => {
+-    const asked = join(DIST, new URL(req.url, "http://x").pathname);
+-    const file = existsSync(asked) && statSync(asked).isFile() ? asked : join(DIST, "index.html");
+-    res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
+-    createReadStream(file).pipe(res);
+-});
+-await new Promise((done) => server.listen(0, "127.0.0.1", done));
+-const base = `http://127.0.0.1:${server.address().port}`;
++const { server, base } = await serveDemo();
+ 
+ /** Every element or pseudo-element that filters its backdrop, and those on screen. */
+ function countSurfaces() {
+diff --git a/scripts/perf/demo.mjs b/scripts/perf/demo.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2621098f78287816e4e5b04c01357ed8dc3d8d2
+--- /dev/null
++++ b/scripts/perf/demo.mjs
+@@ -0,0 +1,28 @@
++// demo.mjs — serves the built demo on a free port for the scripts beside it.
++import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
++import { createServer } from "node:http";
++import { extname, join, resolve } from "node:path";
++
++const DIST = join(resolve(import.meta.dirname, "../.."), "dist-demo");
++const TYPES = {
++    ".css": "text/css",
++    ".html": "text/html",
++    ".js": "text/javascript",
++    ".svg": "image/svg+xml",
++    ".woff2": "font/woff2",
++};
++
++export async function serveDemo() {
++    if (!existsSync(join(DIST, "index.html"))) {
++        console.error("no dist-demo: run `npm run demo:dist:build` first");
++        process.exit(1);
++    }
++    const server = createServer((req, res) => {
++        const asked = join(DIST, new URL(req.url, "http://x").pathname);
++        const file = existsSync(asked) && statSync(asked).isFile() ? asked : join(DIST, "index.html");
++        res.writeHead(200, { "content-type": TYPES[extname(file)] ?? "application/octet-stream" });
++        createReadStream(file).pipe(res);
++    });
++    await new Promise((done) => server.listen(0, "127.0.0.1", done));
++    return { server, base: `http://127.0.0.1:${server.address().port}` };
++}
+diff --git a/scripts/perf/lenses.mjs b/scripts/perf/lenses.mjs
+new file mode 100644
+index 0000000000000000000000000000000000000000..1626a9809fa352baa06e0917b8e185f57b581b83
+--- /dev/null
++++ b/scripts/perf/lenses.mjs
+@@ -0,0 +1,160 @@
++// lenses.mjs — finds a backdrop filter that shows nothing.
++//
++//   npm run demo:dist:build && npm run perf:lenses
++//
++// A filter samples what is painted behind it, up to the nearest backdrop root. Inside a plate
++// that filters its own backdrop, or a mask, a blend, a clip path or an opacity, that is the
++// plate and not the page: the pass costs its time and changes no pixel. This opens every page
++// of the built demo, light and dark, and counts three kinds:
++//
++//   nested   a backdrop root stands between the filter and the page
++//   covered  the filter's own box paints a solid colour over what it filtered
++//   inert    with stripes laid straight behind it, taking the filter off moves no pixel
++//
++// Exits 1 on any of the three. Headless WebKit may draw no backdrop filter at all, so a bare
++// one is read first, and where it shows nothing `inert` is left out and the last line says so.
++// A filter in a dock is listed and judged by the dock's own tests. `ROUTES=/a,/b` reads those
++// pages alone, `webkit` as an argument reads in WebKit, and `--plant` puts a lens inside a lens
++// on each page first, so the run must fail.
++import { createRequire } from "node:module";
++import * as playwright from "playwright";
++import { serveDemo } from "./demo.mjs";
++
++const { PNG } = createRequire(import.meta.url)("pngjs");
++const engine = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? "chromium";
++const plant = process.argv.includes("--plant");
++const { server, base } = await serveDemo();
++
++/** In the page: mark each element that filters its backdrop and say what stands over it. */
++function survey() {
++    const filterOf = (s) => s.backdropFilter ?? s.webkitBackdropFilter ?? "none";
++    const isRoot = (s) =>
++        filterOf(s) !== "none" ||
++        s.filter !== "none" ||
++        Number(s.opacity) < 1 ||
++        s.mixBlendMode !== "normal" ||
++        (s.maskImage ?? s.webkitMaskImage ?? "none") !== "none" ||
++        s.clipPath !== "none";
++    const brush = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
++    const solid = (colour) => {
++        brush.clearRect(0, 0, 1, 1);
++        brush.fillStyle = colour;
++        brush.fillRect(0, 0, 1, 1);
++        return brush.getImageData(0, 0, 1, 1).data[3] === 255;
++    };
++    const nameOf = (el) => (typeof el.className === "string" && el.className.slice(0, 64)) || el.localName;
++    const found = [];
++    for (const el of document.querySelectorAll("body *")) {
++        const style = getComputedStyle(el);
++        const box = el.getBoundingClientRect();
++        if (filterOf(style) === "none" || !box.width || !box.height || style.visibility === "hidden") continue;
++        let nested = "";
++        for (let up = el.parentElement; up && up !== document.body && !nested; up = up.parentElement)
++            if (isRoot(getComputedStyle(up))) nested = nameOf(up);
++        el.dataset.lens = found.length;
++        found.push({ name: nameOf(el), dock: !!el.closest(".glass-dock"), filter: filterOf(style), nested, covered: solid(style.backgroundColor) });
++    }
++    return found;
++}
++
++/** The share of a lens's own box that its filter moves over stripes laid straight behind it. */
++async function shareMoved(page, i) {
++    const lens = page.locator(`[data-lens="${i}"]`);
++    await lens.evaluate((el) => {
++        el.scrollIntoView({ block: "center", behavior: "instant" });
++        const box = el.getBoundingClientRect();
++        const stripes = document.createElement("div");
++        const z = getComputedStyle(el).zIndex;
++        stripes.id = "lens-stripes";
++        stripes.style.cssText = `position:absolute;inset:auto;margin:0;width:${box.width}px;height:${box.height}px;pointer-events:none;z-index:${z};background:repeating-linear-gradient(90deg,#6a00c8 0 9px,#ffd400 9px 18px)`;
++        el.before(stripes);
++        const at = stripes.getBoundingClientRect();
++        stripes.style.translate = `${box.left - at.left}px ${box.top - at.top}px`;
++        el.style.setProperty("transition", "none", "important");
++        const hide = document.createElement("style");
++        hide.id = "lens-hide";
++        hide.textContent = `[data-lens="${el.dataset.lens}"] * { visibility: hidden !important }`;
++        document.head.append(hide);
++    });
++    const clip = await lens.boundingBox();
++    const shot = async () => PNG.sync.read(await page.screenshot({ clip })).data;
++    const on = await shot();
++    await lens.evaluate((el) => el.style.setProperty("backdrop-filter", "none", "important"));
++    const off = await shot();
++    await lens.evaluate((el) => {
++        el.style.removeProperty("backdrop-filter");
++        el.style.removeProperty("transition");
++        document.getElementById("lens-stripes").remove();
++        document.getElementById("lens-hide").remove();
++    });
++    let moved = 0;
++    for (let p = 0; p < on.length; p += 4)
++        if ([0, 1, 2].some((c) => Math.abs(on[p + c] - off[p + c]) > 2)) moved++;
++    return moved / (on.length / 4);
++}
++
++/** Whether this browser draws a backdrop filter: a bare one over the same stripes. */
++async function draws(page) {
++    await page.setContent('<div style="position:relative;width:200px;height:80px"><div data-lens="0" style="position:absolute;inset:0;backdrop-filter:blur(8px)"></div></div>');
++    return (await shareMoved(page, 0)) >= 0.01;
++}
++
++const browser = await playwright[engine].launch({ headless: true });
++const seen = new Map();
++let pages = 0;
++let bad = 0;
++let painted = true;
++try {
++    for (const theme of ["light", "dark"]) {
++        const context = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: theme, reducedMotion: "reduce" });
++        try {
++            const page = await context.newPage();
++            painted &&= await draws(page);
++            await page.addInitScript((t) => localStorage.setItem("vueuse-color-scheme", t), theme);
++            await page.goto(base);
++            await page.waitForSelector("main h1");
++            const routes =
++                process.env.ROUTES?.split(",") ??
++                (await page.evaluate(() =>
++                    document
++                        .querySelector("#app")
++                        .__vue_app__.config.globalProperties.$router.getRoutes()
++                        .map((r) => r.path)
++                        .filter((p) => !p.includes(":")),
++                ));
++            for (const route of routes) {
++                await page.goto(base + route);
++                await page.waitForSelector("main h1");
++                await page.waitForTimeout(400);
++                if (plant)
++                    await page.evaluate(() =>
++                        document.querySelector("main").insertAdjacentHTML("afterbegin", '<div style="backdrop-filter:blur(4px)"><div class="planted" style="backdrop-filter:blur(4px);height:40px"></div></div>'),
++                    );
++                pages++;
++                for (const [i, lens] of (await page.evaluate(survey)).entries()) {
++                    const key = `${theme}|${lens.name}|${lens.filter}|${lens.nested}`;
++                    const row = seen.get(key) ?? { theme, ...lens, routes: [] };
++                    row.routes.push(route);
++                    if (!seen.has(key)) {
++                        seen.set(key, row);
++                        row.moved = !painted || lens.dock || lens.nested || lens.covered ? null : await shareMoved(page, i).catch(() => null);
++                    }
++                }
++            }
++        } finally {
++            await context.close();
++        }
++    }
++} finally {
++    await browser.close();
++    server.close();
++}
++
++for (const row of seen.values()) {
++    const why = row.nested ? `nested in ${row.nested}` : row.covered ? "covered" : row.moved === null ? "" : row.moved < 0.01 ? "inert" : "";
++    if (why && !row.dock) bad += row.routes.length;
++    const share = row.moved === null || row.moved === undefined ? "" : ` moves ${(row.moved * 100).toFixed(0)}%`;
++    console.log(`${why && !row.dock ? "DEAD" : "ok  "} ${row.theme} ${row.name} { ${row.filter} } on ${row.routes.length}${share}${row.dock ? " (dock)" : ""}${why ? ` ${why}` : ""}`);
++}
++console.log(`${pages} pages in ${engine}, ${seen.size} kinds of lens, ${bad} dead${painted ? "" : "; this browser drew no backdrop filter, so inert was not read"}`);
++process.exitCode = bad ? 1 : 0;
+diff --git a/tests/gates/plate-reads.test.ts b/tests/gates/plate-reads.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6cadecbd3f2425c82049fad674a71e9d4b966671
+--- /dev/null
++++ b/tests/gates/plate-reads.test.ts
+@@ -0,0 +1,94 @@
++import { readFileSync, readdirSync } from "node:fs";
++import { join } from "node:path";
++import { describe, expect, it } from "vitest";
++
++// A state is ink: a hover, a selection, a track or a dim reads the fill register
++// (`--fill-hover`, `--fill-selected`), never a plate colour, which is the card and shows
++// nothing on a card. So every read of a `--glass-plate-*` colour in src fails unless its rule
++// is one of the plates that paint as a plate at rest. A new one joins by an edit here.
++const SURFACES = new Set([
++    "src/components/_shared/feedback/feedback-tone.css|:root|--feedback-tone-rung",
++    "src/components/avatar/styles.css|.avatar__identity|background",
++    'src/components/metric/styles.css|.metric[data-posture="cell"]|background',
++    "src/components/table/styles.css|.table-container|background",
++    "src/styles/theme/bridges.css|@theme inline|--color-glass-quiet",
++    "src/styles/utilities/base-misc.css|@utility ghost-slot|background",
++    "src/styles/utilities/components.css|.input-bar|background",
++]);
++// The dock's own state fills belong to the dock: its folder, and the declarations its state
++// tokens have among the shared tokens.
++const DOCK = "src/components/dock/";
++const DOCK_STATES = new Set([
++    "--dock-control-hover-bg",
++    "--dock-control-active-bg",
++    "--dock-control-press-bg",
++    "--dock-layer-switcher-active",
++    "--dock-active-bg",
++]);
++const DOCK_STATE_FILES = new Set(["src/styles/tokens/sizing.css", "src/styles/tokens/dark-arm.css"]);
++
++const walk = (dir: string, ext: RegExp): string[] =>
++    readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
++        const path = join(dir, e.name);
++        return e.isDirectory() ? walk(path, ext) : ext.test(path) ? [path] : [];
++    });
++
++/** Each read of a plate colour in `text`, as `file|selector|property`. */
++function plateReads(file: string, text: string): string[] {
++    const t = text.replace(/\/\*[\s\S]*?\*\//g, (c) => c.replace(/[^\n]/g, " "));
++    const back = (i: number): number => Math.max(...[";", "{", "}"].map((c) => t.lastIndexOf(c, i)));
++    return [...t.matchAll(/var\(\s*--glass-plate-[\w-]+/g)].map(({ index }) => {
++        const start = back(index);
++        const property = t.slice(start + 1, t.indexOf(":", start + 1)).trim();
++        let open = start;
++        for (let depth = 0; open >= 0; open -= 1) {
++            if (t[open] === "}") depth += 1;
++            else if (t[open] === "{" && depth-- === 0) break;
++        }
++        const selector = t.slice(back(open - 1) + 1, open).replace(/\s+/g, " ").trim();
++        return `${file}|${selector}|${property}`;
++    });
++}
++const outside = (file: string, text: string): string[] =>
++    file.startsWith(DOCK)
++        ? []
++        : plateReads(file, text).filter((key) => {
++              if (SURFACES.has(key)) return false;
++              return !(DOCK_STATE_FILES.has(file) && DOCK_STATES.has(key.split("|")[2]));
++          });
++
++/** Each utility in `text` that paints a plate colour in a state: `hover:bg-glass-quiet`. */
++const stateUtilities = (file: string, text: string): string[] =>
++    file.startsWith(DOCK)
++        ? []
++        : [
++              ...text.matchAll(
++                  /[^\s"'`]+:(?:bg|from|via|to)-(?:glass-(?:wash|quiet|resting|floating|overlay)|\(--glass-plate-|\[[^\]\s]*--glass-plate-)[^\s"'`]*/g,
++              ),
++          ].map(([utility]) => `${file}|${utility}`);
++
++describe("no state reads a plate colour", () => {
++    const files = walk("src", /\.(?:css|vue)$/);
++    it("finds every read on a plate at rest", () => {
++        expect(files.flatMap((f) => outside(f, readFileSync(f, "utf8")))).toEqual([]);
++    });
++    it("finds no utility that paints one in a state", () => {
++        const scripts = walk("src", /\.(?:css|vue|ts)$/);
++        expect(scripts.flatMap((f) => stateUtilities(f, readFileSync(f, "utf8")))).toEqual([]);
++        const plant = `"hover:bg-glass-quiet data-[state=on]:bg-(--glass-plate-quiet) bg-glass-quiet"`;
++        expect(stateUtilities("src/components/plant/index.ts", plant)).toHaveLength(2);
++        expect(stateUtilities(`${DOCK}plant.ts`, plant)).toEqual([]);
++    });
++    it("names no surface that has stopped reading one", () => {
++        const live = new Set(files.flatMap((f) => plateReads(f, readFileSync(f, "utf8"))));
++        expect([...SURFACES].filter((key) => !live.has(key))).toEqual([]);
++    });
++    it("fails on a state fill, a dim and a fallback behind a state token", () => {
++        const plant = `.row { &:hover { background: var(--glass-plate-quiet); } }
++            .dim { background: color-mix(in oklab, var(--glass-plate-overlay) 40%, transparent); }
++            .tab { background: var(--tab-on, var(--glass-plate-floating)); }`;
++        expect(outside("src/components/plant/styles.css", plant)).toHaveLength(3);
++        expect(outside("src/styles/tokens/dark-arm.css", ".dark { --menu-row-bg: var(--glass-plate-quiet); }")).toHaveLength(1);
++        expect(outside(`${DOCK}styles/plant.css`, plant)).toEqual([]);
++    });
++});

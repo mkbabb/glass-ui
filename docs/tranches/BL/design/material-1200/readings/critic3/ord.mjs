@@ -1,0 +1,1 @@
+import fs from "node:fs"; for (const l of ["base","cure"]) { const s=JSON.parse(fs.readFileSync(new URL(`./${l}-chromium.json`,import.meta.url))).stand.filter(s=>!s.k.startsWith("popover")&&s.motion==="reduce"); const by={}; for(const r of s){const k=`${r.theme} ${r.ground} ${r.k.split("|")[1]}`; (by[k]??=[0,0]); by[k][r.ok?0:1]++;} console.log(l, JSON.stringify(by)); }

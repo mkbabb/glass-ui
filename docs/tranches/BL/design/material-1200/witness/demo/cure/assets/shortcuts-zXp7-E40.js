@@ -1,0 +1,1 @@
+import{Ht as e,pn as t}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{a as n}from"./useKeyboardShortcuts-sadbz0Je.js";function r(r){let i=null,a=()=>{i?.(),i=null};e(r,e=>{e?typeof window<`u`&&(i??=n()):a()},{immediate:!0}),t(a)}export{r as t};

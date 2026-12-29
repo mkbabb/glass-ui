@@ -1,0 +1,31 @@
+vite v8.1.5 building client environment for production...
+[2Ktransforming...✓ 722 modules transformed.
+rendering chunks...
+✗ Build failed in 1.69s
+error during build:
+Build failed with 1 error:
+
+[plugin glass-ui:publish-part-sheets]
+Error: part sheets: a site that compiles the first of these for itself would undo the second (vite.utility-emit.ts):
+"[&>span]:line-clamp-1" and "[&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_30px)/1px,_1))]" in "[&>span]:line-clamp-1 [&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_30px)/1px,_1))]"
+"cursor-pointer" and "disabled:cursor-not-allowed" in "tap-squish focus-ring flex cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)"
+"table-cell" and "[&:has([role=checkbox])]:pe-0" in "table-cell align-middle [&:has([role=checkbox])]:pe-0"
+"text-start" and "data-[align=center]:text-center" in "table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pe-0"
+"text-start" and "data-[align=right]:text-end" in "table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pe-0"
+"table-head" and "[&:has([role=checkbox])]:pe-0" in "table-head text-start data-[align=center]:text-center data-[align=right]:text-end align-middle font-medium text-muted-foreground-strong [&:has([role=checkbox])]:pe-0"
+"bg-transparent" and "hover:bg-secondary" in "focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground"
+"group-[.destructive]:border-muted/40" and "group-[.destructive]:hover:border-destructive/30" in "focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground"
+"bg-transparent" and "group-[.destructive]:hover:bg-destructive" in "focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground"
+"hover:bg-secondary" and "group-[.destructive]:hover:bg-destructive" in "focus-ring inline-flex h-[calc(--spacing(8)*var(--ui-scale))] shrink-0 items-center justify-center rounded-button border bg-transparent px-3 text-small font-medium transition-colors hover:bg-secondary disabled:pointer-events-none disabled:opacity-disabled group-[.destructive]:border-muted/40 group-[.destructive]:hover:border-destructive/30 group-[.destructive]:hover:bg-destructive group-[.destructive]:hover:text-destructive-foreground"
+    at PluginContextImpl.handler (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/.vite-temp/vite.config.ts.timestamp-1798535534572-5f193a883d45c8.mjs:2644:34)
+    at async plugin (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1707:4)
+    at async plugin.<computed> (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/rolldown/dist/shared/bindingify-input-options-XPJLJOD0.mjs:1959:12)
+    at aggregateBindingErrorsIntoJsError (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:48:18)
+    at unwrapBindingResult (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/rolldown/dist/shared/error-BHRSI0R7.mjs:18:128)
+    at #build (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/rolldown/dist/shared/rolldown-build-CtPvmZgJ.mjs:3276:34)
+    at async buildEnvironment (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33061:66)
+    at async Object.build (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33483:19)
+    at async Object.buildApp (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/chunks/node.js:33480:153)
+    at async CAC.<anonymous> (file:///Users/mkbabb/Programming/.glass-release-1140/node_modules/vite/dist/node/cli.js:776:3) {
+  errors: [Getter/Setter]
+}

@@ -1,0 +1,96 @@
+diff --git a/DESIGN.md b/DESIGN.md
+index 05676b33775ea0207715e44dd03d800134ea52af..78b475ca1fa013bd4a6f0f244380950d230cc07a 100644
+--- a/DESIGN.md
++++ b/DESIGN.md
+@@ -530,19 +530,19 @@ The second shipped path takes no scalar at all: `.liquid-enter.is-cel > .cartoon
+ 
+ ## Glass Surfaces
+ 
+-Five tiers compose background opacity, backdrop-blur, border, shadow, grain. Dark mode boosts opacity and shifts grain blend (`overlay` → `soft-light`) for legibility. v0.8.0 renamed and extended the ladder: the prior four-rung ladder (subtle / default / medium / elevated) becomes a five-rung ladder (wash / quiet / resting / floating / overlay)—`quiet` is a new mid-low rung, `overlay` is a new modal-over-modal rung, and the others are renamed for tier semantics rather than utility-class register.
++Five tiers compose a plate, a backdrop blur, a border and a shadow. The plate is the theme's `--card` at the tier's alpha, the same number in light and dark: `--glass-bound` for wash and floating, one `--glass-veil-step` more for quiet and overlay, two for resting. The two floating tiers draw no blur, and a tier placed inside another draws none either: a filter there could see only the plate it stands in.
+ 
+ | Tier     | Class             | Light opacity | Dark opacity | Blur                        | Border         | Shadow                    | Use                                                         |
+ | -------- | ----------------- | ------------- | ------------ | --------------------------- | -------------- | ------------------------- | ----------------------------------------------------------- |
+-| Wash     | `.glass-wash`     | 30%           | 38%          | `blur(1px) saturate(1.05)`  | 8% foreground  | `--glass-shadow-wash`     | Dock bg, input bg, hover overlays                           |
+-| Quiet    | `.glass-quiet`    | 50%           | 58%          | `blur(3px)`                 | 10% foreground | `--glass-shadow-quiet`    | Inline workspace chrome                                     |
+-| Resting  | `.glass-resting`  | 65%           | 72%          | `blur(12px) saturate(1.05)` | 12% foreground | `--glass-shadow-resting`  | Cards and the canonical plate; **`<Surface>` default tier** |
+-| Floating | `.glass-floating` | 80%           | 88%          | `blur(16px) saturate(1.4)`  | 15% foreground | `--glass-shadow-floating` | Popovers, tooltips, dropdowns                               |
+-| Overlay  | `.glass-overlay`  | 95%           | 96%          | `blur(24px) saturate(1.5)`  | 18% foreground | `--glass-shadow-overlay`  | Dialogs, command palette, modals                            |
++| Wash     | `.glass-wash`     | 89%           | 89%          | `blur(4px)`                 | 8% foreground  | `--glass-shadow-wash`     | Dock bg, input bg, hover overlays                           |
++| Quiet    | `.glass-quiet`    | 93%           | 93%          | `blur(6px)`                 | 10% foreground | `--glass-shadow-quiet`    | Inline workspace chrome                                     |
++| Resting  | `.glass-resting`  | 97%           | 97%          | `blur(8px)`                 | 12% foreground | `--glass-shadow-resting`  | Cards and the canonical plate; **`<Surface>` default tier** |
++| Floating | `.glass-floating` | 89%           | 89%          | `none`                      | 15% foreground | `--glass-shadow-floating` | Popovers, tooltips, dropdowns                               |
++| Overlay  | `.glass-overlay`  | 93%           | 93%          | `none`                      | 18% foreground | `--glass-shadow-overlay`  | Dialogs, command palette, modals                            |
+ 
+ ### Plate register
+ 
+-`@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), clamps it upward by the measured backdrop luminance into `--glass-veil-rest` → `--glass-veil-rung`, mixes that into `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
++`@utility glass-plate` (`src/styles/glass/veil.css`) is the plate paint, composed at the element. It reads `--glass-veil-tier` (unset resolves `resting`), raises it by the backdrop luminance a dock measures into `--glass-veil-rest` → `--glass-veil-rung`, paints `--card` at that alpha as `--glass-veil`, and writes exactly one declaration: `background: var(--glass-veil)`. The five tier classes above apply it and add their own blur, border and shadow; `--glass-veil` is published as a nestable value token for a surface composing the plate inside a larger mix.
+ 
+ It deliberately supplies **no position, no z-index, no radius, no size**. A plate is paint, not a box. `.dock-plate` is the worked example: it composes `glass-plate` and declares `position: absolute; inset: 0; z-index: -1` itself, because only the surface knows which box it is lining.
+ 
+@@ -550,7 +550,7 @@ That omission is the stacking contract. A plate sharing a box with an `absolute
+ 
+ ### Tokens per tier
+ 
+-For each tier, `--glass-bg-{tier}` (rgba), `--glass-blur-{tier}` (full filter string), `--glass-border-{tier}` (color-mix result), `--glass-shadow-{tier}` (box-shadow), `--glass-blur-{tier}-radius` (raw blur radius). Grain overlay:
++For each tier, `--glass-veil-{tier}` (its alpha), `--glass-plate-{tier}` (the plate as a colour), `--glass-blur-{tier}` (full filter string), `--glass-border-{tier}` (color-mix result), `--glass-shadow-{tier}` (box-shadow), `--glass-blur-{tier}-radius` (raw blur radius). Grain overlay:
+ 
+ - Light mode: 3.5% opacity, blend `overlay`
+ - Dark mode: 6% opacity, blend `soft-light`
+@@ -577,8 +577,7 @@ NO-OP for N.W2 Lane B. No token change; no cascade adjustment. The audit lands h
+ `<Surface>` (`src/components/surface/Surface.vue`) defaults to
+ `material="elevated"` and `surface="glass"`. The material role resolves to the
+ `resting` tier and composes the `.glass-resting` recipe above:
+-**65% background opacity + 12 px backdrop-blur + 1.05 saturation + 12%
+-foreground border**. This is the canonical
++**the card at 97% + an 8px backdrop blur + a 4% foreground border**. This is the canonical
+ "translucent + frosted" surface; consumers asking for "the translucent
+ frosted panel" should reach for `<Surface>` (or `<Card>` for structured card
+ anatomy) without a tier override. `content`, `elevated`, `functional`, and
+diff --git a/README.md b/README.md
+index 4631486432e27297652131ed250db977aa214001..5c8e87dfd2a6e6a65e1b9ec449257c728caa527d 100644
+--- a/README.md
++++ b/README.md
+@@ -54,9 +54,9 @@ import { DEFAULT_AURORA_CONFIG, MAX_NUCLEI } from "@mkbabb/glass-ui/aurora";
+ 
+ /* override tokens locally for your project */
+ :root {
+-    /* the resting blur's radius, 16px unless you set it. The composed --glass-blur-resting
++    /* the resting blur's radius, 8px unless you set it. The composed --glass-blur-resting
+        reads it with --glass-level and the saturation, so set this one and not that. */
+-    --glass-blur-resting-radius: 12px;
++    --glass-blur-resting-radius: 6px;
+ }
+ ```
+ 
+@@ -225,7 +225,11 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
+ 
+ **Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
+ 
+-**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks and the error red, which menus, popovers, hints and a Select's list lift in dark to hold it. Those plates stand on the bound. An accent of your own is yours to check, and so is `--primary`: glass's violet reads 3.8:1 in a dark popover over pure white. The bound follows `--glass-veil-base` up: `1` makes every plate solid, menus included. Give it to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
++**The plate.** Every glass surface is the theme's `--card`, in light and in dark, at one alpha a rung: `--glass-bound` (0.892) and up by `--glass-veil-step` (0.04). Set `--card` and every plate follows. Set one rung, `--glass-veil-quiet: 0.85`, or the bound to move them together; `--glass-bound: 1` makes every plate solid. Behind a wash, quiet or resting plate the page is blurred by 4, 6 or 8px (`--glass-blur-<rung>-radius`). A floating or overlay plate has no blur; give it one with a whole filter, `--glass-blur-floating: blur(12px)`. `--glass-level`, at the root or on one surface, scales both: 1 is the rung, 0 a solid card with no blur.
++
++**One plate, one blur.** A filter inside a plate can see only the plate, so a glass rung placed inside another draws its colour and no blur, and a field in a plate is a well (`--glass-well`), a tone deeper than the card, with no filter. A piece that has to blur the page is mounted beside the plate, not in it. `npm run perf:lenses` opens every page of this repo's demo and names any blur that shows nothing.
++
++**The glass bound.** `--glass-bound` is the least alpha at which glass's own words on a plate read 4.5:1 over any ground: the page's ink, its quieter inks, the error red and `--primary`, which plates over a page lift in dark to hold it, in their own hue. In dark `--success`, `--warning` and `--info` hold it too. In light those three are for a glyph or a rule, not for words: they read about 3.3:1 on the solid card. A text colour of your own is yours to check. Give the bound to a glass surface of your own that carries text over a picture or a chart: `--glass-veil-tier: var(--glass-bound)`.
+ 
+ **The opaque tier.** `data-glass="opaque"` on `<html>` (`document.documentElement`) turns every glass surface outside a dock solid, with no backdrop blur and no under-shadow, through the rules a reader's reduced-transparency setting uses; the deep rung and the veil, which that setting leaves a zero-radius blur, lose their backdrop filter too. A GlassDock's plate is left as it is until the dock redesign. It sets custom properties only, so the page's own background stays as it is, and a flip while the page is shown eases over the effect clock: the level tweens at the root, and a blur leaves the page once the level reaches 0. Set it on the root element: the plate tokens are declared there, and on any other element the attribute does nothing. It differs from `data-surface="opaque"`, which paints the one element that carries it as a card.
+ 
+diff --git a/tests-visual/on-glass-fg.spec.ts b/tests-visual/on-glass-fg.spec.ts
+index bac418db32b155fa7f8a3f76aa1464a7fc0b2442..67a3a24a8c626567e2910e911626b556df405616 100644
+--- a/tests-visual/on-glass-fg.spec.ts
++++ b/tests-visual/on-glass-fg.spec.ts
+@@ -226,10 +226,10 @@ async function readOnGlass(
+         muted.style.cssText = "color:var(--muted-foreground);font-size:13px;margin:0;";
+ 
+         const well = document.createElement("input");
+-        well.className = "input-pill [--control-surface-bg:var(--input-on-glass)]";
++        well.className = "input-pill [--control-surface-bg:var(--glass-well)]";
+         well.value = "Field text in the well";
+         // Mirror the SFC re-point so the synthetic well reads the same register.
+-        well.style.setProperty("--control-surface-bg", "var(--input-on-glass)");
++        well.style.setProperty("--control-surface-bg", "var(--glass-well)");
+         well.style.color = "var(--foreground)";
+ 
+         const track = document.createElement("div");

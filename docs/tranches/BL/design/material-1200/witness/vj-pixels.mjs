@@ -1,0 +1,8 @@
+// vj-pixels.mjs <label>: the composites value.js's ink test records, read on glass's own plates. Chromium, one browser, a context a cell.
+import path from "node:path"; import { HERE, chromium, mean, read, serve } from "./lib.mjs";
+const label = process.argv[2] ?? "cure"; const { base, close } = await serve(path.join(HERE, "builds", label)); const b = await chromium.launch({ args: ["--force-color-profile=srgb"] });
+const C = { quiet: "glass-quiet", resting: "glass-card", floating: "glass-floating" };
+const ROWS = [["light", "128 128 128", "resting"], ["light", "186 186 186", "resting"], ["light", "160 160 160", "quiet"], ["light", "220 220 220", "floating"], ["dark", "100 100 100", "resting"], ["dark", "160 160 160", "resting"], ["dark", "60 60 60", "quiet"], ["dark", "186 186 186", "floating"], ["dark", "151 26 50", "resting"]];
+try { for (const [theme, g, rung] of ROWS) { const c = await b.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 1, reducedMotion: "reduce" });
+  try { const p = await c.newPage(); await p.goto(`${base}/?scene=words&theme=${theme}&ground=${encodeURIComponent(`rgb(${g})`)}`); await p.waitForFunction(() => window.__ready === true); await p.waitForTimeout(400);
+    const im = read(await p.screenshot()), r = await p.locator(`[data-probe="${C[rung]}"]`).boundingBox(); console.log(theme, rung, `over rgb(${g})`, "paints", mean(im, r.x + 60, r.y + 6, 60, 6).map(Math.round).join(" "), "ground", mean(im, r.x + 60, r.y + r.height + 60, 20, 6).map(Math.round).join(" ")); } finally { await c.close(); } } } finally { await b.close(); close(); }

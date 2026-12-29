@@ -1,0 +1,907 @@
+
+Running 66 tests using 1 worker
+
+[1/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/chrome
+  1) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/chrome 
+
+    Error: /dock/chrome .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-b39a1-er-fff-mobile-—-dock-chrome-chromium-headless-new/error-context.md
+
+
+[2/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/chrome
+  2) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/chrome 
+
+    Error: /dock/chrome .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-0f961-T-grey-mobile-—-dock-chrome-chromium-headless-new/error-context.md
+
+
+[3/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/rail
+  3) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/rail 
+
+    Error: /dock/rail .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-f2acd-over-fff-mobile-—-dock-rail-chromium-headless-new/error-context.md
+
+
+[4/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/rail
+  4) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/rail 
+
+    Error: /dock/rail .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-a1be5-NOT-grey-mobile-—-dock-rail-chromium-headless-new/error-context.md
+
+
+[5/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /compositions/settings
+  5) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /compositions/settings 
+
+    Error: /compositions/settings .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-9ba0f-ile-—-compositions-settings-chromium-headless-new/error-context.md
+
+
+[6/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /compositions/settings
+  6) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /compositions/settings 
+
+    Error: /compositions/settings .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-297a4-ile-—-compositions-settings-chromium-headless-new/error-context.md
+
+
+[7/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/colors
+  7) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/colors 
+
+    Error: /foundations/colors .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-fa762-mobile-—-foundations-colors-chromium-headless-new/error-context.md
+
+
+[8/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/colors
+  8) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/colors 
+
+    Error: /foundations/colors .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-7d518-mobile-—-foundations-colors-chromium-headless-new/error-context.md
+
+
+[9/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /display/card
+  9) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /display/card 
+
+    Error: /display/card .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-05236-r-fff-mobile-—-display-card-chromium-headless-new/error-context.md
+
+
+[10/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /display/card
+  10) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /display/card 
+
+    Error: /display/card .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-998d3--grey-mobile-—-display-card-chromium-headless-new/error-context.md
+
+
+[11/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/paper-glass
+  11) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/paper-glass 
+
+    Error: /foundations/paper-glass .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-64a39-e-—-foundations-paper-glass-chromium-headless-new/error-context.md
+
+
+[12/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/paper-glass
+  12) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/paper-glass 
+
+    Error: /foundations/paper-glass .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-e60c9-e-—-foundations-paper-glass-chromium-headless-new/error-context.md
+
+
+[13/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/chrome
+  13) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/chrome 
+
+    Error: /dock/chrome .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-e012f-r-fff-desktop-—-dock-chrome-chromium-headless-new/error-context.md
+
+
+[14/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/chrome
+  14) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/chrome 
+
+    Error: /dock/chrome .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-fb582--grey-desktop-—-dock-chrome-chromium-headless-new/error-context.md
+
+
+[15/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/rail
+  15) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/rail 
+
+    Error: /dock/rail .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-6a2b6-ver-fff-desktop-—-dock-rail-chromium-headless-new/error-context.md
+
+
+[16/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/rail
+  16) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/rail 
+
+    Error: /dock/rail .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-e2aa2-OT-grey-desktop-—-dock-rail-chromium-headless-new/error-context.md
+
+
+[17/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /compositions/settings
+  17) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /compositions/settings 
+
+    Error: /compositions/settings .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-03347-top-—-compositions-settings-chromium-headless-new/error-context.md
+
+
+[18/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /compositions/settings
+  18) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /compositions/settings 
+
+    Error: /compositions/settings .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-d8d98-top-—-compositions-settings-chromium-headless-new/error-context.md
+
+
+[19/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/colors
+  19) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/colors 
+
+    Error: /foundations/colors .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-c41fd-esktop-—-foundations-colors-chromium-headless-new/error-context.md
+
+
+[20/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/colors
+  20) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/colors 
+
+    Error: /foundations/colors .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-80ba0-esktop-—-foundations-colors-chromium-headless-new/error-context.md
+
+
+[21/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /display/card
+  21) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /display/card 
+
+    Error: /display/card .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-79728--fff-desktop-—-display-card-chromium-headless-new/error-context.md
+
+
+[22/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /display/card
+  22) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /display/card 
+
+    Error: /display/card .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-46aa0-grey-desktop-—-display-card-chromium-headless-new/error-context.md
+
+
+[23/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/paper-glass
+  23) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/paper-glass 
+
+    Error: /foundations/paper-glass .glass-dock: surface silhouette ΔL is 0.000 over white (bg rgba(0, 0, 0, 0)) — under the 0.08 visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.08
+    Received:    0
+
+      284 |                         dL,
+      285 |                         `${route} ${r.selector}: surface silhouette ΔL is ${dL.toFixed(3)} over white (bg ${r.surfaceBg}) — under the ${DELTA_L_FLOOR} visibility floor (the plate vanishes — the G2 silhouette collapse). The self-engage darken did not fire in-situ.`,
+    > 286 |                     ).toBeGreaterThanOrEqual(DELTA_L_FLOOR);
+          |                       ^
+      287 |
+      288 |                     // (3) the surface stays TRANSLUCENT (AA by going opaque is a goal-miss).
+      289 |                     expect(
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:286:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-b7367-p-—-foundations-paper-glass-chromium-headless-new/error-context.md
+
+
+[24/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/paper-glass
+  24) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/paper-glass 
+
+    Error: /foundations/paper-glass .glass-dock: surface bg "rgba(0, 0, 0, 0)" is NOT warm-translucent over the calm-light page — oklabL 0.000 not in [0.85, 0.99]; chroma 0.0000 < 0.004 (too grey/neutral). The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      338 |                         verdict.pass,
+      339 |                         `${route} ${r.selector}: surface bg "${r.surfaceBg}" is NOT warm-translucent over the calm-light page — ${verdict.reasons.join("; ")}. The grey slab can no longer score BETTER than warm cream (the anti-correlated metric is dead). Born-RED on HEAD's grey oklab(0.695 0.002 0.006 / 0.536); GREEN only on the BC.W-ADAPTIVE-RECONCILE warm-cream fix.`,
+    > 340 |                     ).toBe(true);
+          |                       ^
+      341 |                 }
+      342 |             });
+      343 |         }
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:340:23
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-1de12-p-—-foundations-paper-glass-chromium-headless-new/error-context.md
+
+
+[25/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /dock/chrome
+  25) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /dock/chrome 
+
+    Error: /dock/chrome: the bright-region plate (luma 0.95 → 0.00px tint) is NOT stronger than the dark-region plate (luma 0.2 → 0.00px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.5
+    Received:   0
+
+      415 |                 brightStrength! - darkStrength!,
+      416 |                 `${route}: the bright-region plate (luma 0.95 → ${brightStrength!.toFixed(2)}px tint) is NOT stronger than the dark-region plate (luma 0.2 → ${darkStrength!.toFixed(2)}px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.`,
+    > 417 |             ).toBeGreaterThan(0.5);
+          |               ^
+      418 |         });
+      419 |     }
+      420 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:417:15
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-d5972-e-luma-DRIVES-—-dock-chrome-chromium-headless-new/error-context.md
+
+
+[26/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /display/card
+  26) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /display/card 
+
+    Error: /display/card: the bright-region plate (luma 0.95 → 0.00px tint) is NOT stronger than the dark-region plate (luma 0.2 → 0.00px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.5
+    Received:   0
+
+      415 |                 brightStrength! - darkStrength!,
+      416 |                 `${route}: the bright-region plate (luma 0.95 → ${brightStrength!.toFixed(2)}px tint) is NOT stronger than the dark-region plate (luma 0.2 → ${darkStrength!.toFixed(2)}px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.`,
+    > 417 |             ).toBeGreaterThan(0.5);
+          |               ^
+      418 |         });
+      419 |     }
+      420 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:417:15
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-3c173--luma-DRIVES-—-display-card-chromium-headless-new/error-context.md
+
+
+[27/66] [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /foundations/paper-glass
+  27) [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /foundations/paper-glass 
+
+    Error: /foundations/paper-glass: the bright-region plate (luma 0.95 → 0.00px tint) is NOT stronger than the dark-region plate (luma 0.2 → 0.00px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.
+
+    expect(received).toBeGreaterThan(expected)
+
+    Expected: > 0.5
+    Received:   0
+
+      415 |                 brightStrength! - darkStrength!,
+      416 |                 `${route}: the bright-region plate (luma 0.95 → ${brightStrength!.toFixed(2)}px tint) is NOT stronger than the dark-region plate (luma 0.2 → ${darkStrength!.toFixed(2)}px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.`,
+    > 417 |             ).toBeGreaterThan(0.5);
+          |               ^
+      418 |         });
+      419 |     }
+      420 | });
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass-live.spec.ts:417:15
+
+    Error Context: tests-visual/test-results/adaptive-glass-live-adapti-f40b4-S-—-foundations-paper-glass-chromium-headless-new/error-context.md
+
+
+[28/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ mobile (light)
+  28) [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ mobile (light) 
+
+    Error: glass-card bright-bucket did NOT darken the plate over white: luminance 0.939 vs baseline 0.939 (the adaptive darken is a no-op — the bucket failed to lift the oklab tint toward ink)
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.9194323288118047
+    Received:   0.9394323288118047
+
+      300 |                             afterLuma,
+      301 |                             `${kind} bright-bucket did NOT darken the plate over white: luminance ${afterLuma.toFixed(3)} vs baseline ${beforeLuma.toFixed(3)} (the adaptive darken is a no-op — the bucket failed to lift the oklab tint toward ink)`,
+    > 302 |                         ).toBeLessThan(beforeLuma - 0.02);
+          |                           ^
+      303 |                     }
+      304 |
+      305 |                     // ── (2) THE CANONICAL FOREGROUND CLEARS AA against the darkened
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass.spec.ts:302:27
+
+    Error Context: tests-visual/test-results/adaptive-glass-adaptive-gl-b12f2-s-AA-over-fff-mobile-light--chromium-headless-new/error-context.md
+
+
+[29/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ mobile (dark)
+[30/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ desktop (light)
+  29) [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ desktop (light) 
+
+    Error: glass-card bright-bucket did NOT darken the plate over white: luminance 0.939 vs baseline 0.939 (the adaptive darken is a no-op — the bucket failed to lift the oklab tint toward ink)
+
+    expect(received).toBeLessThan(expected)
+
+    Expected: < 0.9194323288118047
+    Received:   0.9394323288118047
+
+      300 |                             afterLuma,
+      301 |                             `${kind} bright-bucket did NOT darken the plate over white: luminance ${afterLuma.toFixed(3)} vs baseline ${beforeLuma.toFixed(3)} (the adaptive darken is a no-op — the bucket failed to lift the oklab tint toward ink)`,
+    > 302 |                         ).toBeLessThan(beforeLuma - 0.02);
+          |                           ^
+      303 |                     }
+      304 |
+      305 |                     // ── (2) THE CANONICAL FOREGROUND CLEARS AA against the darkened
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/adaptive-glass.spec.ts:302:27
+
+    Error Context: tests-visual/test-results/adaptive-glass-adaptive-gl-32127--AA-over-fff-desktop-light--chromium-headless-new/error-context.md
+
+
+[31/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ desktop (dark)
+[32/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:364:5 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › the .glass-opaque escape is bucket-invariant (the zero-delta byte-identity)
+[33/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:396:5 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › the explicit --glass-tint-strength:0% opt-out returns the pristine glass
+[34/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:440:9 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › G1 — the DEFAULT-engaged overlay band clears AA over #fff (no injected bucket) (light)
+[35/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:440:9 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › G1 — the DEFAULT-engaged overlay band clears AA over #fff (no injected bucket) (dark)
+[36/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:511:9 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › G-CLOSE — capture the default-engaged overlay-band DELTA (light)
+[37/66] [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:511:9 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › G-CLOSE — capture the default-engaged overlay-band DELTA (dark)
+[38/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:80:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (a) AA-OVER-BRIGHT — the hovered/active glass button stays AA over synthetic-white
+[39/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:134:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (b) PRESS SQUISH — pointerdown drives a reciprocal X≠Y deform + the press drive
+[40/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:196:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (c) GLEAM TRACKS — a pointermove writes --mouse-x/--mouse-y off the centred 50%
+[41/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:235:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (d) REFRACT DEGRADE — the glass button paints a real blur base (no broken ref)
+[42/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:268:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (e) CALM-CTA — ZERO sparkle glyphs + ZERO btn-audacious at /display/buttons
+[43/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:304:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (f) IOS-TIER — the glass button reads ≥10px blur/sat≥1.15; the hero CTA reads DEEPER
+[44/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:351:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (g) DE-SHADCN — outline/secondary/accent resolve a translucent glass fill + warm rim, NOT the shadcn slab
+[45/66] [chromium-headless-new] › tests-visual/button-glass.spec.ts:394:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (h) §C INTERACTION — a real click + Enter/Space fires @click on the variant buttons (don't-work discharge)
+[46/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ mobile
+  30) [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ mobile 
+
+    Error: the dark rung band span (overlay 0.0035 / wash 0.0031) = 1.11× — under 1.6× (the rungs do not separate — the HEAD 0.003-luma collapse persists)
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1.6
+    Received:    1.1127634484618147
+
+      207 |                 overlayL / washL,
+      208 |                 `the dark rung band span (overlay ${overlayL.toFixed(4)} / wash ${washL.toFixed(4)}) = ${(overlayL / washL).toFixed(2)}× — under 1.6× (the rungs do not separate — the HEAD 0.003-luma collapse persists)`,
+    > 209 |             ).toBeGreaterThanOrEqual(1.6);
+          |               ^
+      210 |         });
+      211 |     }
+      212 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:209:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-dd064-erceptible-ΔL-ladder-mobile-chromium-headless-new/error-context.md
+
+
+[47/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ desktop
+  31) [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ desktop 
+
+    Error: the dark rung band span (overlay 0.0035 / wash 0.0031) = 1.11× — under 1.6× (the rungs do not separate — the HEAD 0.003-luma collapse persists)
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 1.6
+    Received:    1.1127634484618147
+
+      207 |                 overlayL / washL,
+      208 |                 `the dark rung band span (overlay ${overlayL.toFixed(4)} / wash ${washL.toFixed(4)}) = ${(overlayL / washL).toFixed(2)}× — under 1.6× (the rungs do not separate — the HEAD 0.003-luma collapse persists)`,
+    > 209 |             ).toBeGreaterThanOrEqual(1.6);
+          |               ^
+      210 |         });
+      211 |     }
+      212 |
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:209:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-33865-rceptible-ΔL-ladder-desktop-chromium-headless-new/error-context.md
+
+
+[48/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:215:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (b) a dark glass tier transmits a synthetic aurora backdrop @ mobile
+[49/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:215:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (b) a dark glass tier transmits a synthetic aurora backdrop @ desktop
+[50/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:258:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (c) a selection control inside a glass card reads selected ≥ unselected @ mobile
+[51/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:258:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (c) a selection control inside a glass card reads selected ≥ unselected @ desktop
+[52/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:318:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (d) W7-i: content tier clears 4.5:1 over white WITH the bright bucket @ mobile
+[53/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:318:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (d) W7-i: content tier clears 4.5:1 over white WITH the bright bucket @ desktop
+[54/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile
+  32) [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile 
+
+    Error: calm-light card plate oklab L 0.000 — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "color(srgb 0.996078 0.968627 0.945098 / 0.972)"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.9
+    Received:    0
+
+      396 |                 oklabL,
+      397 |                 `calm-light card plate oklab L ${oklabL.toFixed(3)} — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "${readout.bg}"`,
+    > 398 |             ).toBeGreaterThanOrEqual(0.9);
+          |               ^
+      399 |             // The caption KEEPS the muted register (it is NOT force-lifted to --foreground).
+      400 |             const captionRgb = parseColor(readout.captionColor);
+      401 |             const fgRgb = parseColor(readout.fg);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:398:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-eb207-lucent-warm-NOT-gray-mobile-chromium-headless-new/error-context.md
+
+
+[55/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop
+  33) [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop 
+
+    Error: calm-light card plate oklab L 0.000 — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "color(srgb 0.996078 0.968627 0.945098 / 0.972)"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.9
+    Received:    0
+
+      396 |                 oklabL,
+      397 |                 `calm-light card plate oklab L ${oklabL.toFixed(3)} — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "${readout.bg}"`,
+    > 398 |             ).toBeGreaterThanOrEqual(0.9);
+          |               ^
+      399 |             // The caption KEEPS the muted register (it is NOT force-lifted to --foreground).
+      400 |             const captionRgb = parseColor(readout.captionColor);
+      401 |             const fgRgb = parseColor(readout.fg);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:398:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-ae892-ucent-warm-NOT-gray-desktop-chromium-headless-new/error-context.md
+
+
+[56/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:415:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › DELTA capture — the dark luminous-material fixture @ mobile
+[57/66] [chromium-headless-new] › tests-visual/dark-material.spec.ts:415:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › DELTA capture — the dark luminous-material fixture @ desktop
+[58/66] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (light)
+  34) [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (light) 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      143 |             }) => {
+      144 |                 await page.setViewportSize({ width: vp.width, height: vp.height });
+    > 145 |                 await page.goto(PI_TARGETS.substrate.path, { waitUntil: "networkidle" });
+          |                                                      ^
+      146 |                 await setDark(page, mode === "dark");
+      147 |
+      148 |                 const plates = await readPlates(page);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/glass-depth.spec.ts:145:54
+
+    Error Context: tests-visual/test-results/glass-depth-glass-depth-π--de1c5-yte-unchanged-mobile-light--chromium-headless-new/error-context.md
+
+
+[59/66] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (dark)
+  35) [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (dark) 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      143 |             }) => {
+      144 |                 await page.setViewportSize({ width: vp.width, height: vp.height });
+    > 145 |                 await page.goto(PI_TARGETS.substrate.path, { waitUntil: "networkidle" });
+          |                                                      ^
+      146 |                 await setDark(page, mode === "dark");
+      147 |
+      148 |                 const plates = await readPlates(page);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/glass-depth.spec.ts:145:54
+
+    Error Context: tests-visual/test-results/glass-depth-glass-depth-π--8dd3d-byte-unchanged-mobile-dark--chromium-headless-new/error-context.md
+
+
+[60/66] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (light)
+  36) [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (light) 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      143 |             }) => {
+      144 |                 await page.setViewportSize({ width: vp.width, height: vp.height });
+    > 145 |                 await page.goto(PI_TARGETS.substrate.path, { waitUntil: "networkidle" });
+          |                                                      ^
+      146 |                 await setDark(page, mode === "dark");
+      147 |
+      148 |                 const plates = await readPlates(page);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/glass-depth.spec.ts:145:54
+
+    Error Context: tests-visual/test-results/glass-depth-glass-depth-π--051d2-te-unchanged-desktop-light--chromium-headless-new/error-context.md
+
+
+[61/66] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (dark)
+  37) [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (dark) 
+
+    TypeError: Cannot read properties of undefined (reading 'path')
+
+      143 |             }) => {
+      144 |                 await page.setViewportSize({ width: vp.width, height: vp.height });
+    > 145 |                 await page.goto(PI_TARGETS.substrate.path, { waitUntil: "networkidle" });
+          |                                                      ^
+      146 |                 await setDark(page, mode === "dark");
+      147 |
+      148 |                 const plates = await readPlates(page);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/glass-depth.spec.ts:145:54
+
+    Error Context: tests-visual/test-results/glass-depth-glass-depth-π--6621e-yte-unchanged-desktop-dark--chromium-headless-new/error-context.md
+
+
+[62/66] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (light)
+[63/66] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark)
+  38) [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark) 
+
+    Error: could not parse the fill "oklch(0.739 0.134 318.1)"
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      352 |                 const fillBg = parseColor(r.fillBg);
+      353 |                 expect(trackBg, `could not parse the track "${r.trackBg}"`).not.toBeNull();
+    > 354 |                 expect(fillBg, `could not parse the fill "${r.fillBg}"`).not.toBeNull();
+          |                                                                              ^
+      355 |                 const trackEff = composite(trackBg!, plate!);
+      356 |                 const fillEff = composite(fillBg!, plate!);
+      357 |                 const silhouette = contrastRatio(trackEff, fillEff);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/on-glass-fg.spec.ts:354:78
+
+    Error Context: tests-visual/test-results/on-glass-fg-on-glass-fg-π--cf351-mposited-plate-mobile-dark--chromium-headless-new/error-context.md
+
+
+[64/66] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (light)
+[65/66] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark)
+  39) [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark) 
+
+    Error: could not parse the fill "oklch(0.739 0.134 318.1)"
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      352 |                 const fillBg = parseColor(r.fillBg);
+      353 |                 expect(trackBg, `could not parse the track "${r.trackBg}"`).not.toBeNull();
+    > 354 |                 expect(fillBg, `could not parse the fill "${r.fillBg}"`).not.toBeNull();
+          |                                                                              ^
+      355 |                 const trackEff = composite(trackBg!, plate!);
+      356 |                 const fillEff = composite(fillBg!, plate!);
+      357 |                 const silhouette = contrastRatio(trackEff, fillEff);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/on-glass-fg.spec.ts:354:78
+
+    Error Context: tests-visual/test-results/on-glass-fg-on-glass-fg-π--13f83-posited-plate-desktop-dark--chromium-headless-new/error-context.md
+
+
+[66/66] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:372:5 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › the BA bright-bucket full-ink lift STILL wins on a declared-bright content tier
+  39 failed
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/chrome 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/chrome 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /dock/rail 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /dock/rail 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /compositions/settings 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /compositions/settings 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/colors 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/colors 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /display/card 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /display/card 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ mobile — /foundations/paper-glass 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ mobile — /foundations/paper-glass 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/chrome 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/chrome 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /dock/rail 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /dock/rail 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /compositions/settings 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /compositions/settings 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/colors 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/colors 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /display/card 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /display/card 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:250:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › in-situ glass clears 4.5:1 body + ΔL silhouette over #fff @ desktop — /foundations/paper-glass 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:305:13 › adaptive-glass-live (G1 — the IN-SITU π readback, no injected ancestor bucket) › calm-light paint arm: surface reads warm-translucent (NOT grey) @ desktop — /foundations/paper-glass 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /dock/chrome 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /display/card 
+    [chromium-headless-new] › tests-visual/adaptive-glass-live.spec.ts:394:9 › adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate) › bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — /foundations/paper-glass 
+    [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ mobile (light) 
+    [chromium-headless-new] › tests-visual/adaptive-glass.spec.ts:256:13 › adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED) › bright bucket clears AA over #fff @ desktop (light) 
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ mobile 
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:160:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) the dark five-rung band spans a perceptible ΔL ladder @ desktop 
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile 
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:358:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop 
+    [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (light) 
+    [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ mobile (dark) 
+    [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (light) 
+    [chromium-headless-new] › tests-visual/glass-depth.spec.ts:141:13 › glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED) › deep reads DEEPER than calm; calm byte-unchanged @ desktop (dark) 
+    [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark) 
+    [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:282:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark) 
+  27 passed (1.2m)

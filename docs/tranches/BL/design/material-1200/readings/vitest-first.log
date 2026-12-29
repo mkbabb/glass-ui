@@ -1,0 +1,150 @@
+        top: anchor(top);
+        right: anchor(right);
+        bottom: anchor(bottom);
+        left: anchor(left);
+        /* one rung under the surface it grades, so the plate is never sampled through it */
+        z-index: calc(var(--z-modal) - 1);
+        pointer-events: none;
+        background: linear-gradient(
+            var(--sheet-edge-direction),
+            color-mix(in oklab, var(--_halo-ink) 10%, transparent) 0,
+            color-mix(in oklab, var(--_halo-ink) 16%, transparent) 40px,
+            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
+            color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
+        );
+        mask-image: linear-gradient(
+            var(--sheet-edge-direction),
+            rgb(0 0 0 / 0.325) 0,
+            rgb(0 0 0 / 0.45) 40px,
+            black 120px,
+            black 100%
+        );
+    }"
+
+ ❯ tests/components/sheet/sheet-graded-edge.test.ts:89:25
+     87|         expect(sampler).toMatch(/position:\s*fixed/);
+     88|         expect(sampler).toMatch(/position-anchor:\s*--[\w-]+/);
+     89|         expect(sampler).toMatch(/backdrop-filter:\s*blur\(/);
+       |                         ^
+     90|         for (const side of ["top", "right", "bottom", "left"] as const)
+     91|             expect(sampler, `the sampler takes the surface's ${side}`)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[76/89]⎯
+
+ FAIL  tests/components/sheet/sheet-graded-edge.test.ts > SheetContent graded edge > keeps the sampler OUT of the surface — a child of the plate cannot sample the page
+ FAIL  tests/components/sheet/sheet-graded-edge.test.ts > SheetContent graded edge > belongs only to glass across all four sides
+ FAIL  tests/components/sheet/sheet-graded-edge.test.ts > SheetContent graded edge > keeps the sampler beside the plate and delegates the scrolling
+ FAIL  tests/components/sheet/sheet-graded-edge.test.ts > SheetContent graded edge > bounds a full-height side child while top and bottom stay intrinsic
+ FAIL  tests/components/sheet/sheet-graded-edge.test.ts > SheetContent graded edge > paints no focus veil behind an edge-anchored surface
+TypeError: Cannot read properties of null (reading 'nextSibling')
+ ❯ nextSibling ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-dom/dist/runtime-dom.cjs.js:55:31
+ ❯ removeFragment ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6762:14
+ ❯ remove ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6733:9
+ ❯ unmount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6707:9
+ ❯ Object.remove ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:1176:9
+ ❯ unmount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6682:20
+ ❯ unmountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+ ❯ unmountComponent ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6781:7
+ ❯ unmount ../../../../../../../../.glass-release-1140/node_modules/@vue/runtime-core/dist/runtime-core.cjs.js:6672:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[77/89]⎯
+
+ FAIL  tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts > O-26 R-5 — the aurora a11y arms in the scoped block > routes both paint values through custom properties the media arms can reach
+AssertionError: expected '<style scoped> @layer components { .a…' to contain '.aurora-root { opacity: var(--aurora-…'
+
+Expected: ".aurora-root { opacity: var(--aurora-ceiling-a11y, var(--aurora-ceiling, 1));"
+Received: "<style scoped> @layer components { .aurora-root { opacity: var(--aurora-ceiling, 1); display: grid; contain: content; content-visibility: auto; contain-intrinsic-size: auto 600px; animation: aurora-root-in var(--duration-slow) var(--ease-standard); } @keyframes aurora-root-in { from { opacity: 0; } } .aurora-root > .aurora-placeholder, .aurora-root > .aurora-canvas-layer { grid-area: 1 / 1; } .aurora-root > .aurora-placeholder { background-size: cover; background-position: center; background-repeat: no-repeat; image-rendering: auto; } .aurora-placeholder { background-image: var(--aurora-ground-image, none); background-color: var(--aurora-ground-color, transparent); } .aurora-placeholder[data-aurora-ground-active] { z-index: 1; } .aurora-placeholder[data-aurora-ground-fade] { animation: aurora-ground-in var(--duration-fast) var(--ease-standard) both; } @keyframes aurora-ground-in { from { opacity: 0; } } .aurora-canvas-layer { z-index: 2; opacity: 0; transition: opacity var(--duration-slow) var(--ease-standard); isolation: isolate; } .aurora-canvas-layer--armed { opacity: 1; } @media (prefers-reduced-motion: reduce) { .aurora-root, .aurora-placeholder[data-aurora-ground-fade] { animation-duration: 150ms !important; } .aurora-canvas-layer { transition-duration: 150ms !important; } } @media (prefers-reduced-transparency: reduce) { .aurora-root > .aurora-canvas-layer { display: none; } .aurora-placeholder { background-image: none; background-color: var(--background); } } @media (forced-colors: active) { .aurora-root > .aurora-canvas-layer { display: none; } .aurora-placeholder { background-image: none; background-color: Canvas; } } } </style> "
+
+ ❯ tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts:127:26
+    125|
+    126|     it("routes both paint values through custom properties the media a…
+    127|         expect(squashed).toContain(
+       |                          ^
+    128|             ".aurora-root { opacity: var(--aurora-ceiling-a11y, var(--…
+    129|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[78/89]⎯
+
+ FAIL  tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts > O-26 R-5 — the aurora a11y arms in the scoped block > carries the reduced-transparency arm
+AssertionError: expected '<style scoped> @layer components { .a…' to contain '@media (prefers-reduced-transparency:…'
+
+Expected: "@media (prefers-reduced-transparency: reduce) { .aurora-root { --aurora-ceiling-a11y: 1; } }"
+Received: "<style scoped> @layer components { .aurora-root { opacity: var(--aurora-ceiling, 1); display: grid; contain: content; content-visibility: auto; contain-intrinsic-size: auto 600px; animation: aurora-root-in var(--duration-slow) var(--ease-standard); } @keyframes aurora-root-in { from { opacity: 0; } } .aurora-root > .aurora-placeholder, .aurora-root > .aurora-canvas-layer { grid-area: 1 / 1; } .aurora-root > .aurora-placeholder { background-size: cover; background-position: center; background-repeat: no-repeat; image-rendering: auto; } .aurora-placeholder { background-image: var(--aurora-ground-image, none); background-color: var(--aurora-ground-color, transparent); } .aurora-placeholder[data-aurora-ground-active] { z-index: 1; } .aurora-placeholder[data-aurora-ground-fade] { animation: aurora-ground-in var(--duration-fast) var(--ease-standard) both; } @keyframes aurora-ground-in { from { opacity: 0; } } .aurora-canvas-layer { z-index: 2; opacity: 0; transition: opacity var(--duration-slow) var(--ease-standard); isolation: isolate; } .aurora-canvas-layer--armed { opacity: 1; } @media (prefers-reduced-motion: reduce) { .aurora-root, .aurora-placeholder[data-aurora-ground-fade] { animation-duration: 150ms !important; } .aurora-canvas-layer { transition-duration: 150ms !important; } } @media (prefers-reduced-transparency: reduce) { .aurora-root > .aurora-canvas-layer { display: none; } .aurora-placeholder { background-image: none; background-color: var(--background); } } @media (forced-colors: active) { .aurora-root > .aurora-canvas-layer { display: none; } .aurora-placeholder { background-image: none; background-color: Canvas; } } } </style> "
+
+ ❯ tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts:136:26
+    134|
+    135|     it("carries the reduced-transparency arm", () => {
+    136|         expect(squashed).toContain(
+       |                          ^
+    137|             "@media (prefers-reduced-transparency: reduce) { .aurora-r…
+    138|         );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[79/89]⎯
+
+ FAIL  tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts > O-26 R-5 — the aurora a11y arms in the scoped block > leaves the default computed ceiling at opacityCeiling
+AssertionError: Target cannot be null or undefined.
+ ❯ tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts:155:62
+    153|         // Exactly ONE write of the a11y override exists, and the arm …
+    154|         // pins it inside the reduced-transparency media block.
+    155|         expect(squashed.match(/--aurora-ceiling-a11y\s*:/g)).toHaveLen…
+       |                                                              ^
+    156|         expect(SFC).toContain("'--aurora-ceiling': ceilingVar");
+    157|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[80/89]⎯
+
+ FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip carries its fill, and the register its on rim, for both themes
+AssertionError: expected ' --_on-fill: 20%; --_on-step: 0%; --_…' to contain 'background-color: color-mix( in oklab…'
+
+Expected: "background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );"
+Received: " --_on-fill: 20%; --_on-step: 0%; --_on-ink: oklch( from var(--toggle-tint, var(--foreground)) min(l, 0.36) min(c, 0.14) h / 1 ); --_on-rim: oklch( from var(--toggle-tint, var(--foreground)) min(l, 0.27) min(c, 0.14) h / 1 ); background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) ); color: var(--_on-ink); "
+
+ ❯ tests/components/ui/toggle-group/ToggleGroup.test.ts:404:41
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[81/89]⎯
+
+ FAIL  tests/components/ui/toggle-group/ToggleGroup.test.ts > W-TOGGLE-ROW — the selection row > the selected chip's fill, rim and label share one clock
+AssertionError: expected ' @layer components { .glass-defined, …' to contain '.control-surface { background-color: …'
+
+Expected: ".control-surface { background-color: var(--control-surface-bg, var(--input-on-glass)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }"
+Received: " @layer components { .glass-defined, .input-pill, .control-surface { --glass-definition: 1; --glass-floor-fill: color-mix( in srgb, var(--card) calc(var(--glass-definition) * var(--glass-floor-fill-max)), transparent ); --glass-border-defined: color-mix( in srgb, var(--foreground) calc(var(--glass-definition) * 14%), transparent ); background-color: transparent; background-image: linear-gradient( var(--glass-defined-plate, var(--glass-veil)), var(--glass-defined-plate, var(--glass-veil)) ), linear-gradient(var(--glass-floor-fill), var(--glass-floor-fill)); border-color: var(--glass-border-defined); } .input-pill { --glass-defined-plate: var(--control-surface-bg, var(--glass-well)); } .control-surface { background-color: var(--control-surface-bg, var(--glass-well)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); } } "
+
+ ❯ tests/components/ui/toggle-group/ToggleGroup.test.ts:430:22
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[82/89]⎯
+
+ FAIL  tests/components/ui/surface/Surface.test.ts > G-SM4 TIER-ORTHOGONAL — depth thickens, it never jumps > deep THICKENS every rung and grades WITH prominence — numerically
+AssertionError: expected [ 5.05, 7.05, 9.05, …(2) ] to deeply equal [ 2.0999999999999996, 3, 5.05, …(2) ]
+
+- Expected
++ Received
+
+  [
+-   2.0999999999999996,
+-   3,
+    5.05,
+    7.05,
+    9.05,
++   2.0999999999999996,
++   3,
+  ]
+
+ ❯ tests/components/ui/surface/Surface.test.ts:207:23
+    205|         }
+    206|         const deeps = resolved.map((r) => r.deep);
+    207|         expect(deeps).toEqual([...deeps].sort((a, b) => a - b));
+       |                       ^
+    208|         expect(deeps).toEqual([11.75, 15.75, 17.75, 23.5, 27]);
+    209|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[83/89]⎯
+
+
+ Test Files  28 failed | 392 passed | 4 skipped (424)
+      Tests  84 failed | 3691 passed | 3 expected fail | 14 skipped (3792)
+   Start at  23:00:09
+   Duration  144.53s (transform 7.98s, setup 14.39s, import 49.86s, tests 111.91s, environment 61.72s)
+

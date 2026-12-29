@@ -1,0 +1,43 @@
+diff --git a/README.md b/README.md
+index 16f363278024b34b3f428eb9c7b837b6dab048fe..4631486432e27297652131ed250db977aa214001 100644
+--- a/README.md
++++ b/README.md
+@@ -257,6 +257,7 @@ Five of the six shadow rungs are bridged: `--glass-shadow-capsule` has no `--sha
+ | `--glass-shadow-wash`, `--glass-shadow-quiet`, `--glass-shadow-resting`, `--glass-shadow-floating`, `--glass-shadow-overlay` | the five glass tiers, one complete `box-shadow` list each |
+ | `--glass-shadow-capsule` | capsule chrome (dock controls, segmented pills); it defaults to the floating tier |
+ | `--glass-under-shadow-quiet`, `--glass-under-shadow-default`, `--glass-under-shadow-vivid` | the soft cast under the liquid fill; a glass tier's shadow is its `--glass-shadow-<tier>` |
++| `--shadow-card` | a card's cast at rest; `0 0 #0000` sets cards flat and keeps their rim |
+ | `--shadow-cartoon`, `--shadow-cartoon-hover`, `--shadow-cartoon-sm`, `--shadow-cartoon-md`, `--shadow-cartoon-lg` | the offset stamp of cartoon cards |
+ | `--shadow-dock`, `--shadow-dock-collapsed` | the dock's glow, open and collapsed |
+ | `--shadow-dock-override` | unset by default; set it on a dock to replace both dock shadows with one value |
+diff --git a/src/components/card/styles.css b/src/components/card/styles.css
+index fbca0538efa18b30ca9ec6535889b1d1a848e79a..9a0663dd11fd79d4c80f81b0dd72104e06d3a106 100644
+--- a/src/components/card/styles.css
++++ b/src/components/card/styles.css
+@@ -81,7 +81,7 @@
+     }
+ 
+     /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
+-       `--shadow-card` (the resting tier's lift by default). A site sets its cards flat
++       `--shadow-card` (its own value, tokens/shadow.css). A site sets its cards flat
+        with one line, `--shadow-card: 0 0 #0000`, and keeps the rim; it lifts one card
+        by re-pointing that card's `--card-cast-rung`, as a card whose face is one button
+        does on focus. The list is stated ONCE here and composed twice (the focus rule
+diff --git a/src/styles/tokens/shadow.css b/src/styles/tokens/shadow.css
+index 7652a167288df4fc46faa9ae36f617d2fa645328..b2e4acc6e681df6803c26645baf5a552b86dd25d 100644
+--- a/src/styles/tokens/shadow.css
++++ b/src/styles/tokens/shadow.css
+@@ -24,9 +24,10 @@
+     --shadow-xl: 0 8px 24px color-mix(in srgb, var(--shadow-color) 14%, transparent);
+     --shadow-2xl: 0 25px 50px -12px color-mix(in srgb, var(--shadow-color) 25%, transparent);
+ 
+-    /* Cards use the soft elevation scale; cartoon surfaces opt into the
+-       separate offset-stamp token. */
+-    --shadow-card: var(--glass-shadow-resting);
++    /* The Card's own shadow. It reads no other shadow token, so a site that changes a
++       glass tier or a step of the scale above leaves its Cards as they are, and this one
++       token changes them. Cartoon surfaces opt into the offset stamp. */
++    --shadow-card: 0 4px 20px color-mix(in srgb, var(--shadow-color) 12%, transparent);
+ 
+     /* Dock pills use an omnidirectional glow; instances can retune it through
+        the dock's local override seam. */

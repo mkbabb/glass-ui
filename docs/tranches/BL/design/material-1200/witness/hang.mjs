@@ -1,0 +1,7 @@
+// hang.mjs webkit : how long the open Select takes to load on each arm, on the ground that never loaded, then seven grounds in turn twice over
+import path from "node:path"; import { HERE, webkit, chromium, serve } from "./lib.mjs";
+const e = process.argv[2]; const G = ["", "#000", "#fff", "oklch(0.55 0.19 5)", "oklch(0.62 0.16 240)", "oklch(0.62 0.16 120)", "oklch(0.8 0.1 70)"];
+for (const arm of (process.env.ARMS ?? "base,cure").split(",")) { const s = await serve(path.join(HERE, "builds", arm)); const b = await (e === "webkit" ? webkit : chromium).launch(); const ms = []; let bad = 0;
+  try { for (const [i, g] of [...Array(6).fill(G[6]), ...G, ...G, ...G, ...G, ...G, ...G, ...G, ...G].entries()) { const c = await b.newContext({ viewport: { width: i % 2 ? 390 : 1440, height: 900 }, reducedMotion: "reduce" }); const t = Date.now(); try { const p = await c.newPage(); await p.goto(`${s.base}/?scene=select&theme=light&ground=${encodeURIComponent(g)}`, { timeout: 12000 }); await p.waitForFunction(() => window.__ready === true, null, { timeout: 8000 }); await p.screenshot({ timeout: 8000 }); } catch (x) { bad++; console.log(e, arm, i, g, String(x).split("\n")[0]); if (bad > 3) break; } finally { await Promise.race([c.close(), new Promise((r) => setTimeout(r, 3000))]); } ms.push(Date.now() - t); } }
+  finally { await Promise.race([b.close(), new Promise((r) => setTimeout(r, 4000))]); s.close(); } ms.sort((a, z) => a - z); console.log(e, arm, "loads", ms.length, "failed", bad, "ms median", ms[ms.length >> 1], "most", ms.at(-1)); }
+process.exit(0);

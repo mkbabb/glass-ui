@@ -1,0 +1,5 @@
+import{D as e,k as t,mt as n,qt as r,v as i,vn as a}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as o,t as s}from"./StoryCode-D8uHN3oU.js";import{t as c}from"./StoryPage-DppE30nk.js";import{n as l,t as u}from"./StoryVariantRow-D1DMXeVr.js";import{t as d}from"./typography.stage-6C85Od5g.js";var f=`<template>
+    <h1 class="text-display-3">Warm glass</h1>
+    <p class="text-prose">Long reading sits here.</p>
+    <code class="fira-code text-mono-small">npm run dev</code>
+</template>`,p=t({__name:`typography`,setup(t){let p=a(`display`),m=[{value:`display`,label:`Display`},{value:`text`,label:`Text`},{value:`mono`,label:`Mono`}];return(t,a)=>(n(),i(c,null,{stage:r(()=>[e(o,{size:`tall`},{default:r(()=>[e(d,{face:p.value},null,8,[`face`])]),_:1})]),variants:r(()=>[e(l,null,{default:r(()=>[e(u,{modelValue:p.value,"onUpdate:modelValue":a[0]||=e=>p.value=e,label:`Register`,options:m},null,8,[`modelValue`])]),_:1})]),code:r(()=>[e(s,{code:f})]),_:1}))}});export{p as default};

@@ -1,0 +1,116 @@
+
+Running 25 tests using 1 worker
+
+[1/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:77:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (a) AA-OVER-BRIGHT — the hovered/active glass button stays AA over synthetic-white
+[2/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:126:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (b) PRESS SQUISH — pointerdown drives a reciprocal X≠Y deform + the press drive
+[3/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:188:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (c) GLEAM TRACKS — a pointermove writes --mouse-x/--mouse-y off the centred 50%
+[4/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:227:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (d) NO LENS — a Button draws no backdrop filter
+[5/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:240:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (e) CALM-CTA — ZERO sparkle glyphs + ZERO btn-audacious at /display/buttons
+[6/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:276:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (g) DE-SHADCN — outline/secondary/accent resolve a translucent glass fill + warm rim, NOT the shadcn slab
+[7/25] [chromium-headless-new] › tests-visual/button-glass.spec.ts:319:5 › BB.W-BUTTON-GLASS — the lit glass button (π) › (h) §C INTERACTION — a real click + Enter/Space fires @click on the variant buttons (don't-work discharge)
+[8/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:158:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) every dark rung stands above the page @ mobile
+[9/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:158:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (a) every dark rung stands above the page @ desktop
+[10/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:207:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (b) a dark glass tier transmits a synthetic aurora backdrop @ mobile
+[11/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:207:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (b) a dark glass tier transmits a synthetic aurora backdrop @ desktop
+[12/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:245:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (c) a selection control inside a glass card reads selected ≥ unselected @ mobile
+[13/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:245:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (c) a selection control inside a glass card reads selected ≥ unselected @ desktop
+[14/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:295:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (d) W7-i: content tier clears 4.5:1 over white @ mobile
+[15/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:295:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (d) W7-i: content tier clears 4.5:1 over white @ desktop
+[16/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile
+  1) [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile 
+
+    Error: calm-light card plate oklab L 0.000 — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "color(srgb 0.996078 0.968627 0.945098 / 0.972)"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.9
+    Received:    0
+
+      371 |                 oklabL,
+      372 |                 `calm-light card plate oklab L ${oklabL.toFixed(3)} — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "${readout.bg}"`,
+    > 373 |             ).toBeGreaterThanOrEqual(0.9);
+          |               ^
+      374 |             // The caption KEEPS the muted register (it is NOT force-lifted to --foreground).
+      375 |             const captionRgb = parseColor(readout.captionColor);
+      376 |             const fgRgb = parseColor(readout.fg);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:373:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-eb207-lucent-warm-NOT-gray-mobile-chromium-headless-new/error-context.md
+
+
+[17/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop
+  2) [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop 
+
+    Error: calm-light card plate oklab L 0.000 — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "color(srgb 0.996078 0.968627 0.945098 / 0.972)"
+
+    expect(received).toBeGreaterThanOrEqual(expected)
+
+    Expected: >= 0.9
+    Received:    0
+
+      371 |                 oklabL,
+      372 |                 `calm-light card plate oklab L ${oklabL.toFixed(3)} — under 0.90 (the card grayed toward the oklab(0.785) slab; the slides gray-slab defect persists). bg "${readout.bg}"`,
+    > 373 |             ).toBeGreaterThanOrEqual(0.9);
+          |               ^
+      374 |             // The caption KEEPS the muted register (it is NOT force-lifted to --foreground).
+      375 |             const captionRgb = parseColor(readout.captionColor);
+      376 |             const fgRgb = parseColor(readout.fg);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/dark-material.spec.ts:373:15
+
+    Error Context: tests-visual/test-results/dark-material-dark-materia-ae892-ucent-warm-NOT-gray-desktop-chromium-headless-new/error-context.md
+
+
+[18/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:390:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › DELTA capture — the dark luminous-material fixture @ mobile
+[19/25] [chromium-headless-new] › tests-visual/dark-material.spec.ts:390:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › DELTA capture — the dark luminous-material fixture @ desktop
+[20/25] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:31:5 › deep glass is thicker than the rung it stands on (light)
+[21/25] [chromium-headless-new] › tests-visual/glass-depth.spec.ts:31:5 › deep glass is thicker than the rung it stands on (dark)
+[22/25] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (light)
+[23/25] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark)
+  3) [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark) 
+
+    Error: could not parse the fill "oklch(0.739 0.134 318.1)"
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      348 |                 const fillBg = parseColor(r.fillBg);
+      349 |                 expect(trackBg, `could not parse the track "${r.trackBg}"`).not.toBeNull();
+    > 350 |                 expect(fillBg, `could not parse the fill "${r.fillBg}"`).not.toBeNull();
+          |                                                                              ^
+      351 |                 const trackEff = composite(trackBg!, plate!);
+      352 |                 const fillEff = composite(fillBg!, plate!);
+      353 |                 const silhouette = contrastRatio(trackEff, fillEff);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/on-glass-fg.spec.ts:350:78
+
+    Error Context: tests-visual/test-results/on-glass-fg-on-glass-fg-π--cf351-mposited-plate-mobile-dark--chromium-headless-new/error-context.md
+
+
+[24/25] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (light)
+[25/25] [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark)
+  4) [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark) 
+
+    Error: could not parse the fill "oklch(0.739 0.134 318.1)"
+
+    expect(received).not.toBeNull()
+
+    Received: null
+
+      348 |                 const fillBg = parseColor(r.fillBg);
+      349 |                 expect(trackBg, `could not parse the track "${r.trackBg}"`).not.toBeNull();
+    > 350 |                 expect(fillBg, `could not parse the fill "${r.fillBg}"`).not.toBeNull();
+          |                                                                              ^
+      351 |                 const trackEff = composite(trackBg!, plate!);
+      352 |                 const fillEff = composite(fillBg!, plate!);
+      353 |                 const silhouette = contrastRatio(trackEff, fillEff);
+        at /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t/tests-visual/on-glass-fg.spec.ts:350:78
+
+    Error Context: tests-visual/test-results/on-glass-fg-on-glass-fg-π--13f83-posited-plate-desktop-dark--chromium-headless-new/error-context.md
+
+
+  4 failed
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ mobile 
+    [chromium-headless-new] › tests-visual/dark-material.spec.ts:334:9 › dark-material (π — the luminous-dark transmissive material, fail-CLOSED) › (e) W7-ii: a calm-light card composites translucent warm, NOT gray @ desktop 
+    [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ mobile (dark) 
+    [chromium-headless-new] › tests-visual/on-glass-fg.spec.ts:278:13 › on-glass-fg (π lane — the surface-aware foreground register over a busy backdrop, fail-CLOSED) › on-glass muted/well/track clears AA over the composited plate @ desktop (dark) 
+  21 passed (25.9s)

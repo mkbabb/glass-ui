@@ -1,0 +1,444 @@
+diff --git a/src/components/aurora/Aurora.vue b/src/components/aurora/Aurora.vue
+index e7db4bec90a3f650799228a1c4c520f591206f53..99d1d1d95431be2b0dfd6a006d9679a595576e3a 100644
+--- a/src/components/aurora/Aurora.vue
++++ b/src/components/aurora/Aurora.vue
+@@ -305,9 +305,8 @@ defineExpose({
+ @layer components {
+     .aurora-root {
+         /* The route ceiling, applied ONCE around placeholder + canvas. `--aurora-ceiling`
+-           is the template's clamped `opacityCeiling`; `--aurora-ceiling-a11y` is written by
+-           the reduced-transparency arm below and by nothing else. */
+-        opacity: var(--aurora-ceiling-a11y, var(--aurora-ceiling, 1));
++           is the template's clamped `opacityCeiling`. */
++        opacity: var(--aurora-ceiling, 1);
+         display: grid;
+         /* Paint/layout containment caps the `backdrop-filter`-adjacent paint area and
+            isolates the WebGL surface as its own compositing root. `content-visibility`
+@@ -422,12 +421,16 @@ defineExpose({
+        reader got system-colour text over an unforced full-chroma animation. The arms live
+        here because the paint they override is this component's own. */
+ 
+-    /* Reduced transparency: the surface composites at full presence. Writes a property no
+-       inline style occupies, so no `!important` is needed. Honest scope: a default aurora
+-       already presents opaque, so this bites only where a consumer set `opacityCeiling < 1`. */
++    /* Reduced transparency: the field goes and the page's own ground stands in its place,
++       so words set over an aurora read as they do on the page. */
+     @media (prefers-reduced-transparency: reduce) {
+-        .aurora-root {
+-            --aurora-ceiling-a11y: 1;
++        .aurora-root > .aurora-canvas-layer {
++            display: none;
++        }
++
++        .aurora-placeholder {
++            background-image: none;
++            background-color: var(--background);
+         }
+     }
+ 
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index b1c3b03859316bd0fa51a44c9baaab8c2bf6a6a3..330e2e6cc514a162eb7e5e24046c64d4b61a2079 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -547,8 +547,9 @@
+     }
+ 
+     :where([data-slot="glass-graded-halo"]) {
+-        /* The shade the band grades: the scrim's ink at the overlay plate's weight in
+-           light, whose plate is the card and would draw a glow, and that plate in dark. */
++        /* The shade the band grades: the scrim's ink, never a plate, which is the card and
++           would draw a glow. In dark the scrim's ink is lighter than the page, so the
++           shadow's own colour takes its place. */
+         --_halo-ink: color-mix(in oklab, var(--overlay-scrim-ink) 22%, transparent);
+         position: fixed;
+         position-anchor: --glass-sheet-edge;
+@@ -577,7 +578,7 @@
+ 
+     /* The live-behind band, one rung under the surface — which is itself one under the dock. */
+     :where(.dark [data-slot="glass-graded-halo"]) {
+-        --_halo-ink: var(--glass-plate-overlay);
++        --_halo-ink: color-mix(in oklab, var(--shadow-color) 60%, transparent);
+     }
+     :where([data-slot="glass-graded-halo"][data-modal="false"]) {
+         z-index: calc(var(--z-dock) - 2);
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 3b5542fbf83758ffd195207d9de2a3dc231a33b2..41e2b3261bf990a4bfe3144cbf4abfd56a208bad 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -102,6 +102,13 @@
+            coordinated bracket, not a third fork. */
+         --glass-definition: 1;
+     }
++    /* The quieter inks move with the plate and read 7:1 on it. `.dark` is named so a dark
++       section takes its own. */
++    :root,
++    .dark {
++        --on-glass-muted: rgb(from var(--foreground) r g b / 0.84);
++        --on-glass-muted-strong: rgb(from var(--foreground) r g b / 0.92);
++    }
+ }
+ 
+ /* ── Accessibility: forced-colors (Windows High Contrast) glass-language skin ──
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 19f9517d2ee5a23805f7486258da16a3b0756863..7e7714d793c5ae122976eb8902d590f8a45eb61f 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -190,7 +190,6 @@
+        in where a wider border would jump. Disabled, the edge is dashed: the solid one fades
+        out as the dashes fade in. */
+     .toggle-group__item.control-surface[data-shape="cell"] {
+-        --ink-perimeter: 0.55;
+         --_tile-edge: color-mix(
+             in oklab,
+             var(--foreground) calc(var(--ink-perimeter) * 100%),
+@@ -315,7 +314,7 @@
+        a long valid form is not a wall of green. */
+     .input-pill:where(:user-invalid, [aria-invalid="true"]) {
+         border-color: var(--destructive);
+-        background: color-mix(in srgb, var(--destructive) 8%, var(--glass-plate-quiet));
++        background: color-mix(in srgb, var(--destructive) 8%, var(--input-on-glass));
+     }
+     .input-pill:where(:user-valid) {
+         border-color: var(--success);
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index 296eab0ec9a86bbe28d0c16c14060fe4b65a3a2b..0f30b155051914cd33f29b11c1e298edfd60ef66 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -87,8 +87,7 @@
+        recess is static (a sunken channel does not pulse — never a @keyframes
+        target; `proof:no-layout-animation` holds). */
+     .glass-capsule-track {
+-        /* A well is drawn in ink: the light plate is the card, and a card on a card sinks
+-           nothing. In dark the quiet plate is an ink already. */
++        /* A well is drawn in ink: a plate is the card, and a card on a card sinks nothing. */
+         background: color-mix(in oklab, var(--foreground) 8%, transparent);
+         box-shadow:
+             var(--glass-rim-top),
+@@ -96,10 +95,6 @@
+             inset 0 1px 2px var(--tab-track-recess-ink);
+     }
+ 
+-    :where(.dark) .glass-capsule-track {
+-        background: var(--glass-plate-quiet);
+-    }
+-
+     /* ── SEATED: a control in a plate draws no plate of its own ──
+        A plate that hosts controls as its chrome publishes the seated context with
+        `data-seats` (the Popover's content does; a site puts it on a plate of its own),
+@@ -112,13 +107,6 @@
+         background: transparent;
+         box-shadow: none;
+     }
+-    /* The seat states the perimeter rung it was measured at, 0.55 (3:1 against a
+-       glass plate), so a theme that lowers the page's rung does not lower its edges: a
+-       field's, a Select trigger's, a selected tab's or toggle item's, a checkbox's, a
+-       radio's, a switch's. */
+-    :is([data-seats], .glass-dock) {
+-        --ink-perimeter: 0.55;
+-    }
+ 
+     /* ── The folded dock-control safe-inset (the face token) ──
+        The `--dock-control-safe-inset` 10% band-aid the user rejected FOLDS into the
+diff --git a/src/styles/glass/ladder.css b/src/styles/glass/ladder.css
+index 238444f9aa356552ca9792aed2c7ef5b4f48b29a..75974800b4b8a8733c1ff4becfb4a86644c4058e 100644
+--- a/src/styles/glass/ladder.css
++++ b/src/styles/glass/ladder.css
+@@ -1,5 +1,5 @@
+ /* glass/ladder.css
+-   The five-tier .glass-{wash,quiet,resting,floating,overlay} surface ladder + the adaptive-legibility @container style(--glass-backdrop: light) bucket (co-located with its rung) + the .glass-opaque escape + the content-aware under-shadow.
++   The five-tier .glass-{wash,quiet,resting,floating,overlay} surface ladder + the .glass-opaque escape + the content-aware under-shadow.
+    A partial of the glass.css cascade; @import-ed by glass.css in cascade
+    order, each in its own @layer components (isomorphic to the monolith).
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+@@ -122,13 +122,6 @@
+        rest of the ladder; it rides INSIDE the box-shadow stack so it composes with the
+        lift. */
+     .glass-floating {
+-        /* Engage the bright-backdrop bucket BY DEFAULT on the overlay band: a floating
+-           surface floats over WHATEVER the consumer painted (frequently a light/
+-           near-white app surface — the canonical G2 case), so the library opts its own
+-           overlay-band glass in at its own root. `dark` (the :root default at
+-           tokens.css) stays the explicit per-surface override a dark-substrate consumer
+-           dials in on an ancestor. */
+-        --glass-backdrop: light;
+         position: relative;
+         @apply glass-plate;
+         border-radius: var(--radius-ctx);
+@@ -145,9 +138,6 @@
+     }
+ 
+     .glass-overlay {
+-        /* The overlay band engages the bucket by default
+-           (see .glass-floating). */
+-        --glass-backdrop: light;
+         position: relative;
+         @apply glass-plate;
+         border-radius: var(--radius-ctx);
+@@ -163,42 +153,9 @@
+         box-shadow: var(--glass-material-rim), var(--glass-shadow-overlay);
+     }
+ 
+-    /* ── Adaptive legibility: the bright-backdrop bucket (the iOS-26/27
+-       "locally darken the glass over light content" move; G2) ──────────────────
+-       THE TINT AXIS IS GONE. It mixed every rung toward `--glass-veil-ink` — the warm
+-       near-black `--foreground` — while the veil already writes warm near-black ink at
+-       the rung's own alpha. Two chromatic writers, one plate, one direction: the plate
+-       darkened twice and neither writer could be reasoned about alone. The veil is the
+-       one writer now, and the observer-driven refinement rides ITS alpha (the clamp in
+-       `@utility glass-plate`, glass/veil.css): calm backdrop → exactly the rung's ink,
+-       measured-bright backdrop → up to two more rungs of it, ceiling included.
+-
+-       What the bucket still drives is the INK ON the plate, not the plate. When a
+-       consumer/shell declares `--glass-backdrop: light` on an ancestor, the muted body
+-       register lifts to the full warm ink: the muted L40 tier cannot clear 4.5:1 on a
+-       darkened translucent plate, because darkening moves the plate TOWARD muted's own
+-       luminance. That is a foreground decision and it belongs here.
+-
+-       No `@supports` wrapper: style queries introduce no new `container-type` value, so
+-       an engine without style-query support drops the unknown at-rule and keeps the
+-       un-lifted register. */
+-    @container style(--glass-backdrop: light) {
+-        .glass-wash,
+-        .glass-quiet,
+-        .glass-resting,
+-        .glass-floating,
+-        .glass-overlay,
+-        .glass-card {
+-            --muted-foreground: var(--foreground);
+-        }
+-    }
+-
+-    /* The content tiers and the overlay band both read the ON-GLASS muted register at
+-       rest. The page-muted ink is calibrated against the OPAQUE canvas; on a
+-       translucent plate it composites toward the lifted backdrop and its contrast
+-       collapses (1.15-3.29:1 measured in dark). `--on-glass-muted` is the register
+-       BETWEEN page-muted and full ink — legible AND subordinate. The bright-bucket lift
+-       above still wins where it engages, in lockstep with `--foreground`. */
++    /* A plate's quieter words take the on-glass inks. The page's muted ink is set for the
++       opaque page, and these are set for a plate at the bound over the worst ground
++       (tokens/on-glass-fg.css, tokens/dark-arm.css). */
+     :where(
+         .glass-card,
+         .glass-resting,
+@@ -242,69 +199,4 @@
+         --muted-foreground: var(--on-glass-muted-strong);
+         --muted-foreground-strong: var(--on-glass-muted-strong);
+     }
+-
+-    /* The `contrast-color()` foreground-ink flip (Chrome 147+/Safari 26+).
+-       A PROGRESSIVE-ENHANCEMENT layer, NEVER the load-bearing floor (Open-Q #5
+-       ratified): the declarative bucket above already carries AA on ALL engines (it
+-       darkens the translucent plate so dark text clears ~11:1 over white at the 18%
+-       floor — the live π readback ratifies). On a supporting engine `contrast-color()`
+-       REFINES the foreground-ink pick natively, anchored on the LIGHT BACKDROP signal
+-       (`--card`, the warm-white surface base the bright bucket implies) — NOT on the
+-       ink. `contrast-color(var(--card))` over the light backdrop resolves to the
+-       maximally-legible DARK ink (anchoring on the dark ink instead would invert to
+-       white, illegible on the still-light translucent plate). The bucket is the floor;
+-       this is the native refinement. Scoped to the bright bucket. */
+-    @supports (color: contrast-color(white)) {
+-        /* The bright-bucket ink flip — the content tiers + overlay band over a DECLARED/
+-           sampled bright backdrop. The SYSTEMIC contrast-color()
+-           selection-inversion fix (approach A, lockstep-lift). Lifting only
+-           --muted-foreground (and the surface `color`) to contrast-color(--card) (white over
+-           a light plate, L100), but the ACTIVE control register (a SegmentedTabs active tab,
+-           the curve-picker selected label) reads var(--foreground) DIRECTLY (L90, un-lifted) —
+-           a control sets its OWN `color: var(--foreground)` which wins over the inherited
+-           surface `color`, so the inactive (muted→white) reads BRIGHTER than the active
+-           (--foreground), inverting selection. The fix lifts --foreground ITSELF in lockstep
+-           with --muted-foreground: now an active register reading --foreground resolves the
+-           SAME anchored contrast-color ink as the lifted inactive, so selected ≥ unselected
+-           everywhere (the inversion gone for ANY --muted-foreground/--foreground selection
+-           pairing inside a glass card — the SYSTEMIC library-seam fix, not a curve-picker
+-           one-off). Progressive enhancement only — the declarative darken is the AA floor. */
+-        @container style(--glass-backdrop: light) {
+-            .glass-wash,
+-            .glass-quiet,
+-            .glass-resting,
+-            .glass-floating,
+-            .glass-overlay,
+-            .glass-card {
+-                color: contrast-color(var(--card));
+-                --foreground: contrast-color(var(--card));
+-                --muted-foreground: contrast-color(var(--card));
+-            }
+-        }
+-        /* The overlay
+-           band's `contrast-color()` ink flip is now GATED in the bright bucket above
+-           (the @container --glass-backdrop:light block already lists `.glass-floating,
+-           .glass-overlay` alongside the content tiers), NOT here as an UNCONDITIONAL
+-           flip. The retired unconditional `:where(.glass-floating, .glass-overlay)`
+-           rule blackened the ink even on a CALM modal over a light page — a translucent
+-           cream plate forced to pure-black `contrast-color(--card)`, harsh on the cream,
+-           and `--muted-foreground` flipped to the same so captions lost their muted
+-           register. Now: over a calm/dark backdrop the modal keeps the WARM-INK
+-           `--foreground` (legible, not pure-black) + the muted caption register; only a
+-           modal over a genuinely-bright/busy backdrop flips to the dark contrast ink
+-           (where the plate ACTUALLY darkens to bright-bucket AA), the `--foreground`/
+-           `--muted-foreground` lift moving in LOCKSTEP there (the scope-6 lockstep). The
+-           overlay band STILL self-darkens UNCONDITIONALLY (the tint-strength clamp above,
+-           it floats over unknown) — only the INK flips in the bright bucket. ONE
+-           reconciled flip, not two forks (ladder.css stays the single source). */
+-        /* The content-tier ink flip is GATED on the bright
+-           signal (it moved INTO the @container bucket above), NOT unconditional. Over a calm
+-           LIGHT page the content tiers only carry the 4% silhouette floor (still a warm cream
+-           plate), so flipping the ink to the contrast-color DARK ink there is correct only
+-           where the plate ACTUALLY darkens to the bright-bucket AA — the unconditional flip
+-           would force a white-on-cream / dark-on-darkened mismatch on the calm card. The
+-           content tiers therefore take NO unconditional contrast-color flip; their flip lives
+-           in the @container bucket with the rest of the bright-condition darken. */
+-    }
+-
+ }
+diff --git a/src/styles/tokens/color-radius.css b/src/styles/tokens/color-radius.css
+index d45af589fac0c85b55dd8cab6c8f48978473aa67..ac1ccf26ddfad4ff99f18f9aca4b2438ca3defbb 100644
+--- a/src/styles/tokens/color-radius.css
++++ b/src/styles/tokens/color-radius.css
+@@ -142,12 +142,7 @@
+        control perimeter and is 1.43× the plate edge for a grouping line. It sits
+        between two rungs and belongs to neither; two inks is a second colour system.
+ 
+-       DARK ARM OWED, NOT INVENTED. Every α below is a light-arm Chromium dpr1
+-       measurement (§7b item 5: the census is "a light dpr1 floor"), and §7b item 1
+-       — "dark mode across `forms` entirely" — is the named owed cell, routed to
+-       #10's paired capture. The dark arm therefore INHERITS these scalars rather
+-       than carrying a guessed twin: a fabricated dark α would be a value minted
+-       against no measurement. */
++       The dark arm (tokens/dark-arm.css) states its own three, read on the dark plate. */
+     --ink-seam: 0.08;      /* in-content rule · group ↔ group · a FLUSH plate's own edge (break-even 0.0705) */
+     --ink-edge: 0.16;      /* a FLOATING plate's boundary — where a drop shadow sits outside it */
+     --ink-perimeter: 0.55; /* a control's own edge · the selection indicator — 3:1 on the page and on a light plate */
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index c0e3e8b6008fffc9530c5e26d12250e18b5f4314..75734182aa2fbcf72795784e7543f945fe4577b8 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -303,21 +303,17 @@
+     --dock-control-active-bg: color-mix(in oklab, var(--foreground) 14%, transparent);
+     --dock-layer-switcher-active: var(--glass-plate-floating);
+ 
+-    /* The surface-aware FOREGROUND register, DARK arm (the N13
+-       whisper collapse where it bites hardest). The dark page-muted --neutral-5 (L62,
+-       AA 7.70:1 vs page [2026-08-05: re-derived from ~~7.64~~]) COLLAPSES over the
+-       lifted luminous-dark plate
+-       (the ~~L16~~ [2026-09-22 · O-32 CT2: L17, hsl(26 22% 17%)] card
+-       at the 12% --glass-veil-rung composites the bright backdrop UP — the
+-       measured 1.15-3.29:1). The on-glass muted rung lifts BRIGHTER (the mirror of the
+-       light arm's darkening) so it clears AA over the composited dark plate WHILE
+-       staying subordinate to the L90 --foreground ink (the quiet-subordinate hierarchy
+-       preserved — NOT a blanket lift to full ink, which the bright bucket already does).
+-       Warm-amber (the identity), NOT the slides deck hsl(45 …) literal
+-       (the deck is the REFERENCE; the library re-derives against its own --card). The
+-       light arm lives in tokens/glass.css (the plain per-mode pair — the house idiom). */
+-    --on-glass-muted:        hsl(34 16% 72%);   /* brighter than the collapsed --neutral-5 L62 (WCAG 7.52:1 / APCA |Lc| 61.7 vs the luminous-dark composited quiet plate; subordinate to --foreground) */
+-    --on-glass-muted-strong: hsl(36 13% 81%);   /* the -strong rung, one step more present. Held at L81: at L78 the BRIGHTEST on-glass mid-tone plate (the configurator preset-label glass-capsule, composited [100,85,68] L≈0.10) drives the -strong caption to WCAG 4.33 — below AA. L81 clears the whole plate set (configurator 4.68 · shadow-stage 6.89 · texture-panel 6.47 · feedback-tone 6.74 · selected-chip 5.10) while STAYING subordinate to the L90 --foreground ink (L0.634 < L0.794). One register re-point lifts all -strong consumers in lockstep — the DRY register-level fix, NOT a per-site paste. */
++    /* The one-ink strokes, dark arm. A light ink on a mid tone needs more of itself to
++       read 3:1 than a dark ink on paper does; the three keep the light arm's ratio. */
++    --ink-seam: 0.09;
++    --ink-edge: 0.18;
++    --ink-perimeter: 0.6;
++
++    /* The inks on glass, dark arm. Each is read on the painted plate, not on a token:
++       the quieter ink holds 4.5:1 on a plate at the bound over white, the worst ground a
++       dark plate can stand on, and the strong one on that plate's highlighted row. */
++    --on-glass-muted:        hsl(34 16% 72%);
++    --on-glass-muted-strong: oklch(0.835 0.0117 78.27);
+     --input-on-glass:        hsl(26 12% 22%);   /* the form-well fill — grounded warm-dark so the L90 input TEXT reads against a stable base (9.3:1) */
+     /* (the recessed meter track's dark arm RETIRED — `--track-well-recess` is one
+        derivation off `--background`, declared on `.track-well`/`.track-ground`
+diff --git a/src/styles/tokens/glass-fx.css b/src/styles/tokens/glass-fx.css
+index 52d6e1959d6c81e583bbe5eb1faa2e2a86e09c00..21b8ff8e7a936fa56f8df4ea0da0f729c0574ad7 100644
+--- a/src/styles/tokens/glass-fx.css
++++ b/src/styles/tokens/glass-fx.css
+@@ -121,22 +121,10 @@
+        so it darkens the inner-top edge without re-coloring the warm fill. */
+     --tab-track-recess-ink: color-mix(in srgb, var(--foreground) 7%, transparent);
+ 
+-    /* THE BACKDROP-LUMINANCE SIGNAL is two things and never one, because there is NO web
+-       API that reads the pixels painted BEHIND a `backdrop-filter` element:
+-
+-         --glass-backdrop       the DECLARATIVE BUCKET. A consumer/shell sets `light` on
+-                                an ancestor where it KNOWS the backdrop is bright. An
+-                                inheriting ident read by `@container style()` on every
+-                                glass family; `dark` (or unset) is the calm read. The
+-                                bucket drives the INK ON the plate, not the plate itself.
+-         --glass-backdrop-luma  the MEASURED relative luminance (0..1) the
+-                                `useGlassBackdropLuminance` observer writes where it is
+-                                wired. It drives the plate's OWN ink through the veil
+-                                clamp (`@utility glass-plate`, glass/veil.css).
+-
+-       The bucket is the band driver, the luma is the dynamic refinement, and neither is a
+-       second chromatic writer on the plate — there is exactly one, the veil. */
+-    --glass-backdrop:           dark;
++    /* THE BACKDROP'S LUMINANCE. `--glass-backdrop-luma` is the measured relative luminance
++       (0 to 1) `useGlassBackdropLuminance` writes on a dock that samples. It adds to that
++       plate's own alpha (`@utility glass-plate`, glass/veil.css) and reads 0 everywhere
++       else: no other surface samples, and every other plate holds its words by alpha. */
+ 
+     /* The ONE retune knob for the continuous observer driver: below this knee the plate
+        resolves EXACTLY the rung's own ink; above it the ink ramps CONTINUOUSLY toward two
+diff --git a/src/styles/tokens/on-glass-fg.css b/src/styles/tokens/on-glass-fg.css
+index 7841ff27688c26932788dbb01b76d54a238fd1e3..cd99d1f00eb96f1f0d14e3bfad0bdebb65c61fe3 100644
+--- a/src/styles/tokens/on-glass-fg.css
++++ b/src/styles/tokens/on-glass-fg.css
+@@ -1,39 +1,14 @@
+ /* tokens/on-glass-fg.css
+-   The surface-aware FOREGROUND register (N13). A partial held
+-   under the no-god-module bound; @import-ed
+-   by tokens.css in cascade order AFTER glass.css (the rungs derive against the
+-   --glass-plate-quiet composite, so they must resolve after the §8 ladder). Same :root
+-   cascade context as its sibling token partials.
+-
+-   A THREE-RUNG on-glass family whose contrast TARGET is the COMPOSITED content-
+-   tier glass FILL, not the canvas. The glass-first MAXIMAL default makes
+-   a caption/well/track rendering over a TRANSLUCENT content plate the common case;
+-   --muted-foreground (= --neutral-5, "AA vs page") collapses on its OWN surface
+-   (the dark-theme contrast ask measured 1.15-3.29:1 — the "whisper collapse").
+-
+-   This is the THIRD state the adaptive-glass seam never expressed (the SAME
+-   --glass-veil-* cascade context, NOT a fork): (a) bright/darkened plate → full
+-   ink (the @container bright bucket + the overlay band, shipped — glass/ladder.css);
+-   (b) opaque canvas → page-muted (--neutral-5, kept); (c) THIS — calm translucent
+-   glass plate → a register BETWEEN page-muted and full-ink (legible-AND-subordinate;
+-   a caption stays quieter than body ink WHILE clearing AA on the composited plate).
+-
+-   The values are DERIVED against the LIBRARY composite (--card over --neutral-0
+-   through --glass-plate-quiet at --glass-veil-rung), warm-amber (the
+-   identity, OKLab gray floor cleared at the warm hue) — NOT copied from
+-   the slides deck.css §1 reference (the deck's NC-State-red warm-cream literals
+-   hsl(24 6% 44%)/hsl(45 12% 64%) are a CONSUMER divergence; the library re-derives).
+-   NO ppmycota/demo hue. The page-muted register (--muted-foreground/-strong) is
+-   UNTOUCHED — the on-glass rungs are NET-NEW; the glass/ladder.css calm-tier rule
+-   re-points --muted-foreground → these on the engaged plate, no per-site edit.
+-
+-   PLAIN PER-MODE ARM idiom (light here, dark in tokens/dark-arm.css) — NOT
+-   light-dark(): the house pattern every explicit-color token follows (a re-
+-   resolution under .dark, not a single-declaration light-dark() that an inset-
+-   shadow downstream could collapse — the light-dark() inset-shadow trap). */
++   The two inks for quieter words on glass, light arm (dark: tokens/dark-arm.css). The page's
++   muted ink is set for the opaque page and reads too low on a plate over a dark ground. These
++   are set for a plate at `--glass-bound` over the worst ground, so a caption on glass stays
++   quieter than its body text and holds 4.5:1 there. A plate rebinds `--muted-foreground` to
++   them (glass/ladder.css).
++   One declaration a mode, never `light-dark()`: an inset shadow inside it computes to `none`.
++   @import-ed by tokens.css after glass.css. */
+ :root {
+-    --on-glass-muted:        hsl(30 26% 35%);   /* the muted caption rung over the composited cream plate (5.76:1 vs plate; darker than --neutral-5 L40) */
+-    --on-glass-muted-strong: hsl(28 28% 28%);   /* the -strong secondary rung, one step more present (7.79:1 vs plate) */
++    --on-glass-muted:        hsl(30 26% 35%);
++    --on-glass-muted-strong: hsl(28 28% 28%);
+     --input-on-glass:        hsl(36 40% 92%);   /* the form-well fill over glass — grounded warm so the input TEXT (--foreground) reads against a stable base (14.9:1) */
+     /* (`--track-well-recess` is NOT declared here. It is a HOST-RELATIVE
+        derivation, and an unregistered custom property substitutes its `var()`
+@@ -43,3 +18,12 @@
+        instead, at the composing element, where the host's own `--background` is
+        what it reads: `styles/track-well.css`.) */
+ }
++
++/* Selected text. The browser's own highlight is a colour no ink here was set against; this
++   one is the full ink on a tint of itself, so any word reads on it, on the page or a plate. */
++@layer base {
++    ::selection {
++        background-color: color-mix(in oklab, var(--foreground) 20%, var(--card));
++        color: var(--foreground);
++    }
++}

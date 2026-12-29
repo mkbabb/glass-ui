@@ -1,0 +1,5 @@
+import{D as e,k as t,mt as n,qt as r,v as i,vn as a}from"./runtime-core.esm-bundler-BKdLzFmX.js";import{n as o,t as s}from"./StoryCode-UyrP_1rV.js";import{t as c}from"./StoryPage-CHeUZ6wa.js";import{n as l,t as u}from"./StoryVariantRow-D1DMXeVr.js";import{t as d}from"./paper-glass.stage-CdxrlEgm.js";var f=`<template>
+    <div class="glass-resting paper-grain-overlay rounded-3xl">
+        <slot />
+    </div>
+</template>`,p=t({__name:`paper-glass`,setup(t){let p=a(`colour`),m=a(`on`),h=[{value:`paper`,label:`Over paper`},{value:`colour`,label:`Over colour`}],g=[{value:`on`,label:`On`},{value:`off`,label:`Off`}];return(t,a)=>(n(),i(c,null,{stage:r(()=>[e(o,{size:`tall`,field:``},{default:r(()=>[e(d,{ground:p.value,grain:m.value===`on`},null,8,[`ground`,`grain`])]),_:1})]),variants:r(()=>[e(l,null,{default:r(()=>[e(u,{modelValue:p.value,"onUpdate:modelValue":a[0]||=e=>p.value=e,label:`Ground`,options:h},null,8,[`modelValue`]),e(u,{modelValue:m.value,"onUpdate:modelValue":a[1]||=e=>m.value=e,label:`Grain`,options:g},null,8,[`modelValue`])]),_:1})]),code:r(()=>[e(s,{code:f})]),_:1}))}});export{p as default};

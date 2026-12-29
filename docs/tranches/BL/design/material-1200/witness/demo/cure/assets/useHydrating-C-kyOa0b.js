@@ -1,0 +1,1 @@
+import{L as e,ct as t,xn as n}from"./runtime-core.esm-bundler-BKdLzFmX.js";var r=n(!1);function i(e){let t=e;for(;t.vnode.el&&!t.isMounted;)if(!t.parent||`__asyncLoader`in t.parent.type||(t=t.parent,t.vnode.el&&!t.isMounted&&t.asyncDep))return!0;return!1}function a(){let a=e();if(!a||!i(a))return r;let o=n(!0);return t(()=>o.value=!1),o}export{a as t};

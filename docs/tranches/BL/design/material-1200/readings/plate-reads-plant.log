@@ -1,0 +1,57 @@
+
+ RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/material-1200/trees/t
+
+ ❯ tests/gates/plate-reads.test.ts (4 tests | 2 failed) 252ms
+     × finds every read on a plate at rest 68ms
+     × finds no utility that paints one in a state 155ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/plate-reads.test.ts > no state reads a plate colour > finds every read on a plate at rest
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/components/_shared/menu/menu.css|.menu-plant:hover|background",
++ ]
+
+ ❯ tests/gates/plate-reads.test.ts:73:75
+     71|     const files = walk("src", /\.(?:css|vue)$/);
+     72|     it("finds every read on a plate at rest", () => {
+     73|         expect(files.flatMap((f) => outside(f, readFileSync(f, "utf8")…
+       |                                                                           ^
+     74|     });
+     75|     it("finds no utility that paints one in a state", () => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  tests/gates/plate-reads.test.ts > no state reads a plate colour > finds no utility that paints one in a state
+AssertionError: expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "src/components/badge/index.ts|hover:bg-glass-quiet",
++ ]
+
+ ❯ tests/gates/plate-reads.test.ts:77:84
+     75|     it("finds no utility that paints one in a state", () => {
+     76|         const scripts = walk("src", /\.(?:css|vue|ts)$/);
+     77|         expect(scripts.flatMap((f) => stateUtilities(f, readFileSync(f…
+       |                                                                                    ^
+     78|         const plant = `"hover:bg-glass-quiet data-[state=on]:bg-(--gla…
+     79|         expect(stateUtilities("src/components/plant/index.ts", plant))…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 2 passed (4)
+   Start at  07:54:37
+   Duration  838ms (transform 31ms, setup 68ms, import 20ms, tests 252ms, environment 340ms)
+

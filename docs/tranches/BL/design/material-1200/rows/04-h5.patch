@@ -1,0 +1,267 @@
+diff --git a/src/components/_shared/field/control.css b/src/components/_shared/field/control.css
+index 89eaccba87076d6ecb71955c15b6e51b33f90b52..fc631b334a1f516176ad13df2163b60a16455070 100644
+--- a/src/components/_shared/field/control.css
++++ b/src/components/_shared/field/control.css
+@@ -70,18 +70,9 @@
+                 transparent
+             );
+ 
+-        /* ── THE FILL ──
+-           The shared control REST register, `--input-on-glass`, which a Select trigger
+-           paints too (glass/control-surfaces.css), so the two are one surface. It is
+-           OPAQUE at HEAD (α 1.0, `tokens/on-glass-fg.css:37`) — so the
+-           `backdrop-filter` below is currently inert and the field sits ~6 L
+-           ABOVE the page where A10 rules a recess. SEAM, NOT A WORKAROUND: the
+-           token's transmissive re-anchor is #22 W-FROST's cut and is the second
+-           half of a two-part kill (the first, `material.css`'s nested-cell
+-           blanket, has already landed). This lane does not re-derive the fill
+-           locally — that is two mechanisms tracking one value, the exact class
+-           T-5 refused — so gate G-F2 ships KNOWN-RED with its owner named. */
+-        --control-surface-bg: var(--input-on-glass);
++        /* ── THE FILL ── the well (`--glass-well`, tokens/glass.css), which a Select trigger
++           and a toggle item read too, so a field and a trigger beside it are one surface. */
++        --control-surface-bg: var(--glass-well);
+ 
+         /* ── THE CLOCK ──
+            Liquid weight on every channel the field can change. Each channel is an
+@@ -103,7 +94,6 @@
+         border-style: solid;
+         border-color: var(--field-control-ink);
+         background-color: var(--control-surface-bg);
+-        backdrop-filter: var(--control-surface-blur);
+ 
+         /* 12px, the space series' third rung (16 was off it). The ≤768px
+            transposition to 8 is below — this file's first media query. */
+@@ -139,9 +129,7 @@
+                 var(--field-control-ease),
+             border-color var(--field-control-duration) var(--field-control-ease),
+             box-shadow var(--field-control-duration) var(--field-control-ease),
+-            outline-color var(--field-control-duration) var(--field-control-ease),
+-            backdrop-filter var(--field-control-duration)
+-                var(--field-control-ease);
++            outline-color var(--field-control-duration) var(--field-control-ease);
+     }
+ 
+     /* ── GEOMETRY, per kind ──
+@@ -200,7 +188,6 @@
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+         --control-edge-inner: 0 0 #0000;
+-        backdrop-filter: none;
+     }
+ 
+     .field-control[data-size="sm"] {
+@@ -211,7 +198,7 @@
+         --field-control-height: var(--control-h-lg);
+     }
+ 
+-    /* The placeholder sits on the field's own fill, `--input-on-glass`, so it takes the
++    /* The placeholder sits on the field's own fill, `--glass-well`, so it takes the
+        muted ink made for that fill rather than the muted ink of whatever surface holds
+        the field: 4.5:1 or more on the resting, hovered and focused fill, light and dark. */
+     .field-control::placeholder {
+@@ -229,7 +216,6 @@
+                 [data-state="readonly"]
+             ) {
+             --field-control-well: var(--ink-edge);
+-            --control-surface-blur: var(--glass-blur-floating);
+         }
+     }
+ 
+@@ -258,7 +244,7 @@
+         --control-surface-bg: color-mix(
+             in srgb,
+             var(--destructive) 8%,
+-            var(--input-on-glass)
++            var(--glass-well)
+         );
+         --control-edge-ring: var(--invalid-ring);
+         border-color: var(--destructive);
+@@ -278,7 +264,7 @@
+     .field-control[data-state="readonly"] {
+         --control-surface-bg: color-mix(
+             in oklab,
+-            var(--input-on-glass),
++            var(--glass-well),
+             var(--muted) 18%
+         );
+         caret-color: transparent;
+@@ -298,7 +284,7 @@
+         );
+         --control-surface-bg: color-mix(
+             in oklab,
+-            var(--input-on-glass),
++            var(--glass-well),
+             var(--muted) 40%
+         );
+         color: color-mix(in oklab, var(--foreground) 45%, transparent);
+diff --git a/src/components/toggle-group/styles.css b/src/components/toggle-group/styles.css
+index 82a0c0694d792f12930ba6ad52774f9faa3dd05e..52c4d4b5c584d5ff5596e4635983e63cc5d8234f 100644
+--- a/src/components/toggle-group/styles.css
++++ b/src/components/toggle-group/styles.css
+@@ -185,7 +185,7 @@
+         );
+         background-color: color-mix(
+             in oklab,
+-            var(--control-surface-bg, var(--input-on-glass)),
++            var(--control-surface-bg, var(--glass-well)),
+             var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step))
+         );
+         color: var(--_on-ink);
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 7e7714d793c5ae122976eb8902d590f8a45eb61f..cbf8cc4ea69bfc350c2d06acb16e7901473dbd01 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -53,10 +53,10 @@
+            the `glass-wash` gray — the no-gray control-family seam). The register reads
+            the same `--glass-*` ladder, so `--glass-level`/the bright bucket retune
+            the whole form family in lockstep (--control-surface-border defaults to the
+-           `--glass-border-floating` rung, the fill to `--input-on-glass`,
++           `--glass-border-floating` rung, the fill to `--glass-well`,
+            --control-surface-blur to `--glass-blur-quiet`). */
+         border: 1.5px solid var(--control-surface-border);
+-        background: var(--control-surface-bg, var(--input-on-glass));
++        background: var(--control-surface-bg, var(--glass-well));
+         /* The control's REAL glass blur — the shared register's quiet-tier radius
+            (the same `--control-surface-blur` pairs with the fill); the
+            `--glass-level` knob clarifies it in lockstep with every surface. */
+@@ -90,7 +90,7 @@
+        lighter `glass-wash` gray before; this is the no-gray control-family seam).
+        It carries the bg/border/blur ONLY (each control owns its own height/radius/
+        padding/font), so a non-pill control composes `.control-surface` + its own
+-       geometry. The surface is the background colour, `--input-on-glass` read here, the
++       geometry. The surface is the background colour, `--glass-well` read here, the
+        same fill the Input paints, unless `--control-surface-bg` names another; a state is
+        a wash of ink over it.
+        The wash is `--control-surface-fill`, a registered colour, clear at rest, and a
+@@ -108,7 +108,7 @@
+        The Select trigger's `transition-control` lists the fill on the same clock. */
+     .control-surface {
+         --control-surface-fill: transparent;
+-        background-color: var(--control-surface-bg, var(--input-on-glass));
++        background-color: var(--control-surface-bg, var(--glass-well));
+         border: 1px solid var(--control-surface-border);
+         backdrop-filter: var(--control-surface-blur);
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
+@@ -314,7 +314,7 @@
+        a long valid form is not a wall of green. */
+     .input-pill:where(:user-invalid, [aria-invalid="true"]) {
+         border-color: var(--destructive);
+-        background: color-mix(in srgb, var(--destructive) 8%, var(--input-on-glass));
++        background: color-mix(in srgb, var(--destructive) 8%, var(--glass-well));
+     }
+     .input-pill:where(:user-valid) {
+         border-color: var(--success);
+diff --git a/src/styles/glass/defined.css b/src/styles/glass/defined.css
+index 4c11cfce77e7540cc08703ca9014e03521b043c7..be294ce9fe11608710f9ee0ed6f448292d5469eb 100644
+--- a/src/styles/glass/defined.css
++++ b/src/styles/glass/defined.css
+@@ -80,10 +80,10 @@
+        fill, and its one image is the state's wash. It paints this tier's rim through its
+        registered rim, which a selected state moves (glass/control-surfaces.css). */
+     .input-pill {
+-        --glass-defined-plate: var(--control-surface-bg, var(--input-on-glass));
++        --glass-defined-plate: var(--control-surface-bg, var(--glass-well));
+     }
+     .control-surface {
+-        background-color: var(--control-surface-bg, var(--input-on-glass));
++        background-color: var(--control-surface-bg, var(--glass-well));
+         background-image: linear-gradient(
+             var(--control-surface-fill),
+             var(--control-surface-fill)
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index f11e96cbeddb3d04850faf9a069f9acaa00c5fac..89c41acb4376ad2f23a416989970766d9c3737a1 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -215,24 +215,10 @@
+         --paper-ink-mark-color: var(--foreground);
+     }
+ 
+-    /* ── .glass-well — the recessed SEATED field register ──────────────────────
+-       (value.js P3 WELL rung ADMIT). A field/track seated
+-       INTO the surface: the `--card` plate stepped a whisper darker toward the warm
+-       `--foreground` ink + a soft inset groove, so a nested input/meter reads as
+-       recessed. It is a FIELD register (like `.input-bar`), NOT a `[data-surface]`
+-       plate decoration — a well is a hole in the surface, not a floating plate. The
+-       fill composes AT the element off the local `--glass-well-tone` (default 8%,
+-       bounded to the P3 [6%,10%] band) so a per-scope override re-resolves (the
+-       substitution-vs-inheritance discipline); the oklab mix stays in the perceptual
+-       glass-tint family (NOT the in-srgb brand-overlay fence). The inset groove reads
+-       the same warm ink — a recessed edge, not a drop shadow. */
++    /* ── .glass-well: a field or a track seated in a surface ──
++       The one well (`--glass-well`, tokens/glass.css) with a soft inset groove. */
+     .glass-well {
+-        --glass-well-tone: 8%;
+-        background: color-mix(
+-            in oklab,
+-            var(--card),
+-            var(--foreground) var(--glass-well-tone)
+-        );
++        background: var(--glass-well);
+         box-shadow: inset 0 1px 2px
+             color-mix(in srgb, var(--foreground) 8%, transparent);
+         border-radius: var(--radius-control);
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 4990948f8acf8279b54dbfec0be327b367ec6997..91e0ff94a72812646441af9d22019946a2b6de97 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -290,7 +290,6 @@
+        dark plate can stand on, and the strong one on that plate's highlighted row. */
+     --on-glass-muted:        hsl(34 16% 72%);
+     --on-glass-muted-strong: oklch(0.835 0.0117 78.27);
+-    --input-on-glass:        hsl(26 12% 22%);   /* the form-well fill — grounded warm-dark so the L90 input TEXT reads against a stable base (9.3:1) */
+     /* (the recessed meter track's dark arm RETIRED — `--track-well-recess` is one
+        derivation off `--background`, declared on `.track-well`/`.track-ground`
+        (styles/track-well.css) and NOT in this token layer, so the dark host's own
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 9b2fb6dc8879b244d9298892ed68ea4dbadd2eeb..59b2a2d4e9f0965379050599ddbaa4630e441c6e 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -128,13 +128,11 @@
+     --glass-plate-chassis:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-chassis)) * var(--glass-level)));
+     --glass-plate-dialog:   rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-dialog)) * var(--glass-level)));
+ 
+-    /* The recessed WELL rung: the `--card` plate stepped a whisper DARKER toward the
+-       warm `--foreground` ink so a nested control reads as recessed INTO the surface.
+-       The tone-step is an oklab mix (the perceptual glass-tint family, NOT the in-srgb
+-       brand-overlay fence). ONE knob, bounded to [6%, 10%] — below 6% reads flat, above
+-       10% reads like a filled plate. `.glass-well` (glass/surface-axis.css) composes it
+-       AT the element so a per-scope override re-resolves. */
+-    --glass-well-tone: 8%;
++    /* THE WELL: a field's fill, one tone deeper than the card in both modes, at the quiet
++       rung's alpha, so what is behind the plate still shows through the field. It has no
++       backdrop filter: a field stands in a plate, and the plate's own is the one that can
++       see the page. */
++    --glass-well: oklch(from var(--card) calc(l - 0.034) c h / calc(1 - (1 - var(--glass-veil-quiet)) * var(--glass-level)));
+ 
+     /* THE PER-INSTANCE PLATE-FILL TINT AXIS (`--glass-fill-tint` /
+        `--glass-fill-strength`) — the third per-instance chromatic axis, beside the rim
+@@ -194,7 +192,7 @@
+     /* The control REST register: ONE shared resting surface for the FORM family —
+        Input/Textarea/Select/Combobox/NumberField — so the whole control band is ONE
+        material at rest instead of a per-control fork. The fill is the form-well's,
+-       `--input-on-glass`, read AT the control, so a Select trigger holding a value and an
++       `--glass-well`, read AT the control, so a Select trigger holding a value and an
+        Input beside it are one surface wherever a host seats that fill.
+        `--control-surface-bg` is the hook that replaces it on a Select trigger and a toggle
+        item: it is unset here, since a value declared at this `:root` would freeze the
+@@ -236,6 +234,7 @@
+         --glass-plate-chassis:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-chassis)) * var(--glass-level)));
+         --glass-plate-dialog:   rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-dialog)) * var(--glass-level)));
+         --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
++        --glass-well: oklch(from var(--card) calc(l - 0.034) c h / calc(1 - (1 - var(--glass-veil-quiet)) * var(--glass-level)));
+     }
+ 
+     :root,
+diff --git a/src/styles/tokens/on-glass-fg.css b/src/styles/tokens/on-glass-fg.css
+index cd99d1f00eb96f1f0d14e3bfad0bdebb65c61fe3..21949a36722b566fa436c5bc14e443103fd8065d 100644
+--- a/src/styles/tokens/on-glass-fg.css
++++ b/src/styles/tokens/on-glass-fg.css
+@@ -9,7 +9,6 @@
+ :root {
+     --on-glass-muted:        hsl(30 26% 35%);
+     --on-glass-muted-strong: hsl(28 28% 28%);
+-    --input-on-glass:        hsl(36 40% 92%);   /* the form-well fill over glass — grounded warm so the input TEXT (--foreground) reads against a stable base (14.9:1) */
+     /* (`--track-well-recess` is NOT declared here. It is a HOST-RELATIVE
+        derivation, and an unregistered custom property substitutes its `var()`
+        references at the element it is DECLARED on — so a `:root` declaration

@@ -1,0 +1,770 @@
+diff --git a/src/components/button/Button.vue b/src/components/button/Button.vue
+index ff69e77c71ae39f02c7f75b29e765d882ade5c03..656fc5694ee9891e39a1e6c351e3fdec4b2b607c 100644
+--- a/src/components/button/Button.vue
++++ b/src/components/button/Button.vue
+@@ -131,7 +131,6 @@ const hostClass = computed(() =>
+     cn(
+         "button tap-squish focus-ring",
+         glassMaterial.value && "glass-capsule",
+-        props.emphasis === "primary" && "glass-deep",
+         interactiveGlass.value && "glass-capsule-hover",
+         props.class,
+     ),
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index a601a2c83d47d73447a12f8675c0195b808a2db2..858a9fe64965eba3be27c80b407dae10066a433a 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -185,22 +185,11 @@
+             margin-inline-end var(--spring-dock-exit-duration) var(--exit-curve);
+     }
+ 
+-    /* ── The emphasis ladder — three channels, one rung each ──────────────────
+-       PRIMARY is the FLOATING rung (the capsule's own register default, warm floor and
+-       earned darken intact) made THICK: `.glass-deep` re-points the rung's blur onto
+-       the deep LERP, and `--glass-depth` must be declared HERE because the tier map
+-       keys on the ladder classes this host deliberately does not carry — without it the
+-       registered `initial-value: 1` paints the MENU ceiling on a button.
+-       SECONDARY is the QUIET rung on BOTH axes, ink and thickness. Reading quiet ink
+-       under a floating kernel is the monotone-dilution law broken at the surface while
+-       the token table still proves it holds. */
+-    .button[data-emphasis="primary"] {
+-        --glass-depth: var(--glass-depth-content);
+-    }
+-
++    /* ── The emphasis ladder ──────────────────────────────────────────────────
++       Primary is the floating rung with the capsule's warm floor; secondary is the quiet
++       rung. A Button samples no backdrop. */
+     .button[data-emphasis="secondary"] {
+         --glass-veil-tier: var(--glass-veil-quiet);
+-        --glass-blur-floating: var(--glass-blur-quiet);
+     }
+ 
+     /* The primary command stands off the page at least as far as the secondary does, by its
+diff --git a/src/components/configurator/styles.css b/src/components/configurator/styles.css
+index 2c784743632838f593b0bd51e9d6d127481886cd..dfb7cd6f2dc7b96bfa553d8ec36d107cda0bca97 100644
+--- a/src/components/configurator/styles.css
++++ b/src/components/configurator/styles.css
+@@ -76,10 +76,6 @@
+         max-inline-size: 100%;
+     }
+ 
+-    .configurator > .configurator-presets,
+-    .configurator > .configurator-aside {
+-        backdrop-filter: var(--glass-blur-floating);
+-    }
+ 
+     /* 1. Section register — the <ConfiguratorLayer> header label reads as a SECTION
+      *    (√φ subheading, 20.4px / 600), NOT a row. Replaces the flat
+diff --git a/src/components/expandable-container/styles.css b/src/components/expandable-container/styles.css
+index 44e960439a1f20322ed5556ce351b216125e2ffd..7ed44f7d97995ac9e7d76f282ca727b6756c157d 100644
+--- a/src/components/expandable-container/styles.css
++++ b/src/components/expandable-container/styles.css
+@@ -131,10 +131,10 @@
+         /* A glyph target on a floating plate reads the control role, as an icon-only
+          * Button does. On touch the size token rises to 44px. */
+         border-radius: var(--radius-control);
+-        background: color-mix(in srgb, var(--card) 70%, transparent);
++        /* Over a figure it cannot know, so at the least alpha its glyph holds on. */
++        background: color-mix(in srgb, var(--card) calc(var(--glass-bound) * 100%), transparent);
+         color: var(--muted-foreground);
+         box-shadow: var(--shadow-sm);
+-        backdrop-filter: var(--glass-blur-wash);
+         /* The ring at rest (`.focus-ring`). */
+         outline: var(--focus-ring-width) var(--_focus-ring-rest) transparent;
+         outline-offset: 2px;
+diff --git a/src/components/sheet/styles.css b/src/components/sheet/styles.css
+index a0721fb20349fecd9ceebde750cf78bd55f5e80f..b1c3b03859316bd0fa51a44c9baaab8c2bf6a6a3 100644
+--- a/src/components/sheet/styles.css
++++ b/src/components/sheet/styles.css
+@@ -566,8 +566,6 @@
+             color-mix(in oklab, var(--_halo-ink) 34%, transparent) 120px,
+             color-mix(in oklab, var(--_halo-ink) 34%, transparent) 100%
+         );
+-        backdrop-filter: blur(calc(34px * var(--glass-level)))
+-            saturate(var(--glass-saturate));
+         mask-image: linear-gradient(
+             var(--sheet-edge-direction),
+             rgb(0 0 0 / 0.325) 0,
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index ee1f8d9d188db78540254f638a1fb10353c47ec7..ad8d97f56fcf6283e3f860c940532483f0960599 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -348,7 +348,7 @@
+                `--surface-tint-*` house family + the `in oklab` glass tint axis are
+                untouched. */
+             background-color: color-mix(in srgb, var(--background) 0%, transparent);
+-            backdrop-filter: blur(var(--top-layer-backdrop-blur, 7px));
++            backdrop-filter: blur(var(--top-layer-backdrop-blur));
+             transition: display var(--duration-normal) allow-discrete,
+                         overlay var(--duration-normal) allow-discrete,
+                         background-color var(--duration-normal) var(--ease-standard);
+diff --git a/src/styles/glass/deep.css b/src/styles/glass/deep.css
+index 2ef0409c8b99256fdb6bd7782f6d1d91ab9c7275..ae9438155b3fe7cba43136a24b8f531668e8a801 100644
+--- a/src/styles/glass/deep.css
++++ b/src/styles/glass/deep.css
+@@ -1,38 +1,8 @@
+-/* glass/deep.css — the OPT-IN `.glass-deep` decoration.
+- *
+- * The deep-glass register: the maximal iOS-27 Liquid-Glass tier ABOVE the
+- * calm default (the Apple `saturate(1.8) blur(20px)` family, landed
+- * as a +5px-on-the-rung boost / saturate 1.8; tokens/glass-deep.css). `.glass-deep`
+- * is the OPT-IN surface — a consumer adds it to a glass surface that wants the
+- * thick refractive liquid read (the hero glass, the dock, the CTA); the bare
+- * content default is UNCHANGED (the calm default is the user's call).
+- *
+- * ── The token-substitution model (the `.glass-opaque` precedent) ───────────
+- * `.glass-deep` is a DECORATION ON a base `.glass-*` rung, NOT a parallel solid/
+- * blur recipe. It mirrors `.glass-opaque` (ladder.css §opaque-escape — which only
+- * sets `--glass-level: 0`, a token re-point, never a competing `backdrop-filter`):
+- * `.glass-deep` re-points EVERY rung's blur token to the deep composition
+- * (`--glass-blur-<tier>: var(--glass-blur-deep)`), so the base rung's own
+- * `backdrop-filter: var(--glass-blur-<tier>)` resolves to the DEEP blur —
+- * NO cascade fight, NO base-rule edit, the glass edge/rim/under-shadow + the
+- * tint axis + the a11y brackets all compose unchanged. The deep tier rides a base
+- * rung exactly as `.glass-opaque` does (the CardTier map is `deep →
+- * 'glass-floating glass-deep'`).
+- *
+- * Because the deep blur (glass-deep.css) COMPOSES `var(--glass-level)`, the a11y
+- * brackets (`prefers-reduced-transparency: reduce` / `prefers-contrast: more` set
+- * `--glass-level: 0` / 0.3 at :root, a11y-fallback.css) reach the deep plate for
+- * FREE — the deep blur collapses to blur(0) under reduced-transparency through the
+- * SAME level path (the opaque escape). The bright-bucket darken reaches the
+- * deep surface by construction too: `.glass-deep` is composed WITH `.glass-floating`,
+- * which is already in the `@container style(--glass-backdrop: light)` material
+- * group (ladder.css) AND self-engages the overlay-band darken — the deep tier
+- * inherits the legibility tint with no selector-list edit.
+- *
+- * @import-ed in glass.css AFTER ladder.css/surfaces.css (the same @layer components,
+- * source-order-after so the token re-point lands beside the rung it rides) and
+- * BEFORE the a11y @media brackets (which still win by the :root level re-point).
+- */
++/* glass/deep.css — the opt-in `.glass-deep` decoration.
++   It stands on a base `.glass-*` rung and re-points the rungs' blur tokens at its own
++   composition, so the rung's edge, rim, shadow and veil stay as they are, and the opaque
++   tier and the accessibility arms reach it through `--glass-level`.
++   @import-ed after ladder.css and surfaces.css and before the accessibility arms. */
+ @layer components {
+     /* The rung's OWN radius, defaulted before the tier map re-points it per rung.
+        Zero-specificity so any rung below wins on source order, and `.glass-card`
+@@ -59,8 +29,7 @@
+        depth-1 thickness, tier grade inert). The tier map below sets `--glass-depth`
+        AND `--glass-blur-tier-radius` per tier ON THE BASE RUNG the `.glass-deep`
+        decoration composes with (same element), so declared here both resolve to the
+-       element's LIVE rung and the ladder PAINTS:
+-       11.75 < 15.75 < 17.75 < 23.5 < 27px.
++       element's LIVE rung and the ladder PAINTS: at each rung's own depth.
+ 
+        The `* var(--glass-level)` clarity scale is unchanged (so the opaque escape +
+        the a11y brackets reach the deep plate through the ONE level path; at
+@@ -68,15 +37,7 @@
+        (`backdrop-filter: var(--glass-blur-<tier>)`) then paints the deep blur — the
+        Apple-deep register, opt-in. */
+     .glass-deep {
+-        /* DEEP THICKENS THE RUNG IT DECORATES — it never re-bases it. The
+-           predecessor LERPed `--glass-blur-floating-radius` (20px) toward
+-           `--glass-blur-deep-radius` (16px), i.e. DOWNWARD, so a deep overlay
+-           painted 16px against a plain overlay's 22px and the ladder graded
+-           BACKWARDS with prominence (wash/quiet/resting 18.6 > floating 17.2 >
+-           overlay 16.0). An absolute depth-1 endpoint cannot express "thicker than
+-           whatever this rung is"; a BOOST can. Additive, so `deep ≥ plain` holds on
+-           all five rungs by construction and the grade orders WITH prominence:
+-           11.75 / 15.75 / 17.75 / 23.5 / 27px. */
++        /* A boost on the rung's own radius, so deep is never thinner than plain. */
+         --glass-blur-deep-active-radius:
+             calc(
+                 (
+@@ -136,16 +97,17 @@
+        radius, so four of five rungs graded a depth and then painted a blur derived
+        from somebody else's base.
+ 
+-       The resolved ladder, `tier + 5px x depth`:
+-         wash     10 + 1.75 = 11.75   quiet   14 + 1.75 = 15.75
+-         resting  16 + 1.75 = 17.75   floating 20 + 3.5 = 23.5
+-         overlay  22 + 5    = 27
+-       — deep ≥ plain on every rung, monotone WITH prominence. (`.glass-card` takes
+-       the `:where(.glass-deep)` default above, which is the resting radius it paints.)
++       A floating and an overlay rung have no blur of their own, so deep starts them from
++       the resting radius. The resolved ladder, `radius + 3px x depth`:
++         wash     4 + 1.05 = 5.05   quiet    6 + 1.05 = 7.05
++         resting  8 + 1.05 = 9.05   floating 8 + 2.1 = 10.1
++         overlay  8 + 3    = 11
++       — deep is over plain on every rung, and a menu is thicker than a control.
++       (`.glass-card` takes the `:where(.glass-deep)` default above, the resting radius.)
+ 
+        No rung reads var(--glass-blur-deep) here — the grade and the radius only DRIVE
+        the deep composition, so a NON-deep tier surface is BYTE-UNCHANGED (a plain
+-       overlay stays the calm 22px; the calm ladder never reads --glass-depth) and only
++       overlay draws no blur; the calm ladder never reads --glass-depth) and only
+        a `.glass-deep`-composed surface consumes them.
+ 
+        SUBSTITUTION-vs-INHERITANCE (the recorded seam): zero-specificity :where() so
+@@ -155,11 +117,9 @@
+        cascades in (the per-band twin of the global --glass-depth ancestor dial). */
+     :where(.glass-overlay) {
+         --glass-depth: var(--glass-depth-menu);
+-        --glass-blur-tier-radius: var(--glass-blur-overlay-radius);
+     }
+     :where(.glass-floating) {
+         --glass-depth: var(--glass-depth-popover);
+-        --glass-blur-tier-radius: var(--glass-blur-floating-radius);
+     }
+     :where(.glass-resting) {
+         --glass-depth: var(--glass-depth-content);
+diff --git a/src/styles/glass/focus-veil.css b/src/styles/glass/focus-veil.css
+index cfbfa101f63ab0d4f45b7d78afa1b48a3e2ffbe2..0d5d8a581f95bfac463a1c7cae0035e2ebee9c99 100644
+--- a/src/styles/glass/focus-veil.css
++++ b/src/styles/glass/focus-veil.css
+@@ -40,7 +40,7 @@
+    already collapses every transition to instant, and a second local arm would be a
+    parallel clock.
+ 
+-   THE CROSS-ENGINE FLOOR. Plain `blur()` + `saturate()` under a `mask-image`; no `url()`
++   THE CROSS-ENGINE FLOOR. The filter functions under a `mask-image`; no `url()`
+    filter, no engine branch. The `-webkit-mask-*` arm is SOURCE-AUTHORED (only the
+    `backdrop-filter` pair is build-injected), and `-webkit-mask-composite: source-in` is
+    the legacy spelling of `mask-composite: intersect` — the same product, not a fallback.
+@@ -69,8 +69,7 @@
+         z-index: calc(var(--z-overlay) - 1);
+         pointer-events: none;
+ 
+-        backdrop-filter: blur(var(--glass-focus-veil-blur))
+-            saturate(var(--glass-saturate));
++        backdrop-filter: var(--glass-focus-veil-filter);
+         background: var(--glass-focus-veil-dim);
+ 
+         /* The box-following bloom-frame is the INTERSECT of an x double-ramp and a y
+diff --git a/src/styles/glass/glass-capsule.css b/src/styles/glass/glass-capsule.css
+index f5f12bb53f97de77d4b47277684a55fe67b01fde..296eab0ec9a86bbe28d0c16c14060fe4b65a3a2b 100644
+--- a/src/styles/glass/glass-capsule.css
++++ b/src/styles/glass/glass-capsule.css
+@@ -63,7 +63,8 @@
+             )
+         );
+         background: var(--glass-capsule-rest);
+-        backdrop-filter: var(--glass-blur-floating);
++        /* No backdrop sample: a capsule is a control, and it rests on the page or in a
++           plate that already has one. */
+         /* The lifted-plate composite: the directional rim (bright top catch-light +
+            warm bottom under-shadow — the iOS-27 top-light/bottom-shadow thickness)
+            PLUS a layered glass under-shadow lifting the plate ~2-3px off the quiet
+@@ -89,7 +90,6 @@
+         /* A well is drawn in ink: the light plate is the card, and a card on a card sinks
+            nothing. In dark the quiet plate is an ink already. */
+         background: color-mix(in oklab, var(--foreground) 8%, transparent);
+-        backdrop-filter: var(--glass-blur-quiet);
+         box-shadow:
+             var(--glass-rim-top),
+             var(--glass-rim-bottom),
+@@ -110,7 +110,6 @@
+        indicator). */
+     :is([data-seats], .glass-dock) .glass-capsule-track {
+         background: transparent;
+-        backdrop-filter: none;
+         box-shadow: none;
+     }
+     /* The seat states the perimeter rung it was measured at, 0.55 (3:1 against a
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index 2abac7d24eda8cf10a2d32f61f7f8455ac8a8fae..a24283929482454a1f261c40842f82f2221bc401 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -1,7 +1,7 @@
+ /* glass/grasp.css
+    The GRASP register — the material's answer to the hand.
+ 
+-   A held surface opens: it dilates 1.625× in thickness and sheds 40% of its ink, so
++   A held surface opens: it dilates 1.25× in thickness and sheds 40% of its ink, so
+    the world behind it comes FORWARD while the finger is down. That is the whole
+    behaviour. It is a MATERIAL register — no light response, no scale writer (the
+    press ladder owns scale), no colour event.
+@@ -11,7 +11,7 @@
+    `keepOpen("grasp")` → the dock's `graspHeld`). It is
+    NOT the dock's posture count: an armed search field or an open popover holds the
+    dock OPEN, which is a state, and a register that answered it would sit at 0.6× ink
+-   and 1.625× blur for minutes at a time with nobody touching anything. Direct
++   and 1.25× blur for minutes at a time with nobody touching anything. Direct
+    manipulation or nothing.
+ 
+    THE OPT-IN IS THE CARRIERS, NOT A CLASS LIST. A consumer mounts the two filter-only
+@@ -53,12 +53,9 @@
+    graspable element from one outranks THIS file's release transition and would strand
+    the ink mid-lerp: such a shorthand must compose the register's ink channel itself.
+ 
+-   THE CONSTANTS ARE DERIVED, NOT PINNED. The calibration was measured on a 16px host
+-   at 26px held, so the ratio is 26/16 = 1.625 and the ink ratio is 0.6 — and every
+-   rung uses THOSE, not the measured pixels. A pinned 26px over a 20px or 22px chrome
+-   host peaks at 1.262×/1.31× the held radius mid-release, past the 1.25× bound. At the
+-   ratio, the mid-release quadrature peak is √(1 + 1.625²)/1.625 = 1.174 — CONSTANT at
+-   every rung, so the breach is unconstructible rather than merely absent.
++   THE CONSTANTS ARE RATIOS: 1.25 for the thickness and 0.6 for the ink, over the
++   host's own rung. Mid-release the two filters compose in quadrature, at
++   √(1 + 1.25²) = 1.6× the resting radius, which on the 8px rung is 12.8px.
+ 
+    A partial of the glass.css cascade; @import-ed AFTER rim.css, its own
+    @layer components. */
+@@ -154,14 +151,12 @@
+     }
+ 
+     /* GRASP — the dilated optic, mounted at opacity 1 ABOVE. The held look is this
+-       ONE filter, not a filter over a filter: making the hold itself blur-of-blur
+-       would paint it ≈1.17× thicker than the radius that was calibrated, all the way
+-       through the hold. `brightness(0.96)` is the measured leg and belongs to the
++       one filter, not a filter over a filter. `brightness(0.96)` is the measured leg and belongs to the
+        STATE, not to the ladder — the calm rungs carry no brightness leg at all. */
+     .glass-grasp-carrier[data-grasp="grasp"] {
+         backdrop-filter: blur(
+                 calc(
+-                    var(--glass-grasp-radius, var(--glass-blur-resting-radius)) * 1.625 *
++                    var(--glass-grasp-radius, var(--glass-blur-resting-radius)) * 1.25 *
+                         var(--glass-level)
+                 )
+             )
+@@ -176,9 +171,8 @@
+ 
+        Order matters and is the whole mechanism. On the release frame the REST carrier
+        goes to opacity 1 (same frame, no transition), and only then does the GRASP
+-       carrier fade out. Mid-fade the two filters compose in quadrature, peaking at
+-       √(1 + 1.625²)/1.625 = 1.174× the grasp radius and decaying monotonically to the
+-       rung — under the 1.25× bound at every rung, by the arithmetic above.
++       carrier fade out. Mid-fade the two filters compose in quadrature and decay
++       monotonically to the rung.
+ 
+        The clock is the EFFECTS register's own: `--ease-standard` over 0.21 s, the dock
+        spring's seen settle, scaled by `--motion-tempo`. A bezier keeps a length of its
+diff --git a/src/styles/glass/liquid-fill.css b/src/styles/glass/liquid-fill.css
+index d31f9a1733cc0f37f5fb4040103fa09334cd0a14..be3fba066d38b47d6597e6531ff7f318cedb3cd6 100644
+--- a/src/styles/glass/liquid-fill.css
++++ b/src/styles/glass/liquid-fill.css
+@@ -21,19 +21,16 @@
+    colour. The four knobs (all optional, warm-glass defaults):
+      · --liquid-fill-tint      — the fill hue (default the warm-cream capsule amber).
+      · --liquid-fill-strength  — the tint mix % against the warm 0-alpha leg (88%).
+-     · --liquid-fill-blur      — the backdrop blur rung (the quiet ~2px-equiv radius).
++     · --liquid-fill-blur      — the backdrop filter (none).
+      · --liquid-fill-shadow    — the under-shadow leg (the glass-thickness floor).
+ 
+    @layer components, @import-ed in glass.css AFTER the glass-capsule register (so
+    the `--glass-plate-*`/`--glass-*-rim`/`--glass-under-shadow-*`/`--glass-capsule-warm`
+    tokens resolve) and BEFORE the consuming slider/progress recipes.
+ 
+-   Compositor-only + Safari-native by construction (the §7 floor): the blur routes
+-   `--glass-blur-quiet` (which SCALES by `--glass-level`, so the opaque escape /
+-   prefers-reduced-transparency / forced-colors flatten it with the rest of the
+-   band); no `backdrop-filter: url()`, no SVG goo, no WebGL. The 0-alpha mix leg is
+-   a WARM `oklch(… / 0)`, NEVER bare `transparent` (the WebKit black-premultiply
+-   hole).
++   Compositor-only + Safari-native: no `backdrop-filter: url()`, no SVG goo and
++   no WebGL. The 0-alpha mix leg is a WARM `oklch(… / 0)`, NEVER bare
++   `transparent` (the WebKit black-premultiply hole).
+    ════════════════════════════════════════════════════════════════════════ */
+ 
+ /* The strength is registered so a change to it (the Slider's hover densify) can tween;
+@@ -68,9 +65,8 @@
+             var(--liquid-fill-paint) var(--liquid-fill-strength, 88%),
+             oklch(0.9 0.05 75 / 0)
+         );
+-        /* The blur routes the `--glass-blur-quiet` rung (the 14px radius that SCALES by
+-           `--glass-level`), not a literal blur off the level knob. */
+-        backdrop-filter: var(--liquid-fill-blur, var(--glass-blur-quiet));
++        /* A fill samples nothing unless its host sets the knob. */
++        backdrop-filter: var(--liquid-fill-blur, none);
+         /* The unified edge rim reads the cylinder's curvature; the under-shadow
+            lays the glass-thickness floor at the leading edge. */
+         box-shadow:
+diff --git a/src/styles/glass/surfaces-pager.css b/src/styles/glass/surfaces-pager.css
+index ca0b49d72b59d91c617b9e3fa7a14eb63b7e3da5..a0b79a8d0c0ef228d15f403c5fc2d4c23d5f8ebc 100644
+--- a/src/styles/glass/surfaces-pager.css
++++ b/src/styles/glass/surfaces-pager.css
+@@ -26,22 +26,10 @@
+         padding-inline: var(--space-atom);
+         padding-block: var(--space-residue);
+         border-radius: var(--radius-pill);
+-        /* The element-level oklab TINT seam (NOT the raw
+-           pre-substituted `--glass-plate-floating` :root token — the gray-hole
+-           substitution-trap). At the `--glass-level: 0` default this is the
+-           no-op floor (`X, src 0%) ≡ X` — byte-identical pager pixels
+-           over a flat page); over a declared/sampled BRIGHT carousel image
+-           (`@container style(--glass-backdrop: light)`) the pill darkens-toward-ink for a
+-           real silhouette (the ≤24% clamp keeps it translucent); under `.dark` the
+-           tint arm LIFTS it toward luminous warm-dark, never a charcoal
+-           slab. `in oklab` is the glass-tint perceptual family (the in-srgb
+-           `--surface-tint-*` brand fence is untouched). The dock plate's element-level
+-           compose precedent applied to the pager chassis (a `--glass-veil-tier` +
+-           `@apply glass-plate` pair — glass/veil.css; the old `--glass-plate-dock`
+-           pre-composed colour is struck). */
++        /* The plate is composed on the pill (glass/veil.css), so a card, a level or a
++           rung set on it reaches it. It holds its dots over any image. */
+         --glass-veil-tier: var(--glass-veil-floating);
+         @apply glass-plate;
+-        backdrop-filter: var(--glass-blur-floating);
+         box-shadow:
+             var(--glass-material-rim),
+             0 2px 6px -2px color-mix(in srgb, var(--shadow-color) 22%, transparent);
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 4153537b28616a1b901ac77032465ef6baf28605..c0e3e8b6008fffc9530c5e26d12250e18b5f4314 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -287,12 +287,11 @@
+     --glass-bound: max(0.77, var(--glass-veil-base));
+     --_glass-veil-floor: 0;
+ 
+-    /* The FOCUS-VEIL dim, DARK arm (glass/focus-veil.css; the light arm is the plain
+-       per-mode pair in tokens/glass.css). A plain `.dark` re-declaration, never a
+-       `light-dark()` fold — the dim is one leg of a per-mode pair and the fold is the
+-       trap that computes the whole declaration away. Dark needs LESS veil than light to
+-       read the same de-emphasis over an already-dark page: 40% against light's 50%. */
+-    --glass-focus-veil-dim: color-mix(in oklab, var(--glass-plate-overlay) 40%, transparent);
++    /* The focus veil, dark arm. The scrim's ink is lighter than a dark page, and a flat
++       black pulls every colour toward grey, so in dark the veil paints no ground and dims
++       through its one filter, which keeps the page's hue. */
++    --glass-focus-veil-dim: transparent;
++    --glass-focus-veil-filter: contrast(1.03) brightness(0.8);
+ 
+     /* The dock control's state fills, DARK arm (the light arm is tokens/sizing.css). A
+        hover, press or selected seat moves away from the plate, so in dark it lifts
+diff --git a/src/styles/tokens/glass-deep.css b/src/styles/tokens/glass-deep.css
+index d40681bfb7286f73dd787afb85f3b012e37722c8..f2a8686e0128998035241f89dbb88c5137ae11b1 100644
+--- a/src/styles/tokens/glass-deep.css
++++ b/src/styles/tokens/glass-deep.css
+@@ -1,118 +1,18 @@
+-/*
+- * glass-deep.css — the OPT-IN deep-glass token family.
+- *
+- * DEEP-GLASS-DECIDED: a +5px BOOST on the rung, never an absolute ceiling
+- *
+- * ── Why a boost and not a ceiling ──────────────────────────────────────────
+- * `deep` is a DECORATION: it means thicker than the rung it decorates. An absolute
+- * depth-1 radius cannot say that — it names one number for all five rungs, and the
+- * moment the calm ladder retunes past that number the decoration THINS the surface
+- * it exists to deepen. This file shipped that inversion: the endpoint pair was
+- * written against a calm floating rung of 11px, so 16px read as "+5px, strictly
+- * deeper"; the calm ladder then moved to 10/14/16/20/22px and the LERP ran
+- * 20px -> 16px. A deep overlay painted 16px where the plain overlay paints 22, and
+- * thickness graded BACKWARDS with prominence. The +5px delta is what the family
+- * always encoded, so the delta is what the token now holds:
+- *   deep(tier) = tier_radius + 5px * --glass-depth
+- * -> 11.75 / 15.75 / 17.75 / 23.5 / 27px across wash..overlay. Thicker than plain
+- * on every rung, monotone WITH prominence, and immune to a calm-ladder retune.
+- *
+- * The per-frame cost fence still binds, but it binds the CALM ladder that sets the
+- * base radius (`backdrop-filter: blur()` cost is super-linear, and the deep tier
+- * renders over LIVE animated backdrops — the dock over aurora, the hero CTA). A
+- * decoration that adds a fixed 5px cannot be the thing that decides the base. The
+- * `profile:budget` gate is BYTE-measuring and therefore PER-FRAME-BLIND on any of
+- * this: a radius literal gzip-compresses identically, so it can never fence a blur
+- * decision in either direction.
+- *
+- * ── The family shape ───────────────────────────────────────────────────────
+- * A SEPARATE `--glass-blur-deep-*` token family ABOVE the calm
+- * default. The calm content default is BYTE-UNTOUCHED — this family is minted
+- * ALONGSIDE the calm `--glass-blur-*` ladder (tokens/glass.css), which NEVER reads
+- * these tokens, so `proof:glass-cal` B1-B3 stay GREEN by construction (the calm
+- * default is the user's "a hair too much" call, INVIOLATE). §8-ladder partial
+- * sibling of tokens/glass.css (kept OUT so glass.css stays under the 500-line
+- * ratchet); @import-ed in tokens.css AFTER glass.css (the deep family resolves in
+- * the same :root cascade slot, adjacent same-selector blocks). The dark deep arm
+- * lives in tokens/dark-arm.css (the luminous-dark companion).
+- *
+- * ── The Apple-range derivation (DELTA cross-ref) ───────────────────────────
+- * Apple home nav:        saturate(1.8) blur(20px)  (the canonical measure)
+- * Apple product tiers:   blur(14-20px)             (the band)
+- * glass-ui calm ladder:  10/14/16/20/22px / saturate 1.5 (tokens/glass.css)
+- * glass-ui DEEP (ship):  calm rung + 5px x depth / saturate 1.8 — STRICTLY deeper
+- *                        blur and richer saturate than the rung it decorates, on
+- *                        every rung, by construction rather than by literal.
+- */
++/* tokens/glass-deep.css — the opt-in deep glass.
++   Deep is a decoration on a rung: thicker than the rung it stands on, by a boost of 3px
++   times `--glass-depth`, so it survives any retune of the ladder in tokens/glass.css.
++     deep(tier) = tier radius + 3px × depth: 5.05 / 7.05 / 9.05 / 10.1 / 11px, wash to overlay,
++     where a floating or an overlay rung, which has no blur of its own, starts from resting's 8px.
++   The composed filter is declared on `.glass-deep` (glass/deep.css) and never here:
++   `--glass-depth` and `--glass-level` are registered, so a sum declared at `:root` would
++   freeze at their initial value 1. */
+ :root {
+-    /* THE DEEP AXIS IS A BOOST, NOT AN ABSOLUTE ENDPOINT.
+-       `deep` means THICKER THAN THE RUNG IT DECORATES. An absolute depth-1 radius
+-       cannot say that: it fixes one number for all five rungs, so the moment the
+-       calm ladder retunes past it the decoration THINS the surface it is supposed
+-       to deepen. That is exactly what shipped — the endpoint pair was written when
+-       calm floating was 11px and the deep endpoint 16px (a +5px thickening), and
+-       the calm ladder has since moved to 10/14/16/20/22px, so the LERP ran
+-       20px → 16px: a deep overlay painted 16px where the plain overlay painted 22,
+-       and thickness graded BACKWARDS with prominence (wash 18.6 > floating 17.2 >
+-       overlay 16.0). The +5px DELTA is what the family always encoded; it is now
+-       what the token says, and it survives any calm-ladder retune by construction.
+-       ONE variable, five rungs: `deep(tier) = tier + 5px x depth`, so
+-       11.75 / 15.75 / 17.75 / 23.5 / 27px — thicker than plain on every rung and
+-       monotone WITH prominence.
++    --glass-blur-deep-boost:     3px;
++    --glass-saturate-deep: 1.1;
+ 
+-       (The `blur(20px)` Apple push stays retired on its own per-frame grounds; the
+-       per-rung cost fence belongs to the CALM ladder that sets the base radius, not
+-       to a decoration that adds a fixed 5px to whatever that ladder decided.) */
+-    --glass-blur-deep-boost:     5px;
+-    --glass-saturate-deep: 1.8; /* Richer than the calm floating tier. */
+-
+-    /* ── The deep LERP is COMPUTED AT THE CONSUMING `.glass-deep` ELEMENT, not here
+-       (freeze-fix) ────────────────────────────────────────
+-       The deep blur/saturate LERP intermediates — `--glass-blur-deep-active-radius`,
+-       `--glass-saturate-deep-active`, `--glass-blur-deep` — are NOT declared in this
+-       `:root` block. They live on the `.glass-deep` rule (glass/deep.css). WHY: they
+-       read `var(--glass-depth)` (AND `var(--glass-level)`), and BOTH are REGISTERED
+-       `@property`s (property-regs.css §glass-level / §deep, `inherits: true`,
+-       `initial-value: 1`). A `var()` reference to a REGISTERED custom property inside
+-       ANOTHER custom property is eager-substituted with the referenced property's
+-       COMPUTED value AT THE DECLARING ELEMENT (CSS Properties & Values API). Declared
+-       here at `:root`, `--glass-depth` computes to its `@property` `initial-value` 1,
+-       so the recipe would BAKE `calc(… * 1)` and inherit that FROZEN string down — every
+-       deep surface would take the FULL boost REGARDLESS of its tier grade (the painted
+-       DEAD-KNOB: a deep BUTTON read as thick as a deep MENU). The tier map
+-       (glass/deep.css `:where()` rules) sets `--glass-depth` AND the rung's own
+-       `--glass-blur-tier-radius` PER TIER on the base rung; the composition must
+-       therefore be declared on `.glass-deep` — the SAME element, at/below the tier-grade
+-       site — so both resolve to the element's LIVE rung and the ladder PAINTS
+-       (11.75 < 15.75 < 17.75 < 23.5 < 27px). Only the BOOST + GRADES stay here (they are
+-       literals — no registered-`@property` read — so their `:root` declaration is safe);
+-       the COMPOSITION moves to the consuming element. */
+-
+-    /* ── The tier-depth MAP — thickness tracks surface PROMINENCE ──
+-       iOS-27 grammar: larger glass = thicker material AUTOMATICALLY — a control
+-       flexing into a menu GAINS depth as part of the morph (WWDC25). glass-ui's deep
+-       tier was opt-in per class at a UNIFORM --glass-depth: 1, so thickness did NOT
+-       track prominence (a deep button read as thick as a deep menu). This MAP grades
+-       the ONE --glass-depth scalar onto the tier ladder: the more-prominent overlay/
+-       menu rungs default a HIGHER depth than the content rungs, so ANY deep surface
+-       resolves its thickness BY CONSTRUCTION — menu > popover > button.
+-
+-       ZERO new machinery: the deep recipe already grades blur+saturate on --glass-depth
+-       (D1), so a grade is a pure per-rung DEFAULT of the EXISTING scalar — no new blur
+-       family, no new @property, no new compositing seam. The three grades scale the ONE
+-       +5px boost: content +1.75px, popover +3.5px, menu +5px — so a deep content
+-       control clears its own plain rung (10 → 11.75, 14 → 15.75, 16 → 17.75) and only
+-       the menu/overlay rung takes the full boost (22 → 27), saturate 1.61 < 1.71 < 1.8.
+-
+-       The grades are NAMED (not magic literals) so a consumer retunes a WHOLE BAND
+-       from ONE ancestor override (`--glass-depth-popover: …`) — the per-band twin of
+-       the global `--glass-depth` ancestor dial; the tier rules (glass/deep.css) read
+-       these, so the override cascades in. */
+-    --glass-depth-content: 0.35; /* content/button deep (wash/quiet/resting base) — the
+-                                    LEAST-prominent deep rung: +1.75px / saturate ~1.61. */
+-    --glass-depth-popover: 0.7;  /* popover/dialog/menu-content + Card deep (floating
+-                                    base) — the mid rung: +3.5px / saturate ~1.71. */
+-    --glass-depth-menu:    1;    /* menu/modal (overlay base) — the MOST-prominent deep
+-                                    rung, at the full +5px boost / saturate 1.8;
+-                                    == the resting --glass-depth initial-value. */
++    /* The depth each band takes by default, so a menu is thicker than a control. A site
++       retunes a whole band by one of these. */
++    --glass-depth-content: 0.35;
++    --glass-depth-popover: 0.7;
++    --glass-depth-menu:    1;
+ }
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 1c38c6782869a9c5950f7793b35469347f309635..208c4b73206ba382e11d519773bf88eb57aedc0b 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -20,11 +20,11 @@
+ 
+          rung      radius   alpha (light/dark)   band
+          ────────  ──────   ──────────────────   ───────
+-         wash       10px      .892 / .10         content
+-         quiet      14px      .932 / .14         content
+-         resting    16px      .972 / .18         content   (the consumer plate)
+-         floating   20px      .892 / .22         chrome
+-         overlay    22px      .932 / .26         chrome
++         wash        4px      .892 / .10         content
++         quiet       6px      .932 / .14         content
++         resting     8px      .972 / .18         content   (the consumer plate)
++         floating   none      .892 / .22         chrome
++         overlay    none      .932 / .26         chrome
+ 
+        A plate that carries text over content the page does not control (a menu, a
+        Select's list, a popover, a hint) stands at `--glass-bound` in both modes
+@@ -68,35 +68,27 @@
+     --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+     --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
+ 
+-    /* THICKNESS — the rung IS the radius. The band is [10, 22]: 10px is the least
+-       radius that reads as a lens, 22px the ceiling past which cost climbs faster than
+-       the read improves (`backdrop-filter` is the library's most expensive idiom and
+-       radius is its dominant cost). `resting` at 16px is the calibration host — the
+-       grasp register (glass/grasp.css) derives its 26px from it at ×1.625.
+-
+-       Every radius is multiplied by the ONE `--glass-level` clarity scalar: level 1
+-       paints the rung, level 0 paints `blur(0)` (the opaque escape), level > 1 goes
+-       thicker. There is NO device-conditional rung — a CSS blur radius covers MORE
+-       device pixels at higher DPR, not fewer, so a `min-resolution` restore inverts the
+-       hierarchy for nothing.
+-
+-       Raw off-ladder `blur(Npx)` is forbidden (token-hygiene enforces). The deep tier
+-       (tokens/glass-deep.css) is a SEPARATE opt-in continuum ABOVE this calm set and
+-       the scrim is a dim-only effect BESIDE it; neither is a sixth rung. */
+-    --glass-blur-wash-radius:     10px;
+-    --glass-blur-quiet-radius:    14px;
+-    --glass-blur-resting-radius:  16px;
+-    --glass-blur-floating-radius: 20px;
+-    --glass-blur-overlay-radius:  22px;
+-
+-    /* CHROMA — ONE value, mode-invariant. Saturation is a property of the MEDIUM, not
+-       of the rung or the mode: a thicker plate does not de-saturate what passes through
+-       it. Tunable in [1.40, 1.60] — any move adjudicates on the Safari arm first, where
+-       the saturate term diverges most. */
+-    --glass-saturate: 1.5;
++    /* THICKNESS: the rung's radius, a short frost. The veil's alpha holds the words, so
++       the blur only softens what is behind a plate that rests on the page. A plate that
++       floats (a menu, a popover, a hint, a dialog, a sheet) samples nothing: its two rungs
++       are `none`, since `blur(0px)` would still cost a backdrop layer.
++
++       Every radius is multiplied by the one `--glass-level` scalar: level 1 paints the
++       rung and level 0 paints none of it. There is no device-conditional rung. Raw
++       `blur(Npx)` is forbidden (token-hygiene enforces). The deep tier
++       (tokens/glass-deep.css) is a separate opt-in above this set. */
++    --glass-blur-wash-radius:     4px;
++    --glass-blur-quiet-radius:    6px;
++    --glass-blur-resting-radius:  8px;
++    --glass-blur-floating-radius: 0px;
++    --glass-blur-overlay-radius:  0px;
++
++    /* CHROMA: one value in both modes. At 1 the glass lends the page behind it no colour,
++       so a readout over a chart reads as the chart does. */
++    --glass-saturate: 1;
+     /* The grasp register's own term: a held plate opens, and what comes forward comes
+        forward with more chroma, not less. */
+-    --glass-saturate-grasp: 1.75;
++    --glass-saturate-grasp: 1.1;
+ 
+     /* The composed rung recipes. NO brightness leg — the ink is the single writer on
+        the L axis, and two writers on one axis is how a ladder stops being monotone.
+@@ -105,8 +97,8 @@
+     --glass-blur-wash:     blur(calc(var(--glass-blur-wash-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     --glass-blur-quiet:    blur(calc(var(--glass-blur-quiet-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     --glass-blur-resting:  blur(calc(var(--glass-blur-resting-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+-    --glass-blur-floating: blur(calc(var(--glass-blur-floating-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+-    --glass-blur-overlay:  blur(calc(var(--glass-blur-overlay-radius) * var(--glass-level))) saturate(var(--glass-saturate));
++    --glass-blur-floating: none;
++    --glass-blur-overlay:  none;
+ 
+     /* The FOCUS-VEIL cohort (glass/focus-veil.css, `.glass-focus-veil`): ONE fixed
+        full-viewport plate, uniform blur under an intersect double-ramp mask centred on
+@@ -114,10 +106,10 @@
+        untouched.
+ 
+        THE PREFIX IS `--glass-focus-veil-*`, NOT `--glass-veil-*`: that prefix is the
+-       INK-VEIL PLATE REGISTER above. Two unrelated registers under one prefix is the
++       plate register above. Two unrelated registers under one prefix is the
+        G-ONE-NAME class.
+-         • `-blur`     the plate radius, BOUND to the ladder's floating rung rather than
+-                       an off-ladder literal; the token is the authority.
++         • `-filter`   the backdrop's one filter. Light: none, as the floating rung has none.
++                       Dark: the dim itself (tokens/dark-arm.css).
+          • `-core-x/-y` the half-extents out to which the frost holds full, from the
+                        veil centre. JS-written from the engaged control's own
+                        half-extent; the 13rem default is the centred-modal case.
+@@ -125,9 +117,8 @@
+                        to the sharp page.
+          • `-dim`      the centre-weighted dim. Light: the scrim's ink at a tenth, never
+                        a plate colour, which is the card here and would brighten the page
+-                       it covers. Dark: the overlay plate's ink at 40%
+-                       (tokens/dark-arm.css). */
+-    --glass-focus-veil-blur:   var(--glass-blur-floating-radius);
++                       it covers. Dark: none, since the filter dims there. */
++    --glass-focus-veil-filter: none;
+     --glass-focus-veil-core-x: 13rem;
+     --glass-focus-veil-core-y: 13rem;
+     --glass-focus-veil-bloom:  7rem;
+@@ -273,7 +264,7 @@
+        fill (glass/control-surfaces.css), so every control answers in lockstep in both
+        modes. */
+     --control-surface-border:    var(--glass-border-floating);
+-    --control-surface-blur:      var(--glass-blur-quiet);
++    --control-surface-blur:      none;
+     --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
+ }
+ 
+diff --git a/src/styles/tokens/motion-registers.css b/src/styles/tokens/motion-registers.css
+index db83d25c2f48c611882db3ec2fdfd2b91c9151af..7561d40526d39a5d7267467ec8a5f6d1ad65ebd2 100644
+--- a/src/styles/tokens/motion-registers.css
++++ b/src/styles/tokens/motion-registers.css
+@@ -135,14 +135,10 @@
+        and bound to the table there. */
+ 
+     /* The RECEDE's two remaining channels (§3(d): translateY + blur + dim, all three).
+-       Blur binds the ladder's FLOATING rung, `--glass-blur-floating-radius` — 20px, which
+-       is the corpus's own measured figure, reached by naming a rung rather than by
+-       spelling a radius (raw `blur(Npx)` is forbidden, glass.css). The rung above it,
+-       `--glass-blur-overlay-radius` at 22px, is the ladder's top and belongs to overlay
+-       surfaces; a world receding behind a window is not one. The dim is the corpus's ~45%
++       The blur is the page's own as it recedes, no plate's. The dim is the corpus's ~45%
+        drop, on `brightness` so chroma survives (§9 item 1) and so the alpha channel stays
+        free for the cross-fade. Travel is the parallax ratio over the block viewport. */
+-    --route-world-blur: var(--glass-blur-floating-radius);
++    --route-world-blur: 20px;
+     --route-world-dim: 0.55;
+     --route-world-travel: calc(var(--route-parallax) * 100lvb);
+     /* The lateral card swap. The departing card recedes in place: it shrinks to
+diff --git a/src/styles/tokens/scroll-tokens.css b/src/styles/tokens/scroll-tokens.css
+index f5f9544bd38d292a3601ca7aa416c3457fb09262..615fca0756d9531650c036ecad2b69c6dd2d9490 100644
+--- a/src/styles/tokens/scroll-tokens.css
++++ b/src/styles/tokens/scroll-tokens.css
+@@ -64,7 +64,7 @@
+        overlay register unless overridden, --top-layer-enter-blur (0px) included. */
+     --top-layer-enter-scale: var(--enter-overlay-scale);
+     --top-layer-enter-blur: var(--enter-overlay-blur);
+-    --top-layer-backdrop-blur: 7px;
++    --top-layer-backdrop-blur: var(--glass-blur-quiet-radius);
+     --top-layer-backdrop-dim: 0.5;
+ 
+     /* VIEW-TRANSITION (view-transition.css). The shared `.gl-list-item` group recipe
+diff --git a/src/styles/utilities/components.css b/src/styles/utilities/components.css
+index 35db6d70aaa3a59fef61567bcfc390998b14e616..fd1f2b8f6ab4bc27e9ee7dcd99d6b79a2ba10d98 100644
+--- a/src/styles/utilities/components.css
++++ b/src/styles/utilities/components.css
+@@ -4,11 +4,8 @@
+    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ @layer components {
+     /* ── Input bar — glassmorphic inline input container ──
+-       Composes the canonical `floating` glass rung (--glass-plate-floating
+-       ≈ 80% α, --glass-blur-floating ≈ 11px) — same surface read as the
+-       prior raw composition but routed through the canonical 5-tier
+-       ladder so PRT / no-backdrop-filter fallbacks propagate cleanly.
+-       (Per audit -c §7.2.) */
++       Paints the floating rung's plate, so reduced transparency and the opaque tier
++       reach it through the ladder. */
+     .input-bar {
+         display: flex;
+         align-items: center;
+@@ -20,7 +17,6 @@
+         border-radius: min(var(--radius-control), var(--radius-pill));
+         border: 1px solid var(--glass-border-floating);
+         background: var(--glass-plate-floating);
+-        backdrop-filter: var(--glass-blur-floating);
+ 
+         padding: 0 0.75rem;
+         /* The height reads the shared `--control-pill-h`
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index 71f3a18dee90f0eeeafd20aee4143702c014847c..f11cbff7644eba1eb2abcb8baeced01b0b4f9667 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -215,6 +215,22 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+            radius, so `deep > plain` survives any calm-ladder retune. */
+         expect(deep.get("--glass-blur-deep-boost")).toBe("5px");
+         expect(deep.get("--glass-blur-deep-radius")).toBeUndefined();
++
++        // Deep thickens with prominence. The two rungs with no blur of their own start from
++        // the resting radius (glass/deep.css names no radius for them), so a deep menu is
++        // never thinner than a deep Card.
++        const sheet = read("src/styles/glass/deep.css").replace(/\/\*[\s\S]*?\*\//g, "");
++        const radius = (rung: string): number => {
++            const body = new RegExp(`:where\\(\\.glass-${rung}\\) \\{([^}]*)\\}`).exec(sheet)![1];
++            const from = /--glass-blur-tier-radius: var\(--glass-blur-(\w+)-radius\)/.exec(body)?.[1];
++            const band = /--glass-depth: var\((--glass-depth-\w+)\)/.exec(body)![1];
++            return (
++                Number.parseFloat(light.get(`--glass-blur-${from ?? "resting"}-radius`)!) +
++                Number.parseFloat(deep.get("--glass-blur-deep-boost")!) * Number(deep.get(band)!)
++            );
++        };
++        const ladder = ["wash", "quiet", "resting", "floating", "overlay"].map(radius);
++        expect(ladder).toEqual([...ladder].sort((a, b) => a - b));
+     });
+ 
+     it("has NO device-conditional overlay-radius writer (the 2dppx arm is KILLED)", () => {

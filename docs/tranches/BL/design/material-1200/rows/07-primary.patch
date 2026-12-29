@@ -1,0 +1,475 @@
+diff --git a/src/components/_shared/feedback/feedback-tone.css b/src/components/_shared/feedback/feedback-tone.css
+index 22fa5f2ba093aebf445b0664db433576ff5bf367..2f96897d4106233c193ebcc72891f13f9c9e269c 100644
+--- a/src/components/_shared/feedback/feedback-tone.css
++++ b/src/components/_shared/feedback/feedback-tone.css
+@@ -91,18 +91,38 @@
+     }
+ 
+     /* The four house tone registers — each binds `--tone` to its house token. A surface
+-       maps its variant onto the matching class (Toast `variant` / Alert `variant`). */
++       maps its variant onto the matching class (Toast `variant` / Alert `variant`).
++
++       THE TONE IS A MARK ON GLASS, AND A MARK READS 3:1. Success, warning and info are set for
++       the solid card. On a light plate over a black page they read 2.2 to 2.9:1, and on a dark
++       one over a white page the red reads 2.9:1. So `--tone` is the token taken to lightness
++       0.5 or under in light and 0.8 or over in dark, its hue kept: the glyph, the rim and the
++       wash. Measured at the worst ground, the glyph reads 3.1:1 or more on a toned Toast and
++       4.2:1 on an Alert. */
+     .feedback-tone-success {
+-        --tone: var(--success);
++        --tone: oklch(from var(--success) min(l, 0.5) c h);
+     }
+     .feedback-tone-warning {
+-        --tone: var(--warning);
++        --tone: oklch(from var(--warning) min(l, 0.5) c h);
+     }
+     .feedback-tone-info {
+-        --tone: var(--info);
++        --tone: oklch(from var(--info) min(l, 0.5) c h);
+     }
+     .feedback-tone-destructive {
+-        --tone: var(--destructive);
++        --tone: oklch(from var(--destructive) min(l, 0.5) c h);
++    }
++
++    :where(.dark) .feedback-tone-success {
++        --tone: oklch(from var(--success) max(l, 0.8) c h);
++    }
++    :where(.dark) .feedback-tone-warning {
++        --tone: oklch(from var(--warning) max(l, 0.8) c h);
++    }
++    :where(.dark) .feedback-tone-info {
++        --tone: oklch(from var(--info) max(l, 0.8) min(c, 0.12) h);
++    }
++    :where(.dark) .feedback-tone-destructive {
++        --tone: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
+     }
+ 
+     /* The glyph helper — the leading status glyph carries the FULL-chroma tone (the one
+diff --git a/src/components/_shared/menu/menu.css b/src/components/_shared/menu/menu.css
+index 73040e54ead80ca46bbba66332e85b015c422937..85451926f739ca3548890352f16c8ba4055326bf 100644
+--- a/src/components/_shared/menu/menu.css
++++ b/src/components/_shared/menu/menu.css
+@@ -1,6 +1,6 @@
+ /* Imported after utilities.css so menu state wins at equal specificity. */
+ 
+-/* A row's quieter ink and its error red (below). Registered, so a change of either tweens
++/* A row's quieter ink and its coloured ones (below). Registered, so a change of either tweens
+    on the row's clock and carries every word and mark on the row that reads it. */
+ @property --_row-muted {
+     syntax: "<color>";
+@@ -12,6 +12,26 @@
+     inherits: true;
+     initial-value: transparent;
+ }
++@property --_row-primary {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
++@property --_row-info {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
++@property --_row-success {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
++@property --_row-warning {
++    syntax: "<color>";
++    inherits: true;
++    initial-value: transparent;
++}
+ @layer components {
+     /* A menu ROW is not a lens. It carries a hover FILL and nothing else — no
+        `backdrop-filter`, no rung — because the open menu's own plate is the one backdrop
+@@ -28,6 +48,10 @@
+         --_transition-reduced:
+             --_row-muted var(--duration-control) var(--ease-standard),
+             --_row-red var(--duration-control) var(--ease-standard),
++            --_row-primary var(--duration-control) var(--ease-standard),
++            --_row-info var(--duration-control) var(--ease-standard),
++            --_row-success var(--duration-control) var(--ease-standard),
++            --_row-warning var(--duration-control) var(--ease-standard),
+             background-color var(--duration-control) var(--ease-standard),
+             color var(--duration-control) var(--ease-standard),
+             border-color var(--duration-control) var(--ease-standard),
+@@ -58,6 +82,10 @@
+         transition:
+             --_row-muted var(--engage-control-engage-release) var(--ease-standard),
+             --_row-red var(--engage-control-engage-release) var(--ease-standard),
++            --_row-primary var(--engage-control-engage-release) var(--ease-standard),
++            --_row-info var(--engage-control-engage-release) var(--ease-standard),
++            --_row-success var(--engage-control-engage-release) var(--ease-standard),
++            --_row-warning var(--engage-control-engage-release) var(--ease-standard),
+             background-color var(--engage-control-engage-release) var(--ease-standard),
+             color var(--engage-control-engage-release) var(--ease-standard),
+             border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -79,6 +107,10 @@
+         transition:
+             --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
+             --_row-red var(--engage-control-engage-attack) var(--ease-standard),
++            --_row-primary var(--engage-control-engage-attack) var(--ease-standard),
++            --_row-info var(--engage-control-engage-attack) var(--ease-standard),
++            --_row-success var(--engage-control-engage-attack) var(--ease-standard),
++            --_row-warning var(--engage-control-engage-attack) var(--ease-standard),
+             background-color var(--engage-control-engage-attack) var(--ease-standard),
+             color var(--engage-control-engage-attack) var(--ease-standard),
+             border-color var(--engage-control-engage-attack) var(--ease-standard),
+@@ -90,26 +122,39 @@
+ 
+     /* A ROW'S OWN INKS. The tint takes a rung of contrast from the quieter words on it (a
+        shortcut, an option's description), so on a tinted row `--muted-foreground` is the
+-       strong muted ink. What stands in the row reads it, and the error red, through two
+-       registered colours that tween on the row's clock, so a word moves with the fill
+-       whichever class set it, a site's own included. The row's own words tween as
++       strong muted ink. What stands in the row reads it, the primary and the four tones
++       through registered colours that tween on the row's clock, so a word moves with the
++       fill whichever class set it, a site's own included. The row's own words tween as
+        `color`. */
+     .glass-menu-row {
+         --_row-muted: var(--muted-foreground);
+         --_row-red: var(--destructive);
++        --_row-primary: var(--primary);
++        --_row-info: var(--info);
++        --_row-success: var(--success);
++        --_row-warning: var(--warning);
+     }
+     :where(.glass-menu-row) > :where(:not(.glass-menu-row)) {
+         --muted-foreground: var(--_row-muted);
+         --destructive: var(--_row-red);
++        --primary: var(--_row-primary);
++        --info: var(--_row-info);
++        --success: var(--_row-success);
++        --warning: var(--_row-warning);
+     }
+     .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]),
+     .glass-menu-row[aria-current="page"] {
+         --muted-foreground: var(--muted-foreground-strong);
+     }
+-    /* The red on a tinted row of a dark plate at the bound (glass/overlay-plate.css). */
++    /* The coloured words on a tinted row of a dark plate at the bound (glass/overlay-plate.css).
++       The warning holds on the plate without a lift, and over a white page the tint takes it to
++       4.2:1. The success holds on both. */
+     :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+         .glass-menu-row:is(:focus, [data-highlighted], [data-state="open"]):not([data-disabled]) {
+         --destructive: oklch(from var(--_plate-red) max(l, 0.87) min(c, 0.08) h);
++        --primary: oklch(from var(--_plate-primary) max(l, 0.87) min(c, 0.08) h);
++        --info: oklch(from var(--_plate-info) max(l, 0.87) min(c, 0.08) h);
++        --warning: oklch(from var(--_plate-warning) max(l, 0.87) min(c, 0.13) h);
+     }
+ 
+     /* THE CURRENT PAGE'S ROW (`aria-current="page"`) rests on the highlight's fill at half
+@@ -158,6 +203,10 @@
+             transition:
+                 --_row-muted var(--engage-control-engage-attack) var(--ease-standard),
+                 --_row-red var(--engage-control-engage-attack) var(--ease-standard),
++                --_row-primary var(--engage-control-engage-attack) var(--ease-standard),
++                --_row-info var(--engage-control-engage-attack) var(--ease-standard),
++                --_row-success var(--engage-control-engage-attack) var(--ease-standard),
++                --_row-warning var(--engage-control-engage-attack) var(--ease-standard),
+                 background-color var(--engage-control-engage-attack)
+                     var(--ease-standard),
+                 color var(--engage-control-engage-attack) var(--ease-standard),
+@@ -180,6 +229,10 @@
+             transition:
+                 --_row-muted var(--engage-control-engage-release) var(--ease-standard),
+                 --_row-red var(--engage-control-engage-release) var(--ease-standard),
++                --_row-primary var(--engage-control-engage-release) var(--ease-standard),
++                --_row-info var(--engage-control-engage-release) var(--ease-standard),
++                --_row-success var(--engage-control-engage-release) var(--ease-standard),
++                --_row-warning var(--engage-control-engage-release) var(--ease-standard),
+                 background-color var(--engage-control-engage-release) var(--ease-standard),
+                 color var(--engage-control-engage-release) var(--ease-standard),
+                 border-color var(--engage-control-engage-release) var(--ease-standard),
+@@ -193,6 +246,10 @@
+         .glass-menu-row:active:not([data-disabled]) {
+             --muted-foreground: var(--accent-foreground);
+             --destructive: var(--accent-foreground);
++            --primary: var(--accent-foreground);
++            --info: var(--accent-foreground);
++            --success: var(--accent-foreground);
++            --warning: var(--accent-foreground);
+             background: oklch(from var(--section-color-5) l c h / calc(2 * var(--fill-selected)));
+         }
+     }
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 858a9fe64965eba3be27c80b407dae10066a433a..885f6393385f909fcb95520e9586468a8121ca34 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -10,11 +10,12 @@
+    secondary-destructive that were pixel-identical modulo one font-weight.
+ 
+    THE CHANNEL SEAMS, so the product above resolves without a matrix of compound
+-   selectors. Five carry a HUE and belong to `[data-tone]`: `--button-tone` (the
++   selectors. Six carry a HUE and belong to `[data-tone]`: `--button-tone` (the
+    command's hue at full strength, which the fills and the engaged ink read),
+    `--button-accent` (the link-shaped hue the text arm rests on), `--button-quiet-ink`
+    (the receded hue the chromeless arms rest on), the private `--_button-tone-ink`
+-   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`)
++   (the quiet arm's words while hovered, held or on; unset, they take `--button-tone`),
++   the private `--_button-held-ink` (the same while it is on and held)
+    and the private `--_button-plate-ink` (the glass arms' words over the tone's plate;
+    unset, they take `--button-tone`).
+    Two carry a ROLE and belong to `[data-emphasis]`: `--button-ink` (the label) and
+@@ -276,15 +277,20 @@
+     :where(.dark) .button {
+         --_button-hover-step: 8%;
+         --_button-hover-rung: 0;
++        /* A quiet Button that is on and held lays twice the on fill under its words. On a
++           floating plate over a white page the page's ink read 4.3:1 on that and the red one
++           4.1:1, so they step lighter with the fill: 4.7:1 and up for both. */
++        --_button-held-ink: oklch(from var(--foreground) max(l, 0.97) c h);
+     }
+ 
+     /* In dark the red itself read 4.4:1 as the quiet and text arms' label on a glass pane,
+        and 4.1:1 there under a press of the text arm. Drawn 20% toward the page's ink it reads
+        4.9:1 and up in both. An on toggle lays the tone's fill under the words before a hover
+-       or a press adds to it, so there they step to 50%: 4.8:1 and up while held. */
++       or a press adds to it, so there they step to 50%, and further while held. */
+     .button[data-tone="destructive"]:where(.dark *) {
+         --button-quiet-ink: color-mix(in oklab, var(--destructive), var(--foreground) 20%);
+         --button-accent: var(--button-quiet-ink);
++        --_button-held-ink: color-mix(in oklab, var(--destructive), var(--foreground) 80%);
+     }
+ 
+     .button[data-tone="destructive"][aria-pressed="true"]:where(.dark *) {
+@@ -421,6 +427,7 @@
+             [aria-disabled="true"],
+             [data-loading]
+         ) {
++        --button-ink: var(--_button-held-ink, var(--_button-tone-ink, var(--button-tone)));
+         background: color-mix(
+             in oklab,
+             var(--button-tone) calc(2 * var(--fill-selected) * 100%),
+diff --git a/src/composables/motion/dissolve/dissolveGrammar.ts b/src/composables/motion/dissolve/dissolveGrammar.ts
+index 94866e4cfec1769bdb1fcc2e2395adaf178e27df..c0c536036f482ab5631dbbe5be491bb15f97e047 100644
+--- a/src/composables/motion/dissolve/dissolveGrammar.ts
++++ b/src/composables/motion/dissolve/dissolveGrammar.ts
+@@ -4,9 +4,9 @@
+ // its own channel order, distinguished by WHO ENDED IT. TERMINAL-ROSTER #30 carries that
+ // table plus the mechanism of record for the fifth — `IOS27-ARCHIVE.md` §4b (`:182-210`),
+ // the Control-Centre dismissal, measured at 60fps on a background strip the panel never
+-// occupies. The ink drops first, the plate goes
+-// next and the backdrop filter clears last — not mask erosion, not per-particle
+-// scatter, not displacement. It is the owner's vaporize.
++// occupies. The ink
++// drops first, the plate goes next and the backdrop filter clears last — not mask erosion,
++// not per-particle scatter, not displacement. It is the owner's vaporize.
+ //
+ // WHY A TABLE AND NOT FIVE STYLESHEETS. Four of the five dialects belong to surfaces this
+ // row does not own: the auto-expiry corner-tuck and the corner-anchored miniaturize are
+@@ -102,11 +102,11 @@ export function dissolveDialect(dialect: DissolveDialect): DissolveDialectRow {
+ /**
+  * The vaporize's measured constants, carried in ONE table.
+  *
+- * `channelRatio` is the archive's; the stylesheet spends the dim and the blur, since glass adds
+- * no saturation of its own to release. It traces to `IOS27-ARCHIVE.md` §4b: saturation, dim and blur reach 95% of
+- * their released values at 184 / 250 / 317 ms — 1 : 1.36 : 1.72, monotone, ease-out, zero
+- * overshoot on any channel, saturation always first and blur always last. The absolutes
+- * are the archive's device; the ratio is the mechanism, and it is the ratio we keep.
++ * `channelRatio` traces to `IOS27-ARCHIVE.md` §4b: saturation, dim and blur reach 95% of
++ * their released values at 184 / 250 / 317 ms, 1 : 1.36 : 1.72, monotone, ease-out, with no
++ * overshoot on any channel. The absolutes are the archive's device; the ratio is the
++ * mechanism, and it is the ratio we keep. The stylesheet spends the dim and the blur, since
++ * glass adds no saturation of its own to release.
+  *
+  * The other three are TR#30's amendments, stated there verbatim: the ink collapses by 40%
+  * of the travel, its alpha floors at 0.30 on the way, and its blur peaks at half the
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index 6604f1757c7cf25e67fd3c4886235b3013b15dc0..0d558af8d217976080a3d2a59a50a7afbf2dc4a1 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -309,6 +309,10 @@
+         background: color-mix(in srgb, var(--destructive) 8%, var(--glass-well));
+     }
+     .input-pill:where(:user-valid) {
++        /* An edge, so it reads 3:1 on a light plate over a dark page too. */
++        border-color: oklch(from var(--success) min(l, 0.5) c h);
++    }
++    :where(.dark) .input-pill:where(:user-valid) {
+         border-color: var(--success);
+     }
+     /* Invalid + keyboard-focused → destructive ring (overrides the accent
+diff --git a/src/styles/glass/overlay-plate.css b/src/styles/glass/overlay-plate.css
+index 7324bda12cc9d8687429ffbe1b1da52cfc6de29e..9733611446e5be7e45254121664a74883c8c4309 100644
+--- a/src/styles/glass/overlay-plate.css
++++ b/src/styles/glass/overlay-plate.css
+@@ -60,29 +60,39 @@
+        rather than a second `border-radius` — one declaration paints, and the
+        concentric relay (Law 1) still publishes the resolved corner + inset to
+        nested cards instead of being bypassed. */
+-    /* THE TEXT FLOOR. These plates stand over content the page does not control, so they
+-       paint at the bound (tokens/glass.css) in both modes and their words, the muted
+-       ones included, hold 4.5:1 over any ground. The firm plate has its own recipe
++    /* These plates stand over content the page does not control, so a Select's list paints
++       at the bound (tokens/glass.css) as a menu does. The firm plate has its own recipe
+        (glass/surface-axis.css). */
+     .glass-overlay-plate:where(:not([data-plate="firm"])),
+     [data-slot="select-content"]:where(:not([data-plate="firm"])) {
+         --glass-veil-tier: var(--glass-bound);
+     }
+ 
+-    /* THE ERROR RED on these plates in dark. Over a bright ground the plate is a mid tone
+-       and the page's red reads 3.3:1 on it, so what stands in the plate takes the red
+-       lifted to 4.5:1 there, in its own hue: a site's red stays that site's, and one
+-       already this light is left as it is. The words on a red fill go dark with it. The
+-       plate holds the two colours and its children take them, since a property cannot read
+-       its own inherited value. In light the page's red holds as it stands. */
+-    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"])) {
++    /* THE COLOURED WORDS on a dark plate. Over a bright ground a plate at the bound, or a step
++       over it, is a mid tone, where the page's red reads 3.4:1, its info 3.9:1 and its primary
++       4.1:1. So what stands in one takes each lifted to 4.5:1, in its own hue: a site's red
++       stays that site's, and a colour already this light is left as it is. The words on a fill
++       of any go dark with it. The plate holds the colours and its children take them, since a
++       property cannot read its own inherited value. A resting plate (a Card) and a solid one
++       (a Dialog, a firm list) hold all three as the page has them, and so does light. */
++    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-plate="firm"], [data-surface="opaque"], [data-slot="dialog-content"])) {
+         --_plate-red: oklch(from var(--destructive) max(l, 0.8) min(c, 0.12) h);
+         --_plate-on-red: oklch(from var(--destructive-foreground) min(l, 0.22) c h);
+-    }
+-    :where(.dark) :where(.glass-overlay-plate, [data-slot="select-content"]):where(:not([data-plate="firm"]))
+-        > :where(:not(.glass-overlay-plate, [data-slot="select-content"])) {
++        --_plate-primary: oklch(from var(--primary) max(l, 0.8) min(c, 0.12) h);
++        --_plate-on-primary: oklch(from var(--primary-foreground) min(l, 0.22) c h);
++        --_plate-info: oklch(from var(--info) max(l, 0.8) min(c, 0.12) h);
++        --_plate-on-info: oklch(from var(--info-foreground) min(l, 0.22) c h);
++        /* Held for a menu's tinted row alone (_shared/menu/menu.css). */
++        --_plate-warning: var(--warning);
++    }
++    :where(.dark) :where(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay):where(:not([data-plate="firm"], [data-surface="opaque"], [data-slot="dialog-content"]))
++        > :where(:not(.glass-wash, .glass-quiet, .glass-floating, .glass-overlay)) {
+         --destructive: var(--_plate-red);
+         --destructive-foreground: var(--_plate-on-red);
++        --primary: var(--_plate-primary);
++        --primary-foreground: var(--_plate-on-primary);
++        --info: var(--_plate-info);
++        --info-foreground: var(--_plate-on-info);
+     }
+ 
+     .glass-overlay-plate {
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 91e0ff94a72812646441af9d22019946a2b6de97..a6be54fae69f8f04f752f5a1403c9d138b14e2b4 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -135,14 +135,15 @@
+        and the false figure sat in the record on both arms for the whole interval.
+        No other tone carries two jobs, which is why this is the only tone that MOVES
+        while the other three are cured by ink polarity alone. Measured at
+-       `oklch(0.702 0.184 27.5)` — the light arm's own hue (oklch h 27.5), at the
++       `oklch(0.708 0.184 27.5)` — the light arm's own hue (oklch h 27.5), at the
+        chroma the dark success rung already speaks:
+-         as ink over --card / --popover  4.85   (floor 4.5, was 3.67)
+-         as ink over the page            6.88
+-         as a plate under the warm ink   6.08   (floor 4.5, was 3.07 under off-white)
++         as ink over --card / --popover  4.96   (floor 4.5, was 3.67)
++         as ink over the page            7.04
++         as ink on a Card over white     4.55
++         as a plate under the warm ink   6.22   (floor 4.5, was 3.07 under off-white)
+        The ink flips with the other three: a plate this luminous cannot carry
+        off-white. */
+-    --destructive: oklch(0.702 0.184 27.5);
++    --destructive: oklch(0.708 0.184 27.5);
+     --destructive-foreground: hsl(24 10% 10%);
+     /* The dark arm of the house focus-accent register
+        (off the shadcn `--ring` token; the value is byte-identical to the
+@@ -206,7 +207,7 @@
+          success  dark ink 10.21  ·  off-white 1.58
+          warning  dark ink  9.47  ·  off-white 1.70
+          info     dark ink  6.82  ·  off-white 2.36
+-         destructive (lifted below) dark ink 6.08  ·  off-white 2.65
++         destructive (lifted below) dark ink 6.22  ·  off-white 2.59
+        LOCKSTEP light-dark.css §semantic. */
+     --success-foreground: hsl(24 10% 10%);
+     --warning-foreground: hsl(24 10% 10%);
+diff --git a/src/styles/tokens/light-dark.css b/src/styles/tokens/light-dark.css
+index 73b8fcb7f9d58f370aaaf205d24de6e21076e5bf..d69160a4dd84b65c30e20f1829d3254c86be5832 100644
+--- a/src/styles/tokens/light-dark.css
++++ b/src/styles/tokens/light-dark.css
+@@ -164,9 +164,9 @@
+            `--card`, not 4.60 — 4.60 is the ratio of the dark ink OVER that red, the
+            reciprocal pair — and **5.20:1** vs the page, not 5.03. The first lift was
+            sized against a transposed pair, so the ink job it was made for never
+-           cleared.] Lifted again to `oklch(0.702 0.184 27.5)` — the light arm's own
+-           hue — which clears BOTH of this token's jobs at once: **4.85:1** as ink over
+-           `--card`/`--popover`, **6.88:1** as ink over the page, **6.08:1** as a plate
++           cleared.] Lifted again to `oklch(0.708 0.184 27.5)` — the light arm's own
++           hue — which clears BOTH of this token's jobs at once: **4.96:1** as ink over
++           `--card`/`--popover`, **7.04:1** as ink over the page, **6.22:1** as a plate
+            under the warm ink. The ink flips off-white → warm with the other three
+            tones (ink polarity is derived from the plate, never chosen). The light arm
+            is a step darker than `hsl(0 72% 50%)` [2026-12-16], which read under 4.5:1
+@@ -174,7 +174,7 @@
+            (the ink is `--neutral-0`, not pure white — that pair would read 7.22), and
+            as ink it reads 6.95 over the page / 6.82 over `--card`. Lockstep with the
+            `.dark` fallback floor below (§2c) and with color-radius.css. */
+-        --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.702 0.184 27.5));
++        --destructive:             light-dark(oklch(0.48 0.19 27.5), oklch(0.708 0.184 27.5));
+         --destructive-foreground:  light-dark(var(--neutral-0), hsl(24 10% 10%));
+         /* The light-dark() arm of the house focus-accent
+            register (off the shadcn `--ring`; both halves byte-identical). */
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 1e3093665af98ef3ad3a6a77480348fce3c01de2..7711eb6e61258dd1ce3b0989986e8b6302e9fb07 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -594,21 +594,21 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+         }> = [
+             {
+                 file: DARK_TOKENS,
+-                claim: "as ink over --card / --popover  4.85",
++                claim: "as ink over --card / --popover  4.96",
+                 ink: "var(--destructive)",
+                 surface: "var(--card)",
+                 arm: "dark",
+             },
+             {
+                 file: DARK_TOKENS,
+-                claim: "as ink over the page            6.88",
++                claim: "as ink over the page            7.04",
+                 ink: "var(--destructive)",
+                 surface: "var(--background)",
+                 arm: "dark",
+             },
+             {
+                 file: DARK_TOKENS,
+-                claim: "as a plate under the warm ink   6.08",
++                claim: "as a plate under the warm ink   6.22",
+                 ink: "var(--destructive-foreground)",
+                 surface: "var(--destructive)",
+                 arm: "dark",
+@@ -710,7 +710,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             },
+             {
+                 file: DARK_TOKENS,
+-                claim: "off-white 2.65",
++                claim: "off-white 2.59",
+                 ink: PALE_INK,
+                 surface: "var(--destructive)",
+                 arm: "dark",
+@@ -814,21 +814,21 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "**4.85:1** as ink over",
++                claim: "**4.96:1** as ink over",
+                 ink: "var(--destructive)",
+                 surface: "var(--card)",
+                 arm: "dark",
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "**6.88:1** as ink over the page",
++                claim: "**7.04:1** as ink over the page",
+                 ink: "var(--destructive)",
+                 surface: "var(--background)",
+                 arm: "dark",
+             },
+             {
+                 file: LIGHT_DARK,
+-                claim: "**6.08:1** as a plate",
++                claim: "**6.22:1** as a plate",
+                 ink: "var(--destructive-foreground)",
+                 surface: "var(--destructive)",
+                 arm: "dark",

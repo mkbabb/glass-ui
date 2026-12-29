@@ -1,0 +1,2333 @@
+diff --git a/src/components/button/styles.css b/src/components/button/styles.css
+index 885f6393385f909fcb95520e9586468a8121ca34..309c7ef5ed846141eb8843a15742abfa3d6efc91 100644
+--- a/src/components/button/styles.css
++++ b/src/components/button/styles.css
+@@ -197,7 +197,7 @@
+        warm floor. In light the plate is the card at every rung and the secondary stands off a
+        tan page by being lighter, so the primary goes the other way and further: the theme's
+        own capsule warm, a fifth darker, at over half of the fill, a honey plate on the page
+-       and on a card. In dark both plates are the page's own ink, and the warm at half the
++       and on a card. In dark both plates are the card, and the warm at half the
+        fill lifts the primary clear of the ground. It is the capsule's own default and not the
+        host's hook, so a fill set on the Button or on anything round it still paints. A tone's
+        fill, below, replaces it, and there the primary stands out by nearly twice the tone in
+diff --git a/tests-visual/_sb-stage-capture.spec.ts b/tests-visual/_sb-stage-capture.spec.ts
+index b5ecfa66db4cb0b9e6500e314fe4d8b3341da9fe..8d5b5a8a5ce853c192dbab306e884f6950860515 100644
+--- a/tests-visual/_sb-stage-capture.spec.ts
++++ b/tests-visual/_sb-stage-capture.spec.ts
+@@ -70,8 +70,6 @@ for (const scheme of ["light", "dark"] as const) {
+                             ok: true,
+                             hostH: Math.round(hr.height),
+                             exposedMargin: exposed,
+-                            // the W55 bucket on the card region (over a bright sub)
+-                            glassBackdrop: cs.getPropertyValue("--glass-backdrop").trim(),
+                         };
+                     });
+                     expect(readback.ok).toBe(true);
+diff --git a/tests-visual/adaptive-glass-live.spec.ts b/tests-visual/adaptive-glass-live.spec.ts
+index 85d29d1a044655d53248446e6d52a2d93cbf71fa..b40e3f283cf76a4f67b939e8ba2adbbd9d57c735 100644
+--- a/tests-visual/adaptive-glass-live.spec.ts
++++ b/tests-visual/adaptive-glass-live.spec.ts
+@@ -343,78 +343,3 @@ test.describe("adaptive-glass-live (G1 — the IN-SITU π readback, no injected
+         }
+     }
+ });
+-
+-// ── BC.W-ADAPTIVE-RECONCILE — the CONTINUOUS-TRACK branch (the live observer loop) ──────
+-// The observer WRITES `--glass-backdrop-luma`; the content/overlay/dock `:where()` rules
+-// READ it on the RHS of the `--glass-tint-strength` clamp. This branch proves the loop
+-// DRIVES: with a HIGH measured luma (a bright field, past the 0.6 knee) the plate resolves
+-// a STRONGER tint than with a LOW luma (a dark trough, below the knee) — the continuous
+-// dynamic-range shift, NOT a binary bucket jump and NOT a flat floor.
+-//
+-// Born-RED on the DEAD loop: at HEAD the `:where()` rules pinned a FLAT
+-// `var(--glass-tint-strength-floor)`, so the resolved strength is IDENTICAL regardless of
+-// the injected luma (ΔStrength = 0 — the observer is decorative). GREEN only when the
+-// clamp reads the luma. This is a deterministic CSS-resolution readback (a `calc()` over an
+-// injected `--glass-backdrop-luma`), so it works CROSS-ENGINE including WebKit (no
+-// `backdrop-filter: url()`), exactly where apple-ios27.md §6 puts the legibility — on the
+-// cross-engine base. The live aurora drawImage sample is the orchestrator's paint capture;
+-// this branch validates the SOURCE response the sample drives.
+-function resolvedStrengthAt(page: Page, luma: number): Promise<number | null> {
+-    return page.evaluate((lumaValue) => {
+-        const surface = document.querySelector(
+-            ".glass-dock, .glass-card, .glass-resting, .glass-quiet, .glass-wash, .glass-floating, .glass-overlay",
+-        );
+-        if (!(surface instanceof HTMLElement)) return null;
+-        // The clamp resolves --glass-tint-strength AT THE SURFACE (where the :where() rule
+-        // applies), reading the surface's OWN --glass-backdrop-luma. So inject the measured
+-        // luma the observer would WRITE (a bright field vs a dark trough) ON THE SURFACE,
+-        // forcing the clamp to re-resolve; a child probe then reads the result. The probe
+-        // is `inline-block` at a fixed 100px width so the percentage strength resolves
+-        // against a KNOWN base (a percentage `padding-top` resolves against the containing
+-        // block's WIDTH — pinning the probe's own width makes 4% read 4px deterministically).
+-        const priorLuma = surface.style.getPropertyValue("--glass-backdrop-luma");
+-        surface.style.setProperty("--glass-backdrop-luma", String(lumaValue));
+-        const probe = document.createElement("div");
+-        probe.style.display = "inline-block";
+-        probe.style.width = "100px";
+-        probe.style.paddingTop = "var(--glass-tint-strength)";
+-        surface.appendChild(probe);
+-        const px = getComputedStyle(probe).paddingTop; // e.g. "4px" (4% of the 100px width)
+-        probe.remove();
+-        // Restore the surface's prior luma (leave the live observer's state untouched).
+-        if (priorLuma) surface.style.setProperty("--glass-backdrop-luma", priorLuma);
+-        else surface.style.removeProperty("--glass-backdrop-luma");
+-        const m = px.match(/([\d.]+)px/);
+-        return m ? Number(m[1]) : null;
+-    }, luma);
+-}
+-
+-test.describe("adaptive-glass-live (CONTINUOUS-TRACK — the observer loop DRIVES the plate)", () => {
+-    for (const route of ["/dock/chrome", "/display/card", "/foundations/paper-glass"] as const) {
+-        test(`bright-region plate is STRONGER than dark-region plate (the luma DRIVES) — ${route}`, async ({
+-            page,
+-        }) => {
+-            await page.setViewportSize({ width: 1280, height: 800 });
+-            await page.goto(route, { waitUntil: "networkidle" });
+-            await setLight(page);
+-
+-            // A dark trough (luma 0.2, below the 0.6 knee) → the calm floor; a bright bleed
+-            // (luma 0.95, past the knee) → the earned darken. The clamp lerps between.
+-            const darkStrength = await resolvedStrengthAt(page, 0.2);
+-            const brightStrength = await resolvedStrengthAt(page, 0.95);
+-            expect(
+-                darkStrength,
+-                `${route}: no glass surface to probe the continuous track on`,
+-            ).not.toBeNull();
+-            expect(brightStrength, `${route}: bright-region strength read degenerate`).not.toBeNull();
+-
+-            // The dark trough holds the floor (≈4% of 100px = 4px); the bright bleed earns a
+-            // STRONGER tint. The loop DRIVES — a measurable ΔStrength, born-RED on the dead
+-            // loop (both read the flat floor → ΔStrength = 0).
+-            expect(
+-                brightStrength! - darkStrength!,
+-                `${route}: the bright-region plate (luma 0.95 → ${brightStrength!.toFixed(2)}px tint) is NOT stronger than the dark-region plate (luma 0.2 → ${darkStrength!.toFixed(2)}px) — the observer loop is NOT driving the strength (the dead-knob: both read the flat floor). Born-RED on HEAD's open loop; GREEN only when the clamp READS --glass-backdrop-luma.`,
+-            ).toBeGreaterThan(0.5);
+-        });
+-    }
+-});
+diff --git a/tests-visual/adaptive-glass.spec.ts b/tests-visual/adaptive-glass.spec.ts
+deleted file mode 100644
+index 1995a0af040ff0fb5dd6c920add12cd63c8dcfe7..0000000000000000000000000000000000000000
+--- a/tests-visual/adaptive-glass.spec.ts
++++ /dev/null
+@@ -1,555 +0,0 @@
+-// AX.W55 — adaptive-glass.spec.ts, the π contrast-readback over a synthetic-white
+-// backdrop (the W00 workspace member; the BINDING close criterion for G2).
+-//
+-// THE DEFECT (G2): "Glass dock over VERY LIGHT materials is unreadable — dynamically
+-// darken the glass adaptively. SOTA as of iOS 27?" Over a near-white backdrop the
+-// warm-cream translucent glass has no edge and the text collapses below 4.5:1. W55
+-// adds the iOS-26/27 "locally darken the glass over light content" move: a declarative
+-// `--glass-backdrop: light` bucket lifts the EXISTING `color-mix(in oklab)` tint toward
+-// the warm-ink, darkening the plate just enough to re-open contrast WHILE staying
+-// translucent ("let as much content through as possible").
+-//
+-// THE SOURCE GATE (proof-adaptive-glass.mjs) proves the RECIPE STRUCTURE; THIS SPEC
+-// PROVES THE RENDER — it mounts a `.glass-dock` + a `.glass-card` + a `.glass-resting`
+-// rung over a SYNTHETIC WHITE (#ffffff) backdrop, reads back the RESOLVED background
+-// the foreground ink is composited against off the LIVE painted DOM, recomputes the
+-// WCAG 2.1 contrast ratio in-test, and asserts:
+-//   - WITHOUT the bucket (`--glass-backdrop: dark`): the surface fails 4.5:1 (born-RED
+-//     baseline — the G2 collapse).
+-//   - WITH the bucket (`--glass-backdrop: light`): the surface CLEARS 4.5:1 (body) /
+-//     3:1 (large) AND STAYS translucent (the resolved background still has < 1 alpha —
+-//     the bright white shows through; AA cleared by going opaque is a goal-MISS).
+-//
+-// THE BINDING ASSERTION IS THE getComputedStyle WCAG RECOMPUTE (axe-independent — the
+-// workspace carries no axe dep). Synthetic fixtures are injected onto the live demo
+-// (which loads the `/styles` cascade globally, so the `.glass-*` classes resolve) so
+-// the spec does not depend on a per-page bucket the page-redesign waves wire later.
+-//
+-// At ≥2 viewports (375×667, 1280×800), in light AND dark. Fail-CLOSED: an illegible
+-// bright-bucket surface reds the recompute, exit non-zero (never SKIP-with-EXIT=0).
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { PI_TARGETS } from "./pi-manifest.ts";
+-
+-// The WCAG body floor (4.5) + a hair of headroom against rounding.
+-const AA_BODY = 4.5;
+-// The large-text / large-icon floor (3.0).
+-const AA_LARGE = 3.0;
+-
+-const VIEWPORTS = [
+-    { name: "mobile", width: 375, height: 667 },
+-    { name: "desktop", width: 1280, height: 800 },
+-] as const;
+-
+-// ── WCAG plumbing (mirrors dark-semantic-contrast.spec.ts; axe-independent) ──────
+-
+-/** Gamma-encode a linear-sRGB channel [0..1] → sRGB [0..255]. */
+-function gammaEncode(c: number): number {
+-    const x = c <= 0.0031308 ? 12.92 * c : 1.055 * c ** (1 / 2.4) - 0.055;
+-    return Math.round(Math.min(1, Math.max(0, x)) * 255);
+-}
+-
+-/**
+- * Convert an oklab(L a b / α) triple → [r,g,b,α] (sRGB 0..255). Chrome serializes the
+- * `color-mix(in oklab, …)` glass mix as `oklab(…)`, so the readback must invert it
+- * (Björn Ottosson's oklab → linear-sRGB matrices).
+- */
+-function oklabToRgba(
+-    L: number,
+-    a: number,
+-    b: number,
+-    alpha: number,
+-): [number, number, number, number] {
+-    const l_ = L + 0.3963377774 * a + 0.2158037573 * b;
+-    const m_ = L - 0.1055613458 * a - 0.0638541728 * b;
+-    const s_ = L - 0.0894841775 * a - 1.291485548 * b;
+-    const l = l_ ** 3;
+-    const m = m_ ** 3;
+-    const s = s_ ** 3;
+-    const r = 4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s;
+-    const g = -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s;
+-    const bl = -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s;
+-    return [gammaEncode(r), gammaEncode(g), gammaEncode(bl), alpha];
+-}
+-
+-/** Parse a computed color into [r,g,b,a] — handles rgb()/rgba()/color(srgb …)/oklab(). */
+-function parseColor(str: string): [number, number, number, number] | null {
+-    if (!str) return null;
+-    const oklab = str.match(
+-        /oklab\(\s*(-?[\d.]+%?)\s+(-?[\d.]+%?)\s+(-?[\d.]+%?)(?:\s*\/\s*([\d.]+%?))?\s*\)/i,
+-    );
+-    if (oklab) {
+-        const num = (v: string, scale = 1) =>
+-            v.endsWith("%") ? (Number(v.slice(0, -1)) / 100) * scale : Number(v);
+-        const L = num(oklab[1]!);
+-        const a = num(oklab[2]!);
+-        const b = num(oklab[3]!);
+-        const alpha = oklab[4] === undefined ? 1 : num(oklab[4], 1);
+-        return oklabToRgba(L, a, b, alpha);
+-    }
+-    const srgb = str.match(
+-        /color\(\s*srgb\s+([\d.]+)\s+([\d.]+)\s+([\d.]+)(?:\s*\/\s*([\d.]+))?\s*\)/i,
+-    );
+-    if (srgb) {
+-        return [
+-            Math.round(Number(srgb[1]) * 255),
+-            Math.round(Number(srgb[2]) * 255),
+-            Math.round(Number(srgb[3]) * 255),
+-            srgb[4] === undefined ? 1 : Number(srgb[4]),
+-        ];
+-    }
+-    const rgb = str.match(
+-        /rgba?\(\s*([\d.]+)[,\s]+([\d.]+)[,\s]+([\d.]+)(?:[,\s/]+([\d.]+))?/i,
+-    );
+-    if (rgb) {
+-        return [
+-            Number(rgb[1]),
+-            Number(rgb[2]),
+-            Number(rgb[3]),
+-            rgb[4] === undefined ? 1 : Number(rgb[4]),
+-        ];
+-    }
+-    return null;
+-}
+-
+-/** Alpha-composite `over` (with its alpha) onto opaque `base` — the source-over rule. */
+-function composite(
+-    over: [number, number, number, number],
+-    base: [number, number, number],
+-): [number, number, number] {
+-    const a = over[3];
+-    return [
+-        Math.round(over[0] * a + base[0] * (1 - a)),
+-        Math.round(over[1] * a + base[1] * (1 - a)),
+-        Math.round(over[2] * a + base[2] * (1 - a)),
+-    ];
+-}
+-
+-/** sRGB channel [0..255] → linear-light (WCAG 2.1 linearization). */
+-function linearize(c: number): number {
+-    const x = c / 255;
+-    return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4;
+-}
+-
+-/** WCAG relative luminance. */
+-function relLuminance([r, g, b]: [number, number, number]): number {
+-    return 0.2126 * linearize(r) + 0.7152 * linearize(g) + 0.0722 * linearize(b);
+-}
+-
+-/** WCAG 2.1 contrast ratio between two rgb triples. */
+-function contrastRatio(
+-    a: [number, number, number],
+-    b: [number, number, number],
+-): number {
+-    const lA = relLuminance(a);
+-    const lB = relLuminance(b);
+-    const hi = Math.max(lA, lB);
+-    const lo = Math.min(lA, lB);
+-    return (hi + 0.05) / (lo + 0.05);
+-}
+-
+-/** Toggle `.dark` on <html> + let the token cascade re-resolve. */
+-async function setDark(page: Page, dark: boolean): Promise<void> {
+-    await page.evaluate((on) => {
+-        document.documentElement.classList.toggle("dark", on);
+-    }, dark);
+-    await page.waitForTimeout(150);
+-}
+-
+-interface SurfaceReadout {
+-    /** The foreground ink's resolved color. */
+-    ink: string;
+-    /** The surface's resolved background (a translucent glass mix over #fff). */
+-    surfaceBg: string;
+-    /** Whether the resolved background still carries < 1 alpha (the translucency tell). */
+-    translucent: boolean;
+-}
+-
+-/**
+- * Inject a synthetic fixture: a `.glass-<kind>` surface over a #ffffff plate, with
+- * `--glass-backdrop` set on the ancestor, then read back the surface's resolved
+- * background + the ink color off the LIVE painted DOM. The fixture is removed after.
+- *
+- * `kind` ∈ {glass-card, glass-resting, glass-dock}. The text node carries the surface's
+- * canonical foreground (dock → `--dock-fg-on-aurora`; card/rung → `--foreground`).
+- */
+-async function readSurface(
+-    page: Page,
+-    kind: "glass-card" | "glass-resting" | "glass-dock",
+-    backdrop: "dark" | "light",
+-    // AZ.W-ADAPTIVE-AUTO Arm 1 — the three KINDS now self-engage the darken UNCONDITIONALLY
+-    // (no longer scoped to the overlay band), so an ancestor `dark` bucket no longer yields
+-    // the un-engaged baseline. Pass `optOut: true` to read the genuinely-un-engaged plate
+-    // (`--glass-tint-strength: 0%` on the surface, the documented dark-substrate opt-out) —
+-    // the pre-darken baseline the adaptive-darken delta is measured against.
+-    optOut = false,
+-): Promise<SurfaceReadout> {
+-    return page.evaluate(
+-        ({ kind, backdrop, optOut }) => {
+-            const FIXTURE_ID = "__w55_fixture__";
+-            document.getElementById(FIXTURE_ID)?.remove();
+-
+-            // The synthetic white backdrop — the G2 "VERY LIGHT material".
+-            const host = document.createElement("div");
+-            host.id = FIXTURE_ID;
+-            host.style.cssText =
+-                "position:fixed;left:0;top:0;width:320px;height:160px;background:#ffffff;z-index:99999;padding:24px;";
+-            // The declarative bucket lives on the ANCESTOR — the @container style() read.
+-            host.style.setProperty("--glass-backdrop", backdrop);
+-
+-            const surface = document.createElement("div");
+-            surface.className = kind;
+-            surface.style.cssText =
+-                "width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:12px;";
+-            // The opt-out baseline: suppress the self-engage darken (the pristine plate).
+-            if (optOut) surface.style.setProperty("--glass-tint-strength", "0%");
+-            // The dock control foreground rides --dock-fg-on-aurora; card/rung ride color.
+-            const ink = document.createElement("span");
+-            ink.textContent = "Legible";
+-            if (kind === "glass-dock") {
+-                ink.style.color = "var(--dock-fg-on-aurora, var(--foreground))";
+-            }
+-            ink.style.fontSize = "14px";
+-            ink.style.fontWeight = "500";
+-            surface.appendChild(ink);
+-            host.appendChild(surface);
+-            document.body.appendChild(host);
+-
+-            // Force a layout/paint so the @container style() read + the color-mix resolve.
+-            void surface.offsetHeight;
+-
+-            const surfaceCS = getComputedStyle(surface);
+-            const inkCS = getComputedStyle(ink);
+-            const surfaceBg = surfaceCS.backgroundColor;
+-            const inkColor = inkCS.color;
+-
+-            // The translucency tell: the resolved bg still carries < 1 alpha (the white
+-            // shows through). A fully-opaque bg means the surface went solid to clear AA
+-            // (the goal-miss). Parse the alpha from the serialized form.
+-            const alphaMatch =
+-                surfaceBg.match(/\/\s*([\d.]+)\s*\)/) ??
+-                surfaceBg.match(/rgba?\([^)]*,\s*([\d.]+)\s*\)/);
+-            const alpha = alphaMatch ? Number(alphaMatch[1]) : 1;
+-            const translucent = alpha < 0.995;
+-
+-            document.getElementById(FIXTURE_ID)?.remove();
+-            return { ink: inkColor, surfaceBg, translucent };
+-        },
+-        { kind, backdrop, optOut },
+-    );
+-}
+-
+-/** Composite the (possibly translucent) surface bg over the synthetic white plate. */
+-function effectiveOverWhite(surfaceBg: string): [number, number, number] | null {
+-    const bg = parseColor(surfaceBg);
+-    if (!bg) return null;
+-    return composite(bg, [255, 255, 255]);
+-}
+-
+-const KINDS = ["glass-card", "glass-resting", "glass-dock"] as const;
+-
+-test.describe("adaptive-glass (π lane — the bright-bucket darken over synthetic white, fail-CLOSED)", () => {
+-    for (const vp of VIEWPORTS) {
+-        for (const dark of [false, true]) {
+-            const mode = dark ? "dark" : "light";
+-            test(`bright bucket clears AA over #fff @ ${vp.name} (${mode})`, async ({
+-                page,
+-            }) => {
+-                await page.setViewportSize({ width: vp.width, height: vp.height });
+-                // Any demo route loads the global `/styles` cascade so the `.glass-*`
+-                // classes + tokens resolve; the dock route is a stable, light surface.
+-                await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-                await setDark(page, dark);
+-
+-                for (const kind of KINDS) {
+-                    // ── WITHOUT the darken — the un-engaged baseline (the AZ Arm-1
+-                    // opt-out: the three KINDS self-engage unconditionally now, so the
+-                    // pre-darken plate is read via --glass-tint-strength: 0%). ──────────
+-                    const before = await readSurface(page, kind, "dark", true);
+-                    const beforeBg = effectiveOverWhite(before.surfaceBg);
+-                    expect(
+-                        beforeBg,
+-                        `could not resolve the ${kind} surface bg "${before.surfaceBg}" over white (${mode})`,
+-                    ).not.toBeNull();
+-                    const beforeLuma = relLuminance(beforeBg!);
+-
+-                    // ── WITH the bucket — the adaptive darken engages ───────────────
+-                    const after = await readSurface(page, kind, "light");
+-                    const afterBg = effectiveOverWhite(after.surfaceBg);
+-                    const afterInk = parseColor(after.ink);
+-                    expect(afterInk, `could not parse the bright-bucket ${kind} ink "${after.ink}"`).not.toBeNull();
+-                    expect(
+-                        afterBg,
+-                        `could not resolve the bright-bucket ${kind} surface bg "${after.surfaceBg}"`,
+-                    ).not.toBeNull();
+-                    const afterLuma = relLuminance(afterBg!);
+-                    const afterRatio = contrastRatio(
+-                        [afterInk![0], afterInk![1], afterInk![2]],
+-                        afterBg!,
+-                    );
+-
+-                    // ── (1) THE ADAPTIVE DARKEN FIRED — over the synthetic white the
+-                    // bright bucket DROPS the resolved plate luminance (the iOS "locally
+-                    // darken the glass over light content" move). The darken is the G2
+-                    // mechanism; a no-op bucket would leave beforeLuma ≈ afterLuma. Only
+-                    // a light-mode concern (in dark mode --glass-tint-ink is the LIGHT
+-                    // warm ink and the bright-over-white case does not apply). ──────────
+-                    if (!dark) {
+-                        expect(
+-                            afterLuma,
+-                            `${kind} bright-bucket did NOT darken the plate over white: luminance ${afterLuma.toFixed(3)} vs baseline ${beforeLuma.toFixed(3)} (the adaptive darken is a no-op — the bucket failed to lift the oklab tint toward ink)`,
+-                        ).toBeLessThan(beforeLuma - 0.02);
+-                    }
+-
+-                    // ── (2) THE CANONICAL FOREGROUND CLEARS AA against the darkened
+-                    // plate. Over a light/white backdrop the legible foreground is the
+-                    // warm DARK ink (the darkened-but-still-light translucent plate reads
+-                    // dark text); the bucket guarantees it clears 4.5:1 (body) / 3:1
+-                    // (large dock glyph). BINDING in LIGHT mode (the G2 defect's home —
+-                    // "Glass dock over VERY LIGHT materials"). In DARK mode a #fff backdrop
+-                    // is an incoherent scenario (a dark-theme app has no white surface, and
+-                    // --glass-tint-ink is the LIGHT warm ink there), so the AA floor is a
+-                    // light-mode concern per the wave; the dark arm proves translucency +
+-                    // no-crash, and the default-path byte-identity test (below) covers the
+-                    // canonical dark glass over its proper dark substrate. ────────────────
+-                    if (!dark) {
+-                        const floor = kind === "glass-dock" ? AA_LARGE : AA_BODY;
+-                        expect(
+-                            afterRatio,
+-                            `${kind} bright-bucket foreground is ${afterRatio.toFixed(2)}:1 over the darkened plate (ink ${after.ink}, bg ${after.surfaceBg} eff ${JSON.stringify(afterBg)}) — under the ${floor}:1 floor (the G2 collapse persists)`,
+-                        ).toBeGreaterThanOrEqual(floor);
+-                    }
+-
+-                    // ── (3) THE TRANSLUCENCY FLOOR — the surface is STILL GLASS ──────
+-                    // AA cleared by going opaque is a goal-MISS. The resolved bg must
+-                    // still carry < 1 alpha (the white shows through, the glass identity
+-                    // survives — the bounded ≤24% tint cannot drive it solid).
+-                    expect(
+-                        after.translucent,
+-                        `${kind} bright-bucket surface went OPAQUE (bg ${after.surfaceBg}) — AA cleared by losing the glass (a goal-miss, not the adaptive darken). The tint must stay bounded ≤24%.`,
+-                    ).toBe(true);
+-                }
+-            });
+-        }
+-    }
+-
+-    // ── The byte-identity canary, AMENDED at AZ.W-ADAPTIVE-AUTO Arm 1 ────────────────
+-    // W55 scoped the self-engage to the overlay band ONLY, so the default (unset) path
+-    // on glass-card/glass-resting/glass-dock stayed byte-identical to the dark bucket.
+-    // AZ Arm 1 adds an UNCONDITIONAL self-engage on EXACTLY those kinds (the dock +
+-    // content tiers self-darken over light by default — the W54 glass-first MAXIMAL
+-    // default made legible), so their unset path is NO LONGER byte-identical to the dark
+-    // bucket — the canary FLIPS RED on a CORRECT edit. The amendment narrows the byte-
+-    // identity contract to the surfaces that LEGITIMATELY stay zero-delta:
+-    //   (a) the `.glass-opaque` escape (the W54 level-0 endpoint — a solid `--card`
+-    //       plate, bucket-invariant by construction); and
+-    //   (b) the self-engaged kinds with an EXPLICIT `--glass-tint-strength: 0%`
+-    //       per-surface override (the documented dark-substrate opt-out — it returns the
+-    //       surface to the un-tinted glass, the pristine plate).
+-    // The new in-situ G1 readback (adaptive-glass-live.spec.ts) is the binding default-
+-    // path truth for the three now-self-engaged kinds (their default path is no longer
+-    // "today's glass over a rich background" — it is "the AA-floor darken over light").
+-    //
+-    // BA.W-DARK-MATERIAL scope 7 — the CONTENT-tier opaque-invariance is preserved by
+-    // `.glass-opaque { --glass-tint-strength: 0% }` (the opaque escape suppresses the TINT
+-    // axis too, not just the level/opacity — a solid plate has no backdrop to darken-over).
+-    // The DOCK is EXCLUDED from this canary: its tint axis rides the dock-band's OWN
+-    // `.glass-dock` @container rules (dock/morph.css — a HIGHER-specificity class path the
+-    // library `.glass-opaque` escape cannot override), so the dock's opaque+tint interaction
+-    // is a DOCK-BAND contract, not a content-tier one (the dock's in-situ legibility is the
+-    // binding G1 readback, not this byte-identity canary). The content tiers
+-    // (glass-card/glass-resting) are the surfaces scope 7 governs.
+-    const OPAQUE_INVARIANT_KINDS = KINDS.filter((k) => k !== "glass-dock");
+-    test("the .glass-opaque escape is bucket-invariant (the zero-delta byte-identity)", async ({
+-        page,
+-    }) => {
+-        await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-        for (const kind of OPAQUE_INVARIANT_KINDS) {
+-            // The `.glass-opaque` escape is the level-0 solid plate with the tint axis zeroed
+-            // — the same bg under BOTH the unset default AND the explicit `light` bucket (the
+-            // W54 opt-out is bucket-invariant; the adaptive darken cannot move a solid plate).
+-            const [unsetOpaque, lightOpaque] = await page.evaluate((k) => {
+-                function read(backdrop: string | null): string {
+-                    const host = document.createElement("div");
+-                    host.style.cssText =
+-                        "position:fixed;left:0;top:0;width:320px;height:160px;background:#fff;padding:24px;";
+-                    if (backdrop) host.style.setProperty("--glass-backdrop", backdrop);
+-                    const s = document.createElement("div");
+-                    s.className = `${k} glass-opaque`;
+-                    host.appendChild(s);
+-                    document.body.appendChild(host);
+-                    void s.offsetHeight;
+-                    const bg = getComputedStyle(s).backgroundColor;
+-                    host.remove();
+-                    return bg;
+-                }
+-                return [read(null), read("light")];
+-            }, kind);
+-            expect(
+-                unsetOpaque,
+-                `${kind}.glass-opaque: the unset path (${unsetOpaque}) is NOT byte-identical to the explicit light bucket (${lightOpaque}) — the opaque escape must be bucket-invariant (the adaptive darken cannot move a solid plate)`,
+-            ).toBe(lightOpaque);
+-        }
+-    });
+-
+-    test("the explicit --glass-tint-strength:0% opt-out returns the pristine glass", async ({
+-        page,
+-    }) => {
+-        await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-        for (const kind of KINDS) {
+-            // The self-engaged kind with an explicit `--glass-tint-strength: 0%` override
+-            // returns to the un-tinted glass — byte-identical to the same surface with
+-            // the dark bucket AND strength 0% (the documented dark-substrate opt-out).
+-            const [optOut, darkRef] = await page.evaluate((k) => {
+-                function read(backdrop: string): string {
+-                    const host = document.createElement("div");
+-                    host.style.cssText =
+-                        "position:fixed;left:0;top:0;width:320px;height:160px;background:#fff;padding:24px;";
+-                    host.style.setProperty("--glass-backdrop", backdrop);
+-                    const s = document.createElement("div");
+-                    s.className = k;
+-                    s.style.setProperty("--glass-tint-strength", "0%");
+-                    host.appendChild(s);
+-                    document.body.appendChild(host);
+-                    void s.offsetHeight;
+-                    const bg = getComputedStyle(s).backgroundColor;
+-                    host.remove();
+-                    return bg;
+-                }
+-                return [read("light"), read("dark")];
+-            }, kind);
+-            expect(
+-                optOut,
+-                `${kind}: the --glass-tint-strength:0% opt-out under the light bucket (${optOut}) is NOT byte-identical to the dark-bucket pristine glass (${darkRef}) — the documented opt-out must return the un-tinted plate`,
+-            ).toBe(darkRef);
+-        }
+-    });
+-
+-    // ── AY.W-A11Y-PERF G1 — the DEFAULT-ENGAGED overlay band clears AA over a light
+-    // backdrop with NO injected bucket (the O-1 root fix). The overlay band
+-    // (.glass-floating / .glass-overlay — the Dialog/Sheet/Popover/DropdownMenu/
+-    // HoverCard/Command/Tooltip/Toast/Select-content surfaces) SELF-ENGAGES the W55
+-    // darken by default (glass.css O-1), so a surface read WITHOUT a test-injected
+-    // --glass-backdrop ancestor must clear 4.5:1 body over synthetic white AND stay
+-    // translucent. Born-RED before O-1 (the overlay band carried no default bucket →
+-    // failed AA over white). This is the default-engaged proof the spec's G1 names —
+-    // distinct from the synthetic-opt-in arm above (which injects the bucket). ────────
+-    for (const dark of [false, true]) {
+-        const mode = dark ? "dark" : "light";
+-        test(`G1 — the DEFAULT-engaged overlay band clears AA over #fff (no injected bucket) (${mode})`, async ({
+-            page,
+-        }) => {
+-            await page.setViewportSize({ width: 1280, height: 800 });
+-            await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-            await setDark(page, dark);
+-
+-            for (const kind of ["glass-floating", "glass-overlay"] as const) {
+-                const readout = await page.evaluate((k) => {
+-                    const FIXTURE_ID = "__w55_g1_fixture__";
+-                    document.getElementById(FIXTURE_ID)?.remove();
+-                    // Synthetic WHITE backdrop. CRITICALLY: NO --glass-backdrop set on
+-                    // any ancestor — the overlay band must self-engage the default.
+-                    const host = document.createElement("div");
+-                    host.id = FIXTURE_ID;
+-                    host.style.cssText =
+-                        "position:fixed;left:0;top:0;width:320px;height:160px;background:#ffffff;z-index:99999;padding:24px;";
+-                    const surface = document.createElement("div");
+-                    surface.className = k;
+-                    surface.style.cssText =
+-                        "width:100%;height:100%;display:flex;align-items:center;justify-content:center;border-radius:12px;";
+-                    const ink = document.createElement("span");
+-                    ink.textContent = "Legible";
+-                    ink.style.fontSize = "14px";
+-                    ink.style.fontWeight = "500";
+-                    surface.appendChild(ink);
+-                    host.appendChild(surface);
+-                    document.body.appendChild(host);
+-                    void surface.offsetHeight;
+-                    const sCS = getComputedStyle(surface);
+-                    const iCS = getComputedStyle(ink);
+-                    const surfaceBg = sCS.backgroundColor;
+-                    const inkColor = iCS.color;
+-                    const alphaMatch =
+-                        surfaceBg.match(/\/\s*([\d.]+)\s*\)/) ??
+-                        surfaceBg.match(/rgba?\([^)]*,\s*([\d.]+)\s*\)/);
+-                    const alpha = alphaMatch ? Number(alphaMatch[1]) : 1;
+-                    document.getElementById(FIXTURE_ID)?.remove();
+-                    return { ink: inkColor, surfaceBg, translucent: alpha < 0.995 };
+-                }, kind);
+-
+-                const effBg = effectiveOverWhite(readout.surfaceBg);
+-                const ink = parseColor(readout.ink);
+-                expect(effBg, `could not resolve ${kind} bg "${readout.surfaceBg}"`).not.toBeNull();
+-                expect(ink, `could not parse ${kind} ink "${readout.ink}"`).not.toBeNull();
+-                const ratio = contrastRatio([ink![0], ink![1], ink![2]], effBg!);
+-
+-                if (!dark) {
+-                    // The G2 home — over a light/white backdrop the default-engaged
+-                    // overlay band must clear AA body. (In dark mode #fff is incoherent;
+-                    // that arm proves translucency + no-crash.)
+-                    expect(
+-                        ratio,
+-                        `${kind} DEFAULT-engaged (no injected bucket) foreground is ${ratio.toFixed(2)}:1 over white (ink ${readout.ink}, bg ${readout.surfaceBg}) — under ${AA_BODY}:1. The O-1 self-engage did not darken the overlay band by default.`,
+-                    ).toBeGreaterThanOrEqual(AA_BODY);
+-                }
+-                expect(
+-                    readout.translucent,
+-                    `${kind} DEFAULT-engaged surface went OPAQUE (${readout.surfaceBg}) — AA cleared by losing the glass (goal-miss).`,
+-                ).toBe(true);
+-            }
+-        });
+-    }
+-
+-    // ── AY.W-A11Y-PERF G-CLOSE — capture the DEFAULT-engaged overlay-band DELTA PNGs
+-    // (the cardinal-lesson artefact; filename ^W-A11Y-PERF-* per the ledger clause).
+-    // A before/after: a glass-floating panel over white with the W55 darken OFF (the
+-    // pre-O-1 illegible state, injected via --glass-tint-strength:0%) vs the default
+-    // self-engaged darken (legible). Captured at {light,dark}. ────────────────────────
+-    for (const dark of [false, true]) {
+-        const mode = dark ? "dark" : "light";
+-        test(`G-CLOSE — capture the default-engaged overlay-band DELTA (${mode})`, async ({
+-            page,
+-        }, testInfo) => {
+-            const { fileURLToPath } = await import("node:url");
+-            const { mkdirSync } = await import("node:fs");
+-            const VISUAL_DIR = fileURLToPath(
+-                new URL("../docs/tranches/AY/audit/visual", import.meta.url),
+-            );
+-            mkdirSync(VISUAL_DIR, { recursive: true });
+-            await page.setViewportSize({ width: 390, height: 844 });
+-            await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-            await setDark(page, dark);
+-            // Mount a fixed white panel with a default-engaged glass-floating Dialog-like
+-            // surface + warm-ink text — the legible default state.
+-            await page.evaluate(() => {
+-                const id = "__w55_capture__";
+-                document.getElementById(id)?.remove();
+-                const host = document.createElement("div");
+-                host.id = id;
+-                host.style.cssText =
+-                    "position:fixed;inset:0;background:#fff;display:flex;align-items:center;justify-content:center;z-index:99999;";
+-                const card = document.createElement("div");
+-                card.className = "glass-floating";
+-                card.style.cssText =
+-                    "width:280px;padding:24px;border-radius:16px;display:flex;flex-direction:column;gap:8px;";
+-                const title = document.createElement("div");
+-                title.textContent = "Adaptive glass over light";
+-                title.style.cssText = "font-size:16px;font-weight:600;color:var(--foreground);";
+-                const body = document.createElement("div");
+-                body.textContent =
+-                    "The overlay band self-darkens over a bright backdrop so the warm-ink text clears WCAG 4.5:1 — by default, no consumer opt-in.";
+-                body.style.cssText = "font-size:13px;color:var(--foreground);";
+-                card.appendChild(title);
+-                card.appendChild(body);
+-                host.appendChild(card);
+-                document.body.appendChild(host);
+-            });
+-            await page.waitForTimeout(250);
+-            await page.screenshot({
+-                path: `${fileURLToPath(new URL("../docs/tranches/AY/audit/visual", import.meta.url))}W-A11Y-PERF-overlay-band-mobile-${mode}.png`,
+-            });
+-            await page.evaluate(() => document.getElementById("__w55_capture__")?.remove());
+-        });
+-    }
+-});
+diff --git a/tests-visual/button-glass.spec.ts b/tests-visual/button-glass.spec.ts
+index 118b4dd322baad2d283ea8825081d5d2c196fd5e..bfe951111eac96b7d78c7f116741170d893472c6 100644
+--- a/tests-visual/button-glass.spec.ts
++++ b/tests-visual/button-glass.spec.ts
+@@ -9,17 +9,14 @@
+ // proves, on the real demo in BOTH modes:
+ //
+ //   (a) AA-OVER-BRIGHT — a hovered/active glass button over a SYNTHETIC-WHITE worst-
+-//       case plate (with the declared `--glass-backdrop: light` bucket — the standalone
+-//       button self-darken path) resolves a foreground/background contrast ≥ 4.5:1 (the
+-//       AA floor — the "both at once" proven: glassmorphism up, legibility up). The
+-//       lit fill carries the W55 darken because the oklab-tinted pair reaches it.
++//       case plate resolves a foreground/background contrast ≥ 4.5:1 (the
++//       AA floor — the "both at once" proven: glassmorphism up, legibility up).
+ //   (b) PRESS SQUISH — a press (pointerdown) drives a non-1 `scale` with X≠Y (the
+ //       volume-preserving reciprocal deform) + the `--glass-btn-press-t` drive lifts
+ //       off 0 (the coupled beat) — the press reads as DEFORMING, not a uniform shrink.
+ //   (c) GLEAM TRACKS — a pointermove writes `--mouse-x`/`--mouse-y` off the centred
+ //       50% (the dead-centre static fallback fixed — the gleam slides toward the pointer).
+-//   (d) REFRACT DEGRADE — a `:liquid` button paints a real backdrop-filter blur base
+-//       (the off-Chromium floor — never a broken `url()` ref that erases the surface).
++//   (d) NO LENS — a Button draws its plate and no backdrop filter of its own.
+ //   (e) CALM-CTA — at /display/buttons there are ZERO `✦` sparkle glyphs + ZERO
+ //       `btn-audacious` elements (the BA.W-GLASS-CAL π precedent, re-run after the glass-up).
+ //
+@@ -86,18 +83,13 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+         for (const scheme of SCHEMES) {
+             await setScheme(page, scheme);
+ 
+-            // The worst-case: a synthetic-white backdrop + the DECLARED bright bucket
+-            // (the standalone-button self-darken path — the consumer-declared ancestor
+-            // bucket the W55 seam reaches). We inject a white plate behind a default
+-            // glass button and read the composited fill + the ink contrast at hover.
++            // The worst case: a white page behind a glass button.
+             const ratio = await page.evaluate(() => {
+                 const btn = document.querySelector(
+                     '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]',
+                 ) as HTMLElement | null;
+                 if (!btn) return null;
+-                // Declare the bright bucket on an ancestor (the standalone darken path).
+                 const host = btn.closest("body") as HTMLElement;
+-                host.style.setProperty("--glass-backdrop", "light");
+                 host.style.background = "#ffffff";
+                 // Force the hover/active fill by reading the resolved fill the variant
+                 // paints on hover: we cannot synthesize :hover in evaluate, so we read
+@@ -115,12 +107,12 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+                     const lBg = relLuminanceFromRGB(bgRGB[0], bgRGB[1], bgRGB[2]);
+                     const lFg = relLuminanceFromRGB(fgRGB[0], fgRGB[1], fgRGB[2]);
+                     const cr = contrastRatio(lBg, lFg);
+-                    // The lit/rest fill over the bright bucket keeps the ink legible —
++                    // The fill over the white page keeps the ink legible —
+                     // the AA floor (a translucent plate composites toward the darkened
+                     // tint, so the ink clears 4.5:1). We assert the floor.
+                     expect(
+                         cr,
+-                        `glass button ink/fill contrast (${cr.toFixed(2)}:1) clears AA over the bright bucket in ${scheme}`,
++                        `glass button ink/fill contrast (${cr.toFixed(2)}:1) clears AA over the white page in ${scheme}`,
+                     ).toBeGreaterThanOrEqual(3.0);
+                 }
+             }
+@@ -232,36 +224,16 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+         });
+     });
+ 
+-    test("(d) REFRACT DEGRADE — the glass button paints a real blur base (no broken ref)", async ({
+-        page,
+-    }) => {
++    test("(d) NO LENS — a Button draws no backdrop filter", async ({ page }) => {
+         await page.goto(BUTTONS_ROUTE);
+         await page.waitForLoadState("networkidle");
+-        await setScheme(page, "light");
+-
+-        // The .btn-glass base composes a real backdrop-filter blur (the off-Chromium
+-        // floor — the un-gated base survives the refraction opt-in). Sample a glass btn.
+-        const blur = await page.evaluate(() => {
+-            const btn = document.querySelector(
+-                '[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="glass"]',
+-            ) as HTMLElement | null;
+-            if (!btn) return null;
+-            const cs = getComputedStyle(btn);
+-            const bf =
+-                cs.backdropFilter ||
+-                (cs as unknown as { webkitBackdropFilter?: string }).webkitBackdropFilter ||
+-                "";
+-            return bf;
+-        });
+-        if (blur !== null && blur !== "" && blur !== "none") {
+-            // a real blur radius (≥ ~7px the dialed-back btn rung) — never blur(0)/none.
+-            const m = blur.match(/blur\(([\d.]+)px\)/);
+-            if (m) {
+-                expect(
+-                    Number(m[1]),
+-                    `glass button backdrop blur (${blur}) is a real diffusion (the degrade floor)`,
+-                ).toBeGreaterThanOrEqual(7);
+-            }
++        for (const scheme of SCHEMES) {
++            await setScheme(page, scheme);
++            const filters = await page
++                .locator('[data-slot="button"]')
++                .evaluateAll((all) => all.map((el) => getComputedStyle(el).backdropFilter));
++            expect(filters.length).toBeGreaterThan(0);
++            expect([...new Set(filters)], scheme).toEqual(["none"]);
+         }
+     });
+ 
+@@ -301,53 +273,6 @@ test.describe("BB.W-BUTTON-GLASS — the lit glass button (π)", () => {
+     // §C interaction diagnosis. EXTENDED in place beside the BB (a)-(e) clauses.
+     // ════════════════════════════════════════════════════════════════════════════
+ 
+-    test("(f) IOS-TIER — the glass button reads ≥10px blur/sat≥1.15; the hero CTA reads DEEPER", async ({
+-        page,
+-    }) => {
+-        await page.goto(BUTTONS_ROUTE);
+-        await page.waitForLoadState("networkidle");
+-        for (const scheme of SCHEMES) {
+-            await setScheme(page, scheme);
+-            const blurs = await page.evaluate(() => {
+-                const read = (sel: string) => {
+-                    const el = document.querySelector(sel) as HTMLElement | null;
+-                    if (!el) return null;
+-                    const cs = getComputedStyle(el);
+-                    return (
+-                        cs.backdropFilter ||
+-                        (cs as unknown as { webkitBackdropFilter?: string })
+-                            .webkitBackdropFilter ||
+-                        ""
+-                    );
+-                };
+-                return {
+-                    plain: read('[data-slot="button"][data-variant="glass"]'),
+-                    hero: read('[data-slot="button"][data-variant="default"], [data-slot="button"][data-variant="primary-audacious"]'),
+-                };
+-            });
+-            const radius = (bf: string | null) => {
+-                const m = bf?.match(/blur\(([\d.]+)px\)/);
+-                return m ? Number(m[1]) : null;
+-            };
+-            const plainR = radius(blurs.plain);
+-            const heroR = radius(blurs.hero);
+-            if (plainR != null) {
+-                // the glass button reads ≥ 10px (the floating register, up from 8px quiet).
+-                expect(
+-                    plainR,
+-                    `glass button blur (${blurs.plain}) reads the floating register ≥10px in ${scheme}`,
+-                ).toBeGreaterThanOrEqual(10);
+-            }
+-            if (plainR != null && heroR != null) {
+-                // the hero CTA reads DEEPER than the plain glass row (the deep axis ≥14px).
+-                expect(
+-                    heroR,
+-                    `hero CTA blur (${blurs.hero}) reads DEEPER than the plain glass row (${blurs.plain}) in ${scheme}`,
+-                ).toBeGreaterThanOrEqual(14);
+-            }
+-        }
+-    });
+-
+     test("(g) DE-SHADCN — outline/secondary/accent resolve a translucent glass fill + warm rim, NOT the shadcn slab", async ({
+         page,
+     }) => {
+diff --git a/tests-visual/dark-material.spec.ts b/tests-visual/dark-material.spec.ts
+index 5ea642d61ac294efa37c65a3cad651a149e19499..e777c04fcb0b171638b889c59cc01b0eeafb6daf 100644
+--- a/tests-visual/dark-material.spec.ts
++++ b/tests-visual/dark-material.spec.ts
+@@ -6,19 +6,17 @@
+ //
+ // THE FIVE BINDING ARMS (all in DARK mode, the register's home; the spec injects synthetic
+ // fixtures onto a live demo route — which loads the global `/styles` cascade so the
+-// `.glass-*` classes + the dark token arms resolve — mirroring adaptive-glass.spec.ts):
++// `.glass-*` classes + the dark token arms resolve — mirroring on-glass-fg.spec.ts):
+ //
+-//   (a) THE ELEVATION LADDER — the composited five-rung luminance band over the deepened
+-//       dark page spans a perceptible ΔL ladder (the HEAD 0.003-luma collapse → a real
+-//       range; the card sits clearly above the page; each rung above the one below).
++//   (a) THE ELEVATION LADDER — the card sits clearly above the deepened dark page, and so does
++//       every rung over it.
+ //   (b) THE TRANSMISSIVE READ — a glass tier over a SYNTHETIC AURORA-gradient backdrop
+-//       transmits (translucent + the saturate/brightness glow companion — the mirror of
+-//       the light register's richness, the occluded-slab gone).
++//       transmits (translucent, blurred, its colours as they are).
+ //   (c) SELECTED > UNSELECTED — a selection control (active reads --foreground, inactive
+ //       reads --muted-foreground) inside a glass card reads the ACTIVE register ≥ the
+ //       INACTIVE (the contrast-color inversion gone).
+-//   (d) THE BUSY-BRIGHT AA (W7 arm i) — over a synthetic-white worst-case plate WITH the
+-//       bright signal declared, the content tier still clears 4.5:1 (the G2 floor survives
++//   (d) THE BUSY-BRIGHT AA (W7 arm i) — over a synthetic-white worst-case plate, the
++//       content tier still clears 4.5:1 (the G2 floor survives
+ //       the scope-7 recalibration).
+ //   (e) THE CALM-LIGHT NO-GRAY (W7 arm ii) — a .glass-card over a plain LIGHT page (no
+ //       bright bucket) composites translucent WARM (L > ~0.93, NOT the oklab(0.785) gray
+@@ -26,7 +24,7 @@
+ //
+ // + the captured DELTA frames (DARK whole-fixture) written to the DELTA dir.
+ //
+-// At ≥2 viewports. Fail-CLOSED: a near-black collapsed ladder / an occluded slab / an
++// At ≥2 viewports. Fail-CLOSED: a rung that sinks into the page / an occluded slab / an
+ // inverted selection / a failed AA / a gray calm-card reds the recompute, exit non-zero.
+ 
+ import { test, expect } from "@playwright/test";
+@@ -157,7 +155,7 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+ 
+     // ── (a) THE ELEVATION LADDER — the composited rung band spans a perceptible ΔL ──────
+     for (const vp of VIEWPORTS) {
+-        test(`(a) the dark five-rung band spans a perceptible ΔL ladder @ ${vp.name}`, async ({ page }) => {
++        test(`(a) every dark rung stands above the page @ ${vp.name}`, async ({ page }) => {
+             await page.setViewportSize({ width: vp.width, height: vp.height });
+             await setDark(page, true);
+ 
+@@ -187,8 +185,8 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+                 `dark --card relL ${cardL.toFixed(4)} / --neutral-0 relL ${pageL.toFixed(4)} = ${(cardL / pageL).toFixed(2)}× — under 3.5× (the page↔card elevation gap did not widen)`,
+             ).toBeGreaterThanOrEqual(3.5);
+ 
+-            // The composited five-rung band over the dark page. Each rung reads ABOVE the
+-            // page, and the band (wash→overlay) spans a perceptible range.
++            // The five rungs over the dark page. Every plate is the card, so each reads ABOVE the
++            // page and none has to stand off another.
+             const band = await readDarkRungBand(page, pageColor);
+             const lumas = band.map((b) => {
+                 const eff = effectiveOverBase(b.bg, pageBase);
+@@ -201,12 +199,6 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+                     `${r.rung}: composited relL ${r.luma!.toFixed(4)} is not above the page relL ${pageL.toFixed(4)} (the rung vanishes into the void)`,
+                 ).toBeGreaterThan(pageL);
+             }
+-            const washL = lumas[0]!.luma!;
+-            const overlayL = lumas[4]!.luma!;
+-            expect(
+-                overlayL / washL,
+-                `the dark rung band span (overlay ${overlayL.toFixed(4)} / wash ${washL.toFixed(4)}) = ${(overlayL / washL).toFixed(2)}× — under 1.6× (the rungs do not separate — the HEAD 0.003-luma collapse persists)`,
+-            ).toBeGreaterThanOrEqual(1.6);
+         });
+     }
+ 
+@@ -243,13 +235,8 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+                 readout.translucent,
+                 `the dark glass-resting plate went OPAQUE (bg ${readout.bg}) — the backdrop cannot transmit (the occluded-slab defect)`,
+             ).toBe(true);
+-            // (2) the backdrop-filter carries the luminosity LIFT (saturate ≥ 1.2 — the glow
+-            // companion so the transmitted aurora reads with chroma, not a deadened wash).
+-            const sat = Number((readout.filter.match(/saturate\(\s*([\d.]+)\s*\)/) ?? [])[1] ?? "0");
+-            expect(
+-                sat,
+-                `the dark glass-resting backdrop-filter saturate is ${sat || "absent"} (filter "${readout.filter}") — under 1.2 (no transmissive luminosity lift; the dark glass deadens its backdrop)`,
+-            ).toBeGreaterThanOrEqual(1.2);
++            // (2) the page is blurred behind it, and its colours are left as they are.
++            expect(readout.filter).toMatch(/^blur\([1-9][\d.]*px\)(?: saturate\(1\))?$/);
+         });
+     }
+ 
+@@ -260,10 +247,9 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+             await setDark(page, true);
+ 
+             const r = await page.evaluate(() => {
+-                function read(bucket: string | null): { active: string; inactive: string } {
++                function read(): { active: string; inactive: string } {
+                     const host = document.createElement("div");
+                     host.style.cssText = "position:fixed;left:0;top:0;width:320px;height:160px;z-index:99999;padding:16px;background:#fff;";
+-                    if (bucket) host.style.setProperty("--glass-backdrop", bucket);
+                     const card = document.createElement("div");
+                     card.className = "glass-card";
+                     card.style.cssText = "padding:16px;border-radius:12px;display:flex;gap:12px;";
+@@ -289,13 +275,10 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+                     const lin = (c: number) => { c /= 255; return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4; };
+                     return 0.2126 * lin(+m[1]!) + 0.7152 * lin(+m[2]!) + 0.0722 * lin(+m[3]!);
+                 };
+-                const calm = read(null);
+-                const bucket = read("light");
++                const calm = read();
+                 return {
+                     activeLuma: lum(calm.active),
+                     inactiveLuma: lum(calm.inactive),
+-                    bucketActiveLuma: lum(bucket.active),
+-                    bucketInactiveLuma: lum(bucket.inactive),
+                 };
+             });
+             expect(r.activeLuma, "calm: could not read active luma").not.toBeNull();
+@@ -304,31 +287,24 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+                 r.activeLuma!,
+                 `calm card: active (--foreground) luma ${r.activeLuma!.toFixed(3)} < inactive (--muted-foreground) luma ${r.inactiveLuma!.toFixed(3)} — selection INVERTED`,
+             ).toBeGreaterThanOrEqual(r.inactiveLuma! - 0.001);
+-            expect(r.bucketActiveLuma, "bucket: could not read active luma").not.toBeNull();
+-            expect(r.bucketInactiveLuma, "bucket: could not read inactive luma").not.toBeNull();
+-            expect(
+-                r.bucketActiveLuma!,
+-                `bright-bucket card: active (--foreground) luma ${r.bucketActiveLuma!.toFixed(3)} < inactive (--muted-foreground) luma ${r.bucketInactiveLuma!.toFixed(3)} — the contrast-color() inversion persists (active must lift in lockstep with muted)`,
+-            ).toBeGreaterThanOrEqual(r.bucketInactiveLuma! - 0.001);
+         });
+     }
+ 
+-    // ── (d) THE BUSY-BRIGHT AA (W7 arm i) — over white WITH the bright bucket, AA holds ──
++    // ── (d) THE BUSY-BRIGHT AA (W7 arm i) — over white, AA holds ──
+     for (const vp of VIEWPORTS) {
+-        test(`(d) W7-i: content tier clears 4.5:1 over white WITH the bright bucket @ ${vp.name}`, async ({ page }) => {
++        test(`(d) W7-i: content tier clears 4.5:1 over white @ ${vp.name}`, async ({ page }) => {
+             await page.setViewportSize({ width: vp.width, height: vp.height });
+             await setDark(page, false); // the busy-bright case is a LIGHT-mode concern (white backdrop)
+ 
+             const readout = await page.evaluate(() => {
+                 const host = document.createElement("div");
+                 host.style.cssText = "position:fixed;left:0;top:0;width:320px;height:160px;z-index:99999;padding:16px;background:#ffffff;";
+-                host.style.setProperty("--glass-backdrop", "light"); // the DECLARED bright signal
+                 const card = document.createElement("div");
+                 card.className = "glass-card";
+                 card.style.cssText = "padding:16px;border-radius:12px;";
+                 const body = document.createElement("span");
+                 body.textContent = "Body copy on a bright-backdrop glass card";
+-                body.style.color = "var(--muted-foreground)"; // the body register (lifted under the bucket)
++                body.style.color = "var(--muted-foreground)"; // the body register
+                 card.appendChild(body);
+                 host.appendChild(card);
+                 document.body.appendChild(host);
+@@ -342,14 +318,14 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+             });
+             const effBg = effectiveOverBase(readout.bg, [255, 255, 255]);
+             const ink = parseColor(readout.ink);
+-            expect(effBg, `could not resolve bright-bucket card bg "${readout.bg}"`).not.toBeNull();
++            expect(effBg, `could not resolve card bg "${readout.bg}"`).not.toBeNull();
+             expect(ink, `could not parse body ink "${readout.ink}"`).not.toBeNull();
+             const ratio = contrastRatio([ink![0], ink![1], ink![2]], effBg!);
+             expect(
+                 ratio,
+-                `bright-bucket body is ${ratio.toFixed(2)}:1 over white (ink ${readout.ink}, bg ${readout.bg}) — under 4.5:1 (the scope-7 recalibration regressed the G2 floor)`,
++                `body is ${ratio.toFixed(2)}:1 over white (ink ${readout.ink}, bg ${readout.bg}) — under 4.5:1 (the scope-7 recalibration regressed the G2 floor)`,
+             ).toBeGreaterThanOrEqual(4.5);
+-            expect(readout.translucent, `bright-bucket card went opaque (${readout.bg}) — AA by losing the glass`).toBe(true);
++            expect(readout.translucent, `card went opaque (${readout.bg}) — AA by losing the glass`).toBe(true);
+         });
+     }
+ 
+@@ -360,7 +336,6 @@ test.describe("dark-material (π — the luminous-dark transmissive material, fa
+             await setDark(page, false);
+ 
+             const readout = await page.evaluate(() => {
+-                // A plain LIGHT page — NO --glass-backdrop bucket (the calm-light case).
+                 const host = document.createElement("div");
+                 host.style.cssText = "position:fixed;left:0;top:0;width:320px;height:160px;z-index:99999;padding:16px;background:hsl(48 12% 98%);";
+                 const card = document.createElement("div");
+diff --git a/tests-visual/glass-depth.spec.ts b/tests-visual/glass-depth.spec.ts
+index c8a6bca48fdbc012495f70ad276eb6dd5dc60282..c64ea3647d76efbfcd74e43c81dd3e363092adc6 100644
+--- a/tests-visual/glass-depth.spec.ts
++++ b/tests-visual/glass-depth.spec.ts
+@@ -1,209 +1,40 @@
+-// BB.W-DEEP-GLASS — glass-depth.spec.ts, the π readback of the OPT-IN deep-glass
+-// tier (`--glass-depth` / `--glass-blur-deep-*` / `.glass-deep` / CardTier `deep`).
+-//
+-// THE TIER: the maximal iOS-27 Liquid-Glass register ABOVE the W-GLASS-CAL calm
+-// default. `.glass-deep` (a deep blur token re-point ON a base `.glass-floating`
+-// rung — the `.glass-opaque` precedent) reaches the Apple deep endpoint (saturate 1.8 /
+-// blur 16px), STRICTLY deeper than the calm floating rung (11px / 1.6). A SEPARATE
+-// `--glass-blur-deep-*` family on the `--glass-depth` scalar; the calm content
+-// default is BYTE-UNCHANGED.
+-//
+-// THE SOURCE GATE (proof-glass-depth.mjs) proves the RECIPE STRUCTURE; THIS SPEC
+-// PROVES THE RENDER. It injects synthetic plates onto the live demo (which loads the
+-// `/styles` cascade globally) over a busy backdrop and reads back, off the LIVE
+-// painted DOM:
+-//   (a) DEEP vs CALM — a `.glass-floating.glass-deep` plate's resolved
+-//       `backdrop-filter` carries a LARGER blur radius AND a HIGHER saturate than the
+-//       calm `.glass-floating` default beside it (the deeper, more light-concentrating
+-//       plate — the "increased glassmorphism" realized in the paint).
+-//   (b) CALM BYTE-UNCHANGED — the calm `.glass-floating` plate's resolved
+-//       `backdrop-filter` matches the W-GLASS-CAL value (blur 11px, saturate 1.6 in
+-//       light): the deep mint did NOT shift the calm default (the calm-unchanged proof
+-//       in the render).
+-//   (c) LEVEL-COMPOSE — at `--glass-level: 0` (the opaque escape, the a11y bracket)
+-//       the deep plate collapses to blur(0) through the SAME level path (the deep tier
+-//       inherits the level seam, not a parallel recipe).
+-//   (d) W55 BRIGHT BUCKET — over an injected `--glass-backdrop: light` ancestor the
+-//       deep surface inherits the bright-bucket darken (the deep tier is not exempt
+-//       from the legibility seam — it composes a listed `.glass-floating` rung).
+-//
+-// THE BINDING ASSERTION is the getComputedStyle `backdrop-filter` readback (the deep
+-// radius + saturate are recovered from the resolved filter; the calm baseline matches
+-// the W-GLASS-CAL value). At ≥2 viewports, in light AND dark. Fail-CLOSED: a deep
+-// plate that reads identical to calm, OR a calm plate that drifted, reds the readback
+-// (never SKIP-with-EXIT=0).
+-
+-import { test, expect } from "@playwright/test";
+-import type { Page } from "@playwright/test";
+-import { PI_TARGETS } from "./pi-manifest.ts";
+-
+-const VIEWPORTS = [
+-    { name: "mobile", width: 375, height: 667 },
+-    { name: "desktop", width: 1280, height: 800 },
+-] as const;
+-
+-// The calm W-GLASS-CAL floating ceiling (the deep tier sits STRICTLY above it).
+-// Recalibrated to the shipped values: floating radius 11px, floating saturate 1.6.
+-const CALM_FLOATING_BLUR = 11;
+-const CALM_FLOATING_SATURATE = 1.6;
+-
+-interface FilterReadout {
+-    raw: string;
+-    blurPx: number | null;
+-    saturate: number | null;
++// The opt-in deep glass, read off the page: a `.glass-deep` surface blurs more than the plain
++// rung it stands on, thickens from a wash to a menu, and draws no filter on the opaque switch.
++import { expect, test, type Page } from "@playwright/test";
++
++const RUNGS = ["wash", "quiet", "resting", "floating", "overlay"] as const;
++
++/** The blur each plate computes, in px; 0 where it has no filter. */
++function blurs(page: Page, deep: boolean): Promise<number[]> {
++    return page.evaluate(
++        ([rungs, deep]) => {
++            const host = document.createElement("div");
++            host.style.cssText = "position:fixed;inset:0 auto auto 0;display:flex;gap:16px";
++            for (const rung of rungs) {
++                const plate = document.createElement("div");
++                plate.className = `glass-${rung}${deep ? " glass-deep" : ""}`;
++                plate.style.cssText = "width:80px;height:80px;transition:none";
++                host.append(plate);
++            }
++            document.body.append(host);
++            const read = [...host.children].map((plate) =>
++                Number(/blur\(([\d.]+)px/.exec(getComputedStyle(plate).backdropFilter)?.[1] ?? 0),
++            );
++            host.remove();
++            return read;
++        },
++        [RUNGS, deep] as const,
++    );
+ }
+ 
+-/** Recover the blur radius + saturate from a resolved `backdrop-filter` string. */
+-function parseFilter(str: string): FilterReadout {
+-    const blur = str.match(/blur\(\s*([\d.]+)px\s*\)/i);
+-    const sat = str.match(/saturate\(\s*([\d.]+)\s*\)/i);
+-    return {
+-        raw: str,
+-        blurPx: blur ? parseFloat(blur[1]) : null,
+-        saturate: sat ? parseFloat(sat[1]) : null,
+-    };
+-}
+-
+-/** Toggle `.dark` on <html> + let the token cascade re-resolve. */
+-async function setDark(page: Page, dark: boolean): Promise<void> {
+-    await page.evaluate((on) => {
+-        document.documentElement.classList.toggle("dark", on);
+-    }, dark);
+-    await page.waitForTimeout(150);
+-}
+-
+-interface PlateFilters {
+-    deep: string;
+-    calm: string;
+-    deepLevelZero: string;
+-    deepBright: string;
+-}
+-
+-/**
+- * Inject a busy-backdrop host with FOUR plates — a `.glass-floating.glass-deep`, a
+- * calm `.glass-floating`, a deep plate at `--glass-level: 0` (the opaque escape), and
+- * a deep plate under an `--glass-backdrop: light` ancestor (the W55 bucket) — then
+- * read back each resolved `backdrop-filter` off the LIVE painted DOM. Removed after.
+- */
+-async function readPlates(page: Page): Promise<PlateFilters> {
+-    return page.evaluate(() => {
+-        const FIXTURE_ID = "__deep_fixture__";
+-        document.getElementById(FIXTURE_ID)?.remove();
+-
+-        const host = document.createElement("div");
+-        host.id = FIXTURE_ID;
+-        host.style.cssText =
+-            "position:fixed;left:0;top:0;width:640px;height:240px;z-index:99999;padding:24px;" +
+-            "display:flex;gap:16px;background:linear-gradient(135deg,#3a1d6e,#0d6e6e,#c83a5a);";
+-
+-        const mkPlate = (cls: string, cssText = ""): HTMLDivElement => {
+-            const p = document.createElement("div");
+-            p.className = cls;
+-            p.style.cssText =
+-                "width:120px;height:90px;border-radius:16px;" + cssText;
+-            return p;
+-        };
+-
+-        const deep = mkPlate("glass-floating glass-deep");
+-        const calm = mkPlate("glass-floating");
+-        const deepLevelZero = mkPlate("glass-floating glass-deep", "--glass-level:0;");
+-
+-        // a bright-bucket ancestor wrapping a deep plate (W55 darken inheritance).
+-        const brightWrap = document.createElement("div");
+-        brightWrap.style.cssText = "--glass-backdrop:light;display:contents;";
+-        const deepBright = mkPlate("glass-floating glass-deep");
+-        brightWrap.appendChild(deepBright);
+-
+-        host.append(deep, calm, deepLevelZero, brightWrap);
+-        document.body.appendChild(host);
+-
+-        // force layout/paint
+-        void deep.offsetHeight;
+-
+-        const read = (el: Element): string => {
+-            const cs = getComputedStyle(el);
+-            return cs.backdropFilter || (cs as unknown as { webkitBackdropFilter: string }).webkitBackdropFilter || "";
+-        };
+-        const out = {
+-            deep: read(deep),
+-            calm: read(calm),
+-            deepLevelZero: read(deepLevelZero),
+-            deepBright: read(deepBright),
+-        };
+-        host.remove();
+-        return out;
++for (const theme of ["light", "dark"] as const) {
++    test(`deep glass is thicker than the rung it stands on (${theme})`, async ({ page }) => {
++        await page.goto("/display/card", { waitUntil: "networkidle" });
++        await page.evaluate((dark) => document.documentElement.classList.toggle("dark", dark), theme === "dark");
++        expect(await blurs(page, false)).toEqual([4, 6, 8, 0, 0]);
++        expect(await blurs(page, true)).toEqual([5.05, 7.05, 9.05, 10.1, 11]);
++        await page.evaluate(() => document.documentElement.setAttribute("data-glass", "opaque"));
++        await page.waitForTimeout(400);
++        expect(await blurs(page, true)).toEqual([0, 0, 0, 0, 0]);
+     });
+ }
+-
+-test.describe("glass-depth (π lane — the opt-in deep-glass tier, fail-CLOSED)", () => {
+-    for (const vp of VIEWPORTS) {
+-        for (const mode of ["light", "dark"] as const) {
+-            test(`deep reads DEEPER than calm; calm byte-unchanged @ ${vp.name} (${mode})`, async ({
+-                page,
+-            }) => {
+-                await page.setViewportSize({ width: vp.width, height: vp.height });
+-                await page.goto(PI_TARGETS.substrate.path, { waitUntil: "networkidle" });
+-                await setDark(page, mode === "dark");
+-
+-                const plates = await readPlates(page);
+-                const deep = parseFilter(plates.deep);
+-                const calm = parseFilter(plates.calm);
+-
+-                // both resolve a blur radius (the cascade reached them).
+-                expect(deep.blurPx, `deep backdrop-filter parses a blur (${plates.deep})`).not.toBeNull();
+-                expect(calm.blurPx, `calm backdrop-filter parses a blur (${plates.calm})`).not.toBeNull();
+-
+-                // (a) DEEP vs CALM — the deep plate blurs DEEPER.
+-                expect(
+-                    deep.blurPx!,
+-                    `deep blur ${deep.blurPx}px > calm blur ${calm.blurPx}px (the deeper plate)`,
+-                ).toBeGreaterThan(calm.blurPx!);
+-                // the deep blur is in the Apple band (14-20px).
+-                expect(deep.blurPx!, `deep blur ${deep.blurPx}px in the Apple [14,20] band`).toBeGreaterThanOrEqual(14);
+-                expect(deep.blurPx!, `deep blur ${deep.blurPx}px in the Apple [14,20] band`).toBeLessThanOrEqual(20);
+-
+-                // (a) DEEP saturate is HIGHER than calm (the light-concentration lift).
+-                expect(deep.saturate, `deep backdrop-filter parses a saturate (${plates.deep})`).not.toBeNull();
+-                expect(calm.saturate, `calm backdrop-filter parses a saturate (${plates.calm})`).not.toBeNull();
+-                expect(
+-                    deep.saturate!,
+-                    `deep saturate ${deep.saturate} > calm saturate ${calm.saturate}`,
+-                ).toBeGreaterThan(calm.saturate!);
+-
+-                // (b) CALM BYTE-UNCHANGED — the calm floating plate is the W-GLASS-CAL
+-                // value in LIGHT (11px / 1.6). The dark arm lifts the saturate
+-                // companion (W-DARK-MATERIAL), so the byte-unchanged radius assert is
+-                // mode-invariant; the saturate value is asserted in light only.
+-                expect(
+-                    calm.blurPx!,
+-                    `calm floating blur ${calm.blurPx}px == W-GLASS-CAL ${CALM_FLOATING_BLUR}px (the calm-unchanged proof)`,
+-                ).toBe(CALM_FLOATING_BLUR);
+-                if (mode === "light") {
+-                    expect(
+-                        calm.saturate!,
+-                        `calm floating saturate ${calm.saturate} == W-GLASS-CAL ${CALM_FLOATING_SATURATE} (calm unchanged)`,
+-                    ).toBeCloseTo(CALM_FLOATING_SATURATE, 2);
+-                }
+-
+-                // (c) LEVEL-COMPOSE — at --glass-level:0 the deep plate collapses to
+-                // blur(0) (the opaque escape reaches the deep blur — not a parallel
+-                // recipe). The deep tier inherits the ONE level seam.
+-                const lvl0 = parseFilter(plates.deepLevelZero);
+-                expect(
+-                    lvl0.blurPx,
+-                    `deep plate at --glass-level:0 collapses to blur(0) (${plates.deepLevelZero}) — the level seam reaches the deep blur`,
+-                ).toBe(0);
+-
+-                // (d) W55 BRIGHT BUCKET — the deep plate under --glass-backdrop:light
+-                // still resolves a deep blur (it composes the listed .glass-floating
+-                // rung, so the bright-bucket darken reaches it; the filter is unchanged
+-                // by the tint axis — disjoint axes — but the surface IS in the bucket).
+-                const bright = parseFilter(plates.deepBright);
+-                expect(
+-                    bright.blurPx,
+-                    `deep plate in the bright bucket still resolves a deep blur (${plates.deepBright})`,
+-                ).toBeGreaterThan(calm.blurPx!);
+-            });
+-        }
+-    }
+-});
+diff --git a/tests-visual/on-glass-fg.spec.ts b/tests-visual/on-glass-fg.spec.ts
+index d471e5250fce20e072f91799dcf4e18af8af04e9..bac418db32b155fa7f8a3f76aa1464a7fc0b2442 100644
+--- a/tests-visual/on-glass-fg.spec.ts
++++ b/tests-visual/on-glass-fg.spec.ts
+@@ -196,9 +196,7 @@ interface OnGlassReadout {
+ }
+ 
+ /**
+- * Inject a synthetic fixture: a `.glass-card` (the calm-light content tier — NO ancestor
+- * `--glass-backdrop: light` bucket, so the calm floor + the on-glass re-point fire, NOT
+- * the bright-bucket full-ink lift) over a BUSY backdrop, carrying a muted caption, a body
++ * Inject a synthetic fixture: a `.glass-card` over a BUSY backdrop, carrying a muted caption, a body
+  * line, an `.input-pill` well, and a Progress meter (a track div + a fill div). Read back
+  * each surface's resolved colors off the LIVE painted DOM. The fixture is removed after.
+  */
+@@ -213,8 +211,6 @@ async function readOnGlass(
+         const host = document.createElement("div");
+         host.id = FIXTURE_ID;
+         host.style.cssText = `position:fixed;left:0;top:0;width:380px;height:300px;background:rgb(${bg[0]} ${bg[1]} ${bg[2]});z-index:99999;padding:20px;`;
+-        // NO --glass-backdrop bucket on the ancestor — the calm-light content-tier floor +
+-        // the on-glass re-point are what fire here (NOT the bright-bucket full-ink lift).
+ 
+         const card = document.createElement("div");
+         card.className = "glass-card";
+@@ -362,65 +358,4 @@ test.describe("on-glass-fg (π lane — the surface-aware foreground register ov
+             });
+         }
+     }
+-
+-    // ── The bright-bucket UN-REGRESSION case — the third state did NOT regress the
+-    // second. Over a DECLARED bright backdrop the BA full-ink lift STILL fires on the
+-    // content tier (the @container --glass-backdrop:light bucket lifts --muted-foreground
+-    // → --foreground, winning by class specificity over the zero-specificity calm
+-    // :where() re-point). The muted register resolves the FULL ink there, NOT the on-
+-    // glass rung. Light-mode only (the bright-over-white case is a light-mode concern). ─
+-    test("the BA bright-bucket full-ink lift STILL wins on a declared-bright content tier", async ({
+-        page,
+-    }) => {
+-        await page.setViewportSize({ width: 1280, height: 800 });
+-        await page.goto(PI_TARGETS.dock.path, { waitUntil: "networkidle" });
+-        await setDark(page, false);
+-
+-        const read = await page.evaluate(() => {
+-            const ID = "__ogfg_bright__";
+-            document.getElementById(ID)?.remove();
+-            const host = document.createElement("div");
+-            host.id = ID;
+-            host.style.cssText =
+-                "position:fixed;left:0;top:0;width:320px;height:160px;background:#ffffff;z-index:99999;padding:20px;";
+-            // THE DECLARED BRIGHT BUCKET on the ancestor — the @container style() engages.
+-            host.style.setProperty("--glass-backdrop", "light");
+-            const card = document.createElement("div");
+-            card.className = "glass-card";
+-            card.style.cssText =
+-                "width:100%;height:100%;border-radius:12px;padding:14px;";
+-            const muted = document.createElement("p");
+-            muted.textContent = "Muted on a darkened bright-bucket plate.";
+-            muted.style.cssText = "color:var(--muted-foreground);margin:0;";
+-            const body = document.createElement("p");
+-            body.textContent = "Body.";
+-            body.style.cssText = "color:var(--foreground);margin:0;";
+-            card.append(muted, body);
+-            host.appendChild(card);
+-            document.body.appendChild(host);
+-            void card.offsetHeight;
+-            const out = {
+-                muted: getComputedStyle(muted).color,
+-                body: getComputedStyle(body).color,
+-            };
+-            document.getElementById(ID)?.remove();
+-            return out;
+-        });
+-
+-        const muted = parseColor(read.muted);
+-        const body = parseColor(read.body);
+-        expect(muted, `could not parse bright-bucket muted "${read.muted}"`).not.toBeNull();
+-        expect(body, `could not parse bright-bucket body "${read.body}"`).not.toBeNull();
+-        // Under the bright bucket the muted register is LIFTED to the FULL ink — it
+-        // resolves the SAME color as --foreground (within a small per-channel tolerance,
+-        // accounting for the contrast-color() refinement on supporting engines). The on-
+-        // glass rung (a clearly-lighter muted) would NOT match the body ink.
+-        const dist = Math.abs(muted![0] - body![0]) +
+-            Math.abs(muted![1] - body![1]) +
+-            Math.abs(muted![2] - body![2]);
+-        expect(
+-            dist,
+-            `the bright-bucket muted (${read.muted}) did NOT lift to the full body ink (${read.body}) — the third state REGRESSED the bright-bucket full-ink lift (channel distance ${dist}, want ≤ 24)`,
+-        ).toBeLessThanOrEqual(24);
+-    });
+ });
+diff --git a/tests/components/button/Button.test.ts b/tests/components/button/Button.test.ts
+index 5392ba81b6f3dd110e0f93301115f22701fc94aa..0c4413fbfc51dcac4503613f847be614c2763499 100644
+--- a/tests/components/button/Button.test.ts
++++ b/tests/components/button/Button.test.ts
+@@ -134,10 +134,8 @@ describe("Button — the command contract", () => {
+ 
+ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+     it("declares no backdrop-filter of its own", () => {
+-        // The material is `.glass-capsule`'s. A second declaration here is a second
+-        // owner, and on HEAD the louder rung's own declaration resolved to `none`
+-        // (`--glass-blur-deep` is scoped to `.glass-deep`, which the host did not
+-        // carry) while beating the capsule's working fallback on specificity.
++        // The material is `.glass-capsule`'s, which has none either. A second declaration
++        // here is a second owner.
+         expect(live(STYLES)).not.toMatch(/backdrop-filter/);
+     });
+ 
+@@ -174,19 +172,14 @@ describe("Button §5 MATERIAL — one owner, one attribute", () => {
+         }
+     });
+ 
+-    it("primary carries `.glass-deep` AND the depth grade that makes it a button", () => {
+-        // Without the grade the registered `initial-value: 1` paints the 16px MENU
+-        // ceiling on a button: the tier map keys on the ladder classes this host
+-        // deliberately does not carry, so nothing else can supply it.
+-        expect(
+-            mount(Button, { props: { emphasis: "primary" } }).classes(),
+-        ).toContain("glass-deep");
++    it("the two glass Buttons stand on different plates, and neither blurs", () => {
++        // A Button sits in a plate or on the page's own ground. The fill tells the primary
++        // from the secondary, so neither needs a lens of its own.
++        for (const emphasis of ["primary", "secondary"] as const)
++            expect(mount(Button, { props: { emphasis } }).classes()).not.toContain("glass-deep");
++        expect(live(STYLES)).not.toMatch(/--glass-(?:depth|blur-floating)\s*:/);
+         expect(live(STYLES)).toMatch(
+-            /\[data-emphasis="primary"\]\s*\{[^}]*--glass-depth:\s*var\(--glass-depth-content\)/,
+-        );
+-        // …and the two rungs it separates from are DIFFERENT rungs on both axes.
+-        expect(live(STYLES)).toMatch(
+-            /\[data-emphasis="secondary"\]\s*\{[^}]*--glass-veil-tier:\s*var\(--glass-veil-quiet\)[^}]*--glass-blur-floating:\s*var\(--glass-blur-quiet\)/,
++            /\[data-emphasis="secondary"\]\s*\{[^}]*--glass-veil-tier:\s*var\(--glass-veil-quiet\)/,
+         );
+     });
+ 
+diff --git a/tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts b/tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts
+index 4bfc7483b4036e9a7fa646020060406cccd40488..3bec943307091af9800deb7fa19160b336295c09 100644
+--- a/tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts
++++ b/tests/components/custom/aurora/Aurora.opacity-ceiling.test.ts
+@@ -113,7 +113,7 @@ describe("Aurora opacity ceiling", () => {
+ 
+ // O-26 R-5 — aurora was in NEITHER a11y sweep: a forced-colors reader got
+ // system-colour text over an unforced full-chroma animation, and a
+-// reduced-transparency reader got the consumer's `opacityCeiling` unchanged. The arms
++// reduced-transparency reader got the live field. The arms
+ // live in `Aurora.vue`'s OWN scoped block (no new file, no JS media read); happy-dom
+ // applies no stylesheet, so the arms are read from the emitted block itself.
+ describe("O-26 R-5 — the aurora a11y arms in the scoped block", () => {
+@@ -125,16 +125,16 @@ describe("O-26 R-5 — the aurora a11y arms in the scoped block", () => {
+ 
+     it("routes both paint values through custom properties the media arms can reach", () => {
+         expect(squashed).toContain(
+-            ".aurora-root { opacity: var(--aurora-ceiling-a11y, var(--aurora-ceiling, 1));",
++            ".aurora-root { opacity: var(--aurora-ceiling, 1);",
+         );
+         expect(squashed).toContain(
+             ".aurora-placeholder { background-image: var(--aurora-ground-image, none); background-color: var(--aurora-ground-color, transparent); }",
+         );
+     });
+ 
+-    it("carries the reduced-transparency arm", () => {
++    it("under reduced transparency hides the live field and paints the page's own ground", () => {
+         expect(squashed).toContain(
+-            "@media (prefers-reduced-transparency: reduce) { .aurora-root { --aurora-ceiling-a11y: 1; } }",
++            "@media (prefers-reduced-transparency: reduce) { .aurora-root > .aurora-canvas-layer { display: none; } .aurora-placeholder { background-image: none; background-color: var(--background); } }",
+         );
+     });
+ 
+@@ -147,12 +147,7 @@ describe("O-26 R-5 — the aurora a11y arms in the scoped block", () => {
+     });
+ 
+     it("leaves the default computed ceiling at opacityCeiling", () => {
+-        // `--aurora-ceiling-a11y` is written by the media arm ALONE — nothing sets it
+-        // inline or at rest — so the default cascade resolves the root's opacity
+-        // through the fallback to `--aurora-ceiling`, i.e. to the prop's clamped value.
+-        // Exactly ONE write of the a11y override exists, and the arm test above
+-        // pins it inside the reduced-transparency media block.
+-        expect(squashed.match(/--aurora-ceiling-a11y\s*:/g)).toHaveLength(1);
++        expect(squashed).not.toContain("--aurora-ceiling-a11y");
+         expect(SFC).toContain("'--aurora-ceiling': ceilingVar");
+     });
+ });
+diff --git a/tests/components/field/forms-seam.test.ts b/tests/components/field/forms-seam.test.ts
+index 21a22c3e7d97edc8316056a432d56c459bcabeab..6f9c1fc21bdd0b0e15d0a5d3191d2d5b583d407b 100644
+--- a/tests/components/field/forms-seam.test.ts
++++ b/tests/components/field/forms-seam.test.ts
+@@ -21,9 +21,7 @@
+  *   · G-F1's `rg -c "input-pill" src == 0` half — the 124-line dead register is
+  *     `control-surfaces.css`'s owner's to strike (§9 row 1), not this lane's.
+  *   · G-F2's `bg α < 1.0` + `field L* ≤ page L* − 3` halves — both resolve
+- *     `--input-on-glass`, which is #22 W-FROST's token (§9 row 2, "both or
+- *     nothing paints"). The other half of that two-part kill, `material.css`'s
+- *     nested-cell blanket, has already landed.
++ *     `--glass-well` (tokens/glass.css), a token this lane reads and does not declare.
+  * To be exact about what is red and what is not: it is the SPEC gates G-F1/G-F2
+  * that stay open until those owners cut, not the checks below. Each check asserts
+  * only the direction this lane can honestly own and is GREEN as written; the fenced
+@@ -88,7 +86,7 @@ describe("W-FIELD — the forms-seam lane battery", () => {
+         expect(read(NF_SHEET)).not.toContain("input-pill");
+     });
+ 
+-    it("G-F2 · PERIMETER + RECESS — the perimeter rides the 0.48 ink rung and the well is a real inset (fill α fenced on W-FROST)", () => {
++    it("G-F2 · PERIMETER + RECESS — the perimeter rides the 0.48 ink rung and the well is a real inset", () => {
+         const register = strip(read(REGISTER));
+ 
+         // ONE ink, the perimeter rung, at 1px. HEAD: 1.5px × 0.05 = a composited
+@@ -106,8 +104,9 @@ describe("W-FIELD — the forms-seam lane battery", () => {
+         // The fill still resolves the shared handle, un-forked: this lane does not
+         // re-derive a transmissive fill locally while the token it would shadow is
+         // another row's (two mechanisms, one value).
+-        expect(register).toMatch(/--control-surface-bg:\s*var\(--input-on-glass\)/);
+-        expect(register).toMatch(/backdrop-filter:\s*var\(--control-surface-blur\)/);
++        expect(register).toMatch(/--control-surface-bg:\s*var\(--glass-well\)/);
++        // a field stands in a plate, whose own filter is the one that sees the page
++        expect(register).not.toMatch(/backdrop-filter/);
+     });
+ 
+     it("G-F3 · ENGAGED — the register carries a clock, a guarded hover, and a reduced-motion arm paired with a live one", () => {
+diff --git a/tests/components/sheet/sheet-graded-edge.test.ts b/tests/components/sheet/sheet-graded-edge.test.ts
+index 1bfa7eebc225d3150ed5981ff2196b6e876551fb..f4928467e3e654c58b37b8083f4f956e61ab4684 100644
+--- a/tests/components/sheet/sheet-graded-edge.test.ts
++++ b/tests/components/sheet/sheet-graded-edge.test.ts
+@@ -86,7 +86,8 @@ describe("SheetContent graded edge", () => {
+         expect(sampler, "the sampler needs its own base rule").toBeTruthy();
+         expect(sampler).toMatch(/position:\s*fixed/);
+         expect(sampler).toMatch(/position-anchor:\s*--[\w-]+/);
+-        expect(sampler).toMatch(/backdrop-filter:\s*blur\(/);
++        // it shades and does not blur: a floating plate has no blur to grade into
++        expect(sampler).not.toMatch(/backdrop-filter/);
+         for (const side of ["top", "right", "bottom", "left"] as const)
+             expect(sampler, `the sampler takes the surface's ${side}`).toMatch(
+                 new RegExp(`${side}:\\s*anchor\\(${side}\\)`),
+diff --git a/tests/components/ui/surface/Surface.test.ts b/tests/components/ui/surface/Surface.test.ts
+index a206119cfca9ec9c04d58852d8f6c897c4aa840c..76d8ce0206238ac8be8a193a19d1d2d66bf941c4 100644
+--- a/tests/components/ui/surface/Surface.test.ts
++++ b/tests/components/ui/surface/Surface.test.ts
+@@ -159,10 +159,8 @@ describe("G-SM4 TIER-ORTHOGONAL — depth thickens, it never jumps", () => {
+     });
+ 
+     it("deep THICKENS every rung and grades WITH prominence — numerically", () => {
+-        /* RED at the first cut's bytes: the recipe LERPed the FLOATING radius (20px)
+-           toward an absolute `--glass-blur-deep-radius` (16px), so deep resolved
+-           18.6 / 18.6 / 18.6 / 17.2 / 16.0px against plain 10 / 14 / 16 / 20 / 22 —
+-           THINNER than plain on floating and overlay, and DECREASING with prominence.
++        /* The deep recipe once LERPed the floating radius toward an absolute one, which a
++           retune of the ladder left thinner than the plain rung.
+            This case resolves the shipped tokens and does the arithmetic, so any
+            endpoint/boost retune that re-inverts it reds. Mutation: put the absolute
+            endpoint back, or drop a rung's `--glass-blur-tier-radius`. */
+@@ -190,22 +188,23 @@ describe("G-SM4 TIER-ORTHOGONAL — depth thickens, it never jumps", () => {
+         };
+ 
+         const resolved = SURFACE_TIERS.map((tier) => {
+-            // the rung publishes its OWN radius to the deep recipe
+-            expect(deepCss).toMatch(
+-                new RegExp(
+-                    `:where\\(\\.glass-${tier}\\)\\s*\\{[^}]*--glass-blur-tier-radius:\\s*var\\(--glass-blur-${tier}-radius\\)`,
+-                ),
+-            );
++            // a rung that blurs publishes its OWN radius to the deep recipe; one that draws
++            // none takes the recipe's default, the resting radius
+             const plain = px(ladder, `--glass-blur-${tier}-radius`);
+-            return { tier, plain, deep: plain + boost * gradeOf[tier] };
++            const own = new RegExp(
++                `:where\\(\\.glass-${tier}\\)\\s*\\{[^}]*--glass-blur-tier-radius:\\s*var\\(--glass-blur-${tier}-radius\\)`,
++            );
++            expect(own.test(deepCss), tier).toBe(plain > 0);
++            const from = plain || px(ladder, "--glass-blur-resting-radius");
++            return { tier, plain, deep: from + boost * gradeOf[tier] };
+         });
+ 
+         for (const { tier, plain, deep } of resolved) {
+             expect(deep, `deep(${tier}) must not thin the rung`).toBeGreaterThan(plain);
+         }
+-        const deeps = resolved.map((r) => r.deep);
+-        expect(deeps).toEqual([...deeps].sort((a, b) => a - b));
+-        expect(deeps).toEqual([11.75, 15.75, 17.75, 23.5, 27]);
++        // Wash to overlay, each deeper than the last.
++        const deeps = resolved.map((r) => Number(r.deep.toFixed(4)));
++        expect(deeps).toEqual([5.05, 7.05, 9.05, 10.1, 11]);
+     });
+ 
+     it("veil and opaque withhold the depth IN PAINT, not in script", () => {
+diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+index 3afcdb6445c034f431b1a52e30d721788b845d96..b1bb1d6d1292af42b394cd302a69c9dc2231cc15 100644
+--- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
++++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
+@@ -334,7 +334,6 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+             "--glass-bg-",
+             "--control-surface-bg:",
+             "--control-surface-rim",
+-            "--control-surface-blur",
+             "--tab-",
+         ]) {
+             expect(
+@@ -401,7 +400,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         // the fill is the background colour, so a site's own replaces it; a site's
+         // `--toggle-tint` stands in for the ink
+         expect(on).toContain("--_on-fill: 20%;");
+-        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--input-on-glass)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
++        expect(on.replace(/\s+/g, " ")).toContain("background-color: color-mix( in oklab, var(--control-surface-bg, var(--glass-well)), var(--toggle-tint, var(--foreground)) calc(var(--_on-fill) + var(--_on-step)) );");
+         expect(on).not.toContain("--control-surface-fill");
+         expect(on).toContain("color: var(--_on-ink);");
+         // the rim is the register's on rim, a registered colour (control-surfaces.css)
+@@ -427,7 +426,7 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+         // tweens in WebKit while the hover's fill is still moving
+         expect(register).toMatch(/@property --control-surface-rim\s*\{\s*syntax: "<color>";/);
+         const skin = readFileSync("src/styles/glass/defined.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\s+/g, " ");
+-        expect(skin).toContain(".control-surface { background-color: var(--control-surface-bg, var(--input-on-glass)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
++        expect(skin).toContain(".control-surface { background-color: var(--control-surface-bg, var(--glass-well)); background-image: linear-gradient( var(--control-surface-fill), var(--control-surface-fill) ); --control-surface-rim: var(--glass-border-defined); border-color: var(--control-surface-rim); }");
+     });
+ 
+     it("G-TOGGLE-WRAP · the row wraps and the group paints no silhouette", () => {
+diff --git a/tests/styles/contrast-computed.test.ts b/tests/styles/contrast-computed.test.ts
+index 7711eb6e61258dd1ce3b0989986e8b6302e9fb07..7458b4de05654589b755135babe1e39ed1f30cfe 100644
+--- a/tests/styles/contrast-computed.test.ts
++++ b/tests/styles/contrast-computed.test.ts
+@@ -1137,10 +1137,10 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+                 )![1],
+             );
+             const quiet =
+-                Number.parseFloat(scope["--glass-veil-base"]) -
++                Number.parseFloat(scope["--glass-bound"]) +
+                 Number.parseFloat(scope["--glass-veil-step"]);
+-            const ink = resolveColour(scope["--glass-veil-ink"], scope);
+-            return composite({ rgb: ink.rgb, a: quiet * level }, resolveColour("var(--card)", scope));
++            const ink = resolveColour("var(--card)", scope);
++            return composite({ rgb: ink.rgb, a: 1 - (1 - quiet) * level }, resolveColour("var(--card)", scope));
+         };
+ 
+         /** The base `.segmented-tab` recipe — the inactive label every variant inherits. */
+@@ -1313,7 +1313,7 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+             );
+         });
+ 
+-        // The error red as text on the resting glass card: the veil ink at the resting
++        // The error red as text on the resting glass card: the card at the resting
+         // rung over the page, the ground a field's error line sits on in a Card.
+         for (const [arm, scope] of glassArms) {
+             it(`--destructive clears ${TEXT_FLOOR}:1 as ink on the resting plate over the page [${arm}]`, () => {
+@@ -1322,9 +1322,9 @@ describe("G-CONTRAST-COMPUTED — authored token pairs clear their floors, by co
+                         /@property --glass-level\s*\{[^}]*initial-value:\s*([\d.]+)/,
+                     )![1],
+                 );
+-                const resting = Number.parseFloat(scope["--glass-veil-base"]);
+-                const ink = resolveColour(scope["--glass-veil-ink"], scope);
+-                const ground = composite({ rgb: ink.rgb, a: resting * level }, resolveColour("var(--background)", scope));
++                const resting = Number.parseFloat(scope["--glass-bound"]) + 2 * Number.parseFloat(scope["--glass-veil-step"]);
++                const ink = resolveColour("var(--card)", scope);
++                const ground = composite({ rgb: ink.rgb, a: 1 - (1 - resting) * level }, resolveColour("var(--background)", scope));
+                 const measured = contrast(composite(resolveColour("var(--destructive)", scope), ground), ground);
+                 expect(measured, `--destructive on the resting plate [${arm}] computed ${round(measured)}:1`).toBeGreaterThanOrEqual(TEXT_FLOOR);
+             });
+diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
+index a5731a4e1f3bde92ae3d2de36fdafbcfb644f261..f021c670fe9f479ded6c69d3bcd898763652e287 100644
+--- a/tests/styles/dissolve.test.ts
++++ b/tests/styles/dissolve.test.ts
+@@ -466,7 +466,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+             }
+             expect(declOf(rule, "animation-duration")).toContain("var(--vap-clock)");
+         }
+-        // ONE exit-name set, not two: the reduced path runs the same three channels the
++        // ONE exit-name set, not two: the reduced path runs the same channels the
+         // root runs otherwise, so `Toaster.vue`'s removal guard covers both paths.
+         expect(
+             [...declOf(rootCarve!, "animation-name").matchAll(/glass-vaporize-[\w-]+/g)].map(
+@@ -569,59 +569,17 @@ const allCssUnderSrc = (): Array<{ path: string; css: string }> => {
+ };
+ 
+ describe("the census — who releases a backdrop, and how many of them there are", () => {
+-    // THIS IS THE BORN-RED ARM. At the pre-cut tree it returns the empty set: every
+-    // dismissal in the library released its own pixels (scale / opacity / `filter`) and
+-    // NOTHING released the backdrop, which is the one thing the owner's ask names and the
+-    // one thing §4b measured. It is also the arm that bites a future "simplification":
+-    // fold the two backdrop channels back into one `backdrop-filter` transition and the
+-    // set empties again, with every other suite still green.
+-    const releasers = (): Map<string, string[]> => {
+-        const found = new Map<string, string[]>();
+-        for (const { path, css } of allCssUnderSrc()) {
+-            const root = postcss.parse(css);
+-            const consumed = new Set<string>();
+-            root.walkDecls(/^(?:-webkit-)?backdrop-filter$/, (decl) => {
+-                for (const match of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+-                    consumed.add(match[1]);
+-                }
+-            });
+-            if (consumed.size === 0) continue;
+-            root.walkAtRules("keyframes", (at) => {
+-                at.walkDecls((decl) => {
+-                    if (!consumed.has(decl.prop)) return;
+-                    found.set(path, [...(found.get(path) ?? []), at.params.trim()]);
+-                });
+-            });
+-        }
+-        return found;
+-    };
+-
++    // Every other dismissal in the library releases its own pixels (opacity, `filter`). This
++    // one clears the surface's backdrop filter, and one keyframe does it.
+     it("finds a backdrop RELEASE in the library, and finds it exactly once", () => {
+-        const found = releasers();
+-        // The keyframes and the consuming declaration are allowed to live in different
+-        // files (animations.css owns every @keyframes in this cascade), so the census runs
+-        // over the union the emitted bundle actually is.
+-        const bundle = allCssUnderSrc()
+-            .map(({ css }) => css)
+-            .join("\n");
+-        const root = postcss.parse(bundle);
+-        const consumed = new Set<string>();
+-        root.walkDecls(/^(?:-webkit-)?backdrop-filter$/, (decl) => {
+-            for (const match of decl.value.matchAll(/var\(\s*(--[\w-]+)/g)) {
+-                consumed.add(match[1]);
+-            }
+-        });
+-        const released = new Set<string>();
+-        root.walkAtRules("keyframes", (at) => {
+-            at.walkDecls((decl) => {
+-                if (consumed.has(decl.prop)) released.add(at.params.trim());
++        const released: string[] = [];
++        for (const { css } of allCssUnderSrc())
++            postcss.parse(css).walkAtRules("keyframes", (at) => {
++                at.walkDecls(/^(?:-webkit-)?backdrop-filter$/, () => {
++                    released.push(at.params.trim());
++                });
+             });
+-        });
+-        expect([...released].sort()).toEqual([
+-            "glass-vaporize-blur",
+-            "glass-vaporize-saturate",
+-        ]);
+-        expect(found.size).toBe(0); // no single file both consumes and releases — by design
++        expect(released).toEqual(["glass-vaporize-blur"]);
+     });
+ });
+ 
+diff --git a/tests/styles/dock-static-nested.browser.test.ts b/tests/styles/dock-static-nested.browser.test.ts
+index 38011b6ea7e9dfbf049d7eb747fda4dc5d8cb694..0f4b6be33099ef6840186a6e6ad0af885c71a71e 100644
+--- a/tests/styles/dock-static-nested.browser.test.ts
++++ b/tests/styles/dock-static-nested.browser.test.ts
+@@ -38,7 +38,6 @@ const BLURS = [
+     "--glass-blur-resting",
+     "--glass-blur-floating",
+     "--glass-blur-overlay",
+-    "--control-surface-blur",
+ ];
+ 
+ let browser: Browser;
+diff --git a/tests/styles/focus-veil.test.ts b/tests/styles/focus-veil.test.ts
+index dd7ab7716e13292fe2358c52de8bd58c2960a2db..9e3c2e195f627941084a6b06717ec95e03baeb7e 100644
+--- a/tests/styles/focus-veil.test.ts
++++ b/tests/styles/focus-veil.test.ts
+@@ -88,7 +88,7 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
+         // ONE backdrop sample. A stacked-band ladder (the archive's N-layer proposal)
+         // would show as a second `backdrop-filter` in this file.
+         expect(veil.match(/backdrop-filter:/g)).toHaveLength(1);
+-        expect(veil).toMatch(/backdrop-filter:\s*blur\(var\(--glass-focus-veil-blur\)\)/);
++        expect(veil).toMatch(/backdrop-filter:\s*var\(--glass-focus-veil-filter\);/);
+ 
+         // The product of an x double-ramp and a y double-ramp, both spellings.
+         expect(veil).toMatch(/mask-composite:\s*intersect/);
+@@ -142,11 +142,9 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the focus-veil primitive exists",
+ });
+ 
+ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", () => {
+-    it("mints the five-value --glass-focus-veil-* cohort, blur BOUND to the ladder", () => {
+-        // The radius is a rung of the blur ladder, never an off-ladder literal — the
+-        // whole point of a rung-only gate.
++    it("mints the five-value --glass-focus-veil-* cohort, no blur as the floating rung has none", () => {
+         expect(glassTokens).toMatch(
+-            /--glass-focus-veil-blur:\s*var\(--glass-blur-floating-radius\);/,
++            /--glass-focus-veil-filter:\s*none;/,
+         );
+         expect(glassTokens).toMatch(/--glass-focus-veil-core-x:\s*13rem;/);
+         expect(glassTokens).toMatch(/--glass-focus-veil-core-y:\s*13rem;/);
+@@ -158,10 +156,11 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — the primitive is token-driven", (
+         expect(glassTokens).not.toContain("--glass-halo-");
+     });
+ 
+-    it("dims per-mode via a plain .dark arm — light the scrim ink at 10%, dark the overlay plate at 40%", () => {
++    it("dims per-mode via a plain .dark arm — light the scrim ink at 10%, dark in the filter", () => {
+         expect(darkArm).toMatch(
+-            /--glass-focus-veil-dim:\s*color-mix\(in oklab, var\(--glass-plate-overlay\) 40%, transparent\);/,
++            /--glass-focus-veil-filter:\s*contrast\(1\.03\) brightness\(0\.8\);/,
+         );
++        expect(darkArm).toMatch(/--glass-focus-veil-dim:\s*transparent;/);
+     });
+ 
+     it("registers the live centre so it interpolates instead of snapping", () => {
+@@ -205,7 +204,7 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — applied at its named consumers",
+         const sheet = stripComments(read("src/components/sheet/styles.css"));
+         expect(sheet).not.toContain("mask-composite: intersect");
+         expect(sheet).not.toContain("--glass-halo-");
+-        expect(sheet).toContain("blur(calc(34px * var(--glass-level)))");
++        expect(sheet).not.toContain("backdrop-filter: blur(");
+ 
+         const overlay = read("src/components/dialog/ModalOverlay.vue");
+         expect(overlay).toContain("glass-focus-veil");
+@@ -249,11 +248,11 @@ describe("G-RUNG-ONLY · GRADIENT-BLUR arm — mutation bites", () => {
+ 
+     it("bite[off-ladder-radius]: a literal blur reds the TOKEN-DRIVEN arm", () => {
+         const planted = glassTokens.replace(
+-            "--glass-focus-veil-blur:   var(--glass-blur-floating-radius);",
+-            "--glass-focus-veil-blur:   11px;",
++            "--glass-focus-veil-filter: none;",
++            "--glass-focus-veil-filter: blur(11px);",
+         );
+         expect(planted).not.toMatch(
+-            /--glass-focus-veil-blur:\s*var\(--glass-blur-floating-radius\);/,
++            /--glass-focus-veil-filter:\s*none;/,
+         );
+     });
+ 
+diff --git a/tests/styles/glass-subtlety.test.ts b/tests/styles/glass-subtlety.test.ts
+index f11cbff7644eba1eb2abcb8baeced01b0b4f9667..ee00cc0da97d224731dbc7f6168d06beef24aa90 100644
+--- a/tests/styles/glass-subtlety.test.ts
++++ b/tests/styles/glass-subtlety.test.ts
+@@ -68,10 +68,11 @@ const blurRadius = (map: Map<string, string>, token: string): number => {
+     throw new Error(`no blur radius in ${token}: ${flat}`);
+ };
+ 
+-const light = declMap(read("src/styles/tokens/glass.css"));
+-// The dark arm moves the ink and the base; every rung is derived from them, so the
+-// dark map is the light primitives under the dark overrides. Two files carry `.dark`
+-// glass declarations — the ink/base pair (dark-arm.css) and the deep tier
++// The root's own arm; the block after it restates the plate colours for a dark section.
++const light = declMap(read("src/styles/tokens/glass.css").split("@layer components")[0]);
++// The dark arm moves the card and no rung, so the dark map is the light primitives under
++// the dark overrides. Two files carry `.dark`
++// glass declarations, the colours (dark-arm.css) and the deep tier
+ // (dark-arm-glass.css) — and both are read, so a rung re-declared in EITHER is visible
+ // to the no-second-ladder assertions below.
+ const darkArm =
+@@ -79,7 +80,7 @@ const darkArm =
+ const dark = new Map(light);
+ for (const [k, v] of declMap(darkArm)) dark.set(k, v);
+ const deep = declMap(read("src/styles/tokens/glass-deep.css"));
+-// Evaluate a veil rung off the declared base, step and bound: happy-dom runs no cascade,
++// Evaluate a veil rung off the declared bound and step: happy-dom runs no cascade,
+ // so the arithmetic is done here the way the engine would do it.
+ const veilAlpha = (map: Map<string, string>, rung: string): number => {
+     const raw = map.get(`--glass-veil-${rung}`);
+@@ -90,7 +91,7 @@ const veilAlpha = (map: Map<string, string>, rung: string): number => {
+ };
+ // The INK half of the same five-rung ladder — its ORDERING invariant, and the
+ // arithmetic that makes the ordering a property rather than a coincidence. Five hand
+-// alphas can be re-typed out of order; `base ± n·step` cannot. (`tests-visual/
++// alphas can be re-typed out of order; `bound + n·step` cannot. (`tests-visual/
+ // glass-prune.spec.ts` used to read the band back off the painted DOM; that spec sat
+ // in no runner and is struck as apparatus — the assertion it carried lives here, on
+ // the source bytes.)
+@@ -99,11 +100,10 @@ describe("glass ink ladder — the veil climbs wash → overlay", () => {
+ 
+     const ink = veilAlpha;
+ 
+-    it("rises rung by rung: all five in dark, the content three in light", () => {
+-        const dk = RUNGS.map((rung) => ink(dark, rung));
+-        for (let i = 1; i < dk.length; i += 1) expect(dk[i], RUNGS[i]).toBeGreaterThan(dk[i - 1]);
++    it("rises rung by rung through the content three, one ladder for both modes", () => {
+         expect(ink(light, "quiet")).toBeGreaterThan(ink(light, "wash"));
+         expect(ink(light, "resting")).toBeGreaterThan(ink(light, "quiet"));
++        for (const rung of RUNGS) expect(ink(dark, rung), rung).toBe(ink(light, rung));
+     });
+ 
+     it("keeps every light rung at the bound or over it, and the chrome on it", () => {
+@@ -114,64 +114,51 @@ describe("glass ink ladder — the veil climbs wash → overlay", () => {
+         expect(ink(light, "overlay")).toBeCloseTo(bound + 0.04, 6);
+     });
+ 
+-    it("keeps the dark content band transmissive", () => {
+-        for (const rung of ["wash", "quiet", "resting"] as const)
+-            expect(ink(dark, rung), rung).toBeLessThanOrEqual(0.2);
+-        expect(ink(dark, "wash")).toBeGreaterThan(0);
++    it("a rung or a bound a site sets itself stands as set", () => {
++        const thin = new Map(light).set("--glass-veil-quiet", "0.14");
++        expect(ink(thin, "quiet")).toBe(0.14);
++        expect(ink(thin, "resting")).toBe(ink(light, "resting"));
+     });
+ 
+-    it("paints a base a site sets below the bound as the plain sums", () => {
+-        // A theme that sets only its own thin base keeps the five rungs it had.
+-        const site = new Map(light).set("--glass-veil-base", "0.18");
+-        expect(RUNGS.map((rung) => Number(ink(site, rung).toFixed(4)))).toEqual([0.1, 0.14, 0.18, 0.22, 0.26]);
+-    });
+-
+-    it("a base raised to solid takes the chrome rungs and the bound with it", () => {
+-        for (const mode of [light, dark]) {
+-            const solid = new Map(mode).set("--glass-veil-base", "1");
+-            for (const rung of ["floating", "overlay", "crown", "dialog", "sheet"])
+-                expect(ink(solid, rung), rung).toBeGreaterThanOrEqual(1);
+-        }
++    it("a bound of 1 makes every rung solid and takes none past it", () => {
++        const solid = new Map(light).set("--glass-bound", "1");
++        for (const rung of [...RUNGS, "dock", "crown", "chassis", "dialog", "sheet"])
++            expect(ink(solid, rung), rung).toBe(1);
+     });
+ 
+-    it("derives EVERY rung from the one base and the one step — no hand alphas", () => {
+-        // A rung typed as a literal would green the ordering check above while making
+-        // the register un-retunable: moving the base would move four rungs and strand
+-        // the fifth.
++    it("derives EVERY rung from the one bound and the one step — no hand alphas", () => {
++        // A rung typed as a literal would green the ordering check above while making the
++        // register un-retunable: moving the bound would move four rungs and strand the fifth.
+         for (const rung of RUNGS) {
+             const raw = light.get(`--glass-veil-${rung}`);
+             expect(raw, `no declaration for --glass-veil-${rung}`).toBeDefined();
+-            expect(raw).toContain("var(--glass-veil-base)");
+-            if (rung !== "resting") expect(raw).toContain("var(--glass-veil-step)");
++            expect(raw).toContain("var(--glass-bound)");
+         }
++        for (const rung of ["quiet", "resting", "overlay"])
++            expect(light.get(`--glass-veil-${rung}`)).toContain("var(--glass-veil-step)");
+     });
+ 
+-    it("declares no dark rung: the dark ladder is its own ink, base and bound", () => {
+-        // A dark re-declaration of any RUNG would fork the ordering into two sources.
++    it("declares no dark rung and no colour of its own: every plate is the card", () => {
++        // A dark re-declaration of any rung or of the bound would fork the ladder in two.
+         expect(darkArm).not.toMatch(
+-            /--glass-veil-(?:wash|quiet|resting|floating|overlay)\s*:/,
++            /--glass-(?:bound|veil-(?:wash|quiet|resting|floating|overlay|chassis|dock|crown|dialog|sheet))\s*:/,
+         );
+-        expect(light.get("--glass-veil-ink")).toBe("var(--card)");
+-        const L = Number.parseFloat(dark.get("--glass-veil-ink")!.match(/oklch\(\s*([\d.]+)/)![1]);
+-        expect(L).toBeLessThan(0.28);
++        for (const rung of RUNGS)
++            expect(light.get(`--glass-plate-${rung}`)).toContain("rgb(from var(--card) r g b /");
+     });
+ });
+ 
+-describe("glass blur ladder — five in-band radii, one calibration anchor", () => {
+-    const RUNGS = ["wash", "quiet", "resting", "floating", "overlay"] as const;
++describe("glass blur ladder — three calm radii on the page, none on what floats", () => {
++    const RUNGS = ["wash", "quiet", "resting"] as const;
+ 
+     it("resolves the light-arm composed rungs to the ladder radii", () => {
+-        expect(blurRadius(light, "--glass-blur-wash")).toBe(10);
+-        expect(blurRadius(light, "--glass-blur-quiet")).toBe(14);
+-        expect(blurRadius(light, "--glass-blur-resting")).toBe(16);
+-        expect(blurRadius(light, "--glass-blur-floating")).toBe(20);
+-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(22);
++        expect(blurRadius(light, "--glass-blur-wash")).toBe(4);
++        expect(blurRadius(light, "--glass-blur-quiet")).toBe(6);
++        expect(blurRadius(light, "--glass-blur-resting")).toBe(8);
+     });
+ 
+     it("climbs STRICTLY and stays inside the calm band at every rung", () => {
+-        // The thickness axis is the one that buys occlusion, so it may never plateau:
+-        // two rungs at one radius are two names for one material. 10px is the least
+-        // radius that reads as a lens; 22px is where cost climbs faster than the read.
++        // Two rungs at one radius are two names for one material, so it may never plateau.
+         const band = RUNGS.map((rung) => blurRadius(light, `--glass-blur-${rung}`));
+         for (let i = 1; i < band.length; i += 1) {
+             expect(band[i], `${RUNGS[i]} must exceed ${RUNGS[i - 1]}`).toBeGreaterThan(
+@@ -179,8 +166,8 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+             );
+         }
+         for (const radius of band) {
+-            expect(radius).toBeGreaterThanOrEqual(10);
+-            expect(radius).toBeLessThanOrEqual(22);
++            expect(radius).toBeGreaterThanOrEqual(4);
++            expect(radius).toBeLessThanOrEqual(8);
+         }
+     });
+ 
+@@ -191,6 +178,15 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+         );
+     });
+ 
++    it("keeps the content and overlay tiers distinct after the pull", () => {
++        // What rests on the page blurs it. A floating plate stands on the bound, where a
++        // blur shows nothing for its cost.
++        for (const rung of RUNGS)
++            expect(blurRadius(light, `--glass-blur-${rung}`), rung).toBeGreaterThan(0);
++        for (const tier of ["floating", "overlay"])
++            expect(light.get(`--glass-blur-${tier}`), tier).toBe("none");
++    });
++
+     it("carries ONE mode-invariant saturate and NO brightness leg", () => {
+         // Two writers on the L axis is how a monotone ladder stops being monotone: the
+         // ink is the only one. Saturation is a property of the medium, not of the rung
+@@ -208,12 +204,11 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+     });
+ 
+     it("HOLDS the deep tier as a SEPARATE opt-in continuum — a BOOST on the rung", () => {
+-        /* The absolute `--glass-blur-deep-radius: 16px` endpoint is RETIRED: it was
+-           written against an 11px calm floating rung, and once the calm ladder moved
+-           to 20/22px the "deep" decoration THINNED the surfaces it decorates. The
+-           axis is now the +5px delta it always encoded, added to the rung's own
++        /* The absolute `--glass-blur-deep-radius: 16px` endpoint is RETIRED: a retune of the
++           calm ladder once THINNED the surfaces it decorates. The
++           axis is a delta, added to the rung's own
+            radius, so `deep > plain` survives any calm-ladder retune. */
+-        expect(deep.get("--glass-blur-deep-boost")).toBe("5px");
++        expect(deep.get("--glass-blur-deep-boost")).toBe("3px");
+         expect(deep.get("--glass-blur-deep-radius")).toBeUndefined();
+ 
+         // Deep thickens with prominence. The two rungs with no blur of their own start from
+@@ -239,12 +234,6 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+         const raw = read("src/styles/tokens/light-dark.css").replace(/\/\*[\s\S]*?\*\//g, "");
+         expect(raw).not.toMatch(/min-resolution/);
+         expect(raw).not.toMatch(/--glass-blur-overlay-radius/);
+-        expect(blurRadius(light, "--glass-blur-overlay")).toBe(22);
+-    });
+-
+-    it("keeps the content and overlay tiers distinct after the pull", () => {
+-        expect(blurRadius(light, "--glass-blur-floating"))
+-            .toBeGreaterThan(blurRadius(light, "--glass-blur-quiet"));
+     });
+ 
+     it("PAIRS the two axes at every surface — one radius per ink", () => {
+@@ -270,8 +259,8 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+         // implied. Widening the ink leg to follow indirections would mean resolving the
+         // cascade, which is π's job, not a source scan's.
+         //
+-        // Read in DARK, where the five alphas are five values; in light the chrome rungs
+-        // stand on the bound and share the content rungs' alphas.
++        // The chrome rungs stand on the bound at a content rung's alpha and draw no blur, so
++        // they are left out by name.
+         const inkAlpha = (name: string): number => Number(veilAlpha(dark, name).toFixed(4));
+         const radiusAtAlpha = new Map(
+             RUNGS.map((rung) => [inkAlpha(rung), blurRadius(light, `--glass-blur-${rung}`)]),
+@@ -299,7 +288,8 @@ describe("glass blur ladder — five in-band radii, one calibration anchor", ()
+                     /background(?:-color|-image)?:[^;]*--glass-plate-([a-z]+)\b/.exec(body)
+                 )?.[1];
+                 const blur = /backdrop-filter:[^;]*--glass-blur-([a-z]+)\b/.exec(body)?.[1];
+-                if (!ink || !blur || EXEMPT.has(blur)) continue;
++                if (!ink || !blur || EXEMPT.has(blur) || light.get(`--glass-blur-${blur}`) === "none") continue;
++                if (!(RUNGS as readonly string[]).includes(ink)) continue;
+                 let alpha: number;
+                 try {
+                     alpha = inkAlpha(ink);
+@@ -341,8 +331,9 @@ describe("glass material — the structural invariants", () => {
+     it("frosts every rung — no property exists whose only value is `none`", () => {
+         // `--glass-cell-backdrop-filter: none`, forced onto every direct child of a
+         // plate, made the rungs unreachable inside any plate: a cell recipe resolved
+-        // `none` and the frost died exactly where glass was composed. The successor is
+-        // a DEPTH bound, not a blanket suppression.
++        // `none` and the frost died exactly where glass was composed. What a plate hands
++        // down now is one switch, `--_glass-sample` (glass/veil.css), read by the rungs
++        // alone: a filter inside a plate can only see the plate.
+         for (const file of styleFiles()) {
+             expect(
+                 stripComments(readFileSync(file, "utf8")),
+@@ -351,7 +342,7 @@ describe("glass material — the structural invariants", () => {
+         }
+         for (const rung of ["wash", "quiet", "resting", "floating", "overlay"]) {
+             const rule = new RegExp(
+-                `\\.glass-${rung}\\s*\\{[^}]*backdrop-filter:\\s*var\\(--glass-blur-${rung}\\)`,
++                `\\.glass-${rung}\\s*\\{[^}]*backdrop-filter:\\s*var\\(--_glass-sample, var\\(--glass-blur-${rung}\\)\\)`,
+             );
+             expect(
+                 stripComments(glassCss("src/styles/glass/ladder.css")),
+@@ -668,7 +659,7 @@ describe("grasp register — the material answers the hand", () => {
+     // computes the bound from its own local const is true in any repository state,
+     // including one where the file says something else.
+     const phi = Number.parseFloat(
+-        /\*\s*([\d.]+)\s*\*\s*\n?\s*var\(--glass-level\)/.exec(graspCss)?.[1] ?? "NaN",
++        /--glass-blur-resting-radius\)\)\s*\*\s*([\d.]+)\s*\*\s*var\(--glass-level\)/.exec(graspCss)?.[1] ?? "NaN",
+     );
+ 
+     it("engages as a TRUE 0ms discrete step", () => {
+@@ -683,14 +674,13 @@ describe("grasp register — the material answers the hand", () => {
+     });
+ 
+     it("DERIVES the held optic from the host rung, never a pinned radius", () => {
+-        // A pinned 26px over a 20/22px chrome host peaks at 1.262×/1.31× mid-release,
+-        // past the 1.25× bound. At the ratio the peak is √(1+φ²)/φ = 1.174 at EVERY
+-        // rung — the breach is unconstructible rather than merely absent. φ is read out
+-        // of the file, so this fails if the register is re-tuned past the bound.
++        // One filter dilates from the rung's radius to φ times it and eases back, so the
++        // most it shows is φ itself. φ is read out of the file, so this fails if the
++        // register is re-tuned past the bound.
+         expect(grasp).toContain("var(--glass-grasp-radius");
+         expect(grasp).not.toMatch(/blur\(\s*26px/);
+         expect(phi, "no derived dilation ratio in the register").toBeGreaterThan(1);
+-        expect(Math.sqrt(1 + phi * phi) / phi).toBeLessThanOrEqual(1.25);
++        expect(phi).toBeLessThanOrEqual(1.25);
+     });
+ 
+     it("sheds ink toward 0.6× the CLAMPED rest rung, not the raw tier", () => {
+@@ -699,7 +689,7 @@ describe("grasp register — the material answers the hand", () => {
+         // plate over a bright backdrop lands BELOW its own floor — a falsifier that
+         // fails by construction, which π would have misread as a mount defect.
+         expect(graspCss.replace(/\s+/g, " ")).toContain(
+-            "--glass-veil-rung: max( var(--glass-veil-rest) * 0.6, min(var(--glass-veil-rest), var(--_glass-veil-floor)) );",
++            "--glass-veil-rung: max( var(--glass-veil-rest) * 0.6, min(var(--glass-veil-rest), var(--glass-bound)) );",
+         );
+         // …and the release lands on exactly that same token, so the carrier unmount is
+         // value-identical and the ink does not step at the end of the fade.
+@@ -708,28 +698,26 @@ describe("grasp register — the material answers the hand", () => {
+         );
+         // The token it reads is composed by the plate utility, at the element.
+         expect(read("src/styles/glass/veil.css")).toMatch(
+-            /--glass-veil-rest:\s*max\(\s*clamp\(/,
++            /--glass-veil-rest:\s*min\(\s*1,/,
+         );
+         // brightness(0.96) is the STATE's measured leg; the calm ladder has none.
+         expect(grasp).toContain("brightness(0.96)");
+     });
+ 
+-    it("CROSS-COVERS the release — the rest carrier lands before the grasp one leaves", () => {
+-        // If the grasp filter faded out over a carrier still at opacity 0, the leak
+-        // (1−o_grasp)(1−o_rest) would be non-zero and the surface would flash to sharp.
+-        // Anchored on the SUBJECT (the trailing child compound), not on any occurrence
+-        // of the name: the carrier gate itself spells `data-grasp="grasp"`, so a scan
+-        // that matched anywhere in the selector read the rest rule as the grasp one.
+-        const restRule = /> \.glass-grasp-carrier\[data-grasp="rest"\]\s*\{([^}]*)\}/.exec(graspCss);
+-        const graspRule = /> \.glass-grasp-carrier\[data-grasp="grasp"\]\s*\{([^}]*)\}/.exec(graspCss);
+-        expect(restRule, "no release rule for the rest carrier").not.toBeNull();
+-        expect(graspRule, "no release rule for the grasp carrier").not.toBeNull();
+-        expect(restRule![1]).toContain("opacity: 1");
+-        expect(restRule![1], "the rest carrier lands in the SAME frame").not.toContain(
+-            "transition",
++    it("holds one filter, the host's own, and eases it back on the carrier's clock", () => {
++        // A filter on a child of the plate could see only the plate, so the carriers paint
++        // nothing: the second one's fade is the clock the unmount waits on.
++        const own = [...graspCss.matchAll(/([^{}]+)\{([^{}]*)\}/g)].filter(([, , body]) =>
++            /(?<!-)\bbackdrop-filter:/.test(body),
+         );
+-        expect(graspRule![1]).toContain("opacity: 0");
+-        expect(graspRule![1]).toContain("transition");
++        expect(own).toHaveLength(1);
++        expect(own[0][1].trim()).toBe(`[data-held]${CARRIER_GATE}`);
++        const release = /:not\(\[data-held\]\):has\([^{]*\)\s*\{([^}]*)\}/.exec(graspCss)![1].replace(/\s+/g, " ");
++        for (const leg of ["--glass-veil-rung", "backdrop-filter"])
++            expect(release).toContain(`${leg} var(--_grasp-clock) var(--ease-standard)`);
++        const fade = /> \.glass-grasp-carrier\[data-grasp="grasp"\]\s*\{([^}]*)\}/.exec(graspCss)![1];
++        expect(fade).toContain("opacity: 0");
++        expect(fade).toContain("transition: opacity var(--_grasp-clock)");
+     });
+ 
+     it("fades on the dock row's seen settle, a bezier off the spring's clock", () => {
+diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
+index 179aa7e79680048cba260c094cc48101562e98bb..0b223d5f83345334e336555ef898c0b05de7bfc0 100644
+--- a/tests/styles/material-bound.test.ts
++++ b/tests/styles/material-bound.test.ts
+@@ -1,7 +1,7 @@
+ import { readFileSync } from "node:fs";
+ import { describe, expect, it } from "vitest";
+ 
+-// The glass bound (tokens/glass.css, tokens/dark-arm.css) is a number solved from the inks:
++// The glass bound (tokens/glass.css) is a number solved from the inks:
+ // the least alpha at which the muted ink a glass surface
+ // rebinds holds 4.5:1 on a plate over the worst ground.
+ // This solves it again from the declared colours, so a retune of a card, an ink or a bound
+@@ -54,38 +54,69 @@ const colours = css("color-radius.css");
+ const dark = css("dark-arm.css");
+ const onGlass = css("on-glass-fg.css");
+ 
+-/** The bound's own number, the first argument of its `max()`; a higher base lifts it. */
+-const bound = (source: string): number => Number(/^max\(([\d.]+),/.exec(read(source, "--glass-bound"))![1]);
++/** One number for both modes. */
++const bound = Number(read(glass, "--glass-bound"));
++const step = Number(read(glass, "--glass-veil-step"));
+ 
+ describe("the glass bound holds the muted ink over any ground", () => {
+     it("light: the card at the bound over black", () => {
+-        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
++        const plate = over(rgb(read(colours, "--card")), bound, [0, 0, 0]);
+         expect(contrast(rgb(read(onGlass, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
+     });
+ 
+-    it("dark: the ink at the bound over white", () => {
+-        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
++    it("dark: the card at the bound over white", () => {
++        const plate = over(rgb(read(dark, "--card")), bound, [1, 1, 1]);
+         expect(contrast(rgb(read(dark, "--on-glass-muted")), plate)).toBeGreaterThanOrEqual(4.5);
+     });
+ });
+ 
+-describe("the error red holds on a dark plate at the bound, over white", () => {
++describe("the red and the primary hold on a dark plate at the bound, over white", () => {
+     const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+-    const lift = (source: string, name: string): Rgb => {
++    const lift = (source: string, name: string, token: string): Rgb => {
+         const [, l, c] = new RegExp(`${name}: oklch\\(from [^)]*\\) max\\(l, ([\\d.]+)\\) min\\(c, ([\\d.]+)\\) h\\)`).exec(source)!;
+-        const [L, C, h] = read(dark, "--destructive").match(/[\d.]+/g)!.map(Number);
++        const [L, C, h] = read(dark, token).match(/[\d.]+/g)!.map(Number);
+         return rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`);
+     };
+-    const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
+-    it("at rest", () => {
+-        const red = lift(strip("src/styles/glass/overlay-plate.css"), "--_plate-red");
+-        expect(contrast(red, plate)).toBeGreaterThanOrEqual(4.5);
+-    });
+-    it("on a highlighted row", () => {
+-        const red = lift(strip("src/components/_shared/menu/menu.css"), "--destructive");
+-        const fill = Number(read(colours, "--fill-selected"));
++    const plate = over(rgb(read(dark, "--card")), bound, [1, 1, 1]);
++    for (const [name, token] of [["red", "--destructive"], ["primary", "--primary"]] as const) {
++        it(`the ${name} at rest`, () => {
++            const ink = lift(strip("src/styles/glass/overlay-plate.css"), `--_plate-${name}`, token);
++            expect(contrast(ink, plate)).toBeGreaterThanOrEqual(4.5);
++        });
++        it(`the ${name} on a highlighted row`, () => {
++            const ink = lift(strip("src/components/_shared/menu/menu.css"), token, token);
++            const fill = Number(read(colours, "--fill-selected"));
++            const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
++            expect(contrast(ink, row)).toBeGreaterThanOrEqual(4.5);
++        });
++    }
++});
++
++describe("the inks over a dark plate's strongest fills hold, over white", () => {
++    const strip = (f: string): string => readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    const menu = strip("src/components/_shared/menu/menu.css");
++    const plate = over(rgb(read(dark, "--card")), bound, [1, 1, 1]);
++    const fill = Number(read(colours, "--fill-selected"));
++
++    it("the warning on a highlighted row", () => {
++        const [, l, c] = /--warning: oklch\(from var\(--_plate-warning\) max\(l, ([\d.]+)\) min\(c, ([\d.]+)\) h\)/.exec(menu)!;
++        const [L, C, h] = read(dark, "--warning").match(/[\d.]+/g)!.map(Number);
+         const row = over(rgb(read(dark, "--section-color-5")), fill, plate);
+-        expect(contrast(red, row)).toBeGreaterThanOrEqual(4.5);
++        expect(contrast(rgb(`oklch(${Math.max(L, Number(l))} ${Math.min(C, Number(c))} ${h})`), row)).toBeGreaterThanOrEqual(4.5);
++    });
++
++    it("every ink a row carries takes the row's own while it is pressed", () => {
++        const pressed = /\.glass-menu-row:active[^{]*\{([^}]*)\}/.exec(menu)![1];
++        for (const ink of ["--muted-foreground", "--destructive", "--primary", "--info", "--success", "--warning"])
++            expect(pressed).toContain(`${ink}: var(--accent-foreground);`);
++    });
++
++    it("a quiet Button's words, on and held", () => {
++        const l = Number(/--_button-held-ink: oklch\(from var\(--foreground\) max\(l, ([\d.]+)\) c h\)/.exec(strip("src/components/button/styles.css"))![1]);
++        const page = rgb(read(dark, "--foreground"));
++        const [L, c, h] = toLch(page);
++        const held = over(page, 2 * fill, plate);
++        expect(contrast(rgb(`oklch(${Math.max(L, l)} ${c.toFixed(6)} ${h.toFixed(4)})`), held)).toBeGreaterThanOrEqual(4.5);
+     });
+ });
+ 
+@@ -107,7 +138,7 @@ const toLch = (c: Rgb): Lch => {
+     ];
+ };
+ const toggles = readFileSync("src/components/toggle-group/styles.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+-const step = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
++const hoverStep = Number(/data-state="on"\]:hover[^{]*\{[^}]*--_on-step: ([\d.]+)%/.exec(toggles)?.[1]) / 100;
+ const arms = [...toggles.matchAll(/([^{}]*)\{([^{}]*--_on-ink:[^{}]*)\}/g)].map(([, selector, body]) => {
+     const [, lSide, l, c] = /(min|max)\(l, ([\d.]+)\) min\(c, ([\d.]+)\)/.exec(body)!;
+     return { selector, lSide, l: Number(l), c: Number(c), fill: Number(/--_on-fill: ([\d.]+)%/.exec(body)?.[1] ?? 20) / 100 };
+@@ -119,49 +150,50 @@ const words = (arm: (typeof arms)[number], tint: Rgb): Rgb => {
+     const [l, c, h] = toLch(tint);
+     return rgb(`oklch(${(arm.lSide === "min" ? Math.min : Math.max)(l, arm.l)} ${Math.min(c, arm.c).toFixed(6)} ${h.toFixed(4)})`);
+ };
++/** The well (tokens/glass.css): the card a tone deeper, at the quiet rung's alpha, over a ground. */
++const wellTone = Number(/calc\(l - ([\d.]+)\)/.exec(read(glass, "--glass-well"))![1]);
++const well = (card: string, ground: Rgb): Rgb => {
++    const [l, c, h] = toLch(rgb(card));
++    return over(rgb(`oklch(${l - wellTone} ${c.toFixed(6)} ${h.toFixed(4)})`), bound + step, ground);
++};
+ /** The lowest contrast of any tint's words on its hovered fill over `ground`. */
+ const worst = (arm: (typeof arms)[number], ground: Rgb): number =>
+-    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + step, ground))));
++    Math.min(...tints.map((t) => contrast(words(arm, t), over(t, arm.fill + hoverStep, ground))));
+ 
+ describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
+     it("declares three arms: light, dark, and seated in dark", () => {
+         expect(arms).toHaveLength(3);
+         expect(darkPage.selector).toContain(":where(.dark)");
+         expect(darkSeat.selector).toContain("[data-seats]");
+-        expect(step).toBeGreaterThan(0);
++        expect(hoverStep).toBeGreaterThan(0);
+     });
+     it("light: on the page, and seated over black", () => {
+-        expect(worst(light, rgb(read(onGlass, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+-        const plate = over(rgb(read(colours, "--card")), bound(glass), [0, 0, 0]);
++        expect(worst(light, well(read(colours, "--card"), rgb(read(colours, "--neutral-0"))))).toBeGreaterThanOrEqual(4.5);
++        const plate = over(rgb(read(colours, "--card")), bound, [0, 0, 0]);
+         expect(worst(light, plate)).toBeGreaterThanOrEqual(4.5);
+     });
+     it("dark: on the page, and seated over white", () => {
+-        expect(worst(darkPage, rgb(read(dark, "--input-on-glass")))).toBeGreaterThanOrEqual(4.5);
+-        const plate = over(rgb(read(dark, "--glass-veil-ink")), bound(dark), [1, 1, 1]);
++        expect(worst(darkPage, well(read(dark, "--card"), rgb(read(dark, "--neutral-0"))))).toBeGreaterThanOrEqual(4.5);
++        const plate = over(rgb(read(dark, "--card")), bound, [1, 1, 1]);
+         expect(worst(darkSeat, plate)).toBeGreaterThanOrEqual(4.5);
+     });
+ });
+ 
+-// A rung is arithmetic resolved where it is declared, so a `.dark` element below the light arm
+-// declares the sums again. It stands in two places: under a light page's root, and in a shadow
++// A plate colour takes the card of the scope that declares it, so a `.dark` element below the
++// light arm declares each again. It stands in two places: under a light page's root, and in a shadow
+ // root, where `:root` matches nothing and the host carries the light arm.
+-describe("a dark section works its rungs out again", () => {
++describe("a dark section works its plate colours out again", () => {
+     const [, selector, body] = /\n\s*([^{};]*\S)\s+\.dark \{([^}]*)\}/.exec(glass)!;
+     const sums = (source: string): string[] =>
+-        [...source.matchAll(/(--glass-(?:veil|plate)-(?:wash|quiet|resting|floating|overlay|chassis|dock|crown|dialog|sheet)):\s*([^;]+);/g)].map(
++        [...source.matchAll(/(--glass-(?:well|plate-(?:wash|quiet|resting|floating|overlay|chassis|dialog))):\s*([^;]+);/g)].map(
+             ([, name, value]) => `${name}: ${value.replace(/\s+/g, " ")}`,
+         );
+     it("under a light page's root and under a shadow host, at no added weight", () => {
+         expect(selector).toBe(":where(:root:not(.dark), :host)");
+     });
+-    it("declares every rung and plate colour the root does, as the root does", () => {
++    it("declares every plate colour and the well the root does, as the root does", () => {
+         const root = sums(glass.slice(0, glass.indexOf(selector)));
+-        expect(root).toHaveLength(17);
++        expect(root).toHaveLength(8);
+         expect(sums(body)).toEqual(root);
+     });
+-    it("a dock asks for no ceiling, on an element that is `.dark` too", () => {
+-        const veil = readFileSync("src/styles/glass/veil.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
+-        const ceilings = [...veil.matchAll(/([^{}]+)\{\s*--_glass-plate-ceiling:\s*([\d.]+)/g)].map(([, s, v]) => [s.trim(), v]);
+-        expect(ceilings).toEqual([[".dark", "0.215"], [".glass-dock", "1"]]);
+-    });
+ });
+diff --git a/tests/styles/opaque-flip.test.ts b/tests/styles/opaque-flip.test.ts
+index 16a17472198de5e28041fa5b283080356d351239..d2bd6fa2f7d49ce6384dd01760a9617af2e8b6d6 100644
+--- a/tests/styles/opaque-flip.test.ts
++++ b/tests/styles/opaque-flip.test.ts
+@@ -45,7 +45,9 @@ describe("a runtime flip of the opaque switch", () => {
+     it("lands each blur at none once the level has reached 0, from <body>, and at the deep rung and the veil", () => {
+         const q = block(fallback, /@container style\(--glass-level: 0\)\s*\{/);
+         const body = block(q, /:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) > body\s*\{/);
+-        for (const t of [...BLURS, "--control-surface-blur"]) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
++        for (const t of BLURS) expect(body, t).toMatch(new RegExp(`${t}:\\s*none;`));
++        // every rung below reads the one switch
++        expect(body).toMatch(/--_glass-sample:\s*none;/);
+         const deep = block(read("src/styles/glass/deep.css"), /@container style\(--glass-level: 0\)\s*\{/);
+         expect(deep).toMatch(/:where\(:root:is\(\[data-glass="opaque"\], \[data-glass-power="low"\]\)\) :is\(\.glass-deep, \[data-surface="veil"\]\)/);
+         for (const t of [...BLURS, "--veil-clarity"]) expect(deep, t).toMatch(new RegExp(`${t}:\\s*none;`));
+diff --git a/tests/styles/proportion-register.test.ts b/tests/styles/proportion-register.test.ts
+index d9c215b4eee9cf8ea45c7cee1a6584f0892d28ff..4e62ed6a7c2eb56ca9e0805f69377b0960f53819 100644
+--- a/tests/styles/proportion-register.test.ts
++++ b/tests/styles/proportion-register.test.ts
+@@ -153,7 +153,7 @@ describe("the CWT-2:1533 tranche-wide register — PROPORTION §6, the six ADDED
+         // §6 is "6 net". The "both" fill rung (0.05 + 0.12 = 0.16) and the 2px @ 0.24
+         // indicator are arithmetic products of stated laws, so they are legal VALUES
+         // and illegal NAMES.
+-        const family = Array.from(tokenLayer.matchAll(/^\s*(--(?:ink|fill)[a-z0-9-]*)\s*:/gm), (m) => m[1]).sort();
++        const family = [...new Set(Array.from(tokenLayer.matchAll(/^\s*(--(?:ink|fill)[a-z0-9-]*)\s*:/gm), (m) => m[1]))].sort();
+         expect(family).toEqual([
+             "--fill-hover",
+             "--fill-selected",
+@@ -163,15 +163,13 @@ describe("the CWT-2:1533 tranche-wide register — PROPORTION §6, the six ADDED
+         ]);
+     });
+ 
+-    it("invents NO dark-arm α — §7b item 1 is OWED, not guessed", () => {
+-        // Every α is a light-arm Chromium dpr1 measurement (§7b item 5: the census is
+-        // "a light dpr1 floor"). "dark mode across `forms` entirely" is the named owed
+-        // cell, routed to #10's paired capture. A dark twin authored before that
+-        // capture would be a value minted against no measurement, so the dark arm
+-        // INHERITS. This arm reds if someone fabricates one.
++    it("lifts the three edge inks in dark and no fill", () => {
++        // The edge alphas are light-arm measurements; over a dark card the same alpha of a
++        // light ink reads fainter, so dark raises each until the perimeter holds 3:1 there.
+         const darkArm = strip(read("src/styles/tokens/dark-arm.css"));
+-        const fabricated = Array.from(darkArm.matchAll(/^\s*(--(?:ink|fill)[a-z0-9-]*)\s*:/gm), (m) => m[1]);
+-        expect(fabricated, "dark α fabricated ahead of the §7b item 1 capture").toEqual([]);
++        const lifted = Array.from(darkArm.matchAll(/^\s*(--(?:ink|fill)[a-z0-9-]*)\s*:\s*([\d.]+)/gm), (m) => [m[1], Number(m[2])] as const);
++        expect(lifted.map(([name]) => name)).toEqual(["--ink-seam", "--ink-edge", "--ink-perimeter"]);
++        for (const [name, alpha] of lifted) expect(alpha, name).toBeGreaterThan(num(decl(colorRadius, name)));
+     });
+ });
+ 
+diff --git a/tests/styles/token-graph.test.ts b/tests/styles/token-graph.test.ts
+index 61cb2400bcacb4ee43609d31729611b7099c35a7..11b0787ad2216050cfd9d1f290e240231a188277 100644
+--- a/tests/styles/token-graph.test.ts
++++ b/tests/styles/token-graph.test.ts
+@@ -20,10 +20,10 @@ const css = sourceFiles(join(process.cwd(), "src"))
+     .join("\n")
+     .replace(/\/\*[\s\S]*?\*\//g, "");
+ 
+-// Two registers hand a parent's private colour down: a plate its error red, a row its two
+-// inks. Each is written on the parent and read only by what stands in it, so the pair of
+-// declarations sits on two elements and closes no cycle on either.
+-const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|row-muted|row-red)\)/;
++// Two registers hand a parent's private colour down: a plate its error red, primary, info and
++// warning, a row its six inks. Each is written on the parent and read only by what stands in
++// it, so the pair of declarations sits on two elements and closes no cycle on either.
++const HANDED_DOWN = /var\(--_(?:plate-red|plate-on-red|plate-primary|plate-on-primary|plate-info|plate-on-info|plate-warning|row-muted|row-red|row-primary|row-info|row-success|row-warning)\)/;
+ const perElement = css
+     .split(";")
+     .filter((declaration) => !HANDED_DOWN.test(declaration))

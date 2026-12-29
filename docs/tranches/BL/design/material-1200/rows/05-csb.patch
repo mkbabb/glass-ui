@@ -1,0 +1,87 @@
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 66f002b79015dd2ad859a6025ee841710e61aae0..e50ec17a82c11b60d27d4c7f9d236b4de7e1c2d7 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -46,8 +46,7 @@
+    sits on `:root`, where the plate tokens are declared, so they re-resolve at level 0;
+    on any other element the attribute does nothing. A flip at run time eases: the level
+    falls to 0 over its clock, each plate firms and its blur thins to `blur(0)`, and only
+-   then does every rung take `none` for its blur (and the five blur tokens and
+-   `--control-surface-blur` with it), so no plate samples a backdrop at rest.
++   then does every rung take `none` for its blur (and the five blur tokens with it), so no plate samples a backdrop at rest.
+    A style query reads the root's level from `<body>` (a query never matches its own
+    element), so `none` lands in the frame the level reaches 0, and a flip back lifts it in
+    the first frame the level leaves 0. The surfaces that answer the media query with a
+@@ -78,7 +77,6 @@
+             --glass-blur-resting: none;
+             --glass-blur-floating: none;
+             --glass-blur-overlay: none;
+-            --control-surface-blur: none;
+         }
+     }
+ }
+diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
+index cbf8cc4ea69bfc350c2d06acb16e7901473dbd01..6604f1757c7cf25e67fd3c4886235b3013b15dc0 100644
+--- a/src/styles/glass/control-surfaces.css
++++ b/src/styles/glass/control-surfaces.css
+@@ -53,14 +53,9 @@
+            the `glass-wash` gray — the no-gray control-family seam). The register reads
+            the same `--glass-*` ladder, so `--glass-level`/the bright bucket retune
+            the whole form family in lockstep (--control-surface-border defaults to the
+-           `--glass-border-floating` rung, the fill to `--glass-well`,
+-           --control-surface-blur to `--glass-blur-quiet`). */
++           `--glass-border-floating` rung, the fill to `--glass-well`). */
+         border: 1.5px solid var(--control-surface-border);
+         background: var(--control-surface-bg, var(--glass-well));
+-        /* The control's REAL glass blur — the shared register's quiet-tier radius
+-           (the same `--control-surface-blur` pairs with the fill); the
+-           `--glass-level` knob clarifies it in lockstep with every surface. */
+-        backdrop-filter: var(--control-surface-blur);
+         padding: 0 calc(1rem * var(--ui-scale));
+         /* The font reads the `--control-pill-text` seam,
+            DEFAULTING to `--control-text` (byte-identical at unset). The `sm` rung
+@@ -88,7 +83,7 @@
+        NOT compose `.input-pill` but want the SAME resting material read this — so
+        the whole form band is ONE register at rest (the Select default rode the
+        lighter `glass-wash` gray before; this is the no-gray control-family seam).
+-       It carries the bg/border/blur ONLY (each control owns its own height/radius/
++       It carries the bg/border ONLY (each control owns its own height/radius/
+        padding/font), so a non-pill control composes `.control-surface` + its own
+        geometry. The surface is the background colour, `--glass-well` read here, the
+        same fill the Input paints, unless `--control-surface-bg` names another; a state is
+@@ -110,7 +105,6 @@
+         --control-surface-fill: transparent;
+         background-color: var(--control-surface-bg, var(--glass-well));
+         border: 1px solid var(--control-surface-border);
+-        backdrop-filter: var(--control-surface-blur);
+         /* Its colour legs under reduced motion (utilities/a11y-overrides.css), the edge's
+            and the lift's among them (glass/defined.css). */
+         --_transition-reduced:
+@@ -168,7 +162,6 @@
+         );
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+-        backdrop-filter: none;
+     }
+     :is([data-seats], .glass-dock) .control-surface[data-state="off"] {
+         --control-surface-rim: transparent;
+@@ -209,7 +202,6 @@
+         --control-surface-rim: var(--_tile-edge);
+         --glass-rim-top: 0 0 #0000;
+         --glass-rim-bottom: 0 0 #0000;
+-        backdrop-filter: none;
+     }
+     .dark .toggle-group__item.control-surface[data-shape="cell"] {
+         --_tile-ink: oklch(from var(--_tile-tone) max(l, 0.8) c h / 1);
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 59b2a2d4e9f0965379050599ddbaa4630e441c6e..2026b3e059a260ad38f7bf2ebdd1502ff17d3964 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -200,7 +200,6 @@
+        fill (glass/control-surfaces.css), so every control answers in lockstep in both
+        modes. */
+     --control-surface-border:    var(--glass-border-floating);
+-    --control-surface-blur:      none;
+     --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
+ }
+ 

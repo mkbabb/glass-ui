@@ -1,0 +1,1 @@
+import fs from "node:fs"; for (const l of ["base","cure"]) { const c=JSON.parse(fs.readFileSync(new URL(`./${l}-chromium-2.json`,import.meta.url))).rows; for(const g of ["paper","black"]) console.log(l,g,c.filter(r=>r.scene==="cmddialog"&&r.theme==="dark"&&r.ground===g&&r.state==="highlighted"&&r.motion==="reduce"&&!/own/.test(r.n)).map(r=>r.n.slice(11)+" "+r.low).join("  ")); }

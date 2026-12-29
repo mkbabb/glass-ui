@@ -1,0 +1,1 @@
+import{J as e,gt as t}from"./runtime-core.esm-bundler-BKdLzFmX.js";function n(n,r){let i=Symbol(n);return{KEY:i,provide:e=>t(i,e),use:()=>{let t=e(i);if(!t)throw Error(r);return t},useOptional:()=>e(i,null)}}function r(n){let r=Symbol(n);return{KEY:r,provide:e=>t(r,e),use:()=>e(r,null)}}export{n,r as t};

@@ -1,0 +1,1751 @@
+diff --git a/demo/shell/configurator/presets/neutral.css b/demo/shell/configurator/presets/neutral.css
+index 47949c63dfd8bfc40abd07317e9ad202490fb6f9..a9f1f5891a95cede95e0a810b24205c2d9a57a9d 100644
+--- a/demo/shell/configurator/presets/neutral.css
++++ b/demo/shell/configurator/presets/neutral.css
+@@ -67,9 +67,8 @@
+        The four `--glass-opacity-*` slots this preset used to write are STRUCK. They
+        retired into the ink-veil ladder and had been steering nothing since: the preset
+        has been shipping without them taking effect, so removing them changes no pixel.
+-       A preset that wants a heavier or lighter plate now moves `--glass-veil-base`
+-       (and `--glass-veil-step`) — ONE write retunes all five rungs, monotone
+-       preserved. */
++       A preset that wants a heavier or lighter plate moves `--glass-bound`, and every
++       rung follows. */
+     --glass-grain-opacity: 0;
+ }
+ 
+diff --git a/src/components/music-staff/styles.css b/src/components/music-staff/styles.css
+index fb0ba9bb8fc36eba0f487e012edab0cabee506d6..49b489f7d82e5fe4d8eef7b681a0d076b9b17c4a 100644
+--- a/src/components/music-staff/styles.css
++++ b/src/components/music-staff/styles.css
+@@ -53,17 +53,17 @@
+         max-inline-size: calc(var(--_music-staff-space) * var(--_music-staff-width));
+     }
+ 
+-    /* The folio is the plate's one colour, the veil: the folio itself in light, its hue at
++    /* The folio is the plate's one colour, its card: the folio itself in light, its hue at
+        the ink's depth in dark. It does NOT add a second cream layer over the rung. The rung's own
+        ::after is the sole writer of the paper grain; a second copy here would paint the
+        same texture at forty times the ladder's opacity. */
+     .music-staff[data-material="folio"] .music-staff__window {
+-        --glass-veil-ink: var(--_music-staff-folio);
++        --card: var(--_music-staff-folio);
+         border-radius: var(--radius-panel);
+         color: var(--_music-staff-ink);
+     }
+     :where(.dark) .music-staff[data-material="folio"] .music-staff__window {
+-        --glass-veil-ink: oklch(from var(--_music-staff-folio) 0.34 c h);
++        --card: oklch(from var(--_music-staff-folio) 0.34 c h);
+     }
+ 
+     /* The ring rests clear at its place (`.focus-ring`), so focus tweens its ink. */
+diff --git a/src/components/toast/Toast.vue b/src/components/toast/Toast.vue
+index f6912436c15239535667ab8ba81c5b836be3b175..8638c94ddbc937324e287d3cf348da3535a34436 100644
+--- a/src/components/toast/Toast.vue
++++ b/src/components/toast/Toast.vue
+@@ -132,11 +132,9 @@ const leave = useLeaveFinished({
+                 // is a presented plate floating above the card band, so it is never less
+                 // rounded than the card it floats over; the two move together.
+                 // The DISMISSAL is the vaporize (BK #30): the toast enters on the
+-                // overlay reveal register and leaves by releasing its backdrop in three
+-                // desynchronised channels while its ink drops first. WAVES:662 names
+-                // notification dismissal as that wave's own consumer, and this is the
+-                // library's notification. The two recipes compose — `.glass-reveal`
+-                // owns the bloom, `.glass-vaporize` owns the death.
++                // overlay reveal register and leaves by its ink dropping first and its plate
++                // after. The two recipes compose — `.glass-reveal` owns the bloom,
++                // `.glass-vaporize` owns the death.
+                 //
+                 // `overflow-hidden` is STRUCK, and `pr-8` with it. The close mark now
+                 // straddles the top-left corner (IOS27-ARCHIVE §3), so a clipping
+diff --git a/src/components/toast/Toaster.vue b/src/components/toast/Toaster.vue
+index 9b6694da8b2081b8404ba279972245d08e6835be..1d8f2032ae0df44eb04770ca4fc37cfd60a4a02e 100644
+--- a/src/components/toast/Toaster.vue
++++ b/src/components/toast/Toaster.vue
+@@ -53,11 +53,10 @@ function toastRootProps(toast: QueuedToast) {
+ // run admits nothing, `removeToast` is never reached, and dismissed toasts squat their
+ // slots until they evict live ones — with the queue suite green over a fabricated
+ // event. `tests/components/toast.queue.test.ts` reads both this set and the shipped
+-// `animation-name` list out of the stylesheet and reds when they drift apart. All three
+-// end on the same frame, so the first one through does the removal and the other two
+-// find nothing to remove.
++// `animation-name` list out of the stylesheet and reds when they drift apart. Both end
++// on the same frame, so the first one through does the removal and the other finds
++// nothing to remove.
+ const VAPORIZE_ROOT_KEYFRAMES = new Set([
+-    "glass-vaporize-saturate",
+     "glass-vaporize-panel",
+     "glass-vaporize-blur",
+ ]);
+diff --git a/src/composables/motion/dissolve/dissolveGrammar.ts b/src/composables/motion/dissolve/dissolveGrammar.ts
+index 054681615b45e876b2f12b5a0647eab457bbdf90..94866e4cfec1769bdb1fcc2e2395adaf178e27df 100644
+--- a/src/composables/motion/dissolve/dissolveGrammar.ts
++++ b/src/composables/motion/dissolve/dissolveGrammar.ts
+@@ -4,9 +4,9 @@
+ // its own channel order, distinguished by WHO ENDED IT. TERMINAL-ROSTER #30 carries that
+ // table plus the mechanism of record for the fifth — `IOS27-ARCHIVE.md` §4b (`:182-210`),
+ // the Control-Centre dismissal, measured at 60fps on a background strip the panel never
+-// occupies. That mechanism is "a desynchronised three-channel release of the backdrop
+-// filter itself, with the element's own ink dropped first" — not mask erosion, not
+-// per-particle scatter, not displacement. It is the owner's vaporize.
++// occupies. The ink drops first, the plate goes
++// next and the backdrop filter clears last — not mask erosion, not per-particle
++// scatter, not displacement. It is the owner's vaporize.
+ //
+ // WHY A TABLE AND NOT FIVE STYLESHEETS. Four of the five dialects belong to surfaces this
+ // row does not own: the auto-expiry corner-tuck and the corner-anchored miniaturize are
+@@ -88,7 +88,7 @@ export const DISSOLVE_DIALECTS: readonly DissolveDialectRow[] = [
+         built: true,
+         owner: "#30 W-DISSOLVE",
+         comment:
+-            "The backdrop filter releases in three channels on three clocks while the ink drops first — for a beat you see colour with no form. The owner's ask, and the only dialect that reaches every backdrop-bearing dismissal rather than one component's exit.",
++            "The ink drops first, the plate goes next and the surface's own backdrop filter, where it has one, clears last. The owner's ask, and the only dialect that reaches every backdrop-bearing dismissal rather than one component's exit.",
+     },
+ ] as const;
+ 
+@@ -102,7 +102,8 @@ export function dissolveDialect(dialect: DissolveDialect): DissolveDialectRow {
+ /**
+  * The vaporize's measured constants, carried in ONE table.
+  *
+- * `channelRatio` traces to `IOS27-ARCHIVE.md` §4b: saturation, dim and blur reach 95% of
++ * `channelRatio` is the archive's; the stylesheet spends the dim and the blur, since glass adds
++ * no saturation of its own to release. It traces to `IOS27-ARCHIVE.md` §4b: saturation, dim and blur reach 95% of
+  * their released values at 184 / 250 / 317 ms — 1 : 1.36 : 1.72, monotone, ease-out, zero
+  * overshoot on any channel, saturation always first and blur always last. The absolutes
+  * are the archive's device; the ratio is the mechanism, and it is the ratio we keep.
+diff --git a/src/styles/animations.css b/src/styles/animations.css
+index ad8d97f56fcf6283e3f860c940532483f0960599..7b1d54f75c4775be815bd3898850696648fb7494 100644
+--- a/src/styles/animations.css
++++ b/src/styles/animations.css
+@@ -392,12 +392,10 @@
+ 
+ /* ── THE VAPORIZE (BK #30 W-DISSOLVE) ───────────────────────────────────────
+  *
+- * The mechanism of record is `IOS27-ARCHIVE.md` §4b: the Control-Centre dismissal is a
+- * DESYNCHRONISED three-channel release of the backdrop filter, with the element's own ink
+- * dropped first. Saturation lands at 184ms, dim at 250ms, blur at 317ms — 1 : 1.36 : 1.72,
+- * monotone, ease-out, and zero overshoot on any channel. For ~130ms in the middle the
+- * backdrop is fully saturated and still heavily blurred: colour with no form. That gap IS
+- * the effect, and it exists only because the three clocks differ.
++ * The mechanism is the Control-Centre dismissal, measured on a phone at 60fps: the
++ * element's own ink drops first, its plate lands at 250ms and its backdrop blur at 317ms —
++ * 1.36 : 1.72, monotone, ease-out, and zero overshoot on any channel. The gap between the
++ * landings IS the effect.
+  *
+  * THESE ARE KEYFRAMES, NOT TRANSITIONS, AND THAT IS NOT A STYLE CHOICE. CWT F-11 (`:1343`)
+  * measured the archive's own snippet against our stack: it is `transition`-based and CANNOT
+@@ -406,36 +404,25 @@
+  * dismissal is torn down in ~11ms, under one frame, before it paints. The `.glass-reveal`
+  * exit above rides a keyframe for exactly this reason; so does this.
+  *
+- * FOUR ANIMATIONS, ONE CLOCK, ONE DIRECTION. Three run on the surface (two backdrop
+- * channels + the panel's own paint), one on its ink, and every one of them is spent over
+- * the SAME travel. The desynchronisation is carried by the stop each channel LANDS on —
+- * saturation at 1/1.72 of the travel, the panel's paint at 1.36/1.72, blur at the end —
+- * with each channel pinned from its landing through 100%. That is the same three measured
+- * numbers, painting the same gap, with one property the durations could never have: the
+- * three animations end together. `glass/dissolve.css` states why that is mandatory (reka's
++ * THREE ANIMATIONS, ONE CLOCK, ONE DIRECTION. Two run on the surface (the panel's own paint
++ * and its backdrop filter), one on its ink, and each is spent over the SAME travel. The lead
++ * is carried by the stop each channel LANDS on — the panel's paint at 1.36/1.72 of the
++ * travel, the filter at the end — with each channel pinned from its landing through 100%, so
++ * they end together. `glass/dissolve.css` states why that is mandatory (reka's
+  * `usePresence` unmounts a presence-gated root on the FIRST `animationend` it sees, so the
+  * shortest clock on the root would BE the element's lifetime).
+  *
+- * Neither backdrop keyframe writes a `0%`: the implicit `from` is the element's own
++ * The filter's keyframe writes no `0%`: the implicit `from` is the element's own
+  * cascaded rest, so the release starts from whatever rung the surface actually wears and
+  * this file states no rung's values.
+  */
+ 
+-/* Saturation — first home, at 1 / 1.72 of the travel, and held there to the end. The
+- * landing and the pin are ONE declaration: a channel whose stops end early does not hold
+- * its value, it interpolates back to the underlying one (see the ink's note below). */
+-@keyframes glass-vaporize-saturate {
+-    58.14%,
+-    100% {
+-        --vap-saturate: 1;
+-    }
+-}
+-
+-/* Blur — last home, at the full travel, which is what makes the backdrop outlive the
+- * panel: it is still releasing for 1 − 1.36/1.72 of the travel after the plate has gone. */
++/* The backdrop's own filter — last home, at the full travel, so where there is one the
++ * backdrop outlives the panel. A filter list interpolates to `none` through its identity
++ * functions, and on a surface with no filter this stays `none` and makes no layer. */
+ @keyframes glass-vaporize-blur {
+     to {
+-        --vap-blur: 0px;
++        backdrop-filter: none;
+     }
+ }
+ 
+diff --git a/src/styles/glass/a11y-fallback.css b/src/styles/glass/a11y-fallback.css
+index 41e2b3261bf990a4bfe3144cbf4abfd56a208bad..66f002b79015dd2ad859a6025ee841710e61aae0 100644
+--- a/src/styles/glass/a11y-fallback.css
++++ b/src/styles/glass/a11y-fallback.css
+@@ -46,8 +46,8 @@
+    sits on `:root`, where the plate tokens are declared, so they re-resolve at level 0;
+    on any other element the attribute does nothing. A flip at run time eases: the level
+    falls to 0 over its clock, each plate firms and its blur thins to `blur(0)`, and only
+-   then do the five blur tokens (and `--control-surface-blur`, composed from one of them)
+-   become `none`, as `.glass-opaque` sets them, so no plate samples a backdrop at rest.
++   then does every rung take `none` for its blur (and the five blur tokens and
++   `--control-surface-blur` with it), so no plate samples a backdrop at rest.
+    A style query reads the root's level from `<body>` (a query never matches its own
+    element), so `none` lands in the frame the level reaches 0, and a flip back lifts it in
+    the first frame the level leaves 0. The surfaces that answer the media query with a
+@@ -72,6 +72,7 @@
+ @layer components {
+     @container style(--glass-level: 0) {
+         :where(:root:is([data-glass="opaque"], [data-glass-power="low"])) > body {
++            --_glass-sample: none;
+             --glass-blur-wash: none;
+             --glass-blur-quiet: none;
+             --glass-blur-resting: none;
+diff --git a/src/styles/glass/control-bit.css b/src/styles/glass/control-bit.css
+index 845b0248494ba1355c6fe581ffb56da3dd528246..6b5e7b2ea990407c12c82129a09a8c077b356591 100644
+--- a/src/styles/glass/control-bit.css
++++ b/src/styles/glass/control-bit.css
+@@ -171,14 +171,8 @@
+        from the emitted sheet, the house's thrice-recurring trap — and no `light-dark()`
+        here either: `darkModeSyncScript()` stamps the class at parse time and it tracks
+        `prefers-color-scheme`, so the class IS the mode.
+-       THE POLE IS THE VEIL RECIPE'S, TAKEN TO ITS LIMIT. glass/veil.css darkens a
+-       plate by compositing `--glass-veil-ink`, and tokens/dark-arm.css states the law
+-       the ink obeys: "The INK goes DEEPER (not lighter): a dark plate that lifts
+-       toward cream flattens its own silhouette into the page." The dark veil ink is
+-       oklch(0.17 0.03 70) — ABOVE the L* 0.1456 page floor, so it cannot recess
+-       against the page. The pole is therefore that ink's own limit, `oklch(0 0 0)`,
+-       the spelling `--glass-under-shadow-*` already uses for a pure-ink leg
+-       (tokens/glass-fx.css). Darkening toward black scales the host's channels and
++       THE POLE IS BLACK. A light ink lifts a face where a recess has to deepen it, and the
++       page's own dark is too near the card to show. Darkening toward black scales the host's channels and
+        leaves its HUE untouched, so the warm identity survives the recess — the one
+        thing a grey-mixed well would lose.
+        THE ALPHA IS SOLVED, NOT PICKED. 14% reproduces the light arm's recess on the
+diff --git a/src/styles/glass/dissolve.css b/src/styles/glass/dissolve.css
+index 05b4e36ed179d6704ede5493f5353f15095772ca..755e538e4fbe4f9f02e27b39b165a9dc31687be8 100644
+--- a/src/styles/glass/dissolve.css
++++ b/src/styles/glass/dissolve.css
+@@ -8,13 +8,15 @@
+    on IS the vanishing point the element already uses, so the surface that dies and the mark
+    that ends it share a corner or the composition is lying about where the thing went.
+ 
+-   WHAT THE VAPORIZE IS, AND WHAT IT IS NOT. `IOS27-ARCHIVE.md` §4b measured the Control
+-   Centre dismissal channel by channel and found: not mask erosion, not per-particle
+-   scatter, not displacement. It is a DESYNCHRONISED THREE-CHANNEL RELEASE OF THE BACKDROP
+-   FILTER ITSELF, with the element's own ink dropped first — saturation restored at 184ms,
+-   dim at 250ms, blur at 317ms, monotone ease-out, zero overshoot on any channel. For the
+-   ~130ms the clocks are apart the backdrop is fully saturated and still heavily blurred:
+-   colour with no form. That is the whole effect, and it is far cheaper than particles.
++   WHAT THE VAPORIZE IS, AND WHAT IT IS NOT. The Control Centre dismissal, measured
++   channel by channel on a phone, is not mask erosion, not per-particle
++   scatter, not displacement. The element's own ink drops first, its plate goes next, and
++   its backdrop filter clears last, monotone and with no overshoot.
++
++   THE FILTER IS THE SURFACE'S OWN. A floating plate has none, so on a Toast the ink and the
++   plate are the whole of it and no backdrop layer is made. A surface that has one (a
++   resting plate, or a site's own `--glass-blur-floating`) clears it from the value it
++   wears: this file states no filter.
+ 
+    RATIOS PRESERVED, ABSOLUTES OURS (the archive's own instruction). This file states no
+    duration. It spends ONE clock — `--exit-overlay-duration`, which #26's generator derives
+@@ -42,15 +44,6 @@
+         --vap-clock: var(--exit-overlay-duration);
+         --vap-curve: var(--exit-curve);
+ 
+-        /* ── Where the release STARTS ────────────────────────────────────────────────
+-           The rung's own rest, read off the ladder's tokens, never restated as figures. A
+-           surface on a different rung re-points these two and the recipe follows it; the
+-           default is the floating rung every overlay-band surface already wears. */
+-        --vap-rest-blur: calc(var(--glass-blur-floating-radius) * var(--glass-level));
+-        --vap-rest-saturate: var(--glass-saturate);
+-        --vap-blur: var(--vap-rest-blur);
+-        --vap-saturate: var(--vap-rest-saturate);
+-
+         /* ── The ink (TR#30, amendments 2 and 3) ────────────────────────────────────
+            The blur peaks at half the element's own block size and LEADS the fade; the
+            fade's collapse dies at 40% of travel with its alpha floored at 0.30. `1lh` is
+@@ -64,28 +57,21 @@
+     }
+ 
+     .glass-vaporize[data-state="closed"] {
+-        /* The two backdrop channels reach ONE declaration through two registered
+-           properties — the only way two clocks can drive one `backdrop-filter`. */
+-        backdrop-filter: blur(var(--vap-blur)) saturate(var(--vap-saturate));
+-
+-        /* Three animations, ONE END-TIME, one direction, no overshoot. Saturation lands
+-           first, the panel's own paint next, blur last — which IS the amendment that the
+-           backdrop outlives the panel: the blur channel runs on for 1 − 1.36/1.72 of the
+-           travel after the plate, rim and cast have landed.
++        /* Two animations, ONE END-TIME, one direction, no overshoot. The panel's own paint
++           lands first and the filter last, so where there is a filter the backdrop
++           outlives the panel.
+ 
+            THE SHARED CLOCK IS A HARD CONSTRAINT, NOT A TIDINESS. This root is
+            presence-gated: reka's `usePresence` (`Presence/usePresence.js`) dispatches
+            ANIMATION_END on the FIRST `animationend` whose name appears anywhere in the
+-           node's computed `animation-name` list, and unmounts there. Three unequal
++           node's computed `animation-name` list, and unmounts there. Unequal
+            durations would therefore make the SHORTEST channel the element's real
+-           lifetime — the surface torn out mid-release with its shadow still cast and its
+-           backdrop still blurred, which is the exact pop the recipe exists to prevent.
+-           The desynchronisation the mechanism needs lives in the keyframe STOPS instead:
+-           each channel lands on its ratio and is pinned from there to 100%, so the three
+-           end together and every channel has finished when the node goes. `both` so the
++           lifetime — the surface torn out mid-release with its shadow still cast, which is the exact pop the recipe exists to prevent.
++           The lead lives in the keyframe STOPS instead: each channel lands on its ratio
++           and is pinned from there to 100%, so they end together and every channel has
++           finished when the node goes. `both` so the
+            released end holds until reka unmounts. */
+         animation:
+-            glass-vaporize-saturate var(--vap-clock) var(--vap-curve) both,
+             glass-vaporize-panel var(--vap-clock) var(--vap-curve) both,
+             glass-vaporize-blur var(--vap-clock) var(--vap-curve) both;
+ 
+@@ -99,8 +85,8 @@
+        snap invisible before this animation drew anything. Restoring them is not
+        defensive dressing: `opacity: 1` is what lets the panel die by its own channels
+        instead of by a group alpha (an `opacity < 1` element composites its
+-       backdrop-filter result at that alpha, which would collapse all three channels onto
+-       one clock and destroy the effect), and `scale`/`translate: none` is amendment 1
++       backdrop-filter result at that alpha, which would collapse the channels onto one
++       clock and destroy the effect), and `scale`/`translate: none` is amendment 1
+        stated where it can be checked.
+ 
+        THE FOUR SIDE ARMS ARE THE SPECIFICITY, NOT A SIDE EFFECT. The reveal's closed
+@@ -261,7 +247,7 @@
+ /* ── REDUCED-MOTION CARVE ──────────────────────────────────────────────────────────────
+  * The vaporize is transform-free, so there is no spatial channel to snap: what this carve
+  * removes is the ink's BLUR ramp, which is a visual-motion trigger without being a
+- * vestibular one. The three material channels and the fade SURVIVE — a dismissal that
++ * vestibular one. The plate's release, the filter's and the fade SURVIVE — a dismissal that
+  * simply vanished would be a worse answer for a motion-sensitive reader than one that
+  * releases calmly, and WCAG 2.3.3 asks for the motion to go, not the meaning.
+  *
+@@ -274,14 +260,13 @@
+  * Without it the surface vanishes on a 0.01ms keyframe. This carve is the
+  * enumerated + hashed AUTH-3 row of the §PRM-AUTHORIZED-SET it points at
+  * (`docs/tranches/BJ/waves/BAND-FEEDBACK-MOTION.md`): two exact selectors, producer-owned,
+- * never inferred from a wildcard. The root keeps the SAME three names it runs otherwise —
++ * never inferred from a wildcard. The root keeps the SAME names it runs otherwise —
+  * the material release is what survives, so there is one exit name set, not two. */
+ @layer components {
+     @media (prefers-reduced-motion: reduce) {
+         .glass-vaporize[data-state="closed"] {
+             animation-name:
+-                glass-vaporize-saturate, glass-vaporize-panel,
+-                glass-vaporize-blur !important;
++                glass-vaporize-panel, glass-vaporize-blur !important;
+             animation-duration: min(var(--vap-clock), var(--duration-fast)) !important;
+         }
+         .glass-vaporize[data-state="closed"] > * {
+diff --git a/src/styles/glass/grasp.css b/src/styles/glass/grasp.css
+index a24283929482454a1f261c40842f82f2221bc401..4463ec4c960f8f5f991c8ea8ddf269791ecd961a 100644
+--- a/src/styles/glass/grasp.css
++++ b/src/styles/glass/grasp.css
+@@ -1,159 +1,28 @@
+ /* glass/grasp.css
+-   The GRASP register — the material's answer to the hand.
++   THE HELD PLATE. A plate held under a finger opens: its own blur dilates to 1.25 times its
++   radius with a little more colour and a little less light, and its alpha falls to 0.6 of its
++   rest, never under the bound, since it still carries words.
+ 
+-   A held surface opens: it dilates 1.25× in thickness and sheds 40% of its ink, so
+-   the world behind it comes FORWARD while the finger is down. That is the whole
+-   behaviour. It is a MATERIAL register — no light response, no scale writer (the
+-   press ladder owns scale), no colour event.
++   A host has two things. It carries `[data-held]` while it is held, and it mounts the two
++   `.glass-grasp-carrier` children from the hold until the release has faded: the pair is the
++   gate, and the second one's fade is the clock its unmount waits on (`transitionend`, never a
++   timer). They paint nothing. A plate has one filter, its own, so nothing here samples from
++   inside it and the host needs to give up no mask, clip or blend to be held.
+ 
+-   THE HAND IS A POINTER HOLD, AND ONLY THAT. `[data-held]` on a graspable surface is
+-   written from a live pointer/touch acquire on the host (`useDockHold`'s
+-   `keepOpen("grasp")` → the dock's `graspHeld`). It is
+-   NOT the dock's posture count: an armed search field or an open popover holds the
+-   dock OPEN, which is a state, and a register that answered it would sit at 0.6× ink
+-   and 1.25× blur for minutes at a time with nobody touching anything. Direct
+-   manipulation or nothing.
++   The host names its radius in `--glass-grasp-radius` (default the resting rung's).
+ 
+-   THE OPT-IN IS THE CARRIERS, NOT A CLASS LIST. A consumer mounts the two filter-only
+-   carriers as DIRECT CHILDREN of the plate it wants graspable and flips `[data-held]`
+-   on that same plate. Every rule below is gated on `:has(> .glass-grasp-carrier[data-
+-   grasp="grasp"])`, so it needs no rung class to reach a surface — which is why it can
+-   reach the SHIPPED consumer at all, the dock's `.dock-plate`, a composed plate
+-   carrying no rung class. It is INERT on a
+-   surface that has not mounted the carriers: the host's filter is suppressed only
+-   where a carrier is actually there to carry it, so a bare `[data-held]` cannot
+-   flatten a naive binding.
++   Engage is a step: the surface is open when the finger arrives, and an ease there reads as
++   lag. The release eases the filter and the alpha back over 0.21 s, scaled by
++   `--motion-tempo`. Under reduced motion it keeps that fade, on the 150 ms effect clock:
++   nothing moves, and the unmount waits on it.
+ 
+-   IT DOES NOT FOLLOW THAT EVERY PLATE IS GRASPABLE TODAY — the reach is the SELECTOR's,
+-   the precondition is the HOST's, and the two are not the same claim (see THE HOST'S
+-   ONE PRECONDITION below). The five ladder rungs and the card are NOT graspable as they
+-   stand: `contain: paint` (glass/material.css) and the grain `::after`'s
+-   `mix-blend-mode` (glass/grain-overlay.css) are backdrop-root formers nobody has stood
+-   down, so a carrier mounted on a `.glass-card` today would blur exactly nothing. THE
+-   LAW, generically: a host mounting the carriers must stand down EVERY backdrop-root
+-   former it or its ancestors declare, under this same carrier gate, for the duration of
+-   the hold. The arm in tests/styles/glass-subtlety.test.ts DISCOVERS the hosts from the
+-   mounts (it scans the templates for the carrier class rather than naming two files) and
+-   reds on a former left standing — so a third consumer inherits the check by mounting,
+-   not by being remembered. THE ARM'S SCOPE, stated honestly: it examines rules whose
+-   SUBJECT is a host class — the host's own formers. ANCESTOR formers are the ancestor
+-   surface's duty and the live-paint π probe's half; the law above binds the author, the
+-   arm enforces the host-subject slice of it.
+-
+-   IT OUTRANKS THE REST REGISTER BY SPECIFICITY, NOT BY IMPORT ORDER. Every rule here
+-   is ≥ (0,2,0) — the `:has()` argument alone is (0,2,0) — so it beats the single-class
+-   rest rule of every plate in the library from any position in the cascade. Import
+-   order cannot be the mechanism: the register's real consumers are component partials
+-   (`dock/styles/dock.css`) imported AFTER this file, so a
+-   tied (0,1,0) engage rule would lose to them wherever it sat. State outranks rest,
+-   said once, in the selector.
+-
+-   THE EXCEPTION, STATED: an SFC-scoped block or an UNLAYERED partial beats every
+-   `@layer` rule at any specificity. So a consumer that declares `transition` on the
+-   graspable element from one outranks THIS file's release transition and would strand
+-   the ink mid-lerp: such a shorthand must compose the register's ink channel itself.
+-
+-   THE CONSTANTS ARE RATIOS: 1.25 for the thickness and 0.6 for the ink, over the
+-   host's own rung. Mid-release the two filters compose in quadrature, at
+-   √(1 + 1.25²) = 1.6× the resting radius, which on the 8px rung is 12.8px.
+-
+-   A partial of the glass.css cascade; @import-ed AFTER rim.css, its own
+-   @layer components. */
++   @import-ed after rim.css. */
+ @layer components {
+-    /* ── THE HOST — always-opaque, never-filtering, for the whole gesture ──────────
+-       While the carriers are mounted the host's own filter is suppressed, held AND
+-       releasing alike. That makes the host §0.S clause 1's ONE always-opaque veil
+-       layer: its ink lerps on a registered `<number>` (monotone by construction, exact
+-       at both endpoints), and there is no second filtering layer beneath the carriers
+-       to compose with — the stacking identity 1−(1−α_rest)(1−α_grasp) has nothing to
+-       act on, because there is only ever one veil.
+-
+-       THE HOST'S ONE PRECONDITION: while the carriers are mounted, NEITHER IT NOR ANY
+-       ANCESTOR may form a BACKDROP ROOT. A `backdrop-filter` samples only as far back
+-       as its backdrop root, so a host under one gives its carriers a backdrop of
+-       exactly nothing and the register blurs NOTHING — silently, at full opacity,
+-       looking like a mount defect. Suppressing the host's own filter (above) clears the
+-       trigger the register owns; the rest belong to the surface and it must clear them
+-       under this same gate. Captured on Chrome 148 over a 8px stripe field, carrier at
+-       blur(8px): a host with `clip-path: inset(0px 0px)` → NO blur · a host with a
+-       `mix-blend-mode` `::after` → NO blur · either one alone still kills it · both
+-       cleared → blur ✓. `contain: layout style`, `z-index`, `border-radius`,
+-       `box-shadow` and a `transform` on the host are all clean. `contain: paint` is a
+-       former by spec and is what keeps the ladder rungs out (above). The dock plate
+-       carries both measured formers and stands both down under the gate
+-       (dock/styles/dock.css); the liquid fill carries neither.
+-
+-       NO `will-change` — not here and not on the carriers. It would name a GROUPING
+-       property on the direct ancestor of two `backdrop-filter` boxes, which is one more
+-       way to form that same Backdrop Root. The animated property is carrier opacity,
+-       which the compositor already handles; rest cost stays exactly zero because at
+-       rest neither carrier exists. Whether a `will-change` on a further ANCESTOR forms
+-       the root is unmeasured and stays a π item — with one live site to answer it on:
+-       `dock/styles/shell.css`'s vertical-dock arm hints `will-change: transform` on the dock
+-       BOX under `:hover`/`:active`/`[data-held]`, so on a vertical dock it is armed for
+-       the whole grasp. Nothing in the register depends on the answer; the horizontal
+-       dock carries no such hint. */
+-    :has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+-        backdrop-filter: none;
+-    }
+-
+-    /* ── ENGAGE — a true 0ms discrete step ─────────────────────────────────────────
+-       No easing on entry, deliberately. Inertia on the response to a finger reads as
+-       LAG: the surface must already be open when the finger arrives. The weight lives
+-       in the RELEASE (below) and in the consumer's paired spatial press, which rides
+-       the spring registers by name (`--spring-press`, the touch answer).
+-
+-       0.6 × the host's CLAMPED rest ink (`--glass-veil-rest`) — never 0.6 × the raw
+-       tier. Over a measured-bright backdrop the clamp has already earned ink, and
+-       shedding from the tier instead would drop the held plate BELOW the register's own
+-       `[0.6·α_rest, α_rest]` band. The held surface sheds ink so the field behind it
+-       reads; it does not brighten, and it does not change hue.
+-
+-       THE PAIR IS A RATIO, NOT AN ALPHA, so the band holds on a host that is not a
+-       plate: `@utility glass-plate` composes both names as the veil's alpha (the clamp
+-       in glass/veil.css), and a host that paints a tinted mix instead declares
+-       `--glass-veil-rest: 1` and scales its strength by the rung.
+-
+-       AND NEVER BELOW THE FLOOR, `--_glass-veil-floor` (tokens/glass.css): a held light
+-       plate still carries words, so it keeps the bound, or its own rest alpha where a
+-       site rests it lower. The dark arm sets no floor. */
+     [data-held]:has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+         --glass-veil-rung: max(
+             var(--glass-veil-rest) * 0.6,
+-            min(var(--glass-veil-rest), var(--_glass-veil-floor))
++            min(var(--glass-veil-rest), var(--glass-bound))
+         );
+-    }
+-
+-    /* ── THE CARRIERS — filter-only, mounted on engage, gone on release ────────────
+-       Two absolutely-positioned children carrying NOTHING but a `backdrop-filter`: no
+-       background, no border, no veil, no rim, no pointer surface. They exist so the
+-       release can CROSS-COVER — one filter is always at full opacity, at every frame,
+-       so the un-frosted leak (1−o_grasp)(1−o_rest) is identically 0 and the surface
+-       never flashes through to sharp.
+-
+-       A consumer mounts them under `[data-held]` and unmounts them on `transitionend`
+-       — never on a JS timer, which drifts against the actual paint. Rest cost is
+-       exactly zero: with no hold, neither carrier exists and no surface in the library
+-       carries a `will-change`. */
+-    .glass-grasp-carrier {
+-        position: absolute;
+-        inset: 0;
+-        border-radius: inherit;
+-        pointer-events: none;
+-    }
+-
+-    /* REST — the host's own rung recipe, mounted at opacity 0 BELOW the grasp
+-       carrier. It is what the release fades TO, and it steps to full opacity on the
+-       release frame BEFORE the grasp carrier begins to fade — the sequenced floor. */
+-    .glass-grasp-carrier[data-grasp="rest"] {
+-        backdrop-filter: var(--glass-grasp-rest-filter, var(--glass-blur-resting));
+-        opacity: 0;
+-    }
+-
+-    /* GRASP — the dilated optic, mounted at opacity 1 ABOVE. The held look is this
+-       one filter, not a filter over a filter. `brightness(0.96)` is the measured leg and belongs to the
+-       STATE, not to the ladder — the calm rungs carry no brightness leg at all. */
+-    .glass-grasp-carrier[data-grasp="grasp"] {
+         backdrop-filter: blur(
+                 calc(
+                     var(--glass-grasp-radius, var(--glass-blur-resting-radius)) * 1.25 *
+@@ -161,49 +30,31 @@
+                 )
+             )
+             saturate(var(--glass-saturate-grasp)) brightness(0.96);
+-        opacity: 1;
+     }
+ 
+-    /* ── RELEASE — the rest carrier lands first, then the grasp one leaves ─────────
+-       RELEASING IS A STRUCTURE, NOT A FLAG: carriers still mounted + `[data-held]`
+-       gone. There is no `data-releasing` attribute to set, to forget to clear, or to
+-       fall out of step with the mount.
+-
+-       Order matters and is the whole mechanism. On the release frame the REST carrier
+-       goes to opacity 1 (same frame, no transition), and only then does the GRASP
+-       carrier fade out. Mid-fade the two filters compose in quadrature and decay
+-       monotonically to the rung.
++    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
++        --glass-veil-rung: var(--glass-veil-rest);
++        --_grasp-clock: calc(0.21s * var(--motion-tempo));
++        transition:
++            --glass-veil-rung var(--_grasp-clock) var(--ease-standard),
++            backdrop-filter var(--_grasp-clock) var(--ease-standard);
++    }
+ 
+-       The clock is the EFFECTS register's own: `--ease-standard` over 0.21 s, the dock
+-       spring's seen settle, scaled by `--motion-tempo`. A bezier keeps a length of its
+-       own and does not read a spring's clock. The ink lerps across the same envelope and lands on
+-       `--glass-veil-rest` — the SAME value the plate resolves once the carriers
+-       unmount, so the unmount is value-identical and there is no step at the end. */
+-    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+-        > .glass-grasp-carrier[data-grasp="rest"] {
+-        opacity: 1;
++    .glass-grasp-carrier {
++        position: absolute;
++        inset: 0;
++        pointer-events: none;
+     }
++
+     :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+         > .glass-grasp-carrier[data-grasp="grasp"] {
+         opacity: 0;
+-        transition: opacity calc(0.21s * var(--motion-tempo)) var(--ease-standard);
+-    }
+-    :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+-        --glass-veil-rung: var(--glass-veil-rest);
+-        transition: --glass-veil-rung calc(0.21s * var(--motion-tempo)) var(--ease-standard);
++        transition: opacity var(--_grasp-clock) var(--ease-standard);
+     }
+ 
+-    /* Under reduced motion the release keeps its cross-fade, on the effect clock (150 ms).
+-       It is an opacity cross-fade of two filters in place — nothing translates, scales or
+-       parallaxes — which is the substitution reduced motion ASKS FOR, not a thing it asks
+-       you to drop. And dropping it would strand the register: the carriers unmount on
+-       `transitionend` (never on a timer), so a fade on a zero clock leaves a released
+-       plate flattened and held for the rest of the session. */
+     @media (prefers-reduced-motion: reduce) {
+-        :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"])
+-            > .glass-grasp-carrier[data-grasp="grasp"],
+         :not([data-held]):has(> .glass-grasp-carrier[data-grasp="grasp"]) {
+-            transition-duration: var(--duration-fast);
++            --_grasp-clock: var(--duration-fast);
+         }
+     }
+ }
+diff --git a/src/styles/glass/ladder-undershadow.css b/src/styles/glass/ladder-undershadow.css
+index e960e86125a045adc5bd6e8eaa4406a494b38d92..aef3ec0c8ebd406b56b3ffeb850a6f8fb8e517a7 100644
+--- a/src/styles/glass/ladder-undershadow.css
++++ b/src/styles/glass/ladder-undershadow.css
+@@ -12,21 +12,10 @@
+        explicit opt-out from the MAXIMAL glass default (dense data, forced-colors,
+        a consumer that wants a flat surface). */
+     .glass-opaque {
+-        /* Level 0 IS the opaque escape: the plate mix resolves 0% ink + 100% `--card`
+-           and the blur resolves `blur(0)`, through the SAME machinery every rung
+-           uses. There is no second axis left to zero — the earned-darken clamp rides
+-           the veil's alpha, and at level 0 that alpha is multiplied out. */
++        /* Level 0 is the solid card, through the recipe every rung uses. */
+         --glass-level: 0;
+-        /* The rungs' blur recipes are composed where they are declared, so the level
+-           does not reach them here, and at level 0 a recipe would still sample the
+-           backdrop it can no longer show. The plate samples nothing, and neither does
+-           a piece inside it whose blur is composed from these five tokens alone: a
+-           rung, the search bar and the capsule track. */
+-        --glass-blur-wash: none;
+-        --glass-blur-quiet: none;
+-        --glass-blur-resting: none;
+-        --glass-blur-floating: none;
+-        --glass-blur-overlay: none;
++        /* The plate samples nothing, and neither does a rung inside it (glass/veil.css). */
++        --_glass-sample: none;
+     }
+ 
+     /* ── Content-aware elevation modifier ──────────────
+diff --git a/src/styles/glass/ladder.css b/src/styles/glass/ladder.css
+index 75974800b4b8a8733c1ff4becfb4a86644c4058e..98c08be7c6d2084ee54ab9034967d7fc77a69c12 100644
+--- a/src/styles/glass/ladder.css
++++ b/src/styles/glass/ladder.css
+@@ -5,14 +5,8 @@
+    See docs/precepts/design-idioms.md §cohesion-aware partials. */
+ @layer components {
+     /* ── Five-tier surface ladder (visual only, no geometry) ──
+-       One medium, five thicknesses. The ink and radius per rung are declared in the
+-       token home (tokens/glass.css §8); the tier binding is in glass/veil.css beside
+-       the recipe that paints it.
+-         wash      10px · ink .06 / .10   content
+-         quiet     14px · ink .10 / .14   content
+-         resting   16px · ink .14 / .18   content (the consumer plate)
+-         floating  20px · ink .18 / .22   chrome
+-         overlay   22px · ink .22 / .26   chrome */
++       One medium, five thicknesses. The alphas and radii are declared in tokens/glass.css
++       and bound to a rung in glass/veil.css. */
+ 
+     /* The five-rung surface ladder declares the unprefixed
+        `backdrop-filter` only IN SOURCE. Authoring both forms manually here
+@@ -54,12 +48,7 @@
+        sees each plate firm and its blur clear over that clock: a filter list
+        interpolates to `none` through its identity functions.
+ 
+-       Every rung is the SAME medium at a different THICKNESS. The plate paint comes
+-       from `@utility glass-plate` (glass/veil.css) — one recipe, composed at the
+-       element, reading the rung's tier token declared beside it. A rung's own rule
+-       therefore carries exactly what is genuinely per-rung: its blur, its border ink,
+-       its shadow stack. There is no second chromatic axis mixing the plate toward the
+-       same ink the veil already writes. Each rung's list carries the focus ring's ink
++       Each rung's list carries the focus ring's ink
+        leg, so a ring drawn on a plate (`.focus-ring`) tweens in and out. */
+ 
+     .glass-wash {
+@@ -72,7 +61,7 @@
+             backdrop-filter var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        backdrop-filter: var(--glass-blur-wash);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-wash));
+         /* The rung border ink feeds the accent-composed
+            `--glass-border-accent` (rim group above); byte-identical at 0%. */
+         --glass-border-rung: var(--glass-border-wash);
+@@ -94,7 +83,7 @@
+             backdrop-filter var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        backdrop-filter: var(--glass-blur-quiet);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-quiet));
+         --glass-border-rung: var(--glass-border-quiet);
+         border: 1px solid var(--glass-border-accent);
+         box-shadow: var(--glass-material-rim), var(--glass-shadow-quiet);
+@@ -110,7 +99,7 @@
+             backdrop-filter var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        backdrop-filter: var(--glass-blur-resting);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-resting));
+         --glass-border-rung: var(--glass-border-resting);
+         border: 1px solid var(--glass-border-accent);
+         box-shadow: var(--glass-material-rim), var(--glass-shadow-resting);
+@@ -131,7 +120,7 @@
+             backdrop-filter var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        backdrop-filter: var(--glass-blur-floating);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-floating));
+         --glass-border-rung: var(--glass-border-floating);
+         border: 1px solid var(--glass-border-accent);
+         box-shadow: var(--glass-material-rim), var(--glass-shadow-floating);
+@@ -147,7 +136,7 @@
+             backdrop-filter var(--duration-fast) var(--ease-standard),
+             box-shadow var(--duration-fast) var(--ease-standard),
+             outline-color var(--duration-instant) var(--ease-standard);
+-        backdrop-filter: var(--glass-blur-overlay);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-overlay));
+         --glass-border-rung: var(--glass-border-overlay);
+         border: 1px solid var(--glass-border-accent);
+         box-shadow: var(--glass-material-rim), var(--glass-shadow-overlay);
+diff --git a/src/styles/glass/rim.css b/src/styles/glass/rim.css
+index 0ed74fb5e1ca32b429ef6b3553cdaa5f6085d1e6..610ff23b2d5d9c46e23c18b9c0198296c3198e77 100644
+--- a/src/styles/glass/rim.css
++++ b/src/styles/glass/rim.css
+@@ -3,15 +3,12 @@
+    `--glass-border-accent` border, light and dark arms.
+ 
+    A partial held under the no-god-module bound (the five-rung surface ladder + the
+-   bright-bucket @container + the calm-tier re-point + the contrast-color ink-flip +
+-   the opaque escape + the under-shadow modifier + the grain ::after stay in
++   calm-tier re-point + the opaque escape + the under-shadow modifier + the grain ::after stay in
+    ladder.css). @import-ed by glass.css IMMEDIATELY AFTER ladder.css, the SAME
+    @layer components: this file is the SOLE writer of
+    `--glass-material-rim`/`--glass-border-accent`, which the rungs read as custom
+    properties resolved at use-time on the SAME elements, so the cascade order is
+-   invariant. The bright-bucket is DELIBERATELY kept in ladder.css (moving it past the
+-   contrast-color @supports block would invert their same-specificity source-order tie
+-   on supporting engines). */
++   invariant. */
+ @layer components {
+     /* ── The per-INSTANCE chromatic-RIM accent ─────────────────────────────────────
+        The rim is TWO resolved things — the `--glass-material-rim` inset legs and the
+@@ -31,10 +28,8 @@
+        the resting `--glass-accent-strength: 0%` + `--glass-accent: transparent` the mix
+        resolves the un-mixed rung ink — the no-op floor.
+ 
+-       This axis NEVER touches the plate BACKGROUND (the `--glass-veil-ink` cohort):
+-       the accent is rim decoration, not the whole-plate legibility darken. One
+-       chromatic writer pair per plate — veil ink + rim ink — and these are the rim's
+-       half. */
++       This axis never touches the plate's background, which is the card
++       (glass/veil.css). */
+     /* ── THE ONE RIM ──────────────────────────────────────────────────────────────
+        `--glass-material-rim` is declared HERE and nowhere else. Every glass surface in
+        the library reads this name — the ladder rungs, the card, the pager pill, the
+diff --git a/src/styles/glass/surface-axis.css b/src/styles/glass/surface-axis.css
+index 2ea6c6e3c22d39796f5558550f9ab6ad3b67b47c..f11e96cbeddb3d04850faf9a069f9acaa00c5fac 100644
+--- a/src/styles/glass/surface-axis.css
++++ b/src/styles/glass/surface-axis.css
+@@ -52,10 +52,8 @@
+     /* ── veil — the borderless text-legibility plate ──────────────────────────
+        A text plate with the box border AND rim stripped (a boxed look reads as a
+        dividing line under text). It is the quiet rung's own material — same ink, same
+-       radius, same one saturate — with the edge taken off, so `--glass-level` and the
+-       earned darken retune it in lockstep with every other plate. No veil-local recipe
+-       fork, and no brightness leg: it darkens toward the ink in BOTH modes, like the
+-       ladder it belongs to. Dark carries one step more ink, exactly as the rungs do. */
++       radius, same saturate, with the edge taken off, so `--glass-level` retunes it with
++       every other plate. */
+     [data-surface="veil"] {
+         --glass-veil-tier: var(--glass-veil-quiet);
+         @apply glass-plate;
+@@ -67,7 +65,7 @@
+         --veil-shadow: none;
+         --veil-feather: none;
+ 
+-        backdrop-filter: var(--veil-clarity);
++        backdrop-filter: var(--_glass-sample, var(--veil-clarity));
+         border: var(--veil-border);
+         box-shadow: var(--veil-shadow);
+         mask-image: var(--veil-feather);
+@@ -100,14 +98,8 @@
+            the token ladder already speaks. */
+         background: color-mix(in srgb, var(--card), transparent 0%);
+         backdrop-filter: none;
+-        /* A piece inside whose blur is composed from these five tokens alone (a rung,
+-           the search bar, the capsule track) samples nothing either, as inside
+-           `.glass-opaque`. */
+-        --glass-blur-wash: none;
+-        --glass-blur-quiet: none;
+-        --glass-blur-resting: none;
+-        --glass-blur-floating: none;
+-        --glass-blur-overlay: none;
++        /* Nor does a rung inside it (glass/veil.css). */
++        --_glass-sample: none;
+     }
+ 
+     /* ── firm — the glass of a popup at sheet width ─────────────────────────────
+@@ -130,10 +122,9 @@
+        bright-backdrop lift and the contrast-color() flip in ladder.css still win
+        where they engage. */
+     [data-plate="firm"] {
+-        /* The overlay rung, and never under the bound, so a row's words hold on it too. */
+-        --glass-veil-tier: max(var(--glass-veil-overlay), var(--glass-bound));
++        --glass-veil-tier: var(--glass-veil-overlay);
+         --glass-level: 0.25;
+-        backdrop-filter: var(--glass-blur-overlay);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-overlay));
+     }
+     /* The light glass Dialog seats the same ink (dialog/styles.css). */
+     :where([data-plate="firm"], [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+diff --git a/src/styles/glass/surfaces.css b/src/styles/glass/surfaces.css
+index 6b572c760128187de859095580357a4d4098652a..59621a76acbb08cf73f572949eb4a3d76141f54f 100644
+--- a/src/styles/glass/surfaces.css
++++ b/src/styles/glass/surfaces.css
+@@ -22,7 +22,7 @@
+            glass/veil.css); its tier is declared beside every other rung's, in
+            glass/veil.css. */
+         @apply glass-plate;
+-        backdrop-filter: var(--glass-blur-resting);
++        backdrop-filter: var(--_glass-sample, var(--glass-blur-resting));
+         /* The card border feeds its focus-elevation ink into the
+            accent-composed `--glass-border-accent` (ladder.css rim group); byte-
+            identical at 0% strength. The focus rung still re-points `--card-focus-
+diff --git a/src/styles/glass/veil.css b/src/styles/glass/veil.css
+index e42f6d28438a50030d348a80401e0245ba99c83e..6eed1d2498b180167c25cb8d5ef43de5f2389a72 100644
+--- a/src/styles/glass/veil.css
++++ b/src/styles/glass/veil.css
+@@ -1,144 +1,77 @@
+ /* glass/veil.css
+-   The INK-VEIL register — the plate paint, composed AT the element.
++   The plate's paint, composed at the element: the card at the rung's alpha.
+ 
+-   The token home (tokens/glass.css) declares the ladder: one ink, one base, one step,
+-   five derived rungs. The veil is the card in light and a near-black ink in dark. This
+-   file declares the ONE recipe that turns a rung into paint, plus the refinement that
+-   lets a measured-bright backdrop earn more veil than the rung's own.
++   A surface names its rung (`--glass-veil-tier: var(--glass-veil-quiet)`) and composes
++   `glass-plate`; unset, the rung is `resting`. It is a utility because a colour token
++   resolves where it is declared: here the level, the card and the tier are the surface's
++   own. The `--glass-plate-<rung>` tokens (tokens/glass.css) are the same recipe as a colour,
++   for a mix or a gradient stop.
+ 
+-   WHY IT IS A UTILITY AND NOT A TOKEN. A `:root`-composed plate color bakes `:root`'s
+-   `--glass-level` and `--glass-backdrop-luma`, so an ancestor that re-points either one
+-   cannot reach a descendant reading the already-resolved value — the substitution trap
+-   this library has hit at dock scale twice. Composed at the element, every input
+-   resolves where the surface paints. The `:root` `--glass-plate-{rung}` colors in
+-   tokens/glass.css are the SAME recipe's value form, for the sites that structurally
+-   need a `<color>` (a `color-mix()` endpoint, a gradient stop, a Tailwind `bg-()`
+-   arbitrary value). ONE recipe, two delivery seams — the `--glass-veil` /
+-   `@utility glass-plate` idiom this cascade already speaks.
++   It paints one declaration, `background`. A plate that shares its box with an absolutely
++   placed layer gives itself a position and a `--z-content` rung, or that layer paints over
++   it.
+ 
+-   A partial of the glass.css cascade; @import-ed BEFORE ladder.css (the rungs apply
+-   the utility), its own @layer components. */
++   `--glass-veil-rest` is the plate's alpha at rest and `--glass-veil-rung` what it paints
++   now; a held plate (glass/grasp.css) and a hovered Button move the second. Where a dock
++   samples what is behind it, `--glass-backdrop-luma` adds up to two steps past its knee;
++   everywhere else it reads 0 and adds nothing.
+ 
+-/* ── @utility glass-plate — the plate, at the element ────────────────────────────
+-   A surface sets its rung (`--glass-veil-tier: var(--glass-veil-quiet)`) and composes
+-   `glass-plate`. Unset, the tier resolves `resting` — the consumer plate, the honest
+-   default for a surface that asked for glass without saying which.
+-
+-   WHAT IT DOES NOT SUPPLY. One declaration lands: `background: var(--glass-veil)`. No
+-   position, no z-index, no radius, no size — a plate is paint, not a box. `.dock-plate`
+-   composes this utility and declares `position: absolute; inset: 0; z-index: -1` itself,
+-   because only the surface knows which box it is lining. That omission is the whole
+-   stacking contract: a plate sharing a box with an `absolute inset-0` decorative layer
+-   takes its own positioning PLUS a `--z-content` rung, or the positioned sibling paints
+-   over it (positioned z-auto paints at CSS 2.1 Appendix E step 8, static in-flow content
+-   at step 7). The rungs are `--z-behind` / `--z-background` / `--z-content`
+-   (tokens/scheme-motion.css). Published prose: DESIGN.md §"Plate register".
+-
+-   THE EARNED VEIL. `--glass-veil-rung` is the tier's own alpha, clamped upward by the
+-   measured backdrop luminance: at or below the knee the clamp resolves EXACTLY the
+-   rung's own alpha (the calm identity — a plate over an unknown backdrop never moves
+-   falsely), and past the knee it earns up to TWO more rungs, ceiling included.
+-   Unsampled surfaces read the registered `--glass-backdrop-luma` initial 0 and sit on
+-   the floor. This is the ONE chromatic writer on the plate body: there is no second
+-   tint axis mixing the same plate toward the same ink.
+-
+-   THE PLATE'S CEILING. In dark a light backdrop shows through the ink, and two more
+-   rungs leave the plate far too light for a light ink. So where the backdrop's
+-   luminance is known, the rung also takes the alpha at which the plate reads no lighter
+-   than `--_glass-plate-ceiling` (below, 0.215: OKLab L 0.40 at most, on a
+-   saturated ground, and 0.34 on white): with the veil's tone
+-   v (0.055), the ceiling c and the backdrop's tone g, `1 - (c - v) / (g - v)`. It is 0
+-   where the backdrop is already under the ceiling, and in light the ceiling is unset and
+-   reads 1, which asks for nothing. A dock keeps the clamp alone.
+-
+-   `--glass-veil` is published as a nestable VALUE token so a consumer composing the
+-   plate INSIDE a bigger mix (the capsule's warm floor, a tone-tinted feedback panel)
+-   reads it without re-spelling the recipe.
+-
+-   TWO NAMES, ONE ARITHMETIC. `--glass-veil-rest` is the CLAMPED rest ink — the tier
+-   plus whatever the backdrop earned. `--glass-veil-rung` is what the plate PAINTS, and
+-   at rest it is exactly `--glass-veil-rest`. The split exists so the grasp register
+-   (glass/grasp.css) can express its band as a factor of the rest ink rather than of the
+-   raw tier: held = 0.6 × rest, releasing = rest. Written against the raw tier instead,
+-   a held plate over a bright backdrop resolved BELOW the band floor the register's own
+-   falsifier pins (0.6·tier < 0.6·rest whenever the clamp earned anything), and the
+-   attribute drop at the end of a release stepped the ink instead of landing on it. */
++   @import-ed before ladder.css, whose rungs apply the utility. */
+ @utility glass-plate {
+-    --_backdrop-tone: calc(1.055 * pow(var(--glass-backdrop-luma, 0), 0.4167) - 0.055);
+-    --glass-veil-rest: max(
+-        clamp(
+-            var(--glass-veil-tier, var(--glass-veil-resting)),
+-            calc(
+-                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+-                    var(--glass-veil-step) *
+-                    max(
+-                        0,
+-                        (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
+-                            (1 - var(--glass-backdrop-luma-knee))
+-                    )
+-            ),
+-            calc(
+-                var(--glass-veil-tier, var(--glass-veil-resting)) + 2 *
+-                    var(--glass-veil-step)
++    --glass-veil-rest: min(
++        1,
++        var(--glass-veil-tier, var(--glass-veil-resting)) + 2 * var(--glass-veil-step) *
++            max(
++                0,
++                (var(--glass-backdrop-luma, 0) - var(--glass-backdrop-luma-knee)) /
++                    (1 - var(--glass-backdrop-luma-knee))
+             )
+-        ),
+-        1 - (var(--_glass-plate-ceiling, 1) - 0.055) /
+-            max(var(--_backdrop-tone) - 0.055, var(--_glass-plate-ceiling, 1) - 0.055)
+     );
+     --glass-veil-rung: var(--glass-veil-rest);
+-    --glass-veil: color-mix(
+-        in srgb,
+-        oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-rung))
+-            calc(var(--glass-level) * 100%),
+-        var(--card)
+-    );
++    --glass-veil: rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-rung)) * var(--glass-level)));
+     background: var(--glass-veil);
+ }
+ 
+ @layer components {
+-    /* The plate's ceiling, in dark. A dock samples its own backdrop and asks for none.
+-       The two rules have one weight and the dock's comes second, because a dock can carry
+-       `dark` itself. */
+-    .dark {
+-        --_glass-plate-ceiling: 0.215;
+-    }
+-    .glass-dock {
+-        --_glass-plate-ceiling: 1;
+-    }
+-
+-    /* The five calm rungs name their tier here, in ONE table, so the ladder reads as a
+-       ladder in source. Each rung's own rule (ladder.css) applies `glass-plate` and
+-       carries its blur, border and shadow — the tier is the only thing that varies
+-       between them, and it is the only thing declared here. */
++    /* Each rung names its alpha and its blur, in one table; its own rule (ladder.css) adds
++       the edge, the rim and the shadow. */
+     .glass-wash {
+         --glass-veil-tier: var(--glass-veil-wash);
+-        --glass-grasp-radius: var(--glass-blur-wash-radius);
+-        --glass-grasp-rest-filter: var(--glass-blur-wash);
++        --glass-blur-wash: blur(calc(var(--glass-blur-wash-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     }
+     .glass-quiet {
+         --glass-veil-tier: var(--glass-veil-quiet);
+-        --glass-grasp-radius: var(--glass-blur-quiet-radius);
+-        --glass-grasp-rest-filter: var(--glass-blur-quiet);
++        --glass-blur-quiet: blur(calc(var(--glass-blur-quiet-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     }
+-    /* `.glass-card` binds RESTING. It rode `quiet` while quiet and resting shared a
+-       radius and differed by a brightness lift — two names, one material, and the
+-       convenience shorthand landed on the thinner of the twins. The rungs are distinct
+-       now (14px/.10 vs 16px/.14) and the card is the consumer plate: resting is what it
+-       always meant. */
+     .glass-card,
+     .glass-resting {
+         --glass-veil-tier: var(--glass-veil-resting);
+-        --glass-grasp-radius: var(--glass-blur-resting-radius);
+-        --glass-grasp-rest-filter: var(--glass-blur-resting);
++        --glass-blur-resting: blur(calc(var(--glass-blur-resting-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     }
+     .glass-floating {
+         --glass-veil-tier: var(--glass-veil-floating);
+-        --glass-grasp-radius: var(--glass-blur-floating-radius);
+-        --glass-grasp-rest-filter: var(--glass-blur-floating);
+     }
+     .glass-overlay {
+         --glass-veil-tier: var(--glass-veil-overlay);
+-        --glass-grasp-radius: var(--glass-blur-overlay-radius);
+-        --glass-grasp-rest-filter: var(--glass-blur-overlay);
++    }
++
++    /* ONE PLATE, ONE FROST. A plate that blurs what is behind it hides the page from a
++       filter inside it, and so do a mask and a solid plate; the inner filter then costs a
++       pass and shows nothing. So inside a plate, a solid surface (glass/surface-axis.css,
++       glass/ladder-undershadow.css) or a scroll fade (utilities/base-misc.css) every rung
++       reads `none` for its blur. A piece that has to blur the page is mounted beside the
++       plate, not in it. */
++    :where(
++            .glass-wash,
++            .glass-quiet,
++            .glass-resting,
++            .glass-card,
++            .glass-floating,
++            .glass-overlay,
++            .glass-dock,
++            [data-surface="veil"]
++        )
++        > * {
++        --_glass-sample: none;
+     }
+ }
+diff --git a/src/styles/tokens/dark-arm.css b/src/styles/tokens/dark-arm.css
+index 75734182aa2fbcf72795784e7543f945fe4577b8..4990948f8acf8279b54dbfec0be327b367ec6997 100644
+--- a/src/styles/tokens/dark-arm.css
++++ b/src/styles/tokens/dark-arm.css
+@@ -78,7 +78,7 @@
+        56° warm-amber family, L held within ±0.001, chroma off the gray floor,
+        chroma-only at constant L). The contrast contract holds (the dark ink over the L4 page
+        stays ≥ the body floor). EVERY dark var(--foreground) consumer (body copy, the lifted
+-       muted register, --glass-veil-ink, the cartoon shadow, the configurator divider, the
++       muted register, the cartoon shadow, the configurator divider, the
+        dock-selected-accent, the --surface-tint-* relative-color recipe below) re-resolves
+        warm in lockstep, zero per-site edit. LOCKSTEP light-dark.css ~~:92~~ --foreground
+        [2026-09-22 · O-32 CT2: twin by token name] (the §2c discipline —
+@@ -233,9 +233,6 @@
+     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
+     --shadow-soft:     0 4px 12px rgba(0, 0, 0, 0.3);
+     --shadow-elevated: 0 8px 24px rgba(0, 0, 0, 0.35);
+-    --shadow-modal:
+-        -4px 4px 0px 0px var(--cartoon-ink-lead),
+-        0 24px 64px color-mix(in srgb, var(--foreground) 18%, transparent);
+ 
+     /* §5c CONSTELLATION — dark arm. The dark-mode lift: the node
+        tones step UP off the ink ground (the light arm's mid-grey would vanish on
+@@ -262,31 +259,10 @@
+     --constellation-edge-floor:          0;
+     --constellation-edge-accent-alpha:   0.34;
+ 
+-    /* The dark arm mints NO second alpha ladder. Nine hand-tuned dark opacities used
+-       to mirror nine light ones, and the two registers could drift apart without
+-       either being wrong on its own. The ink pair above is the whole dark arm now:
+-       one ink, one base, and every rung follows.
+-
+-       Grain, DARK arm. A multiply blend on a near-black canvas needs LESS alpha than
++    /* Grain, dark arm. A multiply blend on a near-black canvas needs LESS alpha than
+        on cream — the honest inversion the measurements force. */
+     --paper-grain-opacity: 0.16;
+ 
+-    /* ── The veil's DARK arm ────────────────────────────────────────────────────
+-       The dark veil is an INK, near-black and warm: a dark plate that lifts toward cream
+-       flattens its own silhouette into the page. The BASE is the measured dark resting
+-       rung, and every rung follows it, because the rungs are arithmetic on the base; the
+-       step is the light arm's.
+-
+-       (The state veils are the exception, and they are governed elsewhere: a grasp or
+-       selection veil moves AWAY from the plate, which in dark means lighter. That is a
+-       STATE law, not the medium's.) */
+-    --glass-veil-ink:  oklch(0.17 0.03 70);
+-    --glass-veil-base: 0.18;
+-    /* The bound (tokens/glass.css): over white the muted ink reads 4.9:1 and the plate
+-       OKLab L 0.40. A higher base is the bound. */
+-    --glass-bound: max(0.77, var(--glass-veil-base));
+-    --_glass-veil-floor: 0;
+-
+     /* The focus veil, dark arm. The scrim's ink is lighter than a dark page, and a flat
+        black pulls every colour toward grey, so in dark the veil paints no ground and dims
+        through its one filter, which keeps the page's hue. */
+diff --git a/src/styles/tokens/glass.css b/src/styles/tokens/glass.css
+index 208c4b73206ba382e11d519773bf88eb57aedc0b..9b2fb6dc8879b244d9298892ed68ea4dbadd2eeb 100644
+--- a/src/styles/tokens/glass.css
++++ b/src/styles/tokens/glass.css
+@@ -7,66 +7,36 @@
+     /* ═══════════════════════════════════════════════
+        §8  GLASS — ONE medium, five thicknesses
+ 
+-       THE LIGHT LAW. The light veil is the theme's own card, painted at the rung's
+-       alpha, so a light plate over paper reads as paper and never as a grey wash. The
+-       least alpha a light plate takes is `--glass-bound`: there the muted ink
+-       (`--on-glass-muted`) reads 4.8:1 over a black ground, the worst a light plate can
+-       stand on, so words on any light plate hold over whatever is behind it. What the
+-       page still gives the plate is its colour, through the rest of the alpha and
+-       `saturate()`.
+-
+-       THE DARK LAW. The dark veil is a warm near-black ink, and a thicker rung is a
+-       deeper one (tokens/dark-arm.css).
+-
+-         rung      radius   alpha (light/dark)   band
+-         ────────  ──────   ──────────────────   ───────
+-         wash        4px      .892 / .10         content
+-         quiet       6px      .932 / .14         content
+-         resting     8px      .972 / .18         content   (the consumer plate)
+-         floating   none      .892 / .22         chrome
+-         overlay    none      .932 / .26         chrome
+-
+-       A plate that carries text over content the page does not control (a menu, a
+-       Select's list, a popover, a hint) stands at `--glass-bound` in both modes
+-       (glass/overlay-plate.css). Any other surface asks for it by name:
+-       `--glass-veil-tier: var(--glass-bound)`.
++       THE LAW. A plate is the theme's own card, painted at the rung's alpha, in light and
++       in dark. The least alpha any plate takes is `--glass-bound`: there the quieter ink
++       (`--on-glass-muted`) holds 4.5:1 over the worst ground a plate can stand on, black
++       in light and white in dark. So words on any plate read over whatever is behind it,
++       and nothing has to sample that ground. A dark plate lifts off the dark page as a
++       light one lifts off paper.
++
++         rung      radius   alpha             band
++         ────────  ──────   ───────────────   ───────
++         wash        4px    bound             content
++         quiet       6px    bound + 1 step    content
++         resting     8px    bound + 2 steps   content   (a Card)
++         floating   none    bound             chrome    (the dock and the crown too)
++         overlay    none    bound + 1 step    chrome    (a sheet too)
++         dialog     none    1                 a room, over its own scrim
+        ═══════════════════════════════════════════════ */
+ 
+-    /* THE VEIL'S COLOUR — the one colour on the plate body. In light it is the card, so
+-       a theme that sets its own `--card` has its own glass; the dark arm declares an ink.
+-       It is a paint, not a word colour: a rule or a wash over a plate takes
+-       `--foreground`. */
+-    --glass-veil-ink: var(--card);
+-
+-    /* THE BOUND — the least alpha at which text holds over any ground. Light: the card
+-       over black. Dark: the ink over white, where the muted ink reads 4.9:1 and the
+-       plate stays at OKLab L 0.40 or under. tests/styles/material-bound.test.ts solves
+-       both from the inks, so a retune of an ink or a card that breaks one fails there.
+ 
+-       A theme that raises `--glass-veil-base` to make its glass solid takes its menus, its
+-       dock and its popovers with it: the bound rises to 1 as the base does. In light the
+-       base already stands past the bound, so the rise covers the base's last 0.027; in
+-       dark the bound is the base once the base is the higher. */
+-    --glass-bound: max(0.892, 1 - 4 * (1 - var(--glass-veil-base)));
+-
+-    /* THE LADDER — one base, one step, five derived rungs. The content rungs are
+-       `base ± n·step`, and in light the thinnest of them is the bound. The chrome rungs
+-       stand one and two steps past the base and never past the bound's own two rungs, so
+-       in light a menu's ground is thinner glass than a card and still holds its words,
+-       and in dark, or under a base a site sets below the bound, they are the plain sums.
+-
+-       THE SUBSTITUTION-VS-INHERITANCE SEAM: the composed `--glass-plate-{rung}` colors
+-       below resolve at THIS `:root`, so re-pointing `--glass-veil-base` on a DESCENDANT
+-       does not re-compose an inherited plate color. A per-scope retune composes the
+-       plate AT the element — `@utility glass-plate` (glass/veil.css) is that seam. */
+-    --glass-veil-base: 0.972;
++    /* THE BOUND. The card at this alpha over black, in light, and over white, in dark.
++       tests/styles/material-bound.test.ts solves it from the inks and the card, so a
++       retune of either that breaks it fails there. A site sets it higher for firmer glass
++       (1 is solid, menus and dock included) or lower for thinner, and every rung follows. */
++    --glass-bound: 0.892;
+     --glass-veil-step: 0.04;
+ 
+-    --glass-veil-wash:     calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+-    --glass-veil-quiet:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
+-    --glass-veil-resting:  var(--glass-veil-base);
+-    --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+-    --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
++    --glass-veil-wash:     var(--glass-bound);
++    --glass-veil-quiet:    min(1, var(--glass-bound) + 1 * var(--glass-veil-step));
++    --glass-veil-resting:  min(1, var(--glass-bound) + 2 * var(--glass-veil-step));
++    --glass-veil-floating: var(--glass-bound);
++    --glass-veil-overlay:  min(1, var(--glass-bound) + 1 * var(--glass-veil-step));
+ 
+     /* THICKNESS: the rung's radius, a short frost. The veil's alpha holds the words, so
+        the blur only softens what is behind a plate that rests on the page. A plate that
+@@ -90,10 +60,9 @@
+        forward with more chroma, not less. */
+     --glass-saturate-grasp: 1.1;
+ 
+-    /* The composed rung recipes. NO brightness leg — the ink is the single writer on
+-       the L axis, and two writers on one axis is how a ladder stops being monotone.
+-       (The grasp carrier keeps its measured `brightness(0.96)`: a STATE register, not a
+-       rung.) */
++    /* The composed recipes, at this scope. Each rung states its own again (glass/ladder.css),
++       so a `--glass-level` set on an element reaches that element's blur. A floating plate
++       has none; a site that wants one sets `--glass-blur-floating` to a whole filter. */
+     --glass-blur-wash:     blur(calc(var(--glass-blur-wash-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     --glass-blur-quiet:    blur(calc(var(--glass-blur-quiet-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+     --glass-blur-resting:  blur(calc(var(--glass-blur-resting-radius) * var(--glass-level))) saturate(var(--glass-saturate));
+@@ -124,71 +93,40 @@
+     --glass-focus-veil-bloom:  7rem;
+     --glass-focus-veil-dim: color-mix(in oklab, var(--overlay-scrim-ink) 10%, transparent);
+ 
+-    /* OFF-LADDER FOOTPRINTS — integer offsets, zero raw alphas. A surface whose
+-       footprint differs from a card's declares its distance from the resting rung in
+-       STEPS, so the whole set re-tunes with base/step. Each also PAIRS a radius: an ink
+-       and a radius that disagree are two rungs pretending to be one, and any departure
+-       is a RULED exemption with its ground on the surface. In light the dock and the
+-       crown stop at the bound and the sheet one step over it, as the chrome rungs do; the
+-       dialog is a room, solid in light, since a thinner plate over its own scrim passes
+-       the scrim through as grey.
+-         dock     −1  the sharpest glass in the library — chrome over an unknown field
+-                      must let that field through. RULED EXEMPTION on the radius: the
+-                      dock plate holds resting's 16px because it is the grasp register's
+-                      calibration host (the 26px held optic is 16 × 1.625)
+-         crown    +1  the detented sheet's CONGEAL FLOOR — a sheet at its peek rung is a
+-                      crown of glass over a page that must still read, and it thickens
+-                      ONE step to the sheet rung as it commits, so the lerp has two
+-                      distinct endpoints
+-         dialog   +1  the control-centre modal: see-through, still occluding; radius
+-                      pairs at floating's 20px
+-         sheet    +2  content-bearing over a busy grid; radius pairs at overlay's 22px */
+-    --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+-    --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
+-    --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+-    --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
+-    --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
+-
+-    /* THE HELD FLOOR (glass/grasp.css). A held plate sheds to 0.6 of its rest alpha. In
+-       light it still carries words, so it never sheds below the bound; the dark ink
+-       sheds the whole band (tokens/dark-arm.css). */
+-    --_glass-veil-floor:   var(--glass-bound);
++    /* The plates that are not a rung of their own: chrome stands at the bound, a sheet one
++       step over it, and a dialog is solid, since a thinner plate would pass its own scrim
++       through as grey. */
++    --glass-veil-chassis: var(--glass-bound);
++    --glass-veil-dock:    var(--glass-bound);
++    --glass-veil-crown:   var(--glass-bound);
++    --glass-veil-dialog:  1;
++    --glass-veil-sheet:   min(1, var(--glass-bound) + 1 * var(--glass-veil-step));
+ 
+     /* The dock control's foreground base — a complete `hsl()` color consumed via
+        `var()`; for the muted icon weight the control mixes it down with
+        `--opacity-icon-muted`. A dock over an animated field sits on a shifting
+        mid-luminance backdrop where the muted default can drop below contrast, so a
+        consumer overrides this per-backdrop without touching library source. The dock
+-       re-points it UNCONDITIONALLY on its own root (dock/styles/adaptive-legibility.css)
+-       — a style query cannot self-match, so a `@container style(--glass-backdrop: …)`
+-       bucket for it could only ever re-assert the unconditional value. An
++       re-points it on its own root (dock/styles/adaptive-legibility.css). An
+        `@supports (color: contrast-color(…))` block refines it natively where supported. */
+     --dock-fg-on-aurora: var(--foreground);
+ 
+-    /* THE PLATE — one flat mix per rung, zero nested color-mix. The plate is the VEIL at
+-       the rung's alpha, lerped against the solid `--card` escape on the ONE
+-       `--glass-level` scalar:
+-         level 1   → the veil at the rung's own alpha (the glass identity)
+-         level 0.3 → the firmer, mostly-solid plate `prefers-contrast: more` rides
+-         level 0   → solid `--card` (the opaque escape, reduced-transparency + WHC)
+-       ONE machinery, one `color-mix` deep, so the Safari nested-color-mix hole is
+-       unreachable by construction. `in srgb` is correct here: this is a PLATE (an alpha
+-       of a surface color), and the oklab/srgb fence is tint-vs-plate.
+-
+-       These resolve at `:root` and bake THIS scope's `--glass-level`. A surface needing
+-       a per-scope retune composes the plate AT the element instead: `@utility
+-       glass-plate` (glass/veil.css) is the applied twin, and every ladder rung takes
+-       that path. */
+-    --glass-plate-wash:     color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-wash))     calc(var(--glass-level) * 100%), var(--card));
+-    --glass-plate-quiet:    color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-quiet))    calc(var(--glass-level) * 100%), var(--card));
+-    --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
+-    --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
+-    --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
+-    /* NO `--glass-plate-dock`, deliberately: the dock plate composes its colour AT THE
+-       ELEMENT off a LERPED ink (dock/styles/dock.css), which is the only path a measured
+-       luminance can reach. The ink rung `--glass-veil-dock` above is the live one. */
+-    --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
+-    --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
++    /* THE PLATE, as a colour: the card at `1 - (1 - rung) * level`. Level 1 is the rung,
++       0.3 the firmer plate `prefers-contrast: more` takes, and 0 the solid card (the opaque
++       tier, reduced transparency, forced colours). It is a relative colour and not a mix, since a
++       mix whose arms are both mixes ends the page in some WebKit builds and a site's card
++       can be one.
++
++       These resolve where they are declared, with that scope's level and card. A surface
++       composes the same recipe at its own element (`@utility glass-plate`, glass/veil.css),
++       so a level, a card or a tier set there reaches it. */
++    --glass-plate-wash:     rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-wash)) * var(--glass-level)));
++    --glass-plate-quiet:    rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-quiet)) * var(--glass-level)));
++    --glass-plate-resting:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-resting)) * var(--glass-level)));
++    --glass-plate-floating: rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-floating)) * var(--glass-level)));
++    --glass-plate-overlay:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-overlay)) * var(--glass-level)));
++    --glass-plate-chassis:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-chassis)) * var(--glass-level)));
++    --glass-plate-dialog:   rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-dialog)) * var(--glass-level)));
+ 
+     /* The recessed WELL rung: the `--card` plate stepped a whisper DARKER toward the
+        warm `--foreground` ink so a nested control reads as recessed INTO the surface.
+@@ -200,12 +138,12 @@
+ 
+     /* THE PER-INSTANCE PLATE-FILL TINT AXIS (`--glass-fill-tint` /
+        `--glass-fill-strength`) — the third per-instance chromatic axis, beside the rim
+-       `--glass-accent` and the whole-plate legibility `--glass-veil-ink`. It tints the
++       `--glass-accent`. It tints the
+        plate BACKGROUND BODY toward a consumer DATA hue, so a glass surface reads as
+        COLORED GLASS without re-declaring a composed `--glass-plate-*` token. Distinct,
+        not a fork, of `--glass-accent`: the fill writes the plate body, the accent writes
+        the rim, and a chip may carry BOTH. It rides ON TOP of the legibility composite,
+-       additively — the plate keeps its veil for AA AND carries the data hue.
++       additively: the plate keeps its alpha AND carries the data hue.
+        The registration is at the foot of this file. */
+ 
+     /* Composed borders. The perimeter hairline is NOT the silhouette device: a
+@@ -285,30 +223,18 @@
+    arm's per-element declaration is (tokens/dark-arm-glass.css). */
+ @layer components {
+     /* A DARK SECTION IN A LIGHT PAGE (`.dark` below the root: a deck's dock over a dark
+-       slide), OR A DARK BOX IN A SHADOW ROOT, whose host always carries the light arm. It
+-       takes the dark ink and base from tokens/dark-arm.css, but a rung is arithmetic
+-       resolved where it is declared, so it would inherit the light alphas and paint the
+-       dark ink nearly solid. The same sums are declared again here, on that element.
+-       `:host` is named because `:root` matches nothing inside a shadow root. A dark page
+-       has the sums from its own root. */
++       slide), OR A DARK BOX IN A SHADOW ROOT, whose host always carries the light arm. The
++       rungs are the same numbers in both modes, but these colours hold the card of the
++       scope that declares them, so they are declared again on that element. `:host` is
++       named because `:root` matches nothing inside a shadow root. */
+     :where(:root:not(.dark), :host) .dark {
+-        --glass-veil-wash:     calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+-        --glass-veil-quiet:    calc(var(--glass-veil-base) - 1 * var(--glass-veil-step));
+-        --glass-veil-resting:  var(--glass-veil-base);
+-        --glass-veil-floating: min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+-        --glass-veil-overlay:  min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
+-        --glass-veil-chassis: calc(var(--glass-veil-base) - 2 * var(--glass-veil-step));
+-        --glass-veil-dock:    min(var(--glass-veil-base) - 1 * var(--glass-veil-step), var(--glass-bound));
+-        --glass-veil-crown:   min(var(--glass-veil-base) + 1 * var(--glass-veil-step), var(--glass-bound));
+-        --glass-veil-dialog:  calc(var(--glass-veil-base) + 1 * var(--glass-veil-step));
+-        --glass-veil-sheet:   min(var(--glass-veil-base) + 2 * var(--glass-veil-step), var(--glass-bound) + 1 * var(--glass-veil-step));
+-        --glass-plate-wash:     color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-wash))     calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-quiet:    color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-quiet))    calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-resting:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-resting))  calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-floating: color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-floating)) calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-overlay:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-overlay))  calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-chassis:  color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-chassis))  calc(var(--glass-level) * 100%), var(--card));
+-        --glass-plate-dialog:   color-mix(in srgb, oklch(from var(--glass-veil-ink) l c h / var(--glass-veil-dialog))   calc(var(--glass-level) * 100%), var(--card));
++        --glass-plate-wash:     rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-wash)) * var(--glass-level)));
++        --glass-plate-quiet:    rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-quiet)) * var(--glass-level)));
++        --glass-plate-resting:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-resting)) * var(--glass-level)));
++        --glass-plate-floating: rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-floating)) * var(--glass-level)));
++        --glass-plate-overlay:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-overlay)) * var(--glass-level)));
++        --glass-plate-chassis:  rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-chassis)) * var(--glass-level)));
++        --glass-plate-dialog:   rgb(from var(--card) r g b / calc(1 - (1 - var(--glass-veil-dialog)) * var(--glass-level)));
+         --control-surface-bg-hover:  color-mix(in oklab, var(--foreground) 8%, transparent);
+     }
+ 
+@@ -330,14 +256,12 @@
+    an unset surface is a no-op: `color-mix(in oklab, X, <hue> 0%)` ≡ X. A malformed
+    override CLAMPS to the initial-value — the typed fail-safe. */
+ 
+-/* The rung's ink alpha as it resolves ON a surface. Registered `<number>` so the grasp
+-   register can LERP it across a release: an UNregistered custom property jumps between
+-   its endpoints, which would step the plate's ink in one frame while the filters
+-   cross-fade over ~180ms. */
++/* The rung's alpha as it resolves ON a surface. Registered `<number>` so a held plate can
++   tween it on release: an unregistered property jumps between its endpoints. */
+ @property --glass-veil-rung {
+     syntax: "<number>";
+     inherits: true;
+-    initial-value: 0.14;
++    initial-value: 1;
+ }
+ 
+ @property --glass-fill-tint {
+diff --git a/src/styles/tokens/manifest.ts b/src/styles/tokens/manifest.ts
+index b2745ae3519dd454a5bc68e51787a191bcd8554f..4b75f0c613804c9f6ecd1e04442176ea93a71d51 100644
+--- a/src/styles/tokens/manifest.ts
++++ b/src/styles/tokens/manifest.ts
+@@ -19,7 +19,7 @@ export const semanticTokens = {
+     ],
+     material: [
+         "--glass-level", "--glass-depth", "--glass-accent", "--glass-accent-strength",
+-        "--glass-veil-ink", "--glass-veil-base", "--glass-veil-step", "--glass-bound",
++        "--glass-bound", "--glass-veil-step", "--glass-veil-tier",
+         "--glass-saturate",
+     ],
+     type: [
+diff --git a/src/styles/tokens/property-regs.css b/src/styles/tokens/property-regs.css
+index c91f627249d588276feab2f67ffb879439439ec0..cd8237459149a420758f512f1646cda58e29a91c 100644
+--- a/src/styles/tokens/property-regs.css
++++ b/src/styles/tokens/property-regs.css
+@@ -118,10 +118,8 @@
+    one-line seam on the instance, not a hand-threaded `border-color` plus an inline
+    catch-light per consumer.
+ 
+-   DISTINCT, not a fork, of `--glass-veil-ink` (the whole-plate legibility darken): the
+-   accent is the RIM+GLINT chromatic decoration axis and it NEVER tints the plate
+-   background. Three disjoint glass axes: LEVEL (opacity+blur) · TINT (whole-plate
+-   legibility) · ACCENT (per-instance chromatic rim+glint).
++   The accent is the rim's and the glint's colour and never tints the plate, which is the
++   card (glass/veil.css).
+ 
+    `transparent` / `0%` are the NEUTRAL IDENTITY, so an unset surface paints the plain
+    warm-ink rim and warm-cream catch-light: `color-mix(in oklab, X, <accent> 0%)` ≡ X.
+@@ -283,39 +281,6 @@
+     initial-value: 0;
+ }
+ 
+-/* THE VAPORIZE CHANNELS. The Control-Centre dismissal is a DESYNCHRONISED
+-   three-channel release of the backdrop filter itself — saturation, dim and blur, each
+-   landing on its own stop, sat : dim : blur = 1 : 1.36 : 1.72. Three landings means
+-   three animations, and the two channels that share ONE `backdrop-filter` declaration
+-   have to reach it through separate custom properties: a bare `var()` in a filter
+-   function SNAPS between keyframes, and only a registered property interpolates. That
+-   is the whole reason these two exist.
+-
+-   The DIM channel needs no registration and does not get one. It releases the panel's
+-   own paint — plate, rim and cast — and `background-color`, `border-color` and
+-   `box-shadow` all interpolate natively (the last against `none` by spec, which is what
+-   lets ONE keyframe release ANY rung's shadow stack without restating it). A registered
+-   scalar there would buy a Houdini dependency and a second expression of the ladder's
+-   own tokens.
+-
+-   `inherits: false` on both: the release happens on the dismissing surface, and a
+-   descendant with its own glass must not inherit a half-released backdrop. The initial
+-   values are the NEUTRAL end — `saturate(1)` and `blur(0)` are identity — so an unbound
+-   element that somehow resolves them paints no filter rather than a wrong one. The rest
+-   values the animation starts from are bound on `.glass-vaporize` itself
+-   (styles/glass/dissolve.css), off the rung's own tokens. */
+-@property --vap-saturate {
+-    syntax: "<number>";
+-    inherits: false;
+-    initial-value: 1;
+-}
+-
+-@property --vap-blur {
+-    syntax: "<length>";
+-    inherits: false;
+-    initial-value: 0px;
+-}
+-
+ /* The ink's blur peak — half the dismissing element's own block size. `<length>` and
+    inheriting for one reason: it is computed ONCE, on the surface, and read by every
+    child the ink keyframe runs on. Left unregistered it would be substituted as text and
+diff --git a/src/styles/tokens/shadow.css b/src/styles/tokens/shadow.css
+index 4ee878a1695bed3d76851722835fe823ba890ae3..7652a167288df4fc46faa9ae36f617d2fa645328 100644
+--- a/src/styles/tokens/shadow.css
++++ b/src/styles/tokens/shadow.css
+@@ -6,7 +6,7 @@
+     /* ═══════════════════════════════════════════════
+        §7  SHADOWS — cartoon offset is the signature
+        ═══════════════════════════════════════════════ */
+-    /* The cartoon and modal planes use the warm `--cartoon-ink-lead`
++    /* The cartoon planes use the warm `--cartoon-ink-lead`
+        (0-blur down-LEFT, the cel family coherence — no neutral `--foreground` gray
+        smudge). `--cartoon-ink-lead` is defined below in this same :root block (custom
+        properties resolve order-independently). */
+@@ -14,9 +14,8 @@
+     --shadow-cartoon-hover: -4px 4px 0px 0px var(--cartoon-ink-lead);
+     --shadow-soft:          0 4px 12px rgba(0, 0, 0, 0.1);
+     --shadow-elevated:      0 8px 24px rgba(0, 0, 0, 0.12);
+-    --shadow-modal:
+-        -4px 4px 0px 0px var(--cartoon-ink-lead),
+-        0 24px 64px color-mix(in srgb, var(--foreground) 12%, transparent);
++    /* One soft cast for both modes, in the shadow's own dark ink. */
++    --shadow-modal: 0 24px 64px color-mix(in srgb, var(--shadow-color) 22%, transparent);
+ 
+     /* Elevation scale */
+     --shadow-sm: 0 2px 8px color-mix(in srgb, var(--shadow-color) 6%, transparent);
+diff --git a/src/styles/utilities/base-misc.css b/src/styles/utilities/base-misc.css
+index f8c9aa488ce455592be39e409110966ccd7542e5..9b22406dcffee32c11f393d5524f980434a2ba7b 100644
+--- a/src/styles/utilities/base-misc.css
++++ b/src/styles/utilities/base-misc.css
+@@ -50,6 +50,8 @@
+        mask reads the two customs; at rest both are 0px so the gradient is a flat
+        opaque pass-through (no feather). */
+     .fading-scroll {
++        /* A mask hides the page from a filter inside it (glass/veil.css). */
++        --_glass-sample: none;
+         /* The start is the edge the row reads from. */
+         --_fade-to: to right;
+         /* The base mask is axis-specialized by the modifier classes below. The
+diff --git a/tests-visual/nested-backdrop-budget.spec.ts b/tests-visual/nested-backdrop-budget.spec.ts
+deleted file mode 100644
+index f56d3e3bdd559882a9b14ebc31e967bab599679e..0000000000000000000000000000000000000000
+--- a/tests-visual/nested-backdrop-budget.spec.ts
++++ /dev/null
+@@ -1,194 +0,0 @@
+-// AY.W-A11Y-PERF G4 — proof:nested-backdrop-budget — the nested-backdrop DEPTH +
+-// frame-budget gate (H-4).
+-//
+-// AX.W54 made the default <Button> variant glass (a real 10px backdrop-filter). The
+-// common composition — glass Buttons in a .glass-card in a glass Dialog over a glass/
+-// aurora page — stacks 3-4 INDEPENDENT backdrop-filter layers and NESTS them; WebKit
+-// re-samples the already-blurred buffer at each nested level (non-linear cost). O-4
+-// lands `contain: paint` on the glass stacking surfaces so the backdrop sample does not
+-// escape the box, and mints THIS gate.
+-//
+-// The gate produces a MEASURED artefact (a frame-time series + a DOM-walk depth count),
+-// NOT a looks-right check:
+-//   1. NESTED-DEPTH (structure): walk the mounted stack; count the max ancestor→
+-//      descendant chain EACH carrying a non-`none` backdrop-filter. ASSERT depth ≤ a
+-//      DOCUMENTED ceiling (recorded from the live measure).
+-//   2. FRAME-BUDGET (perf): drive a scroll/resize jiggle while sampling rAF deltas;
+-//      ASSERT the MEDIAN frame time stays under a measured budget (the 60fps/16.7ms
+-//      target on the M-class baseline; recorded p50/p95 in the DELTA).
+-//   3. CONTAINMENT (source): getComputedStyle confirms `contain` includes `paint` on
+-//      .glass-card / .glass-btn / .glass-dock.
+-// Born-RED before O-4 (no `paint` containment → the containment ASSERT fails). Bite:
+-// revert one `contain: paint` → the containment ASSERT reds.
+-//
+-// MEASURED BASELINE (PERF-runtime-substrates, M5 Max, headed Chrome rAF cap ~98Hz /
+-// 10.2ms): the contained single-glass-surface holds 10.2ms p50 / 0% over 16.7ms. G4
+-// mounts its stack over a FLAT substrate (not a painterly aurora — that would conflate
+-// shader cost with backdrop-stack cost) so the number isolates the backdrop nesting.
+-
+-import { test, expect } from "@playwright/test";
+-import { resolveScene } from "./pi-manifest.ts";
+-import { fileURLToPath } from "node:url";
+-import { mkdirSync, writeFileSync } from "node:fs";
+-
+-const CACHE_DIR = fileURLToPath(new URL("../.cache", import.meta.url));
+-// The documented ceiling: a Button-in-Card-in-Dialog stack is depth 3 (the Dialog
+-// surface + the card + the button each carry a backdrop-filter). The page substrate may
+-// add 1 (a glass/aurora page). Set the ceiling at 4 (depth-3 stack + 1 page) and RECORD
+-// it — a regression that nests a 5th blur layer reds.
+-const DEPTH_CEILING = 4;
+-// The frame budget — the 60fps target. The headed rAF cap is ~98Hz (~10.2ms); the p50
+-// of a contained stack holds the cap. We assert the MEDIAN stays under the 16.7ms 60fps
+-// budget with generous slack for the headless-software-GL CI path.
+-const FRAME_BUDGET_MS = 16.7;
+-const FRAME_BUDGET_SLACK_MS = 33; // headless software-GL CI tolerance (p50 under 2 frames)
+-
+-test.describe("nested-backdrop-budget (π lane — the maximal-glass nested stack, fail-CLOSED)", () => {
+-    test("the glass-Button-in-Card-in-Dialog stack stays within the depth + frame budget", async ({
+-        page,
+-    }) => {
+-        mkdirSync(CACHE_DIR, { recursive: true });
+-        // A FLAT substrate route (the glass-material gallery — no painterly aurora) so
+-        // the measured number isolates the backdrop-filter nesting, not shader cost.
+-        const scene = resolveScene("substrates", "glass-material");
+-        await page.goto(scene.path, { waitUntil: "domcontentloaded" });
+-        await page.waitForTimeout(500);
+-
+-        // Mount the nested glass stack: a glass-overlay "Dialog" containing a glass-card
+-        // containing a glass-btn — three INDEPENDENT backdrop-filter layers, nested.
+-        await page.evaluate(() => {
+-            const id = "__nested_stack__";
+-            document.getElementById(id)?.remove();
+-            const dialog = document.createElement("div");
+-            dialog.id = id;
+-            dialog.className = "glass-overlay";
+-            dialog.style.cssText =
+-                "position:fixed;left:40px;top:40px;width:360px;height:240px;border-radius:16px;padding:24px;z-index:99999;";
+-            const card = document.createElement("div");
+-            card.className = "glass-card";
+-            card.style.cssText = "width:100%;height:140px;padding:16px;display:flex;gap:8px;align-items:center;";
+-            const btn = document.createElement("button");
+-            btn.className = "glass-btn btn-glass";
+-            btn.textContent = "B";
+-            btn.style.cssText = "width:44px;height:44px;";
+-            card.appendChild(btn);
+-            dialog.appendChild(card);
+-            document.body.appendChild(dialog);
+-            void dialog.offsetHeight;
+-        });
+-        await page.waitForTimeout(200);
+-
+-        // ── (1) NESTED-DEPTH — walk the stack; count the max chain of nested elements
+-        // each carrying a non-`none` backdrop-filter. ───────────────────────────────────
+-        const depthReadout = await page.evaluate(() => {
+-            const root = document.getElementById("__nested_stack__")!;
+-            // Walk root → descendants; the chain depth is the count of nested
+-            // backdrop-filter-bearing elements from root down a single lineage.
+-            function maxBackdropDepth(el: Element): number {
+-                const cs = getComputedStyle(el);
+-                const has =
+-                    (cs.backdropFilter && cs.backdropFilter !== "none") ||
+-                    ((cs as unknown as { webkitBackdropFilter?: string }).webkitBackdropFilter &&
+-                        (cs as unknown as { webkitBackdropFilter?: string }).webkitBackdropFilter !== "none");
+-                let childMax = 0;
+-                for (const child of Array.from(el.children)) {
+-                    childMax = Math.max(childMax, maxBackdropDepth(child));
+-                }
+-                return (has ? 1 : 0) + childMax;
+-            }
+-            return maxBackdropDepth(root);
+-        });
+-
+-        // ── (3) CONTAINMENT — getComputedStyle confirms `contain` includes `paint` on
+-        // the glass stacking surfaces. ──────────────────────────────────────────────────
+-        const containment = await page.evaluate(() => {
+-            const read = (sel: string) => {
+-                const el = document.querySelector(sel);
+-                if (!el) return null;
+-                const c = getComputedStyle(el).contain;
+-                return { contain: c, hasPaint: /\bpaint\b/.test(c) || c === "strict" || c === "content" };
+-            };
+-            return {
+-                card: read(".glass-card"),
+-                btn: read(".glass-btn"),
+-                dock: read(".glass-dock"),
+-            };
+-        });
+-
+-        // ── (2) FRAME-BUDGET — drive a scroll/resize jiggle while sampling rAF deltas. ──
+-        const frame = await page.evaluate(async () => {
+-            const deltas: number[] = [];
+-            let last = performance.now();
+-            const stack = document.getElementById("__nested_stack__")!;
+-            let frames = 0;
+-            await new Promise<void>((res) => {
+-                const tick = () => {
+-                    const now = performance.now();
+-                    deltas.push(now - last);
+-                    last = now;
+-                    // Jiggle: translate the stack + force a layout read each frame.
+-                    stack.style.transform = `translateX(${(frames % 6) - 3}px)`;
+-                    void stack.offsetHeight;
+-                    frames += 1;
+-                    if (frames >= 60) res();
+-                    else requestAnimationFrame(tick);
+-                };
+-                requestAnimationFrame(tick);
+-            });
+-            // Drop the first 2 frames (warm-up); percentiles over the sorted rest.
+-            const sorted = deltas.slice(2).sort((a, b) => a - b);
+-            const pct = (p: number) => sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * p))];
+-            return {
+-                p50: Number(pct(0.5).toFixed(2)),
+-                p95: Number(pct(0.95).toFixed(2)),
+-                frames: sorted.length,
+-            };
+-        });
+-
+-        await page.evaluate(() => document.getElementById("__nested_stack__")?.remove());
+-
+-        const artefact = {
+-            depth: depthReadout,
+-            depthCeiling: DEPTH_CEILING,
+-            containment,
+-            frame,
+-            frameBudgetMs: FRAME_BUDGET_MS,
+-        };
+-        writeFileSync(`${CACHE_DIR}nested-backdrop-budget.json`, JSON.stringify(artefact, null, 2));
+-        console.log(
+-            `[W-A11Y-PERF G4] nested-depth=${depthReadout} (ceiling ${DEPTH_CEILING}) | frame p50=${frame.p50}ms p95=${frame.p95}ms (budget ${FRAME_BUDGET_MS}ms) | contain: card=${containment.card?.contain} btn=${containment.btn?.contain}`,
+-        );
+-
+-        // ── ASSERTS ──────────────────────────────────────────────────────────────────
+-        // Depth ≤ the documented ceiling (a 5th nested blur layer reds).
+-        expect(
+-            depthReadout,
+-            `the nested backdrop-filter stack is depth ${depthReadout} (> ceiling ${DEPTH_CEILING}) — a regression nested an extra blur layer. The maximal-glass stack must not grow unbounded.`,
+-        ).toBeLessThanOrEqual(DEPTH_CEILING);
+-        // The stack actually nests blur (the gate is meaningful, not vacuous): depth ≥ 2.
+-        expect(
+-            depthReadout,
+-            `the nested stack measured depth ${depthReadout} (< 2) — the glass surfaces did not paint a backdrop-filter, so the gate is not exercising the nested case (a setup error).`,
+-        ).toBeGreaterThanOrEqual(2);
+-
+-        // Containment: `paint` present on glass-card + glass-btn (the source half — the
+-        // born-RED arm before O-4). glass-dock is present only on dock routes; assert it
+-        // only if found.
+-        expect(
+-            containment.card?.hasPaint,
+-            `.glass-card \`contain\` is "${containment.card?.contain}" — O-4 must include \`paint\` (the nested-backdrop sample must not escape the box).`,
+-        ).toBe(true);
+-        expect(
+-            containment.btn?.hasPaint,
+-            `.glass-btn \`contain\` is "${containment.btn?.contain}" — O-4 must include \`paint\`.`,
+-        ).toBe(true);
+-
+-        // Frame budget: the MEDIAN frame stays under the 60fps budget + the CI slack
+-        // (the contained stack holds the cap; an uncontained nested stack that re-samples
+-        // the blurred buffer per level would blow it on a weaker device).
+-        expect(
+-            frame.p50,
+-            `the nested-glass stack median frame time is ${frame.p50}ms — over the ${FRAME_BUDGET_MS}ms 60fps budget + ${FRAME_BUDGET_SLACK_MS}ms CI slack. The nested backdrop-filter cost exceeds the contained baseline.`,
+-        ).toBeLessThanOrEqual(FRAME_BUDGET_MS + FRAME_BUDGET_SLACK_MS);
+-    });
+-});
+diff --git a/tests/styles/dissolve.test.ts b/tests/styles/dissolve.test.ts
+index 90afd0f7778c29f7ee20acf2e6a5ef7422609c89..a5731a4e1f3bde92ae3d2de36fdafbcfb644f261 100644
+--- a/tests/styles/dissolve.test.ts
++++ b/tests/styles/dissolve.test.ts
+@@ -10,13 +10,12 @@
+ // : blur = 1 : 1.36 : 1.72, with the element's own ink dropped first.
+ //
+ // THE THING THAT ROTS, AND WHY THESE ARE SOURCE ARMS. The effect exists ONLY in the gap
+-// between the three clocks: collapse them and you get a fade with extra steps, and every
++// between the landings: collapse them and you get a fade with extra steps, and every
+ // suite stays green through it. So the arms below read the ratio out of the stylesheet and
+ // check the arithmetic against `dissolveGrammar.ts`, which is the one place the measured
+-// numbers are written down. A retune that shortens a channel, an "optimisation" that folds
+-// three animations into one, a transform quietly added to the recipe, or a keyframe stop
+-// nudged off its derivation all fail here — and each of those is a mutation this file was
+-// bitten with.
++// numbers are written down. A retune that shortens a channel, a filter written into the
++// recipe, a transform quietly added to it, or a keyframe stop nudged off its derivation all
++// fail here.
+ //
+ // SCOPE, STATED. Two things this cannot see:
+ //   1. Paint. A frame is not source; whether the mid-dissolve beat really reads as colour
+@@ -184,7 +183,7 @@ const neutralisers = () => ruleFor(NEUTRALISER_SELECTOR);
+ const rootExitKeyframes = (): string[] =>
+     [...declOf(closed(), "animation").matchAll(/glass-vaporize-[\w-]+/g)].map((m) => m[0]);
+ 
+-describe("the vaporize — three channels, three clocks, one direction", () => {
++describe("the vaporize — one clock, one direction", () => {
+     it("spends ONE clock and states no duration of its own", () => {
+         expect(declOf(base(), "--vap-clock")).toBe("var(--exit-overlay-duration)");
+         expect(REGISTERS_CSS).toContain("--exit-overlay-duration:");
+@@ -205,18 +204,17 @@ describe("the vaporize — three channels, three clocks, one direction", () => {
+         const durations = declOf(closed(), "animation")
+             .split(",")
+             .map((leg) => leg.trim().split(/\s+/)[1]);
+-        expect(durations).toHaveLength(3);
++        expect(durations).toHaveLength(2);
+         for (const duration of durations) expect(duration).toBe("var(--vap-clock)");
+         // …and no channel may re-time itself past the shorthand either.
+         expect(hasDecl(closed(), "animation-duration")).toBe(false);
+     });
+ 
+-    it("lands saturation first and blur last, with the panel between them — as STOPS", () => {
++    it("lands the panel first and the filter last — as STOPS", () => {
+         // The desynchronisation the mechanism is made of, carried where it cannot
+         // change the root's lifetime: each channel lands on its own ratio and is PINNED
+         // from that stop through 100%.
+         const landings: Array<[string, number]> = [
+-            ["glass-vaporize-saturate", channelFraction("saturate")],
+             ["glass-vaporize-panel", channelFraction("dim")],
+             ["glass-vaporize-blur", channelFraction("blur")],
+         ];
+@@ -237,24 +235,16 @@ describe("the vaporize — three channels, three clocks, one direction", () => {
+         expect(channelFraction("blur")).toBe(1);
+     });
+ 
+-    it("drives ONE backdrop-filter from THREE animations, which is why the channels are registered", () => {
+-        // Two clocks cannot drive one declaration except through custom properties, and a
+-        // bare var() in a filter function snaps. CWT F-11 / archive §4b.
+-        expect(declOf(closed(), "backdrop-filter")).toBe(
+-            "blur(var(--vap-blur)) saturate(var(--vap-saturate))",
+-        );
+-
+-        expect(rootExitKeyframes()).toEqual([
+-            "glass-vaporize-saturate",
+-            "glass-vaporize-panel",
+-            "glass-vaporize-blur",
++    it("states no filter of its own, so a plate that has none draws none while it leaves", () => {
++        // The keyframe carries the surface's own filter to `none`. A `blur(0px)` written here
++        // would hold a backdrop layer for the whole exit over a Toast that never had one.
++        const recipe = rules.filter((rule) => rule.selector.includes(".glass-vaporize"));
++        expect(recipe.some((rule) => hasDecl(rule, "backdrop-filter"))).toBe(false);
++        expect([...keyframeStops("glass-vaporize-blur")[0].decls]).toEqual([
++            ["backdrop-filter", "none"],
+         ]);
+-
+-        for (const name of ["--vap-saturate", "--vap-blur", "--vap-ink-blur"]) {
+-            expect(PROPERTY_REGS_CSS).toMatch(
+-                new RegExp(`@property\\s+${name}\\s*\\{[^}]*syntax:`),
+-            );
+-        }
++        expect(rootExitKeyframes()).toEqual(["glass-vaporize-panel", "glass-vaporize-blur"]);
++        expect(PROPERTY_REGS_CSS).toMatch(/@property\s+--vap-ink-blur\s*\{[^}]*syntax:/);
+     });
+ 
+     it("is a KEYFRAME exit, never a transition — reka's usePresence has no transitionend path", () => {
+@@ -263,11 +253,9 @@ describe("the vaporize — three channels, three clocks, one direction", () => {
+         expect(hasDecl(closed(), "animation")).toBe(true);
+         expect(hasDecl(closed(), "transition")).toBe(false);
+         expect(hasDecl(closed(), "transition-property")).toBe(false);
+-        // Neither backdrop keyframe writes a `0%`, so the release starts from the
++        // The filter's keyframe writes no `0%`, so the release starts from the
+         // element's own cascaded rung rather than from a value this sheet restates.
+-        for (const name of ["glass-vaporize-saturate", "glass-vaporize-blur"]) {
+-            expect(keyframeStops(name).some((stop) => stop.at === 0)).toBe(false);
+-        }
++        expect(keyframeStops("glass-vaporize-blur").some((stop) => stop.at === 0)).toBe(false);
+     });
+ 
+     it("releases the panel's whole paint — plate, rim AND cast — from one keyframe", () => {
+@@ -399,7 +387,7 @@ describe("the vaporize — composition with the reveal it does not replace", ()
+         // `.glass-reveal[data-state="closed"]` carries a squished scale, `opacity: 0` and a
+         // filter blur as its non-supporting-engine floor. Statics apply on frame one. An
+         // `opacity < 1` element also composites its backdrop-filter result at that alpha,
+-        // which would collapse all three channels onto one clock.
++        // which would collapse the channels onto one clock.
+         expect(REVEAL_CSS).toContain('.glass-reveal[data-state="closed"]');
+         expect(declOf(neutralisers(), "opacity")).toBe("1");
+         expect(declOf(neutralisers(), "scale")).toBe("none");

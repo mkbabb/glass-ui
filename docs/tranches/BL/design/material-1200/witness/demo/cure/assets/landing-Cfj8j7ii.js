@@ -1,0 +1,1 @@
+function e(e,t,n){if(e*t<=0)return 0;let r=2*Math.PI/n*Math.abs(t);return Math.sign(e)*Math.min(Math.abs(e),r)}export{e as t};
