@@ -229,5 +229,45 @@
        (_shared/field/control.css). A class the site passes still wins. */
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
+        padding-block: 0.5rem;
+        --_select-lines: 1;
+        --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
+    }
+
+    /* THE HEIGHT GIVES WAY TO THE WORDS. The trigger is as tall as its rung, or as a
+       height the site sets, and never shorter than the value it holds, so text a reader
+       has enlarged makes it taller. The value takes one line up to a 30px line, which no
+       shipped size reaches, and past it the lines it needs. An engine without unit
+       division keeps the one line.
+       The least height counts the block padding, which paints nothing round a centred line
+       in a set height, so under a mouse it is nought there, a site's own too, and opens
+       past that line. On touch it makes one line the touch target's height, whatever a
+       padding class says, so the least height holds the target and still follows the words.
+       A trigger whose class leaves its height to its content keeps its padding: it grows
+       of itself. */
+    @supports (-webkit-line-clamp: calc(1lh / 1px)) {
+        [data-slot="select-trigger"] {
+            --_select-lines: calc(1 + 9 * clamp(0, (1lh - 30px) / 1px, 1));
+        }
+    }
+    [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+        min-block-size: fit-content;
+        padding-block: var(--_select-pad);
+    }
+    @media not (pointer: coarse) {
+        [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+            padding-block: var(--_select-pad) !important;
+        }
+    }
+    @media (pointer: coarse) {
+        [data-slot="select-trigger"] {
+            --_select-pad: max(
+                clamp(0px, 1lh - 30px, 0.25rem),
+                (var(--touch-target, 2.75rem) - 1lh - 2px) / 2
+            );
+        }
+        [data-slot="select-trigger"][class*="py-"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+            padding-block: var(--_select-pad) !important;
+        }
     }
 }

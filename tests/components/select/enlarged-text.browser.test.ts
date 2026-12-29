@@ -1,0 +1,98 @@
+// A Select trigger is never shorter than its value. At the usual text size each trigger is
+// the height its rung, its class or its site's rule gives it, with the value on one line; at
+// twice the text size the value wraps and all of it shows. The text alone is enlarged, as a
+// browser's text size does it: rem lengths stay. Light and dark, at 1440 and at 390 under a
+// mouse and a finger, in the engine `GLASS_BROWSER` names.
+
+import type { Browser } from "playwright";
+import { afterAll, beforeAll, describe, expect, it } from "vitest";
+import { buildPage, engineName, launch, type Built } from "../presentations/harness";
+
+let browser: Browser;
+let built: Built;
+
+beforeAll(async () => {
+    built = await buildPage(false, "../select/enlarged-text.fixture.ts");
+    browser = await launch();
+}, 180_000);
+
+afterAll(async () => {
+    await browser?.close();
+});
+
+/** Each trigger's height, how many lines its value takes, and how much of the value is cut
+ *  by the value's own box or stands outside the trigger. */
+const read = () =>
+    Object.fromEntries(
+        [...document.querySelectorAll<HTMLElement>('[data-slot="select-trigger"]')].map((trigger) => {
+            const value = trigger.querySelector("span")!;
+            const box = trigger.getBoundingClientRect();
+            const own = value.getBoundingClientRect();
+            return [
+                trigger.parentElement!.id,
+                {
+                    height: Math.round(box.height * 10) / 10,
+                    lines: Math.round(value.clientHeight / parseFloat(getComputedStyle(value).lineHeight)),
+                    cut: Math.max(value.scrollHeight - value.clientHeight, box.top - own.top, own.bottom - box.bottom),
+                },
+            ];
+        }),
+    );
+
+const enlarge = () => {
+    for (const el of document.querySelectorAll<HTMLElement>('[data-slot="select-trigger"]')) {
+        const { fontSize, lineHeight } = getComputedStyle(el);
+        el.style.fontSize = `${parseFloat(fontSize) * 2}px`;
+        el.style.lineHeight = `${parseFloat(lineHeight) * 2}px`;
+    }
+};
+
+/** The heights 11.4.1 draws, for a mouse at 1440 and at 390, and for a finger at 390. */
+const HEIGHTS: Record<string, readonly [number, number, number]> = {
+    rung: [40, 40, 50],
+    "small rung": [28, 28, 44],
+    "set by class": [32, 32, 44],
+    "set by class, padded": [32, 32, 44],
+    "set by rule": [32, 32, 44],
+    "padded by rule": [40, 40, 50],
+    "a least height": [44, 44, 50],
+    "its content's": [42.6, 39, 44],
+    "its content's, fit": [42.6, 39, 44],
+    "its content's, over a least": [42.6, 39, 44],
+};
+
+const CELLS = (["light", "dark"] as const).flatMap((scheme) =>
+    ([[1440, false], [390, false], [390, true]] as const).map(([width, touch]) => ({ scheme, width, touch })),
+);
+
+describe("a Select trigger grows with its text", () => {
+    for (const { scheme, width, touch } of CELLS)
+        it(`${engineName} ${scheme} ${width}${touch ? " touch" : ""}`, async () => {
+            const context = await browser.newContext({ colorScheme: scheme, viewport: { width, height: 900 }, hasTouch: touch, isMobile: touch });
+            try {
+                const page = await context.newPage();
+                await page.setContent(`<!doctype html><html><head><meta name="viewport" content="width=device-width"><style>${built.sheet}</style></head><body></body></html>`);
+                await page.addScriptTag({ content: built.bundle });
+                await page.evaluate((dark) => (window as unknown as { fixture: { mount(d: boolean): void } }).fixture.mount(dark), scheme === "dark");
+                await page.waitForTimeout(150);
+                expect(await page.evaluate(() => matchMedia("(pointer: coarse)").matches)).toBe(touch);
+
+                const usual = await page.evaluate(read);
+                for (const [name, trigger] of Object.entries(usual)) {
+                    expect(trigger.height, `${name}: its height`).toBeCloseTo(HEIGHTS[name]![touch ? 2 : width === 390 ? 1 : 0], 0);
+                    expect(trigger.lines, `${name}: its lines`).toBe(1);
+                }
+
+                await page.evaluate(enlarge);
+                const twice = await page.evaluate(read);
+                for (const [name, trigger] of Object.entries(twice)) {
+                    // A least height of the site's own is the one it asked for.
+                    if (name === "a least height") continue;
+                    expect(trigger.lines, `${name}: its lines at twice the size`).toBeGreaterThan(1);
+                    expect(trigger.cut, `${name}: what is cut at twice the size`).toBeLessThanOrEqual(1);
+                }
+            } finally {
+                await context.close();
+            }
+        }, 60_000);
+});
