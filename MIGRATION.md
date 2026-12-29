@@ -69,6 +69,8 @@ the new ink unless it sets that too.
   `--pad-room` or `--pad-plate`.
 - **A Select trigger is as wide as its value** outside a LabeledField: add `class="w-full"` where it should
   fill.
+- **With a mouse a Select trigger takes no block padding from your CSS.** One whose CSS leaves its height to
+  the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
 - **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
 - **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
   target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on

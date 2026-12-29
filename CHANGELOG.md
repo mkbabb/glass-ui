@@ -293,6 +293,15 @@ Changed:
 - **EasingPicker draws the mode being edited alone.** The other mode's faint line is gone.
   Each preset has a drawing of its curve beside its name, and `:presets="false"` leaves the
   list out for a page with its own gallery.
+- **The row a key moves to in a DataTable comes into view.** ArrowDown, ArrowUp, Home and End moved
+  the focus and scrolled nothing, so in a long table the focused row went out of sight. The
+  row now comes in by the least distance: first in the table's own box, clear of the header
+  that sticks there, then in each box around it, and last in the page. It holds in the table and
+  in the cards. A row already in view moves nothing, nothing moves sideways, and a held key
+  scrolls at once, whatever `scroll-behavior` you set. Your `scroll-padding` and the row's
+  `scroll-margin` count. If your page has a bar fixed over it, `scroll-padding-top` on the root
+  keeps rows out from under it. A press on a row still scrolls nothing. If you scroll the row in
+  yourself, from `focusin` say, you can drop that.
 - In a long PagerDots rail that has less room than its dots need, the mark sits on its dot. It
   could stand a pixel or two off.
 
@@ -375,7 +384,6 @@ Fixed there:
 | a glass field in a disabled `<fieldset>` | looked as usual, and a RadioGroup and a Slider still worked | disabled, in its looks and in fact |
 | the text of a sortable row and of a static Chip | could not be selected | can be |
 | a Select's height when its text is enlarged | 40px, the text cut | grows with the text |
-| a Select trigger with `h-auto` and a `min-h-*` under 42px | 42.6px | its own floor: `h-auto min-h-8` is 32px |
 | the caption and the column heads of a Table | `--muted-foreground`, 4.30:1 in light | `--muted-foreground-strong`, over 4.5:1; lighter in dark |
 | the label of a Metric in the `cell` posture | `--muted-foreground` | `--muted-foreground-strong`, a shade darker in light and lighter in dark |
 
@@ -438,16 +446,22 @@ Fixed:
   The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
   its near edge to it.
   A spectrum slider's thumb now has its full 44px on touch, where it had 40.
+- **A mark you draw in a Slider thumb's `::after` stays where you put it**, with a mouse and on touch,
+  whichever sheet loads first. The thumb's part of the target is that `::after`, and on touch it
+  used to move your mark up and along with the value. A rule of yours there, a mark or a
+  reach, is then the whole of that thumb's target; the band keeps its own.
 - **A Slider's `aria-label` is on its thumbs only.** It was on the wrapper too, where a name is
   not allowed. A selector such as `.glass-slider[aria-label="…"]` no longer matches; use
   `[role="slider"][aria-label="…"]`.
 - **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
-  taller. At the usual sizes every height is the one you had: 40px, or yours, whether you set
-  it by class (`h-8`), in CSS (`height: 32px`) or by the rung (`--control-h-md`). Those are now
-  the least height, so text a reader enlarges is never cut. Two cases aren't covered. A trigger
-  with a `min-h-*` of its own and no `h-*` keeps its height; add `h-auto` and it grows. One
-  with `h-auto` already is as tall as its `min-h-*`, as the table says, or as its words where
-  it has none.
+  taller, where it was cut. With a mouse, at the usual sizes, every height is the one you had: 40px, or
+  yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`) or your CSS
+  (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes.
+  - A trigger with a `min-height` of your own and no height keeps to it when the text grows. Add
+    `h-auto` and it grows.
+  - With a mouse, a trigger takes no block padding from your CSS, since it painted nothing round a
+    centred value in a set height. If your CSS leaves the height to the content (`height: auto`)
+    and pads it, add the class `h-auto`, or that padding goes.
 - **A step of a Carousel that shows both dots and a counter is announced once**, where each
   part announced it. A DeckStage and the dots inside it do the same. Dots that follow
   something else, such as the photos on one slide, still speak for themselves.
