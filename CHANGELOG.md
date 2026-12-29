@@ -454,11 +454,19 @@ Fixed:
   not allowed. A selector such as `.glass-slider[aria-label="…"]` no longer matches; use
   `[role="slider"][aria-label="…"]`.
 - **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
-  taller, where it was cut. With a mouse, at the usual sizes, every height is the one you had: 40px, or
+  taller, where it was cut. With a mouse, at the usual sizes, a trigger keeps the height it had: 40px, or
   yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`) or your CSS
-  (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes.
-  - A trigger with a `min-height` of your own and no height keeps to it when the text grows. Add
-    `h-auto` and it grows.
+  (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
+  a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows.
+  These heights move with a mouse, all from what your page adds:
+  - **Large type.** A line over 30px reads as enlarged text, so a value too long for one line wraps and
+    the trigger grows with it. At 40px before, `text-2xl` goes to 102px where the value takes three
+    lines. `text-heading`, `text-title`, `leading-10` and larger type in your own CSS do the same. A value
+    that fits on one line stays on one. For one line always, set `-webkit-line-clamp: 1` on the trigger's `span`.
+  - **`h-full` or `h-1/2` in a parent with no height, and `size-fit`.** The trigger is as tall as its
+    line, 26.6px. Use `h-auto` and it's 42.6px, as `h-full` was.
+  - **`p-0` or `py-0` beside `h-auto` or `h-fit`.** The padding goes now, so 42.6px becomes 26.6px.
+  - **A height under one line and its border.** `h-6` is 26.6px.
   - With a mouse, a trigger takes no block padding from your CSS, since it painted nothing round a
     centred value in a set height. If your CSS leaves the height to the content (`height: auto`)
     and pads it, add the class `h-auto`, or that padding goes.

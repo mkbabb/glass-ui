@@ -72,6 +72,10 @@ the new ink unless it sets that too.
 - **With a mouse a Select trigger takes no block padding from your CSS.** One whose CSS leaves its height to
   the content (`height: auto`) and pads it takes the class `h-auto`, and keeps the padding.
 - **A horizontal LabeledField** stacks when the field, and not the window, is narrow: under 36rem.
+- **A Select trigger in large type grows with a long value.** A line over 30px (`text-2xl`, `text-heading`,
+  `text-title`, `leading-10`) reads as enlarged text and wraps. For one line, set `-webkit-line-clamp: 1` on
+  the trigger's `span`. A trigger with `h-full` in a parent with no height, or `size-fit`, is 26.6px tall:
+  use `h-auto`.
 - **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
   target as an area around them. A `glass-hit` element after a Button's content carries it, so a rule on
   a Button's `:last-child` or `space-x-*` finds one more child.
