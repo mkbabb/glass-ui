@@ -369,8 +369,10 @@
            the two values this rule set already carries: engagement (hover / focus / drag)
            keeps its full headroom at every rung, and nothing is minted to say so. */
         opacity: calc(0.45 + ((0.85 - 0.45) / 2) * clamp(0, var(--detent-t), 1));
+        /* Its width rides the dock spring and holds still under Reduce Motion; its α is
+           an effect, on the effect clock, so it still fades there. */
         transition:
-            opacity var(--spring-dock-duration) var(--spring-dock),
+            opacity var(--duration-fast) var(--ease-standard),
             inline-size var(--spring-dock-duration) var(--spring-dock);
     }
 
@@ -396,12 +398,6 @@
         [data-slot="sheet-detent-handle"]:focus-visible > [data-slot="sheet-detent-grip"]
     ) {
         box-shadow: 0 0 0 3px var(--focus-ring-color);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        :where([data-slot="sheet-detent-grip"]) {
-            transition: none;
-        }
     }
 
     /* ── THE SHARED ROW ────────────────────────────────────────────────────────────────
@@ -549,6 +545,10 @@
             --glass-level: 0;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+    :where(:root[data-glass="opaque"] [data-slot="sheet-content"][data-surface="glass"][data-scrim="strong"]:not(.dark *)) {
+        --glass-level: 0;
+    }
 
     :where([data-slot="glass-graded-halo"]) {
         position: fixed;
@@ -588,23 +588,23 @@
      * a second set that could diverge from it under `direction: rtl`. */
     :where([data-slot="glass-graded-halo"][data-side="top"]) {
         --sheet-edge-direction: to top;
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-end-start-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="bottom"]) {
         --sheet-edge-direction: to bottom;
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="left"]) {
         --sheet-edge-direction: to left;
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-start-end-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="glass-graded-halo"][data-side="right"]) {
         --sheet-edge-direction: to right;
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-surface);
     }
 
     /* THE SAMPLER'S SIZE IS CONSTANT ON THE DETENTED ARM — and only its SIZE.
@@ -651,6 +651,17 @@
         :where([data-slot="glass-graded-halo"]) {
             display: none;
         }
+    }
+    /* The site's opaque tier (glass/a11y-fallback.css) takes the halo away as the
+       brackets do, and a flip at run time fades it first: its opacity (over the inline
+       fade glass writes on a detented or reduced sheet) on the effect clock, then
+       `display: none`, so it leaves no backdrop filter at rest. */
+    :where(:root[data-glass="opaque"] [data-slot="glass-graded-halo"]) {
+        opacity: 0 !important;
+        display: none;
+        transition:
+            opacity var(--duration-fast) var(--ease-standard),
+            display var(--duration-fast) allow-discrete;
     }
 
     /* Top/bottom sheets span the full width and anchor to their edge. */
@@ -828,20 +839,20 @@
     }
 
     :where([data-slot="sheet-content"][data-side="top"]) {
-        border-end-start-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-end-start-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="bottom"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-start-end-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-start-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="left"]) {
-        border-start-end-radius: var(--radius-3xl);
-        border-end-end-radius: var(--radius-3xl);
+        border-start-end-radius: var(--radius-surface);
+        border-end-end-radius: var(--radius-surface);
     }
     :where([data-slot="sheet-content"][data-side="right"]) {
-        border-start-start-radius: var(--radius-3xl);
-        border-end-start-radius: var(--radius-3xl);
+        border-start-start-radius: var(--radius-surface);
+        border-end-start-radius: var(--radius-surface);
     }
 
     /* A plate flush with the viewport's edge (`data-flush`, read by the sheet as it opens

@@ -128,12 +128,10 @@
         min-block-size: var(--control-h-md);
         place-items: center;
         border: 1px solid color-mix(in srgb, var(--border) 40%, transparent);
-        /* A single square-ish glyph target on a floating plate is the pill's case, not
-         * the button rung's — the same reading `--radius-button`'s own one-consumer
-         * standing was struck on. The box is already ≥44px under a coarse pointer via
-         * the shared `[data-control-target]` floor (`utilities/responsive.css`), so no
-         * second hit-area mechanism is minted here to say the same thing twice. */
-        border-radius: var(--radius-circle);
+        /* A glyph target on a floating plate reads the control role, as an icon-only
+         * Button does. The box is already ≥44px under a coarse pointer via the shared
+         * `[data-control-target]` floor (`utilities/responsive.css`). */
+        border-radius: var(--radius-control);
         background: color-mix(in srgb, var(--card) 70%, transparent);
         color: var(--muted-foreground);
         box-shadow: var(--shadow-sm);
@@ -169,6 +167,29 @@
         block-size: 100%;
     }
 
+    /* A HEAD ROW. When a site puts a row in flow in `#fullscreen-chrome` (anything there
+       but a positioned `data-part="trigger"`), the expanded panel is a column: the head
+       row at its own height, then the content, and content sized to the panel
+       (`block-size: 100%`) gives up the row's height, so its foot stays at the viewport's
+       foot. The panel's direct children are then the column's items: one with no width of
+       its own spans the panel, and their margins do not collapse. glass's own button, or a
+       site's own `data-part="trigger"`, takes no row, and the panel stays a block. */
+    .expandable-container[data-state="expanded"]
+        > [data-part="panel"]:has(> .expandable-container__chrome > :not([data-part="trigger"])) {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > * {
+        flex: none;
+    }
+
+    /* The collapse button stays above the content it sits in, as it stood above the panel
+       before the chrome moved inside it. */
+    .expandable-container[data-state="expanded"] > [data-part="panel"] > .expandable-container__chrome > [data-part="trigger"] {
+        z-index: var(--z-controls);
+    }
+
     .expandable-container__icon {
         inline-size: var(--icon-sm);
         block-size: var(--icon-sm);
@@ -184,8 +205,8 @@
 
         /* The spatial leg drops; the arrival and the departure still read. A 0.12s
          * opacity fade is the house's reduced rung, not a cut, which would have the room
-         * appear and vanish with no event at all. The clocks are `!important` so the
-         * reduced-motion fallback, a later layer, does not zero them. */
+         * appear and vanish with no event at all. The clocks are `!important`, so no other
+         * layered rule replaces them. */
         .expandable-container[data-state="expanded"] > [data-part="panel"],
         .expandable-container[data-state="expanded"][data-leaving] > [data-part="panel"] {
             scale: none;

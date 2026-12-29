@@ -51,11 +51,12 @@ export function useProvideCarousel(
 
     // The inertial travel arm. It commits the settled index from the platform's
     // own snap signal and feeds the continuous channel off the same scroll.
-    useDeckSnap({ strip: viewport, deck });
+    const { moving } = useDeckSnap({ strip: viewport, deck });
 
     const context: CarouselContext = {
         deck,
         viewport,
+        moving,
         setCount: (n: number) => {
             count.value = n;
         },

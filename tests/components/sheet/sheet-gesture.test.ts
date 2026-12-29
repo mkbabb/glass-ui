@@ -128,8 +128,7 @@ describe("gate:G-SHEET-GESTURE — the release integrates the energy it was give
         // different route. They are checked for AGREEMENT, not asserted identical: the
         // numeric solve also requires the velocity inside the band, so the two separate
         // where a row is critically damped. The engine rides `dock` and `bloom`, and it
-        // is those two that must agree. (The `-settle` token is the curve's 0.1 %
-        // horizon, not the band.)
+        // is those two that must agree. (The `-settle` token is that band settle.)
         for (const name of ["dock", "bloom"] as const) {
             const published = springBandSettleSeconds(springPreset(name));
             const analytic = settleHorizon(springPreset(name));

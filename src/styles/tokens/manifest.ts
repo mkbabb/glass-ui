@@ -32,6 +32,7 @@ export const semanticTokens = {
         "--overlay-pad-inline", "--overlay-pad-block", "--card-pad",
     ],
     radius: [
+        "--radius-mark", "--radius-control", "--radius-surface",
         "--radius", "--radius-sm", "--radius-xl", "--radius-2xl",
         "--radius-pill", "--radius-circle", "--radius-stadium", "--radius-bar", "--radius-card", "--radius-media",
         "--radius-button",

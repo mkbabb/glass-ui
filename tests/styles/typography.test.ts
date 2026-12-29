@@ -31,7 +31,7 @@ describe("proportional headline and kicker", () => {
    THE DEFECT IT LOCKS OUT is not a size, it is a token CLASS. The alert root bound
    `--control-text` (= `--type-small` × `--ui-scale`, `tokens/sizing.css`) and the title
    inherited it, while the description bound the bare `--type-small`. `--ui-scale` is the
-   coarse-pointer comfort scalar (1 fine, 1.5 coarse), so the title:body ratio was 1.00 on
+   coarse-pointer comfort scalar (1 fine, 1.25 coarse), so the title:body ratio was 1.00 on
    a mouse and 1.50 on a finger — the ladder inverted itself with the pointer class, and
    the coarse title reached 24.6px, which is what made a `line-clamp-1` look necessary.
    Reading BOTH steps off the content scale is what makes the ratio a constant:

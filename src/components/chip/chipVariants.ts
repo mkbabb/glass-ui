@@ -11,7 +11,8 @@ const SIZE = {
     lg: "gap-2 px-5 py-2 text-base",
 } as const;
 const SHAPE = {
-    pill: "",
+    rounded: "",
+    pill: "glass-chip--pill",
     cell: "glass-chip--cell flex-col gap-1.5 px-2 py-2.5 text-micro",
     icon: "glass-chip--icon aspect-square p-0",
 } as const;
@@ -34,7 +35,7 @@ export interface ChipVariants {
 
 export function chipVariants(options: ChipVariants = {}): string {
     const size = options.size ?? "md";
-    const shape = options.shape ?? "pill";
+    const shape = options.shape ?? "rounded";
     return joinClassValues(
         BASE,
         options.interactive && INTERACTIVE,

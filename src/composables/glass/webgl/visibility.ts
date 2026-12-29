@@ -248,14 +248,11 @@ export function createCanvasVisibility(
         bindIntersectionPark();
     }
 
-    // ── One-shot cold-first-visible entrance bloom ────────────────────
+    // ── One-shot cold-first-visible entrance ──────────────────────────
     // A ONE-SHOT `data-substrate-reveal` ATTRIBUTE the CANVAS-targeted CSS
-    // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to ramp
-    // `filter: brightness()/saturate()` up to the keyframe's lit peak (its 55% stop,
-    // on a monotone `--ease-out`; opacity clamps at 1.0 — only filter: brightness CAN
-    // rise past 1), then settle to the canvas's own no-resting-filter
-    // rest (FIELD bloom, the canvas rect stays scale(1) — no box-zoom gutter).
-    // Compositor-only (EFFECTS-channel,  P1). Fires at FIRST-VISIBLE (a
+    // `@keyframes substrate-reveal-bloom` (viz-reveal.css) reads to fade the canvas in
+    // from transparent: `opacity` alone, on a monotone `--ease-out`, on the compositor
+    // (the canvas rect stays scale(1) — no box-zoom gutter). Fires at FIRST-VISIBLE (a
     // dedicated one-shot IntersectionObserver), NEVER at arm() — a viz arming while
     // content-skipped, below-fold would burn its one-shot on an invisible paint and
     // never materialize on scroll-in. The `revealFired` guard keeps it ONE-SHOT: an

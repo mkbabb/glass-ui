@@ -29,7 +29,8 @@ function split(css: string): { guarded: string; rest: string } {
 describe("a slider's hover rules", () => {
     it("sit under (hover: hover), so a tap leaves no hover look", () => {
         const { guarded, rest } = split(live);
-        expect(guarded).toContain(":hover .slider-range");
+        // The fill has no hover look of its own: a resting mouse grows the ground.
+        expect(guarded).not.toContain(":hover .slider-range");
         expect(guarded).toContain(":hover .slider-thumb");
         expect(rest).not.toContain(":hover");
     });

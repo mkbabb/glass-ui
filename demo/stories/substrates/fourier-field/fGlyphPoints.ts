@@ -1,9 +1,9 @@
 // The ℱ (U+2131 SCRIPT CAPITAL F) outline as a hand-traced, closed point set,
-// normalized to a unit box centered on the origin. It feeds `dftFromPoints`
-// (the forward DFT) so the wordmark egg can reconstruct the glyph as an epicycle
-// curve. A hand-traced set (over SVG `getPointAtLength` on a variable font) is
-// the robust path — deterministic, no font-metrics dependency, and
-// `dftFromPoints` is general so any point set drives it.
+// normalized to a unit box centered on the origin. It feeds `spectrumOf` (the
+// forward transform, from `@mkbabb/fourier`) so the wordmark egg can reconstruct
+// the glyph as an epicycle curve. A hand-traced set (over SVG `getPointAtLength`
+// on a variable font) is the robust path — deterministic, no font-metrics
+// dependency, and the transform is general so any point set drives it.
 //
 // The trace walks ONE continuous stroke that reads as an ℱ: down the slanted
 // stem, a small foot serif, back up, the top bar, and the middle bar — a single

@@ -57,6 +57,9 @@ document.body.style.cssText = [
 ].join(";");
 
 const pages = ["Picker", "Palettes", "Gradient", "Mix", "Extract"];
+/* `?long=1` gives the dock's Select eight options, past the seven a phone opens at the
+   field, so its list rises as a sheet there. */
+const dockPages = params.get("long") ? [...pages, "Contrast", "Harmony", "Export"] : pages;
 const view = ref("Picker");
 const plain = ref("Picker");
 const open = ref(false);
@@ -89,7 +92,7 @@ createApp({
                                     h(SelectValue, { class: "sr-only" }),
                                 ]),
                                 h(SelectContent, { class: "min-w-[12rem]", "data-testid": "x-select-content", ...onLeave("x-select-content") }, () =>
-                                    pages.map((p) => h(SelectItem, { value: p, "data-testid": `x-opt-${p}` }, () => p)),
+                                    dockPages.map((p) => h(SelectItem, { value: p, "data-testid": `x-opt-${p}` }, () => p)),
                                 ),
                             ],
                         ),

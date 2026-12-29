@@ -15,9 +15,10 @@
 // `src/styles/view-transition.css`
 // (the `.gl-list-item` group recipe + `--vt-*` tokens).
 //
-// Unsupported engines and reduced motion share one immediate state-update path;
-// neither captures snapshots. The paired CSS PRM rule is a defensive floor for
-// direct native callers outside this helper.
+// An engine with no API takes the immediate state-update path and captures no
+// snapshot. Reduced motion is not a reason to skip the transition: the paired CSS
+// rule turns every view transition into a cross-fade of 150 ms or less with
+// nothing travelling, so the swap still eases under Reduce Motion.
 //
 // Consumers performing re-rank and dialog reveal import `startViewTransition` from
 // `@mkbabb/glass-ui/motion-core`, call `startViewTransition(() => render())`,
@@ -76,17 +77,6 @@ export function supportsViewTransitions(): boolean {
     );
 }
 
-/**
- * `prefers-reduced-motion: reduce` matchMedia probe. SSR/no-matchMedia returns
- * false because no reduced-motion preference is available.
- */
-function prefersReducedMotion(): boolean {
-    if (typeof window === "undefined" || typeof window.matchMedia !== "function") {
-        return false;
-    }
-    return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
 /** The typed object overload and its matching selector arrived after the callback
  *  API. Use the selector as the capability probe so callback-only Safari builds
  *  never receive an object they reject. */
@@ -134,18 +124,14 @@ export function startViewTransition(
             ? undefined
             : (document as DocumentWithViewTransition);
 
-    // The single instant path covers no API and reduced motion. Run `mutate`
+    // The single instant path covers an engine with no API. Run `mutate`
     // directly (awaited so an
     // async navigation completes before `finished` resolves), NO snapshot. The
     // `async` IIFE normalizes BOTH a sync-throwing AND an async-rejecting `mutate`
     // into one settled promise (the function boundary catches the sync throw), so
     // `finished` settles cleanly in every case — a `Promise.resolve(mutate())`
     // alone would let a SYNCHRONOUS throw escape before the chain attaches.
-    if (
-        !doc ||
-        typeof doc.startViewTransition !== "function" ||
-        prefersReducedMotion()
-    ) {
+    if (!doc || typeof doc.startViewTransition !== "function") {
         return runInstant(mutate);
     }
 

@@ -42,6 +42,13 @@ import { provideToggleGroupContext, type ToggleItemEntry } from "./context";
 export interface ToggleGroupProps extends ControlProps {
     /** `single` — a one-of-N chooser. `multiple` — N independent toggles. */
     type: SelectionMode;
+    /**
+     * Whether an arrow key also chooses, in a `single` group. `"automatic"` (the default)
+     * chooses the item the arrow reaches, as a radio group does; `"manual"` moves focus
+     * only, and Enter or Space chooses, for a group whose choice opens or costs something.
+     * A `multiple` group is always manual.
+     */
+    activation?: "automatic" | "manual";
     orientation?: Orientation;
     size?: ControlSize;
     class?: HTMLAttributes["class"];
@@ -92,9 +99,9 @@ const selection = useSelectionGroup<{ value: SelectionValue; disabled: boolean }
     /* MODE-DERIVED, never flat. `automatic` activation fires the engine's `select`
      * on every arrow move, and `select` in `multiple` mode TOGGLES membership — so a
      * flat `automatic` would have arrows flip every item they crossed. `single` is
-     * the native radio behaviour (arrows move AND choose); `multiple` moves focus
-     * only and commits on Space/Enter. */
-    activation: computed(() => (props.type === "single" ? "automatic" : "manual")),
+     * the native radio behaviour (arrows move AND choose) unless the page asks for
+     * `manual`; `multiple` moves focus only and commits on Space/Enter. */
+    activation: computed(() => (props.type === "single" ? (props.activation ?? "automatic") : "manual")),
     containerRef,
     buttonRefs,
     /* indicatorRef DELIBERATELY OMITTED — see the header. What that omission actually

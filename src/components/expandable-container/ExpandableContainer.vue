@@ -42,28 +42,27 @@
                     </slot>
                 </div>
 
-                <div class="expandable-container__chrome" :hidden="!placed">
-                    <slot
-                        name="fullscreen-chrome"
-                        :collapse="collapse"
-                        :label="collapseLabel"
-                        :fullscreen="true"
-                    >
-                        <button
-                            type="button"
-                            data-part="trigger"
-                            data-control-target
-                            data-mode="collapse"
-                            :data-position="buttonPosition"
-                            :aria-label="collapseLabel"
-                            @click="collapse"
-                        >
-                            <Minimize2 class="expandable-container__icon" aria-hidden="true" />
-                        </button>
-                    </slot>
-                </div>
-
                 <div ref="panelEl" data-part="panel">
+                    <div class="expandable-container__chrome" :hidden="!placed">
+                        <slot
+                            name="fullscreen-chrome"
+                            :collapse="collapse"
+                            :label="collapseLabel"
+                            :fullscreen="true"
+                        >
+                            <button
+                                type="button"
+                                data-part="trigger"
+                                data-control-target
+                                data-mode="collapse"
+                                :data-position="buttonPosition"
+                                :aria-label="collapseLabel"
+                                @click="collapse"
+                            >
+                                <Minimize2 class="expandable-container__icon" aria-hidden="true" />
+                            </button>
+                        </slot>
+                    </div>
                     <slot :fullscreen="placed" />
                 </div>
             </div>
@@ -94,7 +93,10 @@ defineOptions({ inheritAttrs: false });
  * (`configurator/styles.css` §0: "the stage remains outside every filtered
  * ancestor"), and the scrim takes no rung on the glass ladder in any case. It paints
  * `--overlay-scrim` and nothing else; a consumer's own plate paints INSIDE
- * `[data-part="panel"]`, where it belongs.
+ * `[data-part="panel"]`, where it belongs. The fullscreen chrome sits inside the panel
+ * too, ahead of the content, so a plate on the panel holds a head row and the content
+ * together, and the chrome comes and goes with the panel; with a head row there, the
+ * expanded panel lays the two out as a column (`styles.css`).
  *
  * The template below is comment-free on purpose: `<FocusScope as-child>` merges a
  * SINGLE child vnode, and a template comment is a vnode. One added comment cost this

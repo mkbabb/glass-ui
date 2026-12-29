@@ -10,7 +10,7 @@
         height: var(--dark-mode-toggle-size);
         padding: var(--dark-mode-toggle-padding);
         border: 0;
-        border-radius: var(--radius-circle);
+        border-radius: var(--radius-control);
         color: var(--foreground);
         background: transparent;
         opacity: 0.8;
@@ -104,15 +104,5 @@
 
     :where(.dark) .dark-mode-toggle-button .toggle-circle {
         transform: translateX(-15%);
-    }
-}
-
-@layer components {
-    @media (prefers-reduced-motion: reduce) {
-        .dark-mode-toggle-button,
-        .dark-mode-toggle-button .toggle-sun,
-        .dark-mode-toggle-button .toggle-circle {
-            transition: none;
-        }
     }
 }

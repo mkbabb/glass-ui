@@ -1,4 +1,4 @@
-import type { HTMLAttributes } from "vue";
+import type { HTMLAttributes, Ref } from "vue";
 import type { DeckAxis, DeckCore } from "../deck";
 
 /* The carousel's own vocabulary. It is small now, because the carousel is a
@@ -43,6 +43,8 @@ export interface CarouselContext {
     deck: DeckCore;
     /** The scroll container the travel arm drives. */
     viewport: { value: HTMLElement | null };
+    /** The strip is moving (a gesture, a fling, a turn), until it rests. */
+    moving: Readonly<Ref<boolean>>;
     /** Report the live member count (the content half owns the DOM). */
     setCount: (n: number) => void;
     /** The resolved props the register reads. */

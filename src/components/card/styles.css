@@ -32,27 +32,35 @@
        what puts a value off-series (0.86 × 12 = 10.32), which is why C13 ruled
        "one rung down, all rungs" against the scalar. TYPE takes no part in
        either: no type rung appears in sizing.css's arm and none appears below. */
+    /* Every card publishes its corner and its pad on the radius relay (theme/radius.css),
+       as a Dialog and a Sheet publish theirs, so the plate's clip, an inner rule drawn on
+       `::after` and a nested surface that derives its corner from `--radius-ctx` follow
+       this card's corner, never one inherited from a Dialog or a Sheet around it. */
     .card {
         --card-pad: var(--space-body); /* 12 */
         --card-gap: var(--space-atom); /* 8 — intra-group */
         --card-group-gap: var(--space-body); /* 12 — group ↔ group */
-        border-radius: var(--radius-card); /* 16 */
+        --radius-ctx: var(--radius-card); /* the surface role, 10 */
+        --radius-inset: var(--card-pad);
+        border-radius: var(--radius-ctx);
         color: var(--card-foreground);
     }
 
-    /* The room's corner, the rung Dialog and Sheet read (theme/radius.css). It is
-       published on the relay, as the Dialog publishes its own, so the plate's clip and a
-       nested surface that derives its corner from `--radius-ctx` follow it. */
+    /* The room keeps its pad and draws the card's corner, the surface role that
+       Dialog and Sheet read too. */
     .card[data-corner="room"] {
-        --radius-ctx: var(--radius-3xl); /* 24 */
-        --radius-inset: var(--card-pad);
-        border-radius: var(--radius-ctx);
+        --card-pad: var(--space-family); /* 20 */
     }
 
     .card[data-size="sm"] {
         --card-pad: var(--space-atom); /* 8 */
         --card-gap: var(--space-residue); /* 4 */
         --card-group-gap: var(--space-atom); /* 8 */
+    }
+
+    /* A small room card is one rung down, as a small card is. */
+    .card[data-corner="room"][data-size="sm"] {
+        --card-pad: var(--space-body); /* 12 */
     }
 
     /* ── EDGE — one ink, two arms, keyed on the elevation the plate declares.
@@ -72,28 +80,26 @@
         --glass-border-rung: oklch(from var(--foreground) l c h / var(--ink-edge));
     }
 
-    /* ── CAST — the role shadow COMPOSES; it never substitutes.
-       `[data-material][data-shadow]` (glass/material-roles.css, (0,2,0)) replaced
-       the rung's whole stack with the single role leg, so the DEFAULT card — the
-       one plate in the library that declares itself elevated — resolved one leg
-       and zero white channels: the elevated card was the deader material. The
-       list is stated ONCE here and composed twice (the focus rule appends to it),
-       and it is scoped to the resting rung because that is the rung `elevated`
-       resolves to; every other rung keeps the ladder's own stack untouched.
-       (W-SURFACE-MATERIAL deletes material-roles.css whole, which cures the
-       substitution for every non-card Surface a fortiori — C-2.) */
+    /* ── CAST — the rim and ONE outer layer, `--card-cast-rung`, which reads
+       `--shadow-card` (the resting tier's lift by default). A site sets its cards flat
+       with one line, `--shadow-card: 0 0 #0000`, and keeps the rim; it lifts one card
+       by re-pointing that card's `--card-cast-rung`, as a card whose face is one button
+       does on focus. The list is stated ONCE here and composed twice (the focus rule
+       appends to it). */
     .card {
-        --card-cast-rung: var(--glass-shadow-resting);
-        --card-cast:
-            var(--glass-material-rim), var(--glass-under-shadow-default),
-            var(--card-cast-rung), var(--shadow-card);
+        --card-cast-rung: var(--shadow-card);
+        --card-cast: var(--glass-material-rim), var(--card-cast-rung);
         /* The lift and the edge are the two channels that move; both are light,
            neither is spatial, so both ride the light clock. `.card[role="option"]`
            restates the whole coherent list rather than patching a duration —
            a shorthand is a shorthand. */
         transition:
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
-            border-color var(--engage-control-engage-release) var(--ease-standard);
+            border-color var(--engage-control-engage-release) var(--ease-standard),
+            /* the plate's fill and frost, which `data-glass="opaque"` moves, on the
+               rung's effect clock (glass/ladder.css) */
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard);
     }
 
     .card.glass-resting[data-shadow] {
@@ -125,6 +131,8 @@
             --card-fill var(--engage-control-engage-release) var(--ease-standard),
             box-shadow var(--engage-control-engage-release) var(--ease-standard),
             border-color var(--engage-control-engage-release) var(--ease-standard),
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
             /* the SPATIAL leg rides the press spring, never the light clock */
             scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
@@ -166,6 +174,8 @@
                 --card-fill var(--engage-control-engage-attack) var(--ease-standard),
                 box-shadow var(--engage-control-engage-attack) var(--ease-standard),
                 border-color var(--engage-control-engage-attack) var(--ease-standard),
+                background-color var(--duration-fast) var(--ease-standard),
+                backdrop-filter var(--duration-fast) var(--ease-standard),
                 scale var(--transition-liquid-spatial-duration) var(--transition-liquid-spatial);
         }
 

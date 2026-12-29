@@ -37,6 +37,8 @@ async function openWith(trigger: () => VNode, before: () => VNode[] = () => []) 
             h(SelectContent, {}, () => [
                 h(SelectItem, { value: "a" }, () => "Linear"),
                 h(SelectItem, { value: "b" }, () => "Spring"),
+                // Eight options: a list of seven or fewer opens at its trigger.
+                ...["c", "d", "e", "f", "g", "h"].map((v) => h(SelectItem, { value: v }, () => v)),
             ]),
         ]),
     ]);

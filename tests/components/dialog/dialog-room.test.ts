@@ -11,7 +11,8 @@
 // gate, no minted multiplier.
 //
 // BORN-RED at HEAD, every clause, measured on a pristine `git archive HEAD` tree:
-//   radius        `rounded-dialog` → --radius-card → 16, not the room rung
+//   radius        `rounded-dialog` → --radius-card → 16, not the room rung (11.4.0: the
+//                 room readers and the card share the surface role, 10)
 //   padding       `[--overlay-pad-inline:--spacing(6)]` + a `*1.272` block multiplier
 //                 → 30.528 / 24, block ≠ inline, and 1.272 is on no series
 //   gutter        none at all — x 0, w 393, innerWidth 393 at the mobile capture
@@ -21,7 +22,7 @@
 //   alignment     `text-center sm:text-left` → a per-viewport alignment flip
 //
 // MUTATIONS THAT BITE: drop the inline gutter clamp → RED · restore any `sm:`-gated gap
-// or alignment → RED · re-mint `*1.272` → RED · put the plate back on the card rung → RED.
+// or alignment → RED · re-mint `*1.272` → RED · take the plate off the surface role → RED.
 
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
@@ -62,8 +63,8 @@ const close = () =>
     blockOf(dialogCss(), /:where\(\[data-slot="dialog-close"\]\)\s*\{([^}]*)\}/);
 
 describe("G-DLG-ROOM · the plate is a room", () => {
-    it("rounds on the room rung, not the card", () => {
-        expect(declOf(plate(), "border-radius")).toBe("var(--radius-3xl)");
+    it("rounds on the surface role, the card's corner", () => {
+        expect(declOf(plate(), "border-radius")).toBe("var(--radius-surface)");
     });
 
     it("pads block === inline on ONE named rung, with no minted multiplier", () => {
@@ -158,10 +159,10 @@ describe("G-DLG-ROOM · the type pair is one derived interval", () => {
 });
 
 describe("G-DLG-ROOM · the ✕ is a real target with real states", () => {
-    it("carries the 44px touch floor and the circle", () => {
+    it("carries the 44px touch floor and the control corner", () => {
         expect(declOf(close(), "inline-size")).toBe("var(--touch-target)");
         expect(declOf(close(), "block-size")).toBe("var(--touch-target)");
-        expect(declOf(close(), "border-radius")).toBe("var(--radius-circle)");
+        expect(declOf(close(), "border-radius")).toBe("var(--radius-control)");
         expect(declOf(close(), "cursor")).toBe("pointer");
     });
 

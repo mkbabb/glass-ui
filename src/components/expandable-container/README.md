@@ -26,6 +26,15 @@ overlay through a disabled/enabled Teleport.
 Use `data-part="trigger|panel"`, `data-mode="expand|collapse"`, and the
 `#expand-trigger`/`#fullscreen-chrome` slots to repaint or replace chrome. These hooks
 share the same `v-model:open`; Teleport, locking, Escape, and focus remain component-owned.
+The `#fullscreen-chrome` slot renders inside `[data-part="panel"]`, ahead of the content,
+so a plate painted on the panel holds the head row and the content as one, and the chrome
+enters and leaves with the panel. A head row in the slot (anything but a positioned
+`data-part="trigger"`) makes the expanded panel a column: the row keeps its own height,
+and content sized to the panel (`block-size: 100%`) takes the rest, its foot at the
+viewport's foot. The panel's direct children are then the column's items, so one with no
+width of its own spans the panel and their margins do not collapse. With the default
+button, or a site's own `data-part="trigger"`, the panel stays a block. The default
+collapse button is positioned over the panel's corner and stays above the content.
 
 ## The origin, the settle and the phase
 

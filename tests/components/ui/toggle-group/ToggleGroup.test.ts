@@ -128,6 +128,33 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         multiple.unmount();
     });
 
+    it("a single group with manual activation moves focus on an arrow and chooses on Enter", async () => {
+        const wrapper = mount(ToggleGroup, {
+            props: { type: "single", modelValue: "one", activation: "manual" },
+            slots: {
+                default: `
+                    <ToggleGroupItem value="one">One</ToggleGroupItem>
+                    <ToggleGroupItem value="two">Two</ToggleGroupItem>
+                    <ToggleGroupItem value="three">Three</ToggleGroupItem>
+                `,
+            },
+            global: { components: { ToggleGroupItem } },
+            attachTo: document.body,
+        });
+        await nextTick();
+        const items = wrapper.findAll("button");
+        items[0]!.element.focus();
+        await items[0]!.trigger("keydown", { key: "ArrowRight" });
+        await nextTick();
+        expect(document.activeElement).toBe(items[1]!.element);
+        expect(wrapper.emitted("update:modelValue")).toBeUndefined();
+        await items[1]!.trigger("keydown", { key: "Enter" });
+        await items[1]!.trigger("click");
+        await nextTick();
+        expect(wrapper.emitted("update:modelValue")?.at(-1)).toEqual(["two"]);
+        wrapper.unmount();
+    });
+
     it("G-TOGGLE-ROLE · the group stamps its own orientation and one invalid grammar", () => {
         const wrapper = mount(ToggleGroup, {
             props: { type: "single", orientation: "vertical", invalid: true },
@@ -343,9 +370,8 @@ describe("W-TOGGLE-ROW — the selection row", () => {
         expect(css).not.toContain("scroll-padding-inline");
         expect(css).not.toContain("overscroll-behavior-inline");
         expect(css).not.toContain("safe center");
-        // The ONE spelling of the stadium that survives is half the item's rung (U/B7
-        // G1-7, the Button's bound).
-        expect(css).toContain("border-radius: calc(var(--toggle-group-item-size) / 2)");
+        // The item reads the control role, the Button's corner.
+        expect(css).toContain("border-radius: var(--radius-control)");
         // Rules whose selector ENDS at the group host — a descendant rule
         // (`.toggle-group[data-size="sm"] .toggle-group__item`) paints the item and
         // is not the group's silhouette.

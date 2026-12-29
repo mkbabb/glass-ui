@@ -24,7 +24,8 @@ parameter currently is. Nothing decorative moves, so anything that moves is deri
 
 `mintSpectrum` runs once per source or seed: forward DFT → hoist the DC term as the fit
 anchor → sort by amplitude → keep a term only if it moves the curve by at least half a
-device pixel at the reference stage. Amplitude order is what makes the assembly claim
+device pixel at the reference stage. The evaluator the fit walks is `@mkbabb/fourier`'s.
+Amplitude order is what makes the assembly claim
 true — every step of the N axis adds the largest remaining correction. The fit is fixed
 under N, so the figure never rescales while you drag.
 

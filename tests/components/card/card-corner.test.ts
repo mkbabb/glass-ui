@@ -1,4 +1,4 @@
-// `corner="room"`: a Card over the page takes the room's corner, 24 px, on the radius relay.
+// `corner="room"`: a Card over the page takes the room's padding and draws the surface corner, on the radius relay.
 import { mount } from "@vue/test-utils";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
@@ -26,12 +26,17 @@ describe("Card corner", () => {
         expect(mount(Card, { props: { corner: "room" } }).classes()).toContain("glass-resting");
     });
 
-    it("publishes the room's corner on the relay and draws its own from it", () => {
-        expect(decls(".card")["border-radius"]).toBe("var(--radius-card)");
-        expect(decls('.card[data-corner="room"]')).toEqual({
-            "--radius-ctx": "var(--radius-3xl)",
-            "--radius-inset": "var(--card-pad)",
-            "border-radius": "var(--radius-ctx)",
-        });
+    it("publishes its corner and its pad on the relay and draws its own corner from it", () => {
+        const card = decls(".card");
+        expect(card["--radius-ctx"]).toBe("var(--radius-card)");
+        expect(card["--radius-inset"]).toBe("var(--card-pad)");
+        expect(card["border-radius"]).toBe("var(--radius-ctx)");
+        // The room draws the card's corner and keeps only its pad.
+        expect(decls('.card[data-corner="room"]')["--radius-ctx"]).toBeUndefined();
+    });
+
+    it("pads the room one rung wider than the card, and a small room one rung down", () => {
+        expect(decls('.card[data-corner="room"]')["--card-pad"]).toBe("var(--space-family)");
+        expect(decls('.card[data-corner="room"][data-size="sm"]')["--card-pad"]).toBe("var(--space-body)");
     });
 });

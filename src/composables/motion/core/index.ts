@@ -96,6 +96,20 @@ export * from "../scroll/useScrollTrigger";
 // the engine-free /motion-core surface (the useScrollTrigger precedent). The dock-search
 // consumer and demo scroll-system header reach it here.
 export * from "../scroll/useScrollChrome";
+// The two-way scroll latch: a unit is in or out, flipped by two IntersectionObservers a
+// scroll root, never on a scroll frame. `useScrollLatch` is the headless observer and
+// `vLatch` the directive that hides a unit that is out and moves it between the two.
+// Both import `vue` only.
+export {
+    useScrollLatch,
+    type ScrollLatch,
+    type ScrollLatchEdge,
+    type ScrollLatchFlip,
+    type ScrollLatchListener,
+    type ScrollLatchOptions,
+    type ScrollLatchState,
+} from "../scroll/useScrollLatch";
+export { vLatch, type ScrollLatchKind } from "../scroll/vLatch";
 // Consumer-side velocity→weight writer +
 // site-local effective-cap derivation (the spike-corrected mechanism: derive the
 // cap AT the consuming element off the live `--motion-weight`, NEVER a :root calc
@@ -114,3 +128,10 @@ export * from "./writeVelocityWeight";
 // the scrollIntoView recenter, reka-free.
 export * from "../morph/useSelectionIndicator";
 export * from "../morph/useSelectionGroup";
+// The strip's overflow reading, each end apart, and its pan by members: SegmentedTabs'
+// own, and a site's door for a strip of its own on `useSelectionGroup`. It imports `vue`
+// only. Named, so the reader SegmentedTabs sizes its feather with stays inside glass.
+export {
+    useStripOverflow,
+    type StripOverflow,
+} from "../../../components/tabs/composables/useStripOverflow";

@@ -426,6 +426,23 @@ describe("useSpringMount — the row is read at each open", () => {
         expect(spy).toHaveBeenCalledTimes(2);
         wrapper.unmount();
     });
+
+    it("rides bloom when no row is named, an entrance that never passes its rest", () => {
+        const spy = vi.spyOn(useSpringModule, "useSpring");
+        const Host = defineComponent({
+            setup() {
+                useSpringMount({ open: ref(false) });
+                return () => h("div");
+            },
+        });
+        const wrapper = vueMount(Host, { attachTo: document.body });
+        const bloom = springPreset("bloom");
+        expect(spy.mock.calls[0][1]).toMatchObject({
+            response: bloom.response,
+            dampingFraction: bloom.dampingFraction,
+        });
+        wrapper.unmount();
+    });
 });
 
 describe("useSpringMount — a held open", () => {

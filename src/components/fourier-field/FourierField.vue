@@ -5,12 +5,8 @@ import { cssToOklch } from "../../composables/color";
 import { resolveTokenColor } from "../../composables/dom";
 import { useGlobalDark } from "../../composables/dark";
 import { mulberry32, hashString } from "../../composables/glass/procedural/prng";
-import {
-    makeEllipticSpectrum,
-    makeHarmonicFigure,
-    FOURIER_FIGURES,
-    type BasisComponent,
-} from "./math";
+import type { BasisComponent } from "@mkbabb/fourier";
+import { makeEllipticSpectrum, makeHarmonicFigure, FOURIER_FIGURES } from "./math";
 import { mintSpectrum, type MintedSpectrum } from "./renderer/mint";
 import {
     DEFAULT_FOURIER_CONFIG,

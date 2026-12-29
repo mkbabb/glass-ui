@@ -199,14 +199,17 @@ const ownTrigger = computed<Element | undefined>(() => {
 });
 
 const dock = useDockParticipation();
-const contentAttrs = computed(() =>
-    overlayContentAttrs({
+/* The plate seats the controls it hosts (`data-seats`, glass/glass-capsule.css): a
+   track, a field or a toggle item inside draws no plate of its own. */
+const contentAttrs = computed(() => ({
+    ...overlayContentAttrs({
         role: "panel",
         slot: "popover-content",
         dock: dock.portalAttrs.value,
         class: props.class,
     }),
-);
+    "data-seats": "",
+}));
 
 /* A MODAL POPOVER HOLDS THE PAGE WHILE IT IS OPEN, AND ONLY THEN (reka's modal arm held
    it until the unmount). The root renders reka's non-modal arm (`Popover.vue`); here the

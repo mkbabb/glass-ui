@@ -1,3 +1,8 @@
+// A host's range colour change tweens on the fast clock. The slider's fill now paints
+// `--slider-range-bg` flat and transitions its own `background-color`; the cells below
+// keep the liquid fill's class on the element, and the slider's unlayered rule is the
+// one that paints. The register's own history follows.
+//
 // A host's range colour reaches the liquid fill through `--liquid-fill-tint`, and a
 // change to it tweens on the fast clock. The fill's background is a `color-mix()` over
 // the tint, and the fill transitions only its box-shadow (a `transition: background`
@@ -23,6 +28,7 @@ const CLOCK = `:root {
     --duration-fast: 400ms; --duration-normal: 300ms; --ease-standard: linear;
     --ease-cartoon-punch: linear; --motion-tempo: 1;
     --spring-press-duration: 200ms; --spring-press: linear;
+    --spring-present-duration: 200ms; --spring-present: linear;
 }`;
 
 const BODY = `<div class="glass-slider" id="host" style="--slider-range-bg: oklch(0.6 0.2 25)">

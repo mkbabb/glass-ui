@@ -221,8 +221,10 @@ const ALLOWED_AT_RULE = /^@(?:utility|theme|property|font-face|keyframes)\b/;
 // content-defined: the prelude is the pair and every declaration is a custom property.
 // `color-scheme` and `accent-color` ride the `:root`/`.dark` pair as named exceptions — the scheme
 // switch must share the token pair's rank (layering one half inverts it) and its `.dark` half sits
-// inside `tokens/dark-arm.css`'s token block.
-const SCHEME_ROOT = /^(?::root|\.dark)(?:\s*,\s*(?::root|\.dark))*$/;
+// inside `tokens/dark-arm.css`'s token block. A `:root` attribute switch (`:root[data-glass="opaque"]`,
+// glass/a11y-fallback.css) is the same element and overrides the same unlayered token pair, so it
+// stays unlayered with them.
+const SCHEME_ROOT = /^(?::root(?:\[[\w-]+(?:="[^"]*")?\])?|\.dark)(?:\s*,\s*(?::root(?:\[[\w-]+(?:="[^"]*")?\])?|\.dark))*$/;
 const TOKEN_ROOT_DECLARATION = /^(?:--|(?:color-scheme|accent-color)\s*:)/;
 
 /** The declarations of a rule body, split on `;` at paren depth 0, nested blocks stripped. */
@@ -493,5 +495,10 @@ describe("gate:orphan-CSS-partial — every src/ partial is reachable from a pub
         expect(
             unlayeredRules(":root, .dark { --x: 1; color-scheme: light dark; accent-color: var(--x); }"),
         ).toEqual([]);
+        // A `:root` attribute switch of tokens is admitted; one that paints is reported.
+        expect(unlayeredRules(':root[data-glass="opaque"] { --x: 0; }')).toEqual([]);
+        expect(unlayeredRules(':root[data-glass="opaque"] { color: red; }')).toEqual([
+            ':root[data-glass="opaque"]',
+        ]);
     });
 });

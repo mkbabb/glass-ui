@@ -119,18 +119,14 @@ export interface AuroraRuntimeOptions {
     /**
      * Reveal-bloom consumer door.
      *
-     * The one-shot cold-first-VISIBLE `filter`-bloom (`data-substrate-reveal` →
+     * The one-shot cold-first-VISIBLE opacity fade (`data-substrate-reveal` →
      * `@keyframes substrate-reveal-bloom`, viz-reveal.css). It defaults `false` for
      * the aurora: the aurora already materializes as the palette-derived GROUND
      * (Aurora.vue's `auroraFallbackGround` placeholder) with the live canvas
      * OPACITY cross-fading over it — a same-palette dissolve, the "defined bloom
-     * choreography". Arming the `filter`-bloom ON TOP of that opacity cross-fade
-     * was the gray stage: the bloom stamped at first-visible while the canvas
-     * still sat at `opacity: 0`, so the visible arrival opened inside the
-     * `brightness(0.54–0.83)` dim floor. The door is the opt-out (default) and
-     * the arrival-sync seam: a consumer who wants the bloom passes `true` (the
-     * keyframe is now palette-honest — brightness/saturate never dip below 1). The
-     * palette-derived first paint is the floor either way.
+     * choreography", so a second fade on top would double the entrance. The door
+     * is the opt-out (default) and the arrival-sync seam: a consumer who wants the
+     * fade passes `true`. The palette-derived first paint is the floor either way.
      */
     revealBloom?: boolean;
 }
@@ -444,10 +440,9 @@ export function createAurora(
         // the leaf owns backing-store measurement + sizing
         // (round(gBCR × dprPolicy)); every viz `resize` is upload-only.
         dprPolicy: resolveAuroraWashDpr,
-        // Reveal bloom stays off for Aurora: the palette-derived ground + the canvas opacity
-        // cross-fade IS the entrance (no `filter`-bloom veil over the chromatic
-        // field). A consumer opts the filter-bloom back in via the door (pass a
-        // truthy `revealBloom`); it defaults OFF here.
+        // The reveal stays off for Aurora: the palette-derived ground + the canvas opacity
+        // cross-fade IS the entrance. A consumer opts the reveal's fade back in via the
+        // door (pass a truthy `revealBloom`); it defaults OFF here.
         revealBloom: options.revealBloom ?? false,
         contextAttrs: {
             antialias: false,

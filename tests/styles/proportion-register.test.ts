@@ -387,14 +387,17 @@ describe("the CWT-2:1533 tranche-wide register — per-component rows", () => {
         expect(rem * 16).toBe(px);
     });
 
-    it("sortable · the PAIRING LAW holds — pad = r − 4, residue exactly one rung", () => {
-        // §1.1:51's "list-row inset": pad 12 ↔ card 16. Computed from the two
-        // declarations, so it reds if either moves without the other.
+    it("sortable · a corner inside the plate reads the relay's floor — card 10, pad 12", () => {
+        // The card is the surface role (11.4.0) and the row pad `--space-body`, so the
+        // relay's `max(floor, card − pad)` lands on the floor, the residue rung. Computed
+        // from the declarations, so it reds if either moves without the other.
+        const radiusCss = read("src/styles/theme/radius.css");
         const pad = num(decl(desktopArm, "--space-body")) * 16;
-        const cardRef = decl(read("src/styles/theme/radius.css"), "--radius-card")!;
-        expect(cardRef).toContain("--radius-2xl");
-        const card = num(decl(read("src/styles/theme/radius.css"), "--radius-2xl")) * 16;
-        expect(card - pad).toBe(num(decl(desktopArm, "--space-residue")) * 16);
+        expect(decl(radiusCss, "--radius-card")).toBe("var(--radius-surface)");
+        expect(decl(radiusCss, "--radius-surface")).toBe("var(--radius)");
+        const card = num(decl(radiusCss, "--radius")) * 16;
+        const floor = num(decl(desktopArm, "--space-residue")) * 16;
+        expect(Math.max(floor, card - pad)).toBe(floor);
     });
 
     it("sortable · the state fills are the FILL pair, and hover ≠ selected", () => {

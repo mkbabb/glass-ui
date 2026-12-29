@@ -4,8 +4,9 @@
 // floor wide (44 px) and as tall as the box. It reaches `p·slop` before the thumb and
 // `(1 − p)·slop` after it, so it stays inside the box at either end of the travel,
 // and it paints nothing. A single thumb has one, and so has each end of a range. A REAL
-// ENGINE, because the target is a media query and a pseudo-element's box. reka places a
-// thumb at `p·(W − H)` along the track; the markup mirrors that.
+// ENGINE, because the target is a media query and a pseudo-element's box. The sheet moves
+// a thumb to `p·(W − H)` along the track and its target the `p·slop` back, each by
+// `translate`, so the target's box is read with its own shift.
 
 import { readFileSync } from "node:fs";
 import { chromium, webkit, type Browser, type Page } from "playwright";
@@ -60,8 +61,10 @@ async function targets(id: string) {
         return [...root.querySelectorAll(".slider-thumb")].map((t) => {
             const b = t.getBoundingClientRect();
             const a = getComputedStyle(t, "::after");
-            const left = b.left + parseFloat(a.left);
-            const right = b.right - parseFloat(a.right);
+            // The target's box, moved along the track by its own `translate`.
+            const shift = a.translate === "none" ? 0 : parseFloat(a.translate);
+            const left = b.left + parseFloat(a.left) + shift;
+            const right = b.right - parseFloat(a.right) + shift;
             const cy = b.top + b.height / 2;
             const at = (x: number) =>
                 document.elementFromPoint(x, cy)?.closest(".slider-thumb") === t;

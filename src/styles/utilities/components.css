@@ -13,11 +13,11 @@
         display: flex;
         align-items: center;
         gap: 0.5rem;
-        /* The seated single-line field is a true control PILL — the semantic
-           `--radius-control` stadium (= --radius-pill, clamped to half-height), NOT the
-           raw `--radius-2xl` primitive. inline and floating search fields both read this
+        /* The seated single-line field reads the control corner, 6 px, bounded at the
+           pill as every field is (_shared/field/control.css), never the raw
+           `--radius-2xl` primitive. Inline and floating search fields both read this
            plate; `bare` opts out via `rounded-none`. */
-        border-radius: var(--radius-control);
+        border-radius: min(var(--radius-control), var(--radius-pill));
         border: 1px solid var(--glass-border-floating);
         background: var(--glass-plate-floating);
         backdrop-filter: var(--glass-blur-floating);
@@ -86,6 +86,12 @@
         transition-property: translate, box-shadow;
         transition-duration: var(--duration-normal);
         transition-timing-function: var(--ease-standard);
+    }
+    /* Under reduced motion the lift lands at once and the shadow still fades. */
+    @media (prefers-reduced-motion: reduce) {
+        :where(.hover-lift, .hover-lift-md, .hover-lift-lg) {
+            transition-duration: 0s, var(--duration-normal);
+        }
     }
     .hover-lift:hover:not(:disabled):not([aria-disabled='true']) {
         translate: 0 var(--lift-sm);

@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, ref, useAttrs, type HTMLAttributes } from "vue";
+import { computed, onBeforeUnmount, ref, shallowRef, useAttrs, watch, type HTMLAttributes } from "vue";
 import { unrefElement } from "@vueuse/core";
 import {
     TooltipContent as RekaTooltipContent,
@@ -42,7 +42,8 @@ defineOptions({ name: "TooltipContent", inheritAttrs: false });
 
 const props = withDefaults(defineProps<TooltipContentProps>(), {
     side: "top",
-    sideOffset: 4,
+    // The gap between the trigger and the hint, in px.
+    sideOffset: 8,
     align: "center",
     alignOffset: 0,
     collisionPadding: 16,
@@ -91,6 +92,101 @@ const onEscapeKeyDown = useLayerEscape({
     close: () => tooltipRoot.onClose(),
 });
 
+/* A HINT GIVES WAY. It takes no pointer, so a hover or a press under it lands on what is
+   there, and reka's grace area (the hull of the pointer's exit point and the hint's box)
+   keeps it open while the pointer is over its box and closes it once the pointer is on
+   neither. Two hints take the pointer (`data-hoverable`), with the gap to their trigger:
+   - one whose text reaches its height cap, so its tail can be scrolled to;
+   - one whose box covers another hint's trigger. reka ends the grace area on a move onto
+     any `[data-grace-area-trigger]`, so letting the pointer through there would close the
+     hint under the pointer and open the covered one (WCAG 1.4.13, hoverable content).
+   The reading runs once the popper has placed the hint, at each placement it writes
+   after that (a trigger that moves, a resize, every frame under
+   `updatePositionStrategy: "always"`) and at each size change of the plate; the
+   attribute is written only when the answer changes. */
+const hoverable = shallowRef(false);
+let placed = false;
+let placement: MutationObserver | null = null;
+let size: ResizeObserver | null = null;
+
+const plateOf = (): HTMLElement | null => {
+    const el = unrefElement(contentRef) as HTMLElement | null | undefined;
+    if (!(el instanceof HTMLElement)) return null;
+    return el.matches('[data-slot="tooltip-content"]')
+        ? el
+        : el.querySelector<HTMLElement>('[data-slot="tooltip-content"]');
+};
+
+function coversTrigger(plate: HTMLElement): boolean {
+    const box = plate.getBoundingClientRect();
+    const own = tooltipRoot.trigger.value;
+    // A hint portaled into a shadow root can lie over triggers in that root and in the page.
+    const scopes = new Set<Document | ShadowRoot>([plate.ownerDocument]);
+    const root = plate.getRootNode();
+    if (root instanceof ShadowRoot) scopes.add(root);
+    for (const scope of scopes) {
+        for (const el of scope.querySelectorAll("[data-grace-area-trigger]")) {
+            if (el === own || own?.contains(el) || plate.contains(el)) continue;
+            const r = el.getBoundingClientRect();
+            if (r.width === 0 || r.height === 0) continue;
+            if (r.left < box.right && r.right > box.left && r.top < box.bottom && r.bottom > box.top)
+                return true;
+        }
+    }
+    return false;
+}
+
+function readCover(): void {
+    const plate = plateOf();
+    if (!placed || !plate?.isConnected) return;
+    // A pixel of slack: the cap and the content can differ by a rounding.
+    const capped = plate.scrollHeight - plate.clientHeight > 1;
+    const next = capped || coversTrigger(plate);
+    if (next !== hoverable.value) hoverable.value = next;
+}
+
+function stopReading(): void {
+    placement?.disconnect();
+    size?.disconnect();
+    placement = null;
+    size = null;
+}
+
+function onPlaced(): void {
+    const plate = plateOf();
+    if (!plate) return;
+    stopReading();
+    placed = true;
+    const wrapper = plate.parentElement;
+    // The gap a hint that takes the pointer bridges to its trigger (overlay-plate.css).
+    wrapper?.style.setProperty("--_hint-gap", `${props.sideOffset}px`);
+    if (wrapper && typeof MutationObserver !== "undefined") {
+        placement = new MutationObserver(readCover);
+        placement.observe(wrapper, { attributes: true, attributeFilter: ["style"] });
+    }
+    if (typeof ResizeObserver !== "undefined") {
+        size = new ResizeObserver(readCover);
+        size.observe(plate);
+    }
+    readCover();
+}
+
+watch(
+    () => tooltipRoot.open.value,
+    (open) => {
+        // A hint reopened while it fades out keeps its node, and its popper does not
+        // place it anew, so the reading restarts here.
+        if (open) {
+            if (plateOf()) onPlaced();
+            return;
+        }
+        placed = false;
+        hoverable.value = false;
+        stopReading();
+    },
+);
+onBeforeUnmount(stopReading);
+
 /* The `z-tooltip` rung is the hint ROLE's, written by the ONE register with
    everything else the plate is. The retired
    `border text-popover-foreground rounded-tooltip overflow-hidden` utilities
@@ -121,8 +217,10 @@ const contentAttrs = computed(() =>
                 ...forwardedAttrs,
                 ...contentAttrs,
                 ...leave.attrs,
+                'data-hoverable': hoverable ? '' : undefined,
             }"
             ref="contentRef"
+            @placed="onPlaced"
             @escape-key-down="onEscapeKeyDown"
             @pointer-down-outside="emit('pointerDownOutside', $event)"
         >

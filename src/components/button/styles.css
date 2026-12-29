@@ -50,9 +50,11 @@
            press below, which steps on from it. */
         --button-hover-veil: calc(var(--glass-veil-resting) * 1.1);
         /* Its colour legs under reduced motion (utilities/a11y-overrides.css): the fill,
-           the words, the edge and the lift on the control clock and the ring on its own,
-           so a hover, a press and a toggle fade there. No scale. */
+           the words, the edge, the lift and its opacity on the control clock and the ring
+           on its own, so a hover, a press, a toggle and a disabled state fade there. No
+           scale. */
         --_transition-reduced:
+            opacity var(--duration-control) var(--ease-standard),
             background-color var(--duration-control) var(--ease-standard),
             color var(--duration-control) var(--ease-standard),
             border-color var(--duration-control) var(--ease-standard),
@@ -73,23 +75,11 @@
            toned arm makes the toned box 2px narrower in its content than the neutral
            box beside it, at the same `size`. */
         border: 1px solid var(--button-edge);
-        /* The stadium bound, resolved against the CONTROL RUNG rather than the
-           box. A radius above half the box is clamped by the engine to half the
-           ACTUAL block-size, so a button whose label wraps to two lines grows a
-           balloon: the curvature tracks the content instead of the control. The
-           corner is half the control rung `--button-size` (which the size arms
-           re-point to `--control-h-xs/sm/lg`), so a single-line button is
-           byte-identical to the stadium it was, and a wrapped or multi-line button
-           keeps single-line curvature until it is past its rung. Past the rung (a
-           wrapped label, a box taller than `--button-size`, or wider than 20rem) the
-           button carries `data-shape="bar"` and takes `--radius-bar` (U/B7 G1-7). A
-           narrower-than-tall box (the icon arm)
-           still reads a circle: the engine's own radius scaling clamps the corner
-           to half the short edge, which is the resolved-corner precedent — and it is
-           the `icon / single tap-target → 50%` row of the radius role spine, so the
-           icon arm mints no corner of its own.
-           */
-        border-radius: calc(var(--button-size) / 2);
+        /* The control role, at every size and on the icon arm: an icon-only button is
+           a rounded square. Past its rung (a wrapped label, a box taller than
+           `--button-size`, or wider than 20rem) the button carries `data-shape="bar"`
+           and reads `--radius-bar`, the control corner bounded at 12 px. */
+        border-radius: var(--radius-control);
         color: var(--button-ink);
         font: inherit;
         font-size: var(--control-text);
@@ -561,8 +551,8 @@
 /* Under reduced motion the mark's slot still eases its width, so neither the label nor a
    neighbour moves in one frame, and the ring fades in and out at its full size, open and
    still. Both ways ride the ring's exit clock held to 150 ms, on `--exit-curve`. In the
-   reduced-motion layer, whose zero clock these rules outweigh
-   (utilities/a11y-overrides.css), so a site's own rule outside any layer still wins. */
+   reduced-motion layer (utilities/a11y-overrides.css), so a site's own rule outside any
+   layer still wins. */
 @layer reduced-motion {
     @media (prefers-reduced-motion: reduce) {
         .button > .button-mark {

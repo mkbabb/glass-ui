@@ -494,17 +494,17 @@
     {
       "id": "spring.projection.byte-sync",
       "owner": "IOS27-MICRO.W-1",
-      "predicate": "Generated spring stops and settle values match every shipped spring token byte-for-byte.",
-      "sourcePath": "tests/composables/motion/springProjection.test.ts",
-      "currentRegistration": "reproduces every shipped spring token and rounded settle byte-for-byte",
+      "predicate": "Every shipped spring token plays over its row's band settle, the length its curve is fitted on; the generator's fixed point holds the curve itself.",
+      "sourcePath": "tests/styles/spring-curves.test.ts",
+      "currentRegistration": "play over the row's band settle, the length each curve was fitted on",
       "semanticClass": "base-product-tooling"
     },
     {
       "id": "spring.projection.peak-overshoot",
       "owner": "IOS27-MICRO.W-1",
-      "predicate": "Reported peak agrees with the overshoot encoded by every shipped stop sequence.",
-      "sourcePath": "tests/composables/motion/springProjection.test.ts",
-      "currentRegistration": "reports peak as the overshoot the shipped stops encode",
+      "predicate": "Every shipped spring curve passes its target only where its row's damping is below one, and by no more than the row's own first peak.",
+      "sourcePath": "tests/styles/spring-curves.test.ts",
+      "currentRegistration": "pass their target only where the row's damping is below one, by no more than its own peak",
       "semanticClass": "base-product-tooling"
     },
     {

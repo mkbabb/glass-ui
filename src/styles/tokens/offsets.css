@@ -84,8 +84,8 @@
        series; the retiring `--panel-padding` 6 was not, and the φ `×1.272` block
        multiplier that used to sit beside it produced 5.088px and 20.35px insets —
        sub-pixel theatre nobody could name. The listbox VIEWPORT's inner 4 is a
-       different measure (it is what the option radius is derived from: plate 16
-       minus inset 4 = 12) and is stated at its own element. */
+       different measure (the list's corner less it bounds an option's corner:
+       10 less 4 is 6, the control corner) and is stated at its own element. */
     --overlay-pad: 12px;
     /* THE HINT'S PAD, declared ONCE. A hint is an annotation, not a body: it
        takes the tight rung, and it takes it from the register rather than from
@@ -94,12 +94,11 @@
        pads in the family. */
     --overlay-pad-hint: 8px;
     /* The tooltip type rung. Read as font-size by the tooltip arm of
-       glass/overlay-plate.css, which pairs it with `--type-leading-caption`; defaults
-       to `--type-caption` so the chip reads the house caption rung; a consumer
-       retunes it from `:root`. [2026-09-22 · O-23 L-6: rewritten—TooltipContent
-       has carried no `text-sm` since 7.0.0, and the caption rung is not on the √φ
-       ladder.] */
-    --tooltip-text: var(--type-caption);
+       glass/overlay-plate.css, which pairs it with `--type-leading-caption`. It reads
+       the house caption rung and never falls under 14 px, on any pointer and at any
+       width: the caption's own floor is 12 px on a fine pointer, and a hint is read in
+       passing. A consumer retunes it from `:root`. */
+    --tooltip-text: max(0.875rem, var(--type-caption));
     /* The Select trigger chevron opacity — the token-backing of the bare
        `opacity-50` so a consumer retunes the affordance prominence from `:root`. */
     --select-chevron-opacity: 0.5;

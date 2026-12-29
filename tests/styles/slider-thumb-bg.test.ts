@@ -1,7 +1,9 @@
-// The scrubber thumb's colour hook. The base `.slider-thumb` rule paints
-// `var(--slider-thumb-bg, var(--foreground))`, so a site recolours the thumb by token as
-// it recolours the fill with `--slider-range-bg`, and with the token unset the paint is
-// the page's ink. The forced-colors block keeps its own system colours.
+// The knob's colour hook. A scrubber's thumb node paints nothing (a single value is
+// thumbless by default); where a knob is drawn, `.slider-knob` paints
+// `var(--slider-thumb-bg, var(--background))`, so a site recolours the knob by token as it
+// recolours the fill with `--slider-range-bg`, and with the token unset the paint is the
+// page's colour, which reads on the accent fill. The forced-colors block keeps its own
+// system colours.
 
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
@@ -19,18 +21,18 @@ const body = (selector: string): string => {
 };
 
 describe("slider thumb colour token", () => {
-    it("the base thumb reads --slider-thumb-bg over --foreground", () => {
-        expect(body(".slider-thumb")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--foreground\)\);/);
+    it("the thumb node paints nothing, and the knob reads --slider-thumb-bg over --background", () => {
+        expect(body(".slider-thumb")).toMatch(/background:\s*none;/);
+        expect(body(".slider-knob")).toMatch(/background:\s*var\(--slider-thumb-bg,\s*var\(--background\)\);/);
+        expect(body(".slider-knob")).toMatch(/pointer-events:\s*none;/);
     });
 
     it("no other thumb rule paints a bare --card", () => {
         expect(css).not.toMatch(/background:\s*var\(--card\)\s*;/);
     });
 
-    it("forced colours still paint the scrubber thumb Canvas", () => {
+    it("forced colours still paint the knob Canvas", () => {
         const forced = css.slice(css.indexOf("@media (forced-colors: active)"));
-        expect(forced).toMatch(
-            /\.glass-slider:not\(\[data-variant="spectrum"\]\) \.slider-thumb \{[^}]*background: Canvas;/,
-        );
+        expect(forced).toMatch(/\.slider-knob \{[^}]*background: Canvas;/);
     });
 });

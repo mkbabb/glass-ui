@@ -3,33 +3,41 @@
    LAST in cascade.
    A partial of the utilities.css cascade; @import-ed by utilities.css in
    cascade order. See docs/precepts/design-idioms.md §cohesion-aware partials. */
-/* ── Reduced motion: the instant fallback, in its own last layer ───────────────
-   Under `prefers-reduced-motion: reduce` every animation snaps to its end frame and
-   every transition runs on a zero clock. It mints no `transition-property`, so an
-   element that authored no transition gains none and `transition: none` stays none.
+/* ── Reduced motion, in its own last layer ─────────────────────────────────────
+   Under `prefers-reduced-motion: reduce` opacity and colour transitions keep a clock of
+   150 ms or less, and transform, translate, scale, size and filter transitions and every
+   non-ambient animation stop at their end state.
 
-   The rule is a normal declaration at zero specificity in `reduced-motion`, the layer
-   declared after `utilities` (index.css). It beats every normal declaration glass
-   ships, all of which are layered, and every utility class; it loses to anything
-   unlayered or `!important`. So a site's own rule, such as `transition: opacity
-   144ms` in its own stylesheet, keeps its clock under reduced motion with no
-   `!important`, and a glass fade that must survive is a carve: an `!important`
-   declaration in `components` (the reveal, glass/reveal.css; the Toast's dissolve,
-   glass/dissolve.css; the Vue fade classes, transitions.css). `[data-allow-motion]` is
-   not carved: a user who asks for reduced motion outranks a per-element allowance.
+   The transitions follow from the clocks glass's own legs read, not from a rule here: under
+   reduce every spring row's clock is 0s (tokens/scheme-spring.css), so a spatial leg on its
+   row's own clock lands at once, and the effect clocks are held at 150 ms or less
+   (tokens/scheme-motion.css), so a fade still runs. This layer mints no
+   `transition-property` and sets no transition clock, so an element that authored no
+   transition gains none and a site's own clock is its own. Every animation snaps to its
+   end frame here.
 
-   Three kinds of motion become fades in this layer itself, by rules that follow
-   the fallback, so a still glyph or a utility class never cuts where a fade can stand:
+   The rules are normal declarations at zero specificity in `reduced-motion`, the layer
+   declared after `utilities` (index.css). They beat every normal declaration glass ships,
+   all of which are layered, and every utility class; they lose to anything unlayered or
+   `!important`. So a site's own rule, such as `transition: opacity 144ms` in its own
+   stylesheet, keeps its clock under reduced motion with no `!important`, and a glass
+   animation that must keep its fade is a carve: an `!important` declaration in
+   `components` (the reveal, glass/reveal.css; the Toast's dissolve, glass/dissolve.css;
+   the Vue fade classes, transitions.css). `[data-allow-motion]` is not carved: a user who
+   asks for reduced motion outranks a per-element allowance.
+
+   Kinds of motion this layer turns into fades, by rules that follow the animation stop, so
+   a still glyph or a utility class never cuts where a fade can stand:
    - tw-animate's `animate-in` and `animate-out` (and `sheet-animate`, glass's pair of
      them) keep their animation on its own clock, no longer than 150 ms. Their slide,
      zoom and spin stay at rest, so what is left is the fade (and a blur, which does
      not travel). A state variant (`data-[state=open]:animate-in`, the reka pattern)
      is matched only while its state holds, so an element that runs another animation
-     and carries the variant keeps the fallback until the variant is the one running.
+     and carries the variant keeps the stop until the variant is the one running.
    - A disclosure chevron (`DisclosureChevron`) holds still and cross-fades its two
      faces on the control clock instead of turning.
-   - A focus ring's ink fades in and out on its own clock, as it does with motion on: a
-     colour fade moves nothing.
+   - A focus ring's ink keeps the clock its element states, as every colour does: a colour
+     fade moves nothing, so no list here replaces it.
    - A control (a control surface, a menu row, a dock control, a checkbox, radio or
      switch face and mark, a switch's thumb, a field, a tab, a scroller, the enlarged
      view's trigger, a Chip and a selectable Chip's flood)
@@ -48,7 +56,6 @@
         *::after {
             animation-duration: 0.01ms;
             animation-iteration-count: 1;
-            transition-duration: 0s;
         }
 
         :is(
@@ -96,28 +103,6 @@
         }
         [data-slot="disclosure-chevron"][data-turned] > [data-face="turned"] {
             opacity: 1;
-        }
-
-        /* A ring's ink fades as well: it moves nothing. A ring whose control states its
-           own reduced list (below, which comes later and wins) carries the leg there. */
-        :where(:root:not([data-glass-scheme-flip]))
-            :where(
-                .focus-ring,
-                .disclosure-trigger,
-                .menu__trigger,
-                .popover-content,
-                .input-bar,
-                .card[role="option"],
-                .command__input-wrapper,
-                [data-slot="dialog-close"],
-                .dark-mode-toggle-button,
-                .sortable-handle,
-                .tl__mark,
-                .constellation,
-                .music-staff__window
-            ),
-        :where(:root:not([data-glass-scheme-flip])) .command__input-wrapper::after {
-            transition: outline-color var(--duration-instant) var(--ease-standard);
         }
 
         :where(:root:not([data-glass-scheme-flip]))

@@ -11,15 +11,14 @@
  * whole plate transposes for free — no width query is authored here, and none may be.
  */
 
-/* THE ROOM. The plate is a ROOM (radius.css's room role, 24px): `§4:233` binds
- * room to "dialog, sheet, drawer" by name, and `room = 1.5 × card` with `r − pad = 4`
- * IS the consistency F48 asked for. The inline gutter clamp is load-bearing — at 393
+/* THE PLATE. Its corner is the surface role (`--radius-surface`), the card's, as every
+ * glass surface's is. The inline gutter clamp is load-bearing — at 393
  * the plate sat flush to both viewport edges (x 0, w 393), and two consumers hand-rolled
  * their own gutter and disagreed. `--space-section` is 32 desktop / 20 mobile, so the
  * clamp yields 512px capped at wide widths and a real 20px gutter per side at 393. */
 @layer components {
     :where([data-slot="dialog-content"]) {
-        border-radius: var(--radius-3xl);
+        border-radius: var(--radius-surface);
         display: grid;
         /* One column the plate's width: an implicit `auto` column takes the widest
            child's min-content (a long file name in a description) and runs past the
@@ -43,6 +42,15 @@
         left: 50%;
         top: 50%;
         translate: -50% -50%;
+    }
+    /* ONE BLUR UNDER A MODAL DIALOG. The focus veil's frost is seated on the plate's
+       resting box (DialogContent hands it over), so it is already the blur under every
+       part of the plate, and the plate samples nothing: its tint over the veil, one live
+       `backdrop-filter` per modal, not two. A plate with no veil under it (a dialog that
+       is not modal) keeps its own, and so does one grown from its opener, which crosses
+       the page outside the veil on its way in. */
+    [data-slot="dialog-content"][aria-modal="true"]:not([data-origin]) {
+        backdrop-filter: none;
     }
 
     /* Header: term ↔ value is the ATOM rung, and the alignment does not flip per viewport
@@ -121,6 +129,10 @@
             --glass-level: 0;
         }
     }
+    /* The site's opaque tier (glass/a11y-fallback.css), at the same weight. */
+    :where(:root[data-glass="opaque"] [data-slot="dialog-content"][data-surface="glass"]:not(.dark *)) {
+        --glass-level: 0;
+    }
 
     /* Footer: peer ↔ peer is the BODY rung, a row at EVERY viewport. The reversed column
      * put the destructive action topmost, full-width and flush (gap 0.00); Cancel precedes
@@ -134,8 +146,8 @@
 
     /* The scrim's weight (`scrim`) changes in a fade: a host that moves it on an open modal
      * cross-fades the fill on the normal clock. The scrim's opacity is its surface's,
-     * written per frame, and is not transitioned here. Reduce Motion keeps the fade (the
-     * carve below), since it moves nothing. */
+     * written per frame, and is not transitioned here. Reduce Motion keeps the fade, on
+     * the normal clock held to 150 ms (tokens/scheme-motion.css), since it moves nothing. */
     :where([data-slot="modal-scrim"]) {
         transition: background-color var(--duration-normal) var(--ease-standard);
     }
@@ -143,7 +155,7 @@
     /* The plate moves with the weight on the scrim's clock. In light, `strong` firms a glass
      * plate's level and seats a glass sheet's muted inks (glass/surface-axis.css), so those
      * legs tween as the fill cross-fades: `--glass-level` and the two registered ink carriers,
-     * listed once here. Where its spring drives the plate, the content writes this list inline
+     * listed once here, with the edge and the frost, which `data-glass="opaque"` moves. Where its spring drives the plate, the content writes this list inline
      * in place of `none`, and an inline list keeps its clock under the reduced-motion layer. A
      * detented sheet, whose spring writes no list, and a plate with motion off add it after
      * the floating rung's own legs. */
@@ -151,7 +163,9 @@
         --_plate-fade:
             --glass-level var(--duration-normal) var(--ease-standard),
             --_plate-muted var(--duration-normal) var(--ease-standard),
-            --_plate-muted-strong var(--duration-normal) var(--ease-standard);
+            --_plate-muted-strong var(--duration-normal) var(--ease-standard),
+            border-color var(--duration-normal) var(--ease-standard),
+            backdrop-filter var(--duration-normal) var(--ease-standard);
     }
     /* The legs take the plate's clock on a scheme flip, as the dock's seats do
        (dock/styles/index.css): in the frame glass marks a flip (`data-glass-scheme-flip`,
@@ -160,20 +174,23 @@
        a light glass sheet's muted line kept the dark scheme's light ink on the new light plate
        for a third of a second. */
     :root[data-glass-scheme-flip] :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
-        --_plate-fade: --glass-level 0s, --_plate-muted 0s, --_plate-muted-strong 0s;
+        --_plate-fade:
+            --glass-level 0s, --_plate-muted 0s, --_plate-muted-strong 0s, border-color 0s,
+            backdrop-filter 0s;
     }
     :is([data-slot="dialog-content"], [data-slot="sheet-content"]):is(
             [data-motion="off"],
             [data-detents]
         ) {
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
-            box-shadow var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
+            box-shadow var(--duration-fast) var(--ease-standard),
             outline-color var(--duration-instant) var(--ease-standard),
             var(--_plate-fade);
     }
 
-    /* THE ✕. 44×44 hit box via the button's own padding, glyph 16, capsule on an inset
+    /* THE ✕. 44×44 hit box via the button's own padding, glyph `--ui-glyph` (16 at a 16 px
+     * root on a fine pointer, as a Button's glyph), the control corner on an inset
      * ::before. Rest ink is `--foreground` at ≥3:1 — the shipped `opacity-70` compounded
      * every state into the same wash. */
     :where([data-slot="dialog-close"]) {
@@ -185,7 +202,7 @@
         justify-content: center;
         inline-size: var(--touch-target);
         block-size: var(--touch-target);
-        border-radius: var(--radius-circle);
+        border-radius: var(--radius-control);
         color: var(--foreground);
         cursor: pointer;
         isolation: isolate;
@@ -203,7 +220,7 @@
         border-radius: inherit;
         background: transparent;
         transition:
-            background-color var(--spring-press-duration) var(--spring-press),
+            background-color var(--duration-fast) var(--ease-standard),
             scale var(--spring-press-duration) var(--spring-press);
     }
 
@@ -342,14 +359,8 @@
             scale: 1;
         }
 
-        /* The scrim's cross-fade survives the reduced-motion layer's zero clock: a carve,
-           as the reveal's and the Toast's fades are. */
-        :where([data-slot="modal-scrim"]) {
-            transition-duration: var(--duration-normal) !important;
-        }
-
         /* The plate's legs keep the scrim's clock with it, whoever writes the list; the
-           floating rung's own legs take the zero clock, as they would. */
+           floating rung's own legs take their reduced clocks, as they would. */
         :where([data-slot="dialog-content"], [data-slot="sheet-content"]) {
             transition: var(--_plate-fade) !important;
         }

@@ -18,10 +18,29 @@ const PITCH = 400;
 let calls: ScrollToOptions[] = [];
 let report: ((entries: Partial<IntersectionObserverEntry>[]) => void) | null = null;
 
-/** A finger on the strip at (x, y), or lifted. */
+/** The strip's fades. happy-dom has no Web Animations, so each is a stand-in that
+    finishes at once unless `holdDips` keeps it running until the test finishes it. */
+interface Dip {
+    keyframes: unknown;
+    options: KeyframeAnimationOptions;
+    finish: () => void;
+    cancelled: boolean;
+}
+let dips: Dip[] = [];
+let holdDips = false;
+
+/** A finger at (x, y) with its identifier, as a browser lists it. */
+const finger = (x: number, y = 100, identifier = 1): Touch => ({ clientX: x, clientY: y, identifier }) as Touch;
+
+/** A touch event on `node`: `touches` lists every finger on the screen, `changedTouches`
+    the ones that came down, moved or lifted, as a browser's do. */
+function fire(node: EventTarget, type: string, touches: Touch[], changedTouches: Touch[]): void {
+    node.dispatchEvent(new TouchEvent(type, { touches, changedTouches, bubbles: true }));
+}
+
+/** The one finger on the strip at (x, y), or lifted. */
 function touchAt(el: HTMLElement, type: "touchstart" | "touchmove" | "touchend", x = 0, y = 0): void {
-    const touches = type === "touchend" ? [] : [{ clientX: x, clientY: y } as Touch];
-    el.dispatchEvent(new TouchEvent(type, { touches }));
+    fire(el, type, type === "touchend" ? [] : [finger(x, y)], [finger(x, y)]);
 }
 
 /** The strip reports member `i` as holding the viewport. */
@@ -60,6 +79,25 @@ beforeEach(() => {
     vi.useFakeTimers();
     calls = [];
     report = null;
+    dips = [];
+    holdDips = false;
+    HTMLElement.prototype.animate = function (keyframes: unknown, options?: unknown) {
+        let done = (): void => {};
+        const finished = new Promise<void>((resolve) => (done = resolve));
+        const dip: Dip & { finished: Promise<void>; cancel: () => void } = {
+            keyframes,
+            options: options as KeyframeAnimationOptions,
+            finish: () => done(),
+            cancelled: false,
+            finished,
+            cancel: () => {
+                dip.cancelled = true;
+            },
+        };
+        dips.push(dip);
+        if (!holdDips) done();
+        return dip as unknown as Animation;
+    } as typeof HTMLElement.prototype.animate;
     setReduced(false);
     (window as unknown as { onscrollend: null }).onscrollend = null;
     vi.stubGlobal(
@@ -198,6 +236,7 @@ describe("useDeckSnap — the strip and the index", () => {
         await nextTick();
         el.scrollLeft = 400;
         el.dispatchEvent(new Event("scrollend"));
+        await Promise.resolve(); // the seat comes at the end of the dip's out leg
         expect(calls).toEqual([{ left: 3 * PITCH, behavior: "instant" }]);
         expect(deck.index.value).toBe(3);
     });
@@ -212,6 +251,7 @@ describe("useDeckSnap — the strip and the index", () => {
         vi.advanceTimersByTime(140);
         expect(calls).toHaveLength(0);
         vi.advanceTimersByTime(20);
+        await Promise.resolve(); // the seat comes at the end of the dip's out leg
         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
     });
     it("under reduced motion takes no scrollend as rest until the wheel has paused", async () => {
@@ -232,6 +272,7 @@ describe("useDeckSnap — the strip and the index", () => {
         vi.advanceTimersByTime(40);
         expect(calls).toHaveLength(0);
         el.dispatchEvent(new Event("scrollend"));
+        await Promise.resolve(); // the seat comes at the end of the dip's out leg
         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
         expect(deck.index.value).toBe(2);
     });
@@ -247,6 +288,7 @@ describe("useDeckSnap — the strip and the index", () => {
         vi.advanceTimersByTime(140);
         expect(calls).toHaveLength(0);
         vi.advanceTimersByTime(20);
+        await Promise.resolve(); // the seat comes at the end of the dip's out leg
         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
     });
     it("holds a waiting press under a finger, and drops it when the finger moves along the strip", async () => {
@@ -295,6 +337,7 @@ describe("useDeckSnap — the strip and the index", () => {
         el.scrollLeft = 400;
         el.dispatchEvent(new Event("scroll"));
         el.dispatchEvent(new Event("scrollend"));
+        await Promise.resolve(); // the seat comes at the end of the dip's out leg
         expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
         expect(deck.index.value).toBe(2);
         el.dispatchEvent(new Event("scrollend"));
@@ -550,6 +593,181 @@ describe("useDeckSnap — the strip and the index", () => {
         expect(deck.index.value).toBe(1);
     });
 
+    it("commits nothing a drag carries the strip over, and at the lift the member under the finger", async () => {
+        const { deck, el } = harness();
+        touchAt(el, "touchstart", 300, 100);
+        touchAt(el, "touchmove", 40, 100);
+        el.scrollLeft = 260;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        await nextTick();
+        expect(deck.index.value).toBe(0);
+        // The lift commits the member the finger lifts over, before the strip settles.
+        touchAt(el, "touchend");
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("commits a flick's coast once it passes the middle of a member, after the lift", async () => {
+        const { deck, el } = harness();
+        touchAt(el, "touchstart", 300, 100);
+        touchAt(el, "touchmove", 200, 100);
+        el.scrollLeft = 100;
+        el.dispatchEvent(new Event("scroll"));
+        touchAt(el, "touchend");
+        await nextTick();
+        expect(deck.index.value).toBe(0);
+        el.scrollLeft = 260;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("hears the lift on the node the finger came down on once the page takes it out of the strip", async () => {
+        const { deck, el } = harness();
+        const kid = el.children[0] as HTMLElement;
+        fire(kid, "touchstart", [finger(300)], [finger(300)]);
+        fire(kid, "touchmove", [finger(40)], [finger(40)]);
+        el.scrollLeft = 260;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        // The page swaps the slide's content as the strip moves, so the lift goes to a node
+        // that is no longer in the strip.
+        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
+        await nextTick();
+        expect(deck.index.value).toBe(0);
+        fire(kid, "touchend", [], [finger(40)]);
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("commits a later wheel after a lift the strip never heard of its own", async () => {
+        const { deck, el } = harness();
+        const kid = el.children[0] as HTMLElement;
+        fire(kid, "touchstart", [finger(300)], [finger(300)]);
+        el.replaceChild(kid.cloneNode() as HTMLElement, kid);
+        fire(kid, "touchend", [], [finger(300)]);
+        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 800 }));
+        el.scrollLeft = 800;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 2);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect(deck.index.value).toBe(2);
+    });
+
+    // `touches` lists every finger on the screen, so a second finger anywhere must not hide
+    // the lift of the finger on the strip.
+    it("follows its own finger past a thumb resting outside the strip: it commits where it rests, and a later wheel", async () => {
+        const { deck, el } = harness();
+        const outside = document.createElement("div");
+        document.body.append(outside);
+        const thumb = finger(5, 100, 2);
+        fire(outside, "touchstart", [thumb], [thumb]);
+        fire(el, "touchstart", [thumb, finger(300)], [finger(300)]);
+        fire(el, "touchmove", [thumb, finger(40)], [finger(40)]);
+        el.scrollLeft = 400;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        fire(el, "touchend", [thumb], [finger(40)]);
+        fire(outside, "touchend", [], [thumb]);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        const lifted = deck.index.value;
+        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
+        el.scrollLeft = 800;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 2);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect([lifted, deck.index.value]).toEqual([1, 2]);
+    });
+
+    it("hears its finger's lift past a thumb put down outside the strip during the drag", async () => {
+        const { deck, el } = harness();
+        const outside = document.createElement("div");
+        document.body.append(outside);
+        const thumb = finger(5, 100, 2);
+        fire(el, "touchstart", [finger(300)], [finger(300)]);
+        fire(el, "touchmove", [finger(40)], [finger(40)]);
+        el.scrollLeft = 400;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        fire(outside, "touchstart", [finger(40), thumb], [thumb]);
+        fire(el, "touchend", [thumb], [finger(40)]);
+        fire(outside, "touchend", [], [thumb]);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        const lifted = deck.index.value;
+        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
+        el.scrollLeft = 800;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 2);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect([lifted, deck.index.value]).toEqual([1, 2]);
+    });
+
+    it("hears its finger's lift with a second finger on another slide, both swapped out by the page", async () => {
+        const { deck, el } = harness();
+        const a = el.children[0] as HTMLElement;
+        const b = el.children[1] as HTMLElement;
+        fire(a, "touchstart", [finger(300)], [finger(300)]);
+        fire(b, "touchstart", [finger(300), finger(420, 100, 2)], [finger(420, 100, 2)]);
+        fire(a, "touchmove", [finger(40), finger(160, 100, 2)], [finger(40)]);
+        el.scrollLeft = 400;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        el.replaceChild(a.cloneNode() as HTMLElement, a);
+        el.replaceChild(b.cloneNode() as HTMLElement, b);
+        fire(a, "touchend", [finger(160, 100, 2)], [finger(40)]);
+        fire(b, "touchend", [], [finger(160, 100, 2)]);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("hears the lift on the window when the node the finger came down on stops it there", async () => {
+        const { deck, el } = harness();
+        const kid = el.children[0] as HTMLElement;
+        // The slide's own handler, added before any touch, ends the lift at its node.
+        kid.addEventListener("touchend", (e) => e.stopImmediatePropagation());
+        fire(kid, "touchstart", [finger(300)], [finger(300)]);
+        fire(kid, "touchmove", [finger(40)], [finger(40)]);
+        el.scrollLeft = 400;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        await nextTick();
+        expect(deck.index.value).toBe(0);
+        fire(kid, "touchend", [], [finger(40)]);
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+        el.dispatchEvent(new WheelEvent("wheel", { deltaX: 400 }));
+        el.scrollLeft = 800;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 2);
+        vi.advanceTimersByTime(400);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect(deck.index.value).toBe(2);
+    });
+
+    it("stops hearing the window once its finger has lifted", async () => {
+        const { el } = harness();
+        const removed = vi.spyOn(window, "removeEventListener");
+        touchAt(el, "touchstart", 300, 100);
+        touchAt(el, "touchend", 300, 100);
+        expect(removed.mock.calls.filter(([type, , capture]) => type === "touchend" && capture === true)).toHaveLength(1);
+        removed.mockRestore();
+    });
+
     it("commits where the strip rests at a lift with no move, after a settle that ended under the finger", async () => {
         const { deck, el } = harness(6);
         touchAt(el, "touchstart", 300, 100);
@@ -599,6 +817,153 @@ describe("useDeckSnap — the strip and the index", () => {
     });
 });
 
+describe("useDeckSnap — the dip, a press under reduced motion", () => {
+    const out = (d: Dip | undefined) => (d?.keyframes as { opacity: number[] }).opacity.at(-1);
+
+    it("fades the strip out, seats it while hidden, and fades it back in, 100 ms each way", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck } = harness();
+        calls = [];
+        deck.go(2);
+        await nextTick();
+        expect(calls).toHaveLength(0);
+        expect(dips).toHaveLength(1);
+        expect(out(dips[0])).toBe(0);
+        expect(dips[0]!.options.duration).toBe(100);
+        dips[0]!.finish();
+        await Promise.resolve();
+        expect(calls).toEqual([{ left: 2 * PITCH, behavior: "instant" }]);
+        expect(dips[0]!.cancelled).toBe(true);
+        expect(dips[1]!.keyframes).toEqual([{ opacity: expect.any(Number) }, {}]);
+        expect(dips[1]!.options.duration).toBe(100);
+        expect(deck.index.value).toBe(2);
+    });
+
+    it("moves the seat on a press during the out leg, and starts no second dip", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck } = harness();
+        calls = [];
+        deck.go(2);
+        await nextTick();
+        deck.go(3);
+        await nextTick();
+        expect(dips).toHaveLength(1);
+        dips[0]!.finish();
+        await Promise.resolve();
+        expect(calls).toEqual([{ left: 3 * PITCH, behavior: "instant" }]);
+    });
+
+    it("turns round on a press back to the member on show, and seats nothing", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck } = harness();
+        calls = [];
+        deck.go(2);
+        await nextTick();
+        deck.go(0);
+        await nextTick();
+        expect(dips[0]!.cancelled).toBe(true);
+        expect(dips[1]!.keyframes).toEqual([{ opacity: expect.any(Number) }, {}]);
+        dips[0]!.finish();
+        await Promise.resolve();
+        expect(calls).toHaveLength(0);
+        expect(deck.index.value).toBe(0);
+    });
+
+    it("drops the press when a finger comes down during the out leg, and commits where the strip is", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, el } = harness();
+        calls = [];
+        deck.go(2);
+        await nextTick();
+        touchAt(el, "touchstart", 200, 100);
+        await nextTick();
+        expect(dips[0]!.cancelled).toBe(true);
+        expect(deck.index.value).toBe(0);
+        dips[0]!.finish();
+        await Promise.resolve();
+        expect(calls).toHaveLength(0);
+    });
+
+    it("fades out from what the strip shows on a press during the in leg", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck } = harness();
+        calls = [];
+        deck.go(1);
+        await nextTick();
+        dips[0]!.finish();
+        await Promise.resolve();
+        deck.go(2);
+        await nextTick();
+        expect(dips[1]!.cancelled).toBe(true);
+        expect(out(dips[2])).toBe(0);
+        dips[2]!.finish();
+        await Promise.resolve();
+        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "instant" });
+    });
+
+    it("throws on an out curve that does not parse with the strip live, and commits where the reader takes it", async () => {
+        setReduced(true);
+        const { deck, el } = harness();
+        HTMLElement.prototype.animate = function () {
+            throw new TypeError("not a valid easing");
+        } as typeof HTMLElement.prototype.animate;
+        const errors: unknown[] = [];
+        try {
+            deck.go(2);
+            await nextTick();
+        } catch (error) {
+            errors.push(error);
+        }
+        expect(errors).toHaveLength(1);
+        el.scrollLeft = PITCH;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("turns round with the strip on show when the in curve does not parse", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, el } = harness();
+        deck.go(2);
+        await nextTick();
+        const animate = HTMLElement.prototype.animate;
+        HTMLElement.prototype.animate = function (this: HTMLElement, keyframes, options) {
+            if (Array.isArray(keyframes)) throw new TypeError("not a valid easing");
+            return animate.call(this, keyframes, options);
+        } as typeof HTMLElement.prototype.animate;
+        const errors: unknown[] = [];
+        try {
+            deck.go(0);
+            await nextTick();
+        } catch (error) {
+            errors.push(error);
+        }
+        expect(errors).toHaveLength(1);
+        expect(dips[0]!.cancelled).toBe(true);
+        el.scrollLeft = PITCH;
+        el.dispatchEvent(new Event("scroll"));
+        reportMember(el, 1);
+        await nextTick();
+        expect(deck.index.value).toBe(1);
+    });
+
+    it("dips nothing with motion allowed, nor at mount", async () => {
+        const { deck } = harness();
+        deck.go(2);
+        await nextTick();
+        expect(dips).toHaveLength(0);
+        expect(calls.at(-1)).toEqual({ left: 2 * PITCH, behavior: "smooth" });
+    });
+});
+
 describe("useDeckSnap — the strip at rest", () => {
     it("feeds a zero velocity at the strip's scrollend", () => {
         const { deck, el } = harness();
@@ -627,6 +992,126 @@ describe("useDeckSnap — the strip at rest", () => {
         expect(deck.velocity.value).not.toBe(0);
         vi.advanceTimersByTime(160);
         expect(deck.velocity.value).toBe(0);
+    });
+});
+
+describe("useDeckSnap — moving", () => {
+    function movingHarness() {
+        const deck = useDeck(4);
+        const strip = ref<HTMLElement | null>(null);
+        let arm!: ReturnType<typeof useDeckSnap>;
+        const Host = defineComponent({
+            setup() {
+                arm = useDeckSnap({ strip, deck });
+                return { strip };
+            },
+            template: `<div ref="strip">${"<div />".repeat(4)}</div>`,
+        });
+        const wrapper = mount(Host, { attachTo: document.body });
+        return { deck, el: wrapper.element as HTMLElement, moving: arm.moving };
+    }
+
+    it("rises with the strip's first scroll and falls at its scrollend", () => {
+        const { el, moving } = movingHarness();
+        el.dispatchEvent(new Event("scrollend"));
+        expect(moving.value).toBe(false);
+        el.scrollLeft = 120;
+        el.dispatchEvent(new Event("scroll"));
+        expect(moving.value).toBe(true);
+        el.dispatchEvent(new Event("scrollend"));
+        expect(moving.value).toBe(false);
+    });
+
+    it("rises at a press and falls 150 ms after the last scroll where no scrollend comes", async () => {
+        const { deck, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        deck.go(2);
+        await nextTick();
+        expect(moving.value).toBe(true);
+        vi.advanceTimersByTime(150);
+        expect(moving.value).toBe(false);
+    });
+
+    // A slide that starts its figure on `active && !moving` starts it once a press lands.
+    async function pressFor2(reduced: boolean): Promise<boolean[]> {
+        setReduced(reduced);
+        holdDips = true;
+        const { deck, el, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        const running = () => deck.index.value === 2 && !moving.value;
+        deck.go(2);
+        await nextTick();
+        const seen = [running()];
+        for (const d of dips) d.finish();
+        await Promise.resolve();
+        await nextTick();
+        seen.push(running());
+        el.dispatchEvent(new Event("scroll"));
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        seen.push(running());
+        return seen;
+    }
+
+    it("with motion allowed, the slide pressed for runs once, at rest", async () => {
+        expect(await pressFor2(false)).toEqual([false, false, true]);
+    });
+
+    it("under reduced motion, rises at the press and holds through the seat, so the slide pressed for runs once, at rest", async () => {
+        expect(await pressFor2(true)).toEqual([false, false, true]);
+    });
+
+    it("under reduced motion falls when a press back to the member on show turns the dip round", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        deck.go(2);
+        await nextTick();
+        expect(moving.value).toBe(true);
+        deck.go(0);
+        await nextTick();
+        expect(moving.value).toBe(false);
+    });
+
+    // A second press made while the last seat settles: that seat's rest, read once its
+    // scroll has been still for the idle floor, comes during the new dip's out leg.
+    it("under reduced motion holds moving through a press made while the last seat settles, so the slide pressed for runs once, at rest", async () => {
+        setReduced(true);
+        holdDips = true;
+        const { deck, el, moving } = movingHarness();
+        vi.advanceTimersByTime(200);
+        const running = () => deck.index.value === 2 && !moving.value;
+        deck.go(1);
+        await nextTick();
+        dips[0]!.finish();
+        await Promise.resolve();
+        await nextTick();
+        deck.go(2);
+        await nextTick();
+        const seen = [running()];
+        vi.advanceTimersByTime(200);
+        seen.push(running());
+        for (const d of dips) d.finish();
+        await Promise.resolve();
+        await nextTick();
+        seen.push(running());
+        el.dispatchEvent(new Event("scrollend"));
+        await nextTick();
+        seen.push(running());
+        expect(seen).toEqual([false, false, false, true]);
+    });
+
+    it("hands each slide the strip's moving beside active", async () => {
+        const seen: boolean[] = [];
+        const Host = defineComponent({
+            components: { Carousel, CarouselContent, CarouselItem },
+            setup: () => ({ seen }),
+            template: `<Carousel><CarouselContent><CarouselItem :index="0" v-slot="{ moving }">{{ seen.push(moving) && "" }}</CarouselItem></CarouselContent></Carousel>`,
+        });
+        mount(Host, { attachTo: document.body });
+        await nextTick();
+        expect(seen.at(-1)).toBe(false);
     });
 });
 

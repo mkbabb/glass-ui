@@ -137,7 +137,7 @@ describe("startViewTransition — native path (API present)", () => {
     });
 });
 
-// ── Async update + reduced-motion instant-path ────
+// ── Async update, and reduced motion ────
 
 /** Override `window.matchMedia` so `prefers-reduced-motion: reduce` reads as the
  *  given value (happy-dom defaults non-matching). Returns a restore fn. */
@@ -193,8 +193,8 @@ describe("startViewTransition — async update (A-4b)", () => {
     });
 });
 
-describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)", () => {
-    it("takes the only instant path under PRM without capturing a snapshot", async () => {
+describe("startViewTransition — reduced motion runs the native transition", () => {
+    it("hands the swap to the engine under PRM, so the sheet's cross-fade plays", async () => {
         const restore = stubReducedMotion(true);
         try {
             const native = vi.fn((cb: () => void) => {
@@ -207,13 +207,12 @@ describe("startViewTransition — JS-level reduced-motion instant-path (A-4b)", 
             const result = startViewTransition(mutate);
             await result.finished;
 
-            // The instant path ran mutate directly and NEVER called the native API.
+            // The native API ran the mutation once; the CSS reduced rule makes it a fade.
+            expect(native).toHaveBeenCalledTimes(1);
             expect(mutate).toHaveBeenCalledTimes(1);
-            expect(native).not.toHaveBeenCalled();
-            expect(result.transitioned).toBe(false);
+            expect(result.transitioned).toBe(true);
         } finally {
             restore();
         }
     });
-
 });

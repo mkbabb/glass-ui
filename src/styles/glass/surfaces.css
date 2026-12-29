@@ -13,9 +13,8 @@
        Interactive cards live in <Card> (which owns its own hover composition)
        or in components that explicitly opt into a hover variant. */
     .glass-card {
-        /* Focus-elevation rungs — identity = at-rest paint; the
-           `:has(:focus-visible)` rule redefines them (one source, shared with
-           the fallback). */
+        /* Focus rungs — identity = at-rest paint; the `:has(:focus-visible)` rule
+           redefines the border's. */
         --card-focus-shadow: var(--shadow-card);
         --card-focus-border: var(--glass-border-quiet);
         position: relative;
@@ -40,17 +39,22 @@
            containing block for abs/fixed descendants). Do NOT re-declare `contain`
            here — the single register is the clip home. */
         transition:
+            background-color var(--duration-fast) var(--ease-standard),
+            backdrop-filter var(--duration-fast) var(--ease-standard),
             box-shadow var(--duration-fast) var(--ease-standard),
             border-color var(--duration-fast) var(--ease-standard);
     }
 
-    /* Elevate one rung on descendant KEYBOARD focus (`:focus-visible`, not
-       pointer). Scoped to `.glass-card`. `:has()` is Baseline on the target set
-       (Chrome 105+/Safari 15.4+) so this is the SOLE focus-elevation mechanism —
-       the legacy `@supports not selector(:has(*))` `.is-focus-within` class
-       fallback was COLLAPSED (its toggler never existed on disk). */
+    /* On descendant KEYBOARD focus (`:focus-visible`, not pointer) the border takes
+       the floating rung. The shadow holds at rest, as a Card's does: the rest rung,
+       `--shadow-card`, is the resting tier's lift, and the focused control carries its
+       own ring. A site that wants a focused card to lift sets `--card-focus-shadow` in
+       a rule of its own like this one.
+       `:has()` is Baseline on the target set (Chrome 105+/Safari 15.4+) so this is the
+       SOLE focus mechanism — the legacy `@supports not selector(:has(*))`
+       `.is-focus-within` class fallback was COLLAPSED (its toggler never existed on
+       disk). */
     .glass-card:has(:focus-visible) {
-        --card-focus-shadow: var(--shadow-md);
         --card-focus-border: var(--glass-border-floating);
     }
 

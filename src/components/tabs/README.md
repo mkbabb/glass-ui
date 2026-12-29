@@ -69,7 +69,7 @@ stops; everything else changes state without moving.
 | Focus | The house focus ring, instant. |
 | Reduced motion | The indicator snaps in one frame; the label colour fade stays. |
 | Phone (`:responsive`) | The `<Select>` form, unchanged. |
-| Shape | A strip up to 20rem wide is a stadium (`--radius-tab`). Wider, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar` (12px). |
+| Shape | Each tab and the indicator take the control corner (`--radius-tab`, 6px), at every pointer, and the track that corner plus its trim. Wider than 20rem, the root carries `data-shape="bar"` and the track, tabs and indicator take `--radius-bar`, the control corner bounded at 12px. A vertical strip reads `--radius-strip`, bounded the same way. |
 
 The writer is `useSelectionIndicator`, the library's ONE traveling-indicator writer,
 reached through `useSelectionGroup`. It writes geometry only; nothing in the engine
@@ -83,6 +83,95 @@ themselves are untouched: they are the accessibility contract, not the paint hoo
 
 ---
 
+## A strip that pans
+
+A strip is no wider than its container. Past it, the strip scrolls its tabs and keeps
+the selected one in view. Its edge feathers on each side that hides tabs, and only
+there: at the start only the end feathers, midway both, at the end only the start. A
+side's feather widens over 120 ms when that side starts to hide tabs and narrows when
+it stops, also when the strip widens until its tabs fit. Where the strip runs right to
+left, by a `dir` attribute or a CSS `direction`, the start is the right.
+`--fade-scroll-width` (1rem) sets its width; `0` gives a hard edge.
+
+The strip is two boxes. The outer one (`.segmented-tabs`) keeps the role, the ARIA,
+your class and attributes, draws the track and scrolls; its `scrollWidth` is still the
+width the tabs need. The inner one (`.segmented-tabs__port`) holds the indicator and the
+tabs and carries the feather, so the track's fill and rim stay whole at both ends. The
+port is not positioned: the indicator and the tabs are placed and measured against the
+strip, and no tab moves when the strip starts to scroll. A mark drawn on the selected
+tab belongs in the port, where it scrolls with its tab.
+
+The feather needs scroll-driven animation (Chrome 115, Safari 26). Elsewhere the edge
+is hard.
+
+---
+
+## A strip of your own: `useStripOverflow`
+
+`useStripOverflow(scroller, members, selected?)`, on `@mkbabb/glass-ui/motion-core`, is
+the reading SegmentedTabs makes of its own strip. It returns:
+
+- `overflow`: `""` while the members run past the scroller, else `undefined`. Bind it to
+  `data-overflow` and make the scroller scroll only under it.
+- `start` and `end`: whether members are hidden past that end. They are the inline
+  start and end, so where the scroller runs right to left (a `dir` attribute or a CSS
+  `direction`) the start is the right. An IntersectionObserver on
+  the first and last member reads them, with a pixel of slack, so no scroll listener
+  runs, and each changes only when its end flips.
+- `pan(n)`: brings the member n places past the first one wholly in view to the start
+  (n < 0 goes back), in either direction, on the scroller's own `scroll-behavior`.
+
+`selected`, a function returning the selected member's index, keeps that member in view
+as the strip resizes or the choice changes. The scroller is the members' offset parent
+(`position: relative`).
+
+End buttons are your own glass icon Buttons, out of the tab order (arrow keys already
+reach every member), shown while their end hides members:
+
+```vue
+<script setup lang="ts">
+import { ref } from "vue";
+import { useStripOverflow } from "@mkbabb/glass-ui/motion-core";
+import { Button } from "@mkbabb/glass-ui/button";
+
+defineProps<{ items: { id: string; title: string }[] }>();
+const rail = ref<HTMLElement | null>(null);
+const cards = ref<HTMLElement[]>([]);
+const { overflow, start, end, pan } = useStripOverflow(rail, cards);
+</script>
+
+<template>
+    <Transition name="fade">
+        <Button v-if="start" icon-only emphasis="quiet" tabindex="-1" aria-label="Earlier" @click="pan(-3)">‹</Button>
+    </Transition>
+    <div ref="rail" class="rail" :data-overflow="overflow">
+        <article v-for="(c, i) in items" :key="c.id" :ref="(el) => { if (el) cards[i] = el as HTMLElement; }">{{ c.title }}</article>
+    </div>
+    <Transition name="fade">
+        <Button v-if="end" icon-only emphasis="quiet" tabindex="-1" aria-label="Later" @click="pan(3)">›</Button>
+    </Transition>
+</template>
+
+<style>
+.rail {
+    position: relative;
+    display: flex;
+    gap: 8px;
+}
+.rail[data-overflow] {
+    overflow-x: auto;
+}
+/* The pan glides, unless the reader asks for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+    .rail {
+        scroll-behavior: smooth;
+    }
+}
+</style>
+```
+
+---
+
 ## Colocation map
 
 The feature-dir convention (see `docs/precepts/design-idioms.md` §7):
@@ -93,6 +182,7 @@ src/components/tabs/
 ├── composables/
 │   ├── useTabResponsive.ts    # the below-breakpoint collapse-to-<Select> resolver
 │   ├── useTabRovingFocus.ts   # the WAI-ARIA roving-tabindex keyboard machine
+│   ├── useStripOverflow.ts    # overflow, each end, the pan (on /motion-core)
 │   └── useTabDragMorph.ts     # the pull/drag-to-morph liquid-tab gesture (useDragMorph)
 ├── styles/
 │   ├── segmented.css          # the material grammar, the glide and the rest paint

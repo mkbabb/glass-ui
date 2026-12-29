@@ -1,7 +1,8 @@
 // A held slider shows the hand in its ink, never in its shape. While held, the fill and the
-// thumb each take the press plate of a Dialog's close button, `--fill-selected` of the page's
-// ink laid over them on a `::before`, eased in and out on the press clock. The thumb's own
-// background stays as the site set it; its plate is masked by the thumb's colour, so a thumb
+// knob each take a press plate of their own ink moved toward the middle of the lightness
+// scale (`--fill-selected` times 2.5 of the way), laid over them on a `::before`, eased in
+// and out on the press clock, so a dark fill lightens and a light one darkens. The knob's own
+// background stays as the site set it; its plate is masked by the knob's colour, so a knob
 // painted in the fill's colour stays one with the fill. The plates ride `data-held`, which a
 // mouse's main button sets at the press and a finger once its slide starts, and which a
 // disabled slider never takes; `:active` also matches a disabled press and a finger that has
@@ -21,16 +22,23 @@ const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, selector, body]
     body: body.trim(),
 }));
 const SCRUBBER = '.glass-slider:not([data-variant="spectrum"])';
-const PLATES = `${SCRUBBER} :is(.slider-range, .slider-thumb)::before`;
-const HELD = '.glass-slider[data-held]:not([data-variant="spectrum"]) :is(.slider-range, .slider-thumb)::before';
-const PRESS_CLOCK = "var(--spring-press-duration) var(--spring-press)";
+const PLATES = `${SCRUBBER} :is(.slider-range, .slider-knob)::before`;
+const HELD_FILL = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-range::before';
+const HELD_KNOB = '.glass-slider[data-held]:not([data-variant="spectrum"]) .slider-knob::before';
+const PRESS_CLOCK = "--slider-press-clock: var(--duration-fast) var(--ease-standard)";
 const bodyOf = (part: string) => rules.filter((r) => r.parts.includes(part)).map((r) => r.body).join(" ");
 const esc = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 describe("a held slider's ink", () => {
-    it("lays the press plate, the page's ink at --fill-selected, over the fill and the thumb", () => {
-        expect(bodyOf(HELD)).toMatch(
-            /background-color: color-mix\( ?in oklab, var\(--foreground\) calc\(var\(--fill-selected\) \* 100%\), transparent ?\)/,
+    it("lays a press plate of the fill's own ink, moved toward the middle, over the fill and the thumb", () => {
+        expect(bodyOf(SCRUBBER)).toContain("--slider-press-shift: calc(var(--fill-selected) * 2.5)");
+        expect(bodyOf(HELD_FILL)).toMatch(
+            /background-color: oklch\( ?from var\(--slider-fill\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
+        );
+        // A knob a site paints takes the same step from its own colour, so a knob in the
+        // fill's colour stays one with the fill.
+        expect(bodyOf(HELD_KNOB)).toMatch(
+            /background-color: oklch\( ?from var\(--slider-thumb-bg, var\(--slider-fill\)\) calc\(l \+ \(0\.5 - l\) \* var\(--slider-press-shift\)\) c h ?\)/,
         );
         expect(bodyOf(PLATES)).toMatch(/content: ""; position: absolute; inset: 0; border-radius: inherit;/);
         // The fill's plate is masked whole, as the thumb's is masked by its colour, so the
@@ -46,25 +54,33 @@ describe("a held slider's ink", () => {
         for (const r of painters) for (const part of r.parts) expect(part).not.toContain(":active");
     });
 
-    it("eases in and out on the press clock, and on a zero clock under reduced motion", () => {
-        expect(bodyOf(PLATES)).toContain(`transition: background-color ${PRESS_CLOCK}`);
-        const reduced = css.slice(css.indexOf("@media (prefers-reduced-motion: reduce)"));
-        expect(reduced).toMatch(new RegExp(`${esc(PLATES)}[^{]*\\{ ?transition-duration: 0s`));
+    it("eases in and out on the press clock, and fades on the short clock under reduced motion", () => {
+        expect(bodyOf(PLATES)).toContain("transition: background-color var(--slider-press-clock)");
+        expect(css).toContain(PRESS_CLOCK);
+        const reduced = css.slice(css.lastIndexOf("@media (prefers-reduced-motion: reduce)"));
+        const SHORT = "--slider-press-clock: var(--duration-instant) var(--ease-standard)";
+        expect(reduced).toContain(SHORT);
+        expect(bodyOf('.glass-slider:is([data-motion="reduced"], [data-motion="off"])')).toContain(SHORT);
+        expect(reduced).not.toContain("transition-duration: 0s");
     });
 
-    it("keeps its shape: no rule on the fill moves it", () => {
+    it("keeps its shape: no state rule moves the fill, and its place comes from the value alone", () => {
         for (const r of rules) {
             if (!r.parts.some((part) => /\.slider-range(?:::before)?$/.test(part))) continue;
-            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
+            const state = r.parts.some((part) => /\[data-held\]|:active|:hover|:focus/.test(part));
+            if (state) expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|translate|rotate) ?:/);
+            expect(r.body).not.toMatch(/(?:^|;) ?(?:transform|scale|rotate) ?:/);
+            const moved = r.body.match(/(?:^|;) ?translate ?:([^;]*)/);
+            if (moved) expect(r.body).toMatch(/--slider-shift: calc\( ?var\(--slider-sign\)/);
         }
     });
 
-    it("leaves the thumb's own background as the site set it, and masks its plate by that colour", () => {
+    it("leaves the knob's own background as the site set it, and masks its plate by that colour", () => {
         for (const r of rules)
-            if (r.parts.some((part) => part.endsWith(".slider-thumb") && part.includes("[data-held]")))
+            if (r.parts.some((part) => /\.slider-(?:thumb|knob)$/.test(part) && part.includes("[data-held]")))
                 expect(r.body).not.toMatch(/background/);
-        expect(css).not.toMatch(/\.slider-thumb \{[^}]*background-image/);
-        expect(bodyOf(`${SCRUBBER} .slider-thumb::before`)).toMatch(
+        expect(css).not.toMatch(/\.slider-(?:thumb|knob) \{[^}]*background-image/);
+        expect(bodyOf(`${SCRUBBER} .slider-knob::before`)).toMatch(
             /mask-image: linear-gradient\( ?var\(--slider-thumb-bg, transparent\), var\(--slider-thumb-bg, transparent\) ?\)/,
         );
     });

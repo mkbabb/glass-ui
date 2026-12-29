@@ -228,8 +228,46 @@ const EAGER_SHELL_MODULES = [
 //
 //    SO: the byte ceiling is rebound to 506 KiB = 518,144 B, 898 B over the graph; the
 //    count is unchanged.
+//
+// ── [2026-12-16 · 11.4.0, value.js 4.3.0 under keyframes.js 6.6.1] 506 -> 550 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds of 11.3.1 and of 11.4.0's five groups of rows in
+//    turn: 517,246 B and 562,544 B, 58 + 1 files each, 44,400 B past 506 KiB. Of the
+//    45,298 B, 44,270 come from one package move: the settle player needs keyframes.js
+//    6.6.1, which pins value.js 4.3.0, and 4.3.0's reader of a CSS colour is a whole
+//    grammar where 4.0.0's was a short parser. The shared colour chunk goes from 23,998 to
+//    64,271 B and keyframes.js's own chunk from 11,572 to 15,636. The Dialog's leave in
+//    place and its veil under the whole plate bring 1,008, the Carousel's lift 20, and the
+//    Slider and the Fourier field, which no eager module mounts, 0. Both packages say
+//    `sideEffects: false` and the build reads it: stated on each of their modules by hand,
+//    it gives the same bytes.
+//
+//    The shell reaches the grammar without using it. It draws the aurora's still ground at
+//    boot, which needs `oklchToLinear` alone, and that shares a module with `cssToOklch`,
+//    so the chunk that carries one carries both. The cut at the cause is the library's:
+//    the conversions in a leaf that imports no CSS reader. It moves no pixel and owes its
+//    own row; until then the bytes are the package's.
+//
+//    SO: the byte ceiling is rebound to 550 KiB = 563,200 B, 656 B over the graph; the
+//    count is unchanged.
+//
+// ── [2026-12-19 · 11.4.0, the hint that takes no pointer] 550 -> 551 KiB.
+//
+//    MEASURED on fresh `dist-demo/` builds after each of the landing's rows in turn: 562,544 B
+//    at the five groups' head, 563,779 B at the release's, 58 + 1 files each, 579 B past
+//    550 KiB. Of the 1,235 B, 1,206 come from one row, the hint that takes no pointer unless
+//    it reaches its height cap or lies over another hint's trigger: the reading of where the
+//    hint stands against the triggers round it is the Tooltip's own code, and the shell mounts
+//    its hints at boot, so it rides the entry chunk. The hint's 300 ms opening and the pager
+//    dots' hints on glass's provider bring 21 (372 into the provider, 351 out of the entry),
+//    and the corners' rows 8. The strips, the latch and the glide add none: their readers sit
+//    in chunks the shell does not load at boot. The bytes are the hint's behaviour, which every
+//    site that mounts a hint pays, so there is no cut that keeps it.
+//
+//    SO: the byte ceiling is rebound to 551 KiB = 564,224 B, 445 B over the graph; the
+//    count is unchanged.
 const MAX_MODULEPRELOADS = 68;
-const MAX_EAGER_JS_BYTES = 506 * 1024;
+const MAX_EAGER_JS_BYTES = 551 * 1024;
 
 export interface BootGraphViolation {
     file: string;

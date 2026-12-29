@@ -135,7 +135,7 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         // A pseudo on the ROOT would sit over the thumb reka captures on; the thumb's own
         // `::after` is the thumb, so a press on it grabs that thumb. It rides inside the
         // box, reaching p·(floor − H) back and (1 − p)·(floor − H) on, so no slider runs
-        // wider than its page.
+        // wider than its page; the value moves it by `translate`, never by an inset.
         const media = live.match(
             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
         )![1];
@@ -149,34 +149,42 @@ describe("G-COARSE-TARGET — the Slider's operable target clears the measured f
         }
     });
 
-    it("each target is the floor wide and centred on its thumb, inside the box", () => {
-        // back + on = slop, so every target is H + slop = the floor wide; at p = 0 it
-        // starts at the box's start and at p = 1 it ends at the box's end.
+    it("each target is the floor wide and centred on its thumb, inside the box, moved by translate", () => {
+        // One side at the thumb's edge and the other slop past it, so every target is
+        // H + slop = the floor wide; it moves back by p·slop, so at p = 0 it starts at the
+        // box's start and at p = 1 it ends at the box's end. The value reaches `translate`
+        // alone, so a playing slider lays out no target on a touch screen.
         const media = live.match(
             /@media \(pointer: coarse\)\s*\{([\s\S]*?\n\})\s*\n/,
         )![1];
         const rule = media.match(/\.glass-slider \.slider-thumb::after\s*\{([^}]*)\}/);
-        expect(rule![1]).toMatch(
-            /--slider-end-back:\s*calc\(-1 \* var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/,
-        );
-        expect(rule![1]).toMatch(
-            /--slider-end-on:\s*calc\(\(var\(--slider-p, 0\) - 1\) \* var\(--slider-end-slop\)\)/,
-        );
-        // Every placed side reads one of the two leads, so no target has a width of its own.
+        expect(rule![1]).toMatch(/--slider-end-shift:\s*calc\(var\(--slider-p, 0\) \* var\(--slider-end-slop\)\)/);
+        const placed = [...media.matchAll(/::after\s*\{([^}]*)\}/g)].map(([, body]) => body);
+        for (const body of placed) {
+            // No inset reads the value.
+            expect(body).not.toMatch(/(?:^|;|\s)(?:left|right|top|bottom|inset[\w-]*):[^;]*--slider-p/);
+        }
+        const moved = placed.filter((body) => /translate:/.test(body));
+        expect(moved).toHaveLength(4);
+        for (const body of moved) {
+            expect(body).toMatch(/:\s*0;/);
+            expect(body).toMatch(/:\s*calc\(-1 \* var\(--slider-end-slop\)\);/);
+            expect(body).toMatch(/translate:[^;]*var\(--slider-end-shift\)/);
+        }
         expect(media).not.toMatch(/(?<![-\w])(inline|block)-size:\s*var\(--slider-target-floor\)/);
     });
 
     it("the standard thumb is the track's own height — the target is still the TRACK", () => {
         // The premise the whole exoneration rests on. The scrubber's thumb paints so its
         // value end shows at min and max: a disc of `--slider-track-height` on both axes,
-        // which the lane's cut (the same height) keeps inside the track's length, so it
-        // adds no region a pointer could acquire that the track does not already cover,
-        // and the operable target is the track (reka binds the slide to the root).
+        // whose travel (the track's length less that height) keeps it inside the track,
+        // so it adds no region a pointer could acquire that the track does not already
+        // cover, and the operable target is the track (reka binds the slide to the root).
         const thumb = live.match(/\n\.slider-thumb\s*\{([\s\S]*?)\}/);
         expect(thumb).not.toBeNull();
         expect(thumb![1]).toMatch(/width:\s*var\(--slider-track-height, 0\.375rem\);/);
         expect(thumb![1]).toMatch(/height:\s*var\(--slider-track-height, 0\.375rem\);/);
-        expect(live).toMatch(/--slider-lane-cut:\s*var\(--slider-track-height, 0\.375rem\);/);
+        expect(live).toMatch(/--slider-travel:\s*calc\(100cqi - var\(--slider-track-height, 0\.375rem\)\);/);
     });
 });
 

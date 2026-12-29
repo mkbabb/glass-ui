@@ -100,6 +100,14 @@
         inset: 0;
     }
 
+    /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
+       `pill` keeps the pill rung, 16 px, round ends up to 32 px tall; `cell` reads the
+       card corner; `icon` is a square box on the control corner. */
+    .glass-chip--pill,
+    .glass-chip--pill.glass-capsule {
+        border-radius: var(--radius-pill);
+    }
+
     .glass-chip--cell,
     .glass-chip--cell.glass-capsule {
         border-radius: var(--radius-card);
@@ -107,7 +115,7 @@
 
     .glass-chip--icon,
     .glass-chip--icon.glass-capsule {
-        border-radius: var(--radius-circle);
+        border-radius: var(--radius-control);
     }
 
     /* An icon Chip's glyph takes the glyph rung, as a Button's does. */
@@ -129,7 +137,9 @@
         block-size: 1.25rem;
         padding: 0;
         border: 0;
-        border-radius: var(--radius-circle);
+        /* The remove button takes its Chip's corner, clamped by its own box: a disc on a
+           `pill` Chip, the control corner on a `rounded` one. */
+        border-radius: inherit;
         color: currentColor;
         background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
         cursor: pointer;
@@ -170,7 +180,7 @@
             inline-size: 1.25rem;
             block-size: 1.25rem;
             place-items: center;
-            border-radius: var(--radius-circle);
+            border-radius: inherit;
             background: color-mix(in srgb, currentColor 10%, oklch(0.9 0.05 75 / 0));
         }
     }

@@ -1,9 +1,10 @@
-// Below 30rem the Select listbox rises from the viewport foot at full width (the sheet
-// form) and takes the firm plate (`data-plate="firm"`: the overlay rung's glass, firmed
-// toward the card); the anchored popover form above 30rem keeps the floating plate. A
-// DropdownMenu a dock opened covers the page the same way below 30rem, so the register
-// stamps the firm plate from the dock stamp and the width. Neither is the opaque surface
-// rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
+// Below 30rem the Select listbox takes the firm plate (`data-plate="firm"`: the overlay
+// rung's glass, firmed toward the card) in either form: a long list rises from the
+// viewport foot at full width (the sheet form), and a short one opens at its trigger, over
+// whatever ground the page has there. Above 30rem the anchored form keeps the floating
+// plate. A DropdownMenu a dock opened covers the page the same way below 30rem, so the
+// register stamps the firm plate from the dock stamp and the width. Neither is the opaque
+// surface rung, and the content carries no `surface` prop (public-contracts.test-d.ts).
 import { mount } from "@vue/test-utils";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { defineComponent, h, nextTick, ref } from "vue";
@@ -48,15 +49,15 @@ function narrow(matches: boolean) {
     );
 }
 
-async function openSelect() {
+/** `n` options: a list of seven or fewer opens at its trigger at any width. */
+const items = (n: number) => Array.from({ length: n }, (_, i) => h(SelectItem, { value: String.fromCharCode(97 + i) }, () => `Option ${i + 1}`));
+
+async function openSelect(n = 8) {
     const open = ref(false);
     const Host = defineComponent(() => () =>
         h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
             h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
-            h(SelectContent, {}, () => [
-                h(SelectItem, { value: "a" }, () => "A"),
-                h(SelectItem, { value: "b" }, () => "B"),
-            ]),
+            h(SelectContent, {}, () => items(n)),
         ]),
     );
     mounted.push(mount(Host, { attachTo: document.body, global: { stubs: { teleport: false } } }));
@@ -65,12 +66,21 @@ async function openSelect() {
     return openPlate("select-content");
 }
 
-describe("Select sheet form takes the firm plate", () => {
+describe("below 30rem a Select takes the firm plate in either form", () => {
     it("below 30rem the sheet-form plate is the firm plate", async () => {
         narrow(true);
         const plate = await openSelect();
         expect(plate).not.toBeNull();
         expect(plate!.getAttribute("data-form")).toBe("sheet");
+        expect(plate!.getAttribute("data-plate")).toBe("firm");
+        expect(plate!.hasAttribute("data-surface")).toBe(false);
+    });
+
+    it("below 30rem a short list, seven options or fewer, opens at its trigger on the firm plate", async () => {
+        narrow(true);
+        const plate = await openSelect(7);
+        expect(plate).not.toBeNull();
+        expect(plate!.hasAttribute("data-form")).toBe(false);
         expect(plate!.getAttribute("data-plate")).toBe("firm");
         expect(plate!.hasAttribute("data-surface")).toBe(false);
     });
@@ -133,7 +143,7 @@ describe("the Select sheet form opens without the hover scroll buttons", () => {
         const Host = defineComponent(() => () =>
             h(Select, { modelValue: "a", open: open.value, "onUpdate:open": (v: boolean) => (open.value = v) }, () => [
                 h(SelectTrigger, { "aria-label": "Pick" }, () => h(SelectValue)),
-                h(SelectContent, {}, () => [h(SelectItem, { value: "a" }, () => "A")]),
+                h(SelectContent, {}, () => items(8)),
             ]),
         );
         // A stub renders whether or not the list overflows, which jsdom cannot lay out.

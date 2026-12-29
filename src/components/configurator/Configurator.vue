@@ -217,7 +217,7 @@ const shellClass = computed(() =>
     cn(
         // glass-floating is the canonical "studio panel" tier; honors
         // prefers-reduced-transparency via the @media block in glass.css.
-        // Shape geometry is `rounded-panel` (--radius-panel = --radius-xl):
+        // Shape geometry is `rounded-panel` (--radius-panel, the surface role):
         // a floating *panel* carries panel radius, matching every other
         // glass-floating surface in the library (HoverCardContent,
         // DropdownMenuContent, ComboboxList, ContextMenuContent, …). Surface

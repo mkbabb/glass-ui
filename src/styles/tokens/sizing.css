@@ -17,7 +17,7 @@
     /* The coarse-pointer comfort default the `@media (pointer: coarse)` block lifts
        `:root --ui-scale` to. Public library-default identity — consumers set their
        own on `:root` or a scope. */
-    --ui-coarse-scale: 1.5;
+    --ui-coarse-scale: 1.25;
     /* Control-height cohort, 28/36/40/44px, each scaled by the master axis.
        `--control-floor` is the WCAG-2.5.5 clamp seam: 0 at desktop, lifted to
        `--touch-target` under coarse-pointer, so a sub-1 scale cannot drop a control
@@ -31,7 +31,7 @@
        base lives ONCE in `--type-small`/`--type-caption` (typography.css §scale, a
        gentle `clamp(…vw…)`); the comfort scalar multiplies that fluid base exactly
        ONCE, here. Do NOT inline a second clamp() and do NOT multiply the rung by
-       `--ui-scale` at the rung — under coarse 1.5× that over-scales as vw×1.5. */
+       `--ui-scale` at the rung — under the coarse scale that over-scales the vw term. */
     --control-text:    calc(var(--type-small) * var(--ui-scale));
     --control-text-sm: calc(var(--type-caption) * var(--ui-scale));
     /* PROPORTION §1.4 states this as an INVARIANT, not a value:

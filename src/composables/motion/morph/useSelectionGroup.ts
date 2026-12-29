@@ -44,6 +44,11 @@ import {
  *     (`revealInScroller`): the strip's own run when it has one, or else the pane or
  *     the page it sits in. No scroller past that container moves.
  *
+ * `select()` is the press and key path, and it reveals. A selection made outside the
+ * group (a stepper, a list elsewhere on the page, a key the page owns) writes `model`:
+ * the indicator moves and nothing scrolls. A strip that should keep such a selection in
+ * its own view passes it to `useStripOverflow`, which scrolls that strip only.
+ *
  * ROLE-PER-MODE rides the engine (the WAI-ARIA contract):
  *   • `radiogroup` — a single-select CHOOSER: `role="radio"` + `aria-checked`;
  *   • `tablist` — panel navigation: `role="tab"` + `aria-selected`;
@@ -106,7 +111,8 @@ export interface UseSelectionGroupReturn<V extends SelectionValue = string> {
     isSelected: (value: V) => boolean;
     /**
      * Commit a selection at `idx` — writes the model (toggle in `multiple`),
-     * and recenters the item in its nearest scroll container.
+     * and recenters the item in its nearest scroll container. A write to `model`
+     * from outside recenters nothing.
      */
     select: (value: V, idx: number) => void;
     /** The roving tabindex for option `idx` (`0` for the tabstop, `-1` else). */

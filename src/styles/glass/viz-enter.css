@@ -4,25 +4,24 @@
    JS twin and the one record of which row lands which kind).
 
      .viz-mark    a point, dot or glyph lands in place           --spring-present
-     .viz-bar     a bar or area grows from its baseline           --spring-panel
+     .viz-bar     a bar or area grows from its baseline           --spring-bloom
      .viz-ripple  a radial field or map pulse opens from a point  --spring-bloom
 
-   THE BAR NEVER DRAWS PAST ITS VALUE. `panel` is the one row with an intrinsic
-   rebound, and a bar that overshoots its value lies about the data. So the bar is not
-   scaled: a clip uncovers it from its baseline. The rebound carries the clip past the
-   bar's own box, where there is nothing to paint, so the bar arrives with the row's
-   attack and rests at its value. The baseline is the bottom; `data-viz-from` names
+   THE BAR NEVER DRAWS PAST ITS VALUE. A bar that overshoots its value lies about the
+   data, so the bar is not scaled: a clip uncovers it from its baseline, on a row that
+   lands without passing its rest. The baseline is the bottom; `data-viz-from` names
    another edge (`top` for a bar hanging from a baseline above it, `left` or `right`
    for a horizontal bar).
 
    THE CASCADE. Each item sets its index `--i`; the series sets its length `--viz-n`.
    The spacing is the canonical stagger, tightened so the last item starts inside one
-   `panel` duration: `min(--motion-stagger-default, panel / n)`. `useStagger` defaults
+   `bloom` duration: `min(--motion-stagger-default, bloom / n)`. `useStagger` defaults
    to the same spacing in JS.
 
-   A mark lands by scale from its own centre (`transform-box: fill-box`, so an SVG
-   mark scales about itself, not the chart's origin) and does not fade. Under reduced
-   motion nothing animates: every mark is drawn where it rests.
+   A mark lands from 0.8 of its size about its own centre (`transform-box: fill-box`,
+   so an SVG mark scales about itself, not the chart's origin) as it fades in: it
+   never grows from nothing. Under reduced motion nothing animates: every mark is
+   drawn where it rests.
 
    @import-ed by glass.css after liquid-enter.css, in its own @layer components. */
 
@@ -30,7 +29,7 @@
     .viz-mark,
     .viz-bar,
     .viz-ripple {
-        --viz-stagger: min(var(--motion-stagger-default), var(--duration-slow) * var(--motion-tempo) / var(--viz-n, 1));
+        --viz-stagger: min(var(--motion-stagger-default), var(--spring-bloom-duration) / var(--viz-n, 1));
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -42,7 +41,7 @@
         }
 
         .viz-bar {
-            animation: gl-viz-grow-up var(--spring-panel-duration) var(--spring-panel) backwards;
+            animation: gl-viz-grow-up var(--spring-bloom-duration) var(--spring-bloom) backwards;
             animation-delay: calc(var(--viz-stagger) * var(--i, 0));
         }
         .viz-bar[data-viz-from="top"] {
@@ -64,7 +63,8 @@
 
 @keyframes gl-viz-land {
     from {
-        scale: 0;
+        scale: 0.8;
+        opacity: 0;
     }
 }
 
