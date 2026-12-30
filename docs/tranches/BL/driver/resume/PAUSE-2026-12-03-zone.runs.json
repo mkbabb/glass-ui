@@ -1008,7 +1008,7 @@
     "measure-15": "PICKUP (2026-12-29 20:10): an earlier attempt of this seat stopped at 19:28 today on a usage limit, partway through the measure. The Mac has not rebooted since, so its queue may still be running or waiting: look for its processes and its q.log first, keep them if they are sound, and never start a second queue beside a live one. Nothing has moved on the branch's source: the harness commit is 31c7cacc3 on the source's 42c321015. Read measure/logs/m15m/q.log and the rows it names on the wi8 worktree: keep every reading that is complete and was taken on this head, take the rest, and go on from the first unread item. The WebKit lock is shared by every session and its line is long: hold it for 40 minutes at most at a time, and read the Chromium lanes while you wait. Never wait for mains power or for the battery (the owner's rule: the battery never stops, pauses or gates a run). Never retry a guard refusal in a loop. About 32 GB of disk is free and browser runs stop below 30, so make no new trees or builds. When the readings that bear on the owner's question of size and on S.4 to S.9 are in, close the measure and list what is unread, rather than hold the pass open for the last cells."
    }
   },
-  "state": "live: measure-15, resumed with a new note",
+  "state": "closed 2026-12-29 20:59: verify-15 upholds not ready; its faults go to pass 16",
   "resumed": "2026-12-29 20:08",
   "resumeNoteOn": "measure-15"
  },
@@ -1147,5 +1147,13 @@
   "args": {},
   "state": "live: round 2 build (round 1: 3 blocking)",
   "resumed": "2026-12-29 20:08"
+ },
+ "dock-pass-16.js": {
+  "scriptPath": "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/dock-pass-16.js",
+  "launched": "2026-12-29 20:59",
+  "runId": "wf_514ea933-50e",
+  "taskId": "wzc40tk9s",
+  "args": {},
+  "state": "live: round 1 build"
  }
 }

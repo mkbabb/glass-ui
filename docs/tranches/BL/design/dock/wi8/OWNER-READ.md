@@ -718,3 +718,69 @@ Added 24 December (00:29), from the fourteenth rulings. The images above show th
 26. **The dock's size.** The new dock is 6,667 lines of code against 4,741 in 11.1.0, the limit you set, and 6,893 in the 11.3.1 you have today. Taking out the form that opened over its row gives back 33 lines, and 11.4.1's fixes add about 50, so it'll land near 6,690. A page that uses it loads 113 KB, 8.7 KB over 11.1.0 and 3.6 KB under 11.3.1. I recommend D, which makes the dock you have today the limit, so the new one passes and can't grow past it. B and C are still yours to pick: B drops parts no app uses, about 90 lines, and C counts the few hundred lines your apps can delete, but neither closes the gap alone. Default: A, the release waits.
 
 **The round dock as an option.** Today these sites ask for round ends: gregg, gaggle's newer line, speedtest, Home Assistant, fourier, the invitation, parkway and atlas's dashboards. Since the redesign ships in 12.0.0, the option goes with it, and their docks go from round ends to the 10 px corner, with rounded-square buttons, unless a site sets one corner token to stay round. atlas's own docks already ask for the 10 px corner. That follows your order of 15 December, "pills not fully rounded". Default: removed.
+
+## Added 2026-12-29, after the fifteenth build was measured
+
+This build drops the form that opened over its row, so a dock in a row behaves as it does today. It carries 11.4.0 (its corners and its solid switch) and 11.4.1's dock fixes. 11.4.1 itself shipped on the afternoon of 29 December, after this build was made, so its slider fix isn't in it yet.
+
+It isn't ready to merge. These stand in the way, in both browsers unless named:
+
+- **The dock's code is 1,978 lines over the budget**: 6,719 against 11.1.0's 4,741, and 233 under the 6,952 you have today in 11.4.1 (question 26).
+- **A page that uses the dock loads 9,028 bytes more than on 11.1.0** (113,325 compressed against 104,297), and 5,208 fewer than on 11.4.0. The library's start-up bundle is 6,793 bytes over its own ceiling, which is set again at a release.
+- **gaggle's search bar.** It works as another face of the dock, and nothing jumps the way it did. A few words and icons still move unevenly by a pixel or two, up to 5 px in one frame in Chrome. Under Reduce Motion the words beside the bar jump about 10 px in one frame as it opens and closes. That one I hadn't read before.
+- **atlas's figure header on a phone.** When the Table button leaves the folded dock, the title unwraps and the header moves 60 px in one frame. It's the page's own line break and does the same today.
+- **One older test** taps a fixed point to close a menu on a phone. The menu's button is taller now, the list sits 6 px lower, and the tap lands in the list's last 2 px. The test needs a new point; the menu closes as it should.
+- **Still owed in WebKit's test build:** 78 of the checks that prove each test can fail. All of them ran in Chrome's engine. The tests themselves ran in both.
+
+These read well:
+- A dock in a row, atlas's figure header and the dock's own guide example: no jump in the glass or in any icon, opening or folding, at desktop and phone widths, also under Reduce Motion. The build before moved icons up to 120 px in one frame.
+- atlas's rows in one plate glide with the page's own animation, and the browser warning no longer appears.
+- gregg's figure dock under Reduce Motion, with gregg's own code out: the title stays still and the glass eases.
+- The current page's outline on every dock, light and dark: 4.3 to 1 or more, on both sides (question 23).
+- In dark every selected word at 4.8 to 1 resting and 4.6 pressed, at least.
+- Hovers and the current page's outline fade in about 120 ms; a dock a hover opened folds 2.4 s after you leave, a press-opened one after 6 s.
+- The dock's public names count 79, under the limit of 80.
+
+Your questions, with strips from this build. In Chrome's engine every frame shows the glass's blur; frames marked WebKit are its test build, which draws none, so please look in Safari itself before the release. Each question has a default, and the work goes on with it unless you say otherwise.
+
+10. **A firmer dock in dark.** The dock takes the third of five steps, because you found it a bit too transparent: 1.44 to 1 off the warm page where today's is 1.01. On a page with something behind it, it reads as smoked glass. On the plain warm page it reads closer to a brown card, and the second step reads more like glass there but fainter. Default: the third step.
+
+    ![the third step, the second and today's dock on the warm page in dark](fold/strip-q10-warm-15.chromium.png)
+
+    ![the dock on the grid page in dark, today's and this build's](fold/strip-q10-grid-15.chromium.png)
+
+12. **The dock's search slot.** The new dock has dropped it. Two of your sites use it: the wedding tracker, and gaggle, whose dock turns into a search bar as you asked on 4 December. gaggle's bar now works as another face of the dock, with the small unevenness above still to settle. The tracker's live site keeps working either way, and its desk gets the steps for its next rebuild. Default: the slot stays out once gaggle's bar is settled.
+
+21. **The selected tab in dark (a notice, nothing to answer).** In dark the selected tab takes a hovered button's fill, so its words read at least 4.5 to 1. The two fills look the same; the current page shows by its thin outline.
+
+    ![the selected tab in dark, beside a hover](fold/strip-q23-beside-q21-15.chromium.png)
+
+23. **A hover beside the current page.** In light a hovered button stands about 1.1 from the current page's fill, and the current page also has a thin outline. In dark the two fills are the same and the outline alone tells them apart. On the last build one side of that outline fell to 2.9 to 1 on the dials, where I ask 3: the line landed between two pixels. It now sits on whole pixels, and the lowest side reads 4.3. Default: 6.5 % in light and 5 % in dark.
+
+    ![a hover beside the current page](fold/strip-q23-15.chromium.png)
+
+24. **Icons at nine tenths in a rounded-square button.** 40 px buttons with 11.4.0's 6 px corner. The grid icon draws its own frame, so where it's current you see a box in a box. The ways out are an icon without a frame for that button, or no outline. Default: both stay.
+
+    ![the grid and the pencil, beside the current tool and a hover](fold/strip-q24-beside-q23zpair-15.chromium.png)
+
+26. **The dock's size.** The new dock is 6,719 lines of code against 4,741 in 11.1.0, the limit you set, and 6,952 in the 11.4.1 you have today. 11.4.1's fixes took 66 lines and dropping the form that opened over its row gave back 33. A page that uses it loads 113 KB, 9 KB over 11.1.0 and 5 KB under 11.4.0. I recommend D, which makes the dock you have today the limit, so the new one passes and can't grow past it. B and C are still yours to pick: B drops parts no app uses, about 90 lines, and C counts the few hundred lines your apps can delete, but neither closes the gap alone. Default: A, the release waits.
+
+29. **A dock beside other things in its row.** It does what it does today: it takes its open width in the row, which moves what's beside it at once (33 px here). None of your sites shows that, since atlas lifts its dock out of the row and gregg keeps the room for it, and the dock's guide now says how. Default: A, as today.
+
+    ![a dock in a row, and atlas's figure header](fold/strip-q29-15.chromium.png)
+
+    ![its first frames](fold/strip-q29-first-15.chromium.png)
+
+31. **The dock on a phone.** Your row of pages with two buttons in the capsule, drawn as a dock that keeps round ends, which a site gets by setting one corner token; the last row shows the default 10 px corner. Default: 44 px buttons, the largest odd number of whole pages that fits, the glass as long as what it shows.
+
+    ![the dock on a phone at 390](fold/strip-q31-390-15.chromium.png)
+
+    Also `-360-`, `-430-`, `-440-` and `-cap4-15`, and the same in WebKit's test build (`.webkit.png`).
+
+33. **The folded dock with Home kept in it.** Default: A.
+
+    ![the folded dock with and without Home](fold/strip-q33-15.chromium.png)
+
+**The round dock as an option.** Today these sites ask for round ends: gregg, gaggle's newer line, speedtest, Home Assistant, fourier, the invitation, parkway and atlas's dashboards. Since the redesign ships in 12.0.0, the option goes with it, and their docks go from round ends to the 10 px corner, with rounded-square buttons, unless a site sets one corner token to stay round. atlas's own docks already ask for the 10 px corner. That follows your order of 15 December, "pills not fully rounded". Default: removed.
+
+Also from this build: buttons leaving a row (`fold/strip-row184-15`), a dialog opened from the dock (question 19, `fold/strip-q19-15`) and the controls dock (question 20, `fold/strip-q20-15`).
