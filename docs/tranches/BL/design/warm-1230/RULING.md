@@ -34,3 +34,9 @@ Said on an audit of every atlas page and relayed by atlas's session, whose file 
 ## The segmented strip belongs to the dock's run (recorded 2026-12-30 07:38)
 
 The owner asked for the segmented tabs to be "more draggable optionally as a lens on top, more animated, and a bit more rounded, too", and for the dock's mark to be soft. The strip's mark, lens and motion are drawn by `driver/dock-liquid-1230.js` with the dock's (`design/dock/owner-1229/RULING.md`, last section). The warm track gives the strip's corner by its law and leaves its mark alone; any other chosen control it draws takes that same soft mark.
+
+## The shading, a second time (14:23, 2026-12-30, through the house's session)
+
+Of a room tile (`/Users/mkbabb/.local/state/apotheosis/owner-1230b/w01.png`): "this sort of shading is just not right--it's an AI tell in someway. Generalize over thise, communciate to our other sessions running a similar study to abrogate and refine our glass and other UI elements."
+
+So the order covers cards, not the dock alone. In 11.4.1 the Card's share is the lit top line and the foot line (`--glass-rim-top`, `--glass-rim-bottom`: `tokens/glass-fx.css:100`, `tokens/dark-arm.css:386`), a 1px border and `--shadow-card`, 20 px wide. The fade is not the Card's. Ruled: the plate keeps one even hairline; the two rim lines go; a shadow, where one stays, is small and tight. The icon atom's gradient (`glass-atom.css:83`) is on the list to read. The house writes its own rulings in `owner-1230b/SURFACE.md`.
