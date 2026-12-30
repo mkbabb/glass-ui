@@ -461,9 +461,14 @@ Fixed:
 - **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
   taller, where it was cut. With a mouse, at the usual sizes, a trigger keeps the height it had: 40px, or
   yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`, `h-full`) or your
-  CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
-  a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows. One
-  with `h-full` grows only where its parent does.
+  CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes.
+  - **A trigger whose height can't follow its text keeps its one line**, and cuts a long value: one with a
+    `min-height` of your own and no `height: auto`, by a class such as `min-h-[44px]` or in your CSS; one with
+    `h-full` or another share of the parent's height; and one with `h-auto` and a `max-height`. With a
+    `min-height`, add `h-auto` and the trigger grows. It is then as tall as its text and padding, and never
+    under your `min-height`: under a finger `min-h-[44px]` goes from 50px to 44px, and
+    `h-auto min-h-[44px] pointer-coarse:min-h-[50px]` keeps both heights.
+  - **So does small type** whose line is still under 30px when enlarged: `text-micro` at twice the size, say.
   - **Large type by a class keeps its height and its one line**: `text-prose`, `text-math-body`,
     `text-mono-prose`, `text-subheading`, `text-heading`, `text-title`, `text-hero`, `text-display*`,
     `text-proportional-*`, `text-2xl` and up, `leading-relaxed`, `leading-loose`, `leading-prose` and
@@ -472,16 +477,17 @@ Fixed:
     `items-start` and the like, or padding on one side (`pt-3`).
 
   These heights move with a mouse, all from what your page adds:
-  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.** It reads
-    as enlarged text, so a value too long for one line wraps: 24px type on a 32px line goes from 40px to
-    102px where the value takes three lines. In a window past 1,850px the limit rises, to 34px. For one line always, set `-webkit-line-clamp: 1` on the
-    trigger's `span`.
+  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`, `text-lg/8` or
+    `text-base/9`.** It reads as enlarged text, so a value too long for one line wraps: 24px type on a 32px
+    line goes from 40px to 102px where the value takes three lines. In a window past 1,850px the limit
+    rises, to 34px. For one line always, set `-webkit-line-clamp: 1` on the trigger's `span`.
   - **`height: auto` in your own CSS, or a percentage of a parent with no height.** The trigger loses its
     block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps it.
   - **`p-0` or `py-0` beside `h-auto` or `h-fit`.** Your class wins now, so 42.6px becomes 26.6px.
   - **`size-fit`** is the content's height, as `h-fit` is: 42.6px, where it stayed at 40px.
   - **Content taller than the trigger**, such as two lines of your own markup. It stood out past the edge,
-    and the trigger now holds it: 40px becomes 51.2px.
+    and the trigger now holds it: 40px becomes 51.2px. So does a value you let take two lines, with
+    `[&>span]:line-clamp-2` or `[&>span]:line-clamp-none`.
   - **A height under one line and its border.** `h-6` goes from 24px to 26.6px.
   - A trigger takes no block padding from your CSS, since it painted nothing round a centred value in a set
     height. If your CSS leaves the height to the content and pads it, add the class `h-auto`.

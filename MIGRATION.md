@@ -75,6 +75,9 @@ the new ink unless it sets that too.
 - **A Select trigger whose own CSS gives it a line over 30px grows with a long value**, as enlarged text does.
   For one line, set `-webkit-line-clamp: 1` on the trigger's `span`, or use a class: glass's larger
   type classes, `text-2xl` and up and `leading-8` and up keep the height and the one line.
+- **A Select trigger with a `min-height` of your own keeps one line** and cuts a long value when the text is
+  enlarged. Add `h-auto`, or `height: auto` in the same rule, and it grows. Under a finger
+  `h-auto min-h-[44px]` is 44px and not 50; `pointer-coarse:min-h-[50px]` keeps the 50.
 - **A box that scrolls counts a Slider's 24px target.** With a mouse, one that ends at a small slider's own edge
   can scroll 6px, and at a medium one's 2px. 6px of padding round the slider stops it.
 - **On touch a Button, a Select trigger and a Timeline's marks are the size their tokens give**, with a 44px
