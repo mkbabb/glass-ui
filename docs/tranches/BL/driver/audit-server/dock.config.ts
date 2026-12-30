@@ -1,0 +1,2 @@
+import base from "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/audit-server/trees/dock/vite.config";
+export default { ...(base as object), root: "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/audit-server/trees/dock", cacheDir: "/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/driver/audit-server/cache/dock", optimizeDeps: { entries: ["index.html"], exclude: ["@mkbabb/glass-ui"] } };
