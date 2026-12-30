@@ -114,8 +114,10 @@ interface FaceTrack {
     /** The side an entering face arrives from on the dock's axis (+1 trailing, −1 leading). */
     dir?: number;
     /** A placed leaving face: its region and that region's carried delta at placement, so
-     *  it is held where it painted while the region rides its edge (R-4, C-1). */
+     *  it is held where it painted while the region rides its edge (R-4, C-1). One inside a
+     *  seat is carried by the seat too, and the delta counts both. */
     region?: string;
+    seat?: { x: Q; y: Q };
     d0x?: number;
     d0y?: number;
     /** A face returned to (R-3): where it painted before the return, its region, and the
@@ -350,11 +352,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         return Math.min(Math.min(w, h) / 2, cap);
     }
 
-    /** A kept thing's layout place in its seat, without the translate the loop wrote. */
+    /** A kept thing's layout place in its seat, from the edge the seat is carried by, without the translate the loop wrote. */
     function placeInSeat(el: HTMLElement, t: { seat: HTMLElement; x: Q; y: Q }): [number, number] {
         const a = bcr(el);
         const b = bcr(t.seat);
-        return [a.left - b.left - t.x.d, a.top - b.top - t.y.d];
+        return [(flip ? a.right - b.right : a.left - b.left) - t.x.d, a.top - b.top - t.y.d];
     }
     /** All that stands beside `face` in its seat, read before the change. */
     function readKept(face: HTMLElement): void {
@@ -572,10 +574,15 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const host = run.parentElement;
         const inX = !host ? 0 : run.offsetParent === host ? run.offsetLeft : run.offsetParent === host.offsetParent ? run.offsetLeft - host.offsetLeft : 0;
         const inY = !host ? 0 : run.offsetParent === host ? run.offsetTop : run.offsetParent === host.offsetParent ? run.offsetTop - host.offsetTop : 0;
+        // A seat rides its region, and a region carried by its end (right to left, or a dock pinned
+        // there) keeps that edge as it grows, so a place counted from the start moves by the growth.
+        const lb = lane && bcr(lane.el);
+        const gx = lb && (anchorX || (flip ? 1 : -1)) > 0 ? Math.round(lb.width) - Math.round(lane.w) : 0;
+        const gy = lb && anchorY > 0 ? Math.round(lb.height) - Math.round(lane.h) : 0;
         for (const child of run.children) {
             if (!(child instanceof HTMLElement) || child.offsetParent === null || ghosts.has(child) || !isRunSeat(child)) continue;
             seen.add(child);
-            const lx = child.offsetLeft + inX;
+            const lx = child.offsetLeft + inX + (flip ? child.offsetWidth : 0);
             const ly = child.offsetTop + inY;
             const lw = o.vertical() ? child.offsetHeight : child.offsetWidth;
             // The box without the translate the loop wrote, relative to the run.
@@ -597,10 +604,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 continue;
             }
             Object.assign(t, rel);
-            if (carry && (Math.abs(t.lx - lx) > 0.01 || Math.abs(t.ly - ly) > 0.01)) {
+            const dx = t.lx - lx + gx;
+            const dy = t.ly - ly + gy;
+            if (carry && (Math.abs(dx) > 0.01 || Math.abs(dy) > 0.01)) {
                 // Painted minus layout, with the velocity it had (a second change retargets).
-                t.x.d += t.lx - lx;
-                t.y.d += t.ly - ly;
+                t.x.d += dx;
+                t.y.d += dy;
                 movedAny = true;
             }
             // A seat that grows is cut to the extent it painted, which glides to its new one with
@@ -947,8 +956,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // Every read of this sync before its first write. The returned faces'
             // rectangles, the run's resting offset and the leaving faces' containing blocks
             // are read here; placeLeaves, the offset and write() come after.
-            const retRects = new Map<HTMLElement, Box>();
-            for (const f of faces) if (f.ret) retRects.set(f.el, rectOf(f.el));
+            const retRects = new Map<HTMLElement, { l: number; t: number; seat?: { x: Q; y: Q } }>();
+            for (const f of faces) if (f.ret) retRects.set(f.el, laidOut(f.el, f.el, regions.get(f.home ?? "layers")));
             const r = runEl();
             let restTo: number | null | undefined;
             let restFrom = 0;
@@ -972,11 +981,10 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 if (!f.ret) continue;
                 const g = regions.get(f.home ?? "layers");
                 const r = retRects.get(f.el)!;
-                const gx = g ? g.x : { d: 0, v: 0 };
-                const gy = g ? g.y : { d: 0, v: 0 };
+                const sum = (k: "x" | "y", p: "d" | "v") => (g?.[k][p] ?? 0) + (r.seat?.[k][p] ?? 0);
                 f.q = {
-                    x: { d: f.ret.l - (r.l - (g?.tx ?? 0) + gx.d), v: -gx.v },
-                    y: { d: f.ret.t - (r.t - (g?.ty ?? 0) + gy.d), v: -gy.v },
+                    x: { d: f.ret.l - r.l - sum("x", "d"), v: -sum("x", "v") },
+                    y: { d: f.ret.t - r.t - sum("y", "d"), v: -sum("y", "v") },
                 };
                 f.ret = undefined;
             }
@@ -1073,11 +1081,24 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
      *  leaving at once, a containing block read between two writes was a layout of its own). */
     interface LeavePlan {
         p: (typeof pendingLeaves)[number];
-        g: RegionTrack;
+        seat?: { x: Q; y: Q };
+        d0x: number;
+        d0y: number;
         x: number;
         y: number;
         w: number;
         h: number;
+    }
+    /** Where `box` is laid out, without the translates written on the region and on the seat that
+     *  holds `el`, and that seat. */
+    function laidOut(el: HTMLElement, box: Element, g?: RegionTrack): { l: number; t: number; seat?: { x: Q; y: Q } } {
+        const r = rectOf(box);
+        for (const [s, seat] of seats) {
+            if (s === el || !s.contains(el)) continue;
+            const b = rectOf(s);
+            return { l: r.l - b.l + seat.ox + seat.rx, t: r.t - b.t + seat.oy + seat.ry, seat };
+        }
+        return { l: r.l - (g?.tx ?? 0), t: r.t - (g?.ty ?? 0) };
     }
     function readLeaves(): LeavePlan[] {
         const out: LeavePlan[] = [];
@@ -1087,34 +1108,36 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const el = p.el;
             const cb = (el.offsetParent as HTMLElement | null) ?? el.parentElement;
             if (!cb || !g) continue;
-            const cbr = rectOf(cb);
-            // The containing block's layout position (it rides the region's translate).
+            // The containing block's layout position (it rides the region's translate and the seat's).
             // `left`/`top` are from the padding edge, inside the containing block's border.
-            const cbl = cbr.l - g.tx + cb.clientLeft;
-            const cbt = cbr.t - g.ty + cb.clientTop;
+            const { l, t, seat } = laidOut(el, cb, g);
+            const cbl = l + cb.clientLeft;
+            const cbt = t + cb.clientTop;
+            const d0x = g.x.d + (seat?.x.d ?? 0);
+            const d0y = g.y.d + (seat?.y.d ?? 0);
             // `left`/`top` place the margin box; the rect read is the border box.
             const ms = getComputedStyle(el);
             // The region's next written translate is its carried delta, so the face paints
             // where it painted: cb's layout edge + this offset + that delta.
             // An absolute box in a scroll container is placed in its scrolled content.
-            const x = p.rect.l - cbl - g.x.d - (Number.parseFloat(ms.marginLeft) || 0) + cb.scrollLeft;
-            const y = p.rect.t - cbt - g.y.d - (Number.parseFloat(ms.marginTop) || 0) + cb.scrollTop;
+            const x = p.rect.l - cbl - d0x - (Number.parseFloat(ms.marginLeft) || 0) + cb.scrollLeft;
+            const y = p.rect.t - cbt - d0y - (Number.parseFloat(ms.marginTop) || 0) + cb.scrollTop;
             // The rect is the border box; a content-box face (the run, padded on both axes)
             // given it as `height` grew by its padding and centred its seats 4 px lower.
             const px = (k: string) => Number.parseFloat(ms.getPropertyValue(k)) || 0;
             const cbx = ms.boxSizing === "border-box";
             const padW = cbx ? 0 : px("padding-left") + px("padding-right") + px("border-left-width") + px("border-right-width");
             const padH = cbx ? 0 : px("padding-top") + px("padding-bottom") + px("border-top-width") + px("border-bottom-width");
-            out.push({ p, g, x, y, w: p.rect.r - p.rect.l - padW, h: p.rect.b - p.rect.t - padH });
+            out.push({ p, seat, d0x, d0y, x, y, w: p.rect.r - p.rect.l - padW, h: p.rect.b - p.rect.t - padH });
         }
         return out;
     }
 
     function placeLeaves(plans: LeavePlan[]): void {
-        for (const { p, g, x, y, w, h } of plans) {
+        for (const { p, seat, d0x, d0y, x, y, w, h } of plans) {
             Object.assign(p.el.style, { inset: "auto", insetInlineStart: "auto", left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px` });
             const ft = faces.find((f) => f.el === p.el);
-            if (ft) Object.assign(ft, { placed: true, region: p.region, d0x: g.x.d, d0y: g.y.d });
+            if (ft) Object.assign(ft, { placed: true, region: p.region, seat, d0x, d0y });
         }
     }
 
@@ -1438,7 +1461,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             // region's carry, and only the plate's moving edge cuts it (R-4, C-1).
             if (face.role === "leave" && face.region !== undefined) {
                 const t = regions.get(face.region);
-                if (t) face.el.style.translate = `${(-(t.tx - (face.d0x ?? 0))).toFixed(3)}px ${(-(t.ty - (face.d0y ?? 0))).toFixed(3)}px`;
+                if (t) face.el.style.translate = `${((face.d0x ?? 0) - t.tx - (face.seat?.x.d ?? 0)).toFixed(3)}px ${((face.d0y ?? 0) - t.ty - (face.seat?.y.d ?? 0)).toFixed(3)}px`;
             }
             face.el.style.opacity = op.toFixed(4);
         }
@@ -1575,7 +1598,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
      *  more at its old size: that is where it stood. */
     function followPage(el: HTMLElement): void {
         const was = layout;
-        if (!was || stale) return;
+        if (!was) return;
         readLayer(el, false);
         let b = rectOf(el);
         const w = was.r - was.l + 2 * layoutShed;
@@ -1631,6 +1654,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 const el = root();
                 if (el) followPage(el);
                 onRunRecords(recs);
+                // A seat that comes or goes after a resize travels, from the place read above.
+                if (travelling) stale = false;
                 sync("content");
             });
             mo.observe(run, { attributes: true, attributeFilter: ["aria-current"], childList: true, subtree: true });

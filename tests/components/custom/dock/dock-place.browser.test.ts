@@ -11,6 +11,10 @@
 // their seat holds beside them fades, lands and fades in; it jumped 46 px in one frame. With motion
 // it keeps its distance from the glass's end, as every other seat does.
 //
+// A dock carried by its end, right to left or pinned at its right, moved every seat it kept by the
+// length of the one that came or went, in one frame. And a seat that came after the window was
+// resized threw the dock back to where it had stood before.
+//
 // The folded face that an open leaves holds its place on both axes, and so does the word beside its
 // glyph: the glyph's 16 px floor went with the posture, so a 14 px glyph shrank as the dock opened
 // and the word stepped a pixel aside. And a face shorter than the row it opened to rose by half the
@@ -72,11 +76,11 @@ afterAll(async () => {
     await browser?.close();
 });
 
-async function onPage(form: Form, motion: "no-preference" | "reduce", width: number, body: (page: Page) => Promise<void>) {
+async function onPage(form: Form, motion: "no-preference" | "reduce", width: number, body: (page: Page) => Promise<void>, dir = "ltr") {
     const context = await browser.newContext({ reducedMotion: motion, viewport: { width, height: 800 } });
     try {
         const page = await context.newPage();
-        await page.setContent(`<style>${sheet}</style>`);
+        await page.setContent(`<html dir="${dir}"><style>${sheet}</style></html>`);
         await page.addScriptTag({ content: bundle });
         await page.evaluate((f) => (window as unknown as { fixture: Fixture }).fixture.mount(f), form);
         await page.waitForTimeout(500);
@@ -131,6 +135,18 @@ const moves = { "a block above it": block, "a scroll under it": (page: Page) => 
 /** The furthest an ink stands from `from` on either axis in the frames that show it. */
 const strays = (frames: Frame[], name: string, from: Ink) =>
     Math.max(...frames.map((f) => f.ink[name]).filter((i): i is Ink => !!i && i[2] >= 0.05).flatMap((i) => [Math.abs(i[0] - from[0]), Math.abs(i[1] - from[1])]));
+
+/** No ink on show steps aside in one frame, nor flashes: with motion a slow frame of a glide is under 25 px. */
+function steady(frames: Frame[], motion: "no-preference" | "reduce"): void {
+    for (const [i, f] of frames.entries())
+        for (const [name, ink] of Object.entries(f.ink)) {
+            const was = frames[i - 1]?.ink[name];
+            if (!was) continue;
+            if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0] - was[0]), name).toBeLessThanOrEqual(motion === "reduce" ? 0.5 : 25);
+            // One slow frame of a 100 ms fade is under 0.35; a flash back to full is more.
+            if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - was[2]), name).toBeLessThanOrEqual(0.35);
+        }
+}
 
 describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
     describe.each([1440, 390])("at %i px", (width) => {
@@ -194,19 +210,29 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
         ] as const)("a change turned back after %i ms goes on from what it shows: %s", async (turn, form) => {
             await onPage(form, motion, width, async (page) => {
                 // The page stays: the second change alone, in a flush of its own.
-                const frames = await film(page, "swap", turn, false, 0);
-                for (const [i, f] of frames.entries())
-                    for (const [name, ink] of Object.entries(f.ink)) {
-                        const was = frames[i - 1]?.ink[name];
-                        if (!was) continue;
-                        if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0] - was[0]), name).toBeLessThanOrEqual(motion === "reduce" ? 0.5 : 25);
-                        // One slow frame of a 100 ms fade is under 0.4; a flash back to full is more.
-                        if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - was[2]), name).toBeLessThanOrEqual(0.35);
-                    }
+                steady(await film(page, "swap", turn, false, 0), motion);
             });
         });
 
-        it("what stands beside two faces in their seat does not jump", async () => {
+        it.each([
+            ["right to left", "rtl", ".glass-dock{margin-inline:auto}"],
+            ["pinned at its right", "ltr", ".glass-dock{position:absolute;right:20px}"],
+        ])("a dock %s changes its seats and its faces with no jump, the window resized before", async (_, dir, content) => {
+            await onPage(
+                "kept",
+                motion,
+                width,
+                async (page) => {
+                    await page.addStyleTag({ content });
+                    await page.setViewportSize({ width: width - 40, height: 800 });
+                    await page.waitForTimeout(200);
+                    for (const act of ["seat", "swap", "seat", "swap"] as const) steady(await film(page, act), motion);
+                },
+                dir,
+            );
+        });
+
+        it.each(["ltr", "rtl"])("what stands beside two faces in their seat does not jump: %s", async (dir) => {
             await onPage("kept", motion, width, async (page) => {
                 for (let k = 0; k < 2; k++) {
                     const frames = await film(page, "swap");
@@ -224,12 +250,12 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
                                 if (ink[2] >= 0.05) expect(Math.min(...[first, end].map((e) => Math.abs(e.ink[name]![0] - ink[0]))), name).toBeLessThanOrEqual(0.5);
                             }
                         } else {
-                            const off = (f: Frame) => (name === "Back" ? f.ink.Back![0] - f.left : f.right - f.ink.Toggle![0]);
+                            const off = (f: Frame) => ((name === "Back") === (dir === "ltr") ? f.ink[name]![0] - f.left : f.right - f.ink[name]![0]);
                             expect(Math.max(...frames.map((f) => Math.abs(off(f) - off(first)))), name).toBeLessThanOrEqual(0.5);
                         }
                     }
                 }
-            });
+            }, dir);
         });
 
         it("the folded face an open leaves holds its place", async () => {

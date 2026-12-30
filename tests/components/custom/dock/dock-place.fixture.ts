@@ -2,7 +2,7 @@
 // closed beside a seat of its own that comes and goes (`window.seat`), its folded face a word and a
 // 14 px glyph, 12 px shorter than the row it opens to; `faces` is open and changes between two faces
 // of two lengths, centred in its row (`window.swap`); `kept` is `faces` with a Back button before the
-// two and a toggle after them in the same seat. `window.push` puts a 40 px block above the row, or
+// two and a toggle after them in the same seat, and a seat of its own that comes and goes. `window.push` puts a 40 px block above the row, or
 // takes it away, in the page's own state, so it can land in one flush with a change.
 
 import "./dock-host.fixture.css";
@@ -34,7 +34,10 @@ export function mount(form: Form): void {
                   collapsed: () => h("span", { class: "ink", "data-ink": "face", style: "display:inline-flex;align-items:center;gap:4px;padding-inline:8px" }, [h("span", { class: "ink", "data-ink": "word" }, "Week"), h("svg", { width: 14, height: 14 })]),
               })
             : h(GlassDock, { "aria-label": "figure", collapse: "open", fitContent: true }, () =>
-                  h("div", { style: "display:flex" }, form === "kept" ? [seat("Back"), h("div", { style: "display:flex" }, [faces(), seat("Toggle")])] : [faces()]),
+                  [
+                      h("div", { style: "display:flex" }, form === "kept" ? [seat("Back"), h("div", { style: "display:flex" }, [faces(), seat("Toggle")])] : [faces()]),
+                      seated.value ? seat("New") : null,
+                  ],
               );
     const host = document.body.appendChild(document.createElement("main"));
     createApp(() => [
