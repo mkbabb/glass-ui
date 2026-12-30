@@ -114,7 +114,7 @@ def main_takes_wk():   # the main lane's running item takes the WebKit lock itse
     try: l = [x for x in open(logf) if re.search(r" run \d+ \[", x)][-1]
     except Exception: return False
     m = re.search(r" run \d+ \[(\w+)\] (\S+\.item)", l)
-    return bool(m) and m[1] == "raw" and os.path.exists(os.path.join(sp, m[2])) and not held_ok(m[2])
+    return bool(m) and m[1] == "raw" and os.path.exists(os.path.join(sp, m[2])) and wk_item(m[2])
 if LANE == "wk":
     open(WANT, "w").write(str(os.getpid()))
     while True:

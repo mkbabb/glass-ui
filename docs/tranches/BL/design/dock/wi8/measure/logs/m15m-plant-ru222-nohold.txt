@@ -1,0 +1,21 @@
+== ru222-nohold [chromium] page wpage 2026-12-29 07:08:08 (load { 13.29 19.07 20.34 })
+OK   ru222-nohold
+build rc=0
+the build's stamp: BUILT ru222-nohold 1798546089
+tree clean: 718 src files equal 42c321015
+-- chromium 07:08:16 (load { 13.34 18.89 20.26 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+pressglide st: the page's glide to page 12; page 6 read nearest the port's middle 60 ms in, page 7 under the pointer at the down, page 7 at the up; the pressed seat moved 20.71 px under the button (the first seat 20.28 px over 37 frames); current after the lift 7 -> not held, chosen (gaps 8.3/38.7)
+   cause: the seat's box read at 2160.8 ms; under the pointer at the down {"t":2170.5,"seat":7,"seatLeft":176.57,"el":"a.dock-icon-button","pageLeft":128.57}, at the up {"t":2478.2,"seat":7,"seatLeft":155.86,"el":"span.w-glyph","pageLeft":155.86}
+   events: pointerdown/capture@2173.1 seat 7 a.dock-icon-button cur 12 | pointerdown/bubble@2173.9 seat 7 cur 12 | pointerup/capture@2481 seat 7 span.w-glyph cur 12 | pointerup/bubble@2481.4 seat 7 cur 12 | click/capture@2481.4 seat 7 a.dock-icon-button cur 12 | click/bubble@2488.7 seat 7 prevented cur 7
+pressglide st shadow: the page's glide to page 12; page 6 read nearest the port's middle 60 ms in, page 7 under the pointer at the down, page 6 at the up; the pressed seat moved 22.74 px under the button (the first seat 22.36 px over 37 frames); current after the lift 12 -> not held, not chosen (gaps 8.3/33.4)
+   cause: the seat's box read at 2200.9 ms; under the pointer at the down {"t":2210.4,"seat":7,"seatLeft":178.17,"el":"a.dock-icon-button","pageLeft":130.17}, at the up {"t":2518.5,"seat":6,"seatLeft":152.9,"el":"span.w-glyph","pageLeft":200.91}
+   events: pointerdown/capture@2213.7 seat 7 a.dock-icon-button cur 12 | pointerdown/bubble@2214.5 seat 7 cur 12 | pointerup/capture@2520.1 seat 6 span.w-glyph cur 12 | pointerup/bubble@2520.6 seat 6 cur 12 | click/capture@2520.6 seat null div.dock-layer cur 12 | click/bubble@2520.8 seat null cur 12
+press st: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st rm: page 2 at 106.50 down, 106.50 held, 108.49 up (moves 1.99 px), current now 2 -> FAIL
+press st shadow: page 2 at 106.50 down, 106.41 held, 106.40 up (moves 0.10 px), current now 2 -> pass
+press st shadow rm: page 2 at 106.50 down, 106.50 held, 106.50 up (moves 0.00 px), current now 2 -> pass
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+== done 2026-12-29 07:08:48

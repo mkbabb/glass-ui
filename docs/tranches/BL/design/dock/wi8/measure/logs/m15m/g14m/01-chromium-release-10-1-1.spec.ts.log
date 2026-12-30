@@ -1,0 +1,143 @@
+== v11.4.0's tree chromium playwright.config.ts release-10-1-1.spec.ts ['chromium-headless-new', 'coarse-touch'] load 14.1
+
+Running 4 tests using 1 worker
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) (744ms)
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  2 [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) (646ms)
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  3 [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) (632ms)
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  4 [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) (639ms)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-O-10-e8441-un-and-not-clipped-desktop--chromium-headless-new/error-context.md
+
+  2) [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-O-10-a5595--run-and-not-clipped-phone--chromium-headless-new/error-context.md
+
+  3) [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-O-10-e8441-un-and-not-clipped-desktop--coarse-touch/error-context.md
+
+  4) [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 5
+    + Received  + 5
+
+      Array [
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    -   true,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+    +   false,
+      ]
+
+      241 |                     // A submenu may overlap its parent's edge, and the parent may overlap it.
+      242 |                     const also = w === "float-sub" ? '[data-witness="float"]' : w === "float" && float === "menu" ? '[data-witness="float-sub"]' : undefined;
+    > 243 |                     expect(await hits(page, sel, also)).toEqual([true, true, true, true, true]);
+          |                                                         ^
+      244 |                 }
+      245 |             });
+      246 |         }
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-1.spec.ts:243:57
+
+    Error Context: .pw-out/release-10-1-1-10-1-1-O-10-a5595--run-and-not-clipped-phone--coarse-touch/error-context.md
+
+  4 failed
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+    [chromium-headless-new] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 
+    [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (desktop) 
+    [coarse-touch] › tests-visual/release-10-1-1.spec.ts:223:13 › 10.1.1 › O-102(6) · a tooltip opened from a seat is portalled out of the run and not clipped (phone) 

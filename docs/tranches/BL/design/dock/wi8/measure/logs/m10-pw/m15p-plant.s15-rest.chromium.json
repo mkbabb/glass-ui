@@ -1,0 +1,206 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/playwright.config.ts",
+      "release-10-1-2.spec.ts",
+      "--project=chromium-headless-new",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/.pw-out",
+      "-g",
+      "wheel"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/playwright.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/",
+      "url": "http://127.0.0.1:5594",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-2.spec.ts",
+      "file": "release-10-1-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4203,
+                  "error": {
+                    "message": "Error: frames that showed the run elsewhere\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 14\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   156,\u001b[39m\n\u001b[31m+   156.22454833984375,\u001b[39m\n\u001b[31m+   156.84750366210938,\u001b[39m\n\u001b[31m+   157.77651977539062,\u001b[39m\n\u001b[31m+   159.12069702148438,\u001b[39m\n\u001b[31m+   160.34364318847656,\u001b[39m\n\u001b[31m+   161.68878173828125,\u001b[39m\n\u001b[31m+   163.0012664794922,\u001b[39m\n\u001b[31m+   164.2799530029297,\u001b[39m\n\u001b[31m+   165.5147247314453,\u001b[39m\n\u001b[31m+   166.4851837158203,\u001b[39m\n\u001b[31m+   167.59524536132812,\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: frames that showed the run elsewhere\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 14\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   156,\u001b[39m\n\u001b[31m+   156.22454833984375,\u001b[39m\n\u001b[31m+   156.84750366210938,\u001b[39m\n\u001b[31m+   157.77651977539062,\u001b[39m\n\u001b[31m+   159.12069702148438,\u001b[39m\n\u001b[31m+   160.34364318847656,\u001b[39m\n\u001b[31m+   161.68878173828125,\u001b[39m\n\u001b[31m+   163.0012664794922,\u001b[39m\n\u001b[31m+   164.2799530029297,\u001b[39m\n\u001b[31m+   165.5147247314453,\u001b[39m\n\u001b[31m+   166.4851837158203,\u001b[39m\n\u001b[31m+   167.59524536132812,\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts:875:80",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts",
+                      "column": 80,
+                      "line": 875
+                    },
+                    "snippet": "  873 |     const after = await restOf(page);\n  874 |     expect(after.centred, \"after a seat resized\").toBe(before.centred);\n> 875 |     expect(awayFrom(frames, before.x), \"frames that showed the run elsewhere\").toEqual([]);\n      |                                                                                ^\n  876 | });\n  877 |\n  878 | // A phone turns upright under a run whose current seat shares the run's start or its end with"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts",
+                        "column": 80,
+                        "line": 875
+                      },
+                      "message": "Error: frames that showed the run elsewhere\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 14\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   156,\u001b[39m\n\u001b[31m+   156.22454833984375,\u001b[39m\n\u001b[31m+   156.84750366210938,\u001b[39m\n\u001b[31m+   157.77651977539062,\u001b[39m\n\u001b[31m+   159.12069702148438,\u001b[39m\n\u001b[31m+   160.34364318847656,\u001b[39m\n\u001b[31m+   161.68878173828125,\u001b[39m\n\u001b[31m+   163.0012664794922,\u001b[39m\n\u001b[31m+   164.2799530029297,\u001b[39m\n\u001b[31m+   165.5147247314453,\u001b[39m\n\u001b[31m+   166.4851837158203,\u001b[39m\n\u001b[31m+   167.59524536132812,\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  873 |     const after = await restOf(page);\n  874 |     expect(after.centred, \"after a seat resized\").toBe(before.centred);\n> 875 |     expect(awayFrom(frames, before.x), \"frames that showed the run elsewhere\").toEqual([]);\n      |                                                                                ^\n  876 | });\n  877 |\n  878 | // A phone turns upright under a run whose current seat shares the run's start or its end with\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts:875:80"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T05:24:47.274Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/.pw-out/release-10-1-2-O-101-·-a-r-adff8-a-glide-s-tail-left-it-390--chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts",
+                    "column": 80,
+                    "line": 875
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "937780014813259fe606-85187581a44c1d3c9f6e",
+          "file": "release-10-1-2.spec.ts",
+          "line": 835,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T05:24:46.746Z",
+    "duration": 4968.259999999999,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

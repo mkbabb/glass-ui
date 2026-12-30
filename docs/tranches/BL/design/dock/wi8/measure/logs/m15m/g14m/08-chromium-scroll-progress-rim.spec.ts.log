@@ -1,0 +1,36 @@
+== v11.4.0's tree chromium playwright.config.ts scroll-progress-rim.spec.ts ['chromium-headless-new'] load 10.0
+
+Running 1 test using 1 worker
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  1 [chromium-headless-new] › tests-visual/scroll-progress-rim.spec.ts:28:1 › aggregate and segmented progress share one thin radius-following masked rim (6.0s)
+
+
+  1) [chromium-headless-new] › tests-visual/scroll-progress-rim.spec.ts:28:1 › aggregate and segmented progress share one thin radius-following masked rim 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('progressbar', { name: 'Example scroll progress' })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" with timeout 5000ms
+      - waiting for getByRole('progressbar', { name: 'Example scroll progress' })
+
+
+       6 |     const root = page.getByRole("progressbar", { name: label });
+       7 |     const track = root.locator(".scroll-progress-rim__track");
+    >  8 |     await expect(root).toBeVisible();
+         |                        ^
+       9 |     return {
+      10 |         root,
+      11 |         paint: await track.evaluate((element) => {
+        at readRim (/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/scroll-progress-rim.spec.ts:8:24)
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/scroll-progress-rim.spec.ts:33:29
+
+    Error Context: .pw-out/scroll-progress-rim-aggreg-1eaea-radius-following-masked-rim-chromium-headless-new/error-context.md
+
+  1 failed
+    [chromium-headless-new] › tests-visual/scroll-progress-rim.spec.ts:28:1 › aggregate and segmented progress share one thin radius-following masked rim 

@@ -1,0 +1,447 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/release-11-0-2.config.ts",
+      "release-11-0-2.spec.ts",
+      "-g",
+      "slider\\ ·\\ a\\ scrubber's\\ thumb\\ reads\\ on\\ its\\ track\\ and\\ its\\ fill\\ at\\ 0,\\ 50\\ and\\ 100\\ \\(lg\\)|slider\\ ·\\ a\\ scrubber's\\ thumb\\ reads\\ on\\ its\\ track\\ and\\ its\\ fill\\ at\\ 0,\\ 50\\ and\\ 100\\ \\(md\\)|slider\\ ·\\ a\\ scrubber's\\ thumb\\ reads\\ on\\ its\\ track\\ and\\ its\\ fill\\ at\\ 0,\\ 50\\ and\\ 100\\ \\(sm\\)|slider\\ ·\\ the\\ thumb\\ paints\\ \\-\\-foreground\\ by\\ default\\ and\\ \\-\\-slider\\-thumb\\-bg\\ when\\ set",
+      "--project=webkit",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-5.spec.ts",
+          "slider-forced-colors.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit-2311",
+        "name": "webkit-2311",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "release-11-0-2.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/",
+      "url": "http://127.0.0.1:5596",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-11-0-2.spec.ts",
+      "file": "release-11-0-2.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "slider",
+                  "description": "[{\"where\":\"light default @0\",\"thumb\":25.493399999999987,\"fill\":null,\"track\":137.2808000000003},{\"where\":\"light default @50\",\"thumb\":25.493399999999987,\"fill\":25.493399999999987,\"track\":137.2808000000003},{\"where\":\"light default @100\",\"thumb\":25.493399999999987,\"fill\":25.493399999999987,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64379999999989,\"fill\":null,\"track\":137.2808000000003},{\"where\":\"light violet @50\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":137.2808000000003},{\"where\":\"light violet @100\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59900000000013,\"fill\":null,\"track\":45.14040000000012},{\"where\":\"dark default @50\",\"thumb\":161.59900000000013,\"fill\":161.59900000000013,\"track\":45.14040000000012},{\"where\":\"dark default @100\",\"thumb\":161.59900000000013,\"fill\":161.59900000000013,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64379999999989,\"fill\":null,\"track\":45.14040000000012},{\"where\":\"dark violet @50\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":45.14040000000012},{\"where\":\"dark violet @100\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":null}]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4790,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                      "column": 23,
+                      "line": 249
+                    },
+                    "snippet": "  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                        "column": 23,
+                        "line": 249
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:18:30.534Z",
+                  "annotations": [
+                    {
+                      "type": "slider",
+                      "description": "[{\"where\":\"light default @0\",\"thumb\":25.493399999999987,\"fill\":null,\"track\":137.2808000000003},{\"where\":\"light default @50\",\"thumb\":25.493399999999987,\"fill\":25.493399999999987,\"track\":137.2808000000003},{\"where\":\"light default @100\",\"thumb\":25.493399999999987,\"fill\":25.493399999999987,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64379999999989,\"fill\":null,\"track\":137.2808000000003},{\"where\":\"light violet @50\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":137.2808000000003},{\"where\":\"light violet @100\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59900000000013,\"fill\":null,\"track\":45.14040000000012},{\"where\":\"dark default @50\",\"thumb\":161.59900000000013,\"fill\":161.59900000000013,\"track\":45.14040000000012},{\"where\":\"dark default @100\",\"thumb\":161.59900000000013,\"fill\":161.59900000000013,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64379999999989,\"fill\":null,\"track\":45.14040000000012},{\"where\":\"dark violet @50\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":45.14040000000012},{\"where\":\"dark violet @100\",\"thumb\":92.64379999999989,\"fill\":92.64379999999989,\"track\":null}]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-11-0-2-slider-·-a--f3c43-ts-fill-at-0-50-and-100-sm--webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                    "column": 23,
+                    "line": 249
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-59321dc3216aa198eb8c",
+          "file": "release-11-0-2.spec.ts",
+          "line": 232,
+          "column": 5
+        },
+        {
+          "title": "slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "slider",
+                  "description": "[{\"where\":\"light default @0\",\"thumb\":25.493400000000065,\"fill\":null,\"track\":137.2808000000004},{\"where\":\"light default @50\",\"thumb\":25.493400000000065,\"fill\":25.493400000000065,\"track\":137.2808000000004},{\"where\":\"light default @100\",\"thumb\":25.493400000000065,\"fill\":25.493400000000065,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64380000000041,\"fill\":null,\"track\":137.2808000000004},{\"where\":\"light violet @50\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":137.2808000000004},{\"where\":\"light violet @100\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59899999999982,\"fill\":null,\"track\":45.140400000000184},{\"where\":\"dark default @50\",\"thumb\":161.59899999999982,\"fill\":161.59899999999982,\"track\":45.140400000000184},{\"where\":\"dark default @100\",\"thumb\":161.59899999999982,\"fill\":161.59899999999982,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64380000000041,\"fill\":null,\"track\":45.140400000000184},{\"where\":\"dark violet @50\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":45.140400000000184},{\"where\":\"dark violet @100\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":null}]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4820,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                      "column": 23,
+                      "line": 249
+                    },
+                    "snippet": "  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                        "column": 23,
+                        "line": 249
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:18:35.872Z",
+                  "annotations": [
+                    {
+                      "type": "slider",
+                      "description": "[{\"where\":\"light default @0\",\"thumb\":25.493400000000065,\"fill\":null,\"track\":137.2808000000004},{\"where\":\"light default @50\",\"thumb\":25.493400000000065,\"fill\":25.493400000000065,\"track\":137.2808000000004},{\"where\":\"light default @100\",\"thumb\":25.493400000000065,\"fill\":25.493400000000065,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64380000000041,\"fill\":null,\"track\":137.2808000000004},{\"where\":\"light violet @50\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":137.2808000000004},{\"where\":\"light violet @100\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59899999999982,\"fill\":null,\"track\":45.140400000000184},{\"where\":\"dark default @50\",\"thumb\":161.59899999999982,\"fill\":161.59899999999982,\"track\":45.140400000000184},{\"where\":\"dark default @100\",\"thumb\":161.59899999999982,\"fill\":161.59899999999982,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64380000000041,\"fill\":null,\"track\":45.140400000000184},{\"where\":\"dark violet @50\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":45.140400000000184},{\"where\":\"dark violet @100\",\"thumb\":92.64380000000041,\"fill\":92.64380000000041,\"track\":null}]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-11-0-2-slider-·-a--2df42-ts-fill-at-0-50-and-100-md--webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                    "column": 23,
+                    "line": 249
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-df832ae3cb8afc6f7ebe",
+          "file": "release-11-0-2.spec.ts",
+          "line": 232,
+          "column": 5
+        },
+        {
+          "title": "slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg)",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "slider",
+                  "description": "[{\"where\":\"light default @0\",\"thumb\":25.493399999999866,\"fill\":null,\"track\":137.28080000000034},{\"where\":\"light default @50\",\"thumb\":25.493399999999866,\"fill\":25.493399999999866,\"track\":137.28080000000034},{\"where\":\"light default @100\",\"thumb\":25.493399999999866,\"fill\":25.493399999999866,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64380000000001,\"fill\":null,\"track\":137.28080000000034},{\"where\":\"light violet @50\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":137.28080000000034},{\"where\":\"light violet @100\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59900000000084,\"fill\":null,\"track\":45.140400000000206},{\"where\":\"dark default @50\",\"thumb\":161.59900000000084,\"fill\":161.59900000000084,\"track\":45.140400000000206},{\"where\":\"dark default @100\",\"thumb\":161.59900000000084,\"fill\":161.59900000000084,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64380000000001,\"fill\":null,\"track\":45.140400000000206},{\"where\":\"dark violet @50\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":45.140400000000206},{\"where\":\"dark violet @100\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":null}]"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 2,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 4803,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                      "column": 23,
+                      "line": 249
+                    },
+                    "snippet": "  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                        "column": 23,
+                        "line": 249
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // deep equality\u001b[22m\n\n\u001b[32m- Expected  -  1\u001b[39m\n\u001b[31m+ Received  + 10\u001b[39m\n\n\u001b[32m- Array []\u001b[39m\n\u001b[31m+ Array [\u001b[39m\n\u001b[31m+   \"light default @50: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light default @100: thumb 25.5 on fill 25.5\",\u001b[39m\n\u001b[31m+   \"light violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"light violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark default @50: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark default @100: thumb 161.6 on fill 161.6\",\u001b[39m\n\u001b[31m+   \"dark violet @50: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+   \"dark violet @100: thumb 92.6 on fill 92.6\",\u001b[39m\n\u001b[31m+ ]\u001b[39m\n\n  247 |                 }\n  248 |         info.annotations.push({ type: \"slider\", description: JSON.stringify(rows) });\n> 249 |         expect(fails).toEqual([]);\n      |                       ^\n  250 |     });\n  251 | }\n  252 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:18:41.204Z",
+                  "annotations": [
+                    {
+                      "type": "slider",
+                      "description": "[{\"where\":\"light default @0\",\"thumb\":25.493399999999866,\"fill\":null,\"track\":137.28080000000034},{\"where\":\"light default @50\",\"thumb\":25.493399999999866,\"fill\":25.493399999999866,\"track\":137.28080000000034},{\"where\":\"light default @100\",\"thumb\":25.493399999999866,\"fill\":25.493399999999866,\"track\":null},{\"where\":\"light violet @0\",\"thumb\":92.64380000000001,\"fill\":null,\"track\":137.28080000000034},{\"where\":\"light violet @50\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":137.28080000000034},{\"where\":\"light violet @100\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":null},{\"where\":\"dark default @0\",\"thumb\":161.59900000000084,\"fill\":null,\"track\":45.140400000000206},{\"where\":\"dark default @50\",\"thumb\":161.59900000000084,\"fill\":161.59900000000084,\"track\":45.140400000000206},{\"where\":\"dark default @100\",\"thumb\":161.59900000000084,\"fill\":161.59900000000084,\"track\":null},{\"where\":\"dark violet @0\",\"thumb\":92.64380000000001,\"fill\":null,\"track\":45.140400000000206},{\"where\":\"dark violet @50\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":45.140400000000206},{\"where\":\"dark violet @100\",\"thumb\":92.64380000000001,\"fill\":92.64380000000001,\"track\":null}]"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-11-0-2-slider-·-a--a87ef-ts-fill-at-0-50-and-100-lg--webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                    "column": 23,
+                    "line": 249
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-48af75aa5d13dfd4ae42",
+          "file": "release-11-0-2.spec.ts",
+          "line": 232,
+          "column": 5
+        },
+        {
+          "title": "slider · the thumb paints --foreground by default and --slider-thumb-bg when set",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "slider",
+                  "description": "{\"ink\":\"rgb(28, 25, 23)\",\"unset\":\"rgba(0, 0, 0, 0)\",\"set\":\"rgba(0, 0, 0, 0)\"}"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "webkit",
+              "projectName": "webkit",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 795,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"rgb\u001b[7m(28, 25, 23\u001b[27m)\"\u001b[39m\nReceived: \u001b[31m\"rgb\u001b[7ma(0, 0, 0, 0\u001b[27m)\"\u001b[39m",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"rgb\u001b[7m(28, 25, 23\u001b[27m)\"\u001b[39m\nReceived: \u001b[31m\"rgb\u001b[7ma(0, 0, 0, 0\u001b[27m)\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:272:21",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                      "column": 21,
+                      "line": 272
+                    },
+                    "snippet": "  270 |     });\n  271 |     info.annotations.push({ type: \"slider\", description: JSON.stringify(r) });\n> 272 |     expect(r.unset).toBe(r.ink);\n      |                     ^\n  273 |     expect(r.set).toBe(\"rgb(200, 30, 60)\");\n  274 | });\n  275 |"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                        "column": 21,
+                        "line": 272
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"rgb\u001b[7m(28, 25, 23\u001b[27m)\"\u001b[39m\nReceived: \u001b[31m\"rgb\u001b[7ma(0, 0, 0, 0\u001b[27m)\"\u001b[39m\n\n  270 |     });\n  271 |     info.annotations.push({ type: \"slider\", description: JSON.stringify(r) });\n> 272 |     expect(r.unset).toBe(r.ink);\n      |                     ^\n  273 |     expect(r.set).toBe(\"rgb(200, 30, 60)\");\n  274 | });\n  275 |\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:272:21"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:18:46.502Z",
+                  "annotations": [
+                    {
+                      "type": "slider",
+                      "description": "{\"ink\":\"rgb(28, 25, 23)\",\"unset\":\"rgba(0, 0, 0, 0)\",\"set\":\"rgba(0, 0, 0, 0)\"}"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-11-0-2-slider-·-th-572e8----slider-thumb-bg-when-set-webkit/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts",
+                    "column": 21,
+                    "line": 272
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "6be085e04bfac81dcd8c-dc48549f78b8bf747b79",
+          "file": "release-11-0-2.spec.ts",
+          "line": 253,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T21:18:30.156Z",
+    "duration": 17351.552,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}

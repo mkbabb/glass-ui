@@ -1,0 +1,17 @@
+== g2-clock [chromium] page demo 2026-12-29 04:41:16 (load { 37.28 19.24 14.29 })
+OK   g2-clock
+build rc=0
+the build's stamp: BUILT g2-clock 1798537278
+tree clean: 718 src files equal 42c321015
+-- chromium 04:41:27 (load { 33.38 19.00 14.27 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-fold-pill-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":211,"firstChange":257.7,"lastChange":1358.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+-- judge8 chromium
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 31.58/31.58 | f29-f58 242ms | L 72px first 16% max 16% last 0.09px; R 72px first 16% max 16% last 0.1px | op60 0.29 | out 0px | first row: summary leaving 0.00 px | FAIL: L from rest 16.0% > 1.6% at 8.3 ms; L step 16.0% > 8.0% (f30, 8.3 ms); R from rest 16.0% > 1.6% at 8.3 ms; R step 16.0% > 8.0% (f30, 8.3 ms); summary fade lasts 55.7 ms interpolated (bound 66.7 ms)
+p3-fold-pill-fine | wi8 | chromium | 1440-fine-light | load 31.58/31.58 | f120-f149 241ms | L 72px first 16% max 16% last 0.11px; R 72px first 16% max 16% last 0.11px | op60 0.4 | out 0px | first row: full leaving 0.00 px | FAIL: L from rest 16.0% > 1.6% at 8.5 ms; L step 16.0% > 8.2% (f121, 8.5 ms); R from rest 16.0% > 1.6% at 8.5 ms; R step 16.0% > 8.2% (f121, 8.5 ms); opacity 0.40 in 60 Hz at full f120; full fade lasts 56.8 ms interpolated (bound 66.7 ms) (+4)
+-- judge8 webkit
+== done 2026-12-29 04:41:37

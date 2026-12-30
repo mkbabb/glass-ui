@@ -1,0 +1,21 @@
+== ru339-xlate1 [chromium] page demo 2026-12-29 03:10:04 (load { 11.91 13.93 13.82 })
+OK   ru339-xlate1
+build rc=0
+the build's stamp: BUILT ru339-xlate1 1798531805
+tree clean: 718 src files equal 42c321015
+-- chromium 03:10:14 (load { 11.83 13.85 13.79 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-swap-xf-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":304,"firstChange":88.3,"lastChange":1891.1,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"390-coarse-light","rows":"p3-swap-xf-coarse.wi8.chromium.390-coarse-light.rows.json","strips":[],"frames":311,"firstChange":81.3,"lastChange":1921.2,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-dark","rows":"p3-swap-xf-dark.wi8.chromium.1440-fine-dark.rows.json","strips":[],"frames":299,"firstChange":83.5,"lastChange":1883.9,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+m15m-plant-ru339-xlate1 chromium p3-swap-xf-coarse: up@930: exchange read +6.5, write +6.9, first frame callback +5.9 -> LATE (after the frame); up@1640: exchange read +6.8, write +7.1, first frame callback +6.2 -> LATE (after the frame); up@2361: exchange read +9.7, write +9.9, first frame callback +9.2 -> LATE (after the frame); up@2470: exchange read +6.0, write +6.2, first frame callback +5.1 -> LATE (after the frame)
+m15m-plant-ru339-xlate1 chromium p3-swap-xf-dark: up@895: exchange read +25.9, write +26.2, first frame callback +25.3 -> LATE (after the frame); up@1618: exchange read +6.0, write +6.2, first frame callback +5.6 -> LATE (after the frame); up@2320: exchange read +2.7, write +2.9, first frame callback +2.2 -> LATE (after the frame); up@2416: exchange read +3.3, write +3.5, first frame callback +2.3 -> LATE (after the frame)
+m15m-plant-ru339-xlate1 chromium p3-swap-xf-fine: up@936: exchange read +26.5, write +26.9, first frame callback +25.8 -> LATE (after the frame); up@1670: exchange read +2.9, write +3.1, first frame callback +2.4 -> LATE (after the frame); up@2358: exchange read +4.6, write +4.9, first frame callback +4.0 -> LATE (after the frame); up@2454: exchange read +6.9, write +7.2, first frame callback +5.6 -> LATE (after the frame)
+12 writes read; a take late
+== done 2026-12-29 03:10:34

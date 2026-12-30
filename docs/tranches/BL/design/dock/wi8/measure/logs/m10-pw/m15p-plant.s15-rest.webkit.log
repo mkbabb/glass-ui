@@ -1,0 +1,33 @@
+== m15p-plant [s15-rest] webkit webkit-2287.config.ts webkit release-10-1-2.spec.ts 2026-12-29 16:05:55 load { 5.55 8.70 13.45 }
+applied s15-rest - RU-456: 11.4.1's rest read once and not waited for (its landing's plant)
+
+Running 1 test using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.5s)
+
+
+  1) [webkit] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+
+    Error: after a seat resized
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 11
+    Received: 10
+
+      872 |     await page.waitForTimeout(200);
+      873 |     const after = await restOf(page);
+    > 874 |     expect(after.centred, "after a seat resized").toBe(before.centred);
+          |                                                   ^
+      875 |     expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+      876 | });
+      877 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts:874:51
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-r-adff8-a-glide-s-tail-left-it-390--webkit/error-context.md
+
+  1 failed
+    [webkit] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+rc=1 2026-12-29 16:06:01
+reverted s15-rest
+tree clean: 718 src files equal 42c321015

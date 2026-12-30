@@ -1,0 +1,31 @@
+== ru275-late [chromium] page demo 2026-12-29 08:04:04 (load { 8.79 9.38 9.98 })
+OK   ru275-late
+build rc=0
+the build's stamp: BUILT ru275-late 1798549445
+tree clean: 718 src files equal 42c321015
+-- chromium 08:04:14 (load { 9.39 9.49 10.01 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":232,"firstChange":233.4,"lastChange":1433.3,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":135,"firstChange":235.1,"lastChange":627,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-press.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":224,"firstChange":230.2,"lastChange":1371.3,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+-- judge12 chromium
+p3-rev-fold-25-press | wi8 | chromium | 1440-fine-light | load 9.48/9.48 | f26-f58 267ms | L 72px first 1.1% max 8.4% last 0.09px; R 72px first 1.1% max 8.4% last 0.1px | op60 0.26 | out 0px | first row: summary leaving 0.77 px | FAIL: leaving face summary moves 0.77 px in the first row (plate 0.78 px)
+p3-rev-fold-25-press | wi8 | chromium | 1440-fine-light | load 9.48/9.48 | f121-f162 343ms | L 28.6px first 1.7% max 6.8% last 0.06px; R 28.6px first 1.7% max 6.8% last 0.06px | op60 0.23 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 9.44/9.44 | f27-f59 267ms | L 72px first 1.4% max 7.7% last 0.09px; R 72px first 1.4% max 7.7% last 0.1px | op60 0.26 | out 0px | first row: summary leaving 1.01 px | FAIL: leaving face summary moves 1.01 px in the first row (plate 1.02 px)
+p3-rev-fold-50-ptr | wi8 | chromium | 1440-fine-light | load 9.44/9.44 | f125-f169 366ms | L 41.1px first 1.1% max 7.3% last 0.02px; R 41.1px first 1.1% max 7.3% last 0.01px | op60 0.25 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-rev-unfold-50-out | wi8 | chromium | 1440-fine-light | load 9.48/9.48 | f27-f71 367ms | L 44.4px first 1% max 7.2% last 0.06px; R 44.4px first 1% max 7.3% last 0.07px | op60 0.25 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+-- judge12 webkit
+p3-rev-fold-25-press | chromium | 1440-fine-light | curve 0.02 | held 0 | whole {"row":223,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":true} | pass
+p3-rev-fold-50-ptr | chromium | 1440-fine-light | curve 0.02 | held 0 | whole {"row":231,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":200,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-rev-unfold-50-out | chromium | 1440-fine-light | curve 0.02 | held 0 | pass
+m15m-plant-ru275-late chromium p3-rev-fold-25-press: full returning: within -> GREEN
+m15m-plant-ru275-late chromium p3-rev-fold-50-ptr: summary leaving (held as built): over its bound by 1.82 px at row 137 (+17.2 ms, the plate +0.01, opacity 0.22); full returning: within -> RED
+m15m-plant-ru275-late chromium p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): over its bound by 3.06 px at row 38 (+0.5 ms, the plate -3.09, opacity 0.28) -> RED
+a cell over the restated G-3
+== done 2026-12-29 08:04:32

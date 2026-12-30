@@ -1,0 +1,12 @@
+== m15p-plant [s15-halt] chromium playwright.config.ts chromium-headless-new release-10-1-2.spec.ts 2026-12-29 00:25:10 load { 30.00 23.91 20.23 }
+applied s15-halt - RU-456 (cd92c1b31): the carrier keeps the halted offset
+
+Running 1 test using 1 worker
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✓  1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.2s)
+
+  1 passed (6.8s)
+rc=0 2026-12-29 00:25:19
+reverted s15-halt
+tree clean: 718 src files equal 42c321015

@@ -1,0 +1,74 @@
+== s15-place [chromium] page demo 2026-12-29 04:17:56 (load { 11.47 12.46 11.45 })
+OK   s15-place
+applied s15-place - RU-437 (S.4): the segment's mark at its tab's own fractions again
+ ✓ tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — layout-space measure > writes layout pixels while an ancestor transform scales the strip 12ms
+ ✓ tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — layout-space measure > reads the rects unchanged when nothing is transformed 2ms
+ × tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.25 px off 4ms
+   → on a device pixel: expected 0.3333333333333428 to be less than 0.000001
+ × tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.5 px off 1ms
+   → on a device pixel: expected 0.3333333333333428 to be less than 0.000001
+ × tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.75 px off 1ms
+   → on a device pixel: expected 0.375 to be less than 0.000001
+ × tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 2 with the strip and its tabs 0.3 px off 1ms
+   → on a device pixel: expected 0.19999999999998863 to be less than 0.000001
+ × tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 3 with the strip and its tabs 0.4 px off 1ms
+   → on a device pixel: expected 0.39999999999997726 to be less than 0.000001
+ ✓ tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — an off-screen strip lands > places without a glide while out of view, and on arrival 2ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > uses the measured indicator itself as the sole selected fill 24ms
+ × tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'horizontal LTR' 11ms
+   → expected { left: '0px', top: '0px', …(4) } to match object { left: '-0.25px', top: '0.5px', …(4) }
+ × tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'vertical' 5ms
+   → expected { left: '0px', top: '0px', …(4) } to match object { left: '0px', top: '0px', …(4) }
+ × tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'horizontal RTL' 5ms
+   → expected { left: '0px', top: '0px', …(4) } to match object { left: '0px', top: '0px', …(4) }
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > emits update:modelValue when a segment is clicked 6ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > reflects an external modelValue write in aria-pressed 4ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs variant=underline (panel nav) > renders a tablist and round-trips aria-selected 4ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > keeps the pill look while exposing tab semantics and roving keyboard behavior 13ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > keeps focus separate from selection in manual activation 9ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > preserves manual activation on the vertical axis 2ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > prevents native Enter/Space clicks and follows visual direction in RTL 4ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > keeps one enabled tab stop across controlled and option-list changes 2ms
+ ✓ tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs semantics=tabs with pill material > projects a responsive desktop fallback through ARIA and roving focus 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.25 px off
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.5 px off
+AssertionError: on a device pixel: expected 0.3333333333333428 to be less than 0.000001
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 1 with the strip and its tabs 0.75 px off
+AssertionError: on a device pixel: expected 0.375 to be less than 0.000001
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 2 with the strip and its tabs 0.3 px off
+AssertionError: on a device pixel: expected 0.19999999999998863 to be less than 0.000001
+ FAIL  tests/composables/motion/useSelectionIndicator.layout-measure.test.ts > useSelectionIndicator — the mark's sides land on device pixels > at a device scale of 3 with the strip and its tabs 0.4 px off
+AssertionError: on a device pixel: expected 0.39999999999997726 to be less than 0.000001
+ FAIL  tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'horizontal LTR'
+AssertionError: expected { left: '0px', top: '0px', …(4) } to match object { left: '-0.25px', top: '0.5px', …(4) }
+ FAIL  tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'vertical'
+AssertionError: expected { left: '0px', top: '0px', …(4) } to match object { left: '0px', top: '0px', …(4) }
+ FAIL  tests/components/custom/tabs/segmented-tabs.test.ts > SegmentedTabs v-model (segmented default) > places the mark on the active button's nearest whole pixels in 'horizontal RTL'
+AssertionError: expected { left: '0px', top: '0px', …(4) } to match object { left: '0px', top: '0px', …(4) }
+ Test Files  2 failed (2)
+      Tests  8 failed | 13 passed (21)
+unit rc=0
+reverted s15-place
+build rc=0
+the build's stamp: BUILT s15-place 1798535884
+tree clean: 718 src files equal 42c321015
+-- chromium 04:18:11 (load { 10.89 12.28 11.40 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+dials light x1 at null | segmented-indicator 5Y | left 0.891: 3.537 (fixed 1.979), hover 3.38 (1.777) | right 0.219: 3.732 (fixed 3.732), hover 3.25 (3.25) | blur 0.0001
+dials light x2 at null | segmented-indicator 5Y | left 0.781: 6.846 (fixed 3.455), hover 6.25 (3.159) | right 0.438: 6.846 (fixed 6.846), hover 5.974 (5.974) | blur 0.0001
+dials light x3 at null | segmented-indicator 5Y | left 0.672: 6.846 (fixed 1.187), hover 6.196 (1.078) | right 0.656: 6.846 (fixed 6.846), hover 6.051 (5.971) | blur 0.0002
+dials dark x1 at null | segmented-indicator 5Y | left 0.891: 3.302 (fixed 1.94), hover 3.044 (1.751) | right 0.219: 3.303 (fixed 3.303), hover 2.89 (2.89) | blur 0
+dials dark x2 at null | segmented-indicator 5Y | left 0.781: 5.083 (fixed 3.146), hover 4.578 (2.892) | right 0.438: 5.021 (fixed 5.021), hover 4.404 (4.404) | blur 0
+dials dark x3 at null | segmented-indicator 5Y | left 0.672: 5.083 (fixed 1.095), hover 4.576 (1.003) | right 0.656: 5.056 (fixed 5.056), hover 4.405 (4.405) | blur 0
+paper light x1 at null | segmented-indicator 5Y | left 0.891: 4.151 (fixed 2.162), hover 4.029 (1.878) | right 0.219: 4.386 (fixed 4.4), hover 3.809 (3.809) | blur 0.0001
+paper light x2 at null | segmented-indicator 5Y | left 0.781: 9.791 (fixed 4.258), hover 9.035 (3.698) | right 0.438: 9.791 (fixed 9.791), hover 8.495 (8.495) | blur 0.0001
+paper light x3 at null | segmented-indicator 5Y | left 0.672: 9.791 (fixed 1.246), hover 9.045 (1.081) | right 0.656: 9.791 (fixed 9.791), hover 8.761 (8.504) | blur 0.0001
+paper dark x1 at null | segmented-indicator 5Y | left 0.891: 5.006 (fixed 2.482), hover 4.582 (2.16) | right 0.219: 5.13 (fixed 5.13), hover 4.418 (4.418) | blur 0
+paper dark x2 at null | segmented-indicator 5Y | left 0.781: 8.971 (fixed 4.937), hover 7.839 (4.262) | right 0.438: 8.978 (fixed 8.978), hover 7.678 (7.678) | blur 0
+paper dark x3 at null | segmented-indicator 5Y | left 0.672: 8.914 (fixed 1.151), hover 7.839 (1.006) | right 0.656: 8.978 (fixed 8.971), hover 7.717 (7.678) | blur 0
+lowest strongest column {"low":2.89,"page":"dials","scheme":"dark","dpr":1,"q":null,"side":"right"}; 1 sides under 3:1, 0 not judged -> RED
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+== done 2026-12-29 04:19:22

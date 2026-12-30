@@ -1,0 +1,61 @@
+== s12-regionslate [chromium] page demo 2026-12-29 08:35:24 (load { 9.27 8.66 8.25 })
+OK   s12-regionslate
+build rc=0
+the build's stamp: BUILT s12-regionslate 1798551325
+tree clean: 718 src files equal 42c321015
+-- chromium 08:35:33 (load { 10.03 8.83 8.32 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p9-persist-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":217,"firstChange":246.9,"lastChange":1413.9,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-region-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":560,"firstChange":230.8,"lastChange":4255.8,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-fold-outlet-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":221,"firstChange":250.5,"lastChange":1434.4,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+p3-fold-outlet-fine.wi8.chromium.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 31): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 32): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 33): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 128): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 129): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 130): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+p3-region-fine.wi8.chromium.1440-fine-light.rows.json: 6 travels, GREEN
+  travel 1 frame 2 (row 28): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 29): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 30): layers: inner none | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 125): layers: inner none
+  travel 2 frame 3 (row 126): layers: inner none
+  travel 2 frame 4 (row 127): layers: inner none
+  travel 3 frame 2 (row 208): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 3 frame 3 (row 209): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 3 frame 4 (row 210): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 2 (row 291): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 3 (row 292): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 4 frame 4 (row 293): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 5 frame 2 (row 397): layers: inner none
+  travel 5 frame 3 (row 398): layers: inner none
+  travel 5 frame 4 (row 399): layers: inner none
+  travel 6 frame 2 (row 479): layers: inner tr 0, br 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 6 frame 3 (row 480): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+  travel 6 frame 4 (row 481): layers: inner tr 0, br 0 | pend: inner tl 0, bl 0
+p9-persist-fine.wi8.chromium.1440-fine-light.rows.json: 2 travels, GREEN
+  travel 1 frame 2 (row 29): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 3 (row 30): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 1 frame 4 (row 31): persistent: inner tr 0, br 0 | layers: inner tl 0, bl 0 | pend: inner tl 0, tr 0, br 0, bl 0
+  travel 2 frame 2 (row 124): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 3 (row 125): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+  travel 2 frame 4 (row 126): persistent: inner tr 0, br 0 | layers: inner tl 0, tr 0, br 0, bl 0 | pend: inner tl 0, bl 0
+lane10: 3 files, 0 RED
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 9.39/9.04 | f30-f62 267ms | L 76px first 1.4% max 8.4% last 0.09px; R 76px first 1.4% max 8.4% last 0.1px | op60 0.23 | out 0px | first row: summary leaving 0.00 px | FAIL: a region's clip is off its lane in 42 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f38)
+p3-fold-outlet-fine | wi8 | chromium | 1440-fine-light | load 9.39/9.04 | f127-f159 267ms | L 76px first 1.4% max 7.1% last 0.09px; R 76px first 1.4% max 7% last 0.1px | op60 0.26 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f27-f59 266ms | L 74px first 1% max 7.1% last 0.11px; R 74px first 1% max 7.1% last 0.11px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a region's clip is off its lane in 42 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f30)
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f124-f156 267ms | L 25px first 1.4% max 8.2% last 0.03px; R 25px first 1.4% max 8.3% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f207-f239 267ms | L 25px first 1.1% max 8% last 0.03px; R 25px first 1.1% max 8% last 0.03px | op60 0 | out 0px | first row: full stays, 0.010 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f290-f322 265ms | L 74px first 1.2% max 7.8% last 0.09px; R 74px first 1.2% max 7.8% last 0.1px | op60 0.24 | out 0px | first row: full leaving 0.00 px | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f396-f428 268ms | L 23px first 2% max 8.1% last 0.02px; R 23px first 2% max 8.1% last 0.01px | op60 0 | out 0px | first row: summary stays, 0.000 px off the plate's step | pass
+p3-region-fine | wi8 | chromium | 1440-fine-light | load 9.86/9.39 | f478-f510 267ms | L 23px first 1.4% max 7.1% last 0.03px; R 23px first 1.4% max 7% last 0.03px | op60 0 | out 0px | first row: summary stays, 0.010 px off the plate's step | pass
+p9-persist-fine | wi8 | chromium | 1440-fine-light | load 10.03/9.86 | f28-f60 267ms | L 76px first 1.4% max 7.9% last 0.11px; R 76px first 1.4% max 7.9% last 0.11px | op60 0.25 | out 0px | first row: summary leaving 0.00 px | FAIL: a region's clip is off its lane in 42 region-rows, up to 48.02 px (pend closed with a 48.0 px lane f37)
+p9-persist-fine | wi8 | chromium | 1440-fine-light | load 10.03/9.86 | f123-f155 267ms | L 76px first 0.9% max 8.1% last 0.11px; R 76px first 0.9% max 8.1% last 0.11px | op60 0.25 | out 0px | first row: full leaving 0.00 px | pass
+== done 2026-12-29 08:35:54

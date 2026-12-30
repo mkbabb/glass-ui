@@ -1,0 +1,41 @@
+# measure-15 notes (the seat's working notes, not the record)
+- first attempt 24 Dec 07:59 to 20:44; build 08:00 of 42c321015 (src cd92c1b31); resumed 28 Dec 22:52 on the same trees (718 src files equal), no build taken again
+- resume: q15mm.py no longer waits for a full wake; two lanes from 23:28 (lanes15m.sh, wkhold15m.sh)
+- Chromium of 24 Dec (all read): verdict lines beside the fourteenth's by vdiff15.py: no new failing line but those below
+- row: 0 of 1,120 tracks RED; rm 10 RED, all atlas's header at 390 with a seat arriving/leaving (60 px, the page's wrap); arr 8 RED, the seat leaving at 390 (60 px); flow 0
+- gregg branch out RM: 8 tracks GREEN (largest 11.97 of 118); branch in 6 of 8 RED
+- gagglek: 7 records RED of 24 (d) words 1.95-1.98; (b) capsule icons to 5.4 px over on a long frame; one take (a) first move 8.2 px in a 4.1 ms row; gagrm: 10.15 px words in one frame at 1440, 8.94 at 390 (RM), new reading
+- notes: 0 loop notices at load and every act, tip and v11.4.0, five loads each
+- xfd: tip median ~29, worst 33.7; thirteenth's worst 32.6; none over 34
+- edge15 natural 4.38 lowest (dials dark right x1), 390 4.34; forced offsets at x1: 6 sides under 3 (2.296)
+- fivey: 4.811 rest, 4.614 pressed; clock15 119.9-126.1; step15 1.126 weakest; reaim both act; press15 22 takes 0 RED; mat15 all GREEN
+- G-11: 160 of 160 at 4x within 3; at 1x the first open reads 6 (seat, pill, flow), 4 (ctl): the reread of the stale-place cure; the 14th's 1x read 4
+- waits hover 2406.3/2411.2, ctl 2411, press 6007.6, ctl-press 3015.6, focus 2404.7, expand 6005.9
+- names tip 79 (v11.1.0 80, v11.3.1 and v11.4.0 85), plant 80; code 6,719 (v11.1.0 4,741; v11.3.1 and v11.4.0 6,893); G-16 tip 113,325, v11.4.0 118,533 (v11.1.0 104,297, v11.3.1 116,663)
+- pack .cache/glass-ui-dock15.tgz 1,223,088 B, 951 files, sha256 5117d53e5bafe24e40d4720a8379576b443467bf5399916e8639576ec4468e00, @mkbabb/glass-ui 11.4.0
+- units: tip-only fails 2, both boot-graph: byte ceiling (real, 6,793 over), "dist-demo newer than src" (this measure's plants touched the tree's files after its build); v11.4.0's own 2 comment-ratio
+- G-14 chromium: 10-1-1 :229 x4, 10-1-5 :373 :450 :1676 x8, 11-0-2 :235 :256 x8, 11-1-1 :86 once (chromium-phone); rest pass. Plants s14-2615 2, s14-o1 4, s14-1405 4, s15-rest 1 failed; s15-halt passes in Chromium (its fault is WebKit's)
+- types 0/0; readme 11 of 11; ids none, plant bites; walker empty
+- 00:57 to 01:31 lost: the main lane's raw item waited for the lock the wk lane held (deadlock, then another seat's long hold); raw WebKit items moved into the wk lane
+- 03:05: about ten WebKit runs of other seats wait for the one lock; the wk lane has waited since 02:26
+- 11.2.1 pages Chromium: every outcome as the fourteenth's (dblpress, expandpress, menupress, hold, long, critic4, pressprobe's six wait-end timeouts); dock corners now 10 px; long press plant (pat) bites: capsule clicks 0
+- strips: label check refused "round ends" (regex order), fixed; dials' edge caption took a fixed column (1.15), now edge15n's strongest (6.85, 5.97; dark 5.06, 4.40); 19 Chromium strips composed and viewed
+- 03:13:43 DISK-LOW set by the guard (26 GB free, other seats' writes); the queue waits, 512 items left
+- DISK-LOW cleared 03:53:44 after 2,400 s. WebKit lock: waited from 02:26, past 60 min at 03:26 (recorded, the Chromium lane goes on)
+- the wk lane's sittings at 02:57, 03:33, 04:14 and 04:41 gave the lock back with nothing read: the give-back test took any raw item of the main lane (a Chromium plant) for one that wants the lock. Mended 04:52: only an item that itself asks for the lock
+- 08:39:30 every Chromium item read (main lane ends)
+- S.9 took data-morphing off a seat change; judge13 (lane, inside, overlap), ink10 (held) and read6 read only marked rows, so 62 Chromium seat-change travels went unread. m15m/seatmark15m.py marks them from the boxes; judged again (judge13-marked, ink10-marked): 262 windows, the same verdicts; ink10's p10-seatset184-fine 1.47 is the plate's first spring step after 87 ms, not a held clause
+- plants Chromium (bites13 PFX m15m): 62 by counter; ru208-nofresh bites on marked rows (2 windows and ink); by hand bite: ru140-out (124.3 against 121; 162 against 158), ru190-platedock (28 against 104), ru190-segpress (1.004/1.039), ru214-2pct (new reader: 1.03-1.04 against 1.126-1.138), ru224-even, ru238-onefr, ru239-stand, ru293-g4all, ru293-ru140all, s12-coarse, s12-noshed, s12-oneframe (99 ms against 208); as pair g8+ru255; pass 13-15 plants all bite but p15-hc3, p15-ringd (none); ru211-floor bites (the retarget 46.6 % against the tip 23.6, bound 40; read twice); do not bite: ru239-settle, ru260-arms (WebKit's), s12-tabclip, s3-moresel (static-more reads 0 now), ru314-late no log
+- s14-2615 2, o1 4, 1405 4, s15-rest 1, s15-halt 0 Chromium; s15-place 2.89; s15-stale 40 px; s15-rmstep 66.67; s15-morphing 432.06; s15-inert unit; s15-seam RED; slowx 113.1 over 91.2
+- 10:24: 15 WebKit runs of other seats wait for the lock; this lane has waited since 07:58
+- G-10 overlap at +120 ms under Reduce Motion: WebKit static and live 1.085 (2 of 16 over 1.02), Chromium 1 of 8 more takes and 6 of 8 at +116 ms. Cause shown (m12/inv12shot.mjs, g10shot): one plate; the word tab gliding in passes under the still pointer and wears its 6.5 % hover fill over 120 of the overlap's 160 px, so the median is the hover's. The 14th put the seats at their rest at once under RM, so no tab passed. Printed, not a second plate.
+- c12 WebKit read whole (07:58, 11:10 sittings): new lines: w-drawer's mark 0.33/0.67 px off its rest for 2 frames (S.4's rounding), the glide's pressed seat 0.56 px chosen (bound 0.5; pressglide 0.36-0.41 in part H), waits 5,996 and 2,995, hover out 132
+- WebKit rows (13:13): face14 12 GREEN; seatset glass first move 98, 99, 105 against 94.4 on three hold-route takes, one fade 26 (printed, RU-441); turn14 all on path; g4dest 0; lead 12 takes 0 short; g10cmp none differ; segpress within; rmedge p3-swap-layers-rm key2 78 ms from the mark, step 16 % (two 3.8 px edges); judge13 marked 262 windows as before; resize 8 GREEN; gregg WebKit branch out 14.58 of 118, 5.53 of 45.6 GREEN; branch in 5 of 8 RED (113.8 wrong way, 143 back; 44/54 at 390)
+- DISK-LOW again from about 14:3x; the wk lane's sitting ended on it and waits
+- G-14 whole: 43 failures on the tip, 42 of them the snapshot's own; one counted: release-11-1-1.spec.ts:86 "outside", chromium-phone. Five and five: tip 5 of 5 fail, v11.4.0 0 of 5. Cause shown (selout.txt): the trigger is one button square now (44 px, was 32), so the list stands at 72 to 302 where it stood at 66 to 296, and the test's fixed tap at y=300 lands in the list's last 2 px. A tap at 60 or 700 closes it on both. The test's point, not the source.
+- G-14 WebKit: 10-1-1 4 (:229), 10-1-2 1 (:835 touch, Playwright has no wheel in touch WebKit), 10-1-5 8, 11-0-2 8, the rest pass; 11.1.1 config 246 pass 60 skipped. Plants WebKit 2, 4, 4, s15-rest 1, s15-halt 1: all bite
+- browser tests on the tip in WebKit and Chromium: 644 of 644
+- orch5 on Home Assistant's harness: errors as the fourteenth's by arm. orch5c (the unfold cell, touch WebKit): tip 0 of 12, but its control (noguard) 0 of 6 too (6 of 6 on the fourteenth), so it no longer witnesses
+- mix page: Chromium 0 of 66 crash; WebKit 2311 26 (v11.3.1's same 26), 2370 0
+- 11.2.1 pages WebKit: outcomes as the fourteenth's but one hold cell (dropdown flip 120, Reduce Motion: a menu shown, 0 before) and one dblpress run click
+- 18:45: v11.4.1 was tagged at 15:27:57 on 29 December (c7432612c) and published at 15:33:58, with 11.4.0 at 15:27:38; after this build's tip readings. Its src/ equals 9898ed065, from which part S took the dock's rows by hand. A dry merge (git merge-tree) conflicts in CHANGELOG.md, useDockRun.ts and release-10-1-2.spec.ts. Not merged: it would be another source and another build

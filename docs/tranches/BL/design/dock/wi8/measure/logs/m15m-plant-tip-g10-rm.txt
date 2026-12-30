@@ -1,0 +1,22 @@
+== tip-g10-rm [chromium] page demo 2026-12-29 05:05:32 (load { 15.82 12.54 12.30 })
+-- chromium 05:05:33 (load { 15.75 12.58 12.32 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-fold-pill-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":167,"firstChange":253.1,"lastChange":970,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-xf-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":251,"firstChange":79.3,"lastChange":1580.6,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-swap-layers-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":257,"firstChange":240.4,"lastChange":1644,"screencast":null,"consoleErrors":0}
+chromium rc=0
+tree clean: 718 src files equal 42c321015
+-- judge
+-- judge8 chromium
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 15.75/15.75 | f30-f45 125ms | L 72px first 5.2% max 9.1% last 2.09px; R 72px first 5.2% max 9% last 2.1px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 15 frames
+p3-fold-pill-rm | wi8 | chromium | 1440-fine-light-rm | load 15.75/15.75 | f101-f116 125ms | L 72px first 5.2% max 8.4% last 1.37px; R 72px first 5.2% max 8.4% last 1.38px | op60 0.17 | out 0px | first row: full leaving 0.00 px | FAIL: geometry moves on 15 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.26 | f27-f42 124ms | L 99.5px first 4.6% max 9.3% last 3.08px; R 99.5px first 4.6% max 9.3% last 3.07px; T 26px first 4.6% max 9.4% last 0.8px; B 26px first 4.7% max 9.3% last 0.79px | op60 0.17 | out 0px | first row: summary leaving 0.00 px | FAIL: geometry moves on 15 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.26 | f94-f109 123ms | L 6.1px first 4.1% max 9.2% last 0.12px; R 6.1px first 4.1% max 9% last 0.13px | op60 0.28 | out 0px | first row: full stays, 0.250 px off the plate's step | FAIL: geometry moves on 15 frames
+p3-swap-layers-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.26 | f168-f195 223ms | L 4.6px first 0.3% max 0.5% last 0.05px; R 4.6px first 0.3% max 0.5% last 0.05px | op60 0.3 | out 0px | first row: full stays, 0.270 px off the plate's step | FAIL: key2: geometry on 12 rows; third: geometry on 15 rows
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.89 | f7-f21 126ms | T 17.8px first 5.9% max 12.7% last 0.26px; B 17.8px first 5.9% max 12.8% last 0.27px | op60 0.27 | out 0px | first row: full stays, 1.050 px off the plate's step | FAIL: geometry moves on 14 frames
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.89 | f79-f94 125ms | L 6.6px first 5.1% max 9.6% last 0.05px; R 6.6px first 5.3% max 9.6% last 0.04px; T 26.6px first 5.1% max 9.4% last 0.23px; B 26.6px first 5.2% max 9.5% last 0.24px | op60 0.28 | out 0px | first row: full stays, 1.370 px off the plate's step | FAIL: geometry moves on 15 frames
+p3-swap-xf-rm | wi8 | chromium | 1440-fine-light-rm | load 14.89/14.89 | f153-f178 207ms | L 7.4px first 3% max 6.5% last 0.09px; R 7.4px first 3% max 6.7% last 0.1px; T 12.8px first 2.6% max 6.3% last 0.11px; B 12.8px first 2.7% max 6.2% last 0.11px | op60 0.28 | out 0px | first row: full stays, 0.700 px off the plate's step | FAIL: to3: geometry on 10 rows; third: geometry on 15 rows; face#0 still fading 200 ms after third
+-- judge8 webkit
+== done 2026-12-29 05:05:49

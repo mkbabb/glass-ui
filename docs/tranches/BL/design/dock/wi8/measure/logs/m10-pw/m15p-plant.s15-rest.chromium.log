@@ -1,0 +1,50 @@
+== m15p-plant [s15-rest] chromium playwright.config.ts chromium-headless-new release-10-1-2.spec.ts 2026-12-29 00:24:44 load { 24.49 22.52 19.65 }
+applied s15-rest - RU-456: 11.4.1's rest read once and not waited for (its landing's plant)
+
+Running 1 test using 1 worker
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✘  1 [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) (4.2s)
+
+
+  1) [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+
+    Error: frames that showed the run elsewhere
+
+    expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 14
+
+    - Array []
+    + Array [
+    +   156,
+    +   156.22454833984375,
+    +   156.84750366210938,
+    +   157.77651977539062,
+    +   159.12069702148438,
+    +   160.34364318847656,
+    +   161.68878173828125,
+    +   163.0012664794922,
+    +   164.2799530029297,
+    +   165.5147247314453,
+    +   166.4851837158203,
+    +   167.59524536132812,
+    + ]
+
+      873 |     const after = await restOf(page);
+      874 |     expect(after.centred, "after a seat resized").toBe(before.centred);
+    > 875 |     expect(awayFrom(frames, before.x), "frames that showed the run elsewhere").toEqual([]);
+          |                                                                                ^
+      876 | });
+      877 |
+      878 | // A phone turns upright under a run whose current seat shares the run's start or its end with
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-10-1-2.spec.ts:875:80
+
+    Error Context: .pw-out/release-10-1-2-O-101-·-a-r-adff8-a-glide-s-tail-left-it-390--chromium-headless-new/error-context.md
+
+  1 failed
+    [chromium-headless-new] › tests-visual/release-10-1-2.spec.ts:835:1 › O-101 · a resize keeps a run resting where a wheel in a glide's tail left it (390) 
+rc=1 2026-12-29 00:24:51
+reverted s15-rest
+tree clean: 718 src files equal 42c321015

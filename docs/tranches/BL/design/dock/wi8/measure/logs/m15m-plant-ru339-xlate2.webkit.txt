@@ -1,0 +1,26 @@
+== ru339-xlate2 [webkit] page demo 2026-12-29 19:34:41 (load { 8.96 10.96 11.88 })
+OK   ru339-xlate2
+build rc=0
+the build's stamp: BUILT ru339-xlate2 1798590882
+tree clean: 718 src files equal 42c321015
+-- webkit 19:34:50 (load { 8.12 10.72 11.78 })
+{"cell":"1440-fine-light","rows":"p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":233,"firstChange":67,"lastChange":1862,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":234,"firstChange":60,"lastChange":1873,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-dark","rows":"p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json","strips":[],"frames":233,"firstChange":65,"lastChange":1869,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+m15m-plant-ru339-xlate2 chromium p3-swap-xf-coarse: up@925: ro read +7.9, write +8.2, first frame callback +7.3 -> LATE (after the frame); up@1631: ro read +4.3, write +4.4, first frame callback +3.8 -> LATE (after the frame); up@2348: ro read +6.5, write +6.7, first frame callback +5.9 -> LATE (after the frame); up@2463: ro read +6.6, write +6.8, first frame callback +5.5 -> LATE (after the frame)
+m15m-plant-ru339-xlate2 webkit p3-swap-xf-coarse: up@855: ro read +3.0, write +3.0, first frame callback +3.0 -> LATE (after the frame); up@1562: ro read +6.0, write +7.0, first frame callback +6.0 -> LATE (after the frame); up@2260: ro read +3.0, write +3.0, first frame callback +3.0 -> LATE (after the frame); up@2357: ro read +11.0, write +11.0, first frame callback +10.0 -> LATE (after the frame)
+m15m-plant-ru339-xlate2 chromium p3-swap-xf-dark: up@897: ro read +19.2, write +19.4, first frame callback +18.5 -> LATE (after the frame); up@1590: ro read +6.7, write +6.9, first frame callback +6.2 -> LATE (after the frame); up@2291: ro read +2.4, write +2.5, first frame callback +1.8 -> LATE (after the frame); up@2387: ro read +4.4, write +4.7, first frame callback +3.3 -> LATE (after the frame)
+m15m-plant-ru339-xlate2 webkit p3-swap-xf-dark: up@883: ro read +6.0, write +6.0, first frame callback +5.0 -> LATE (after the frame); up@1585: ro read +8.0, write +8.0, first frame callback +7.0 -> LATE (after the frame); up@2282: ro read +5.0, write +5.0, first frame callback +4.0 -> LATE (after the frame); up@2379: ro read +10.0, write +11.0, first frame callback +10.0 -> LATE (after the frame)
+m15m-plant-ru339-xlate2 chromium p3-swap-xf-fine: up@899: ro read +32.9, write +33.2, first frame callback +32.3 -> LATE (after the frame); up@1608: ro read +5.8, write +5.9, first frame callback +5.2 -> LATE (after the frame); up@2312: ro read +3.6, write +3.9, first frame callback +3.0 -> LATE (after the frame); up@2411: ro read +5.2, write +5.4, first frame callback +4.0 -> LATE (after the frame)
+m15m-plant-ru339-xlate2 webkit p3-swap-xf-fine: up@911: ro read +6.0, write +6.0, first frame callback +6.0 -> LATE (after the frame); up@1613: ro read +8.0, write +8.0, first frame callback +7.0 -> LATE (after the frame); up@2304: ro read +1.0, write +2.0, first frame callback +1.0 -> LATE (after the frame); up@2401: ro read +5.0, write +5.0, first frame callback +4.0 -> LATE (after the frame)
+24 writes read; a take late
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-swap-xf-coarse.wi8.webkit.390-coarse-light.rows.json          webkit   rows  234  interval median 10 p90 12 max 16 ms  load 8.45,8.45  counts
+p3-swap-xf-dark.wi8.webkit.1440-fine-dark.rows.json              webkit   rows  233  interval median 10 p90 12 max 14 ms  load 8.45,8.42  counts
+p3-swap-xf-fine.wi8.webkit.1440-fine-light.rows.json             webkit   rows  233  interval median 10 p90 12 max 14 ms  load 8.67,8.67  counts
+clock10: 3 cells, 0 void
+== done 2026-12-29 19:35:09

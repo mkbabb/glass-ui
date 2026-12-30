@@ -1,0 +1,693 @@
+{
+  "config": {
+    "argv": [
+      "/opt/homebrew/Cellar/node/26.0.0/bin/node",
+      "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/node_modules/@playwright/test/cli.js",
+      "test",
+      "-c",
+      "tests-visual/playwright.config.ts",
+      "release-10-1-5.spec.ts",
+      "-g",
+      "c1\\ a\\ value\\ mark\\ is\\ the\\ thumb's\\ centre\\ at\\ that\\ value,\\ on\\ every\\ axis;\\ the\\ loupe's\\ value\\ point\\ is\\ the\\ thumb's\\ centre|g3\\ the\\ Slider\\ thumb\\ is\\ visible\\ and\\ one\\ size\\ at\\ min,\\ mid\\ and\\ max,\\ inside\\ the\\ fill|m3\\ O\\-167\\ the\\ dock\\ Slider's\\ fill\\ is\\ a\\ calm\\ ink\\ in\\ dark\\ and\\ its\\ thumb\\ tracks\\ the\\ drag",
+      "--project=chromium-headless-new",
+      "--project=coarse-touch",
+      "--workers=1",
+      "--retries=0",
+      "--reporter=list,json",
+      "--output=/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out"
+    ],
+    "configFile": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/playwright.config.ts",
+    "rootDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium-headless-new",
+        "name": "chromium-headless-new",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "coarse-touch",
+        "name": "coarse-touch",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "*.spec.ts"
+        ],
+        "timeout": 60000
+      },
+      {
+        "outputDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "webkit",
+        "name": "webkit",
+        "testDir": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual",
+        "testIgnore": [],
+        "testMatch": [
+          "safari-webgl.spec.ts",
+          "aurora-swraster.spec.ts",
+          "release-10-1-1.spec.ts",
+          "release-10-1-2.spec.ts",
+          "release-10-1-3.spec.ts",
+          "release-10-1-4.spec.ts",
+          "release-10-1-5.spec.ts"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "missing",
+    "updateSourceMethod": "patch",
+    "version": "1.61.1",
+    "workers": 1,
+    "webServer": {
+      "command": "npm run dev -- --host localhost --port 5199",
+      "cwd": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/",
+      "url": "http://127.0.0.1:5596",
+      "reuseExistingServer": true,
+      "timeout": 120000,
+      "env": {
+        "BROWSER": "none"
+      }
+    }
+  },
+  "suites": [
+    {
+      "title": "release-10-1-5.spec.ts",
+      "file": "release-10-1-5.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "g3 the Slider thumb is visible and one size at min, mid and max, inside the fill",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1071,
+                  "error": {
+                    "message": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":12,\"b\":32,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m",
+                    "stack": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":12,\"b\":32,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:391:57",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 57,
+                      "line": 391
+                    },
+                    "snippet": "  389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);\n  390 |         expect(row.visibility, `${cell}: thumb visible`).toBe(\"visible\");\n> 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\\(0, 0, 0, 0\\)|transparent/);\n      |                                                         ^\n  392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);\n  393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);\n  394 |         // Inscribed: inside the track on both axes, and inside the fill."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 57,
+                        "line": 391
+                      },
+                      "message": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":12,\"b\":32,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":12,\"b\":32,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m\n\n  389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);\n  390 |         expect(row.visibility, `${cell}: thumb visible`).toBe(\"visible\");\n> 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\\(0, 0, 0, 0\\)|transparent/);\n      |                                                         ^\n  392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);\n  393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);\n  394 |         // Inscribed: inside the track on both axes, and inside the fill.\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:391:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:24.795Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-g3-the-Slid-64159-mid-and-max-inside-the-fill-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 57,
+                    "line": 391
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-84f9168c58facfe6c40c",
+          "file": "release-10-1-5.spec.ts",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1379,
+                  "error": {
+                    "message": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:499:87",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 87,
+                      "line": 499
+                    },
+                    "snippet": "  497 |     });\n  498 |     await page.mouse.up();\n> 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);\n      |                                                                                       ^\n  500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  502 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 87,
+                        "line": 499
+                      },
+                      "message": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  497 |     });\n  498 |     await page.mouse.up();\n> 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);\n      |                                                                                       ^\n  500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  502 | });\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:499:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:26.412Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-c1-a-value--cea51-point-is-the-thumb-s-centre-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 87,
+                    "line": 499
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-bfe74d53f9f06bea747d",
+          "file": "release-10-1-5.spec.ts",
+          "line": 438,
+          "column": 1
+        },
+        {
+          "title": "m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium-headless-new",
+              "projectName": "chromium-headless-new",
+              "results": [
+                {
+                  "workerIndex": 3,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 917,
+                  "error": {
+                    "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m",
+                    "stack": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 58,
+                      "line": 1617
+                    },
+                    "snippet": "  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 58,
+                        "line": 1617
+                      },
+                      "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n\n  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:29.766Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-m3-O-167-th-dacfe-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 58,
+                    "line": 1617
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-812a2329a1c7be1f2a45",
+          "file": "release-10-1-5.spec.ts",
+          "line": 1601,
+          "column": 5
+        },
+        {
+          "title": "g3 the Slider thumb is visible and one size at min, mid and max, inside the fill",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 4,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 921,
+                  "error": {
+                    "message": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":24,\"b\":44,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m",
+                    "stack": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":24,\"b\":44,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:391:57",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 57,
+                      "line": 391
+                    },
+                    "snippet": "  389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);\n  390 |         expect(row.visibility, `${cell}: thumb visible`).toBe(\"visible\");\n> 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\\(0, 0, 0, 0\\)|transparent/);\n      |                                                         ^\n  392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);\n  393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);\n  394 |         // Inscribed: inside the track on both axes, and inside the fill."
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 57,
+                        "line": 391
+                      },
+                      "message": "Error: min ({\"id\":\"min\",\"thumb\":{\"l\":24,\"r\":44,\"t\":24,\"b\":44,\"w\":20,\"h\":20},\"range\":{\"l\":-228.25,\"r\":43.75,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"track\":{\"l\":24,\"r\":296,\"t\":24,\"b\":44,\"w\":272,\"h\":20},\"opacity\":1,\"visibility\":\"visible\",\"paint\":\"rgba(0, 0, 0, 0)\"}): thumb painted\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/rgba\\(0, 0, 0, 0\\)|transparent/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mrgba(0, 0, 0, 0)\u001b[27m\"\u001b[39m\n\n  389 |         expect(row.opacity, `${cell}: thumb opaque`).toBe(1);\n  390 |         expect(row.visibility, `${cell}: thumb visible`).toBe(\"visible\");\n> 391 |         expect(row.paint, `${cell}: thumb painted`).not.toMatch(/rgba\\(0, 0, 0, 0\\)|transparent/);\n      |                                                         ^\n  392 |         expect(Math.abs(row.thumb.w - first.thumb.w), `${cell}: same width`).toBeLessThanOrEqual(0.5);\n  393 |         expect(Math.abs(row.thumb.h - first.thumb.h), `${cell}: same height`).toBeLessThanOrEqual(0.5);\n  394 |         // Inscribed: inside the track on both axes, and inside the fill.\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:391:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:31.225Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-g3-the-Slid-64159-mid-and-max-inside-the-fill-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 57,
+                    "line": 391
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-39f94e64861b73a16e5e",
+          "file": "release-10-1-5.spec.ts",
+          "line": 361,
+          "column": 1
+        },
+        {
+          "title": "c1 a value mark is the thumb's centre at that value, on every axis; the loupe's value point is the thumb's centre",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 5,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1385,
+                  "error": {
+                    "message": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m",
+                    "stack": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:499:87",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 87,
+                      "line": 499
+                    },
+                    "snippet": "  497 |     });\n  498 |     await page.mouse.up();\n> 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);\n      |                                                                                       ^\n  500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  502 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 87,
+                        "line": 499
+                      },
+                      "message": "Error: the loupe mounts on the grasp ({\"mounted\":false,\"p\":0.25,\"x\":null,\"fillW\":null,\"centre\":73,\"fillEnd\":83})\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32mtrue\u001b[39m\nReceived: \u001b[31mfalse\u001b[39m\n\n  497 |     });\n  498 |     await page.mouse.up();\n> 499 |     expect(loupe.mounted, `the loupe mounts on the grasp (${JSON.stringify(loupe)})`).toBe(true);\n      |                                                                                       ^\n  500 |     expect(Math.abs(loupe.x - loupe.centre), `loupe value point = thumb centre (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  501 |     expect(Math.abs(loupe.fillW / 3 - loupe.fillEnd), `loupe fill = the fill (${JSON.stringify(loupe)})`).toBeLessThanOrEqual(1);\n  502 | });\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:499:87"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:32.676Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-c1-a-value--cea51-point-is-the-thumb-s-centre-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 87,
+                    "line": 499
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-4282e9836d3de7e40267",
+          "file": "release-10-1-5.spec.ts",
+          "line": 438,
+          "column": 1
+        },
+        {
+          "title": "m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "coarse-touch",
+              "projectName": "coarse-touch",
+              "results": [
+                {
+                  "workerIndex": 7,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 955,
+                  "error": {
+                    "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m",
+                    "stack": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58",
+                    "location": {
+                      "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                      "column": 58,
+                      "line": 1617
+                    },
+                    "snippet": "  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 58,
+                        "line": 1617
+                      },
+                      "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n\n  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [
+                    {
+                      "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                    }
+                  ],
+                  "retry": 0,
+                  "startTime": "2026-12-29T21:17:35.919Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-m3-O-167-th-dacfe-d-its-thumb-tracks-the-drag-coarse-touch/error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                    "column": 58,
+                    "line": 1617
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "ba3de8f038291be5029b-684ae8b267250dda9cac",
+          "file": "release-10-1-5.spec.ts",
+          "line": 1601,
+          "column": 5
+        }
+      ],
+      "suites": [
+        {
+          "title": "critique 7, coarse phone",
+          "file": "release-10-1-5.spec.ts",
+          "line": 1737,
+          "column": 6,
+          "specs": [
+            {
+              "title": "m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium-headless-new",
+                  "projectName": "chromium-headless-new",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 941,
+                      "error": {
+                        "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m",
+                        "stack": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                          "column": 58,
+                          "line": 1617
+                        },
+                        "snippet": "  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                            "column": 58,
+                            "line": 1617
+                          },
+                          "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n\n  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-29T21:17:28.322Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-critique-7--78b10-d-its-thumb-tracks-the-drag-chromium-headless-new/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 58,
+                        "line": 1617
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ba3de8f038291be5029b-8c844060d79b887e8c09",
+              "file": "release-10-1-5.spec.ts",
+              "line": 1601,
+              "column": 5
+            },
+            {
+              "title": "m3 O-167 the dock Slider's fill is a calm ink in dark and its thumb tracks the drag",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "coarse-touch",
+                  "projectName": "coarse-touch",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 940,
+                      "error": {
+                        "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m",
+                        "stack": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58",
+                        "location": {
+                          "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                          "column": 58,
+                          "line": 1617
+                        },
+                        "snippet": "  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                            "column": 58,
+                            "line": 1617
+                          },
+                          "message": "Error: dark fill 186,183,171,255 is quiet\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBeLessThanOrEqual\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected: <= \u001b[32m80\u001b[39m\nReceived:    \u001b[31m255\u001b[39m\n\n  1615 |         // No warm stain: a near-neutral ink (channel spread) at a quiet alpha.\n  1616 |         expect(Math.max(r!, g!, b!) - Math.min(r!, g!, b!), `dark fill ${[r, g, b, a]} is neutral`).toBeLessThanOrEqual(16);\n> 1617 |         expect(a!, `dark fill ${[r, g, b, a]} is quiet`).toBeLessThanOrEqual(80);\n       |                                                          ^\n  1618 |         await open7(page, `scene=dock&backdrop=static&collapse=false&dark=0&step=1&kinds=${kinds}`);\n  1619 |         await page.mouse.move(2, 790);\n  1620 |         if (test.info().project.use.isMobile) return;\n    at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts:1617:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [
+                        {
+                          "text": "[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)\n"
+                        }
+                      ],
+                      "retry": 0,
+                      "startTime": "2026-12-29T21:17:34.580Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/.pw-out/release-10-1-5-critique-7--78b10-d-its-thumb-tracks-the-drag-coarse-touch/error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "/Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-10-1-5.spec.ts",
+                        "column": 58,
+                        "line": 1617
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "ba3de8f038291be5029b-427e72d227fa3ac5f0aa",
+              "file": "release-10-1-5.spec.ts",
+              "line": 1601,
+              "column": 5
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-29T21:17:24.171Z",
+    "duration": 12898.395,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 8,
+    "flaky": 0
+  }
+}

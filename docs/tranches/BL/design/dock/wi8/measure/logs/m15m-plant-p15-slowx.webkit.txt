@@ -1,0 +1,27 @@
+== p15-slowx [webkit] page demo 2026-12-29 20:04:45 (load { 17.01 13.68 14.12 })
+OK   p15-slowx
+build rc=0
+the build's stamp: BUILT p15-slowx 1798592686
+tree clean: 718 src files equal 42c321015
+-- webkit 20:04:54 (load { 17.73 13.96 14.21 })
+{"cell":"1440-fine-light","rows":"p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":289,"firstChange":211,"lastChange":2534,"screencast":null,"consoleErrors":0}
+{"cell":"390-coarse-light","rows":"p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json","strips":[],"frames":172,"firstChange":67,"lastChange":1345,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+m15m-plant-p15-slowx p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 104.6, 'seat#6': 104.6, 'seat#7': 104.6, 'seat#8': 104.6} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 71.2, 'seat#1': 71.2, 'seat#2': 71.2, 'seat#3': 71.2, 'seat#4': 71.2} ms; overlap at 0.1 or more 0.00 px 
+m15m-plant-p15-slowx p10-seatset184-coarse: pointer on seat#2; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 108, 'seat#6': 108, 'seat#7': 108, 'seat#8': 108} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 76, 'seat#1': 76, 'seat#2': 76, 'seat#3': 76, 'seat#4': 76} ms; overlap at 0.1 or more 0.00 px 
+m15m-plant-p15-slowx p10-seatset184-fine: pointer on seat#4; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 104.3, 'seat#6': 104.3, 'seat#7': 104.3, 'seat#8': 104.3} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 113.1, 'seat#1': 113.1, 'seat#2': 113.1, 'seat#3': 113.1, 'seat#4': 113.1} ms; overlap at 0.1 or more 0.00 px 
+m15m-plant-p15-slowx p10-seatset184-fine: pointer on None; leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'], under 0.1 at {'seat#5': 111, 'seat#6': 111, 'seat#7': 111, 'seat#8': 111} ms; staying ['seat#0', 'seat#1', 'seat#2', 'seat#3', 'seat#4'], first move at {'seat#0': 120, 'seat#1': 120, 'seat#2': 120, 'seat#3': 120, 'seat#4': 120} ms; overlap at 0.1 or more 0.00 px 
+the dock's spring: response 0.3, damping 0.88; the exchange window's 0.1 crossing at 74.4 ms on its clock
+m15m-plant-p15-slowx/p10-seatset184-coarse chromium (route-back): no leaving seat paints inside the kept seats' new box, so the 34 ms first row stands: first move 12.9 ms -> GREEN
+m15m-plant-p15-slowx/p10-seatset184-coarse webkit (route-back): no leaving seat paints inside the kept seats' new box, so the 34 ms first row stands: first move 26.0 ms -> GREEN
+m15m-plant-p15-slowx/p10-seatset184-fine chromium (route, row 8.4 ms): leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'] fade shows 13.900000000000091 ms, last under 0.1 104.29999999999995 ms; glass first move 113.10000000000014 ms, kept seats 113.10000000000014 ms; ceiling 91.2 ms -> RED: the last leaving icon under 0.1 at 104.3 ms over the ceiling 91.2; the glass's first move 113.1 ms over the ceiling 91.2
+m15m-plant-p15-slowx/p10-seatset184-fine webkit (route, row 10.0 ms): leaving ['seat#5', 'seat#6', 'seat#7', 'seat#8'] fade shows 18 ms, last under 0.1 111 ms; glass first move 120 ms, kept seats 120 ms; ceiling 94.4 ms -> RED: the last leaving icon under 0.1 at 111.0 ms over the ceiling 94.4; the glass's first move 120.0 ms over the ceiling 94.4
+a take over RU-387's clause
+-- the WebKit row clock (RU-196: printed, judged by class)
+p10-seatset184-coarse.wi8.webkit.390-coarse-light.rows.json      webkit   rows  172  interval median 10 p90 12 max 19 ms  load 16.63,17.22  counts
+p10-seatset184-fine.wi8.webkit.1440-fine-light.rows.json         webkit   rows  289  interval median 10 p90 12 max 15 ms  load 17.73,16.63  counts
+clock10: 2 cells, 0 void
+== done 2026-12-29 20:05:10

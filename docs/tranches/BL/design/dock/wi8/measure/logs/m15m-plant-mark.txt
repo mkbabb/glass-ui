@@ -1,0 +1,34 @@
+== mark [chromium] page demo 2026-12-29 06:32:36 (load { 19.84 18.30 14.91 })
+OK   mark
+applied mark - RU-66: the run mark's move removed (the plate jumps)
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is drawn while a seat is the run's destination, and only then 49ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > takes its first measure in the next frame, not in the mount task 10ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > leaves a destination inside its own scroller to paint itself 5ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is one plate on the run, under the seats, and the marked seat paints no plate of its own 1ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > a current item inside a seat that is not the run's destination draws no mark 11ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks a declared seat that a site holds in a group of its own 9ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > still marks the current link inside a declared seat 7ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > is no seat: not a roving stop, and the run stays a toolbar of its seats 11ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > mounts and marks without a ResizeObserver 9ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > re-measures when any seat resizes, not only the run and the destination 18ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > measures layout boxes, so a zoom or a transform above the run scales the plate once 10ms
+ ✓ tests/components/custom/dock/GlassDock.run-mark.test.ts > the run's active mark > glides on the dock spring preset, never a literal 1ms
+ Test Files  1 passed (1)
+      Tests  12 passed (12)
+unit rc=0
+reverted mark
+build rc=0
+the build's stamp: BUILT mark 1798543966
+tree clean: 718 src files equal 42c321015
+-- chromium 06:32:56 (load { 18.38 18.08 14.91 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"engine":"chromium","before":{"x":618.5,"w":40,"bg":"oklab(0 0 0 / 0.1)"},"firstPress":{"to":"w-std-library","markBefore":true,"after":[714.5,40],"seat":[714.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":112,"first":618.5,"last":714.5,"travel":96,"between":0,"largestStep":96,"stepShare":1,"onSeat":true,"glides":false},"secondPress":{"to":"w-std-marks","markBefore":true,"after":[762.5,40],"seat":[762.5,40],"current":"page","seatBg":"rgba(0, 0, 0, 0)","frames":111,"first":714.5,"last":762.5,"travel":48,"between":0,"largestStep":48,"stepShare":1,"onSeat":true,"glides":false}}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+mark demo rail -> Substrates: travel 48 px over 98 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 6.21 px (12.9 %), leg 129 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+mark demo rail -> Forms: travel 96 px over 106 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 22.42 px (23.4 %), leg 72 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-library: travel 96 px over 112 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 96 px (100.0 %), leg 10 ms -> FAIL | hard cell 4: last step 96 against the median 0, 0 back step(s) -> FAIL
+mark w-std -> w-std-marks: travel 48 px over 112 frames, 0 between (JUMPS), ends 0 px off the seat's centre | law 7: largest 16.7 ms move 48 px (100.0 %), leg 9 ms -> FAIL | hard cell 4: last step 48 against the median 0, 0 back step(s) -> FAIL
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+== done 2026-12-29 06:33:20

@@ -22,7 +22,7 @@ def check(r):
             break
     else:
         if r.get("ground") and r["ground"] != "field": bad.append(f"it names no ground, the cell is {GROUND.get((r['ground'], r.get('scheme')))}")
-    m = re.search(r"\b(round|capsule|round ends|(?:a|an) (\d+) px corner)\b", re.sub(r"round button in its|round face|the dock's capsule|the capsule's|in its capsule", "", t))
+    m = re.search(r"\b(round ends|round|capsule|(?:a|an) (\d+) px corner)\b", re.sub(r"round button in its|round face|the dock's capsule|the capsule's|in its capsule", "", t))
     if m:
         d = r.get("drawn") or r.get("corner")
         if not d: bad.append(f"it names a shape ({m[0]}) and the cell has none")

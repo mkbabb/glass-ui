@@ -1,0 +1,19 @@
+== ru210-nodip [chromium] page demo 2026-12-29 07:09:33 (load { 10.95 17.06 19.46 })
+OK   ru210-nodip
+build rc=0
+the build's stamp: BUILT ru210-nodip 1798546175
+tree clean: 718 src files equal 42c321015
+-- chromium 07:09:43 (load { 11.00 16.87 19.36 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light-rm","rows":"p3-seatset-rm.wi8.chromium.1440-fine-light-rm.rows.json","strips":[],"frames":297,"firstChange":234.2,"lastChange":2049,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p3-seatset-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":402,"firstChange":237.9,"lastChange":2944.8,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+p3-seatset-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1106 glyph readings] | carriage held 0.00 GREEN over 1 windows
+p3-seatset-rm.wi8.chromium.1440-fine-light-rm | ink overlap 14.00 RED (seat#0 fill over seat#1 glyph, row 230) [1095 glyph readings]
+p3-seatset-fine | chromium | 1440-fine-light | curve 0.01 | held 0 | ghost {"rows":36,"hidden":0} | join {"step":0.26,"cuts":0,"fades":"in 184ms out 83ms"} | whole {"row":401,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | pass
+p3-seatset-rm | chromium | 1440-fine-light-rm | curve 0.01 | held 0 | overlap 16 | ghost {"rows":44,"hidden":0} | join {"step":0.18,"cuts":0,"fades":"in 100ms out 108ms"} | whole {"row":296,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":152,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 16.00 px (seat#3 over seat#4 row 164)
+== done 2026-12-29 07:10:00

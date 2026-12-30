@@ -1,0 +1,123 @@
+== v11.4.0's tree webkit release-11-0-2.config.ts release-11-0-2.spec.ts ['webkit'] load 10.8
+
+Running 4 tests using 1 worker
+
+  ✘  1 [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) (4.8s)
+  ✘  2 [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) (4.8s)
+  ✘  3 [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) (4.8s)
+  ✘  4 [webkit] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set (795ms)
+
+
+  1) [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: .pw-out/release-11-0-2-slider-·-a--f3c43-ts-fill-at-0-50-and-100-sm--webkit/error-context.md
+
+  2) [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: .pw-out/release-11-0-2-slider-·-a--2df42-ts-fill-at-0-50-and-100-md--webkit/error-context.md
+
+  3) [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  -  1
+    + Received  + 10
+
+    - Array []
+    + Array [
+    +   "light default @50: thumb 25.5 on fill 25.5",
+    +   "light default @100: thumb 25.5 on fill 25.5",
+    +   "light violet @50: thumb 92.6 on fill 92.6",
+    +   "light violet @100: thumb 92.6 on fill 92.6",
+    +   "dark default @50: thumb 161.6 on fill 161.6",
+    +   "dark default @100: thumb 161.6 on fill 161.6",
+    +   "dark violet @50: thumb 92.6 on fill 92.6",
+    +   "dark violet @100: thumb 92.6 on fill 92.6",
+    + ]
+
+      247 |                 }
+      248 |         info.annotations.push({ type: "slider", description: JSON.stringify(rows) });
+    > 249 |         expect(fails).toEqual([]);
+          |                       ^
+      250 |     });
+      251 | }
+      252 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:249:23
+
+    Error Context: .pw-out/release-11-0-2-slider-·-a--a87ef-ts-fill-at-0-50-and-100-lg--webkit/error-context.md
+
+  4) [webkit] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: "rgb(28, 25, 23)"
+    Received: "rgba(0, 0, 0, 0)"
+
+      270 |     });
+      271 |     info.annotations.push({ type: "slider", description: JSON.stringify(r) });
+    > 272 |     expect(r.unset).toBe(r.ink);
+          |                     ^
+      273 |     expect(r.set).toBe("rgb(200, 30, 60)");
+      274 | });
+      275 |
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-1140/tests-visual/release-11-0-2.spec.ts:272:21
+
+    Error Context: .pw-out/release-11-0-2-slider-·-th-572e8----slider-thumb-bg-when-set-webkit/error-context.md
+
+  4 failed
+    [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (sm) 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (md) 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:232:5 › slider · a scrubber's thumb reads on its track and its fill at 0, 50 and 100 (lg) 
+    [webkit] › tests-visual/release-11-0-2.spec.ts:253:1 › slider · the thumb paints --foreground by default and --slider-thumb-bg when set 

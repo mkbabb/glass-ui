@@ -1,0 +1,38 @@
+== s14-face [webkit] page demo 2026-12-29 19:37:18 (load { 9.13 10.78 11.66 })
+OK   s14-face
+build rc=0
+the build's stamp: BUILT s14-face 1798591039
+tree clean: 718 src files equal 42c321015
+-- webkit 19:37:26 (load { 9.04 10.73 11.64 })
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":186,"firstChange":214,"lastChange":1389,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-25-press.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":188,"firstChange":216,"lastChange":1401,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-25-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":107,"firstChange":214,"lastChange":568,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-25-esc.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":106,"firstChange":217,"lastChange":570,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":202,"firstChange":209,"lastChange":1557,"screencast":null,"consoleErrors":0}
+{"cell":"1440-fine-light","rows":"p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json","strips":[],"frames":111,"firstChange":220,"lastChange":605,"screencast":null,"consoleErrors":0}
+webkit rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+m15m-plant-s14-face chromium p3-rev-fold-25-press: full returning: within -> GREEN
+m15m-plant-s14-face webkit p3-rev-fold-25-press: full returning: over its bound by 16.11 px at row 108 (+1 ms, the plate +4.89, opacity 0.33) -> RED
+m15m-plant-s14-face chromium p3-rev-fold-25-ptr: full returning: within -> GREEN
+m15m-plant-s14-face webkit p3-rev-fold-25-ptr: full returning: over its bound by 17.98 px at row 106 (+4 ms, the plate +4.22, opacity 0.32) -> RED
+m15m-plant-s14-face chromium p3-rev-fold-50-ptr: summary leaving (held as built): within; full returning: within -> GREEN
+m15m-plant-s14-face webkit p3-rev-fold-50-ptr: summary leaving (held as built): within; full returning: within -> GREEN
+m15m-plant-s14-face chromium p3-rev-unfold-25-esc: summary returning: over its bound by 17.62 px at row 34 (+0.4 ms, the plate -2.89, opacity 0.4) -> RED
+m15m-plant-s14-face webkit p3-rev-unfold-25-esc: summary returning: over its bound by 15.82 px at row 26 (+6 ms, the plate -4.57, opacity 0.36) -> RED
+m15m-plant-s14-face chromium p3-rev-unfold-25-out: summary returning: within -> GREEN
+m15m-plant-s14-face webkit p3-rev-unfold-25-out: summary returning: within -> GREEN
+m15m-plant-s14-face chromium p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): within -> GREEN
+m15m-plant-s14-face webkit p3-rev-unfold-50-out: summary returning: within; full leaving (held as built): within -> GREEN
+a cell over the restated G-3
+-- the WebKit row clock (RU-196: printed, judged by class)
+p3-rev-fold-25-press.wi8.webkit.1440-fine-light.rows.json        webkit   rows  188  interval median 10 p90 12 max 13 ms  load 10.42,10.42  counts
+p3-rev-fold-25-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  186  interval median 10 p90 12 max 18 ms  load 8.72,8.72  counts
+p3-rev-fold-50-ptr.wi8.webkit.1440-fine-light.rows.json          webkit   rows  202  interval median 10 p90 12 max 17 ms  load 11.01,11.01  counts
+p3-rev-unfold-25-esc.wi8.webkit.1440-fine-light.rows.json        webkit   rows  106  interval median 10 p90 12 max 19 ms  load 11.27,11.27  counts
+p3-rev-unfold-25-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows  107  interval median 10 p90 12 max 15 ms  load 10.42,11.27  counts
+p3-rev-unfold-50-out.wi8.webkit.1440-fine-light.rows.json        webkit   rows  111  interval median 10 p90 12 max 13 ms  load 11.01,10.61  counts
+clock10: 6 cells, 0 void
+== done 2026-12-29 19:37:54

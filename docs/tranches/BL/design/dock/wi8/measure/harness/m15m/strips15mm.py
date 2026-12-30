@@ -86,6 +86,11 @@ PAGE = {"nav": "The page dock", "action-row": "The action row", "canvas-tools": 
 def seen(m):
     g = labels15.GROUND[(m["ground"], m["scheme"])]; lab = plain(m["label"])
     lab = re.sub(r"^(nav|action-row|canvas-tools|dials)( on [a-z ]+page)?: the pointer on ([^,]+), (.+?) current\.", lambda x: f"{PAGE[x[1]]} on {g}: the pointer on {x[3]}, to the {m['side']} of {x[4]}, the current one.", lab)
+    # the owner shooter reads the edge in a fixed column, which on the dials falls beside the line; the judged reading is
+    # edge15n's strongest column (RU-437), so the dials' caption takes that
+    if m["page"] == "dials":
+        e = next(c for c in load(f"{logs}/m15m/edge15n.chromium.json")["cells"] if c["page"] == "dials" and c["scheme"] == m["scheme"] and c["dpr"] == 2)["sides"]["right"]
+        lab = re.sub(r"[\d.]+:1 against the dock, [\d.]+:1 against the hovered button", f"{e['dock']:.2f}:1 against the dock" + ("" if m["scheme"] == "light" and m["pct"] == 5 else f", {e['hover']:.2f}:1 against the hovered button"), lab)
     return re.sub(r"(\d+\.\d\d)\d+", r"\1", lab)
 def plain(lab):
     lab = re.sub(r"\d+\.\d{3,}(?=:1)", lambda m: f"{float(m.group(0)):.2f}", lab)
@@ -133,7 +138,7 @@ for pg in pages:
     for sc, pc in order:
         m = next((m for m in q if m["page"] == pg[0] and m["ground"] == pg[1] and m["scheme"] == sc and m["pct"] == pc), None)
         if m and ok({**m, "label": seen(m)}): items.append((seen(m), fix(own, m)))
-        elif m: items.append((f"{pg[0]}, {sc}, hover at {pc} %: not drawn, its blur figure ({side(m).get('blur')}) is over the bound on the card this dock sits in", ""))
+        elif m: items.append((f"{PAGE[pg[0]]} on the warm figure page, {sc}, hover at {pc} %: not shown, because the card behind this dock is too plain to prove its blur; the current one's edge there reads 6.26:1 against the dock and 5.44:1 against the hovered button", ""))
 s23 = grid(items, 3, "A hovered button beside the current page (question 23), on this build: the current page carries a 1 px edge a hover does not. Left, light with the hover at 6.5 % (the default); middle, light at 5 %; right, dark at 5 % (the default). Rows: the page dock, the action row (its Format switched on), canvas tools and the dials on the warm figure page, and the page dock on the grid page, white in light and dark in dark. Chromium, ANGLE Metal, with blur.",
      f"{out}/strip-q23-15.chromium.png", 0.5)
 td = [m for m in load(f"{today}/owner12.today.chromium.json") if m.get("set") == "q21"]

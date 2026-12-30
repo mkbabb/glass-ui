@@ -1,0 +1,19 @@
+== fill1 [chromium] page demo 2026-12-29 04:45:41 (load { 9.20 13.80 13.21 })
+OK   fill1
+build rc=0
+the build's stamp: BUILT fill1 1798537542
+tree clean: 718 src files equal 42c321015
+-- chromium 04:45:50 (load { 9.33 13.67 13.17 })
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p10-curword-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":233,"firstChange":375.9,"lastChange":1428,"screencast":null,"consoleErrors":0}
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+{"cell":"1440-fine-light","rows":"p6-words-fine.wi8.chromium.1440-fine-light.rows.json","strips":[],"frames":233,"firstChange":379.1,"lastChange":1427.5,"screencast":null,"consoleErrors":0}
+chromium rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+-- judge
+p10-curword-fine.wi8.chromium.1440-fine-light | ink overlap 17.30 RED (seat#1 mark over seat#2 glyph, row 50) [998 glyph readings] | carriage held 0.00 GREEN over 0 windows
+p6-words-fine.wi8.chromium.1440-fine-light | ink overlap 0.00 GREEN [1380 glyph readings] | carriage held 0.00 GREEN over 0 windows
+p10-curword-fine | chromium | 1440-fine-light | curve 0 | held 0 | overlap 230.53 | whole {"row":232,"fits":true,"whole":4,"of":4,"partial":[],"absent":0,"ext":352.3,"over":0,"room":1424,"offset":0,"focused":false} | FAIL: two seats overlap by 230.53 px (seat#1 over seat#3 row 74)
+p6-words-fine | chromium | 1440-fine-light | curve 0 | held 0 | whole {"row":232,"fits":true,"whole":3,"of":3,"partial":[],"absent":0,"ext":343.6,"over":0,"room":1424,"offset":0,"focused":false} | pass
+== done 2026-12-29 04:46:03

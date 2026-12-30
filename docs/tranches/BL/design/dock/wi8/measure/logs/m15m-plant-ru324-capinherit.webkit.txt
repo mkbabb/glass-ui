@@ -1,0 +1,54 @@
+== ru324-capinherit [webkit] page wpage 2026-12-29 19:06:58 (load { 7.29 8.89 10.45 })
+OK   ru324-capinherit
+build rc=0
+the build's stamp: BUILT ru324-capinherit 1798589219
+tree clean: 718 src files equal 42c321015
+-- webkit 19:07:04 (load { 6.95 8.79 10.41 })
+capcorner st pill 1440: 122 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st pill 390: 127 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st pill +999px on .glass-dock 1440: 121 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st pill +999px on .glass-dock 390: 127 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st rounded 1440: 121 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st rounded 390: 127 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st rounded +999px on .glass-dock 1440: 121 frames paint the capsule plate; its corner at most 18.00 px off the dock plate's in the same frame (open +2 ms the dock plate 28/28/28/28 against 10) -> FAIL
+capcorner st rounded +999px on .glass-dock 390: 128 frames paint the capsule plate; its corner at most 20.00 px off the dock plate's in the same frame (open +0 ms the dock plate 30/30/30/30 against 10) -> FAIL
+capcorner st card 1440: 121 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st card 390: 126 frames paint the capsule plate; its corner at most 0.00 px off the dock plate's in the same frame -> pass
+capcorner st card +999px on .glass-dock 1440: 121 frames paint the capsule plate; its corner at most 18.00 px off the dock plate's in the same frame (open +0 ms the dock plate 28/28/28/28 against 10) -> FAIL
+capcorner st card +999px on .glass-dock 390: 128 frames paint the capsule plate; its corner at most 20.00 px off the dock plate's in the same frame (open +0 ms the dock plate 30/30/30/30 against 10) -> FAIL
+capwhy14 webkit rounded 1440: open true; root corner 10px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 10px/10px/10px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/10px/10px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 89 frames carry an inline corner on a plate; the last: ["10px","10px"]; top-left corners first ["10px","0px"] last ["10px","10px"]
+capwhy14 webkit rounded 390: open true; root corner 10px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 10px/10px/10px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/10px/10px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 90 frames carry an inline corner on a plate; the last: ["10px","10px"]; top-left corners first ["10px","0px"] last ["10px","10px"]
+capwhy14 webkit rounded +999px 1440: open true; root corner 999px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 999px/10px/10px/999px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/999px/999px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 39 of 90 frames carry an inline corner on a plate; the last: ["28px","28px"]; top-left corners first ["999px","0px"] last ["999px","10px"]
+capwhy14 webkit rounded +999px 390: open true; root corner 999px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 999px/10px/10px/999px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/999px/999px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 89 frames carry an inline corner on a plate; the last: ["30px","30px"]; top-left corners first ["999px","0px"] last ["999px","10px"]
+capwhy14 webkit card 1440: open true; root corner 10px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 10px/10px/10px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/10px/10px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 90 frames carry an inline corner on a plate; the last: ["10px","10px"]; top-left corners first ["10px","0px"] last ["10px","10px"]
+capwhy14 webkit card 390: open true; root corner 10px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 10px/10px/10px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/10px/10px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 89 frames carry an inline corner on a plate; the last: ["10px","10px"]; top-left corners first ["10px","0px"] last ["10px","10px"]
+capwhy14 webkit card +999px 1440: open true; root corner 999px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 999px/10px/10px/999px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/999px/999px/10px (height 56); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 39 of 91 frames carry an inline corner on a plate; the last: ["28px","28px"]; top-left corners first ["999px","0px"] last ["999px","10px"]
+capwhy14 webkit card +999px 390: open true; root corner 999px, --dock-cap-rest .625rem, --_dock-capsule-lead .625rem
+   dock plate: inline '', computed 999px/10px/10px/999px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   capsule plate: inline '', computed 10px/999px/999px/10px (height 60); on it --_dock-capsule-lead .625rem, --dock-cap-rest .625rem
+   during the open: 38 of 90 frames carry an inline corner on a plate; the last: ["30px","30px"]; top-left corners first ["999px","0px"] last ["999px","10px"]
+webkit rc=0
+nothing applied
+tree clean: 718 src files equal 42c321015
+== done 2026-12-29 19:08:27

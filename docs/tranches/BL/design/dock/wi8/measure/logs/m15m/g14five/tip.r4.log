@@ -1,0 +1,35 @@
+
+Running 5 tests using 1 worker
+
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✓  1 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · pick (2.4s)
+  ✘  2 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · outside (2.2s)
+[gpu14] chromium renderer: ANGLE (Apple, ANGLE Metal Renderer: Apple M5 Max, Unspecified Version)
+  ✓  3 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · escape (2.3s)
+  ✓  4 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · trigger (2.3s)
+  ✓  5 [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · current (2.3s)
+
+
+  1) [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · outside 
+
+    Error: the surface unmounts after its exit
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+      93 |             const film = await filmClose(page, project, dockSelect, route);
+      94 |             const { rest, exit, gone } = exitOf(film);
+    > 95 |             expect(gone, "the surface unmounts after its exit").toBe(true);
+         |                                                                 ^
+      96 |             const sheet = isPhone(project) && list === "long";
+      97 |             expect(rest.form, sheet ? "a long phone Select opens as a sheet" : "a short Select opens at its field").toBe(sheet ? "sheet" : null);
+      98 |             const report = exit.map((f) => ({ t: Math.round(f.t - film.mark), x: f.x, y: f.y, w: f.w, op: f.op, form: f.form, bf: f.bf, bg: f.bg }));
+        at /Users/mkbabb/Programming/glass-ui/.claude/worktrees/bl/dock/wi8/.m15-m15/tests-visual/release-11-1-1.spec.ts:95:65
+
+    Error Context: .pw-out/release-11-1-1-form-·-a-do-12479-form-it-opened-in-·-outside-chromium-phone/error-context.md
+
+  1 failed
+    [chromium-phone] › tests-visual/release-11-1-1.spec.ts:86:9 › form · a dock Select leaves in the form it opened in · outside 
+  4 passed (12.9s)
