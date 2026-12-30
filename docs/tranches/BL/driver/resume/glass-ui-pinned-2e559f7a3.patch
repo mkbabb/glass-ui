@@ -1,0 +1,281 @@
+diff --git a/src/components/custom/aurora/composables/color.ts b/src/components/custom/aurora/composables/color.ts
+index d41ef9ca0..1e403a292 100644
+--- a/src/components/custom/aurora/composables/color.ts
++++ b/src/components/custom/aurora/composables/color.ts
+@@ -20,8 +20,8 @@ import {
+     type OklchStop,
+ } from "../../../../composables/color";
+ import {
+-    srgbToOKLab,
+-    rawOklabToOklch,
++    srgb2oklab,
++    rawOklab2oklch,
+     interpolateHue,
+ } from "@mkbabb/value.js";
+ 
+@@ -99,8 +99,8 @@ export function hexToOklchStop(hex: string): OklchStop {
+     const r = parseInt(h.slice(0, 2), 16);
+     const g = parseInt(h.slice(2, 4), 16);
+     const b = parseInt(h.slice(4, 6), 16);
+-    const [L, a, bch] = srgbToOKLab(r / 255, g / 255, b / 255);
+-    const [Lo, C, H] = rawOklabToOklch(L, a, bch);
++    const [L, a, bch] = srgb2oklab(r / 255, g / 255, b / 255);
++    const [Lo, C, H] = rawOklab2oklch(L, a, bch);
+     return { L: Lo, C, h: H };
+ }
+ 
+diff --git a/src/components/custom/aurora/constants/shaders/procedural-color.wgsl.ts b/src/components/custom/aurora/constants/shaders/procedural-color.wgsl.ts
+index 1eb341f99..1966223d1 100644
+--- a/src/components/custom/aurora/constants/shaders/procedural-color.wgsl.ts
++++ b/src/components/custom/aurora/constants/shaders/procedural-color.wgsl.ts
+@@ -59,7 +59,7 @@ const LINEAR_SRGB_TO_LMS: mat3x3<f32> = mat3x3<f32>(
+   0.0514459929, 0.1073969566, 0.6299787005
+ );
+ 
+-// value.js srgbToOKLab's INLINE LMS→OKLab coefficients, row-major → WGSL columns.
++// value.js srgb2oklab's INLINE LMS→OKLab coefficients, row-major → WGSL columns.
+ const LMS_TO_OKLAB: mat3x3<f32> = mat3x3<f32>(
+   0.2104542553, 1.9779984951, 0.0259040371,
+   0.7936177850, -2.4285922050, 0.7827717662,
+@@ -84,21 +84,21 @@ fn cbrt3(v: vec3<f32>) -> vec3<f32> {
+   return sign(v) * pow(abs(v), vec3<f32>(1.0 / 3.0));
+ }
+ 
+-// Gamma sRGB → raw OKLab (L, a, b). Mirrors value.js srgbToOKLab.
++// Gamma sRGB → raw OKLab (L, a, b). Mirrors value.js srgb2oklab.
+ fn srgbToOklab(c: vec3<f32>) -> vec3<f32> {
+   let lin = srgbToLinear(c);
+   let lms = LINEAR_SRGB_TO_LMS * lin;
+   return LMS_TO_OKLAB * cbrt3(lms);
+ }
+ 
+-// Raw OKLab (L, a, b) → linear sRGB. Mirrors value.js oklabToLinearSRGB.
++// Raw OKLab (L, a, b) → linear sRGB. Mirrors value.js oklab2linearSrgb.
+ fn oklabToLinearSrgb(lab: vec3<f32>) -> vec3<f32> {
+   let lms_ = OKLAB_TO_LMS * lab;
+   let lms = lms_ * lms_ * lms_;
+   return LMS_TO_LINEAR_SRGB * lms;
+ }
+ 
+-// OKLab → OKLCh: H in RADIANS, folded to [0, 2pi). Mirrors value.js rawOklabToOklch.
++// OKLab → OKLCh: H in RADIANS, folded to [0, 2pi). Mirrors value.js rawOklab2oklch.
+ fn oklabToOklch(lab: vec3<f32>) -> vec3<f32> {
+   let C = length(lab.yz);
+   var H = atan2(lab.z, lab.y);
+@@ -106,7 +106,7 @@ fn oklabToOklch(lab: vec3<f32>) -> vec3<f32> {
+   return vec3<f32>(lab.x, C, H);
+ }
+ 
+-// OKLCh (H radians) → OKLab. Mirrors value.js rawOklchToOklab.
++// OKLCh (H radians) → OKLab. Mirrors value.js rawOklch2oklab.
+ fn oklchToOklab(lch: vec3<f32>) -> vec3<f32> {
+   return vec3<f32>(lch.x, lch.y * cos(lch.z), lch.y * sin(lch.z));
+ }`;
+diff --git a/src/composables/color/index.ts b/src/composables/color/index.ts
+index bb6499155..8ba75fbc4 100644
+--- a/src/composables/color/index.ts
++++ b/src/composables/color/index.ts
+@@ -19,12 +19,12 @@ import {
+     gamutMapOKLab,
+     interpolateHue,
+     isInSRGBGamut,
+-    oklabToLinearSRGB,
+-    oklabToRgb255,
++    oklab2linearSrgb,
++    oklab2rgb255,
+     parseCSSColor,
+-    rawOklabToOklch,
+-    rawOklchToOklab,
+-    srgbToOKLab,
++    rawOklab2oklch,
++    rawOklch2oklab,
++    srgb2oklab,
+     type HueInterpolationMethod,
+ } from "@mkbabb/value.js";
+ 
+@@ -50,14 +50,14 @@ export type ColorResolver = (css: string) => [number, number, number];
+  * OKLCh stop → LINEAR-sRGB in [0,1] — aurora's bundle-canonical bake target (the
+  * shader ACES-tonemaps in linear, so the LUT stays linear).
+  *
+- * value.js's canonical Ottosson path (`rawOklchToOklab → oklabToLinearSRGB`,
++ * value.js's canonical Ottosson path (`rawOklch2oklab → oklab2linearSrgb`,
+  * inv-K-2). The `Math.max(0,·)` wrap is the ACES-in-linear contract — value.js
+  * does not clamp negative linear (an out-of-gamut stop yields negatives; the wrap
+  * keeps them off the GPU). The equivalence canary asserts the COMPOSED path.
+  */
+ export function oklchToLinear(stop: OklchStop): [number, number, number] {
+-    const [L, a, b] = rawOklchToOklab(stop.L, stop.C, stop.h);
+-    const [lr, lg, lb] = oklabToLinearSRGB(L, a, b);
++    const [L, a, b] = rawOklch2oklab(stop.L, stop.C, stop.h);
++    const [lr, lg, lb] = oklab2linearSrgb(L, a, b);
+     return [Math.max(0, lr), Math.max(0, lg), Math.max(0, lb)];
+ }
+ 
+@@ -94,15 +94,15 @@ export function warmCatchLight(
+ 
+ /**
+  * OKLCh stop → GAMMA-sRGB in [0,1] — the blob's faithful-lift exit (DEC-AT-7's W7
+- * GAMMA space). value.js's `oklabToRgb255` returns gamma-encoded 0..255 (HSV/sRGB,
++ * GAMMA space). value.js's `oklab2rgb255` returns gamma-encoded 0..255 (HSV/sRGB,
+  * no extra OETF); divide to [0,1]. The blob's default resolver returns THIS space
+  * so the W7 lift paints at parity (the LINEAR shader-quality flip + `linearToSrgb`
+  * is the AU.W7 stage). Channels are clamped to [0,1] (an out-of-gamut stop is
+  * already gamut-mapped upstream; this is the float-edge guard).
+  */
+ export function oklchToGammaRgb(stop: OklchStop): [number, number, number] {
+-    const [L, a, b] = rawOklchToOklab(stop.L, stop.C, stop.h);
+-    const [r, g, bch] = oklabToRgb255(L, a, b);
++    const [L, a, b] = rawOklch2oklab(stop.L, stop.C, stop.h);
++    const [r, g, bch] = oklab2rgb255(L, a, b);
+     const c = (v: number) => Math.min(1, Math.max(0, v / 255));
+     return [c(r), c(g), c(bch)];
+ }
+@@ -118,15 +118,15 @@ export function oklchToGammaRgb(stop: OklchStop): [number, number, number] {
+ export function cssToOklch(css: string): OklchStop {
+     const parsed = parseCSSColor(css) as Parameters<typeof colorUnit2>[0];
+     const rgb = colorUnit2(parsed, "rgb").value;
+-    const [L, a, bch] = srgbToOKLab(Number(rgb.r), Number(rgb.g), Number(rgb.b));
+-    const [Lo, C, H] = rawOklabToOklch(L, a, bch);
++    const [L, a, bch] = srgb2oklab(Number(rgb.r), Number(rgb.g), Number(rgb.b));
++    const [Lo, C, H] = rawOklab2oklch(L, a, bch);
+     return { L: Lo, C, h: H };
+ }
+ 
+-/** OKLCh stop → `#rrggbb` gamma hex (value.js `oklabToRgb255`). */
++/** OKLCh stop → `#rrggbb` gamma hex (value.js `oklab2rgb255`). */
+ export function oklchStopToHex(s: OklchStop): string {
+-    const [L, a, b] = rawOklchToOklab(s.L, s.C, s.h);
+-    const [r, g, bch] = oklabToRgb255(L, a, b);
++    const [L, a, b] = rawOklch2oklab(s.L, s.C, s.h);
++    const [r, g, bch] = oklab2rgb255(L, a, b);
+     const toHex = (v: number) => Math.round(v).toString(16).padStart(2, "0");
+     return `#${toHex(r)}${toHex(g)}${toHex(bch)}`;
+ }
+@@ -216,18 +216,18 @@ export function deriveHue(
+ 
+ /**
+  * Gamut-map one OklchStop through value.js's Ottosson core
+- * (`rawOklchToOklab → gamutMapOKLab → rawOklabToOklch`) with a bounded inward-chroma
++ * (`rawOklch2oklab → gamutMapOKLab → rawOklab2oklch`) with a bounded inward-chroma
+  * nudge for the over-1 hull-placement escape. Hue is preserved exactly; the result
+  * is in-sRGB to the pipeline's tolerance. The single gamut-mapper both backdrops use.
+  */
+ export function gamutMapStop(stop: OklchStop): OklchStop {
+-    const [L, a, b] = rawOklchToOklab(stop.L, stop.C, stop.h);
++    const [L, a, b] = rawOklch2oklab(stop.L, stop.C, stop.h);
+     const [Lm, am, bm] = gamutMapOKLab(L, a, b);
+-    const [Lo, C, H] = rawOklabToOklch(Lm, am, bm);
++    const [Lo, C, H] = rawOklab2oklch(Lm, am, bm);
+     let safeC = C;
+     for (let k = 0; k < 6; k++) {
+-        const [lx, ax, bx] = rawOklchToOklab(Lo, safeC, H);
+-        const [lr, lg, lb] = oklabToLinearSRGB(lx, ax, bx);
++        const [lx, ax, bx] = rawOklch2oklab(Lo, safeC, H);
++        const [lr, lg, lb] = oklab2linearSrgb(lx, ax, bx);
+         if (isInSRGBGamut(lr, lg, lb)) break;
+         safeC *= 0.999; // pull chroma 0.1% inward — hue/L preserved
+     }
+diff --git a/src/composables/color/useAccentTone.ts b/src/composables/color/useAccentTone.ts
+index bfee2903b..76db7db35 100644
+--- a/src/composables/color/useAccentTone.ts
++++ b/src/composables/color/useAccentTone.ts
+@@ -19,7 +19,7 @@
+ // matrix — the `useBorderSpectrum` L/C-lerp precedent).
+ 
+ import { computed, toValue, type ComputedRef, type MaybeRefOrGetter } from "vue";
+-import { OKLCHColor, safeAccentColor, rawOklchToOklab } from "@mkbabb/value.js";
++import { OKLCHColor, safeAccentColor, rawOklch2oklab } from "@mkbabb/value.js";
+ import { cssToOklch, type OklchStop } from "./index";
+ 
+ /**
+@@ -73,8 +73,8 @@ export interface UseAccentToneReturn {
+  * value.js-derived OKLab coordinates — no re-rolled color-space matrix.
+  */
+ function bandLightness(surface: OklchStop, tone: OklchStop, p: number): number {
+-    const [sL] = rawOklchToOklab(surface.L, surface.C, surface.h);
+-    const [tL] = rawOklchToOklab(tone.L, tone.C, tone.h);
++    const [sL] = rawOklch2oklab(surface.L, surface.C, surface.h);
++    const [tL] = rawOklch2oklab(tone.L, tone.C, tone.h);
+     return sL * (1 - p) + tL * p;
+ }
+ 
+diff --git a/src/composables/glass/ambientHueHistogram.ts b/src/composables/glass/ambientHueHistogram.ts
+index 92c767ec8..6d4958433 100644
+--- a/src/composables/glass/ambientHueHistogram.ts
++++ b/src/composables/glass/ambientHueHistogram.ts
+@@ -15,13 +15,13 @@
+ // the picked hue is written as a complete `oklch()` at a FIXED sub-perceptual
+ // chroma/L so the plate absorbs the CAST, never the backdrop's saturation.
+ //
+-// The sRGB→OKLCh conversion routes through value.js's `srgbToOKLab` +
+-// `rawOklabToOklch` (the EXACT primitives `composables/color`'s `cssToOklch`
++// The sRGB→OKLCh conversion routes through value.js's `srgb2oklab` +
++// `rawOklab2oklch` (the EXACT primitives `composables/color`'s `cssToOklch`
+ // composes) — the ONE color-math source, NO hand-rolled rgb→oklch matrix
+ // (`proof:single-color-core` holds; raw 0..255 pixel triples cannot ride the
+ // CSS-string `cssToOklch`, so the underlying value.js primitives are imported
+ // directly — the aurora-swraster fallback precedent).
+-import { srgbToOKLab, rawOklabToOklch } from "@mkbabb/value.js";
++import { srgb2oklab, rawOklab2oklch } from "@mkbabb/value.js";
+ 
+ const AMBIENT_HUE_BUCKETS = 12; // 30° per bucket — the coarse modal-hue resolution.
+ // The fixed sub-perceptual chroma + lightness the ambient HUE is written at. The
+@@ -73,8 +73,8 @@ export function accumulateHuePixel(
+ ): void {
+     h.n++;
+     // value.js Ottosson primitives — the EXACT `cssToOklch` composition path.
+-    const [L, a, bch] = srgbToOKLab(r, g, b);
+-    const [, C, H] = rawOklabToOklch(L, a, bch);
++    const [L, a, bch] = srgb2oklab(r, g, b);
++    const [, C, H] = rawOklab2oklch(L, a, bch);
+     if (!Number.isFinite(C) || !Number.isFinite(H) || C <= 0) return;
+     const mass = C * alpha; // chroma × alpha — a gray pixel weighs ~0 (the null floor).
+     if (mass <= 0) return;
+diff --git a/src/composables/glass/webgl/shaders/procedural-color.glsl.ts b/src/composables/glass/webgl/shaders/procedural-color.glsl.ts
+index b69cec45a..3175650c8 100644
+--- a/src/composables/glass/webgl/shaders/procedural-color.glsl.ts
++++ b/src/composables/glass/webgl/shaders/procedural-color.glsl.ts
+@@ -86,7 +86,7 @@ const mat3 LINEAR_SRGB_TO_LMS = mat3(
+     0.0514459929, 0.1073969566, 0.6299787005
+ );
+ 
+-// value.js srgbToOKLab's INLINE LMS→OKLab coefficients (gamut.ts lines 295-297 —
++// value.js srgb2oklab's INLINE LMS→OKLab coefficients (gamut.ts lines 295-297 —
+ // these differ at the ~1e-9 digit from LMS_TO_OKLAB_MATRIX; use the inline ones to
+ // mirror the exact value.js path), row-major → GLSL columns.
+ const mat3 LMS_TO_OKLAB = mat3(
+@@ -111,7 +111,7 @@ const mat3 LMS_TO_LINEAR_SRGB = mat3(
+     0.2309699292, -0.3413193965, 1.7076147010
+ );
+ 
+-// Gamma sRGB → raw OKLab (L, a, b). Mirrors value.js srgbToOKLab.
++// Gamma sRGB → raw OKLab (L, a, b). Mirrors value.js srgb2oklab.
+ vec3 srgbToOklab(vec3 c) {
+     vec3 lin = srgbToLinear(c);
+     vec3 lms = LINEAR_SRGB_TO_LMS * lin;
+@@ -119,14 +119,14 @@ vec3 srgbToOklab(vec3 c) {
+     return LMS_TO_OKLAB * lmsCbrt;
+ }
+ 
+-// Raw OKLab (L, a, b) → linear sRGB. Mirrors value.js oklabToLinearSRGB.
++// Raw OKLab (L, a, b) → linear sRGB. Mirrors value.js oklab2linearSrgb.
+ vec3 oklabToLinearSrgb(vec3 lab) {
+     vec3 lms_ = OKLAB_TO_LMS * lab;
+     vec3 lms = lms_ * lms_ * lms_;
+     return LMS_TO_LINEAR_SRGB * lms;
+ }
+ 
+-// OKLab → OKLCh: H in RADIANS. Mirrors value.js rawOklabToOklch (which returns
++// OKLab → OKLCh: H in RADIANS. Mirrors value.js rawOklab2oklch (which returns
+ // degrees; we stay in radians and only fold to [0, 2pi)).
+ vec3 oklabToOklch(vec3 lab) {
+     float C = length(lab.yz);
+@@ -135,7 +135,7 @@ vec3 oklabToOklch(vec3 lab) {
+     return vec3(lab.x, C, H);
+ }
+ 
+-// OKLCh (H radians) → OKLab. Mirrors value.js rawOklchToOklab.
++// OKLCh (H radians) → OKLab. Mirrors value.js rawOklch2oklab.
+ vec3 oklchToOklab(vec3 lch) {
+     return vec3(lch.x, lch.y * cos(lch.z), lch.y * sin(lch.z));
+ }`;
