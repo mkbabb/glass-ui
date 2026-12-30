@@ -446,6 +446,7 @@ Fixed:
   The target reaches past the small slider's box, so a control 4px away gives up 2 or 3px of
   its near edge to it.
   A spectrum slider's thumb now has its full 44px on touch, where it had 40.
+  In a range whose ends are close, a press goes to the end it is nearer, as it does on touch.
 - **A mark you draw in a Slider thumb's `::after` stays where you put it**, with a mouse and on touch,
   whichever sheet loads first. The thumb's part of the target is that `::after`, and on touch it
   used to move your mark up and along with the value. A rule of yours there, a mark or a
@@ -455,21 +456,30 @@ Fixed:
   `[role="slider"][aria-label="…"]`.
 - **A Select grows with its text.** At twice the text size a value wraps and the trigger gets
   taller, where it was cut. With a mouse, at the usual sizes, a trigger keeps the height it had: 40px, or
-  yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`) or your CSS
-  (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
-  a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows.
+  yours, whether from the rung (`--control-h-md`), a class (`h-8`, `h-8 py-2`, `h-auto`, `h-full`) or your
+  CSS (`height: 32px`). On touch the table under "Sizes, padding and touch" has what changes. A trigger with
+  a `min-height` of your own and no height keeps to it when the text grows; add `h-auto` and it grows. One
+  with `h-full` grows only where its parent does.
+  - **Large type by a class keeps its height and its one line**: `text-heading`, `text-title`,
+    `text-display*`, `text-2xl` and up, and `leading-8` and up. It doesn't grow with the text either.
+
   These heights move with a mouse, all from what your page adds:
-  - **Large type.** A line over 30px reads as enlarged text, so a value too long for one line wraps and
-    the trigger grows with it. At 40px before, `text-2xl` goes to 102px where the value takes three
-    lines. `text-heading`, `text-title`, `leading-10` and larger type in your own CSS do the same. A value
-    that fits on one line stays on one. For one line always, set `-webkit-line-clamp: 1` on the trigger's `span`.
-  - **`h-full` or `h-1/2` in a parent with no height, and `size-fit`.** The trigger is as tall as its
-    line, 26.6px. Use `h-auto` and it's 42.6px, as `h-full` was.
-  - **`p-0` or `py-0` beside `h-auto` or `h-fit`.** The padding goes now, so 42.6px becomes 26.6px.
-  - **A height under one line and its border.** `h-6` is 26.6px.
-  - With a mouse, a trigger takes no block padding from your CSS, since it painted nothing round a
-    centred value in a set height. If your CSS leaves the height to the content (`height: auto`)
-    and pads it, add the class `h-auto`, or that padding goes.
+  - **Type with a line over 30px, set in your own CSS or by a class such as `text-[24px]/8`.** It reads
+    as enlarged text, so a value too long for one line wraps: 24px type on a 32px line goes from 40px to
+    102px where the value takes three lines. For one line always, set `-webkit-line-clamp: 1` on the
+    trigger's `span`.
+  - **`height: auto` in your own CSS, or a percentage of a parent with no height.** The trigger loses its
+    block padding, so 42.6px becomes 26.6px. Use the class `h-auto` or `h-full` and it keeps it.
+  - **`p-0` or `py-0` beside `h-auto` or `h-fit`.** Your class wins now, so 42.6px becomes 26.6px.
+  - **`size-fit`** is the content's height, as `h-fit` is: 42.6px, where it stayed at 40px.
+  - **Content taller than the trigger**, such as two lines of your own markup. It stood out past the edge,
+    and the trigger now holds it: 40px becomes 51.2px.
+  - **A height under one line and its border.** `h-6` goes from 24px to 26.6px.
+  - A trigger takes no block padding from your CSS, since it painted nothing round a centred value in a set
+    height. If your CSS leaves the height to the content and pads it, add the class `h-auto`.
+- **A press on a dock's seat is announced once, with the name the seat ends with.** A dock inside another
+  dock's seat was announced by both, and a seat your handler renames, Play to Pause, was announced as Play.
+  A seat your handler takes off the page isn't announced.
 - **A step of a Carousel that shows both dots and a counter is announced once**, where each
   part announced it. A DeckStage and the dots inside it do the same. Dots that follow
   something else, such as the photos on one slide, still speak for themselves.
@@ -550,7 +560,7 @@ Fixed:
 - `useGlobalDark` can be called on a server. It wrote to `document` there and threw.
 - A FourierField no longer calls `getPalette` on a server.
 
-## 11.4.1 — 2026-12-24
+## 11.4.1 — 2026-12-29
 
 A patch on 11.4.0. Nothing is removed or renamed.
 
