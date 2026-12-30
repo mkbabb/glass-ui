@@ -35,6 +35,26 @@ const props = defineProps<SelectTriggerProps>();
 const VALUE_LINES =
     "[&>span]:line-clamp-1 [&>span]:[-webkit-line-clamp:calc(1_+_9_*_clamp(0,_(1lh_-_30px)/1px,_1))]";
 
+/* What the site's class says of the height. The trigger's least height is its value's, so it
+ * grows with its text (control-surfaces.css), except where that would move it at rest:
+ * - a height that comes from the content, or is a share of the parent's, keeps the padding
+ *   that makes it, and a content height grows of itself;
+ * - type whose line is past 30px at the usual size keeps one line in the height it had, since
+ *   the sheet can't tell it from smaller type a reader has enlarged.
+ * `data-grows` marks the rest, and says whether the class pads the trigger too. */
+const OWN_HEIGHT = /(?:^|[\s:!])(?:h|size)-(?:auto|fit|min|max|full|\d+\/\d+|\[[^\]\s]*(?:%|auto|content))/;
+const LARGE_TYPE = /(?:^|[\s:!])(?:text-(?:heading|title|display|hero|proportional-headline|[2-9]xl)|leading-(?:[89]|\d\d))(?!\w)/;
+const PADDED = /(?:^|[\s:!])p[ytb]?-/;
+const siteClass = computed(() => cn(props.class));
+const large = computed(() => LARGE_TYPE.test(siteClass.value));
+const grows = computed(() =>
+    large.value || OWN_HEIGHT.test(siteClass.value)
+        ? undefined
+        : PADDED.test(siteClass.value)
+          ? "padded"
+          : "",
+);
+
 const attrs = useAttrs();
 const openInput = injectSelectOpenInput();
 const selectRoot = injectSelectRootContext(null);
@@ -66,6 +86,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
         data-engagement="disclosed"
         data-slot="select-trigger"
         data-control-target
+        :data-grows="grows"
         v-bind="forwardedAttrs"
         :disabled="props.disabled"
         @pointerdown="openInput?.mark('pointer')"
@@ -80,7 +101,7 @@ onBeforeUnmount(() => openInput && (openInput.trigger.value = undefined));
                 // outline (base.css), which coexists with the rim rather than
                 // replacing it the way a box-shadow ring did.
                 'tap-squish focus-ring flex cursor-pointer items-center justify-between gap-2 px-3 text-dropdown placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-disabled transition-control aria-invalid:border-(--destructive) user-invalid:border-(--destructive) focus-visible:aria-invalid:shadow-(--invalid-ring) focus-visible:user-invalid:shadow-(--invalid-ring)',
-                VALUE_LINES,
+                large ? '[&>span]:line-clamp-1' : VALUE_LINES,
                 props.class,
             )
         "

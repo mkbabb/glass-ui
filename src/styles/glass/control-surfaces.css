@@ -354,8 +354,7 @@
     [data-slot="select-trigger"] {
         border-radius: min(var(--radius-control), var(--radius-pill));
 
-        /* Its rung, and the block padding a trigger keeps whose class leaves the height to
-           its content. */
+        /* Its rung, and the block padding a trigger keeps that isn't marked `data-grows`. */
         block-size: var(--control-h-md);
         padding-block: 0.5rem;
         --_select-pad: clamp(0px, 1lh - 30px, 0.25rem);
@@ -366,21 +365,22 @@
         max-inline-size: 100%;
     }
 
-    /* THE HEIGHT GIVES WAY TO THE WORDS. A trigger is as tall as its rung, or as a height the
-       site sets by class or by rule, and never shorter than the value it holds, so text a
-       reader has enlarged makes it taller. The least height counts the block padding, which
-       paints nothing round a centred line in a set height, so there it is nought and opens
-       past a 30px line alone. A padding class of the site's doesn't change that, nor under a
-       mouse does its CSS. */
-    [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+    /* THE HEIGHT GIVES WAY TO THE WORDS. A trigger SelectTrigger.vue marks `data-grows` is as
+       tall as its rung, or as a height the site sets by class or by rule, and never shorter
+       than what it holds, so text a reader has enlarged makes it taller. Larger type a class
+       names isn't marked; larger type from a site's own rule reads as enlarged text. The least
+       height counts the block padding, which paints nothing round a centred line in a set
+       height, so there it is nought and opens past a 30px line alone. A padding class of the
+       site's doesn't change that, nor under a mouse does its CSS. */
+    [data-slot="select-trigger"][data-grows] {
         min-block-size: fit-content;
         padding-block: var(--_select-pad);
     }
-    [data-slot="select-trigger"]:is([class*="py-"], [class*=" p-"], [class*=":p-"]):not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+    [data-slot="select-trigger"][data-grows="padded"] {
         padding-block: var(--_select-pad) !important;
     }
     @media not (pointer: coarse) {
-        [data-slot="select-trigger"]:not([class*="h-auto"], [class*="h-fit"], [class*="h-min"], [class*="h-max"]) {
+        [data-slot="select-trigger"][data-grows] {
             padding-block: var(--_select-pad) !important;
         }
     }

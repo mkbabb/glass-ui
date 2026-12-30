@@ -1,11 +1,11 @@
 // The page the enlarged-text witness reads: a Select trigger at each height a site can give
 // it, holding a value longer than its line.
 
-import "../presentations/presentations.fixture.css";
+import "./enlarged-text.fixture.css";
 import { createApp, h } from "vue";
 import { Select, SelectTrigger, SelectValue } from "@glass/components/select";
 
-type Props = { class?: string; style?: string };
+type Props = { class?: string; style?: string; lines?: true };
 
 const TRIGGERS: Record<string, Props> = {
     rung: {},
@@ -20,27 +20,38 @@ const TRIGGERS: Record<string, Props> = {
     "its content's": { class: "h-auto" },
     "its content's, fit": { class: "h-fit" },
     "its content's, over a least": { class: "h-auto min-h-8" },
+    "its content's, unpadded": { class: "p-0 h-fit" },
+    "its content's, padded": { class: "h-auto py-3" },
+    "its content's, both ways": { class: "size-fit" },
+    "all of no height": { class: "h-full" },
+    "half of no height": { class: "h-1/2" },
+    "set by class, unpadded": { class: "h-8 p-0" },
+    "set by class, flat": { class: "h-8 py-0" },
+    "less than a line": { class: "h-6" },
+    "large type": { class: "text-2xl" },
+    "larger type, set by class": { class: "h-12 text-3xl" },
+    "large type, its content's": { class: "h-auto text-2xl" },
+    heading: { class: "text-heading" },
+    title: { class: "text-title" },
+    "tall lines": { class: "leading-10" },
+    "large type by rule": { style: "font-size: 24px; line-height: 32px" },
+    "its content's by rule": { style: "height: auto" },
+    "two lines of its own": { lines: true },
 };
 
 export function mount(dark: boolean): void {
     document.documentElement.classList.toggle("dark", dark);
     const sheet = document.head.appendChild(document.createElement("style"));
-    // The site's own rule, and the utilities its Tailwind build adds: glass's own sheet holds
-    // only the ones glass's parts name.
-    sheet.textContent = `
-        .own-padding { padding: 0.75rem; }
-        @layer utilities {
-            .h-8 { height: 2rem; } .h-9 { height: 2.25rem; } .h-auto { height: auto; } .h-fit { height: fit-content; }
-            .min-h-8 { min-height: 2rem; } .p-2 { padding: 0.5rem; } .py-2 { padding-block: 0.5rem; }
-        }`;
+    // The site's own rule.
+    sheet.textContent = ".own-padding { padding: 0.75rem; }";
     const host = document.body.appendChild(document.createElement("main"));
     createApp(() =>
         h(
             "div",
             { style: "display: grid; gap: 24px; padding: 24px; inline-size: 208px; justify-items: stretch" },
-            Object.entries(TRIGGERS).map(([name, props]) =>
+            Object.entries(TRIGGERS).map(([name, { lines, ...props }]) =>
                 h("div", { key: name, id: name }, [
-                    h(Select, { modelValue: "a" }, () => h(SelectTrigger, { "aria-label": name, ...props }, () => h(SelectValue, null, () => "Every county in the state"))),
+                    h(Select, { modelValue: "a" }, () => h(SelectTrigger, { "aria-label": name, ...props }, () => (lines ? h("div", [h("div", "Every county"), h("div", "in the state")]) : h(SelectValue, null, () => "Every county in the state")))),
                 ]),
             ),
         ),
