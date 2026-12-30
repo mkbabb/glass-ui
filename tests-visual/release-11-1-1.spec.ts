@@ -50,7 +50,12 @@ async function closeBy(page: Page, project: string, route: Route, popup: Popup, 
     if (route === "pick") await pressOn(page, project, popup.pick);
     else if (route === "current") await pressOn(page, project, popup.current!);
     else if (route === "trigger") await press(page, project, trigger.x, trigger.y);
-    else if (route === "outside") await press(page, project, 195, 300);
+    else if (route === "outside") {
+        // Read from the list, whose place follows its trigger's height: under it, or over a sheet.
+        const list = (await page.locator(popup.content).boundingBox())!;
+        const below = list.y + list.height + 40;
+        await press(page, project, 195, below < page.viewportSize()!.height ? below : list.y / 2);
+    }
     else await page.keyboard.press("Escape");
 }
 
