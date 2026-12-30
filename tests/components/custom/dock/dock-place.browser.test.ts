@@ -3,10 +3,13 @@
 // The page can move a dock between two of its changes: a block comes above it, or the dock is
 // sticky and the page scrolls. The dock read its place at the last change and saw the next one after
 // it had happened, so its glass and every icon went back to the old place in one frame, 40 px for a
-// 40 px block, and eased from there.
+// 40 px block, and eased from there. The move can also come in one flush with the change: the face
+// that leaves was then left 40 px off the glass for its whole fade.
 //
 // Under Reduce Motion nothing travels: of two faces that change places, the one that leaves fades
-// where it stood and the one that comes fades in where it will stand. Both went 10 px aside.
+// where it stood and the one that comes fades in where it will stand. Both went 10 px aside. What
+// their seat holds beside them fades, lands and fades in; it jumped 46 px in one frame. With motion
+// it keeps its distance from the glass's end, as every other seat does.
 //
 // The folded face that an open leaves holds its place on both axes, and so does the word beside its
 // glyph: the glyph's 16 px floor went with the posture, so a 14 px glyph shrank as the dock opened
@@ -27,7 +30,10 @@ import type { Form, Page as Fixed } from "./dock-place.fixture";
 type Fixture = typeof import("./dock-place.fixture");
 type Ink = [x: number, y: number, opacity: number];
 interface Frame {
+    t: number;
     glass: number;
+    left: number;
+    right: number;
     root: number;
     ink: Record<string, Ink>;
 }
@@ -80,10 +86,11 @@ async function onPage(form: Form, motion: "no-preference" | "reduce", width: num
     }
 }
 
-/** The dock's painted frames for 700 ms, from the frame before `act` on. */
-const film = (page: Page, act: "seat" | "swap" | "open", turn = 0) =>
+/** The dock's painted frames for 700 ms, from the frame before `act` on. `push` moves the page in the
+ *  same flush as the last change of the film. */
+const film = (page: Page, act: "seat" | "swap" | "open", turn = 0, push = false, scroll = 900) =>
     page.evaluate(
-        ({ name, turn }) =>
+        ({ name, turn, push, scroll }) =>
             new Promise<Frame[]>((done) => {
                 const dock = document.querySelector<HTMLElement>(".glass-dock")!;
                 const plate = dock.querySelector(":scope > .dock-plate")!;
@@ -96,24 +103,26 @@ const film = (page: Page, act: "seat" | "swap" | "open", turn = 0) =>
                         for (let n: Element | null = el; n; n = n.parentElement) opacity *= Number(getComputedStyle(n).opacity);
                         if (box.width) ink[el.dataset.ink!] = [box.left, box.top, opacity];
                     }
-                    frames.push({ glass: plate.getBoundingClientRect().top, root: dock.getBoundingClientRect().top, ink });
+                    const { top: glass, left, right } = plate.getBoundingClientRect();
+                    frames.push({ t: performance.now(), glass, left, right, root: dock.getBoundingClientRect().top, ink });
                 };
                 const channel = new MessageChannel();
                 const start = performance.now();
                 channel.port1.onmessage = () => {
                     read();
                     if (frames.length === 1) {
+                        if (push && !turn) (window as Fixed).push!();
                         if (name === "open") dock.querySelector<HTMLElement>(".dock-layer--summary")!.click();
                         else void (window as Fixed)[name]!();
                         // The page scrolls under the travel, and the change turns back.
-                        if (turn && name !== "open") setTimeout(() => (window.scrollBy(0, 900), void (window as Fixed)[name]!()), turn);
+                        if (turn && name !== "open") setTimeout(() => (push ? (window as Fixed).push!() : window.scrollBy(0, scroll), void (window as Fixed)[name]!()), turn);
                     }
                     if (performance.now() - start > 700) done(frames);
                     else requestAnimationFrame(() => channel.port2.postMessage(0));
                 };
                 requestAnimationFrame(() => channel.port2.postMessage(0));
             }),
-        { name: act, turn },
+        { name: act, turn, push, scroll },
     );
 
 const block = (page: Page) => page.evaluate(() => document.querySelector("#row")!.before(Object.assign(document.createElement("div"), { style: "block-size:40px" })));
@@ -153,6 +162,76 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
             });
         });
 
+        it.each([
+            ["folded", "seat"],
+            ["folded", "open"],
+            ["faces", "swap"],
+            ["kept", "swap"],
+        ] as const)("the page moves the dock in one flush with the change: %s, %s", async (form, act) => {
+            await onPage(form, motion, width, async (page) => {
+                for (const by of act === "open" ? [40] : [40, -40]) {
+                    const frames = await film(page, act, 0, true);
+                    if (act !== "open") expect(Math.max(...frames.slice(1).map((f) => Math.abs(f.glass - f.root)))).toBeLessThanOrEqual(0.5);
+                    // An open also grows the row, which moves the seat beside the face; the face holds.
+                    for (const [name, ink] of Object.entries(frames[0]!.ink))
+                        if (ink[2] > 0.5 && !(act === "open" && name === "Enlarge")) expect(Math.max(...frames.slice(1).flatMap((f) => ((f.ink[name]?.[2] ?? 0) >= 0.05 ? [Math.abs(f.ink[name]![1] - ink[1] - by)] : []))), name).toBeLessThanOrEqual(0.5);
+                }
+            });
+        });
+
+        it("the page moves the dock in one flush with the change turned back", async () => {
+            await onPage("faces", motion, width, async (page) => {
+                const frames = await film(page, "swap", 80, true);
+                const [, y] = frames[0]!.ink.Grid!;
+                for (const f of frames) for (const [name, ink] of Object.entries(f.ink)) if (ink[2] >= 0.05) expect(Math.abs(ink[1] - f.glass - (y - frames[0]!.glass)), name).toBeLessThanOrEqual(0.5);
+            });
+        });
+
+        it.each([
+            [50, "faces"],
+            [50, "kept"],
+            [150, "kept"],
+        ] as const)("a change turned back after %i ms goes on from what it shows: %s", async (turn, form) => {
+            await onPage(form, motion, width, async (page) => {
+                // The page stays: the second change alone, in a flush of its own.
+                const frames = await film(page, "swap", turn, false, 0);
+                for (const [i, f] of frames.entries())
+                    for (const [name, ink] of Object.entries(f.ink)) {
+                        const was = frames[i - 1]?.ink[name];
+                        if (!was) continue;
+                        if (Math.min(ink[2], was[2]) >= 0.3) expect(Math.abs(ink[0] - was[0]), name).toBeLessThanOrEqual(motion === "reduce" ? 0.5 : 25);
+                        // One slow frame of a 100 ms fade is under 0.4; a flash back to full is more.
+                        if (f.t - frames[i - 1]!.t < 20) expect(Math.abs(ink[2] - was[2]), name).toBeLessThanOrEqual(0.35);
+                    }
+            });
+        });
+
+        it("what stands beside two faces in their seat does not jump", async () => {
+            await onPage("kept", motion, width, async (page) => {
+                for (let k = 0; k < 2; k++) {
+                    const frames = await film(page, "swap");
+                    const first = frames[0]!;
+                    const end = frames.at(-1)!;
+                    expect(Math.abs(end.ink.Toggle![0] - first.ink.Toggle![0])).toBeGreaterThan(20);
+                    for (const name of ["Back", "Toggle"]) {
+                        expect(end.ink[name]![2], name).toBe(1);
+                        if (motion === "reduce") {
+                            // It shows only where it stood and where it will stand, and no frame shows it well in both.
+                            for (const [i, f] of frames.entries()) {
+                                const ink = f.ink[name]!;
+                                const was = frames[i - 1]?.ink[name];
+                                if (was && Math.abs(ink[0] - was[0]) > 0.5) expect(Math.max(ink[2], was[2]), name).toBeLessThanOrEqual(0.4);
+                                if (ink[2] >= 0.05) expect(Math.min(...[first, end].map((e) => Math.abs(e.ink[name]![0] - ink[0]))), name).toBeLessThanOrEqual(0.5);
+                            }
+                        } else {
+                            const off = (f: Frame) => (name === "Back" ? f.ink.Back![0] - f.left : f.right - f.ink.Toggle![0]);
+                            expect(Math.max(...frames.map((f) => Math.abs(off(f) - off(first)))), name).toBeLessThanOrEqual(0.5);
+                        }
+                    }
+                }
+            });
+        });
+
         it("the folded face an open leaves holds its place", async () => {
             await onPage("folded", motion, width, async (page) => {
                 const frames = await film(page, "open");
@@ -161,8 +240,8 @@ describe.each(["no-preference", "reduce"] as const)("motion %s", (motion) => {
         });
 
         if (motion === "reduce")
-            it("two faces change places with no travel", async () => {
-                await onPage("faces", motion, width, async (page) => {
+            it.each(["faces", "kept"] as const)("two faces change places with no travel: %s", async (form) => {
+                await onPage(form, motion, width, async (page) => {
                     for (const [leaves, comes] of [["Grid", "Two"], ["Two", "Grid"]] as const) {
                         const frames = await film(page, "swap");
                         expect(strays(frames, leaves, frames[0]!.ink[leaves]!), `${leaves} leaves`).toBeLessThanOrEqual(0.5);

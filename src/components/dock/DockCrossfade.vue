@@ -148,7 +148,6 @@ if (dockBody) {
             const enterHost = faceEl(next);
             const leaveHost = faceEl(prev);
             if (!enterHost || !leaveHost) return;
-            for (const p of ["inset", "left", "top", "width", "height"]) enterHost.style.removeProperty(p);
             dockBody.exchange(leaveHost, enterHost, "layers");
         },
         { flush: "pre" },

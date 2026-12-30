@@ -227,6 +227,9 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
     // `lw` is the seat's layout extent on the dock's axis and `cw` its painted minus layout extent, held
     // under 0 while a seat that grew is cut to the extent it painted.
     const seats = new Map<HTMLElement, { lx: number; ly: number; x: Q; y: Q; rx: number; ry: number; sx: number; sy: number; w: number; h: number; ox: number; oy: number; lw: number; cw: Q }>();
+    // What a seat holds beside two faces that change places in it (a Back button, a toggle): its
+    // place in the seat, and its way there from where it painted.
+    const kept = new Map<HTMLElement, { seat: HTMLElement; lx: number; ly: number; x: Q; y: Q }>();
     // Controls the host removed from the open run, held by glass until the landing.
     const ghosts = new Set<HTMLElement>();
     let faces: FaceTrack[] = [];
@@ -347,6 +350,26 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         return Math.min(Math.min(w, h) / 2, cap);
     }
 
+    /** A kept thing's layout place in its seat, without the translate the loop wrote. */
+    function placeInSeat(el: HTMLElement, t: { seat: HTMLElement; x: Q; y: Q }): [number, number] {
+        const a = bcr(el);
+        const b = bcr(t.seat);
+        return [a.left - b.left - t.x.d, a.top - b.top - t.y.d];
+    }
+    /** All that stands beside `face` in its seat, read before the change. */
+    function readKept(face: HTMLElement): void {
+        const seat = [...seats.keys()].find((s) => s !== face && s.contains(face));
+        if (!seat) return;
+        for (let n = face; n !== seat; n = n.parentElement!) {
+            for (const c of n.parentElement!.children) {
+                if (c === n || !(c instanceof HTMLElement) || !c.offsetWidth || c.matches(".dock-face")) continue;
+                const t = kept.get(c) ?? { seat, lx: 0, ly: 0, x: { d: 0, v: 0 }, y: { d: 0, v: 0 } };
+                [t.lx, t.ly] = placeInSeat(c, t);
+                kept.set(c, t);
+            }
+        }
+    }
+
     /** Pre-flush: remember where the leaving content paints. */
     function exchange(
         leave: HTMLElement | null | undefined,
@@ -362,6 +385,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             const r = rectOf(leave);
             const gr = g ? { cx: g.cx + g.tx, cy: g.cy + g.ty } : { cx: (r.l + r.r) / 2, cy: (r.t + r.b) / 2 };
             pendingLeaves.push({ el: leave, region, rect: r, regionCx: gr.cx, regionCy: gr.cy });
+            readKept(leave);
         }
         const opOf = (el: HTMLElement) => {
             const inline = el.style.opacity;
@@ -596,6 +620,12 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             el.style.removeProperty("clip-path");
             seats.delete(el);
         }
+        for (const [el, t] of kept) {
+            if (!el.offsetWidth) kept.delete(el), el.style.removeProperty("translate");
+            const [lx, ly] = placeInSeat(el, t);
+            if (carry) (t.x.d += t.lx - lx), (t.y.d += t.ly - ly);
+            (t.lx = lx), (t.ly = ly);
+        }
         return movedAny;
     }
 
@@ -811,7 +841,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         const el = root();
         if (!el || !el.isConnected) return;
         readLayer(el, reason === "resize");
-        if (reason === "ro" || reason === "exchange") followPage(el);
+        if (reason === "ro" || reason === "exchange" || reason === "posture") followPage(el);
         const reduce = o.reducedMotion();
         const prevPainted = painted();
         // The trigger frame reads the new layout once. The flags that change layout
@@ -983,12 +1013,15 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 const g = regions.get("layers");
                 const v = o.vertical();
                 for (const [s, t] of seats) {
-                    // A seat that holds two faces changing places does not dip: the leaving one is
-                    // held where it painted and the arriving one stands at its rest.
-                    if (!painted0.has(s) || faces.some((f) => f.el !== s && s.contains(f.el))) continue;
+                    if (!painted0.has(s)) continue;
                     const x = t.x.d + (g?.x.d ?? 0) - (v ? 0 : scrollQ.d);
                     const y = t.y.d + (g?.y.d ?? 0) - (v ? scrollQ.d : 0);
-                    if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) dipping.set(s, { x, y });
+                    // Of a seat that holds two faces changing places, the leaving one is held where
+                    // it painted and the arriving one stands at its rest: what is beside them dips.
+                    const swaps = faces.some((f) => f.el !== s && s.contains(f.el));
+                    const moved: Array<[HTMLElement, number, number]> = swaps ? [] : [[s, x, y]];
+                    if (swaps) for (const [k, q] of kept) if (q.seat === s) moved.push([k, x + q.x.d, y + q.y.d]);
+                    for (const [k, x, y] of moved) if (Math.abs(x) > 0.5 || Math.abs(y) > 0.5) dipping.set(k, { x, y });
                 }
             }
             if (reduce || seated) {
@@ -1009,10 +1042,11 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 }
             }
             if (dipping.size) {
-                if (dip) for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
-                dip = { seats: new Map(), ms: 0 };
+                if (dip) for (const s of dip.seats.keys()) if (!dipping.has(s)) s.style.removeProperty("opacity");
+                // The same seats moved again fade on from the opacity they show.
+                dip = { seats: new Map(), ms: dip && [...dipping.keys()].every((s) => dip!.seats.has(s)) ? Math.min(dip.ms, 200 - dip.ms) : 0 };
                 for (const [s, at] of dipping) {
-                    const t = seats.get(s)!;
+                    const t = (seats.get(s) ?? kept.get(s))!;
                     t.x.d = at.x;
                     t.y.d = at.y;
                     dip.seats.set(s, { x: t.x, y: t.y });
@@ -1128,6 +1162,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         yield capQ;
         for (const t of regions.values()) yield* [t.x, t.y];
         for (const t of seats.values()) yield* [t.x, t.y, t.cw];
+        for (const t of kept.values()) yield* [t.x, t.y];
         for (const f of faces) if (f.q) yield* [f.q.x, f.q.y];
     }
 
@@ -1342,6 +1377,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             if (cut > 0) el.style.clipPath = o.vertical() ? `inset(0 0 ${cut.toFixed(3)}px 0)` : flip ? `inset(0 0 0 ${cut.toFixed(3)}px)` : `inset(0 ${cut.toFixed(3)}px 0 0)`;
             else if (el.style.clipPath) el.style.removeProperty("clip-path");
         }
+        for (const [el, t] of kept) el.style.translate = `${t.x.d.toFixed(3)}px ${t.y.d.toFixed(3)}px`;
         for (const t of order) {
             t.tx = t.x.d;
             t.ty = t.y.d;
@@ -1389,8 +1425,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
                 // The entering window; an early face reads the same window from the start
                 // of the exchange (1 at f = 0.55) instead of from 0.45 on.
                 // Under a dip a joining seat waits out the moved seats' fade and comes in with
-                // their return, so no two inks cross.
-                const inW = face.early && !reduce ? clamp01(f / W_END) : dip ? clamp01((dip.ms - 100) / 100) : win(1 - f);
+                // their return, so no two inks cross. A face returned to goes on from what it shows.
+                const inW = face.early && !reduce ? clamp01(f / W_END) : dip && !face.q ? clamp01((dip.ms - 100) / 100) : win(1 - f);
                 op = clamp01(face.from + (1 - face.from) * inW);
                 // The entering face arrives over 8 px from the side it lives on.
                 if (face.dir && !reduce) {
@@ -1443,6 +1479,8 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
             el.style.removeProperty("clip-path");
             t.cw.d = t.cw.v = 0;
         }
+        for (const el of kept.keys()) el.style.removeProperty("translate");
+        kept.clear();
         if (dip) {
             for (const s of dip.seats.keys()) s.style.removeProperty("opacity");
             dip = null;
@@ -1557,6 +1595,7 @@ export function useDockBody(o: UseDockBodyOptions): DockBody {
         layout = { l: was.l + x, t: was.t + y, r: was.r + x, b: was.b + y };
         for (const t of regions.values()) (t.cx += x), (t.cy += y);
         for (const t of seats.values()) (t.ox += x), (t.oy += y);
+        for (const r of [...pendingLeaves.map((p) => p.rect), ...faces.flatMap((f) => f.ret ?? [])]) (r.l += x), (r.r += x), (r.t += y), (r.b += y);
     }
     /** The box read where a travel is asked, before it: a stale one at layout, with no travel. */
     function readStale(): void {
