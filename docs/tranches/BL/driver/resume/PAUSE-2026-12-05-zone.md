@@ -732,3 +732,5 @@ The API could not be reached (ENOTFOUND) from about 10:27 to at least 13:46. Eac
 - 2026-12-30 07:39: the owner answered on the dock (by atlas, rows 31 to 34); `dock-liquid-1230.js` launched, `wf_874b16d6-f5b`. 11.4.2's third critic blocked on a Select whose words spill at enlarged text; round 4, scoped, runs under the same id and also prepares the tag (merge of v11.4.1, OIDC only). Pass 16 closed at a5407cb16.
 
 - 2026-12-30 10:04: restraint-1200 closes clean. The WebKit line stood still from 09:27 while the load was over the guard's 36; 12 repeated runs of sheets-1200's were stopped.
+
+- 2026-12-30 11:08: the liquid dock's first whole demo (built 10:18) is served on 5617 from `driver/audit-server/trees/liquid`; the owner, atlas and the house session have the address. Seen in its pictures: the three glass steps look nearly alike and want spreading. value.js's session offers keyframes.js (Cube page), then daraksha, to try the settled dock on a branch: send a tarball and the changes of name.
