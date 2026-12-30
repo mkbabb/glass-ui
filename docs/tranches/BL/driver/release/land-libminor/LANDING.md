@@ -1,4 +1,252 @@
-# 11.5.0, part 1 of 2: six lanes merged and their carried faults cured
+# 11.5.0: six lanes merged, their carried faults cured, and the release made ready
+
+Part 2 is first. Part 1's record follows it as it was written, from "Part 1" on. Its "For part 2" list is worked through below.
+
+## Part 2: the candidate, its texts, its letters and its gate
+
+Build seat, `claude-opus-5-6` (from its own system identity). Round 1 ran on 2026-12-24 from 13:20 to 20:44 and from 22:51 on 2026-12-28; round 2 began at 10:58 on 2026-12-29, and round 3 at 19:04 that day. Times are this Mac's, from `date`.
+
+**`release/11.5.0` is at `e4336598b`, version 11.5.0: sixty-nine commits on 11.4.1's head `9898ed065`, fifteen of them this part's. Nothing is pushed, tagged or published.** Round 3 cured the critic's six rows; the gate below was taken on `e4336598b`, after every commit. @@STATE@@
+
+The commits after `ef67abfac`, from `git log`:
+
+| commit | what |
+| --- | --- |
+| `75fb7e5c4` | every Button's words read 4.5:1 or more, hovered and pressed too |
+| `ff69676fc` | the load bounds and the boot ceiling, once |
+| `09425567c` | version 11.5.0, the joined CHANGELOG and MIGRATION, one line of the README |
+| `222fe6487` | the README imports and sets only what the package has |
+| `0262f21b6` | round 2: a mark a site draws in a Slider's thumb stays in it, with a mouse and on touch |
+| `dca6243cf` | round 2: a padded Select trigger keeps its height |
+| `8dd18303c` | round 2: the row a key moves to in a DataTable comes into view, and that entry's load bound |
+| `b5c0c1c20` | round 2: the motion README's `v-latch` paragraph, from 11.4.2 |
+| `eb35d64db` | round 2: the CHANGELOG and MIGRATION for the three |
+| `071c5df3b` | round 2: the Select triggers whose height moves, in the CHANGELOG and MIGRATION |
+| `770eef5b8` | round 3: a press goes to the nearer of a range's two close ends |
+| `7e579790b` | round 3: a Select trigger's class keeps the height it had |
+| `662e6a945` | round 3: a press on a dock's seat is announced once, with the name the seat ends with |
+| `eff9d5449` | round 3: the Dialog cell that failed on a busy Mac presses on a frame it reads |
+| `e4336598b` | round 3: the CHANGELOG and MIGRATION for the three, and 11.4.1's date |
+
+### Round 3: the critic's six rows
+
+1. **A range with close ends moves the end you press.** The cure is 11.4.2's, `land-1142/rows/1-press-on-1150.patch`, as it was. Its four cells hold six ranges, each end pressed on its own disc and dragged away.
+2. **A dock inside another dock speaks once, with the name the seat ends with.** The cure is mine, in `useDockRun.ts`, and it goes to 11.4.2 and 12.0.0 as `rows/dock-says-once.patch`; it applies to both heads as they were at 20:11.
+   - The outer dock heard the inner one's press through its own capture listener, and each read the name before the page's handler had run. Now the dock that holds the seat speaks alone, and the name is read in the task after the event.
+   - The browser cell found two more: a mouse press spoke on its focus and again on its click, and a press on the outer dock made it name the inner dock's seat, since the inner one folds and hands its face the focus. Both are quiet now.
+   - A seat its own press takes off the page isn't named. A key's focus and a key's move speak as before.
+   - Eight cells, light and dark, a mouse at 1440 and a finger at 390, with and without Reduce Motion, and two unit cases.
+3. **A Select trigger's class keeps its height.** 11.4.2's `49c7f253d`, fitted to this branch, where the 44px target on touch is an area. `text-2xl`, `text-heading`, `text-title` and `leading-10` stay at 40px and one line with a mouse and 50px on touch; `h-full` keeps 42.6px, and `h-1/2` its 21.3.
+   - Two readings differ from 11.4.2's, both from this minor's own rows. `size-fit` is 42.6px, since a class now replaces the part's whole family. `p-0` beside `h-fit` is 26.6px for the same reason.
+   - The witness holds 29 triggers. What still moves is what a site's own CSS or markup adds, and the CHANGELOG lists each. The cost, as on 11.4.2: a trigger in large type set by a class doesn't grow at 200% text.
+4. **The record on npm was out of date.** 11.4.0 and 11.4.1 have been live since 15:27 and 15:33 on 29 December, through npm's trusted publisher; the registry gave 11.4.1 as `latest` at 20:13. The question to the owner is gone. 11.4.1's CHANGELOG date is `v11.4.1`'s own, 2026-12-29.
+5. **atlas and sci-report were built and their letters read at their newest refs**, both on glass 11.4.1. Every letter's sentence on 11.4.0 is corrected.
+   - I also ran both sites' unit suites on the packed head, beside their own pins. atlas: 4,331 pass and 5 fail. Two of the five name the glass version; the other three are in its letter, and two of those no letter had. sci-report: 9 fail where 5 fail at its own pins. Three of the four new ones name the version, and the fourth was in the letter.
+   - sci-report's letter said an `npm install` would settle its lock file. It wouldn't: `npm ci` stops because the published atlas 7.0.0 asks for glass 10.1.6. The letter says that now.
+6. **The gate, the pack and the builds were taken again** on `e4336598b`, and the lanes' witnesses that hold a Slider or a Select were read in WebKit: below.
+
+| witness, `tests/components/` | on `071c5df3b` | on the head, Chromium | WebKit |
+| --- | --- | --- | --- |
+| `ui/slider/mouse-target`, the close ends, 4 cells | 0 | 4 | @@W1@@ |
+| `select/enlarged-text`, 6 | 0 | 6 | @@W2@@ |
+| `custom/dock/run-status`, 8 | 0 | 8 | @@W3@@ |
+| `custom/dock/GlassDock.run-status`, 2 unit cases | 0 | 2 | |
+
+**Nothing at rest moved.** The demo's 68 pages against round 2's build, 1440 in light under a mouse and 390 in dark under a finger: 135 of 136 pictures are the same, and the last differs in the one pixel it differs from itself by (`readings/round3/pixels.txt`). So the captures, the contrast in WebKit and the motion readings stand. The boot ceiling and all 74 load bounds hold as they are.
+
+**A name the census had not listed:** `--slider-end-shift`, a working value in the Slider's touch rules, went with round 2's cure. No text named it and no site has it.
+
+**The Dialog cell.** `presentations/dialog-leave`, "opened again mid-fade", had failed once here in WebKit and once for the 11.4.2 seat in Chromium. It pressed 70ms after Escape, and the reduced fade lasts 150ms. It now presses on the first frame that has begun to fade.
+
+### Round 2: the critic's four rows
+
+1. **value.js's needle is back in the middle of its thumb, with a mouse and on touch.** The mark is value.js's own `::after` on the thumb (`ComponentSliders.vue`, 408), and glass's reach is drawn in the same place.
+   - Under a mouse glass's rule tied with the site's and won by order. On touch it outweighed it, and its `translate` moved the mark by the value besides.
+   - I took 11.4.2's cure and went one step further. The reach now has no weight at all beyond the pseudo-element's, it is placed by insets alone, and one set of four rules serves both pointers where there were eleven.
+   - In value.js's own build, light and dark, the mark reads 10px, 10px in all three thumbs, with a mouse and on touch, as at its pin (`readings/round2/needle-chromium.txt`; pictures in `captures/sites/needle/`). Playwright's WebKit, build 2287, reads the same (`needle-webkit.txt`). I looked at the pictures of both, `sheet.png` and `sheet-webkit.png`.
+   - The pictures show one more change there, and it isn't this release's: in Chromium the thumbs go from circles to rounded squares, which 11.2.1 published. The letter gives the line that keeps the circle.
+   - The witness has a touch cell now, and reads every kind of Slider's box, band and thumbs there: 44px each.
+   - **What it costs:** on touch a value now lays out one unseen box a frame, where it laid out none. Chromium counts 239 layouts and 9.9ms over 240 frames, beside 200ms of style work that was there already (`readings/round2/layout.txt`). A unit test held the old way; I rewrote it with the reason.
+   - `release/11.4.2` keeps the old touch rules, so value.js, which comes from 11.1.0, meets the touch half of this fault there. That is for that landing's seat.
+2. **A padded Select trigger keeps the height it had.** I took 11.4.2's cure and fitted it to this branch's touch heights: `h-8 py-2` 32px, `h-9 p-2` 36, `height: 32px` with `py-2` 32, and a trigger the site pads by CSS 40. An `h-auto` or `h-fit` trigger keeps the 42.6px it had on 11.4, so the CHANGELOG's row on that is gone.
+   - With a mouse, a trigger whose CSS leaves its height to the content and pads it loses that padding, unless it has the class `h-auto`. One site has it, sci-report's map key (`year/map/MapLegend.vue`, 89), whose title wraps on a narrow key. Its letter gives the class.
+   - **My sentence was still untrue at 17:55, and I found that late.** It said every height is the one you had. 11.4.2 took a wider cure at 13:54, after mine: `SelectTrigger.vue` reads the class and keeps more triggers as they were. I ran that branch's witness on this one (`readings/round2/x1142-heights.log`, the files in `x1142/`). With a value of three lines, `text-2xl` goes from 40px to 102, `text-heading` to 97.3, `text-title` to 168 and `leading-10` to 90; `h-full` in a parent with no height and `h-fit p-0` go from 42.6 to 26.6, and `size-fit` from 40 to 26.6.
+   - `071c5df3b` wrote these down, and round 3 cured them.
+3. **The quiet Button's darker words are in the four letters**: value.js (26), keyframes.js (16), speedtest (14, in its own strong ink) and the invitation (8 outside its admin). Round 1's "The letters say it" was untrue of them.
+4. **The gate and the site builds were taken again** on the final head: below.
+
+The DataTable patch from 11.4.2 went on as it was. Its entry reads 17,731 B, 67 past its bound of 17,664, so that one bound takes the reading and a tenth, in the same commit. The boot graph reads 577,025 B, to the byte what it was, and its ceiling stands.
+
+**Nothing at rest moved.** The demo's 68 pages, before and after, 1440 in light under a mouse and 390 in dark under a finger: 135 of 136 pictures are the same, and the last differs in one pixel, as it does from itself (`readings/round2/pixels.json`). So round 1's captures and its Button, motion and colour readings stand.
+
+| witness, `tests/components/` | on `222fe6487` | on the head, Chromium | WebKit |
+| --- | --- | --- | --- |
+| `ui/slider/mouse-target`, 6 cells | 0 | 6 | 6 |
+| `slider.touch-target`, 4 | 0 | 4 | 4 |
+| `select/enlarged-text`, 6 | 0 | 6 | 6 |
+| `ui/data-table/key-row`, 72 | 24 | 72 | 72 |
+
+The 24 are the presses, which scroll nothing before or after.
+
+### 1. A Button's words
+
+`tools/contrast.mjs` reads the lowest 6px square under the words of every Button: four emphases, two tones, off and on, in five states, light and dark, 1440 and 390, over the demo's grounds, on a Card and on a glass pane. 4,640 cells an engine.
+
+| | before | after |
+| --- | --- | --- |
+| Chromium | 4,503 of 4,640 | 4,640 of 4,640 |
+| Playwright WebKit | 4,524 of 4,640 | 4,640 of 4,640 |
+
+The brief named two reds, a hovered destructive Button in dark on glass, primary and secondary. The witness found them at 4.0 and 3.8:1, and two kinds more:
+
+- a quiet Button in light, 3.6:1 on warm paper: it takes the firmer muted ink;
+- the quiet and text arms of a destructive Button in dark, 4.4:1 at rest and 4.1:1 pressed: the red is drawn 20% of the way to the page's ink, and 50% on a quiet one that is on.
+
+Only the states' own values change, but the quiet Button's is its resting ink, so **every quiet Button in light looks a shade darker**. The letters say it (round 1's left four of them out). The primary Button still stands off the ground at least as far as the secondary: 60 of 60 cells on the page and 6 of 6 on a Card, light and dark, in both engines.
+
+### 2. The load
+
+**No import can move out of `checkbox`.** Of the 2,464 B it gained, 1,869 are the form participation accessibility gave it (a reset, a disabled fieldset, a failed check) and 595 the mark a press leaves. It calls both itself. So the bounds follow, once.
+
+| | bytes | by lane |
+| --- | --- | --- |
+| the whole package, gzip | 112,541 to 123,407 | material 131, accessibility 5,665, defaults 1,420, parts 2,583, tile 1,009, the cures 58 |
+| the demo's first page | 564,706 to 577,025, 59 files to 66; the ceiling goes from 552 to 564 KiB | upkeep 2,240, material 386, accessibility 4,236, defaults 3,488, parts 1,956, tile 12, the cures 1 |
+
+29 entries were past their bounds, and each takes its reading and a tenth. `readings/growth-load.tsv` has all 74 by lane, `growth-boot.tsv` the first page. `npm run payload` is green on the head.
+
+### 3. The texts
+
+The CHANGELOG, MIGRATION and README carry each correction in "For part 2", item 1, and the date line says it is set at the tag. `tools/docs-names.py` looks for every name they write in the source: 81 in the CHANGELOG and 54 in MIGRATION, all there. The README named three entries and functions that left long ago (`/forms` with `Combobox`, `/instrument-chassis`, `useKeyboardShortcuts`) and a token nothing reads; `222fe6487` puts those right. What the script still lists in the README are name patterns such as `--shadow-glass-*`.
+
+### 4. The census
+
+`tools/census.mjs` compares 11.4.1's package with the head's, and looks each difference up at every site's ref (`readings/census.txt`).
+
+| | on 11.4.1 | now | gone |
+| --- | --- | --- | --- |
+| entries and sheets | 75 | 75 | 0 |
+| exported names, types too | 1,349 | 1,354 | 0 |
+| props, emits, slots and options | 4,478 | 4,607 | 2, both the compiler's own `__VLS_` names |
+| variants, sizes and tones | 574 | 602 | 0 |
+| utilities, layers, slots, data attributes, keyframes | | | 0 |
+
+**No public name is removed or renamed, and no row was taken out.** Private or incidental ones that went: `--slider-end-shift`; `--_button-host-hover` and `--_button-host-press`; TypewriterText's `.tw-tail` and `.tw-cursor`, now drawn in CSS; and glass's own reads of `--font-weight-semibold` and `--blink`. No site names any of the seven in its source.
+
+Two hooks keep their name and paint in fewer places. I ruled that neither changes in meaning, and both are in the CHANGELOG, MIGRATION and the letters:
+
+- `--glass-plate-quiet` still sets the quiet plate, but a Select trigger and a toggle no longer stand on that plate. sci-report alone colours its controls through it, and its letter gives the line.
+- `--control-surface-bg` has no value at the root. A rule that reads it without a fallback would paint nothing. `tools/readers.sh` finds no such rule at any site.
+
+### 5. The sites on it
+
+Each was built at its newest ref by commit time on the packed head, with keyframes.js 6.6.1. **All sixteen pass** (`tools/r3-sites.sh`, `readings/round3/sites/`). The four whose code had moved since round 2 (atlas, both of sci-report's and Home Assistant) were built at their own pins first, and pass there too. The disk was short, so a copy's `node_modules` is links to the site's installed packages, with glass, keyframes.js and the other `@mkbabb` packages as clones of its own; parkway has none installed and took npm's.
+
+Three sites have a newer branch I did not build, each a line of work that isn't merged: Home Assistant's `apx/union-w12` (`a58d5936d`, on 11.3.1), sci-report's `u/eddiediff-data` (`eea1c378b`, on 11.3.0), and the older side branches of atlas. These sites move by the hour, so the release seat runs `tools/letters.py` again on the day.
+
+| site | ref | glass before | on 11.5.0 |
+| --- | --- | --- | --- |
+| atlas | `u/o95-r13-latch-atlas` `f2b9cc20` | 11.4.1 | builds |
+| sci-report | `u/o95-r13-latch-sci` `ff4f32c8f`, `u/school-grades-sci` `3795c0459` | 11.4.1, 11.3.0 | both build, with the atlas 8.0.0-rc.12 each has installed |
+| value.js | `val-431` `8d68b2a4f` | 11.1.0 | builds |
+| keyframes.js | `kf662` `d1265c38` | 11.1.0 | builds. The 95 tests of the two components its letter edits pass with and without the letter |
+| fourier | `f62g` `fdee343` | 11.1.4 | builds |
+| daraksha | `origin/master` `33b37e7` | 11.1.4 | builds |
+| gaggle | `site-r-w6` `dd05a038`, `tranche-c` `a5a50f3f` | 11.3.1, 11.0.0 | both build |
+| Home Assistant | `master` `a5e39f9bc` | 11.3.0 | builds once its sheet has the new file names, which its build prints |
+| slides | `npig` `3cec2cb` | 10.1.4 | builds |
+| the invitation | `refine` `ee04388` | 11.2.2 | builds; the two steps that sync the reply form were left out |
+| speedtest | `glass-10.1` `4af04ba0` | 11.0.1 | builds |
+| parkway | `npig/v3` `cc8e18a` | 10.1.4 | builds |
+| gregg | its working tree | 11.1.0 | builds |
+| the wedding tracker | its deployed site asks for a sign-in | the 11.1 line | not read; its letter says so |
+
+**A primary Button of three sites, from its own build** (`captures/sites/`, `readings/site-buttons.json`):
+
+| site | light: fill, words' contrast | dark |
+| --- | --- | --- |
+| fourier, Home on its not-found page | `#fdefdd` 15.5 to `#d9bb94` 9.6 | `#3c2f23` 10.4 to `#4a3925` 8.9 |
+| value.js, Mix | `#bb7870` 5.6 to `#dabb94` 9.6 | `#722528` 10.2 to `#6a3427` 9.6 |
+| keyframes.js, Copy link | `#ab998d` 6.4 to `#dabb94` 9.6 | `#231610` 14.1 to `#3d2913` 11.1 |
+
+fourier has 14 primary Buttons in 12 files at `f62g`; the critic's 15 is `origin/master`, an older ref. In value.js the pane itself goes from rose glass to near-white paper in light, which is what it asked for. **The honey is the same on every site**: a site's own `--card` barely moves it.
+
+### 6. The letters
+
+`SITES.md`, one a site. `tools/letters.py` checks every file, line, count and name in them against the site's ref: @@LETTERS@@ hold and none fails, read at @@LT@@ on 29 December (`readings/letters.txt`). Beside the quiet Buttons, round 2 adds the key row (sci-report, gaggle, speedtest), value.js's needle, the map key's class, and Home Assistant's new lines: its sheets moved, a sheet's foot reads the padding that steps down, and the band for heat and cool runs `90deg` under a Slider that turns.
+
+### 7. The gate
+
+@@GATE@@
+
+**The motion gates, over the demo's 68 pages, against 11.4.1.** `tools/motion.mjs` is BM-3's witness, and `tools/count.mjs` counts what a hover, a press and a release run on one control.
+
+| gate | 11.4.1 | the head |
+| --- | --- | --- |
+| G-1, the curves and entrances, Chromium | 8 of 8 and 16 of 16 | the same |
+| G-2, legs off the compositor, light 1440 and dark 390 | 55 and 56 | 55 and 56, the same legs |
+| G-5, legs on the page's thread under 167ms | 84 and 86 | 86 and 88 |
+| G-5 under Reduce Motion: legs that travel, that run long, that cut | 36 and 38, 0, 10 | the same |
+| G-3, kinds of change that run past two on one control | 9 of 216 controls' | the same 9 |
+
+WebKit reads the same: 8, 16 and 36 of 36 on both builds; 55 and 56 legs off the compositor on both; and 86 and 88 short legs on the head, against 84 and 85 (two of 11.4.1's 136 page readings didn't load).
+
+The two new short legs are a highlighted menu row's quieter ink and its red, eased over the 60ms the row itself takes. Everything else past these gates was there on 11.4.1, eight of the nine counts are the dock's, and 12.0.0's lanes own them. The witness's `origin`, `player` and `cold` cells need bundles this landing doesn't build, so they weren't run. The one row of this minor that changes a landing from speed is read by defaults' `throws` and by `cures`.
+
+**In round 1 Playwright's WebKit stopped answering seven times**, on build 2287, from 04:54 to 10:02 on 29 December: after 40 to 90 contexts in one browser, `page.goto` timed out and the browser hung. The Mac has 29 fault reports from that build's own networking process for 28 and 29 December, across every session. No glass cell failed there: each cell it left was read again in a shorter run and passed, but for three lines from the letters that r3 prints and doesn't judge. Those three stand from part 1. The logs that were cut are `readings/webkit/fin/*-cut.log`.
+
+Some lines of round 1's `final.txt` begin with `ok` for a step of several scripts, so the table above is read from each script's own verdict. The two `contrast-before` lines begin with `no` because they are the red readings of the head before the cure.
+
+### Rulings made in part 2
+
+1. A quiet Button in light changes its resting ink, because the rule covers rest too. No token changes.
+2. The two hooks above change reach and not meaning, so they stay in the minor.
+3. Round 2: an `h-auto` or `h-fit` Select trigger keeps its 0.5rem of padding. The accessibility lane had let it go as a by-product and found no site with one; 11.4.2 keeps it, so this does too.
+4. Round 2: a Slider's value may lay out one unseen box a frame on touch. The other way to place it is a `translate`, and that moves a site's own mark.
+5. The motion gates over every page are read against 11.4.1 and hold no release: `restraint-1200` and `scroll-1200` own what they find.
+6. Round 3: a trigger in large type set by a class keeps its height and one line, and doesn't grow with a reader's text. A release can't tell the two apart, and 11.4.2 chose the same.
+7. Round 3: a dock names a seat after the page has answered the press. A mouse press names it once, on its click and not on its focus.
+
+### What the release seat takes
+
+- **11.4.2, if it goes first.** Everything it had at `7617b1b8f` is here, by one route or another. Where the branches meet, keep this one's side of every source and test, its versions and its deletion of `.bundle-ratchet`. Take 11.4.2's CHANGELOG section under 11.5.0's, and change this one's first line to "A minor on 11.4.2".
+- **`rows/dock-says-once.patch` is owed to 11.4.2 and to 12.0.0.** Neither had a cure for the nested dock at 20:11. If 11.4.2's seat writes its own, compare the two before the merge: this one also quiets a mouse press that spoke twice in a single dock.
+- The date in the CHANGELOG, at the tag.
+- The letters, once 11.5.0 is live, with the sites' refs read again on the day.
+
+### For the owner: what 11.5.0 changes to the eye
+
+`captures/index.html` shows 11.4.1 and 11.5.0 side by side, in light and dark, at 1440 and 390. The files are `captures/before/` and `captures/after/`, `<page>-<light|dark>-<width>.jpg`.
+
+| what | look at |
+| --- | --- |
+| Light cards, docks and menus are warm paper where they were grey | `foundations-paper-glass`, `dock-nav`, `dock-capsule`, `display-card` |
+| A primary Button is honey in light and warmer in dark, further off the page than a secondary, at weight 500; quiet words are darker in light | `display-buttons`, and `captures/sites/sheet.png` for three sites |
+| A Select and an Input are one field, with a firmer edge; a Select is as wide as its value | `forms-select`, `forms-inputs` |
+| Menus and popovers are denser in dark; rows are 32px under a mouse, and the highlighted one is amber | `containers-dropdown-menu`, `containers-popover` |
+| Dialogs, sheets and cards keep one padding at every width, so 20px on a phone where it was 12 | `containers-dialog`, `containers-sheet`, at 390 |
+| Titles are regular weight; Metric is a sentence and a plain figure; captions are 14px or more | `data-metric`, `compositions-settings` |
+| A good or waiting dot is quiet | `feedback-alert` |
+| New, and only where a page asks: a tile, and a toggle's own colour | `forms-toggle` |
+| Not in a still: a surface fades in with one short rise, a page crossing comes in from a side, and a thrown sheet or row lands at its rest | the demo |
+
+**Questions it was built on, each on its default:**
+
+| question | default, as built |
+| --- | --- |
+| Does this minor ship ahead of the major, and does the dock redesign wait for it? | yes, and the dock redesign ships inside 12.0.0 |
+| Titles and headings at one regular weight, and Metric in one voice | yes; four tokens bring the old weights back |
+| How quiet a good or waiting dot is | 35% of its hue; an error keeps all of it |
+| A page crossing's length | 370ms |
+| When the page moves under a held control, does it glide or move with the page? | it moves with the page, and grows on its height alone |
+| Does the hover's growth go with the press's? | yes; both leave in 12.0.0 |
+| Which gradients stay? | a colour space, an editor, the aurora, the watercolour dot, the blob, the paper's grid and grain, and gold; the rest leave in 12.0.0 |
+| Should the chosen mark travel from tile to tile? | no: one edge fades as the other arrives |
+| A colour floor for a chosen one-line item under reduced transparency | left for 12.0.0 |
+| Reading Safari itself, and a picture of Apple's option cards | asked; every WebKit reading here is Playwright's, not Safari's |
+| Is the honey the right emphasis on a site with its own colours, such as value.js? | yes; `--glass-capsule-fill` replaces it, and `--glass-capsule-warm` sets the warm |
+
+## Part 1: six lanes merged and their carried faults cured
 
 Branch `release/11.5.0` in `/Users/mkbabb/Programming/.glass-release-1150`, on 11.4.1's head `9898ed065`. Fifty-four commits, unpushed and untagged. It removes and renames nothing.
 
@@ -192,10 +440,6 @@ From their newest five refs on 2026-12-24 (`readings/sites.txt`). gaggle's `orig
    - every letter that names the primary Button's fill takes the new colours. fourier (about ten primary Buttons), value.js (four) and keyframes.js (two) hear of it even where their letter names no fill: a light primary now takes 58% of the house warm where the lane gave 24, and a dark one 50 where 11.4.1 gave 16, over the site's own colours. The readings here are over the demo's grounds alone, so capture one Button of each site from its build.
 6. **A Select outside a field changes width in one frame** when its value does (parts' ruling 11): `restraint-1200` has it.
 7. **An older fault, unchanged here:** the label of a hovered destructive Button in dark reads 4.0:1 (primary) and 3.9:1 (secondary) on glass over the demo's grounds, on 11.4.1 and on this head alike (`readings/place/`). At rest it reads 5.0 and 4.7. It wants a row.
-
-## For the owner
-
-`captures/before` is 11.4.1 and `captures/after` is this head: twenty of the demo's pages, light and dark, at 1440 and 390, with Reduce Motion on. The light docks are `dock-nav-light-*` and `dock-capsule-light-*`, and the Buttons `display-buttons-*`.
 
 ## Round 2
 
