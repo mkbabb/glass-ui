@@ -24,3 +24,9 @@ Said on an audit of every atlas page and relayed by atlas's session, whose file 
 ## Read already (11.4.1's demo, Chromium, ten pages, light and dark; `quick/three.mjs`)
 
 `--radius-control: var(--radius-stadium); --radius-surface: 20px; --radius-mark: 8px` on `:root` gives capsule buttons, chips and short strips, fields bounded at 16 px, wrapped and wide bars bounded at 12 px, and cards at 20 px. No part over 60 px tall drew a corner over 26 px. Pictures: `quick/*-a.png` (as it is) and `*-b.png` (with the three lines).
+
+## From atlas's session, 2026-12-30 (facts for the other two tracks)
+
+- **Story: hold.** Atlas's lane draws the working pattern on /sci and /school-grades and sends it as the brief for glass's carousel. EdNC sees /school-grades on 2027-01-13, so atlas may ship its own first and move to glass's later. The longest page has 16 points in 7 groups. Its previews are the figure's own marks at small size with no text, drawn once per theme and data change (`GlanceThumb.vue`, dashboards/school-grades/parts/shell on u/school-grades-sci), never a live copy. The other pages' counts will be in owner-1230/STORY-POINTS.md. The theme picker does not wait for this.
+- **Constellation.** Atlas's points are North Carolina's real school units at their places, so the field must take points a site gives and thin them to an even spread, not only seed its own; few links, a quiet ink, warm in Paper and Dark. Colours and densities will be in owner-1230/LANGUAGE.md.
+- **Jitter (order row 5):** /sci at 1440, the site dock over the title: the mark, the section name with its progress along the edge, and Filters. Atlas's lane traces it and will name the component.
