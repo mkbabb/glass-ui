@@ -10,7 +10,8 @@
 //
 // The folded face that an open leaves holds its place on both axes, and so does the word beside its
 // glyph: the glyph's 16 px floor went with the posture, so a 14 px glyph shrank as the dock opened
-// and the word stepped a pixel aside.
+// and the word stepped a pixel aside. And a face shorter than the row it opened to rose by half the
+// difference.
 //
 // A REAL ENGINE, because happy-dom lays nothing out. `GLASS_BROWSER=webkit` runs it in Playwright's
 // WebKit.
