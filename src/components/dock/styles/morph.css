@@ -252,9 +252,10 @@
         place-self: stretch;
     }
     /* Floor the collapsed glyph at the 16px-min the switcher glyph
-       carries (never a sliver inside an inline-flex column). */
+       carries (never a sliver inside an inline-flex column). The folded face keeps the floor
+       while it leaves, or its glyph shrinks as the dock opens and its words step aside. */
     .glass-dock.collapsed .dock-persistent svg,
-    .glass-dock.collapsed .dock-layer--summary svg {
+    .glass-dock .dock-layer--summary svg {
         min-width: 1rem;
         min-height: 1rem;
     }
