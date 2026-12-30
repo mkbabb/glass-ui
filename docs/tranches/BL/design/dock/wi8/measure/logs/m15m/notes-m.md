@@ -39,3 +39,4 @@
 - mix page: Chromium 0 of 66 crash; WebKit 2311 26 (v11.3.1's same 26), 2370 0
 - 11.2.1 pages WebKit: outcomes as the fourteenth's but one hold cell (dropdown flip 120, Reduce Motion: a menu shown, 0 before) and one dblpress run click
 - 18:45: v11.4.1 was tagged at 15:27:57 on 29 December (c7432612c) and published at 15:33:58, with 11.4.0 at 15:27:38; after this build's tip readings. Its src/ equals 9898ed065, from which part S took the dock's rows by hand. A dry merge (git merge-tree) conflicts in CHANGELOG.md, useDockRun.ts and release-10-1-2.spec.ts. Not merged: it would be another source and another build
+- 20:35: closed. The fifteenth's S.4-S.9 and size readings are whole; 77 old plants and s13-region's pair unread in WebKit
