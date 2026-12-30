@@ -20,3 +20,7 @@ Relayed by the house session the same evening, about the live house dashboard:
 ## The double ring's cause (read in source)
 
 `src/styles/glass/glass-capsule.css` clips a dock icon button's fill to its content box (`background-clip: content-box`, with `--dock-control-safe-inset` as padding), while `.glass-capsule` draws its rim and shadow at the border box. One seat therefore paints two outlines. The redesign adds `--_dock-current-edge`, an inset 1 px ring round the current fill.
+
+## What it reverses in the 12.0.0 plan
+
+`v1200/PLAN.md`, "Question 7, the dock's half", removed `shape="pill"` and put every dock on the 10 px surface corner. That is reversed: the capsule stays the default. Atlas was told on 2026-12-29 to pass no `shape` on a one-row dock (v11.4.1's default is the capsule, `useDockShellProps.ts:175`), and `--radius-dock: 28px` on a dock that opens to a second row, because there the corner is half the measured height (`run.css:801`). The design must keep both of those working, or say what atlas changes.
