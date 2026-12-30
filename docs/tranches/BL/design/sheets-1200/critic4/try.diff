@@ -1,0 +1,45 @@
+diff --git a/src/components/sheet/scroller.ts b/src/components/sheet/scroller.ts
+index 8aa4a5a..ff52d06 100644
+--- a/src/components/sheet/scroller.ts
++++ b/src/components/sheet/scroller.ts
+@@ -337,8 +337,8 @@ export function useSheetScroller(o: {
+         if (rung) {
+             // A plate held longer than its body is let go where it has come to rest.
+             if (carrier.style.blockSize && !late) carrier.style.blockSize = "";
++            sc.style.scrollSnapType = "";
+             seatAt(rung);
+-            snap(sc);
+             if (late) resolve();
+             return;
+         }
+@@ -367,8 +367,21 @@ export function useSheetScroller(o: {
+         quiet = window.setTimeout(rest, 2 * QUIET_MS);
+     }
+ 
++    function mark(rung: Rung): void {
++        const sc = o.scroller.value;
++        const drawn = sc ? [...sc.querySelectorAll<HTMLElement>(':scope > [data-slot="sheet-rung"]')] : [];
++        const at = rungs.value.indexOf(rung) + 1;
++        if (!sc || drawn.length !== rungs.value.length + 1) return;
++        const { scrollSnapType } = sc.style;
++        sc.style.scrollSnapType = "none";
++        void sc.scrollTop;
++        drawn.forEach((el, i) => el.toggleAttribute("data-seat", i === at));
++        sc.toggleAttribute("data-loose", deaf());
++        sc.style.scrollSnapType = scrollSnapType;
++    }
+     function seatAt(rung: Rung): void {
+         seat.value = stop.value = rung;
++        mark(rung);
+         name(rung);
+         o.rested();
+     }
+@@ -511,6 +524,8 @@ export function useSheetScroller(o: {
+             on("keydown", key, wide, { passive: false });
+         };
+         hear(sc);
++        for (const type of ["pointerup", "touchend"])
++            on(type, () => { if (!hand && !panned) { fresh = false; keep(); } }, window, { capture: true });
+         const frames = () => {
+             for (const frame of framesIn(sc)) {
+                 const page = pageOf(frame);

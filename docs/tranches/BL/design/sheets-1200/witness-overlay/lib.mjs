@@ -1,5 +1,5 @@
 // Builds the witness page from a tree, serves it from memory and opens one context a cell.
-import { createRequire } from "node:module";
+import { createRequire, registerHooks } from "node:module";
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath, pathToFileURL } from "node:url";
 export const here = fileURLToPath(new URL(".", import.meta.url));
@@ -16,9 +16,12 @@ export async function buildPage(name) {
     const { build } = await import(`${T}/node_modules/vite/dist/node/index.js`);
     const tailwind = (await import(`${T}/node_modules/@tailwindcss/vite/dist/index.mjs`)).default;
     const vue = (await import(`${T}/node_modules/@vitejs/plugin-vue/dist/index.mjs`)).default;
+    // On release/12.0.0 a part's sheet loads with its script, by the tree's own plugin; its helpers import each other with no extension.
+    registerHooks({ resolve(at, c, next) { try { return next(at, c); } catch (e) { if (at.startsWith(".")) return next(`${at}.ts`, c); throw e; } } });
+    const parts = existsSync(`${T}/vite.part-sheets.ts`) ? (await import(`${T}/vite.part-sheets.ts`)).partSheets() : [];
     const alias = [{ find: "@glass", replacement: `${T}/src` }, ...["vue", "reka-ui"].map((n) => ({ find: new RegExp(`^${n}$`), replacement: require.resolve(n).replace(/index\.js$/, n === "vue" ? "dist/vue.runtime.esm-bundler.js" : "index.js") }))];
     const out = await build({
-        configFile: false, logLevel: "warn", root: T, plugins: [tailwind(), vue()], resolve: { alias, dedupe: ["vue", "reka-ui"] },
+        configFile: false, logLevel: "warn", root: T, plugins: [tailwind(), vue(), ...parts], resolve: { alias, dedupe: ["vue", "reka-ui"] },
         define: { "process.env.NODE_ENV": '"production"' },
         build: { write: false, minify: false, cssCodeSplit: false, lib: { entry: `${here}${APP}/main.ts`, formats: ["iife"], name: "wit" }, rollupOptions: { output: { inlineDynamicImports: true } } },
     });

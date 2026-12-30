@@ -266,3 +266,68 @@ Read from the record only: the runs on the lanes ahead and in paths-1200's casca
 
 To run the cells again: lay the base and the rows in `trees/c3` with a branch `overlay` before the rows and `cure` after them, run
 `critic3/build.sh`, then `node attack7.mjs chromium --build=cure` through the guard. My tree and builds are deleted and logged.
+
+## Round 4 (2026-12-30, 05:05 to 06:10, claude-opus-5-6)
+
+**Verdict: does not hold.** D1 and D3 are cured. D2 is cured for a sheet at rest and not for the moments around a rest, where a page is most likely to
+scroll a row. A smooth `scrollIntoView` there still sends the sheet to another detent for good and says so in `update:detent`.
+
+My base and my branch tree give the seat's own trees, hash for hash: `cure.patch` and the three rows on `ef67abfac` with overlay-1200's patch, and
+`cure-on-ahead.patch` on `5d01bf65a`. My cells are `critic4/attack11.mjs`, 161, and `attack12.mjs`, 84, on my own builds, in headless Chromium.
+Unless I say otherwise the reading is of the lane on release/12.0.0.
+
+### What blocks
+
+**E1. The stops are let in when the page is told of a rest, of a lift, and just after opening.** All at 390 on touch, `behavior: "smooth"`, from 0.4 or down to it:
+
+| when the page brings row 30 into view | runs | the sheet |
+|---|---|---|
+| in its `update:detent` handler, after a finger has pulled the sheet from 0.85 down to 0.4 | 9 of 9 fail: light, dark, reduced | goes back up to 0.85 and says 0.4, then 0.85 |
+| in a `watch` on the detent, `flush` pre or post | 18 of 18 fail | the same |
+| in a `pointerup` or a `touchend` handler of a row that is tapped | 18 of 18 fail | goes from 0.4 to 0.85 and says 0.85 |
+| two ticks after `open` is set | reduced 3 of 3 fail, light 1 of 3 | opens at 0.4, ends at 0.85 and says 0.85 |
+
+With three stops, a pull to 0.6 ends at 1. A reader who lowers a sheet can't, if the page then shows them the chosen row. The base passes each of these cells
+that it was given (the handler, the tap, two ticks). On a `click`, or one tick after the detent is heard, this patch passes too, and that is all the seat's cells ask.
+
+The cause is the order of things in `scroller.ts`. `rest()` calls `seatAt`, which writes the model, before the other stops are taken out, and `snap()` lets every
+stop in until a `nextTick`. `up()` hears the lift after the row has. A browser picks the stop as the smooth scroll starts, so letting them out later doesn't help.
+
+I tried a cure, `critic4/try.diff`: the one stop is marked on its box at once and the rest taken out before the model is written, and a `pointerup` or `touchend` that moved nothing
+is heard on `window` in the capture phase. The 45 cells of the first three rows then pass, and so do the seat's 33 for `throw`, `press` and a tap. I didn't try it on the fourth row, in WebKit, or on the rest of the suite.
+
+**E2. An instant `scrollIntoView` while the sheet glides to a detent ends the glide in one frame.** The page sets 0.85 and scrolls a row 40 ms on: 506, 505, 504, 501, 495, 127. That
+is 368 px in one frame, three runs of three. At 100 ms it is 175 to 183 px. It does the same on the way down (373 and 207 px), and 240 px at 40 ms to the middle of three stops. The base glides on, 51 px a frame at most.
+Nothing changes instantly is the owner's law. The seat holds the smooth form of this cell and not the instant one. Setting a detent and then showing a row is one act for a page.
+
+**E3. A sheet that holds a frame of another origin is still moved by a page's scroll, on every phone.** LANDING says so, but the ruling makes no exception. Smooth, on touch at 390:
+
+- Two detents, at 0.4: `start` on row 1 or 30, or `center` on row 30, takes it to 0.85, and `update:detent` says 0.85.
+- `center` on row 1 at 0.4, and `end` on row 1 with one detent at 0.9 or none: the sheet slides down 83, 154 and 183 px and is put back in one visible frame. The ruling names that too.
+  One stop and a frame is daraksha's picker. I found no smooth scroll of a row in it today.
+
+The CHANGELOG tells every site that `scrollIntoView` "leaves the sheet where it stands", with no word of this. Six of the 36 cells fail; the base's sheet stays put in all 36.
+One way out: leave such a sheet its one stop at rest, and find the finger by something other than keeping every stop in. If C4's drag from such a frame can't be had with that, it needs a ruling and a line in the CHANGELOG and MIGRATION.
+
+### Not blocking, to put right in the same round
+
+- LANDING's table of witnesses gives `sheet.mjs` as 411 cells and round 4's as 309. They are 435 and 333, as its own readings say.
+- `frost · a sheet over a sheet` isn't among the seat's cells. It passes (below); keep it, since every plate has the same anchor name.
+- A flick of 60 to 120 ms on a page that is busy for 80 to 160 ms at a time is often lost. Round 3's build loses it alike, and the base takes no such flick. Not a fault of this round.
+- tile-1200's cut still meets restraint's in the three files LANDING names. I got the same three. tile has to be cut again before part 2.
+
+### What held
+
+- **D1.** The seat's frost cells pass on my build, and so do my four with a 300 px sheet over another, each frost on its own plate, light and dark, 390 and 1440.
+- **D3.** Eighteen of my own: a textarea, an editable box, a number, a select, a slotted field, a closed root in an open one, in a closed one, in a frame and in an `end` sheet. All keep their keys, and the sheet stands still.
+- Rows that arrive and are then shown, as a chat does, smooth and instant, with detents and without, and under Reduce Motion.
+- On my build of the branch: `sheet.mjs` 435 of 435, and the critic's `k-attack7` to `9` 43 of 52, 16 of 16 and 24 of 25, as LANDING has them. 508 units pass and the source types are clean.
+- material-1200 lies clean over the lane; restraint-1200 does with its `CHANGELOG.md` left out.
+- The four patches' hashes that LANDING gives, and `cure.patch`'s; `sites.py`, 64 places and none wrong; the register lint. release/12.0.0's head is still `5d01bf65a`.
+- The Command in a Sheet: 0 of 7 on the branch, as LANDING says. The cause is as it reads.
+
+**Read from the record only:** all of WebKit. The seat's logs agree with its table: 122 of 170, 84 of 84, 48 of 48, 158 of 164, 69 of 69, 72 of 75. The 48 `type` cells, two `site` cells and three `G-2` cells it calls owed are owed.
+My own WebKit run stood in the lock's line from 05:14 to 06:04, behind two runs of a release, and I took it out. Run `attack12.mjs` there once E1 is cured. Row 0's 48 and overlay-1200's 331 are read from the record as well.
+
+To run the cells again: lay the branch and the patch in `trees/c4`, run `critic4/build.sh <branch> <name>`, then `node attack12.mjs chromium --build=<name>` through the guard.
+My tree and builds are deleted and logged; `build.sh` wants the tree laid again.

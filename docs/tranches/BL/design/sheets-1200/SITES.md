@@ -4,13 +4,13 @@ One letter for each site this lane's changes reach, read at the refs named. Not 
 
 | Site | Read at |
 |---|---|
-| atlas | `u/o95-r13-atlas` b8f85a55 |
-| sci-report | `u/school-grades-sci` 3795c0459; `u/o95-r13-sci` 13e18c671 has the second file's lines 11 higher up |
+| atlas | `u/o95-r13-atlas` b8f85a55; the same places hold on `u/o95-r13-latch-atlas` 6edc7517 |
+| sci-report | `u/school-grades-sci` e066f9477; `u/o95-r13-sci` 13e18c671 has the second file's lines 11 higher up |
 | value.js | `val-431` 8d68b2a4f |
 | keyframes.js | `kf662` d1265c38 |
 | daraksha | `origin/master` 33b37e7 |
-| gaggle | `site-r-w6` 718052e1, `tranche-c` a5a50f3f |
-| Home Assistant | `master` a5e39f9bc |
+| gaggle | `site-r-w6` 97930873, `tranche-c` 830d8e6e |
+| Home Assistant | `master` b688e8fd6 |
 | speedtest | `glass-10.1` 4af04ba0 |
 | parkway | `npig/v3` cc8e18a |
 
@@ -73,8 +73,9 @@ A finger on the rows now raises the sheet from half before the rows scroll. At f
 on them stays with them, by the `overscroll-behavior: contain` at
 `dashboards/svf/tool/sheet/SheetHost.vue:191` and
 `dashboards/school-grades/year/place/preview/SheetHost.vue:257`. Delete those two if a pull from the
-top of the rows should lower the sheet. I tried your single-scroller layout from
-`dashboards/school-grades/styles/grades-controls.css:442` on it, and the last row can still be reached. Your `z-index` at `:438` is still read.
+top of the rows should lower the sheet. I tried your single-scroller layout (the
+`[data-slot="sheet-content-region"]` rule in `dashboards/school-grades/styles/grades-controls.css`) on it, and the last row can still be reached. The `z-index` you set on the sheet
+there is still read.
 
 Thanks,
 Mike
@@ -166,7 +167,7 @@ try `[0.5, 0.92]` for both lenses without it. If you keep it, know that two dete
 44 px of each other are one stop, and `update:detent` reports the higher.
 
 At its full height the popup's record keeps a pull down for itself, by the
-`overscroll-behavior: contain` at `dashboard/src/report/styles/popup.css:128`. Delete it if a pull
+`overscroll-behavior: contain` at `dashboard/src/report/styles/popup.css:139`. Delete it if a pull
 from the record's top should lower the sheet. Your other sheets, with `scroll`, do that now.
 
 Thanks,

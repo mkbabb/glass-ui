@@ -1,0 +1,53 @@
+PASS type · a field in a component's closed shadow root takes its spaces, Home and arrows · 0.4 mouse 1440 
+PASS type · a field in a component's closed shadow root takes its spaces, Home and arrows · 0.4 touch 390 
+PASS type · a field in a component's closed shadow root takes its spaces, Home and arrows · no detents 1440 
+PASS type · a field in a component's closed shadow root takes its spaces, Home and arrows · no detents 390 
+PASS type · a field in a component's open shadow root takes its spaces, Home and arrows · 0.4 mouse 1440 
+PASS type · a field in a component's open shadow root takes its spaces, Home and arrows · 0.4 touch 390 
+PASS type · a field in a component's open shadow root takes its spaces, Home and arrows · no detents 1440 
+PASS type · a field in a component's open shadow root takes its spaces, Home and arrows · no detents 390 
+PASS type · in a frame of its own origin, designMode 
+PASS type · in a frame of its own origin, contenteditable 
+PASS type · in a frame of its own origin, input 
+PASS into view · smooth, start, row 3 · 0.4 mouse 1440 
+PASS into view · smooth, start, row 30 · 0.4 mouse 1440 
+PASS into view · smooth, center, row 3 · 0.4 mouse 1440 
+PASS into view · smooth, center, row 30 · 0.4 mouse 1440 
+PASS into view · smooth, nearest, row 3 · 0.4 mouse 1440 
+PASS into view · smooth, nearest, row 30 · 0.4 mouse 1440 
+PASS into view · smooth, start, row 3 · 0.4 touch 390 
+PASS into view · smooth, start, row 30 · 0.4 touch 390 
+PASS into view · smooth, center, row 3 · 0.4 touch 390 
+PASS into view · smooth, center, row 30 · 0.4 touch 390 
+PASS into view · smooth, nearest, row 3 · 0.4 touch 390 
+PASS into view · smooth, nearest, row 30 · 0.4 touch 390 
+PASS into view · smooth, start, row 3 · 0.85 390 
+PASS into view · smooth, start, row 30 · 0.85 390 
+PASS into view · smooth, center, row 3 · 0.85 390 
+PASS into view · smooth, center, row 30 · 0.85 390 
+PASS into view · smooth, nearest, row 3 · 0.85 390 
+PASS into view · smooth, nearest, row 30 · 0.85 390 
+PASS into view · smooth, start, row 3 · no detents 390 
+PASS into view · smooth, start, row 30 · no detents 390 
+PASS into view · smooth, center, row 3 · no detents 390 
+PASS into view · smooth, center, row 30 · no detents 390 
+PASS into view · smooth, nearest, row 3 · no detents 390 
+PASS into view · smooth, nearest, row 30 · no detents 390 
+FAIL text · Tab reaches a list of plain text and Page Down scrolls it · 0.4 {"seen":["sheet-detent-handle","BUTTON","BUTTON","BUTTON","BUTTON","BUTTON"],"list":209}
+PASS text · a click on a line, then Page Down · 0.4 
+FAIL text · Tab reaches a list of plain text and Page Down scrolls it · 0.85 {"seen":["sheet-detent-handle","BUTTON","BUTTON","BUTTON","BUTTON","BUTTON"],"list":570}
+PASS text · a click on a line, then Page Down · 0.85 
+FAIL text · Tab reaches a list of plain text and Page Down scrolls it · no detents {"seen":["BUTTON","BUTTON","BUTTON","BUTTON","BUTTON","BUTTON"],"list":858}
+PASS text · a click on a line, then Page Down · no detents 
+FAIL text · focus on the list stays as the page lowers the sheet {"a":"BUTTON","b":"BUTTON","seen":["sheet-detent-handle","BUTTON","BUTTON","BUTTON","BUTTON","BUTTON"]}
+FAIL style · a list whose own style string changes below the top still lets a finger raise the sheet {"a":506.40625,"b":506.40625,"list":494}
+FAIL slider · dragged across by a finger with 0 px of drift · 0.4 {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL slider · dragged across by a finger with 0 px of drift · no detents {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL slider · dragged across by a finger with 25 px of drift · 0.4 {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL slider · dragged across by a finger with 25 px of drift · no detents {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'getBoundingClientRect')"}
+FAIL select · opened by a key in a sheet at 0.4, End and Enter · 390 {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')"}
+FAIL select · opened by a key in a sheet at 0.4, End and Enter · 1440 {"error":"Error: page.evaluate: TypeError: Cannot read properties of null (reading 'focus')"}
+FAIL centred · mx-auto and a width, with its frost · 0.4 {"r":[[0,1440,540],[0,1440,540]]}
+FAIL centred · mx-auto and a width, with its frost · no detents {"r":[[0,1440,399],[0,1440,399]]}
+FAIL off · with motion off the scrim reads the rung {"a":{"t":900,"b":1106.890625,"l":0,"r":1440,"dim":1,"op":1,"d":0.4},"b":{"t":900,"b":1106.890625,"l":0,"r":1440,"dim":1,"op":1,"d":0.85}}
+attack7 base1 chromium: 38 of 52 pass

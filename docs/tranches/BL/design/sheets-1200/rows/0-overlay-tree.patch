@@ -1,3 +1,47 @@
+diff --git a/src/components/_shared/overlay/ModalPortal.vue b/src/components/_shared/overlay/ModalPortal.vue
+index 36f0c42..d82615d 100644
+--- a/src/components/_shared/overlay/ModalPortal.vue
++++ b/src/components/_shared/overlay/ModalPortal.vue
+@@ -19,7 +19,7 @@ defineProps<{
+ 
+ <template>
+     <DialogPortal :to="to" :force-mount="forceMount">
+-        <OverlayLayer v-if="present" :raised="raised">
++        <OverlayLayer v-if="present" :raised="raised" :to="to">
+             <slot />
+         </OverlayLayer>
+     </DialogPortal>
+diff --git a/src/components/_shared/overlay/OverlayLayer.vue b/src/components/_shared/overlay/OverlayLayer.vue
+index 01408c5..b461c25 100644
+--- a/src/components/_shared/overlay/OverlayLayer.vue
++++ b/src/components/_shared/overlay/OverlayLayer.vue
+@@ -1,5 +1,6 @@
+ <script setup lang="ts">
+ import { computed, onMounted, watch, type CSSProperties } from "vue";
++import { injectConfigProviderContext } from "reka-ui";
+ import { OVERLAY_HOST } from "./contract";
+ import { LAYER_STYLE, raises, showOnTop, TOP_LAYER, useRaised } from "./layer";
+ 
+@@ -22,6 +23,8 @@ import { LAYER_STYLE, raises, showOnTop, TOP_LAYER, useRaised } from "./layer";
+  */
+ const props = defineProps<{
+     raised: boolean;
++    /** The box its portal puts it in, where that isn't the site's own (`teleportTo`). */
++    to?: HTMLElement;
+     /** The toasts: on top again each time another layer is raised. Takes no place itself. */
+     last?: boolean;
+ }>();
+@@ -35,6 +38,10 @@ function seat(node: unknown): void {
+ }
+ const order = useRaised(() => props.raised && !props.last);
+ onMounted(() => seat(el));
++// A portal that learns its box late moves what it holds, and the browser closes a popover that
++// is moved: a Dialog or a Sheet open from its first render went unseen. It is shown again there.
++const site = injectConfigProviderContext(null);
++watch([() => props.to, () => site?.teleportTo?.value], () => seat(el), { flush: "post" });
+ watch(
+     raises,
+     () => {
 diff --git a/src/components/_shared/overlay/layer.ts b/src/components/_shared/overlay/layer.ts
 index 263759b..4c57740 100644
 --- a/src/components/_shared/overlay/layer.ts
@@ -80,3 +124,29 @@ index 263759b..4c57740 100644
  /** Whether `at` is a raised box that doesn't hold the overlay: a native popover or dialog, or
   *  another overlay's layer. A press that reaches one beside a modal is over it, since a modal
   *  covers the rest; beside a live Sheet it can be the box the Sheet was opened from, or any
+diff --git a/tests/components/_shared/shadow-root.browser.test.ts b/tests/components/_shared/shadow-root.browser.test.ts
+index 7338a8c..12c1dc4 100644
+--- a/tests/components/_shared/shadow-root.browser.test.ts
++++ b/tests/components/_shared/shadow-root.browser.test.ts
+@@ -161,6 +161,21 @@ describe.each(CELLS)("at $width px, dark $dark", ({ width, dark }) => {
+         );
+     });
+ 
++    // The box a site names for its overlays is known a render late, and the portal moves there. A
++    // popover that is moved closes.
++    it.each(["dialog", "sheet", "detented"] as const)("a %s mounted open with its box is shown", async (scene) => {
++        const seen = await open(scene, { width, dark, motion: "no-preference" }, async (page) => {
++            await page.evaluate(() => (window as unknown as Win).fixture.show());
++            await page.waitForTimeout(900);
++            return page.evaluate(() => {
++                const el = (window as unknown as Win).fixture.q('[data-slot$="-content"]')!;
++                const { width, height } = el.getBoundingClientRect();
++                return width > 100 && height > 100;
++            });
++        }, "together");
++        expect(seen).toBe(true);
++    }, 30_000);
++
+     it("a reveal from a second trigger lets the shown plate leave over frames", async () => {
+         const reads = await open("reveal", { width, dark, motion: "no-preference" }, async (page) => {
+             await page.evaluate(() => (window as unknown as Win).fixture.q('[data-testid="a"]')!.click());

@@ -13,7 +13,9 @@ The browser moves it under the finger, throws it and settles it.
 - **A bottom Sheet with no detents closes with a downward drag**, past half its height or with a
   flick. It took none before. It shows the grip on a touch screen.
 - **Keys scroll the list they are pressed in**, at every detent, and never move the sheet. The grip's
-  own keys do that.
+  own keys do that. A key typed in a field is the field's, in a component with a closed shadow root too.
+- **A page's `scrollIntoView` scrolls the list and leaves the sheet where it stands**, smooth or
+  instant. A finger, a wheel, the grip's keys or the page's own `detent` moves the sheet.
 - **A detent is a height on the screen.** A sheet shorter than its detents rests at its own height.
   Two detents that come within 44 px of each other are one stop. No stop is lower than the
   sheet's head and a line of its body. A sheet opened at half before its body has loaded stays at half as it fills.
@@ -41,6 +43,8 @@ The browser moves it under the finger, throws it and settles it.
   the box is part of another component, or is the component itself, the overlay is drawn with the
   button that opened it, in the shadow tree where glass's stylesheet is. It lost its plate, or
   could not be seen.
+- **An overlay that is open from the first render is shown** when the box it is drawn in arrives after
+  it. It stayed out of sight.
 - `sheetSlideTransform`, `useSheetDetents` and the six drag helpers are removed.
 
 **Known fault, Safari before 27.3.** A flick that runs past the last detent is slow to settle, by

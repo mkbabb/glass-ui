@@ -1,0 +1,162 @@
+PASS open · a row into view after the next tick, instant · 0.4 of two 
+PASS open · a row into view after the next tick, instant · the middle of three 
+PASS open · a row into view after two ticks, instant · 0.4 of two 
+PASS open · a row into view after two ticks, instant · the middle of three 
+PASS open · a row into view after a frame, instant · 0.4 of two 
+PASS open · a row into view after a frame, instant · the middle of three 
+PASS open · a row into view after 60 ms, instant · 0.4 of two 
+PASS open · a row into view after 60 ms, instant · the middle of three 
+PASS open · a row into view after 200 ms, instant · 0.4 of two 
+PASS open · a row into view after 200 ms, instant · the middle of three 
+PASS open · a row into view after the next tick, smooth · 0.4 of two 
+PASS open · a row into view after the next tick, smooth · the middle of three 
+PASS open · a row into view after two ticks, smooth · 0.4 of two 
+PASS open · a row into view after two ticks, smooth · the middle of three 
+PASS open · a row into view after a frame, smooth · 0.4 of two 
+PASS open · a row into view after a frame, smooth · the middle of three 
+PASS open · a row into view after 60 ms, smooth · 0.4 of two 
+PASS open · a row into view after 60 ms, smooth · the middle of three 
+PASS open · a row into view after 200 ms, smooth · 0.4 of two 
+PASS open · a row into view after 200 ms, smooth · the middle of three 
+PASS open · a row into view after the next tick, instant · 0.4 of two reduced 
+PASS open · a row into view after the next tick, instant · the middle of three reduced 
+PASS open · a row into view after two ticks, instant · 0.4 of two reduced 
+PASS open · a row into view after two ticks, instant · the middle of three reduced 
+PASS open · a row into view after a frame, instant · 0.4 of two reduced 
+PASS open · a row into view after a frame, instant · the middle of three reduced 
+PASS open · a row into view after 60 ms, instant · 0.4 of two reduced 
+PASS open · a row into view after 60 ms, instant · the middle of three reduced 
+PASS open · a row into view after 200 ms, instant · 0.4 of two reduced 
+PASS open · a row into view after 200 ms, instant · the middle of three reduced 
+PASS open · a row into view after the next tick, smooth · 0.4 of two reduced 
+PASS open · a row into view after the next tick, smooth · the middle of three reduced 
+FAIL open · a row into view after two ticks, smooth · 0.4 of two reduced {"want":506.4,"t":127,"seen":true,"open":true,"d":0.85,"log":[0.85]}
+FAIL open · a row into view after two ticks, smooth · the middle of three reduced {"want":337.6,"t":0,"seen":true,"open":true,"d":1,"log":[1]}
+PASS open · a row into view after a frame, smooth · 0.4 of two reduced 
+PASS open · a row into view after a frame, smooth · the middle of three reduced 
+PASS open · a row into view after 60 ms, smooth · 0.4 of two reduced 
+PASS open · a row into view after 60 ms, smooth · the middle of three reduced 
+PASS open · a row into view after 200 ms, smooth · 0.4 of two reduced 
+PASS open · a row into view after 200 ms, smooth · the middle of three reduced 
+FAIL glide up · a row into view 40 ms in, instant {"min":127,"max":506,"step":367,"t":127,"open":true,"d":0.85,"log":[]}
+PASS glide up · a row into view 40 ms in, smooth 
+FAIL glide up · a row into view 100 ms in, instant {"min":127,"max":506,"step":180,"t":127,"open":true,"d":0.85,"log":[]}
+PASS glide up · a row into view 100 ms in, smooth 
+PASS glide up · a row into view 180 ms in, instant 
+PASS glide up · a row into view 180 ms in, smooth 
+FAIL glide down · a row into view 40 ms in, instant {"min":127,"max":513,"step":373,"t":506,"open":true,"d":0.4,"log":[]}
+PASS glide down · a row into view 40 ms in, smooth 
+FAIL glide down · a row into view 100 ms in, instant {"min":127,"max":533,"step":207,"t":506,"open":true,"d":0.4,"log":[]}
+PASS glide down · a row into view 100 ms in, smooth 
+PASS glide down · a row into view 180 ms in, instant 
+PASS glide down · a row into view 180 ms in, smooth 
+FAIL glide up to the middle · a row into view 40 ms in, instant {"min":321,"max":591,"step":240,"t":338,"open":true,"d":0.6,"log":[]}
+PASS glide up to the middle · a row into view 40 ms in, smooth 
+PASS glide up to the middle · a row into view 100 ms in, instant 
+PASS glide up to the middle · a row into view 100 ms in, smooth 
+PASS glide up to the middle · a row into view 180 ms in, instant 
+PASS glide up to the middle · a row into view 180 ms in, smooth 
+FAIL frame of another origin · smooth, start, row 1 · 0.4 of two {"r0":506,"min":127,"max":506,"step":41,"r1":127,"open":true,"d":0.85,"log":[0.85]}
+FAIL frame of another origin · smooth, start, row 30 · 0.4 of two {"r0":506,"min":127,"max":506,"step":42,"r1":127,"open":true,"d":0.85,"log":[0.85]}
+FAIL frame of another origin · smooth, center, row 1 · 0.4 of two {"r0":506,"min":423,"max":506,"step":83,"r1":506,"open":true,"d":0.4,"log":[]}
+FAIL frame of another origin · smooth, center, row 30 · 0.4 of two {"r0":506,"min":127,"max":506,"step":39,"r1":127,"open":true,"d":0.85,"log":[0.85]}
+PASS frame of another origin · smooth, end, row 1 · 0.4 of two 
+PASS frame of another origin · smooth, end, row 30 · 0.4 of two 
+PASS frame of another origin · instant, start, row 1 · 0.4 of two 
+PASS frame of another origin · instant, start, row 30 · 0.4 of two 
+PASS frame of another origin · instant, center, row 1 · 0.4 of two 
+PASS frame of another origin · instant, center, row 30 · 0.4 of two 
+PASS frame of another origin · instant, end, row 1 · 0.4 of two 
+PASS frame of another origin · instant, end, row 30 · 0.4 of two 
+PASS frame of another origin · smooth, start, row 1 · one stop at 0.9 
+PASS frame of another origin · smooth, start, row 30 · one stop at 0.9 
+PASS frame of another origin · smooth, center, row 1 · one stop at 0.9 
+PASS frame of another origin · smooth, center, row 30 · one stop at 0.9 
+FAIL frame of another origin · smooth, end, row 1 · one stop at 0.9 {"r0":84,"min":84,"max":238,"step":154,"r1":84,"open":true,"d":0.9,"log":[]}
+PASS frame of another origin · smooth, end, row 30 · one stop at 0.9 
+PASS frame of another origin · instant, start, row 1 · one stop at 0.9 
+PASS frame of another origin · instant, start, row 30 · one stop at 0.9 
+PASS frame of another origin · instant, center, row 1 · one stop at 0.9 
+PASS frame of another origin · instant, center, row 30 · one stop at 0.9 
+PASS frame of another origin · instant, end, row 1 · one stop at 0.9 
+PASS frame of another origin · instant, end, row 30 · one stop at 0.9 
+PASS frame of another origin · smooth, start, row 1 · no detents 
+PASS frame of another origin · smooth, start, row 30 · no detents 
+PASS frame of another origin · smooth, center, row 1 · no detents 
+PASS frame of another origin · smooth, center, row 30 · no detents 
+FAIL frame of another origin · smooth, end, row 1 · no detents {"r0":0,"min":0,"max":183,"step":183,"r1":0,"open":true,"log":[]}
+PASS frame of another origin · smooth, end, row 30 · no detents 
+PASS frame of another origin · instant, start, row 1 · no detents 
+PASS frame of another origin · instant, start, row 30 · no detents 
+PASS frame of another origin · instant, center, row 1 · no detents 
+PASS frame of another origin · instant, center, row 30 · no detents 
+PASS frame of another origin · instant, end, row 1 · no detents 
+PASS frame of another origin · instant, end, row 30 · no detents 
+FAIL heard · a pull up from 0.3, then a row into view at once, smooth {"t":0,"want":337.6,"open":true,"d":1,"log":[0.6,1]}
+PASS heard · a pull up from 0.3, then a row into view at once, instant 
+PASS heard · a pull up from 0.3, then a row into view tick, smooth 
+PASS heard · a pull up from 0.3, then a row into view tick, instant 
+PASS heard · a pull up from 0.3, then a row into view frame, smooth 
+PASS heard · a pull up from 0.3, then a row into view frame, instant 
+PASS heard · a pull up from 0.3, then a row into view 120, smooth 
+PASS heard · a pull up from 0.3, then a row into view 120, instant 
+FAIL heard · a pull down from 1, then a row into view at once, smooth {"t":0,"want":337.6,"open":true,"d":1,"log":[0.6,1]}
+PASS heard · a pull down from 1, then a row into view at once, instant 
+PASS heard · a pull down from 1, then a row into view tick, smooth 
+PASS heard · a pull down from 1, then a row into view tick, instant 
+PASS heard · a pull down from 1, then a row into view frame, smooth 
+PASS heard · a pull down from 1, then a row into view frame, instant 
+PASS heard · a pull down from 1, then a row into view 120, smooth 
+PASS heard · a pull down from 1, then a row into view 120, instant 
+FAIL heard · a pull down to 0.4, then a row into view at once, smooth {"t":127,"want":506.4,"open":true,"d":0.85,"log":[0.4,0.85]}
+PASS heard · a pull down to 0.4, then a row into view at once, instant 
+PASS heard · a pull down to 0.4, then a row into view tick, smooth 
+PASS heard · a pull down to 0.4, then a row into view tick, instant 
+PASS heard · a pull down to 0.4, then a row into view frame, smooth 
+PASS heard · a pull down to 0.4, then a row into view frame, instant 
+PASS heard · a pull down to 0.4, then a row into view 120, smooth 
+PASS heard · a pull down to 0.4, then a row into view 120, instant 
+PASS tap · a row into view on pointerdown, smooth 
+PASS tap · a row into view on pointerdown, instant 
+FAIL tap · a row into view on touchend, smooth {"r0":506,"min":127,"max":506,"step":43,"open":true,"d":0.85,"log":[0.85]}
+PASS tap · a row into view on touchend, instant 
+FAIL tap · a row into view on pointerup, smooth {"r0":506,"min":127,"max":506,"step":42,"open":true,"d":0.85,"log":[0.85]}
+PASS tap · a row into view on pointerup, instant 
+PASS tap · a row into view on click, smooth 
+PASS tap · a row into view on click, instant 
+PASS grow · rows arrive and the last comes into view, smooth · 0.4 
+PASS grow · rows arrive and the last comes into view, smooth · 0.4 reduced 
+PASS grow · rows arrive and the last comes into view, instant · 0.4 
+PASS grow · rows arrive and the last comes into view, instant · 0.4 reduced 
+PASS grow · rows arrive and the last comes into view, smooth · no detents 
+PASS grow · rows arrive and the last comes into view, smooth · no detents reduced 
+PASS grow · rows arrive and the last comes into view, instant · no detents 
+PASS grow · rows arrive and the last comes into view, instant · no detents reduced 
+PASS frost · a sheet over a sheet, each on its own plate · 390 light 
+PASS frost · a sheet over a sheet, each on its own plate · 390 dark 
+PASS frost · a sheet over a sheet, each on its own plate · 1440 light 
+PASS frost · a sheet over a sheet, each on its own plate · 1440 dark 
+PASS flick · 30 ms, a page busy 0 ms at a time, eight times 
+FAIL flick · 60 ms, a page busy 80 ms at a time, eight times {"got":[0.4,0.85,0.85,0.4,0.4,0.85,0.4,0.85]}
+FAIL flick · 60 ms, a page busy 160 ms at a time, eight times {"got":[0.4,0.4,0.4,0.4,0.4,0.4,0.4,0.4]}
+FAIL flick · 120 ms, a page busy 160 ms at a time, eight times {"got":[0.4,0.85,0.85,0.85,0.85,0.85,0.85,0.85]}
+FAIL flick · 200 ms, a page busy 250 ms at a time, eight times {"got":[0.4,0.85,0.85,0.85,0.85,0.85,0.85,0.85]}
+PASS type · textarea · 390 
+PASS type · textarea · 1440 
+PASS type · contenteditable · 390 
+PASS type · contenteditable · 1440 
+PASS type · closed in open · 390 
+PASS type · closed in open · 1440 
+PASS type · closed in closed · 390 
+PASS type · closed in closed · 1440 
+PASS type · slotted · 390 
+PASS type · slotted · 1440 
+PASS type · in a frame · 390 
+PASS type · in a frame · 1440 
+PASS type · end side · 390 
+PASS type · end side · 1440 
+PASS type · select · 390 
+PASS type · select · 1440 
+PASS type · number · 390 
+PASS type · number · 1440 
+attack11 on12 chromium: 139 of 161 pass

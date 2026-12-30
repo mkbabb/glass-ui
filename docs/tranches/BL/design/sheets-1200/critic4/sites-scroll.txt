@@ -1,0 +1,238 @@
+== atlas u/o95-r13-atlas b8f85a55
+u/o95-r13-atlas:src/charts/frame/useVizPlate.ts:199:    `scrollIntoViewIfNeeded` semantic: a mark already in-band never scrolls). PRM repositions INSTANTLY
+u/o95-r13-atlas:src/editorial/DashboardEssay.vue:188:            window.scrollTo({ top: restore.y, left: 0, behavior: "instant" });
+u/o95-r13-atlas:src/editorial/useComponentPointLoading.ts:98:                if (el) el.scrollIntoView({ block: "start" });
+u/o95-r13-atlas:src/filter/ui/FilterPanel.vue:291:        body.scrollTo({ top: rowScrollTop(body, row), behavior });
+u/o95-r13-atlas:src/filter/ui/SourceDataBrowser.vue:323:    viewport.value?.scrollTo({ top: 0 });
+u/o95-r13-atlas:src/interaction/GlossaryDialog.vue:78:    el.scrollTo({ top: seatTop(topInBody(section, el)), behavior: "smooth" });
+u/o95-r13-atlas:src/interaction/useKeyPin.ts:114:    el.scrollIntoView({ block: "nearest", inline: "nearest" });
+u/o95-r13-atlas:src/platform/chrome/dock/components/DockControlSeat.vue:63:    periodList.value?.querySelector('[aria-current="true"]')?.scrollIntoView({ block: "nearest" });
+u/o95-r13-atlas:src/platform/chrome/dock/composables/useDockStepper.ts:179:    /** True while a restore `scrollIntoView` is settling (the end-zone watch stands down). */
+u/o95-r13-atlas:src/platform/chrome/dock/composables/useDockStepper.ts:342:        el.scrollIntoView({ behavior: "auto", block });
+u/o95-r13-atlas:src/platform/chrome/dock/composables/useDockStepper.ts:408:        a co-deep-linked `?fig` is open it LOCKS body scroll, so the `scrollIntoView` is DEFERRED to
+u/o95-r13-atlas:src/platform/chrome/dock/scroll-anchor.ts:94:        reanchor: () => target.scrollIntoView({ behavior: "auto", block: "start" }),
+u/o95-r13-atlas:src/platform/chrome/dock/scroll-anchor.ts:116:                target.scrollIntoView({ behavior: "smooth", block: "start" });
+u/o95-r13-atlas:src/platform/chrome/dock/scroll-anchor.ts:139:    target.scrollIntoView({
+u/o95-r13-atlas:src/platform/composables/reader-act.ts:8:// (`scrollTo`, `scrollIntoView`) dispatches none of these, so it never arms the latch.
+== sci-report u/school-grades-p3 e99ea014d
+u/school-grades-p3:dashboards/eddiediff/DashboardBody.vue:27:            if (window.scrollY < 8) document.getElementById("edd-records")?.scrollIntoView({ block: "start", behavior: "auto" });
+u/school-grades-p3:dashboards/eddiediff/tool/records/openAt.ts:128:            el.scrollIntoView({ block: "center", behavior: "instant" });
+u/school-grades-p3:dashboards/eddiediff/tool/records/openAt.ts:130:        } else if (!readerAtHead && Math.abs(now.y - reader) > 2 && atlasLanded(now)) window.scrollTo({ top: reader, behavior: "instant" });
+u/school-grades-p3:dashboards/eddiediff/tool/row/PlaceField.vue:184:    void nextTick(() => strip.value?.querySelector<HTMLElement>(".fading-scroll")?.scrollTo({ left: 0, behavior: "smooth" }));
+u/school-grades-p3:dashboards/home/dashboard/RouteReference.vue:35:    el.scrollIntoView({ block: "start" });
+u/school-grades-p3:dashboards/school-grades/DashboardBody.vue:100:                box.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/lib/GradesTable.vue:147:    if (row?.matches(":focus-visible")) row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/school-grades-p3:dashboards/school-grades/parts/figure/Explain.vue:126:                el.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/parts/figure/Figure.vue:168:        el.scrollIntoView?.({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/parts/shell/PageFoot.vue:93:    document.getElementById(`grades-foot-${id}`)?.scrollIntoView?.({ block: "nearest" });
+u/school-grades-p3:dashboards/school-grades/parts/shell/PageFoot.vue:104:            head?.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/store/view.ts:56:    views.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/year/docks/YearSeat.vue:44:    all[to]!.scrollIntoView({ block: "nearest" });
+u/school-grades-p3:dashboards/school-grades/year/docks/YearSeat.vue:53:    chosen.scrollIntoView({ block: "nearest" });
+u/school-grades-p3:dashboards/school-grades/year/map/GradesMap.vue:391:        window.scrollTo({ top: to, behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/year/place/PlaceTab.vue:69:    el.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/year/place/district/DistrictSchools.vue:188:    el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/year/table/frame.ts:237:    row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/school-grades-p3:dashboards/school-grades/year/table/frame.ts:259:    row.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/school-grades/year/table/frame.ts:322:    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+u/school-grades-p3:dashboards/svf/lib/viewSwap.ts:30:    requestAnimationFrame(() => document.getElementById("svf-view-seat")?.scrollIntoView({ block: "start" }));
+u/school-grades-p3:dashboards/svf/tool/aside/map/YearTimeline.vue:179:// own scrollLeft (never scrollIntoView, which would move the page). ──
+u/school-grades-p3:dashboards/svf/tool/aside/map/YearTimeline.vue:219:            el.scrollTo({ left: Math.max(0, left + seat.offsetWidth / 2 - el.clientWidth / 2), behavior: reduced.value ? "auto" : "smooth" });
+u/school-grades-p3:dashboards/svf/tool/changes/YearMatrix.vue:125:    b.scrollTo({ left: Math.max(0, c.x + c.w - b.clientWidth + 8), behavior: smooth && !reduced.value ? "smooth" : "auto" });
+u/school-grades-p3:dashboards/svf/tool/docks/SearchField.vue:126:        port?.scrollTo({ left: port.scrollWidth, behavior: "smooth" });
+== sci-report u/school-grades-sci e99ea014d
+u/school-grades-sci:dashboards/eddiediff/DashboardBody.vue:27:            if (window.scrollY < 8) document.getElementById("edd-records")?.scrollIntoView({ block: "start", behavior: "auto" });
+u/school-grades-sci:dashboards/eddiediff/tool/records/openAt.ts:128:            el.scrollIntoView({ block: "center", behavior: "instant" });
+u/school-grades-sci:dashboards/eddiediff/tool/records/openAt.ts:130:        } else if (!readerAtHead && Math.abs(now.y - reader) > 2 && atlasLanded(now)) window.scrollTo({ top: reader, behavior: "instant" });
+u/school-grades-sci:dashboards/eddiediff/tool/row/PlaceField.vue:184:    void nextTick(() => strip.value?.querySelector<HTMLElement>(".fading-scroll")?.scrollTo({ left: 0, behavior: "smooth" }));
+u/school-grades-sci:dashboards/home/dashboard/RouteReference.vue:35:    el.scrollIntoView({ block: "start" });
+u/school-grades-sci:dashboards/school-grades/DashboardBody.vue:100:                box.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/lib/GradesTable.vue:147:    if (row?.matches(":focus-visible")) row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/school-grades-sci:dashboards/school-grades/parts/figure/Explain.vue:126:                el.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/parts/figure/Figure.vue:168:        el.scrollIntoView?.({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/parts/shell/PageFoot.vue:93:    document.getElementById(`grades-foot-${id}`)?.scrollIntoView?.({ block: "nearest" });
+u/school-grades-sci:dashboards/school-grades/parts/shell/PageFoot.vue:104:            head?.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/store/view.ts:56:    views.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/year/docks/YearSeat.vue:44:    all[to]!.scrollIntoView({ block: "nearest" });
+u/school-grades-sci:dashboards/school-grades/year/docks/YearSeat.vue:53:    chosen.scrollIntoView({ block: "nearest" });
+u/school-grades-sci:dashboards/school-grades/year/map/GradesMap.vue:391:        window.scrollTo({ top: to, behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/year/place/PlaceTab.vue:69:    el.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/year/place/district/DistrictSchools.vue:188:    el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/year/table/frame.ts:237:    row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/school-grades-sci:dashboards/school-grades/year/table/frame.ts:259:    row.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/school-grades/year/table/frame.ts:322:    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+u/school-grades-sci:dashboards/svf/lib/viewSwap.ts:30:    requestAnimationFrame(() => document.getElementById("svf-view-seat")?.scrollIntoView({ block: "start" }));
+u/school-grades-sci:dashboards/svf/tool/aside/map/YearTimeline.vue:179:// own scrollLeft (never scrollIntoView, which would move the page). ──
+u/school-grades-sci:dashboards/svf/tool/aside/map/YearTimeline.vue:219:            el.scrollTo({ left: Math.max(0, left + seat.offsetWidth / 2 - el.clientWidth / 2), behavior: reduced.value ? "auto" : "smooth" });
+u/school-grades-sci:dashboards/svf/tool/changes/YearMatrix.vue:125:    b.scrollTo({ left: Math.max(0, c.x + c.w - b.clientWidth + 8), behavior: smooth && !reduced.value ? "smooth" : "auto" });
+u/school-grades-sci:dashboards/svf/tool/docks/SearchField.vue:126:        port?.scrollTo({ left: port.scrollWidth, behavior: "smooth" });
+== sci-report u/o95-r13-sci 13e18c671
+u/o95-r13-sci:dashboards/eddiediff/DashboardBody.vue:25:            if (window.scrollY < 8) document.getElementById("edd-records")?.scrollIntoView({ block: "start", behavior: "auto" });
+u/o95-r13-sci:dashboards/eddiediff/tool/records/RecordList.vue:129:            if (el && window.scrollY < 8) void nextTick(() => document.getElementById(`edd-row-${landed}`)?.scrollIntoView({ block: "center", behavior: "auto" }));
+u/o95-r13-sci:dashboards/eddiediff/tool/row/PlaceField.vue:184:    void nextTick(() => strip.value?.querySelector<HTMLElement>(".fading-scroll")?.scrollTo({ left: 0, behavior: "smooth" }));
+u/o95-r13-sci:dashboards/home/dashboard/RouteReference.vue:35:    el.scrollIntoView({ block: "start" });
+u/o95-r13-sci:dashboards/school-grades/DashboardBody.vue:102:                box.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/lib/GradesTable.vue:119:    if (row?.matches(":focus-visible")) row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/o95-r13-sci:dashboards/school-grades/parts/figure/Explain.vue:124:                el.scrollIntoView({ block: "nearest", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/parts/figure/Figure.vue:163:        el.scrollIntoView?.({ block: "start", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/parts/shell/PageFoot.vue:93:    document.getElementById(`grades-foot-${id}`)?.scrollIntoView?.({ block: "nearest" });
+u/o95-r13-sci:dashboards/school-grades/parts/shell/PageFoot.vue:104:            head?.scrollIntoView({ block: "start", behavior: still() ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/store/view.ts:56:    views.scrollIntoView({ block: "start", behavior: reduce ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/year/docks/YearSeat.vue:44:    all[to]!.scrollIntoView({ block: "nearest" });
+u/o95-r13-sci:dashboards/school-grades/year/docks/YearSeat.vue:53:    chosen.scrollIntoView({ block: "nearest" });
+u/o95-r13-sci:dashboards/school-grades/year/map/GradesMap.vue:373:        window.scrollTo({ top: to, behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/year/place/PlaceTab.vue:80:    el.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/year/place/district/DistrictSchools.vue:175:    el.scrollIntoView({ block: "start", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/year/table/frame.ts:235:    row.scrollIntoView?.({ block: "nearest", inline: "nearest" });
+u/o95-r13-sci:dashboards/school-grades/year/table/frame.ts:257:    row.scrollIntoView({ block: "start", inline: "nearest", behavior: still ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/school-grades/year/table/frame.ts:288:    window.scrollTo({ top: window.scrollY, behavior: "instant" });
+u/o95-r13-sci:dashboards/svf/lib/viewSwap.ts:30:    requestAnimationFrame(() => document.getElementById("svf-view-seat")?.scrollIntoView({ block: "start" }));
+u/o95-r13-sci:dashboards/svf/tool/aside/map/YearTimeline.vue:179:// own scrollLeft (never scrollIntoView, which would move the page). ──
+u/o95-r13-sci:dashboards/svf/tool/aside/map/YearTimeline.vue:219:            el.scrollTo({ left: Math.max(0, left + seat.offsetWidth / 2 - el.clientWidth / 2), behavior: reduced.value ? "auto" : "smooth" });
+u/o95-r13-sci:dashboards/svf/tool/changes/YearMatrix.vue:125:    b.scrollTo({ left: Math.max(0, c.x + c.w - b.clientWidth + 8), behavior: smooth && !reduced.value ? "smooth" : "auto" });
+u/o95-r13-sci:dashboards/svf/tool/docks/SearchField.vue:126:        port?.scrollTo({ left: port.scrollWidth, behavior: "smooth" });
+== value.js val-431 8d68b2a4f
+val-431:demo/picker/controls/ComponentSliders/ComponentSliders.vue:249:    el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+val-431:demo/scenes/about/useReaderPlace.ts:104:        if (place.port) place.port.scrollTo({ top: place.port.scrollTop + d, behavior: "instant" });
+val-431:demo/scenes/about/useReaderPlace.ts:105:        else window.scrollTo({ top: window.scrollY + d, behavior: "instant" });
+val-431:demo/shell/flipRegions.ts:119:    if (anchor && anchor[1].bottom < 0) anchor[0].scrollIntoView({ block: "start", behavior: "instant" });
+val-431:demo/workbenches/gradient/GradientVisualizer/easing/EasingSpecimenStrip.vue:46:// to the strip's OWN inline axis. Never `scrollIntoView`: even with
+== value.js origin/master b447e4304
+origin/master:demo/picker/controls/ComponentSliders/ComponentSliders.vue:249:    el?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+origin/master:demo/scenes/about/useReaderPlace.ts:104:        if (place.port) place.port.scrollTo({ top: place.port.scrollTop + d, behavior: "instant" });
+origin/master:demo/scenes/about/useReaderPlace.ts:105:        else window.scrollTo({ top: window.scrollY + d, behavior: "instant" });
+origin/master:demo/shell/flipRegions.ts:119:    if (anchor && anchor[1].bottom < 0) anchor[0].scrollIntoView({ block: "start", behavior: "instant" });
+origin/master:demo/workbenches/gradient/GradientVisualizer/easing/EasingSpecimenStrip.vue:46:// to the strip's OWN inline axis. Never `scrollIntoView`: even with
+== keyframes.js kf662 d1265c38
+kf662:demo/components/instrument/pane/channel-controls/SubPaneHeader.vue:81:    reveal: (): void => rootEl.value?.scrollIntoView({ block: "nearest" }),
+kf662:demo/scenes/spring/SpringHeatmap.vue:403:        section.scrollIntoView?.({ block: "nearest" });
+kf662:demo/scenes/spring/SpringHeatmap.vue:409:    } else section.scrollIntoView?.({ block: "start" });
+== keyframes.js origin/master fae4b7c4
+origin/master:demo/components/instrument/pane/channel-controls/SubPaneHeader.vue:81:    reveal: (): void => rootEl.value?.scrollIntoView({ block: "nearest" }),
+origin/master:demo/scenes/spring/SpringHeatmap.vue:403:        section.scrollIntoView?.({ block: "nearest" });
+origin/master:demo/scenes/spring/SpringHeatmap.vue:409:    } else section.scrollIntoView?.({ block: "start" });
+== fourier-analysis f62g fdee343
+f62g:web/src/components/paper/search/PaperSearchDropdown.vue:173:            el?.scrollIntoView({ block: "nearest" });
+f62g:web/src/components/paper/useScrollNavigation.ts:29: * consults — no `scrollIntoView` on paper targets, no router `scrollBehavior` —
+f62g:web/src/components/paper/useScrollNavigation.ts:66:    // Both `scrollTo({behavior:"smooth"})` sites were PRM-ungated, one
+f62g:web/src/components/paper/useScrollNavigation.ts:265:            scroller.scrollTo({ top: initialTop, behavior: "instant" as ScrollBehavior });
+f62g:web/src/components/paper/useScrollNavigation.ts:287:                scroller.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+f62g:web/src/components/paper/useScrollNavigation.ts:369:                        s.scrollTo({ top, behavior: scrollBehavior() });
+f62g:web/src/components/paper/useScrollNavigation.ts:406:                        s.scrollTo({ top, behavior: scrollBehavior() });
+f62g:web/src/components/paper/useScrollNavigation.ts:433:            scroller.scrollTo({
+f62g:web/src/components/paper/useScrollNavigation.ts:458:                scroller.scrollTo({
+f62g:web/src/components/paper/useScrollNavigation.ts:538:            scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+f62g:web/src/components/paper/useScrollNavigation.ts:547:            scroller.scrollTo({ top: land, behavior: "instant" as ScrollBehavior });
+f62g:web/src/components/paper/useScrollNavigation.ts:560:                if (land > 0) scroller.scrollTo({ top: 0, behavior: "smooth" });
+f62g:web/src/components/paper/useScrollNavigation.ts:580:                    scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+f62g:web/src/components/paper/useScrollNavigation.ts:588:        scroller.scrollTo({ top: 0, behavior: scrollBehavior() });
+f62g:web/src/composables/useOffsetPagination.ts:108:                options.scrollTarget?.value?.scrollIntoView({ block: "start", behavior: "auto" });
+== fourier-analysis origin/master 8fa4188
+origin/master:web/src/components/paper/search/PaperSearchDropdown.vue:173:            el?.scrollIntoView({ block: "nearest" });
+origin/master:web/src/components/paper/useScrollNavigation.ts:29: * consults — no `scrollIntoView` on paper targets, no router `scrollBehavior` —
+origin/master:web/src/components/paper/useScrollNavigation.ts:66:    // Both `scrollTo({behavior:"smooth"})` sites were PRM-ungated, one
+origin/master:web/src/components/paper/useScrollNavigation.ts:265:            scroller.scrollTo({ top: initialTop, behavior: "instant" as ScrollBehavior });
+origin/master:web/src/components/paper/useScrollNavigation.ts:287:                scroller.scrollTo({ top, behavior: "instant" as ScrollBehavior });
+origin/master:web/src/components/paper/useScrollNavigation.ts:369:                        s.scrollTo({ top, behavior: scrollBehavior() });
+origin/master:web/src/components/paper/useScrollNavigation.ts:406:                        s.scrollTo({ top, behavior: scrollBehavior() });
+origin/master:web/src/components/paper/useScrollNavigation.ts:433:            scroller.scrollTo({
+origin/master:web/src/components/paper/useScrollNavigation.ts:458:                scroller.scrollTo({
+origin/master:web/src/components/paper/useScrollNavigation.ts:538:            scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+origin/master:web/src/components/paper/useScrollNavigation.ts:547:            scroller.scrollTo({ top: land, behavior: "instant" as ScrollBehavior });
+origin/master:web/src/components/paper/useScrollNavigation.ts:560:                if (land > 0) scroller.scrollTo({ top: 0, behavior: "smooth" });
+origin/master:web/src/components/paper/useScrollNavigation.ts:580:                    scroller.scrollTo({ top: 0, behavior: "instant" as ScrollBehavior });
+origin/master:web/src/components/paper/useScrollNavigation.ts:588:        scroller.scrollTo({ top: 0, behavior: scrollBehavior() });
+origin/master:web/src/composables/useOffsetPagination.ts:108:                options.scrollTarget?.value?.scrollIntoView({ block: "start", behavior: "auto" });
+== daraksha origin/master 33b37e7
+origin/master:src/pages/ScripturePage.vue:302:/** Verse `a`'s row to the leaf's middle, the leaf alone scrolled (scrollIntoView moved the page round it where the leaf could not). */
+origin/master:src/pages/ScripturePage.vue:320:    l.scrollTo({ top: l.scrollTop + b.top - f.top + (b.height - f.height) / 2, behavior: smooth ? "smooth" : "instant" });
+origin/master:src/pages/ScripturePage.vue:334:        leaf()?.scrollTo({ top: 0, behavior: "instant" });
+origin/master:src/portraits/PortraitsGallery.vue:46:    all[to]?.scrollIntoView({ block: "nearest" });
+origin/master:src/scripture/Contents.vue:34:            requestAnimationFrame(() => document.querySelector<HTMLElement>(`.surah-list [data-surah="${surah}"]`)?.scrollIntoView({ block: "center" })),
+origin/master:src/scripture/scroll.ts:181:        if (!reduced()) return leaf.scrollTo({ top, behavior: "smooth" });
+origin/master:src/scripture/scroll.ts:185:            leaf.scrollTo({ top, behavior: "instant" });
+== gaggle tranche-c 830d8e6e
+tranche-c:dashboard/src/views/gaggle/SendsDrawer.vue:101:        requestAnimationFrame(() => rowEls.get(k)?.scrollIntoView({ block: "center" }));
+== gaggle site-r-w6 885d0f0c
+site-r-w6:dashboard/proto/F0/App.vue:198:    window.scrollTo({ top: 0, behavior: "smooth" });
+site-r-w6:dashboard/proto/F0/DayStrip.vue:123:    p.scrollTo({ left, behavior: smooth && !readReducedMotion() ? "smooth" : "auto" });
+site-r-w6:dashboard/proto/F2/App.vue:184:            if (!G.value.wide) el?.scrollIntoView({ block: "center", behavior: reduced ? "auto" : "smooth" });
+site-r-w6:dashboard/proto/F5/App.vue:163:        scrollTo({ top: target, behavior: "instant" });
+site-r-w6:dashboard/proto/F5/App.vue:168:        if (again != null && Math.abs(clamp(again) - scrollY) >= 1) scrollTo({ top: clamp(again), behavior: "instant" });
+site-r-w6:dashboard/proto/F5/App.vue:468:        if (el) scrollTo({ top: Math.max(0, yOf(el, dayRowH() + 8)), behavior: "instant" });
+site-r-w6:dashboard/proto/F5/Stops.vue:98:    if (props.narrow) el.closest<HTMLElement>("[data-stop]")?.scrollIntoView({ inline: "nearest", block: "nearest", behavior: readReducedMotion() ? "auto" : "smooth" });
+site-r-w6:dashboard/proto/F6/TeamPage.vue:297:    window.scrollTo({ top: 0, behavior: "smooth" });
+site-r-w6:dashboard/proto/R/kit/motion/morph.ts:221:            if (Math.abs(s) >= 0.5) scrollTo({ top: scrollY + s, behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/proto/R/kit/motion/morph.ts:241:        if (Math.abs(s) >= 0.5) scrollTo({ top: scrollY + s, behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/proto/R/page/travel.ts:39:                scrollTo({ top: from + (target() - from) * settle(s), behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/proto/R/page/travel.ts:48:        scrollTo({ top: target(), behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/App.vue:80:    row?.scrollIntoView({ block: "center" });
+site-r-w6:dashboard/src/report/motion/forms.ts:558:        if (Math.abs(dy) > 0.5) window.scrollTo({ top: scrollY + dy, behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/motion/morph.ts:237:            if (Math.abs(s) >= 0.5) scrollTo({ top: scrollY + s, behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/motion/morph.ts:266:        if (Math.abs(s) >= 0.5) scrollTo({ top: scrollY + s, behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/motion/travel.ts:39:                scrollTo({ top: from + (target() - from) * settle(s), behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/motion/travel.ts:48:        scrollTo({ top: target(), behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/page/viewHost.ts:87:        scrollTo({ top: Math.min(contentY, max), behavior: "instant" as ScrollBehavior });
+site-r-w6:dashboard/src/report/shared/levels/DayLevel.vue:161:    scroller.value?.scrollTo({ top: 0 });
+site-r-w6:dashboard/src/roles/gaggle/Root.vue:32:    window.scrollTo({ top: 0 });
+site-r-w6:dashboard/src/roles/total/model.ts:169:            window.scrollTo({ top: 0 });
+site-r-w6:dashboard/src/views/gaggle/SendsDrawer.vue:101:        requestAnimationFrame(() => rowEls.get(k)?.scrollIntoView({ block: "center" }));
+== hassio-config master 5ef451a05
+master:frontend/src/tiles/keyboard.ts:41:    body.querySelector<HTMLElement>("[type=submit]")?.scrollIntoView({ block: "nearest" });
+master:frontend/src/tiles/keyboard.ts:42:    field.scrollIntoView({ block: "nearest" });
+master:frontend/src/tiles/sheet_focus.ts:69:    body.scrollTo({ top, behavior: still ? "instant" : "smooth" });
+== hassio-config apx/regain-restore 1a0b6f11b
+apx/regain-restore:frontend/src/tiles/keyboard.ts:41:    body.querySelector<HTMLElement>("[type=submit]")?.scrollIntoView({ block: "nearest" });
+apx/regain-restore:frontend/src/tiles/keyboard.ts:42:    field.scrollIntoView({ block: "nearest" });
+apx/regain-restore:frontend/src/tiles/sheet_focus.ts:69:    body.scrollTo({ top, behavior: still ? "instant" : "smooth" });
+== hassio-config apx/core-w1b 2de4f020e
+apx/core-w1b:frontend/src/tiles/keyboard.ts:41:    body.querySelector<HTMLElement>("[type=submit]")?.scrollIntoView({ block: "nearest" });
+apx/core-w1b:frontend/src/tiles/keyboard.ts:42:    field.scrollIntoView({ block: "nearest" });
+apx/core-w1b:frontend/src/tiles/sheet_focus.ts:69:    body.scrollTo({ top, behavior: still ? "instant" : "smooth" });
+== slides npig 3cec2cb
+== wedding refine ee04388
+refine:src/extras/page.ts:69:            if (a.top < v.top + 24 || a.bottom > v.bottom - foot) s.scrollTo({ top: s.scrollTop + a.top - v.top - Math.max(24, (v.height - foot - a.height) / 2), behavior: "instant" });
+refine:src/menu-leave.ts:547:                el?.scrollTo({ top: 0, behavior: "smooth" });
+refine:src/newspaper/paper.ts:454:        grid.scrollIntoView({ block: "nearest", behavior: document.documentElement.hasAttribute("data-motion") ? "smooth" : "instant" });
+refine:src/pages/Extras.vue:65:    s.scrollTo({ top: s.scrollTop + a.top - v.top - Math.max(24, (v.height - a.height) / 3), behavior: "instant" });
+refine:src/pages/Newspaper.vue:132:    if (at) r.scrollTo({ top: r.scrollTop + at.getBoundingClientRect().top - r.getBoundingClientRect().top - 52, left: 0, behavior: "instant" });
+refine:src/pages/Newspaper.vue:202:        room.value!.querySelector(turn.getAttribute("href")!)?.scrollIntoView({ block: "start", behavior: moving() ? "smooth" : "instant" });
+refine:src/pages/Newspaper.vue:246:    if (to) to.scrollIntoView({ block: "start", behavior: "instant" });
+refine:src/pages/Photos.vue:74:    document.getElementById(`photos-${id}`)?.scrollIntoView({ block: "start" });
+refine:src/parts/ExtrasPop.vue:146:    row.value?.scrollTo({ left: leftOf(k), behavior: "instant" });
+refine:src/parts/ExtrasPop.vue:172:        return r.scrollTo({ left: target, behavior: "smooth" });
+refine:src/parts/ExtrasPop.vue:199:        return r.scrollTo({ left: target, behavior: "smooth" });
+refine:src/parts/ExtrasPop.vue:262:    h.el.scrollTo({ left: h.left - dx, top: h.top - dy, behavior: "instant" });
+refine:src/parts/ExtrasPop.vue:317:    box.scrollTo({ left: r.left + ((px - a.left) / a.width) * r.width - px, top: r.top + ((py - a.top) / a.height) * r.height - py, behavior: "instant" });
+refine:src/parts/ExtrasPop.vue:479:        r.scrollTo({ left: base + px, behavior: "instant" });
+refine:src/parts/RsvpForm.vue:101:    el.scrollIntoView({ block: "center", behavior: glide ? "smooth" : "auto" });
+refine:src/parts/SiteDock.vue:227:    if (room > 1) reel.value?.scrollTo({ left: rest(at), behavior: "instant" });
+refine:src/parts/SiteDock.vue:550:    if (left !== r.scrollLeft) r.scrollTo({ left, behavior: "instant" });
+refine:src/parts/SiteDock.vue:616:    r.scrollTo({ left: at, behavior: smooth ? "smooth" : "instant" });
+refine:src/parts/VenuePop.vue:59:    if (r && i >= 0 && i < n) r.scrollTo({ left: i * pitch(r), behavior: moving() ? "smooth" : "instant" });
+refine:src/place.ts:53:        scrollTo({ top: top(to), behavior: "instant" });
+== wedding notes-1223 64bd5ea
+notes-1223:src/extras/page.ts:69:            if (a.top < v.top + 24 || a.bottom > v.bottom - foot) s.scrollTo({ top: s.scrollTop + a.top - v.top - Math.max(24, (v.height - foot - a.height) / 2), behavior: "instant" });
+notes-1223:src/menu-leave.ts:547:                el?.scrollTo({ top: 0, behavior: "smooth" });
+notes-1223:src/newspaper/paper.ts:454:        grid.scrollIntoView({ block: "nearest", behavior: document.documentElement.hasAttribute("data-motion") ? "smooth" : "instant" });
+notes-1223:src/pages/Extras.vue:65:    s.scrollTo({ top: s.scrollTop + a.top - v.top - Math.max(24, (v.height - a.height) / 3), behavior: "instant" });
+notes-1223:src/pages/Newspaper.vue:132:    if (at) r.scrollTo({ top: r.scrollTop + at.getBoundingClientRect().top - r.getBoundingClientRect().top - 52, left: 0, behavior: "instant" });
+notes-1223:src/pages/Newspaper.vue:202:        room.value!.querySelector(turn.getAttribute("href")!)?.scrollIntoView({ block: "start", behavior: moving() ? "smooth" : "instant" });
+notes-1223:src/pages/Newspaper.vue:246:    if (to) to.scrollIntoView({ block: "start", behavior: "instant" });
+notes-1223:src/pages/Photos.vue:74:    document.getElementById(`photos-${id}`)?.scrollIntoView({ block: "start" });
+notes-1223:src/parts/ExtrasPop.vue:146:    row.value?.scrollTo({ left: leftOf(k), behavior: "instant" });
+notes-1223:src/parts/ExtrasPop.vue:172:        return r.scrollTo({ left: target, behavior: "smooth" });
+notes-1223:src/parts/ExtrasPop.vue:199:        return r.scrollTo({ left: target, behavior: "smooth" });
+notes-1223:src/parts/ExtrasPop.vue:262:    h.el.scrollTo({ left: h.left - dx, top: h.top - dy, behavior: "instant" });
+notes-1223:src/parts/ExtrasPop.vue:317:    box.scrollTo({ left: r.left + ((px - a.left) / a.width) * r.width - px, top: r.top + ((py - a.top) / a.height) * r.height - py, behavior: "instant" });
+notes-1223:src/parts/ExtrasPop.vue:479:        r.scrollTo({ left: base + px, behavior: "instant" });
+notes-1223:src/parts/RsvpForm.vue:101:    el.scrollIntoView({ block: "center", behavior: glide ? "smooth" : "auto" });
+notes-1223:src/parts/SiteDock.vue:227:    if (room > 1) reel.value?.scrollTo({ left: rest(at), behavior: "instant" });
+notes-1223:src/parts/SiteDock.vue:550:    if (left !== r.scrollLeft) r.scrollTo({ left, behavior: "instant" });
+notes-1223:src/parts/SiteDock.vue:616:    r.scrollTo({ left: at, behavior: smooth ? "smooth" : "instant" });
+notes-1223:src/parts/VenuePop.vue:59:    if (r && i >= 0 && i < n) r.scrollTo({ left: i * pitch(r), behavior: moving() ? "smooth" : "instant" });
+notes-1223:src/place.ts:53:        scrollTo({ top: top(to), behavior: "instant" });
+== speedtest glass-10.1 4af04ba0
+== parkway npig/v3 cc8e18a
+npig/v3:src/components/board/PlacesPane.vue:94:            ?.scrollIntoView({ block: "nearest", behavior: prefersReducedMotion() ? "auto" : "smooth" });
+npig/v3:src/components/board/PlacesPane.vue:100:    () => scroller.value?.closest<HTMLElement>("[data-places-scroll]")?.scrollTo({ top: 0 }),

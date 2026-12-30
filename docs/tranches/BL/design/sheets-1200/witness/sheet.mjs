@@ -2,6 +2,7 @@
 // Chromium's fingers are real touches (CDP). Playwright's WebKit sends no touch that scrolls, so there a finger is its
 // events round a scripted scroll, and a drag is read as such.
 import { open, wait, ENG, BUILD } from "./lib.mjs";
+import { round4 } from "./round4.mjs";
 const { cell, done } = await open();
 const OLD = BUILD.startsWith("base"); const side = (s) => (OLD ? { start: "left", end: "right" }[s] ?? s : s);
 const P = { w: 390, h: 844 }, D = { w: 1440, h: 900 };
@@ -96,4 +97,5 @@ if (ENG === "chromium") {
         await cell(`region · a site's own contain at the top rung: ${n}`, { scene: "sheet", opts: { detents: [0.5, 0.9], detent: d, rows: 40 }, site: css, ...P }, async (p) => { await show(p); await swipe(p, 195, d === 0.9 ? 300 : 700, d === 0.9 ? 330 : -330, { ms: 400, hold: 200 }); await wait(p, 1200); const r = await at(p); return { pass: r.d === 0.9 && Math.abs(r.t - 84) < 2, r }; });
     await cell("throw · a flick up from the middle rung reaches the top", { scene: "sheet", opts: { detents: [0.3, 0.6, 1], detent: 0.3 }, ...P }, async (p) => { await show(p); await swipe(p, 195, 700, -200, { ms: 60 }); await wait(p, 1600); const r = await p.evaluate(() => ({ ...w.read(), log: w.log.map((l) => l.v) })); return { pass: r.d > 0.3 && r.log.length === 1, r }; });
 }
+await round4(cell);
 await done("sheet");

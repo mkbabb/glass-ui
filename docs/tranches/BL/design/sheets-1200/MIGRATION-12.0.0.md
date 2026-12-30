@@ -53,7 +53,8 @@
   that stays does no harm: an `@wheel` on `SheetContent` is heard after the sheet's own.
 - **The scroll keys are the sheet's where no list can take them.** It calls `preventDefault()` on an
   arrow, Home, End, Page Up, Page Down or Space pressed in it, unless the control in focus uses the
-  key or your own code has cancelled it. A shortcut of yours on `window` for one of those keys checks
+  key or your own code has cancelled it. A key pressed in a component whose shadow root is closed is left
+  to that component. A shortcut of yours on `window` for one of those keys checks
   the key and not `defaultPrevented`.
 - **What stands round the plate has changed.** From the outside in:
   `[data-slot="sheet"]`, `[data-slot="sheet-scroller"]`, `[data-slot="sheet-carrier"]`,
@@ -69,6 +70,8 @@
     detents: set it on the sheet. Code that adds a list's content to the plate's height less the
     list's own takes the screen's height less the box's `top` in place of the plate's height.
   - The plate's `display` is `grid` in a bottom sheet with detents, whatever a site sets.
+  - Scrolling the scroller from script doesn't move the sheet: at rest it has one stop to snap to. Set
+    `detent`.
   - It does not change size between detents, so a `ResizeObserver` on it, or a listener for its
     `transitionend`, hears nothing there. Watch the detent, and measure when it changes.
   - It is moved by its scroller's scroll and, on the way in and out, by the carrier's `transform`. A test
