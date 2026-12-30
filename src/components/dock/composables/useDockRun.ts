@@ -391,7 +391,27 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         return seat ? centreFor(run, seat) : clamped;
     }
 
+    /** The seat to name once the event that reached for it is over, and its timer. */
+    let named: HTMLElement | null = null;
+    let nameTimer = 0;
+
+    /**
+     * ONE PRESS SPEAKS ONCE, WITH THE NAME THE SEAT ENDS WITH. The reach runs before the
+     * page's own handler, which may rename the seat (Play becomes Pause), and a press can
+     * reach twice, on its focus and on its click. So the name waits for the task after the
+     * event, when the page has answered and patched, and the last seat asked for is the one
+     * named. A seat the page took away meanwhile, held here while it fades, is not named.
+     */
     function announce(seat: HTMLElement): void {
+        named = seat;
+        window.clearTimeout(nameTimer);
+        nameTimer = window.setTimeout(() => {
+            if (named?.isConnected && !named.hasAttribute("data-dock-leaving")) speak(named);
+            named = null;
+        });
+    }
+
+    function speak(seat: HTMLElement): void {
         const status = statusEl.value;
         if (!status) return;
         // The NAME is read, never written: an undeclared seat is named by its first
@@ -605,7 +625,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         if (run && focusSeat && performance.now() - focusAt < 100 && engineScroll(run)) {
             const seat = focusSeat;
             focusSeat = null;
-            reach(seat, focusRing);
+            reach(seat, focusRing, false, true);
             return;
         }
         // Every other scroll (the carrier's travel, a hand's, a wheel's) is where the run stands.
@@ -1052,6 +1072,11 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
      * it waits for the lift, and the click lands on the seat that was pressed.
      * [2026-12-07 · 11.2.2] ~~A focus reaches only when the engine marks it visible~~: a
      * script's focus after a press reached nothing; the held run now keeps the press.
+     *
+     * A dock inside a seat of this one names its own seats, so this run reaches for it and
+     * stays quiet: for a press there, and for the focus that dock hands its folded face when
+     * the press is on this one. The focus a held button gives is quiet too: its click names
+     * the seat.
      */
     function onActivate(event: Event): void {
         const run = runEl.value;
@@ -1066,7 +1091,8 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
             focusAt = performance.now();
             engineScroll(run);
         }
-        reach(seat, ring);
+        const dock = event.composedPath().find((el) => el instanceof Element && el.matches(".glass-dock"));
+        reach(seat, ring, false, dock !== run.closest(".glass-dock") || (event.type === "focusin" && pressing));
     }
 
     /**
@@ -1270,6 +1296,7 @@ export function useDockRun(options: UseDockRunOptions): UseDockRunReturn {
         run?.removeEventListener("scroll", onScroll);
         window.clearTimeout(settleTimer);
         window.clearTimeout(restTimer);
+        window.clearTimeout(nameTimer);
         run?.removeEventListener("touchend", onTouchEnd);
         run?.removeEventListener("touchcancel", onTouchEnd);
         cancelAnimationFrame(firstFrame);
