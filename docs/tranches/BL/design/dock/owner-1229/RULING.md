@@ -92,3 +92,7 @@ What it asks of the new dock, as gates, in WebKit and Chromium, with 90 elements
 1. The first frame of a fold, an open, a parting and a choice reads everything first and writes once: at most one forced restyle and one layout.
 2. A property the dock writes on its root is registered with `inherits: false` where no child reads it, or is written on the part that reads it.
 3. The proof is that frame's whole time and all style time over the move, beside 11.4.1's, and not the count of forced passes alone: today a cure that took 32 forced passes away saved no time (`design/dock/morph-reads/`).
+
+## The owner's answers of 13:44, 2026-12-30
+
+"these tabs don't fill properly; why can I not click and drag with a magnifying lens like facility like in ios27 safari", "I can't see much of a difference in the dock variants, I'm guessing middle is good--colour should be none, right?" Ruled: the middle glass and no colour, for every site; the two switches leave the demo. The lens magnifies and is on by default, on tabs and on a dock's places. The chosen shape stands evenly in its track. Through atlas, 13:46: no effusive shading; side docks hold every icon inside the round ends. The work is in `lens/`.
