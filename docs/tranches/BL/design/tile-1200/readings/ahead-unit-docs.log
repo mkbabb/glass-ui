@@ -1,12 +1,20 @@
 
  RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-1200/trees/a
 
- ❯ tests/gates/boot-graph.test.ts (14 tests | 1 failed) 137ms
-     × the eager graph stays under the modulepreload and byte ceilings 6ms
- ❯ tests/styles/dissolve.test.ts (21 tests | 1 failed) 100ms
+ ❯ tests/styles/dissolve.test.ts (21 tests | 1 failed) 108ms
      × owns the root's OWN reduced-motion exit — the material release and the fade survive 8ms
+ ❯ tests/gates/boot-graph.test.ts (14 tests | 2 failed) 114ms
+     × the dist-demo it measures is NEWER than every source it is built from 18ms
+     × the eager graph stays under the modulepreload and byte ceilings 6ms
 
-⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the dist-demo it measures is NEWER than every source it is built from
+AssertionError: dist-demo/index.html is STALE (built 2026-12-29T22:35:12.681Z, newest source 2026-12-30T00:26:52.893Z) — run `npm run demo:dist:build`; a stale build greens a regressed graph: expected 1798583712681.7693 to be greater than 1798590412893.9795
+ ❯ tests/gates/boot-graph.test.ts:723:11
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
 
  FAIL  tests/gates/boot-graph.test.ts > gate:boot-graph — build arm > the eager graph stays under the modulepreload and byte ceilings
 AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 586319 B: expected 586319 to be less than or equal to 577536
@@ -18,7 +26,7 @@ AssertionError: eager graph: 67 modulepreloads + 1 entry = 68 files / 586319 B: 
     745|     });
     746| });
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
 
  FAIL  tests/styles/dissolve.test.ts > the vaporize — composition with the reveal it does not replace > owns the root's OWN reduced-motion exit — the material release and the fade survive
 AssertionError: expected '| AUTH-3 | `glass/dissolve.css:274-28…' to contain '480b6485'
@@ -34,11 +42,11 @@ Received: "| AUTH-3 | `glass/dissolve.css:274-288` | `.glass-vaporize[data-state
     478|             createHash("sha256").update(carveText).digest("hex").slice…
     479|         );
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
 
 
- Test Files  2 failed | 22 passed (24)
-      Tests  2 failed | 209 passed | 1 expected fail | 1 skipped (213)
-   Start at  17:38:40
-   Duration  11.75s (transform 1.35s, setup 1.22s, import 7.97s, tests 4.78s, environment 5.30s)
+ Test Files  2 failed | 6 passed (8)
+      Tests  3 failed | 105 passed | 1 skipped (109)
+   Start at  20:24:28
+   Duration  3.28s (transform 1.24s, setup 384ms, import 1.98s, tests 1.28s, environment 1.68s)
 

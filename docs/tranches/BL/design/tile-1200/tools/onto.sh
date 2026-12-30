@@ -1,5 +1,5 @@
 #!/bin/bash
-# onto.sh: lays the lanes ahead (ahead.sh), then this lane's cure on them on branch `work`, its five conflicts settled by resolve.py
+# onto.sh: lays the lanes ahead (ahead.sh), then this lane's cure on them on branch `work`, its six conflicts settled by resolve.py
 set -euo pipefail
 D=/Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-1200; T=$D/trees/t; A=$D/trees/a
 g() { git -C "$A" -c user.name=seat -c user.email=seat@local -c core.editor=true "$@"; }

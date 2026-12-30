@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 69d5bcfe105e3889b44b839f04042cb3dccee586..f4ae1c15e4e4266d1ad55e00a65d52a60aed4f18 100644
+index 69d5bcfe105e3889b44b839f04042cb3dccee586..1ae91650c0eaabccd64fb563c6736c45967346a8 100644
 --- a/README.md
 +++ b/README.md
 @@ -230,9 +230,9 @@ Five tiers with 1:1 alignment across opacity, blur, background, border, and shad
@@ -10,30 +10,34 @@ index 69d5bcfe105e3889b44b839f04042cb3dccee586..f4ae1c15e4e4266d1ad55e00a65d52a6
 +**Seated controls.** A plate that hosts controls as its chrome carries `data-seats`: a SegmentedTabs track, a ToggleGroup item, an Input or Textarea and a Select trigger inside it draw no plate of their own (no fill, rim, recess or backdrop). A field or a Select trigger there is one edge in the perimeter ink, so a field shown with neither a placeholder nor an icon still reads as a field. A selected tab stands by a 1px edge in the same ink, and a chosen toggle item keeps its fill and its perimeter. The seat carries the perimeter rung at 0.55, the page's own value, so every edge in it that reads the rung (a checkbox's, a radio's and a switch's too) holds 3:1 or more against a glass plate. The Popover's content and the GlassDock seat their controls; put `data-seats` on a plate of your own to seat glass controls in it.
  
 -**A toggle's own colour.** `--toggle-tint` on a ToggleGroupItem, or on the group, colours the item while it is on: the fill at 20%, the rim at 55%, and the words in the same hue. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a pressed item takes the page's ink. Your own `background-color` on a pressed item replaces the fill; `--toggle-tint` spares you the rule.
-+**A toggle's own colour.** `--selection-tone` on a ToggleGroupItem, or on the group, colours the item while it is chosen: a 2px perimeter, the fill at 20%, and the words in the same hue. The perimeter carries the choice and reads 3:1 or more in any colour. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a chosen item takes the page's ink. Your own `background-color` on a chosen item replaces the fill and leaves the perimeter. `--toggle-tint` is read where no tone is set.
++**A toggle's own colour.** `--selection-tone` on a ToggleGroupItem, or on the group, colours the item while it is chosen: a 2px perimeter, the fill at 20%, and the words in the same hue. The perimeter carries the choice and reads 3:1 or more in any colour, on the page and on a plate over any ground. It is drawn over a border of your own. The words' lightness and chroma are bounded, so any colour reads 4.5:1 or more, hovered too, on the page and inside a Popover over any ground. Unset, a chosen item takes the page's ink. Your own `background-color` on a chosen item replaces the fill and leaves the perimeter. `--toggle-tint` is read where no tone is set.
  
  **Glass with no GPU.** Where a browser composites on the CPU, one full-bleed blurred plate halves the frame rate. Add `glassPowerSyncScript()` (from `@mkbabb/glass-ui/dark`) to your document head beside `darkModeSyncScript()`, and call `confirmGlassPower()` once your app has mounted. A browser with neither WebGL nor WebGPU then carries `data-glass-power="low"` on `<html>`, and every plate paints as the solid card with no blur, as it does under Reduce Transparency. A browser that draws WebGL in software reads as capable and keeps the blur. The mark does not reach a shadow root: its rules start at `:root`, which matches nothing in there. Set `--glass-level: 0` on the host for solid cards inside one; set on the page round it, it stops at the host in some WebKit builds.
  
 diff --git a/src/components/toggle-group/README.md b/src/components/toggle-group/README.md
-index 93870615bddea8d5abd04d8456efe0fa380a53c9..419f36b9c1d0ba31de3de6463fa227e27e12abb1 100644
+index 93870615bddea8d5abd04d8456efe0fa380a53c9..8b9ac1f178170a86905344c388222246280eba8d 100644
 --- a/src/components/toggle-group/README.md
 +++ b/src/components/toggle-group/README.md
-@@ -18,6 +18,23 @@ you put there; text that a component of yours renders with no element round it i
+@@ -18,6 +18,27 @@ you put there; text that a component of yours renders with no element round it i
  A label that is cut keeps its whole text for a screen reader; give the item a Tooltip if
  people need to read the rest.
  
 +## The chosen item
 +
-+A chosen item draws a 2px perimeter just inside its own box, at 3:1 or more against what it
-+stands on, and nothing in it moves. The perimeter carries the choice; the fill under it is
-+decoration, so a `background` of your own on a chosen item replaces the fill and leaves the
-+edge. The perimeter follows the item's corner, and it is the item's `::before`, so leave that
++A chosen item draws a 2px perimeter just inside its own box, at 3:1 or more on the page and
++on a glass plate, and nothing in it moves. It is drawn over the inner pixel of any border you
++give the item, and fades in over it. On an item with `border: 0` it stands a pixel outside the
++box. An item that clips (`overflow: hidden`, `content-visibility: auto`) cuts it at a border of
++your own, so one pixel shows inside your border. A picture that covers the whole item covers the inner pixel, so leave it 2px
++of room. The perimeter carries the choice; the fill under it is decoration, so a
++`background` of your own on a chosen item replaces the fill and leaves the edge. The
++perimeter follows the item's corner, and it is the item's `::before`, so leave that
 +pseudo-element to glass.
 +
 +`--selection-tone`, on the group or on an item, sets its colour. Glass darkens the tone in
-+light and lightens it in dark until the edge reads at 3:1. The fill is a tint of the same
-+tone, and on a one-line item the words take its hue. `--toggle-tint` still works where no
-+tone is set.
++light and lightens it in dark until the edge reads at 3:1, and in dark it takes some colour
++out of a very vivid one. The fill is a tint of the same tone, and on a one-line item the
++words take its hue. `--toggle-tint` still works where no tone is set.
 +
 +To style a chosen item yourself, `[aria-checked="true"]` (`type="single"`) and
 +`[aria-pressed="true"]` (`type="multiple"`) hold in every case. A Tooltip or Popover trigger
@@ -42,7 +46,7 @@ index 93870615bddea8d5abd04d8456efe0fa380a53c9..419f36b9c1d0ba31de3de6463fa227e2
  ## Tiles
  
  ```vue
-@@ -30,10 +47,8 @@ people need to read the rest.
+@@ -30,10 +51,8 @@ people need to read the rest.
  ```
  
  The grid and its gap are yours. The tile brings the rest: a column of text, its padding, the
@@ -203,7 +207,7 @@ index ae25249d0d02b2dc292ff3892e09a27199b1707f..b7aec9b28de7ebf50919d01a31a879dd
              border-style: solid !important;
              border-width: 2px !important;
 diff --git a/src/styles/glass/control-surfaces.css b/src/styles/glass/control-surfaces.css
-index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341a00df83b 100644
+index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..a08c1212a960515788155108736159f323376786 100644
 --- a/src/styles/glass/control-surfaces.css
 +++ b/src/styles/glass/control-surfaces.css
 @@ -123,20 +123,10 @@
@@ -230,7 +234,7 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
          --control-surface-rim: color-mix(
              in oklab,
              var(--foreground) calc(var(--ink-perimeter) * 100%),
-@@ -159,47 +149,87 @@
+@@ -159,47 +149,92 @@
  
      /* SEATED (glass/glass-capsule.css): a control surface in a plate draws no fill, rim
         or backdrop of its own, and its hover still steps the fill. Its edge is the
@@ -256,14 +260,20 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
          --control-surface-rim: transparent;
      }
  
-+    /* THE CHOSEN ITEM of a ToggleGroup draws a 2px perimeter, whatever its form: its 1px
-+       edge takes the selection ink and a layer adds the other pixel inside it, so nothing
-+       in the item moves. The layer lies on the item's own box with the item's own corner,
-+       and its clear border stands over the edge, so the pixel follows any corner a site
-+       gives the item. The perimeter carries the choice; the fill under it is a tint, which a
-+       site may replace. The ink is the item's tone (`--selection-tone`, else the
-+       `--toggle-tint` a toggle takes, else the foreground) made solid, its lightness held
-+       away from the plate, so any hue keeps 3:1. The choice is read from the ARIA the group
++    /* THE CHOSEN ITEM of a ToggleGroup draws a 2px perimeter, whatever its form: a layer over
++       the item's 1px edge paints both pixels, so nothing in the item moves and the line holds
++       where a site colours the border or takes it off. The layer has the item's own corner,
++       and it fades in and out over whatever edge is there. The item's own rim takes the ink
++       under it, for an item that clips (`overflow: hidden`, `content-visibility: auto`) and so
++       cuts the layer at its border. A border colour of a site's is left alone: a rule that
++       took it over would change it in one frame, since WebKit drops a border colour's
++       transition while a registered colour on the same element moves. The perimeter carries
++       the choice; the fill under it is a tint, which a site may replace.
++       The ink is the item's tone (`--selection-tone`, else the `--toggle-tint` a toggle
++       takes, else the foreground) made solid, its lightness held away from the plate. In
++       dark its chroma is held too: a colour past the screen's range is clipped to it, and
++       the clip darkens it. So any tone keeps 3:1 on the page and on a plate over any ground
++       (tests/styles/material-bound.test.ts). The choice is read from the ARIA the group
 +       writes, since a Tooltip or Popover trigger around an item writes its own `data-state`
 +       over the item's. */
 +    .toggle-group__item {
@@ -272,18 +282,17 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
 +        position: relative;
 +    }
 +    .dark .toggle-group__item {
-+        --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1);
++        --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) min(c, 0.2) h / 1);
 +    }
 +    .toggle-group__item::before,
 +    .toggle-group__item[data-shape="cell"]::after {
 +        content: "";
 +        position: absolute;
 +        inset: -1px;
-+        border: 1px solid transparent;
 +        border-radius: inherit;
 +        box-shadow:
-+            inset 0 0 0 1px var(--_item-ink),
-+            inset 0 0 0 2px transparent;
++            inset 0 0 0 1px transparent,
++            inset 0 0 0 2px var(--_item-ink);
 +        opacity: 0;
 +        pointer-events: none;
 +        --_transition-reduced:
@@ -337,7 +346,7 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
          /* The muted ink a tile's second row reads holds 4.5:1 over the selected fill too. */
          --muted-foreground: var(--on-glass-muted-strong);
          --control-surface-bg: transparent;
-@@ -213,61 +243,34 @@
+@@ -213,61 +248,36 @@
          --glass-rim-top: 0 0 #0000;
          --glass-rim-bottom: 0 0 #0000;
      }
@@ -393,7 +402,9 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
      }
      .toggle-group__item.control-surface[data-shape="cell"]:disabled:is([aria-checked="true"], [aria-pressed="true"]) {
 -        --_tile-ink: var(--_tile-edge);
++        /* See-through, so the layer alone draws it. */
 +        --_item-ink: var(--_tile-edge);
++        --control-surface-rim: transparent;
      }
      .toggle-group__item[data-shape="cell"]:disabled:is([aria-checked="false"], [aria-pressed="false"])::after {
          opacity: 1;
@@ -405,13 +416,13 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
          .toggle-group__item[data-shape="cell"]:disabled {
              border-color: GrayText;
          }
-@@ -275,15 +278,18 @@
+@@ -275,15 +285,18 @@
  
      /* An invalid ToggleGroup (`controlStateAttrs` stamps the group, and it reaches the
         items by descent) colours each item's edge through the registered rim, so the edge
 -       fades to the invalid ink and back. */
-+       fades to the invalid ink and back. The chosen one's layer then draws both pixels of
-+       its ink inside that edge. */
++       fades to the invalid ink and back. The chosen one's layer then draws that edge too,
++       over a border of the site's own, and both pixels of its ink inside it. */
      .toggle-group[data-invalid] .toggle-group__item.control-surface {
          --control-surface-rim: var(--destructive);
      }
@@ -422,8 +433,8 @@ index 5d5eed9d7b2f67b687681abb51b07bf0c7f32e4c..ae55a2d03333a3b51549137db781f341
 -        box-shadow: inset 0 0 0 1px var(--_tile-ink);
 +    .toggle-group[data-invalid] .toggle-group__item::before {
 +        box-shadow:
-+            inset 0 0 0 1px var(--_item-ink),
-+            inset 0 0 0 2px var(--_item-ink);
++            inset 0 0 0 1px var(--destructive),
++            inset 0 0 0 3px var(--_item-ink);
      }
  
      /* Keyboard-focus ring only. Was bare `:focus` (showed the
@@ -441,10 +452,10 @@ index 72f2c170795ff0402215d7691256f7485ba57f4c..27155b9f1b96fe322a41317d946e3e15
              :where(.toggle-group__item[data-shape="cell"])::after {
              transition: var(--_transition-reduced);
 diff --git a/tests/components/ui/toggle-group/ToggleGroup.test.ts b/tests/components/ui/toggle-group/ToggleGroup.test.ts
-index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..a29026e5b0fb84a657ce518cf6c3c5082a8522b9 100644
+index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..bf126f6004670a3e35cd21a05dbe920728423998 100644
 --- a/tests/components/ui/toggle-group/ToggleGroup.test.ts
 +++ b/tests/components/ui/toggle-group/ToggleGroup.test.ts
-@@ -390,26 +390,31 @@ describe("W-TOGGLE-ROW — the selection row", () => {
+@@ -390,26 +390,38 @@ describe("W-TOGGLE-ROW — the selection row", () => {
       * MUTATION BITES: restore `nowrap` or drop `flex-wrap` → RED · re-add any
       * `+ 0.25rem` / `+ var(--radius-inset)` corner → RED · give the group back a
       * `background`/`border-radius` → RED. */
@@ -463,7 +474,14 @@ index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..a29026e5b0fb84a657ce518cf6c3c508
 +        const chosen = ':is([aria-checked="true"], [aria-pressed="true"])';
 +        const register = flat(readFileSync("src/styles/glass/control-surfaces.css", "utf8"));
 +        expect(register).toContain(".toggle-group__item { --_item-tone: var(--selection-tone, var(--toggle-tint, var(--foreground))); --_item-ink: oklch(from var(--_item-tone) min(l, 0.42) c h / 1); position: relative; }");
-+        expect(register).toContain(".dark .toggle-group__item { --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) c h / 1); }");
++        expect(register).toContain(".dark .toggle-group__item { --_item-ink: oklch(from var(--_item-tone) max(l, 0.8) min(c, 0.2) h / 1); }");
++        // the layer goes over a border of the site's: no rule takes the border's colour, which
++        // would change in one frame
++        expect(register).not.toMatch(/\.toggle-group__item[^{}]*\{[^{}]*border-color:[^;]*!important/);
++        // the layer paints both pixels itself
++        const layer = register.slice(register.indexOf(".toggle-group__item::before"));
++        expect(layer).toContain("box-shadow: inset 0 0 0 1px transparent, inset 0 0 0 2px var(--_item-ink);");
++        expect(layer).toContain('.toggle-group[data-invalid] .toggle-group__item::before { box-shadow: inset 0 0 0 1px var(--destructive), inset 0 0 0 3px var(--_item-ink); }');
 +        expect(register).toContain(`.toggle-group__item.control-surface${chosen} { --control-surface-rim: var(--_item-ink); }`);
 +        expect(register).toContain(`.toggle-group__item${chosen}::before { opacity: 1; }`);
 +        // nothing keys the choice on `data-state`, which a trigger round an item overwrites
@@ -493,7 +511,7 @@ index a54015bc344cedf2b26dfa1ea48497e575f5cc5f..a29026e5b0fb84a657ce518cf6c3c508
  
      // A pick recolours fill, rim and label at once; the register the item composes
 diff --git a/tests/styles/material-bound.test.ts b/tests/styles/material-bound.test.ts
-index 283ed9adf5f294f19f12b70ed68d356b922d798a..ec88d5c5021f20ab4c1f49d8d876d593e3680907 100644
+index 283ed9adf5f294f19f12b70ed68d356b922d798a..3559ee6a4d992632e7b9d800e34ba879578001d7 100644
 --- a/tests/styles/material-bound.test.ts
 +++ b/tests/styles/material-bound.test.ts
 @@ -137,7 +137,7 @@ describe("the inks over a dark plate's strongest fills hold, over white", () =>
@@ -523,3 +541,37 @@ index 283ed9adf5f294f19f12b70ed68d356b922d798a..ec88d5c5021f20ab4c1f49d8d876d593
      it("declares three arms: light, dark, and seated in dark", () => {
          expect(arms).toHaveLength(3);
          expect(darkPage.selector).toContain(":where(.dark)");
+@@ -196,6 +196,33 @@ describe("a tinted toggle's words hold 4.5:1 for every tint, hovered", () => {
+     });
+ });
+ 
++// The perimeter carries the choice, so its ink (glass/control-surfaces.css) is read over every
++// colour CSS can name, those past sRGB too, which a screen clips: against the page, and against
++// a plate at the bound over the worst ground.
++describe("a chosen toggle's perimeter holds 3:1 in every tone", () => {
++    const register = readFileSync("src/styles/glass/control-surfaces.css", "utf8").replace(/\/\*[\s\S]*?\*\//g, "");
++    const inks = [...register.matchAll(/--_item-ink: oklch\(from var\(--_item-tone\) (min|max)\(l, ([\d.]+)\) (?:c|min\(c, ([\d.]+)\)) h \/ 1\)/g)].map(
++        ([, side, l, c]) => ({ side, l: Number(l), c: Number(c ?? Infinity) }),
++    );
++    const upTo = (n: number, by: number): number[] => Array.from({ length: Math.round(n / by) + 1 }, (_, i) => i * by);
++    const tones = upTo(1, 0.1).flatMap((l) => upTo(0.4, 0.05).flatMap((c) => upTo(350, 10).map((h): Lch => [l, c, h])));
++    const least = (ink: (typeof inks)[number], ground: Rgb): number =>
++        Math.min(...tones.map(([l, c, h]) => contrast(rgb(`oklch(${Math[ink.side as "min" | "max"](l, ink.l)} ${Math.min(c, ink.c)} ${h})`), ground)));
++    it("declares an ink for light and one for dark", () => {
++        expect(inks.map(({ side }) => side)).toEqual(["min", "max"]);
++    });
++    it("light: on the page, and seated over black", () => {
++        expect(least(inks[0], rgb(read(colours, "--card")))).toBeGreaterThanOrEqual(3);
++        const plate = over(rgb(read(colours, "--card")), bound, [0, 0, 0]);
++        expect(least(inks[0], plate)).toBeGreaterThanOrEqual(3);
++    });
++    it("dark: on the page, and seated over white", () => {
++        expect(least(inks[1], rgb(read(dark, "--card")))).toBeGreaterThanOrEqual(3);
++        const plate = over(rgb(read(dark, "--card")), bound, [1, 1, 1]);
++        expect(least(inks[1], plate)).toBeGreaterThanOrEqual(3);
++    });
++});
++
+ // A plate colour takes the card of the scope that declares it, so a `.dark` element below the
+ // light arm declares each again. It stands in two places: under a light page's root, and in a shadow
+ // root, where `:root` matches nothing and the host carries the light arm.

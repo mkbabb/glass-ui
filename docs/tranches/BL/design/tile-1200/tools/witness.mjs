@@ -1,4 +1,4 @@
-// witness.mjs --label cure|base|ahead --engine chromium|webkit [--shots 1]
+// witness.mjs --label cure|base|ahead --engine chromium|webkit [--shots 1] [--cell 'light 1440 fine,...']
 // One browser, one context per cell (light and dark, 1440 and 390, fine and coarse), each closed
 // in a finally. Serves trees/dist-<label> from this process. Writes readings/<label>-<engine>.json;
 // prints each FAIL; exit 1 on one. Contrast is read off painted pixels at 2x.
@@ -8,12 +8,17 @@
 //  card       a Card's role, tabindex and aria-selected are the page's; glass writes none; a stray `selected` does nothing
 //  chosen     a chosen item's 2 px perimeter, 3:1 against what it stands on, on every side, and its words at 4.5:1
 //  site       a site's [data-state="on"] background or edge replaced, the perimeter still carries the choice
-//  own edge   a site's own border at rest (1, 1.5 and 2 px, a clear one, one on an item that clips, by overflow and by content-visibility): both pixels are the ink itself,
-//             by colour, so a border that happens to read 3:1 is not counted; in an invalid group, red and then both
+//  own edge   a site's own border at rest (1, 1.5 and 2 px, a clear one): two pixels of the ink itself, read by colour, so a border that
+//             happens to read 3:1 is not counted; on an item that clips (by overflow, by content-visibility) the border stays and one
+//             pixel of ink stands inside it; in an invalid group, red and then two of ink
 //  vivid      three tones past sRGB in a Popover, over white in dark and over black in light: 3:1 against the plate
 //  still      a pick moves no box, and neither does more contrast
 //  red        an invalid item keeps its red edge, chosen or not, and under more contrast
 //  motion     what a pick and an invalid flip animate: colour and opacity alone, none past 200 ms, nothing cut
+//  fade       a pick and a leave by the pointer (a tap where coarse), with and without a border of the site's own, on an item that
+//             clips and on a tile. What an edge shows is its border with the layer's opacity of ink over it: at the moment the choice
+//             flips it is what it was, it goes one way to its end, and the layer's one fade is not cut; a clipped border never changes.
+//             Painted too, the outer pixel and the inner one, held at 0, 60 and 90 ms
 //  forced     under forced colours the chosen item is marked and the others are not (Chromium)
 import { createRequire } from "node:module";
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -23,7 +28,7 @@ import { serve } from "./serve.mjs";
 const L = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(`${L}/trees/t/package.json`);
 const pw = require("playwright"), { PNG } = require("pngjs");
-const o = { label: "cure", engine: "chromium", shots: "" };
+const o = { label: "cure", engine: "chromium", shots: "", cell: "" };
 for (let i = 2; i < process.argv.length; i += 2) o[process.argv[i].slice(2)] = process.argv[i + 1];
 const out = [];
 const lin = (c) => ((c /= 255) <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
@@ -38,6 +43,7 @@ const browser = await pw[o.engine].launch();
 try {
     for (const scheme of ["light", "dark"]) for (const width of [1440, 390]) for (const coarse of [false, true]) {
         const cell = `${scheme} ${width} ${coarse ? "coarse" : "fine"}`;
+        if (o.cell && !o.cell.split(",").includes(cell)) continue;
         const ctx = await browser.newContext({ viewport: { width, height: 900 }, deviceScaleFactor: 2, hasTouch: coarse, isMobile: coarse, colorScheme: scheme });
         try {
             const pg = await ctx.newPage(); pg.setDefaultTimeout(15000);
@@ -112,11 +118,11 @@ try {
             const rest = await edge(T("main", "day")); check("not chosen, no perimeter", least(rest, "px") < 2, Object.values(rest).map((s) => s.px));
             if (!coarse) for (const [name, s] of [["on a Card", "main"], ["toned pale and clear", "tone1"]]) { await T(s).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await T(s).hover(); await pg.waitForTimeout(350); await chosen(`${name}, hovered`, T(s)); await pg.mouse.down(); await pg.waitForTimeout(350); await chosen(`${name}, pressed`, T(s)); await pg.mouse.move(0, 0); await pg.mouse.up(); }
             for (const k of ["clear", "flood", "edgeless", "round", "cut"]) {
-                const e = await edge(T(`site-${k}`)), want = k === "edgeless" ? 1 : 2;
+                const e = await edge(T(`site-${k}`)), want = 2;
                 check(`site ${k}`, least(e, "peak") >= 3 && least(e, "px") >= want, Object.fromEntries(Object.entries(e).map(([s, v]) => [s, [v.peak, v.px]])));
             }
             // a border of the site's own, under the layer: the run is half pixels from half a pixel outside
-            for (const [k, re] of [["site-rest", /^g{0,2}iiii[.g]*$/], ["site-haze", /^g{0,2}iiii[.g]*$/], ["tile-rest", /^g{0,2}iiii[.g]*$/], ["site-cutrest", /^g{0,2}iiii[.g]*$/], ["site-skip", /^g{0,2}iiii[.g]*$/], ["site-thin", /^g{0,2}\.?i{4,5}[.g]*$/], ["site-two", /^g{0,2}i{6}[.g]*$/], ["rest-invalid", /^g{0,2}r{2}iiii[.g]*$/], ["invalid", /^g{0,2}r{2}iiii[.g]*$/]]) {
+            for (const [k, re] of [["site-rest", /^g{0,2}iiii[.g]*$/], ["site-haze", /^g{0,2}iiii[.g]*$/], ["tile-rest", /^g{0,2}iiii[.g]*$/], ["site-cutrest", /^g{0,2}[.g]{2}ii[.g]*$/], ["site-skip", /^g{0,2}[.g]{2}ii[.g]*$/], ["site-thin", /^g{0,2}[.g]{0,2}iiii[.g]*$/], ["site-two", /^g{0,2}\.\.iiii[.g]*$/], ["rest-invalid", /^g{0,2}r{2}iiii[.g]*$/], ["invalid", /^g{0,2}r{2}iiii[.g]*$/]]) {
                 const e = await own(T(k)); check(`own edge ${k}`, Object.values(e).every((r) => re.test(r)), e);
             }
             { const e = await own(T("site-mark")); check("own mark alone, both pixels off", Object.values(e).every((r) => !r.includes("i")), e); }
@@ -147,6 +153,49 @@ try {
                     check(`motion ${act} ${reducedMotion}`, m.length > 0 && m.every((x) => x.ms <= 200 && !/transform|scale|translate|width|height|inset|padding|margin|radius/.test(x.on)) && (act !== "pick" || m.some((x) => x.on === "::before opacity")) && (act === "pick" || m.some((x) => x.on === "::before box-shadow")), [...new Set(m.map((x) => `${x.on} ${x.ms}`))]);
                 }
                 await pg.evaluate(() => window.__set("week")); await pg.waitForTimeout(250);
+                for (const s of ["main", "site-rest", "site-cutrest", "tile-rest"]) for (const [to, from] of [["day", "week"], ["week", "day"]]) {
+                    await T(s).evaluate((e) => e.scrollIntoView({ block: "center", behavior: "instant" })); await pg.waitForTimeout(80);
+                    await pg.evaluate(([s, to, from]) => {
+                        const g = Object.assign(document.createElement("canvas"), { width: 1, height: 1 }).getContext("2d", { willReadFrequently: true });
+                        const px = (c) => { g.clearRect(0, 0, 1, 1); g.fillStyle = c; g.fillRect(0, 0, 1, 1); return [...g.getImageData(0, 0, 1, 1).data]; };
+                        window.__fade = Object.fromEntries([["picked", to], ["left", from]].map(([k, t]) => {
+                            const e = document.querySelector(`[data-s="${s}"] [data-t="${t}"]`), read = () => [px(getComputedStyle(e).borderLeftColor), +getComputedStyle(e, "::before").opacity], o = { was: read(), runs: 0, cuts: 0, ran: [], frames: [] };
+                            const mine = (f) => (v) => v.target === e && v.pseudoElement === "::before" && v.propertyName === "opacity" && o.at && f(v);
+                            e.addEventListener("transitionrun", mine(() => o.runs++)); e.addEventListener("transitioncancel", mine(() => o.cuts++)); e.addEventListener("transitionend", mine((v) => o.ran.push(Math.round(v.elapsedTime * 1000))));
+                            new MutationObserver(() => { if (o.at) return; o.at = read(); const f = () => { o.frames.push(read()); if (o.frames.length < 90) requestAnimationFrame(f); }; requestAnimationFrame(f); }).observe(e, { attributes: true, attributeFilter: ["aria-checked"] });
+                            o.end = () => { o.now = read(); const { end, ...r } = o; return r; }; return [k, o];
+                        }));
+                    }, [s, to, from]);
+                    // the press lands while the hover's fill is still moving
+                    if (coarse) await T(s, to).tap(); else { const b = await T(s, to).boundingBox(); await pg.mouse.move(b.x + b.width / 2, b.y + b.height / 2); await pg.waitForTimeout(40); await pg.mouse.down(); await pg.mouse.up(); }
+                    await pg.waitForTimeout(500);
+                    const f = await pg.evaluate(() => ({ picked: window.__fade.picked.end(), left: window.__fade.left.end() })), ink = await inkOf(T(s, to), "--_item-ink");
+                    const rest = await inkOf(T(s, from), "--_item-ink"), clips = s === "site-cutrest";
+                    const flat = (c) => c.slice(0, 3).map((v) => (v * c[3]) / 255).concat(c[3]); // premultiplied, so a faint colour is near none
+                    const seen = ([c, o], k) => { const b = flat(c), i = k === "picked" ? ink : rest; return clips ? b : b.map((v, n) => v * (1 - o) + [i[0], i[1], i[2], 255][n] * o); };
+                    const far = (a, b) => Math.max(...a.map((v, i) => Math.abs(v - b[i])));
+                    for (const [k, r] of Object.entries(f)) {
+                        const was = seen(r.was, k), now = seen(r.now, k), span = far(was, now), run = (r.frames ?? []).map((c) => far(was, seen(c, k)));
+                        // each frame's way from the start, which only grows, and the layer's own opacity the same
+                        const back = run.some((v, i) => i && v < run[i - 1] - 6), ups = r.frames.map(([, o]) => (k === "picked" ? o : 1 - o)), dip = ups.some((v, i) => i && v < ups[i - 1] - 0.02);
+                        const clock = reducedMotion === "reduce" ? r.ran[0] <= 200 : r.ran[0] >= 145 && r.ran[0] <= 181;
+                        check(`fade ${s} ${k} ${to} ${reducedMotion}`, r.at && far(was, seen(r.at, k)) <= 3 && Math.abs(r.at[1] - r.was[1]) < 0.02 && Math.abs(r.now[1] - r.was[1]) === 1 && (clips ? Math.max(span, ...run) <= 3 : span > 40) && !back && !dip && r.runs === 1 && r.cuts === 0 && r.ran.length === 1 && clock, { was: r.was, at: r.at, now: r.now, runs: r.runs, cuts: r.cuts, ms: r.ran, gone: [...new Set(run.map((v) => Math.round(v)))], layer: [...new Set(ups.map((v) => +v.toFixed(2)))] });
+                    }
+                    await pg.mouse.move(0, 0); await pg.waitForTimeout(250);
+                }
+                // painted: the middle of the outer pixel and of the inner one, the clock held
+                if (reducedMotion === "no-preference") for (const k of ["rest", "cutrest"]) for (const [name, t] of [["picked", "day"], ["left", "week"]]) {
+                    const at = async () => { const { b, at } = await shot(T(`site-${k}`, t)), y = b.y + b.height / 2; return [at(b.x + 0.25, y), at(b.x + 1.25, y)]; }, was = await at(), run = [];
+                    for (const ms of [0, 60, 90]) {
+                        await pg.evaluate(async ([k, ms]) => { await window.__mine(k, "day"); void document.body.offsetWidth; for (const a of document.getAnimations()) { a.pause(); a.currentTime = ms; } }, [k, ms]);
+                        run.push(await at()); await pg.evaluate(async (k) => { for (const a of document.getAnimations()) a.finish(); await window.__mine(k, "week"); }, k); await pg.waitForTimeout(300);
+                    }
+                    await pg.evaluate((k) => window.__mine(k, "day"), k); await pg.waitForTimeout(300); const end = await at(); await pg.evaluate((k) => window.__mine(k, "week"), k); await pg.waitForTimeout(300);
+                    for (const [n, px] of [[0, "outer"], [1, "inner"]]) {
+                        const d = (c) => Math.hypot(...c[n].map((v, i) => v - was[n][i])), [a, b, c] = run.map(d), e = d(end), still = k === "cutrest" && n === 0;
+                        check(`fade painted site-${k} ${name}, ${px}`, still ? Math.max(a, b, c, e) <= 6 : a <= 6 && b > a && c > b && c <= e + 6 && e > 40, { was: was[n], run: run.map((r) => r[n]), end: end[n] });
+                    }
+                }
             }
             if (o.engine === "chromium") {
                 await pg.emulateMedia({ forcedColors: "active", reducedMotion: "no-preference" }); await pg.waitForTimeout(300);

@@ -390,9 +390,20 @@ index 0019b9886670712513905755132f266382edb10a..5b41ff385c28fed5dd4166311ffbccd2
      semantics?: SegmentedTabsSemantics;
      /** Selection follows focus by default; manual mode activates with Enter/Space. */
 diff --git a/tests-visual/_r4-shell-config-capture.spec.ts b/tests-visual/_r4-shell-config-capture.spec.ts
-index 5285b136a19f14f27c40e46705802779f43f38d7..89ce90b698b2835afa14f9476f75e7889c957f4f 100644
+index 5285b136a19f14f27c40e46705802779f43f38d7..6803342c5ced127588091562abb4c41f30e2834c 100644
 --- a/tests-visual/_r4-shell-config-capture.spec.ts
 +++ b/tests-visual/_r4-shell-config-capture.spec.ts
+@@ -38,8 +38,8 @@ async function openConfigurator(page: Page) {
+ /** Read the structural facts the user audit binds:
+  *   - the gear trigger carries aria-expanded reflecting the open state;
+  *   - the FIRST control row in the editor is "Dark mode" (dark-at-TOP, R4-3);
+- *   - the Preset + Density rows render a SegmentedTabs strip (role=group), NOT a
+- *     radiogroup or bare buttons (R4-4). */
++ *   - the Preset + Density rows render a SegmentedTabs strip (role=radiogroup), NOT
++ *     bare buttons (R4-4). */
+ async function readEditorContract(page: Page) {
+     return page.evaluate(() => {
+         const dialog = document.querySelector('[role="dialog"]');
 @@ -58,9 +58,9 @@ async function readEditorContract(page: Page) {
          // Does the dialog still contain ANY radiogroup? (R4-4 — must be zero.)
          const radioGroups = dialog.querySelectorAll('[role="radiogroup"]').length;

@@ -40,18 +40,59 @@ FAIL chromium light 1440 fine site clear: {"left":[3.84,1],"right":[3.8,1],"top"
 FAIL chromium light 1440 fine site edgeless: {"left":[1.01,0],"right":[1.01,0],"top":[1.01,0],"bottom":[1.01,0]}
 FAIL chromium light 1440 fine site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL chromium light 1440 fine site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
-FAIL chromium light 1440 fine corner round: "....xxxxx............"
-FAIL chromium light 1440 fine corner cut: ".....xxx............."
+FAIL chromium light 1440 fine own edge site-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge site-haze: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge tile-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"........."}
+FAIL chromium light 1440 fine own edge site-cutrest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge site-skip: {"left":"gg..ggggg","right":"..ggggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL chromium light 1440 fine own edge site-thin: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge site-two: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge rest-invalid: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 fine own edge invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
+FAIL chromium light 1440 fine corner round: "....xxxx............."
+FAIL chromium light 1440 fine corner cut: "....xxxx............."
 FAIL chromium light 1440 fine corner clear: "....xxx.............."
 FAIL chromium light 1440 fine chosen, in a Popover: {"left":[5.11,1],"right":[5.13,1],"top":[5.14,1],"bottom":[5.14,1]}
+FAIL chromium light 1440 fine chosen, vivid p3red, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 fine chosen, vivid p3blue, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 fine chosen, vivid past, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 fine red painted, invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium light 1440 fine still under more contrast: ["[[17,17,55.56,40],[30,28.8,29.56,16.41],[80.56,17,68.77,40],[93.56,28.8,42.77,16.41],[157.33,17,75.27,40],[170.33,28.8,49.27,16.41]]","[[17,17,55.56,40],[30,28.8,29.56,16.41],[80.56,17,68.77,40],[93.56,28.8,42.77,16.41],[157.33,17,77.27,40],[171.33,28.8,49.27,16.41]]"]
 FAIL chromium light 1440 fine red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
-FAIL chromium light 1440 fine motion pick no-preference: [" color 180"," --control-surface-rim 180"," background-color 180"]
+FAIL chromium light 1440 fine red painted, invalid, more contrast: {"left":"gg.......","right":"gg.......","top":"r........","bottom":"r........"}
+FAIL chromium light 1440 fine red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"ggrrrr...","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium light 1440 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL chromium light 1440 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium light 1440 fine motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium light 1440 fine motion pick reduce: [" border-right-color 120"," --control-surface-rim 120"," background-color 120"," border-bottom-color 120"," border-left-color 120"," border-top-color 120"," color 120"]
+FAIL chromium light 1440 fine fade main picked day no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade main left day no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade main picked week no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade main left week no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 1440 fine fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 1440 fine motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"," color 120"]
 FAIL chromium light 1440 fine motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium light 1440 fine motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium light 1440 fine fade main picked day reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade main left day reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade main picked week reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade main left week reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 fine fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 fine fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium light 1440 coarse strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium light 1440 coarse read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium light 1440 coarse strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -90,18 +131,59 @@ FAIL chromium light 1440 coarse site clear: {"left":[3.84,1],"right":[3.85,1],"t
 FAIL chromium light 1440 coarse site edgeless: {"left":[1,0],"right":[1.01,0],"top":[1.01,0],"bottom":[1.01,0]}
 FAIL chromium light 1440 coarse site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL chromium light 1440 coarse site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL chromium light 1440 coarse own edge site-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge site-haze: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge tile-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge site-cutrest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge site-skip: {"left":"gg..ggggg","right":"..ggggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL chromium light 1440 coarse own edge site-thin: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge site-two: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge rest-invalid: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium light 1440 coarse own edge invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium light 1440 coarse corner round: "....xxxxx............"
 FAIL chromium light 1440 coarse corner cut: ".....xxx............."
 FAIL chromium light 1440 coarse corner clear: "....xxx.............."
 FAIL chromium light 1440 coarse chosen, in a Popover: {"left":[5.11,1],"right":[5.14,1],"top":[5.14,1],"bottom":[5.14,1]}
+FAIL chromium light 1440 coarse chosen, vivid p3red, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 coarse chosen, vivid p3blue, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 coarse chosen, vivid past, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 1440 coarse red painted, invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium light 1440 coarse still under more contrast: ["[[17,17,55.56,50],[30,33.8,29.56,16.41],[80.56,17,68.77,50],[93.56,33.8,42.77,16.41],[157.33,17,75.27,50],[170.33,33.8,49.27,16.41]]","[[17,17,55.56,50],[30,33.8,29.56,16.41],[80.56,17,68.77,50],[93.56,33.8,42.77,16.41],[157.33,17,77.27,50],[171.33,33.8,49.27,16.41]]"]
 FAIL chromium light 1440 coarse red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
-FAIL chromium light 1440 coarse motion pick no-preference: [" color 180"," --control-surface-rim 180"," background-color 180"]
+FAIL chromium light 1440 coarse red painted, invalid, more contrast: {"left":"gg.......","right":"gg.......","top":"r........","bottom":"r........"}
+FAIL chromium light 1440 coarse red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"ggrrrr...","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium light 1440 coarse motion pick no-preference: [" background-color 200"," color 180"," --control-surface-rim 180"," background-color 180"]
 FAIL chromium light 1440 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium light 1440 coarse motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium light 1440 coarse motion pick reduce: [" border-left-color 120"," --control-surface-rim 120"," background-color 120"," border-bottom-color 120"," border-right-color 120"," border-top-color 120"," color 120"]
+FAIL chromium light 1440 coarse fade main picked day no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade main left day no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade main picked week no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade main left week no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 1440 coarse fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 1440 coarse motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"," --control-surface-rim 120"]
 FAIL chromium light 1440 coarse motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium light 1440 coarse motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium light 1440 coarse fade main picked day reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade main left day reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade main picked week reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade main left week reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 1440 coarse fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 1440 coarse fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium light 390 fine strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium light 390 fine read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium light 390 fine strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -144,18 +226,59 @@ FAIL chromium light 390 fine site clear: {"left":[3.84,1],"right":[3.8,1],"top":
 FAIL chromium light 390 fine site edgeless: {"left":[1.01,0],"right":[1.01,0],"top":[1.01,0],"bottom":[1.01,0]}
 FAIL chromium light 390 fine site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL chromium light 390 fine site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL chromium light 390 fine own edge site-rest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge site-haze: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge tile-rest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge site-cutrest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge site-skip: {"left":"gg..ggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL chromium light 390 fine own edge site-thin: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge site-two: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge rest-invalid: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 fine own edge invalid: {"left":"ggrr.....","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium light 390 fine corner round: "....xxxx............."
 FAIL chromium light 390 fine corner cut: "....xxxx............."
 FAIL chromium light 390 fine corner clear: "....xxx.............."
 FAIL chromium light 390 fine chosen, in a Popover: {"left":[5.11,1],"right":[4.66,1],"top":[5.13,1],"bottom":[5.13,1]}
+FAIL chromium light 390 fine chosen, vivid p3red, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 fine chosen, vivid p3blue, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 fine chosen, vivid past, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 fine red painted, invalid: {"left":"ggrr.....","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium light 390 fine still under more contrast: ["[[17,17,51.7,40],[30,30,25.7,14],[72.7,17,63.14,40],[85.7,30,37.14,14],[139.84,17,68.84,40],[152.84,30,42.84,14]]","[[17,17,51.7,40],[30,30,25.7,14],[72.7,17,63.14,40],[85.7,30,37.14,14],[139.84,17,70.84,40],[153.84,30,42.84,14]]"]
 FAIL chromium light 390 fine red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
+FAIL chromium light 390 fine red painted, invalid, more contrast: {"left":"gg.......","right":"g........","top":"r........","bottom":"r........"}
+FAIL chromium light 390 fine red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL chromium light 390 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL chromium light 390 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium light 390 fine motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium light 390 fine motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"," color 120"]
+FAIL chromium light 390 fine fade main picked day no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade main left day no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade main picked week no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade main left week no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 390 fine fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 390 fine motion pick reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"," --control-surface-rim 120"," background-color 120"]
 FAIL chromium light 390 fine motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium light 390 fine motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium light 390 fine fade main picked day reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade main left day reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade main picked week reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade main left week reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 fine fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 fine fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium light 390 coarse strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium light 390 coarse read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium light 390 coarse strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -194,18 +317,59 @@ FAIL chromium light 390 coarse site clear: {"left":[3.84,1],"right":[3.8,1],"top
 FAIL chromium light 390 coarse site edgeless: {"left":[1,0],"right":[1.01,0],"top":[1.01,0],"bottom":[1.01,0]}
 FAIL chromium light 390 coarse site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL chromium light 390 coarse site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL chromium light 390 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL chromium light 390 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium light 390 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium light 390 coarse corner round: "....xxx.............."
 FAIL chromium light 390 coarse corner cut: "...xxxxx............."
 FAIL chromium light 390 coarse corner clear: "....xxx.............."
 FAIL chromium light 390 coarse chosen, in a Popover: {"left":[5.11,1],"right":[5.1,1],"top":[5.13,1],"bottom":[4.49,1]}
+FAIL chromium light 390 coarse chosen, vivid p3red, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 coarse chosen, vivid p3blue, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 coarse chosen, vivid past, over black: {"left":[4.65,1],"right":[4.65,1],"top":[4.65,1],"bottom":[4.65,1]}
+FAIL chromium light 390 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium light 390 coarse still under more contrast: ["[[17,17,54.94,50],[30,34,28.94,16],[75.94,17,67.86,50],[88.94,34,41.86,16],[147.8,17,74.25,50],[160.8,34,48.25,16]]","[[17,17,54.94,50],[30,34,28.94,16],[75.94,17,67.86,50],[88.94,34,41.86,16],[147.8,17,76.25,50],[161.8,34,48.25,16]]"]
 FAIL chromium light 390 coarse red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
-FAIL chromium light 390 coarse motion pick no-preference: [" color 180"," --control-surface-rim 180"," background-color 180"]
+FAIL chromium light 390 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL chromium light 390 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium light 390 coarse motion pick no-preference: [" background-color 180"," color 180"," --control-surface-rim 180"]
 FAIL chromium light 390 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium light 390 coarse motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium light 390 coarse motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"," color 120"]
+FAIL chromium light 390 coarse fade main picked day no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade main left day no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade main picked week no-preference: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade main left week no-preference: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 390 coarse fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium light 390 coarse motion pick reduce: [" border-left-color 120"," border-right-color 120"," color 120"," --control-surface-rim 120"," background-color 120"," border-bottom-color 120"," border-top-color 120"]
 FAIL chromium light 390 coarse motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium light 390 coarse motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium light 390 coarse fade main picked day reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade main left day reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade main picked week reduce: {"was":[[28,28,21,36],1],"at":[[28,28,21,36],1],"now":[[27,26,24,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade main left week reduce: {"was":[[27,26,24,140],1],"at":[[27,26,24,140],1],"now":[[28,28,21,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium light 390 coarse fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium light 390 coarse fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium dark 1440 fine strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium dark 1440 fine read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium dark 1440 fine strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -248,17 +412,59 @@ FAIL chromium dark 1440 fine site clear: {"left":[4.81,1],"right":[4.81,1],"top"
 FAIL chromium dark 1440 fine site edgeless: {"left":[1.03,0],"right":[1.02,0],"top":[1.03,0],"bottom":[1.03,0]}
 FAIL chromium dark 1440 fine site round: {"left":[6.64,1],"right":[6.62,1],"top":[6.64,1],"bottom":[6.59,1]}
 FAIL chromium dark 1440 fine site cut: {"left":[6.64,1],"right":[6.62,1],"top":[6.64,1],"bottom":[6.59,1]}
-FAIL chromium dark 1440 fine corner cut: ".....xxx............."
+FAIL chromium dark 1440 fine own edge site-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge site-haze: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge tile-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"........."}
+FAIL chromium dark 1440 fine own edge site-cutrest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge site-skip: {"left":"gg..ggggg","right":"..ggggggg","top":"g....gggg","bottom":"g..gggggg"}
+FAIL chromium dark 1440 fine own edge site-thin: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge site-two: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge rest-invalid: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 fine own edge invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
+FAIL chromium dark 1440 fine corner round: "....xxxxx............"
+FAIL chromium dark 1440 fine corner cut: "....xxxx............."
 FAIL chromium dark 1440 fine corner clear: "....xxx.............."
 FAIL chromium dark 1440 fine chosen, in a Popover: {"left":[6.43,1],"right":[6.37,1],"top":[6.38,1],"bottom":[6.38,1]}
+FAIL chromium dark 1440 fine chosen, vivid p3red, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 fine chosen, vivid p3blue, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 fine chosen, vivid past, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 fine red painted, invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 1440 fine still under more contrast: ["[[17,17,55.56,40],[30,28.8,29.56,16.41],[80.56,17,68.77,40],[93.56,28.8,42.77,16.41],[157.33,17,75.27,40],[170.33,28.8,49.27,16.41]]","[[17,17,55.56,40],[30,28.8,29.56,16.41],[80.56,17,68.77,40],[93.56,28.8,42.77,16.41],[157.33,17,77.27,40],[171.33,28.8,49.27,16.41]]"]
 FAIL chromium dark 1440 fine red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
-FAIL chromium dark 1440 fine motion pick no-preference: [" background-color 180"," color 180"," --control-surface-rim 180"]
+FAIL chromium dark 1440 fine red painted, invalid, more contrast: {"left":"gg.......","right":"gg.......","top":"r........","bottom":"r........"}
+FAIL chromium dark 1440 fine red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"ggrrrr...","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium dark 1440 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL chromium dark 1440 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium dark 1440 fine motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium dark 1440 fine motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium dark 1440 fine fade main picked day no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade main left day no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade main picked week no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade main left week no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 1440 fine fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 1440 fine motion pick reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," color 120"," --control-surface-rim 120"," background-color 120"," border-top-color 120"]
 FAIL chromium dark 1440 fine motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium dark 1440 fine motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium dark 1440 fine fade main picked day reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade main left day reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade main picked week reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade main left week reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 fine fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 fine fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium dark 1440 coarse strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium dark 1440 coarse read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium dark 1440 coarse strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -297,18 +503,59 @@ FAIL chromium dark 1440 coarse site clear: {"left":[4.81,1],"right":[4.81,1],"to
 FAIL chromium dark 1440 coarse site edgeless: {"left":[1.03,0],"right":[1.02,0],"top":[1.03,0],"bottom":[1.03,0]}
 FAIL chromium dark 1440 coarse site round: {"left":[6.64,1],"right":[6.62,1],"top":[6.64,1],"bottom":[6.59,1]}
 FAIL chromium dark 1440 coarse site cut: {"left":[6.64,1],"right":[6.62,1],"top":[6.64,1],"bottom":[6.59,1]}
+FAIL chromium dark 1440 coarse own edge site-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge site-haze: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge tile-rest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge site-cutrest: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge site-skip: {"left":"gg..ggggg","right":"..ggggggg","top":"g....gggg","bottom":"g..gggggg"}
+FAIL chromium dark 1440 coarse own edge site-thin: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge site-two: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge rest-invalid: {"left":"gg.......","right":"gg.......","top":"g........","bottom":"g........"}
+FAIL chromium dark 1440 coarse own edge invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 1440 coarse corner round: "....xxxxx............"
 FAIL chromium dark 1440 coarse corner cut: ".....xxx............."
 FAIL chromium dark 1440 coarse corner clear: "....xxx.............."
 FAIL chromium dark 1440 coarse chosen, in a Popover: {"left":[6.43,1],"right":[6.35,1],"top":[6.38,1],"bottom":[6.38,1]}
+FAIL chromium dark 1440 coarse chosen, vivid p3red, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 coarse chosen, vivid p3blue, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 coarse chosen, vivid past, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 1440 coarse red painted, invalid: {"left":"ggrr.....","right":"ggrr.....","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 1440 coarse still under more contrast: ["[[17,17,55.56,50],[30,33.8,29.56,16.41],[80.56,17,68.77,50],[93.56,33.8,42.77,16.41],[157.33,17,75.27,50],[170.33,33.8,49.27,16.41]]","[[17,17,55.56,50],[30,33.8,29.56,16.41],[80.56,17,68.77,50],[93.56,33.8,42.77,16.41],[157.33,17,77.27,50],[171.33,33.8,49.27,16.41]]"]
 FAIL chromium dark 1440 coarse red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
-FAIL chromium dark 1440 coarse motion pick no-preference: [" color 180"," --control-surface-rim 180"," background-color 180"]
+FAIL chromium dark 1440 coarse red painted, invalid, more contrast: {"left":"gg.......","right":"gg.......","top":"r........","bottom":"r........"}
+FAIL chromium dark 1440 coarse red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"ggrrrr...","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium dark 1440 coarse motion pick no-preference: [" background-color 180"," color 180"," --control-surface-rim 180"]
 FAIL chromium dark 1440 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium dark 1440 coarse motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium dark 1440 coarse motion pick reduce: [" --control-surface-rim 120"," background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"]
+FAIL chromium dark 1440 coarse fade main picked day no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade main left day no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade main picked week no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade main left week no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 1440 coarse fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 1440 coarse motion pick reduce: [" border-bottom-color 120"," border-top-color 120"," color 120"," --control-surface-rim 120"," background-color 120"," border-left-color 120"," border-right-color 120"]
 FAIL chromium dark 1440 coarse motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium dark 1440 coarse motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium dark 1440 coarse fade main picked day reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade main left day reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade main picked week reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade main left week reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 1440 coarse fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 1440 coarse fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium dark 390 fine strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium dark 390 fine read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium dark 390 fine strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -351,17 +598,58 @@ FAIL chromium dark 390 fine site clear: {"left":[4.81,1],"right":[4.82,1],"top":
 FAIL chromium dark 390 fine site edgeless: {"left":[1.03,0],"right":[1.03,0],"top":[1.03,0],"bottom":[1.02,0]}
 FAIL chromium dark 390 fine site round: {"left":[6.64,1],"right":[6.63,1],"top":[6.64,1],"bottom":[6.64,1]}
 FAIL chromium dark 390 fine site cut: {"left":[6.64,1],"right":[6.63,1],"top":[6.64,1],"bottom":[6.64,1]}
+FAIL chromium dark 390 fine own edge site-rest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge site-haze: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge tile-rest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge site-cutrest: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge site-skip: {"left":"gg..ggggg","right":"g..gggggg","top":"g....gggg","bottom":"g..gggggg"}
+FAIL chromium dark 390 fine own edge site-thin: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge site-two: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge rest-invalid: {"left":"gg.......","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 fine own edge invalid: {"left":"ggrr.....","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 390 fine corner cut: "....xxxx............."
 FAIL chromium dark 390 fine corner clear: "....xxx.............."
 FAIL chromium dark 390 fine chosen, in a Popover: {"left":[6.43,1],"right":[5.39,1],"top":[6.36,1],"bottom":[6.37,1]}
+FAIL chromium dark 390 fine chosen, vivid p3red, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 fine chosen, vivid p3blue, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 fine chosen, vivid past, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 fine red painted, invalid: {"left":"ggrr.....","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 390 fine still under more contrast: ["[[17,17,51.7,40],[30,30,25.7,14],[72.7,17,63.14,40],[85.7,30,37.14,14],[139.84,17,68.84,40],[152.84,30,42.84,14]]","[[17,17,51.7,40],[30,30,25.7,14],[72.7,17,63.14,40],[85.7,30,37.14,14],[139.84,17,70.84,40],[153.84,30,42.84,14]]"]
 FAIL chromium dark 390 fine red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
-FAIL chromium dark 390 fine motion pick no-preference: [" color 180"," --control-surface-rim 180"," background-color 180"]
+FAIL chromium dark 390 fine red painted, invalid, more contrast: {"left":"gg.......","right":"g........","top":"r........","bottom":"r........"}
+FAIL chromium dark 390 fine red painted, own-invalid, more contrast: {"left":"ggrrrr...","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
+FAIL chromium dark 390 fine motion pick no-preference: [" background-color 180"," color 180"," --control-surface-rim 180"]
 FAIL chromium dark 390 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium dark 390 fine motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium dark 390 fine motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"," --control-surface-rim 120"]
+FAIL chromium dark 390 fine fade main picked day no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade main left day no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade main picked week no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade main left week no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 390 fine fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 390 fine motion pick reduce: [" border-bottom-color 120"," border-left-color 120"," color 120"," --control-surface-rim 120"," background-color 120"," border-right-color 120"," border-top-color 120"]
 FAIL chromium dark 390 fine motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium dark 390 fine motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
+FAIL chromium dark 390 fine fade main picked day reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade main left day reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade main picked week reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade main left week reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 fine fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 fine fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
 FAIL chromium dark 390 coarse strip plain: {"role":"group","name":"plain","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
 FAIL chromium dark 390 coarse read aloud plain: "- group \"plain\":\n  - button \"Day\"\n  - button \"Week\" [pressed]\n  - button \"Month\""
 FAIL chromium dark 390 coarse strip toggle: {"role":"group","name":"toggle","option":"","checked":"","selected":"","pressed":"false,true","controls":"","active":1,"stops":1}
@@ -400,16 +688,57 @@ FAIL chromium dark 390 coarse site clear: {"left":[4.81,1],"right":[4.78,1],"top
 FAIL chromium dark 390 coarse site edgeless: {"left":[1.03,0],"right":[1.03,0],"top":[1.03,0],"bottom":[1.02,0]}
 FAIL chromium dark 390 coarse site round: {"left":[6.64,1],"right":[6.58,1],"top":[6.65,1],"bottom":[6.64,1]}
 FAIL chromium dark 390 coarse site cut: {"left":[6.64,1],"right":[6.58,1],"top":[6.65,1],"bottom":[6.64,1]}
+FAIL chromium dark 390 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g....gggg","bottom":"g..gggggg"}
+FAIL chromium dark 390 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL chromium dark 390 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 390 coarse corner round: "....xxx.............."
 FAIL chromium dark 390 coarse corner cut: "...xxxxx............."
 FAIL chromium dark 390 coarse corner clear: "....xxx.............."
 FAIL chromium dark 390 coarse chosen, in a Popover: {"left":[6.43,1],"right":[6.37,1],"top":[6.33,1],"bottom":[5.05,1]}
+FAIL chromium dark 390 coarse chosen, vivid p3red, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 coarse chosen, vivid p3blue, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 coarse chosen, vivid past, over white: {"left":[4.13,1],"right":[4.13,1],"top":[4.13,1],"bottom":[4.13,1]}
+FAIL chromium dark 390 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL chromium dark 390 coarse still under more contrast: ["[[17,17,54.94,50],[30,34,28.94,16],[75.94,17,67.86,50],[88.94,34,41.86,16],[147.8,17,74.25,50],[160.8,34,48.25,16]]","[[17,17,54.94,50],[30,34,28.94,16],[75.94,17,67.86,50],[88.94,34,41.86,16],[147.8,17,76.25,50],[161.8,34,48.25,16]]"]
 FAIL chromium dark 390 coarse red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
+FAIL chromium dark 390 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL chromium dark 390 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL chromium dark 390 coarse motion pick no-preference: [" background-color 180"," color 180"," --control-surface-rim 180"]
 FAIL chromium dark 390 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL chromium dark 390 coarse motion valid no-preference: [" --control-surface-rim 180"]
-FAIL chromium dark 390 coarse motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"," color 120"]
+FAIL chromium dark 390 coarse fade main picked day no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade main left day no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade main picked week no-preference: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade main left week no-preference: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-rest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-rest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-rest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-rest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-cutrest picked day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-cutrest left day no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-cutrest picked week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-cutrest left week no-preference: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade painted site-rest picked, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 390 coarse fade painted site-rest left, outer: {"was":[220,193,136],"run":[[220,193,136],[220,193,136],[220,193,136]],"end":[220,193,136]}
+FAIL chromium dark 390 coarse motion pick reduce: [" background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"," --control-surface-rim 120"]
 FAIL chromium dark 390 coarse motion invalid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
 FAIL chromium dark 390 coarse motion valid reduce: [" border-bottom-color 120"," border-left-color 120"," border-right-color 120"," --control-surface-rim 120"," border-top-color 120"]
-FAIL base chromium: 266/680
+FAIL chromium dark 390 coarse fade main picked day reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade main left day reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade main picked week reduce: {"was":[[234,227,227,36],1],"at":[[234,227,227,36],1],"now":[[233,230,226,140],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade main left week reduce: {"was":[[233,230,226,140],1],"at":[[233,230,226,140],1],"now":[[234,227,227,36],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-rest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-rest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-rest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-rest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-cutrest picked day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-cutrest left day reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL chromium dark 390 coarse fade site-cutrest picked week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[1]}
+FAIL chromium dark 390 coarse fade site-cutrest left week reduce: {"was":[[220,193,136,255],1],"at":[[220,193,136,255],1],"now":[[220,193,136,255],1],"runs":0,"cuts":0,"ms":[],"gone":[0],"layer":[0]}
+FAIL base chromium: 417/1160

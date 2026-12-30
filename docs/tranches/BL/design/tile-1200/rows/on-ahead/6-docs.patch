@@ -1,5 +1,5 @@
 diff --git a/CHANGELOG.md b/CHANGELOG.md
-index d308996b107c22290c5d3360bd350ee10171671f..e7a13519be31a3cca7ae8b0f5cb4706d165688dc 100644
+index d308996b107c22290c5d3360bd350ee10171671f..a0add3b78da3134389de14e7e31dd50608629bf3 100644
 --- a/CHANGELOG.md
 +++ b/CHANGELOG.md
 @@ -36,7 +36,6 @@ write in its place, and there are no aliases.
@@ -10,7 +10,7 @@ index d308996b107c22290c5d3360bd350ee10171671f..e7a13519be31a3cca7ae8b0f5cb4706d
  - `TableHead` carries `data-slot="table-head"`, and its alignment sits in the Table's stylesheet. `data-align` works as before.
  - A ToastAction no longer answers to an ancestor with the class `destructive`. No toast has set one since tones came in.
  
-@@ -142,11 +141,28 @@ write in its place, and there are no aliases.
+@@ -142,11 +141,29 @@ write in its place, and there are no aliases.
    fades in place. A Chip your list keeps comes back.
  - **An icon Chip with a remove button is wide enough for both**, and its glyph is the size it
    is on any other icon Chip. It was squeezed to nothing on a touch screen, and kept its file's
@@ -26,10 +26,11 @@ index d308996b107c22290c5d3360bd350ee10171671f..e7a13519be31a3cca7ae8b0f5cb4706d
 +  out as a set of radio buttons, with each option's place in the set, and all four arrow keys
 +  move and choose. It was a group of pressed buttons. A strip whose options each name their
 +  panel in `controls` is a tablist, as before.
-+- **A chosen ToggleGroup item draws a 2px perimeter** at 3:1 or more against what it stands
-+  on, in light and dark, in any tone. The fill under it is decoration, so a background of
-+  your own no longer has to say which item is chosen. `--selection-tone` colours an item of
-+  one line as well as a tile. Under more contrast the item keeps its size.
++- **A chosen ToggleGroup item draws a 2px perimeter**, at 3:1 or more on the page and on a
++  glass plate over any ground, in light and dark, in any tone. The fill under it is
++  decoration, so a background of your own no longer has to say which item is chosen, and the
++  perimeter fades in over a border of your own. `--selection-tone` colours
++  an item of one line as well as a tile. Under more contrast the item keeps its size.
 +- **A chosen item inside a Tooltip or Popover trigger keeps its look.** The trigger's own
 +  state used to take it off.
 +- **A Card is never an option.** `selected` is removed, with the role, the tab stop and the
@@ -55,7 +56,7 @@ index 73506badebd99c934a4cd8d49ce22e5f75c44638..1b08a5dd4add7ae5208c61ab5b61b5c2
  A site that wants 11.3's round ends back sets `--radius-control: var(--radius-stadium)` at its
  root: every Button, icon Button, toggle item and the Dialog's close button draws half its own
 diff --git a/MIGRATION.md b/MIGRATION.md
-index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a818598b1 100644
+index 17158374848c576f3c0595a0b31e8ecefd49ec5d..2292aa7afc95f263160db92294541d67f51dfe0e 100644
 --- a/MIGRATION.md
 +++ b/MIGRATION.md
 @@ -66,7 +66,7 @@ name.
@@ -67,7 +68,7 @@ index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a
  
  - **`@mkbabb/glass-ui/styles.css` is removed**, with the `dist/component-styles.css` file behind
    it. Delete the import; the scripts bring what it held.
-@@ -836,9 +836,125 @@ sets those three on its root reaches every control, mark and surface.
+@@ -854,9 +854,149 @@ sets those three on its root reaches every control, mark and surface.
    .filters { --radius-control: var(--radius-stadium); }
    ```
  
@@ -91,7 +92,9 @@ index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a
 +
 +- **A Chip's props are type-checked in a template.** The published type was
 +  `Record<string, any>`, so vue-tsc passed `<Chip shape="pill">` and anything else. It now
-+  names the shape, the size and the kinds that go together, and refuses the rest.
++  names the shape, the size and the kinds that go together, and refuses the rest. The kind
++  has to be known where the Chip is written, so `<Chip :selectable="flag">` with a plain
++  boolean is refused: write `<Chip v-if="flag" selectable>` and `<Chip v-else>`.
 +
  - **`--glass-fill-tinted` is declared on the Chip and the glass Badge alone.** It never took
    your tint on the root. Set `--glass-fill-tint` and `--glass-fill-strength`, as before.
@@ -122,8 +125,11 @@ index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a
 +  ```
 +
 +  A `:selected` left on a Card does nothing at run time: it lands on the element as an
-+  attribute. Search for it, or turn on `strictTemplates` in your `vueCompilerOptions`, where
-+  vue-tsc refuses it.
++  attribute. vue-tsc says nothing about it by default, so search for it:
++
++  ```sh
++  rg -U '<Card\b[^>]*\bselected\b' --glob '*.vue'
++  ```
 +
 +- **A Card keeps the `role` and `tabindex` you give it.** Both used to be dropped, or
 +  replaced where `selected` was set. A Card you gave a `role` to is now announced by it, so
@@ -168,10 +174,20 @@ index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a
 +  ```
 +
 +- **A chosen `ToggleGroup` item is marked by its perimeter.** It drew a 1px rim at 55% and a
-+  fill. It draws a 2px perimeter of solid ink, just inside its box, at 3:1 or more against
-+  what it stands on, as a tile does; the fill under it is decoration. Your own `background`
-+  on `[data-state="on"]` still replaces the fill, and no longer says which item is chosen, so
-+  delete one that was there only for that. Nothing in the item moves.
++  fill. It draws a 2px perimeter of solid ink, just inside its box, at 3:1 or more on
++  the page and on a glass plate, as a tile does; the fill under it is decoration. Your own
++  `background` on `[data-state="on"]` still replaces the fill, and no longer says which item
++  is chosen, so delete one that was there only for that. Nothing in the item moves.
++
++  A border you give an item keeps its width and its colour. While the item is chosen the
++  perimeter is drawn over the border's inner pixel, so on a 1px border a `border-color` for
++  `[data-state="on"]` doesn't show and can go. An `outline` you drew there is a second edge:
++  delete it. Two cases show one pixel of the perimeter in place of two:
++
++  - an item that clips what it holds (`overflow: hidden`, `content-visibility: auto`) and has a
++    border colour of yours cuts the perimeter at that border. For two pixels, leave the
++    border's colour to glass;
++  - a picture that covers the whole item covers the inner pixel. Leave it 2px of room.
 +
 +  Colour the perimeter, the fill and the words with `--selection-tone`, on the group or on an
 +  item. A `--toggle-tint` you set still colours all three.
@@ -184,6 +200,15 @@ index 4de75ee23c27bfb9f78c9239e60ad2f6157a7114..ad8cf609394ea86f72c55ab7786f577a
 +  The perimeter is the item's `::before`. If you draw on an item's `::before`, move it to
 +  `::after` or to an element. Under more contrast the item keeps its size, where its border
 +  grew to 2px.
++
++  Where a chosen item has a mark of your own that you want alone, take both pixels off:
++
++  ```css
++  .view-group > :is([aria-checked="true"], [aria-pressed="true"]) {
++      --control-surface-rim: transparent;
++      &::before { content: none; }
++  }
++  ```
 +
 +- **A chosen item keeps its look inside a Tooltip or Popover trigger.** The trigger writes its
 +  own `data-state` over the item's, and the look went with it. Glass now reads the item's

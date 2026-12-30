@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""resolve.py <tree>: this lane's five conflicts on the three lanes ahead, each settled the same way every time.
+"""resolve.py <tree>: this lane's six conflicts on the three lanes ahead, each settled the same way every time.
 Theirs is this lane's side, except: the well's name (material-1200) and the press steps (restraint-1200), which are kept and keyed on the item's ARIA."""
 import re, sys
 from pathlib import Path
@@ -12,6 +12,7 @@ def file(p, f, *subs):
     assert "<<<<<<<" not in s; q.write_text(s)
 mine = lambda m: m[2]
 file("src/components/card/styles.css", mine)
+file("src/components/chip/README.md", lambda m: m[2] + "\n" + m[1].split("\n\n", 1)[1])
 file("src/components/toggle-group/styles.css", mine, ("var(--control-surface-bg, var(--input-on-glass))", "var(--control-surface-bg, var(--glass-well))"),
      ('.toggle-group__item[data-state="off"]:is(:active, [data-press])', f".toggle-group__item{OFF}:is(:active, [data-press])"), ('.toggle-group__item[data-state="on"]:is(:active, [data-press])', f".toggle-group__item{ON}:is(:active, [data-press])"))
 file("src/styles/glass/control-surfaces.css", lambda m: m[1].split("    .toggle-group__item[data-shape")[0].replace("--_tile-tone", "--_item-tone"))

@@ -3,9 +3,17 @@
 Hi, this one's for the move to glass-ui 12.0.0: it changes how a strip without panels is announced, and how a chosen toggle is drawn.
 
 - `src/filter/ui/components/YearScrubber.vue:213`: "Year scope" is read out as a radio group now, one of three, and all four arrow keys move it. The markup stays. `tests/browser/filter/ui/components/YearScrubber.browser.spec.ts:99` reads `aria-pressed`, so change it to `aria-checked`. The `role="group"` around it at line 208 carries the same name, "Year scope", so a reader hears it twice; I'd drop the role and the label from the outer box.
-- `src/design/recipes/containers.css:127`: in a dock your chosen toggle is an underline with its glass fill taken off. Glass now marks a chosen toggle by a 2px edge, which a `background` can't turn off, so there you'd have both. I'd delete the rule at 127 to 130 and let the edge do it. To keep the underline alone, add `.glass-dock .toggle-group__item::before { content: none; }` beside it.
-- `src/filter/ui/SelectionSetPane.vue:207` and `src/filter/ui/SourceDataBrowser.vue:418` pick up the new edge with nothing to change.
-- `src/design/recipes/containers.css:21`: `.glass-chip--cell` is gone, so the selector can lose it: `.glass-chip:not(.glass-chip--icon)`.
+- `src/design/recipes/containers.css:131`: in a dock your chosen toggle is a heavier word and a 2px rule under it, with no box round it. Glass marks a chosen toggle by a 2px edge now, and a `background` of yours no longer takes it off, so in a dock you'd get the box back. Keep the underline as it is and add one rule after it, at 134:
+
+  ```css
+  .glass-dock .toggle-group__item[data-state="on"]::before {
+      content: none;
+  }
+  ```
+
+  The edge is that pseudo-element, and your `border-color: transparent` at 143 already clears the item's own border. In forced colours the item keeps a 2px outline in the system's highlight.
+- `src/filter/ui/SelectionSetPane.vue:207` and `src/filter/ui/SourceDataBrowser.vue:420` pick up the new edge with nothing to change.
+- `src/design/recipes/containers.css:22`: `.glass-chip--cell` is gone, so the selector can lose it: `.glass-chip:not(.glass-chip--icon)`.
 
 Thanks,
 Mike
@@ -46,6 +54,7 @@ Mike
 Hi, glass-ui 12.0.0 now does by itself something your easing catalogue does by hand.
 
 - `demo/components/EasingCatalogue/EasingCatalogue.vue:1443` to `1447` and `1471` to `1475`: your 1.5px outline on the chosen curve. A chosen toggle has a 2px edge of its own now, in forced colours too, so delete both rules or the tile has two edges. Keep the ones for the curve's stroke and the name (1448 and 1464).
+- `EasingCatalogue.vue:1346`: delete the tile's own `border: 1px solid var(--border)` as well. The tile has `content-visibility: auto` at 1349, which cuts what's drawn over its border, so with a border colour of yours only one of the two pixels shows. Without the line glass draws the tile's edge at rest and turns it to the ink with the rest.
 - Those tiles are pictures over a name, which is what `shape="cell"` is for. If you pass it on the group at line 84, the arrow keys go up and down the rows as well.
 - `EasingCatalogue.vue:64`: "Filter curves by family" is a radio group. The template stays, and the tests at `easing-picker-hierarchy.test.ts:186` and `197` find its buttons by tag, so they pass as they are.
 - `demo/scenes/spring/SpringPhysicsFacet.vue:177`: each preset sits in a tooltip's trigger, which used to take the chosen look off the item. It keeps it now, so look at that grid once. The comment at line 171 names `aria-pressed`; a group of one has `aria-checked`.
@@ -87,12 +96,17 @@ Mike
 
 Hi, one rule to change for glass-ui 12.0.0.
 
-`src/decks/feedback-coder/components/CodedTurnBank.vue:171` to `175` marks the chosen turn with a border and a fill. Glass draws a 2px edge on a chosen toggle now, so yours would sit under it in another colour. Give glass the cyan and keep your fill:
+`src/decks/feedback-coder/components/CodedTurnBank.vue:171` to `175` marks the chosen turn with a cyan border and a fill. Glass draws a 2px edge itself now, over the inner pixel of your 1.5px border. Give glass the cyan and keep your rule, so the half pixel outside the edge is cyan too:
 
 ```css
 .turnbank__item { --selection-tone: var(--m-cyan-ink); }
-.turnbank__item.is-on { background: color-mix(in srgb, var(--m-cyan) 18%, transparent); }
+.turnbank__item.is-on {
+    border-color: var(--m-cyan-ink);
+    background: color-mix(in srgb, var(--m-cyan) 18%, transparent);
+}
 ```
+
+The chosen turn then has one cyan edge, about 2.5px wide. The faint border on the others stays as it is.
 
 Each turn sits in a Popover's trigger, which writes its own `data-state` over the item's, so `[data-state="on"]` at 172 never matched there. Your `.is-on` did the work, and that's the one to keep.
 
@@ -111,11 +125,11 @@ Hi, this is for whenever the site and the admin page move to glass-ui 12.0.0. Th
 - `admin/parts/DraftsCard.vue:78`: the options are at line 20, so `({ value: d.id, label: draftLabel(d), controls: "draft" })`. Then turn the `<template v-if="draft">` at 86 into `<div v-if="draft" id="draft" role="tabpanel" aria-label="Draft">`. It's one box where there were two children, so give it the spacing they had.
 - `admin/pages/MessagesPage.vue:95`, `admin/pages/RepliesPage.vue:116` and `admin/parts/ReplyEditor.vue:76` become radio groups and need nothing. The last is named by its field.
 
-**The reply form.** A chosen answer has a 2px edge of glass's own now, over your border:
+**The reply form.** Glass marks a chosen answer by a 2px edge of its own now. It's drawn over your 1px gilt border while the answer is chosen, so a `border-color` there doesn't show, and left alone the edge comes out in the page's ink. To keep it gold:
 
-- `src/parts/RsvpForm.vue:295`: add `--selection-tone: var(--btn-fill);` to `.toggle-group__item`, so the edge is a deep shade of the fill. Then the `border-color` at 308 can go.
-- `src/styles.css:2682`: the same with `--selection-tone: var(--green);`, and 2709 can go. The forced colours rule at 2729 to 2733 can go as well, since glass marks it there.
-- A missing answer keeps its red border, chosen or not.
+- `src/parts/RsvpForm.vue:295`: add `--selection-tone: var(--gilt-body);` to `.toggle-group__item`, and take out the `border-color` at 308. Glass holds the lightness so the edge reads at 3:1: by day it's a deeper gold than the other answers' border, by night a brighter one.
+- `src/styles.css:2682`: the same, with `--selection-tone: var(--gold);`, and take out 2709. The forced colours rule at 2729 to 2733 can go as well, since glass marks the answer there.
+- The fill and the words you set for a chosen answer stay. So does the red border at 2721 on an answer still missing.
 
 `--card-fill` at `src/tokens.css:23` is all yours: glass's Card had a token of the same name and no longer does.
 

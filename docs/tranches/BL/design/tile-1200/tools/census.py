@@ -3,14 +3,14 @@ Reads whole tags, split over lines or not, with git grep and git show; writes no
 Prints a table of counts; --lines prints each line. readings/census.txt holds both."""
 import re, subprocess, sys, pathlib
 P = pathlib.Path("/Users/mkbabb/Programming")
-REFS = [("atlas", "atlas", ["u/r13-k3-atlas", "u/o95-r13-latch-atlas", "u/o95-r13-atlas"]),
-        ("sci-report", "sci-report", ["u/o45-sci", "u/school-grades-sci", "u/o95-r13-sci"]),
+REFS = [("atlas", "atlas", ["u/o95-r13-latch-atlas", "u/r13-k3-atlas", "u/o95-r13-atlas"]),
+        ("sci-report", "sci-report", ["u/school-grades-p3", "u/school-grades-sci", "u/eddiediff-readers", "u/o95-r13-latch-sci", "u/o95-r13-sci"]),
         ("value.js", "value.js", ["val-431", "origin/master"]),
         ("keyframes.js", "keyframes.js", ["kf662", "origin/master"]),
         ("fourier", "fourier-analysis", ["f62g", "origin/master"]),
         ("daraksha", "daraksha", ["origin/master"]),
         ("gaggle", "gaggle", ["site-r-w6", "tranche-c"]),
-        ("Home Assistant", "hassio-config", ["master", "apx/union-w12"]),
+        ("Home Assistant", "hassio-config", ["apx/regain-w13", "master"]),
         ("slides", "slides", ["npig"]),
         ("the invitation", "wedding", ["refine", "notes-1223"]),
         ("speedtest", "speedtest", ["glass-10.1"]),

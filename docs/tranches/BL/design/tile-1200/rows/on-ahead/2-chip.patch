@@ -46,7 +46,7 @@ index 088198fee8d22564f7844bcc9d3b0bac90d7816b..c06eca00f769dc2764383b73aca7c232
  function select(value: boolean): void {
      pressed.value = value;
 diff --git a/src/components/chip/README.md b/src/components/chip/README.md
-index 83d1b97d53fe5f81f5db5b1d4b93b8157f3253d6..012b1124c5bf60ccf66b94df15c36bb3c142984d 100644
+index b487199fb4011cdad9327f08c3eb757f9dfa2edc..b8f52cbfa63a26dcfab6bf34bb7702412f95b1bc 100644
 --- a/src/components/chip/README.md
 +++ b/src/components/chip/README.md
 @@ -24,11 +24,10 @@ independent from geometry:
@@ -63,7 +63,7 @@ index 83d1b97d53fe5f81f5db5b1d4b93b8157f3253d6..012b1124c5bf60ccf66b94df15c36bb3
    `--radius-control: var(--radius-stadium)` on the Chip or on the row that holds it.
  - `size: xs | sm | md | lg`, `tone`, and `surface` remain orthogonal visual axes.
    `xs` is the static micro-pill rung (4/2px pads, fixed 11px roman type); `md` is the
-@@ -37,4 +36,6 @@ independent from geometry:
+@@ -37,7 +36,9 @@ independent from geometry:
  
  An unplated glyph is ordinary DOM. Interactive icon-only chips need an accessible
  name on their actual button. Use ToggleGroup or SegmentedTabs when the owner requires
@@ -71,6 +71,9 @@ index 83d1b97d53fe5f81f5db5b1d4b93b8157f3253d6..012b1124c5bf60ccf66b94df15c36bb3
 +exclusive selection or roving focus rather than coordinating independent chips by hand. An
 +option of more than one row, such as a picture over a name, is a ToggleGroup's tile
 +(`shape="cell"` on the group), whether one is chosen or several.
+ 
+ `chipVariants` is the recipe without the part. With `interactive: true` a control of your own
+ takes the Chip's hover and press; a chosen one writes `data-selectable` and `data-state="on"` for
 diff --git a/src/components/chip/chipVariants.ts b/src/components/chip/chipVariants.ts
 index 5d9cec57b02f5ef44940e33135411e30b2b1e6c6..48d76a8ff18f996b83090b2a3553a2d06decd07c 100644
 --- a/src/components/chip/chipVariants.ts
@@ -98,10 +101,10 @@ index 5d9cec57b02f5ef44940e33135411e30b2b1e6c6..48d76a8ff18f996b83090b2a3553a2d0
          options.class,
          options.className,
 diff --git a/src/components/chip/glass-chip.css b/src/components/chip/glass-chip.css
-index 6bccbe02b4fb1c72b54e11b674bf60408deaf0de..e5196d9c12636135a7478e471d4875ac06033b5d 100644
+index 80e8d81cbbbfd5c9525d77f688575cc081611174..952358a4cde34968c9bb371648001e17aa1d474b 100644
 --- a/src/components/chip/glass-chip.css
 +++ b/src/components/chip/glass-chip.css
-@@ -159,12 +159,7 @@
+@@ -164,12 +164,7 @@
      }
  
      /* The shape axis. `rounded` (the default) takes `.glass-capsule`'s control corner;
@@ -115,7 +118,7 @@ index 6bccbe02b4fb1c72b54e11b674bf60408deaf0de..e5196d9c12636135a7478e471d4875ac
      .glass-chip--icon,
      .glass-chip--icon.glass-capsule {
          border-radius: var(--radius-control);
-@@ -282,17 +277,6 @@
+@@ -287,17 +282,6 @@
              background: transparent;
          }
  

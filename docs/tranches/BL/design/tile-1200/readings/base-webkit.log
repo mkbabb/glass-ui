@@ -35,12 +35,27 @@ FAIL webkit light 1440 fine site clear: {"left":[3.84,1],"right":[3.84,1],"top":
 FAIL webkit light 1440 fine site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit light 1440 fine site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL webkit light 1440 fine site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
-FAIL webkit light 1440 fine corner round: "....xxx.............."
-FAIL webkit light 1440 fine corner cut: "...xxxxx............."
-FAIL webkit light 1440 fine corner clear: "....xxx.............."
+FAIL webkit light 1440 fine own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL webkit light 1440 fine own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 fine own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
+FAIL webkit light 1440 fine corner round: "...xxxx.............."
+FAIL webkit light 1440 fine corner cut: "...xxxx.............."
+FAIL webkit light 1440 fine corner clear: "....xx..............."
 FAIL webkit light 1440 fine chosen, in a Popover: {"left":[5.1,1],"right":[5.13,1],"top":[5.13,1],"bottom":[5.13,1]}
+FAIL webkit light 1440 fine chosen, vivid p3red, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 fine chosen, vivid p3blue, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 fine chosen, vivid past, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 fine red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 1440 fine still under more contrast: ["[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]","[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,77.19,40],[171.2,28.8,49.19,16.39]]"]
 FAIL webkit light 1440 fine red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
+FAIL webkit light 1440 fine red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit light 1440 fine red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit light 1440 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit light 1440 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit light 1440 fine motion valid no-preference: [" --control-surface-rim 180"]
@@ -80,12 +95,27 @@ FAIL webkit light 1440 coarse site clear: {"left":[3.84,1],"right":[3.84,1],"top
 FAIL webkit light 1440 coarse site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit light 1440 coarse site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL webkit light 1440 coarse site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL webkit light 1440 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL webkit light 1440 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 1440 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 1440 coarse corner round: "....xxx.............."
 FAIL webkit light 1440 coarse corner cut: "...xxxxx............."
 FAIL webkit light 1440 coarse corner clear: "....xxx.............."
 FAIL webkit light 1440 coarse chosen, in a Popover: {"left":[5.1,1],"right":[5.13,1],"top":[5.13,1],"bottom":[5.13,1]}
+FAIL webkit light 1440 coarse chosen, vivid p3red, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 coarse chosen, vivid p3blue, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 coarse chosen, vivid past, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 1440 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 1440 coarse still under more contrast: ["[[17,17,55.5,50],[30,33.8,29.5,16.39],[80.5,17,68.7,50],[93.5,33.8,42.7,16.39],[157.2,17,75.19,50],[170.2,33.8,49.19,16.39]]","[[17,17,55.5,50],[30,33.8,29.5,16.39],[80.5,17,68.7,50],[93.5,33.8,42.7,16.39],[157.2,17,77.19,50],[171.2,33.8,49.19,16.39]]"]
 FAIL webkit light 1440 coarse red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
+FAIL webkit light 1440 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit light 1440 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit light 1440 coarse motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit light 1440 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit light 1440 coarse motion valid no-preference: [" --control-surface-rim 180"]
@@ -129,12 +159,27 @@ FAIL webkit light 390 fine site clear: {"left":[3.84,1],"right":[3.84,1],"top":[
 FAIL webkit light 390 fine site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit light 390 fine site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL webkit light 390 fine site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL webkit light 390 fine own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL webkit light 390 fine own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 fine own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 390 fine corner round: "...xxxx.............."
 FAIL webkit light 390 fine corner cut: "...xxxx.............."
 FAIL webkit light 390 fine corner clear: "...xxx..............."
 FAIL webkit light 390 fine chosen, in a Popover: {"left":[5.1,1],"right":[4.77,1],"top":[5.13,1],"bottom":[5.13,1]}
+FAIL webkit light 390 fine chosen, vivid p3red, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 fine chosen, vivid p3blue, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 fine chosen, vivid past, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 fine red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 390 fine still under more contrast: ["[[17,17,51.67,40],[30,30,25.67,14],[72.67,17,63.09,40],[85.67,30,37.09,14],[139.77,17,68.78,40],[152.77,30,42.78,14]]","[[17,17,51.67,40],[30,30,25.67,14],[72.67,17,63.09,40],[85.67,30,37.09,14],[139.77,17,70.78,40],[153.77,30,42.78,14]]"]
 FAIL webkit light 390 fine red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
+FAIL webkit light 390 fine red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit light 390 fine red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit light 390 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit light 390 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit light 390 fine motion valid no-preference: [" --control-surface-rim 180"]
@@ -174,12 +219,27 @@ FAIL webkit light 390 coarse site clear: {"left":[3.84,1],"right":[3.84,1],"top"
 FAIL webkit light 390 coarse site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit light 390 coarse site round: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
 FAIL webkit light 390 coarse site cut: {"left":[5.61,1],"right":[5.61,1],"top":[5.61,1],"bottom":[5.61,1]}
+FAIL webkit light 390 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g..gggggg","bottom":"g....gggg"}
+FAIL webkit light 390 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit light 390 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 390 coarse corner round: "....xxxx............."
 FAIL webkit light 390 coarse corner cut: "...xxxxx............."
 FAIL webkit light 390 coarse corner clear: "....xxx.............."
 FAIL webkit light 390 coarse chosen, in a Popover: {"left":[5.1,1],"right":[5.13,1],"top":[5.13,1],"bottom":[5.13,1]}
+FAIL webkit light 390 coarse chosen, vivid p3red, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 coarse chosen, vivid p3blue, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 coarse chosen, vivid past, over black: {"left":[4.64,1],"right":[4.64,1],"top":[4.64,1],"bottom":[4.64,1]}
+FAIL webkit light 390 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit light 390 coarse still under more contrast: ["[[17,17,54.89,50],[30,34,28.89,16],[75.89,17,67.78,50],[88.89,34,41.78,16],[147.67,17,74.14,50],[160.67,34,48.14,16]]","[[17,17,54.89,50],[30,34,28.89,16],[75.89,17,67.78,50],[88.89,34,41.78,16],[147.67,17,76.14,50],[161.67,34,48.14,16]]"]
 FAIL webkit light 390 coarse red invalid week, more contrast: {"edge":"28,25,23,255","red":"176,13,19,255","width":"2px"}
+FAIL webkit light 390 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit light 390 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit light 390 coarse motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit light 390 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit light 390 coarse motion valid no-preference: [" --control-surface-rim 180"]
@@ -223,11 +283,26 @@ FAIL webkit dark 1440 fine site clear: {"left":[4.97,1],"right":[4.97,1],"top":[
 FAIL webkit dark 1440 fine site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit dark 1440 fine site round: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
 FAIL webkit dark 1440 fine site cut: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
+FAIL webkit dark 1440 fine own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g....gggg","bottom":"g....gggg"}
+FAIL webkit dark 1440 fine own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 fine own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 1440 fine corner cut: "...xxxxx............."
-FAIL webkit dark 1440 fine corner clear: "....xxx.............."
+FAIL webkit dark 1440 fine corner clear: "....xx..............."
 FAIL webkit dark 1440 fine chosen, in a Popover: {"left":[6.45,1],"right":[6.4,1],"top":[6.4,1],"bottom":[6.4,1]}
+FAIL webkit dark 1440 fine chosen, vivid p3red, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 fine chosen, vivid p3blue, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 fine chosen, vivid past, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 fine red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 1440 fine still under more contrast: ["[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]","[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,77.19,40],[171.2,28.8,49.19,16.39]]"]
 FAIL webkit dark 1440 fine red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
+FAIL webkit dark 1440 fine red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit dark 1440 fine red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit dark 1440 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit dark 1440 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit dark 1440 fine motion valid no-preference: [" --control-surface-rim 180"]
@@ -267,11 +342,26 @@ FAIL webkit dark 1440 coarse site clear: {"left":[4.97,1],"right":[4.97,1],"top"
 FAIL webkit dark 1440 coarse site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit dark 1440 coarse site round: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
 FAIL webkit dark 1440 coarse site cut: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
+FAIL webkit dark 1440 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g....gggg","bottom":"g....gggg"}
+FAIL webkit dark 1440 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 1440 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 1440 coarse corner cut: "...xxxxx............."
 FAIL webkit dark 1440 coarse corner clear: "....xxx.............."
 FAIL webkit dark 1440 coarse chosen, in a Popover: {"left":[6.45,1],"right":[6.4,1],"top":[6.4,1],"bottom":[6.4,1]}
+FAIL webkit dark 1440 coarse chosen, vivid p3red, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 coarse chosen, vivid p3blue, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 coarse chosen, vivid past, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 1440 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 1440 coarse still under more contrast: ["[[17,17,55.5,50],[30,33.8,29.5,16.39],[80.5,17,68.7,50],[93.5,33.8,42.7,16.39],[157.2,17,75.19,50],[170.2,33.8,49.19,16.39]]","[[17,17,55.5,50],[30,33.8,29.5,16.39],[80.5,17,68.7,50],[93.5,33.8,42.7,16.39],[157.2,17,77.19,50],[171.2,33.8,49.19,16.39]]"]
 FAIL webkit dark 1440 coarse red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
+FAIL webkit dark 1440 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit dark 1440 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit dark 1440 coarse motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit dark 1440 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit dark 1440 coarse motion valid no-preference: [" --control-surface-rim 180"]
@@ -315,11 +405,26 @@ FAIL webkit dark 390 fine site clear: {"left":[4.97,1],"right":[4.97,1],"top":[4
 FAIL webkit dark 390 fine site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit dark 390 fine site round: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
 FAIL webkit dark 390 fine site cut: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
+FAIL webkit dark 390 fine own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g....gggg","bottom":"g....gggg"}
+FAIL webkit dark 390 fine own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 fine own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 390 fine corner cut: "...xxxxx............."
 FAIL webkit dark 390 fine corner clear: "...xxx..............."
 FAIL webkit dark 390 fine chosen, in a Popover: {"left":[6.45,1],"right":[5.61,1],"top":[6.4,1],"bottom":[6.4,1]}
+FAIL webkit dark 390 fine chosen, vivid p3red, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 fine chosen, vivid p3blue, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 fine chosen, vivid past, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 fine red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 390 fine still under more contrast: ["[[17,17,51.67,40],[30,30,25.67,14],[72.67,17,63.09,40],[85.67,30,37.09,14],[139.77,17,68.78,40],[152.77,30,42.78,14]]","[[17,17,51.67,40],[30,30,25.67,14],[72.67,17,63.09,40],[85.67,30,37.09,14],[139.77,17,70.78,40],[153.77,30,42.78,14]]"]
 FAIL webkit dark 390 fine red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
+FAIL webkit dark 390 fine red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit dark 390 fine red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit dark 390 fine motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit dark 390 fine motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit dark 390 fine motion valid no-preference: [" --control-surface-rim 180"]
@@ -359,14 +464,29 @@ FAIL webkit dark 390 coarse site clear: {"left":[4.97,1],"right":[4.97,1],"top":
 FAIL webkit dark 390 coarse site edgeless: {"left":[1,0],"right":[1,0],"top":[1,0],"bottom":[1,0]}
 FAIL webkit dark 390 coarse site round: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
 FAIL webkit dark 390 coarse site cut: {"left":[6.76,1],"right":[6.76,1],"top":[6.76,1],"bottom":[6.76,1]}
+FAIL webkit dark 390 coarse own edge site-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge site-haze: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge tile-rest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge site-cutrest: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge site-skip: {"left":"g..gggggg","right":"g..gggggg","top":"g....gggg","bottom":"g....gggg"}
+FAIL webkit dark 390 coarse own edge site-thin: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge site-two: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge rest-invalid: {"left":"g........","right":"g........","top":"g........","bottom":"g........"}
+FAIL webkit dark 390 coarse own edge invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 390 coarse corner clear: "....xxx.............."
 FAIL webkit dark 390 coarse chosen, in a Popover: {"left":[6.45,1],"right":[6.4,1],"top":[6.4,1],"bottom":[6.4,1]}
+FAIL webkit dark 390 coarse chosen, vivid p3red, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 coarse chosen, vivid p3blue, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 coarse chosen, vivid past, over white: {"left":[4.14,1],"right":[4.14,1],"top":[4.14,1],"bottom":[4.14,1]}
+FAIL webkit dark 390 coarse red painted, invalid: {"left":"grr......","right":"grr......","top":"grr......","bottom":"grr......"}
 FAIL webkit dark 390 coarse still under more contrast: ["[[17,17,54.89,50],[30,34,28.89,16],[75.89,17,67.78,50],[88.89,34,41.78,16],[147.67,17,74.14,50],[160.67,34,48.14,16]]","[[17,17,54.89,50],[30,34,28.89,16],[75.89,17,67.78,50],[88.89,34,41.78,16],[147.67,17,76.14,50],[161.67,34,48.14,16]]"]
 FAIL webkit dark 390 coarse red invalid week, more contrast: {"edge":"233,230,226,255","red":"253,104,92,255","width":"2px"}
+FAIL webkit dark 390 coarse red painted, invalid, more contrast: {"left":"g........","right":"g........","top":"r........","bottom":"r........"}
+FAIL webkit dark 390 coarse red painted, own-invalid, more contrast: {"left":"grrrr....","right":"grrrr....","top":"grrrr....","bottom":"grrrr...."}
 FAIL webkit dark 390 coarse motion pick no-preference: [" --control-surface-rim 180"," background-color 180"," color 180"]
 FAIL webkit dark 390 coarse motion invalid no-preference: [" --control-surface-rim 180"]
 FAIL webkit dark 390 coarse motion valid no-preference: [" --control-surface-rim 180"]
 FAIL webkit dark 390 coarse motion pick reduce: [" --control-surface-rim 120"," background-color 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"," color 120"]
 FAIL webkit dark 390 coarse motion invalid reduce: [" --control-surface-rim 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"]
 FAIL webkit dark 390 coarse motion valid reduce: [" --control-surface-rim 120"," border-bottom-color 120"," border-left-color 120"," border-right-color 120"," border-top-color 120"]
-FAIL base webkit: 237/608
+FAIL base webkit: 277/768

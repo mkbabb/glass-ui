@@ -26,8 +26,11 @@
   ```
 
   A `:selected` left on a Card does nothing at run time: it lands on the element as an
-  attribute. Search for it, or turn on `strictTemplates` in your `vueCompilerOptions`, where
-  vue-tsc refuses it.
+  attribute. vue-tsc says nothing about it by default, so search for it:
+
+  ```sh
+  rg -U '<Card\b[^>]*\bselected\b' --glob '*.vue'
+  ```
 
 - **A Card keeps the `role` and `tabindex` you give it.** Both used to be dropped, or
   replaced where `selected` was set. A Card you gave a `role` to is now announced by it, so
@@ -72,10 +75,20 @@
   ```
 
 - **A chosen `ToggleGroup` item is marked by its perimeter.** It drew a 1px rim at 55% and a
-  fill. It draws a 2px perimeter of solid ink, just inside its box, at 3:1 or more against
-  what it stands on, as a tile does; the fill under it is decoration. Your own `background`
-  on `[data-state="on"]` still replaces the fill, and no longer says which item is chosen, so
-  delete one that was there only for that. Nothing in the item moves.
+  fill. It draws a 2px perimeter of solid ink, just inside its box, at 3:1 or more on
+  the page and on a glass plate, as a tile does; the fill under it is decoration. Your own
+  `background` on `[data-state="on"]` still replaces the fill, and no longer says which item
+  is chosen, so delete one that was there only for that. Nothing in the item moves.
+
+  A border you give an item keeps its width and its colour. While the item is chosen the
+  perimeter is drawn over the border's inner pixel, so on a 1px border a `border-color` for
+  `[data-state="on"]` doesn't show and can go. An `outline` you drew there is a second edge:
+  delete it. Two cases show one pixel of the perimeter in place of two:
+
+  - an item that clips what it holds (`overflow: hidden`, `content-visibility: auto`) and has a
+    border colour of yours cuts the perimeter at that border. For two pixels, leave the
+    border's colour to glass;
+  - a picture that covers the whole item covers the inner pixel. Leave it 2px of room.
 
   Colour the perimeter, the fill and the words with `--selection-tone`, on the group or on an
   item. A `--toggle-tint` you set still colours all three.
@@ -88,6 +101,15 @@
   The perimeter is the item's `::before`. If you draw on an item's `::before`, move it to
   `::after` or to an element. Under more contrast the item keeps its size, where its border
   grew to 2px.
+
+  Where a chosen item has a mark of your own that you want alone, take both pixels off:
+
+  ```css
+  .view-group > :is([aria-checked="true"], [aria-pressed="true"]) {
+      --control-surface-rim: transparent;
+      &::before { content: none; }
+  }
+  ```
 
 - **A chosen item keeps its look inside a Tooltip or Popover trigger.** The trigger writes its
   own `data-state` over the item's, and the look went with it. Glass now reads the item's
@@ -116,4 +138,6 @@
 
 - **A Chip's props are type-checked in a template.** The published type was
   `Record<string, any>`, so vue-tsc passed `<Chip shape="pill">` and anything else. It now
-  names the shape, the size and the kinds that go together, and refuses the rest.
+  names the shape, the size and the kinds that go together, and refuses the rest. The kind
+  has to be known where the Chip is written, so `<Chip :selectable="flag">` with a plain
+  boolean is refused: write `<Chip v-if="flag" selectable>` and `<Chip v-else>`.

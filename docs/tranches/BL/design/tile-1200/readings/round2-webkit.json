@@ -1,0 +1,3698 @@
+{
+ "at": "Wed Dec 30 2026 00:30:21 GMT-0500 (Eastern Standard Time)",
+ "engine": "webkit",
+ "label": "round2",
+ "out": [
+  {
+   "cell": "light 1440 fine",
+   "name": "strip plain",
+   "ok": true,
+   "got": {
+    "role": "radiogroup",
+    "name": "plain",
+    "option": "radio",
+    "checked": "false,true",
+    "selected": "",
+    "pressed": "",
+    "controls": "",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud plain",
+   "ok": true,
+   "got": "- radiogroup \"plain\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "strip toggle",
+   "ok": true,
+   "got": {
+    "role": "radiogroup",
+    "name": "toggle",
+    "option": "radio",
+    "checked": "false,true",
+    "selected": "",
+    "pressed": "",
+    "controls": "",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud toggle",
+   "ok": true,
+   "got": "- radiogroup \"toggle\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "strip tabs",
+   "ok": true,
+   "got": {
+    "role": "radiogroup",
+    "name": "tabs",
+    "option": "radio",
+    "checked": "false,true",
+    "selected": "",
+    "pressed": "",
+    "controls": "",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud tabs",
+   "ok": true,
+   "got": "- radiogroup \"tabs\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "strip under",
+   "ok": true,
+   "got": {
+    "role": "radiogroup",
+    "name": "under",
+    "option": "radio",
+    "checked": "false,true",
+    "selected": "",
+    "pressed": "",
+    "controls": "",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud under",
+   "ok": true,
+   "got": "- radiogroup \"under\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "strip upright",
+   "ok": true,
+   "got": {
+    "role": "radiogroup",
+    "name": "upright",
+    "option": "radio",
+    "checked": "false,true",
+    "selected": "",
+    "pressed": "",
+    "controls": "",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud upright",
+   "ok": true,
+   "got": "- radiogroup \"upright\":\n  - radio \"Day\"\n  - radio \"Week\" [checked]\n  - radio \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "strip panels",
+   "ok": true,
+   "got": {
+    "role": "tablist",
+    "name": "panels",
+    "option": "tab",
+    "checked": "",
+    "selected": "false,true",
+    "pressed": "",
+    "controls": "panel",
+    "active": 1,
+    "stops": 1
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "read aloud panels",
+   "ok": true,
+   "got": "- tablist \"panels\":\n  - tab \"Day\"\n  - tab \"Week\" [selected]\n  - tab \"Month\""
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "keys plain",
+   "ok": true,
+   "got": "Month,Week,Month,Week,Day,Month,Day,Month"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "keys upright",
+   "ok": true,
+   "got": "Month,Week,Month,Week,Day,Month,Day,Month"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "keys panels",
+   "ok": true,
+   "got": "Month,Month,Month,Week"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card plain",
+   "ok": true,
+   "got": ",,,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card button",
+   "ok": true,
+   "got": "button,0,,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card option1",
+   "ok": true,
+   "got": "option,0,true,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card option2",
+   "ok": true,
+   "got": "option,-1,false,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card option3",
+   "ok": true,
+   "got": "option,-1,false,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card bare1",
+   "ok": true,
+   "got": "option,,true,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card bare2",
+   "ok": true,
+   "got": "option,,false,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card stray",
+   "ok": true,
+   "got": ",,,,,,true"
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "card, one Tab leaves the list",
+   "ok": true,
+   "got": {
+    "trail": "option1",
+    "next": "out"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, on a Card",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, on a Card",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, on the page",
+   "ok": true,
+   "got": {
+    "left": [
+     15.71,
+     2
+    ],
+    "right": [
+     15.71,
+     2
+    ],
+    "top": [
+     15.71,
+     2
+    ],
+    "bottom": [
+     15.71,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, on the page",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, toned violet",
+   "ok": true,
+   "got": {
+    "left": [
+     8.64,
+     2
+    ],
+    "right": [
+     8.64,
+     2
+    ],
+    "top": [
+     8.64,
+     2
+    ],
+    "bottom": [
+     8.64,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, toned violet",
+   "ok": true,
+   "got": 8.7
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, toned pale and clear",
+   "ok": true,
+   "got": {
+    "left": [
+     7.77,
+     2
+    ],
+    "right": [
+     7.77,
+     2
+    ],
+    "top": [
+     7.77,
+     2
+    ],
+    "bottom": [
+     7.77,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, toned pale and clear",
+   "ok": true,
+   "got": 9.19
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, toned red",
+   "ok": true,
+   "got": {
+    "left": [
+     8.06,
+     2
+    ],
+    "right": [
+     8.06,
+     2
+    ],
+    "top": [
+     8.06,
+     2
+    ],
+    "bottom": [
+     8.06,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, toned red",
+   "ok": true,
+   "got": 7.88
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, tinted",
+   "ok": true,
+   "got": {
+    "left": [
+     8.06,
+     2
+    ],
+    "right": [
+     8.06,
+     2
+    ],
+    "top": [
+     8.06,
+     2
+    ],
+    "bottom": [
+     8.06,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, tinted",
+   "ok": true,
+   "got": 7.88
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, one of several",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, one of several",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, in an invalid group",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     3
+    ],
+    "right": [
+     16.47,
+     3
+    ],
+    "top": [
+     16.47,
+     3
+    ],
+    "bottom": [
+     16.47,
+     3
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, in an invalid group",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, under a hint",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, under a hint",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, a tile",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, a tile",
+   "ok": true,
+   "got": 16.47
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "not chosen, no perimeter",
+   "ok": true,
+   "got": [
+    0,
+    0,
+    0,
+    0
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, on a Card, hovered",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, on a Card, hovered",
+   "ok": true,
+   "got": 8.42
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, on a Card, pressed",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, on a Card, pressed",
+   "ok": true,
+   "got": 8.42
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, toned pale and clear, hovered",
+   "ok": true,
+   "got": {
+    "left": [
+     7.77,
+     2
+    ],
+    "right": [
+     7.77,
+     2
+    ],
+    "top": [
+     7.77,
+     2
+    ],
+    "bottom": [
+     7.77,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, toned pale and clear, hovered",
+   "ok": true,
+   "got": 9.21
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, toned pale and clear, pressed",
+   "ok": true,
+   "got": {
+    "left": [
+     7.77,
+     2
+    ],
+    "right": [
+     7.77,
+     2
+    ],
+    "top": [
+     7.77,
+     2
+    ],
+    "bottom": [
+     7.77,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, toned pale and clear, pressed",
+   "ok": true,
+   "got": 9.21
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "site clear",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "site flood",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     4
+    ],
+    "right": [
+     16.47,
+     4
+    ],
+    "top": [
+     16.47,
+     4
+    ],
+    "bottom": [
+     16.47,
+     4
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "site edgeless",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "site round",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "site cut",
+   "ok": true,
+   "got": {
+    "left": [
+     16.47,
+     2
+    ],
+    "right": [
+     16.47,
+     2
+    ],
+    "top": [
+     16.47,
+     2
+    ],
+    "bottom": [
+     16.47,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-rest",
+   "ok": true,
+   "got": {
+    "left": "giiii....",
+    "right": "giiii....",
+    "top": "giiii....",
+    "bottom": "giiii...."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-haze",
+   "ok": true,
+   "got": {
+    "left": "giiii....",
+    "right": "giiii....",
+    "top": "giiii....",
+    "bottom": "giiii...."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge tile-rest",
+   "ok": true,
+   "got": {
+    "left": "giiii....",
+    "right": "giiii....",
+    "top": "giiii....",
+    "bottom": "giiii...."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "giiii....",
+    "right": "giiii....",
+    "top": "giiii....",
+    "bottom": "giiii...."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "giiiigggg",
+    "right": "giiiigggg",
+    "top": "giiiigggg",
+    "bottom": "giiiigggg"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "giiiii...",
+    "right": "giiiii...",
+    "top": "giiiii...",
+    "bottom": "giiiii..."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "giiiiii..",
+    "right": "giiiiii..",
+    "top": "giiiiii..",
+    "bottom": "giiiiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge rest-invalid",
+   "ok": true,
+   "got": {
+    "left": "grriiii..",
+    "right": "grriiii..",
+    "top": "grriiii..",
+    "bottom": "grriiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge invalid",
+   "ok": true,
+   "got": {
+    "left": "grriiii..",
+    "right": "grriiii..",
+    "top": "grriiii..",
+    "bottom": "grriiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     4.3,
+     4.24,
+     4.3,
+     4.24
+    ],
+    "right": [
+     4.3,
+     4.24,
+     4.3,
+     4.24
+    ],
+    "top": [
+     4.3,
+     4.3,
+     4.24,
+     4.3
+    ],
+    "bottom": [
+     4.3,
+     4.24,
+     4.3,
+     4.3
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "corner round",
+   "ok": true,
+   "got": "...xxxxxxxx.........."
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "corner cut",
+   "ok": true,
+   "got": "...xxxxxxxx.........."
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "corner clear",
+   "ok": true,
+   "got": "..xxxxxxxx..........."
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, in a Popover",
+   "ok": true,
+   "got": {
+    "left": [
+     16.22,
+     2
+    ],
+    "right": [
+     16.22,
+     2
+    ],
+    "top": [
+     16.4,
+     2
+    ],
+    "bottom": [
+     16.22,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, in a Popover",
+   "ok": true,
+   "got": 10.6
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, vivid p3red, over black",
+   "ok": true,
+   "got": {
+    "left": [
+     4.86,
+     2
+    ],
+    "right": [
+     4.86,
+     2
+    ],
+    "top": [
+     4.86,
+     2
+    ],
+    "bottom": [
+     4.86,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid p3red, over black",
+   "ok": true,
+   "got": 6.22
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, vivid p3blue, over black",
+   "ok": true,
+   "got": {
+    "left": [
+     6.51,
+     2
+    ],
+    "right": [
+     6.51,
+     2
+    ],
+    "top": [
+     6.51,
+     2
+    ],
+    "bottom": [
+     6.51,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid p3blue, over black",
+   "ok": true,
+   "got": 5.46
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, vivid past, over black",
+   "ok": true,
+   "got": {
+    "left": [
+     5.63,
+     2
+    ],
+    "right": [
+     5.63,
+     2
+    ],
+    "top": [
+     5.63,
+     2
+    ],
+    "bottom": [
+     5.63,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid past, over black",
+   "ok": true,
+   "got": 6.51
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "still on a pick",
+   "ok": true,
+   "got": [
+    "[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]",
+    "[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red invalid week",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red painted, invalid",
+   "ok": true,
+   "got": {
+    "left": "grriiii..",
+    "right": "grriiii..",
+    "top": "grriiii..",
+    "bottom": "grriiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red invalid day",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "still under more contrast",
+   "ok": true,
+   "got": [
+    "[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]",
+    "[[17,17,55.5,40],[30,28.8,29.5,16.39],[80.5,17,68.7,40],[93.5,28.8,42.7,16.39],[157.2,17,75.19,40],[170.2,28.8,49.19,16.39]]"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red invalid week, more contrast",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red painted, invalid, more contrast",
+   "ok": true,
+   "got": {
+    "left": "grriiii..",
+    "right": "grriiii..",
+    "top": "rrriiii..",
+    "bottom": "rrriiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red invalid day, more contrast",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red own-invalid week, more contrast",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "2px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": true,
+   "got": {
+    "left": "grriiii..",
+    "right": "grriiii..",
+    "top": "grriiii..",
+    "bottom": "grriiii.."
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red own-invalid day, more contrast",
+   "ok": true,
+   "got": {
+    "edge": "176,13,19,255",
+    "red": "176,13,19,255",
+    "width": "2px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, more contrast",
+   "ok": true,
+   "got": {
+    "left": [
+     15.71,
+     2
+    ],
+    "right": [
+     15.71,
+     2
+    ],
+    "top": [
+     15.71,
+     2
+    ],
+    "bottom": [
+     15.71,
+     2
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, more contrast",
+   "ok": true,
+   "got": 9.38
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion pick no-preference",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 180",
+    " background-color 180",
+    " color 180",
+    "::before opacity 180"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion invalid no-preference",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 180",
+    "::before box-shadow 180"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion valid no-preference",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 180",
+    "::before box-shadow 180"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main picked day no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     5,
+     17,
+     40,
+     76,
+     127,
+     163,
+     187,
+     203,
+     210,
+     214,
+     217,
+     218,
+     219
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.2,
+     0.37,
+     0.5,
+     0.62,
+     0.73,
+     0.8,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main left day no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     2,
+     8,
+     27,
+     54,
+     84,
+     115,
+     138,
+     159,
+     177,
+     190,
+     200,
+     209,
+     215,
+     217,
+     219
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.2,
+     0.37,
+     0.5,
+     0.62,
+     0.73,
+     0.8,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main picked week no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     4,
+     15,
+     40,
+     72,
+     120,
+     158,
+     187,
+     199,
+     209,
+     214,
+     217,
+     218,
+     219
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.19,
+     0.34,
+     0.47,
+     0.62,
+     0.7,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main left week no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     2,
+     7,
+     24,
+     50,
+     84,
+     107,
+     136,
+     159,
+     176,
+     189,
+     200,
+     207,
+     213,
+     217,
+     219
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.19,
+     0.34,
+     0.49,
+     0.62,
+     0.7,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest picked day no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     219,
+     216,
+     214,
+     212,
+     208,
+     203,
+     199,
+     196,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.34,
+     0.47,
+     0.61,
+     0.71,
+     0.8,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest left day no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     2,
+     7,
+     18,
+     36,
+     65,
+     93,
+     118,
+     137,
+     154,
+     164,
+     172,
+     178,
+     183,
+     187,
+     190,
+     191,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.34,
+     0.49,
+     0.61,
+     0.71,
+     0.8,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest picked week no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     219,
+     216,
+     214,
+     212,
+     208,
+     204,
+     199,
+     196,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.32,
+     0.47,
+     0.6,
+     0.71,
+     0.8,
+     0.85,
+     0.89,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest left week no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     1,
+     7,
+     16,
+     36,
+     62,
+     91,
+     116,
+     137,
+     153,
+     163,
+     172,
+     179,
+     183,
+     187,
+     189,
+     191,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.32,
+     0.47,
+     0.6,
+     0.71,
+     0.8,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest picked day no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     219,
+     218,
+     215,
+     214,
+     212,
+     209,
+     205,
+     202,
+     199,
+     197,
+     196,
+     195,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.32,
+     0.47,
+     0.61,
+     0.71,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest left day no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.09,
+     0.19,
+     0.32,
+     0.47,
+     0.61,
+     0.71,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest picked week no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     219,
+     218,
+     215,
+     214,
+     210,
+     208,
+     205,
+     202,
+     199,
+     197,
+     196,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.03,
+     0.1,
+     0.28,
+     0.35,
+     0.47,
+     0.6,
+     0.71,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest left week no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.03,
+     0.1,
+     0.28,
+     0.35,
+     0.49,
+     0.61,
+     0.72,
+     0.79,
+     0.85,
+     0.9,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest picked day no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      27,
+      26,
+      24,
+      140
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     205,
+     204,
+     202,
+     200,
+     198,
+     196,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.05,
+     0.1,
+     0.2,
+     0.34,
+     0.47,
+     0.61,
+     0.72,
+     0.8,
+     0.85,
+     0.91,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest left day no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     2,
+     10,
+     19,
+     38,
+     65,
+     91,
+     118,
+     140,
+     153,
+     164,
+     175,
+     179,
+     184,
+     187,
+     190,
+     191,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.05,
+     0.1,
+     0.2,
+     0.34,
+     0.47,
+     0.61,
+     0.73,
+     0.8,
+     0.85,
+     0.91,
+     0.93,
+     0.96,
+     0.98,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest picked week no-preference",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      27,
+      26,
+      24,
+      140
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     205,
+     204,
+     202,
+     200,
+     198,
+     196,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.2,
+     0.35,
+     0.47,
+     0.62,
+     0.74,
+     0.8,
+     0.85,
+     0.89,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest left week no-preference",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     180
+    ],
+    "gone": [
+     0,
+     2,
+     7,
+     19,
+     40,
+     68,
+     91,
+     120,
+     142,
+     153,
+     164,
+     171,
+     179,
+     183,
+     187,
+     189,
+     191,
+     192
+    ],
+    "layer": [
+     0,
+     0.01,
+     0.04,
+     0.1,
+     0.21,
+     0.35,
+     0.47,
+     0.62,
+     0.74,
+     0.8,
+     0.85,
+     0.89,
+     0.93,
+     0.96,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-rest picked, outer",
+   "ok": false,
+   "got": {
+    "was": [
+     220,
+     193,
+     136
+    ],
+    "run": [
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      28,
+      25,
+      23
+     ]
+    ],
+    "end": [
+     28,
+     25,
+     23
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-rest picked, inner",
+   "ok": true,
+   "got": {
+    "was": [
+     234,
+     228,
+     218
+    ],
+    "run": [
+     [
+      234,
+      228,
+      218
+     ],
+     [
+      128,
+      123,
+      118
+     ],
+     [
+      66,
+      62,
+      59
+     ]
+    ],
+    "end": [
+     28,
+     25,
+     23
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-rest left, outer",
+   "ok": true,
+   "got": {
+    "was": [
+     28,
+     25,
+     23
+    ],
+    "run": [
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      116,
+      103,
+      74
+     ],
+     [
+      177,
+      156,
+      111
+     ]
+    ],
+    "end": [
+     220,
+     193,
+     136
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-rest left, inner",
+   "ok": true,
+   "got": {
+    "was": [
+     28,
+     25,
+     23
+    ],
+    "run": [
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      111,
+      107,
+      101
+     ],
+     [
+      180,
+      174,
+      167
+     ]
+    ],
+    "end": [
+     234,
+     228,
+     218
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-cutrest picked, outer",
+   "ok": false,
+   "got": {
+    "was": [
+     220,
+     193,
+     136
+    ],
+    "run": [
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      28,
+      25,
+      23
+     ]
+    ],
+    "end": [
+     28,
+     25,
+     23
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-cutrest picked, inner",
+   "ok": true,
+   "got": {
+    "was": [
+     234,
+     228,
+     218
+    ],
+    "run": [
+     [
+      234,
+      228,
+      218
+     ],
+     [
+      128,
+      123,
+      118
+     ],
+     [
+      66,
+      62,
+      59
+     ]
+    ],
+    "end": [
+     28,
+     25,
+     23
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-cutrest left, outer",
+   "ok": false,
+   "got": {
+    "was": [
+     28,
+     25,
+     23
+    ],
+    "run": [
+     [
+      220,
+      193,
+      136
+     ],
+     [
+      220,
+      193,
+      136
+     ],
+     [
+      220,
+      193,
+      136
+     ]
+    ],
+    "end": [
+     220,
+     193,
+     136
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade painted site-cutrest left, inner",
+   "ok": true,
+   "got": {
+    "was": [
+     28,
+     25,
+     23
+    ],
+    "run": [
+     [
+      28,
+      25,
+      23
+     ],
+     [
+      111,
+      107,
+      101
+     ],
+     [
+      180,
+      174,
+      167
+     ]
+    ],
+    "end": [
+     234,
+     228,
+     218
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion pick reduce",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 120",
+    " background-color 120",
+    " border-bottom-color 120",
+    " border-left-color 120",
+    " border-right-color 120",
+    " border-top-color 120",
+    " color 120",
+    "::before opacity 120"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion invalid reduce",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 120",
+    " border-bottom-color 120",
+    " border-left-color 120",
+    " border-right-color 120",
+    " border-top-color 120",
+    "::before box-shadow 120"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "motion valid reduce",
+   "ok": true,
+   "got": [
+    " --control-surface-rim 120",
+    " border-bottom-color 120",
+    " border-left-color 120",
+    " border-right-color 120",
+    " border-top-color 120",
+    "::before box-shadow 120"
+   ]
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main picked day reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     7,
+     40,
+     88,
+     164,
+     193,
+     209,
+     215,
+     218,
+     219
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.24,
+     0.52,
+     0.68,
+     0.8,
+     0.87,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main left day reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     2,
+     11,
+     55,
+     93,
+     135,
+     166,
+     190,
+     205,
+     213,
+     219
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.24,
+     0.52,
+     0.68,
+     0.8,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main picked week reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     7,
+     42,
+     101,
+     160,
+     197,
+     210,
+     216,
+     218,
+     219
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.28,
+     0.5,
+     0.7,
+     0.81,
+     0.9,
+     0.95,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade main left week reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     2,
+     16,
+     50,
+     102,
+     139,
+     175,
+     195,
+     206,
+     215,
+     218,
+     219
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.28,
+     0.5,
+     0.7,
+     0.81,
+     0.9,
+     0.95,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest picked day reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     219,
+     215,
+     212,
+     208,
+     200,
+     196,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.03,
+     0.08,
+     0.2,
+     0.44,
+     0.61,
+     0.76,
+     0.86,
+     0.92,
+     0.96,
+     0.98,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest left day reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     5,
+     16,
+     38,
+     84,
+     118,
+     147,
+     164,
+     176,
+     184,
+     188,
+     191,
+     192
+    ],
+    "layer": [
+     0,
+     0.03,
+     0.09,
+     0.2,
+     0.44,
+     0.61,
+     0.76,
+     0.86,
+     0.92,
+     0.96,
+     0.98,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest picked week reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     219,
+     216,
+     212,
+     205,
+     198,
+     195,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.28,
+     0.52,
+     0.68,
+     0.83,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-rest left week reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     4,
+     21,
+     53,
+     104,
+     130,
+     160,
+     169,
+     179,
+     186,
+     190,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.28,
+     0.54,
+     0.68,
+     0.83,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest picked day reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     219,
+     216,
+     214,
+     210,
+     205,
+     201,
+     197,
+     195,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.1,
+     0.26,
+     0.48,
+     0.66,
+     0.8,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest left day reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.1,
+     0.26,
+     0.48,
+     0.66,
+     0.81,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest picked week reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      28,
+      21,
+      21,
+      36
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     219,
+     215,
+     214,
+     211,
+     205,
+     201,
+     197,
+     195,
+     194,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.03,
+     0.1,
+     0.24,
+     0.48,
+     0.66,
+     0.81,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade site-cutrest left week reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     192
+    ],
+    "layer": [
+     0,
+     0.03,
+     0.1,
+     0.24,
+     0.48,
+     0.66,
+     0.81,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest picked day reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      27,
+      26,
+      24,
+      140
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     205,
+     204,
+     203,
+     200,
+     196,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.1,
+     0.24,
+     0.48,
+     0.68,
+     0.79,
+     0.87,
+     0.93,
+     0.96,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest left day reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     3,
+     18,
+     45,
+     92,
+     130,
+     151,
+     167,
+     178,
+     185,
+     189,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.1,
+     0.24,
+     0.48,
+     0.68,
+     0.79,
+     0.87,
+     0.93,
+     0.96,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest picked week reduce",
+   "ok": false,
+   "got": {
+    "was": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "at": [
+     [
+      27,
+      26,
+      24,
+      140
+     ],
+     0
+    ],
+    "now": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     205,
+     204,
+     203,
+     200,
+     196,
+     193,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.26,
+     0.52,
+     0.68,
+     0.81,
+     0.88,
+     0.93,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "fade tile-rest left week reduce",
+   "ok": true,
+   "got": {
+    "was": [
+     [
+      28,
+      25,
+      23,
+      255
+     ],
+     1
+    ],
+    "at": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     1
+    ],
+    "now": [
+     [
+      220,
+      193,
+      136,
+      255
+     ],
+     0
+    ],
+    "runs": 1,
+    "cuts": 0,
+    "ms": [
+     120
+    ],
+    "gone": [
+     0,
+     3,
+     21,
+     49,
+     100,
+     130,
+     155,
+     169,
+     180,
+     186,
+     190,
+     192
+    ],
+    "layer": [
+     0,
+     0.02,
+     0.11,
+     0.26,
+     0.52,
+     0.68,
+     0.81,
+     0.88,
+     0.94,
+     0.97,
+     0.99,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "no page error",
+   "ok": true,
+   "got": []
+  }
+ ]
+}

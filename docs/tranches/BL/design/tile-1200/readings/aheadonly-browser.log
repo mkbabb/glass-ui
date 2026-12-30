@@ -1,88 +1,35 @@
 
  RUN  v4.1.10 /Users/mkbabb/Programming/glass-ui/docs/tranches/BL/design/tile-1200/trees/a
 
- ❯ tests/components/_shared/shadow-root.browser.test.ts (76 tests | 4 failed) 139876ms
-       × a sheet opened mounted open with its box fades in and out over frames 2109ms
-       × a sheet opened mounted open with its box fades in and out over frames 2103ms
-       × a sheet opened mounted open with its box fades in and out over frames 2087ms
-       × a sheet opened mounted open with its box fades in and out over frames 2104ms
+ ❯ tests/styles/shadow-level.browser.test.ts (8 tests | 4 failed) 8109ms
+   × 'light': a level of 0 set 'nowhere, with the line' 974ms
+   × 'light': a level of 0 set 'nowhere' 971ms
+   × 'dark': a level of 0 set 'nowhere, with the line' 973ms
+   × 'dark': a level of 0 set 'nowhere' 972ms
 [warn] `inlineDynamicImports` option is ignored because `codeSplitting: false` is set.
- ❯ tests/components/presentations/veil.browser.test.ts (56 tests | 20 failed) 116304ms
-     × dialog, chromium light 1440 no-preference 2471ms
-     × dialog-tall, chromium light 1440 no-preference 1861ms
-     × command, chromium light 1440 no-preference 1903ms
-     × dialog-origin, chromium light 1440 no-preference 1898ms
-     × dialog, chromium light 1440 reduce 2533ms
-     × dialog-tall, chromium light 1440 reduce 2618ms
-     × command, chromium light 1440 reduce 1932ms
-     × dialog-origin, chromium light 1440 reduce 1887ms
-     × dialog, chromium light 390 no-preference 2526ms
-     × dialog-tall, chromium light 390 no-preference 1899ms
-     × command, chromium light 390 no-preference 1908ms
-     × dialog-origin, chromium light 390 no-preference 1867ms
-     × dialog, chromium light 390 reduce 2433ms
-     × dialog-tall, chromium light 390 reduce 1836ms
-     × command, chromium light 390 reduce 1864ms
-     × dialog-origin, chromium light 390 reduce 1840ms
-     × dialog-origin, chromium dark 1440 no-preference 1863ms
-     × dialog-origin, chromium dark 1440 reduce 1843ms
-     × dialog-origin, chromium dark 390 no-preference 1847ms
-     × dialog-origin, chromium dark 390 reduce 1837ms
- ❯ tests/styles/shadow-level.browser.test.ts (8 tests | 4 failed) 7898ms
-   × 'light': a level of 0 set 'nowhere, with the line' 950ms
-   × 'light': a level of 0 set 'nowhere' 961ms
-   × 'dark': a level of 0 set 'nowhere, with the line' 956ms
-   × 'dark': a level of 0 set 'nowhere' 955ms
+ ❯ tests/components/presentations/veil.browser.test.ts (56 tests | 20 failed) 117020ms
+     × dialog, chromium light 1440 no-preference 2578ms
+     × dialog-tall, chromium light 1440 no-preference 1905ms
+     × command, chromium light 1440 no-preference 1966ms
+     × dialog-origin, chromium light 1440 no-preference 1925ms
+     × dialog, chromium light 1440 reduce 2541ms
+     × dialog-tall, chromium light 1440 reduce 1915ms
+     × command, chromium light 1440 reduce 1900ms
+     × dialog-origin, chromium light 1440 reduce 1867ms
+     × dialog, chromium light 390 no-preference 2463ms
+     × dialog-tall, chromium light 390 no-preference 1882ms
+     × command, chromium light 390 no-preference 1877ms
+     × dialog-origin, chromium light 390 no-preference 1875ms
+     × dialog, chromium light 390 reduce 2440ms
+     × dialog-tall, chromium light 390 reduce 1868ms
+     × command, chromium light 390 reduce 1909ms
+     × dialog-origin, chromium light 390 reduce 1890ms
+     × dialog-origin, chromium dark 1440 no-preference 1884ms
+     × dialog-origin, chromium dark 1440 reduce 1892ms
+     × dialog-origin, chromium dark 390 no-preference 1874ms
+     × dialog-origin, chromium dark 390 reduce 1865ms
 
-⎯⎯⎯⎯⎯⎯ Failed Tests 28 ⎯⎯⎯⎯⎯⎯⎯
-
- FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a sheet opened mounted open with its box fades in and out over frames
-AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
- ❯ tests/components/_shared/shadow-root.browser.test.ts:156:70
-    154|                 );
-    155|                 expect(drawn === "dark", `color-scheme ${drawn}`).toBe…
-    156|                 expect(between(opened), `open: ${opened.join(" ")}`).t…
-       |                                                                      ^
-    157|                 expect(largestStep(opened), `open: ${opened.join(" ")}…
-    158|                 expect(between(closed), `close: ${closed.join(" ")}`).…
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/28]⎯
-
- FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 1440 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a sheet opened mounted open with its box fades in and out over frames
-AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
- ❯ tests/components/_shared/shadow-root.browser.test.ts:156:70
-    154|                 );
-    155|                 expect(drawn === "dark", `color-scheme ${drawn}`).toBe…
-    156|                 expect(between(opened), `open: ${opened.join(" ")}`).t…
-       |                                                                      ^
-    157|                 expect(largestStep(opened), `open: ${opened.join(" ")}…
-    158|                 expect(between(closed), `close: ${closed.join(" ")}`).…
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/28]⎯
-
- FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark false > under Reduce Motion, the clock is read in the surface's own tree > a sheet opened mounted open with its box fades in and out over frames
-AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
- ❯ tests/components/_shared/shadow-root.browser.test.ts:156:70
-    154|                 );
-    155|                 expect(drawn === "dark", `color-scheme ${drawn}`).toBe…
-    156|                 expect(between(opened), `open: ${opened.join(" ")}`).t…
-       |                                                                      ^
-    157|                 expect(largestStep(opened), `open: ${opened.join(" ")}…
-    158|                 expect(between(closed), `close: ${closed.join(" ")}`).…
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/28]⎯
-
- FAIL  tests/components/_shared/shadow-root.browser.test.ts > at 390 px, dark true > under Reduce Motion, the clock is read in the surface's own tree > a sheet opened mounted open with its box fades in and out over frames
-AssertionError: open: 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1: expected 0 to be greater than or equal to 3
- ❯ tests/components/_shared/shadow-root.browser.test.ts:156:70
-    154|                 );
-    155|                 expect(drawn === "dark", `color-scheme ${drawn}`).toBe…
-    156|                 expect(between(opened), `open: ${opened.join(" ")}`).t…
-       |                                                                      ^
-    157|                 expect(largestStep(opened), `open: ${opened.join(" ")}…
-    158|                 expect(between(closed), `close: ${closed.join(" ")}`).…
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/28]⎯
+⎯⎯⎯⎯⎯⎯ Failed Tests 24 ⎯⎯⎯⎯⎯⎯⎯
 
  FAIL  tests/styles/shadow-level.browser.test.ts > 'light': a level of 0 set 'nowhere, with the line'
  FAIL  tests/styles/shadow-level.browser.test.ts > 'light': a level of 0 set 'nowhere'
@@ -97,31 +44,9 @@ AssertionError: expected 8 to be greater than 8
      74|             expect(plate.alpha).toBeLessThan(255);
      75|         }
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/28]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/24]⎯
 
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 no-preference
- FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 no-preference
- FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 no-preference
-AssertionError: expected [] to deeply equal [ 'glass-focus-veil' ]
-
-- Expected
-+ Received
-
-- [
--   "glass-focus-veil",
-- ]
-+ []
-
- ❯ tests/components/presentations/veil.browser.test.ts:186:40
-    184|                     expect(reading.own || (reading.outside as number) …
-    185|                     if (kind === "dialog-origin") expect(reading.own).…
-    186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
-       |                                        ^
-    187|                     if (underRead) expect((reading.under as { worst: n…
-    188|                     if (reading.underOverlayRung)
-
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/28]⎯
-
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-tall, chromium light 1440 no-preference
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 1440 no-preference
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 1440 reduce
@@ -149,9 +74,10 @@ AssertionError: expected [] to deeply equal [ 'glass-focus-veil' ]
     187|                     if (underRead) expect((reading.under as { worst: n…
     188|                     if (reading.underOverlayRung)
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/28]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/24]⎯
 
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium light 1440 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium light 1440 reduce
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium light 390 no-preference
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium light 390 reduce
  FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium dark 1440 no-preference
@@ -174,30 +100,33 @@ AssertionError: expected false to be true // Object.is equality
     186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
     187|                     if (underRead) expect((reading.under as { worst: n…
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/28]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/24]⎯
 
- FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog-origin, chromium light 1440 reduce
-AssertionError: expected false to be true // Object.is equality
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > dialog, chromium light 390 no-preference
+ FAIL  tests/components/presentations/veil.browser.test.ts > one blur under a modal dialog, and under the whole plate > command, chromium light 390 no-preference
+AssertionError: expected [] to deeply equal [ 'glass-focus-veil' ]
 
 - Expected
 + Received
 
-- true
-+ false
+- [
+-   "glass-focus-veil",
+- ]
++ []
 
- ❯ tests/components/presentations/veil.browser.test.ts:185:71
-    183|                     // The plate is covered: it keeps its own blur, or…
+ ❯ tests/components/presentations/veil.browser.test.ts:186:40
     184|                     expect(reading.own || (reading.outside as number) …
     185|                     if (kind === "dialog-origin") expect(reading.own).…
-       |                                                                       ^
     186|                     else expect(blurs).toEqual(["glass-focus-veil"]);
+       |                                        ^
     187|                     if (underRead) expect((reading.under as { worst: n…
+    188|                     if (reading.underOverlayRung)
 
-⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/28]⎯
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/24]⎯
 
 
- Test Files  3 failed (3)
-      Tests  28 failed | 112 passed (140)
-   Start at  18:07:42
-   Duration  267.16s (transform 143ms, setup 167ms, import 1.13s, tests 264.08s, environment 1.14s)
+ Test Files  2 failed (2)
+      Tests  24 failed | 40 passed (64)
+   Start at  01:03:23
+   Duration  126.71s (transform 120ms, setup 100ms, import 764ms, tests 125.13s, environment 400ms)
 

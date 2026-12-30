@@ -1,5 +1,5 @@
 {
- "at": "Tue Dec 29 2026 18:10:15 GMT-0500 (Eastern Standard Time)",
+ "at": "Tue Dec 29 2026 20:54:57 GMT-0500 (Eastern Standard Time)",
  "engine": "webkit",
  "label": "base",
  "out": [
@@ -743,21 +743,162 @@
   },
   {
    "cell": "light 1440 fine",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g..gggggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     4.24,
+     4.24,
+     4.3,
+     4.24
+    ],
+    "right": [
+     4.24,
+     4.24,
+     4.3,
+     4.24
+    ],
+    "top": [
+     4.24,
+     4.24,
+     4.24,
+     4.3
+    ],
+    "bottom": [
+     4.24,
+     4.24,
+     4.3,
+     4.3
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
    "name": "corner round",
    "ok": false,
-   "got": "....xxx.............."
+   "got": "...xxxx.............."
   },
   {
    "cell": "light 1440 fine",
    "name": "corner cut",
    "ok": false,
-   "got": "...xxxxx............."
+   "got": "...xxxx.............."
   },
   {
    "cell": "light 1440 fine",
    "name": "corner clear",
    "ok": false,
-   "got": "....xxx.............."
+   "got": "....xx..............."
   },
   {
    "cell": "light 1440 fine",
@@ -790,6 +931,93 @@
   },
   {
    "cell": "light 1440 fine",
+   "name": "chosen, vivid p3red, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid p3red, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, vivid p3blue, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid p3blue, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "chosen, vivid past, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "words, vivid past, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 fine",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -805,6 +1033,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -838,6 +1077,17 @@
   },
   {
    "cell": "light 1440 fine",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -854,6 +1104,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "light 1440 fine",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -1589,6 +1850,147 @@
   },
   {
    "cell": "light 1440 coarse",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g..gggggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     4.24,
+     4.24,
+     4.24,
+     4.3
+    ],
+    "right": [
+     4.24,
+     4.24,
+     4.24,
+     4.3
+    ],
+    "top": [
+     4.24,
+     4.24,
+     4.24,
+     4.3
+    ],
+    "bottom": [
+     4.24,
+     4.24,
+     4.24,
+     4.24
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
    "name": "corner round",
    "ok": false,
    "got": "....xxx.............."
@@ -1636,6 +2038,93 @@
   },
   {
    "cell": "light 1440 coarse",
+   "name": "chosen, vivid p3red, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "words, vivid p3red, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "chosen, vivid p3blue, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "words, vivid p3blue, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "chosen, vivid past, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "words, vivid past, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 1440 coarse",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -1651,6 +2140,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -1684,6 +2184,17 @@
   },
   {
    "cell": "light 1440 coarse",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -1700,6 +2211,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "light 1440 coarse",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -2546,6 +3068,147 @@
     "bottom": [
      5.61,
      1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g..gggggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     4.24,
+     4.24,
+     4.3,
+     4.3
+    ],
+    "right": [
+     4.24,
+     4.24,
+     4.3,
+     4.3
+    ],
+    "top": [
+     4.24,
+     4.24,
+     4.24,
+     4.3
+    ],
+    "bottom": [
+     4.24,
+     4.24,
+     4.24,
+     4.24
     ]
    }
   },
@@ -2598,6 +3261,93 @@
   },
   {
    "cell": "light 390 fine",
+   "name": "chosen, vivid p3red, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "words, vivid p3red, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "chosen, vivid p3blue, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "words, vivid p3blue, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "chosen, vivid past, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "words, vivid past, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 fine",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -2613,6 +3363,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -2646,6 +3407,17 @@
   },
   {
    "cell": "light 390 fine",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "light 390 fine",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -2662,6 +3434,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "light 390 fine",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -3397,6 +4180,147 @@
   },
   {
    "cell": "light 390 coarse",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g..gggggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     4.24,
+     4.24,
+     4.29,
+     4.3
+    ],
+    "right": [
+     4.24,
+     4.24,
+     4.3,
+     4.29
+    ],
+    "top": [
+     4.24,
+     4.24,
+     4.29,
+     4.3
+    ],
+    "bottom": [
+     4.24,
+     4.24,
+     4.24,
+     4.24
+    ]
+   }
+  },
+  {
+   "cell": "light 390 coarse",
    "name": "corner round",
    "ok": false,
    "got": "....xxxx............."
@@ -3444,6 +4368,93 @@
   },
   {
    "cell": "light 390 coarse",
+   "name": "chosen, vivid p3red, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "words, vivid p3red, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "chosen, vivid p3blue, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "words, vivid p3blue, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "chosen, vivid past, over black",
+   "ok": false,
+   "got": {
+    "left": [
+     4.64,
+     1
+    ],
+    "right": [
+     4.64,
+     1
+    ],
+    "top": [
+     4.64,
+     1
+    ],
+    "bottom": [
+     4.64,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "words, vivid past, over black",
+   "ok": true,
+   "got": 8.65
+  },
+  {
+   "cell": "light 390 coarse",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -3459,6 +4470,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -3492,6 +4514,17 @@
   },
   {
    "cell": "light 390 coarse",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -3508,6 +4541,17 @@
     "edge": "176,13,19,255",
     "red": "176,13,19,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "light 390 coarse",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -4359,9 +5403,150 @@
   },
   {
    "cell": "dark 1440 fine",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g....gggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     5.4,
+     5.39,
+     5.39,
+     5.39
+    ],
+    "right": [
+     5.4,
+     5.39,
+     5.39,
+     5.39
+    ],
+    "top": [
+     5.4,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "bottom": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
    "name": "corner round",
    "ok": true,
-   "got": "....xxxxxx..........."
+   "got": "...xxxxxx............"
   },
   {
    "cell": "dark 1440 fine",
@@ -4373,7 +5558,7 @@
    "cell": "dark 1440 fine",
    "name": "corner clear",
    "ok": false,
-   "got": "....xxx.............."
+   "got": "....xx..............."
   },
   {
    "cell": "dark 1440 fine",
@@ -4406,6 +5591,93 @@
   },
   {
    "cell": "dark 1440 fine",
+   "name": "chosen, vivid p3red, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "words, vivid p3red, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "chosen, vivid p3blue, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "words, vivid p3blue, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "chosen, vivid past, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "words, vivid past, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 fine",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -4421,6 +5693,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -4454,6 +5737,17 @@
   },
   {
    "cell": "dark 1440 fine",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -4470,6 +5764,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "dark 1440 fine",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -5205,6 +6510,147 @@
   },
   {
    "cell": "dark 1440 coarse",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g....gggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "right": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "top": [
+     5.39,
+     5.4,
+     5.39,
+     5.39
+    ],
+    "bottom": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
    "name": "corner round",
    "ok": true,
    "got": "....xxxxxx..........."
@@ -5252,6 +6698,93 @@
   },
   {
    "cell": "dark 1440 coarse",
+   "name": "chosen, vivid p3red, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "words, vivid p3red, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "chosen, vivid p3blue, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "words, vivid p3blue, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "chosen, vivid past, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "words, vivid past, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 1440 coarse",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -5267,6 +6800,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -5300,6 +6844,17 @@
   },
   {
    "cell": "dark 1440 coarse",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -5316,6 +6871,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "dark 1440 coarse",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -6167,6 +7733,147 @@
   },
   {
    "cell": "dark 390 fine",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g....gggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "right": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "top": [
+     5.39,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "bottom": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 fine",
    "name": "corner round",
    "ok": true,
    "got": "...xxxxxx............"
@@ -6214,6 +7921,93 @@
   },
   {
    "cell": "dark 390 fine",
+   "name": "chosen, vivid p3red, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "words, vivid p3red, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "chosen, vivid p3blue, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "words, vivid p3blue, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "chosen, vivid past, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "words, vivid past, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 fine",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -6229,6 +8023,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -6262,6 +8067,17 @@
   },
   {
    "cell": "dark 390 fine",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -6278,6 +8094,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "dark 390 fine",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {
@@ -7013,6 +8840,147 @@
   },
   {
    "cell": "dark 390 coarse",
+   "name": "own edge site-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge site-haze",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge tile-rest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge site-cutrest",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge site-skip",
+   "ok": false,
+   "got": {
+    "left": "g..gggggg",
+    "right": "g..gggggg",
+    "top": "g....gggg",
+    "bottom": "g....gggg"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge site-thin",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge site-two",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge rest-invalid",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own edge invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "own mark alone, both pixels off",
+   "ok": true,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "g........",
+    "bottom": "g........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "a disabled chosen tile, one even edge",
+   "ok": true,
+   "got": {
+    "left": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "right": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ],
+    "top": [
+     5.39,
+     5.4,
+     5.39,
+     5.39
+    ],
+    "bottom": [
+     5.45,
+     5.45,
+     5.39,
+     5.39
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
    "name": "corner round",
    "ok": true,
    "got": "....xxxxxx..........."
@@ -7060,6 +9028,93 @@
   },
   {
    "cell": "dark 390 coarse",
+   "name": "chosen, vivid p3red, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "words, vivid p3red, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "chosen, vivid p3blue, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "words, vivid p3blue, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "chosen, vivid past, over white",
+   "ok": false,
+   "got": {
+    "left": [
+     4.14,
+     1
+    ],
+    "right": [
+     4.14,
+     1
+    ],
+    "top": [
+     4.14,
+     1
+    ],
+    "bottom": [
+     4.14,
+     1
+    ]
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "words, vivid past, over white",
+   "ok": true,
+   "got": 5.45
+  },
+  {
+   "cell": "dark 390 coarse",
    "name": "still on a pick",
    "ok": true,
    "got": [
@@ -7075,6 +9130,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "1px"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "red painted, invalid",
+   "ok": false,
+   "got": {
+    "left": "grr......",
+    "right": "grr......",
+    "top": "grr......",
+    "bottom": "grr......"
    }
   },
   {
@@ -7108,6 +9174,17 @@
   },
   {
    "cell": "dark 390 coarse",
+   "name": "red painted, invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "g........",
+    "right": "g........",
+    "top": "r........",
+    "bottom": "r........"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
    "name": "red invalid day, more contrast",
    "ok": true,
    "got": {
@@ -7124,6 +9201,17 @@
     "edge": "253,104,92,255",
     "red": "253,104,92,255",
     "width": "2px"
+   }
+  },
+  {
+   "cell": "dark 390 coarse",
+   "name": "red painted, own-invalid, more contrast",
+   "ok": false,
+   "got": {
+    "left": "grrrr....",
+    "right": "grrrr....",
+    "top": "grrrr....",
+    "bottom": "grrrr...."
    }
   },
   {

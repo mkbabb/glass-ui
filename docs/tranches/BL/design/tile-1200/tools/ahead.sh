@@ -13,13 +13,14 @@ for l in sheets material restraint; do
     [ $l = sheets ] && p="$X/sheets.patch"
     if [ $l = sheets ]; then
         g apply --reject "$p" 2>&1 | grep Rejected || true
-        python3 - "$T/src/components/dialog/styles.css" <<'P'
+        # its cut of 23:03 brings that hunk itself; an older one needs it by hand
+        if [ -e "$T/src/components/dialog/styles.css.rej" ]; then python3 - "$T/src/components/dialog/styles.css" <<'P'
 import sys
 p = sys.argv[1]; s = open(p).read(); a = "            transition: var(--_plate-fade) !important;"
 assert s.count(a) == 1
 open(p, "w").write(s.replace(a, "            transition:\n                var(--_plate-fade), var(--_sheet-legs, opacity 0s),\n                var(--_sheet-fade-leg, opacity 0s) !important;"))
 P
-        rm "$T/src/components/dialog/styles.css.rej"
+        rm "$T/src/components/dialog/styles.css.rej"; fi
         if g status --porcelain | grep '\.rej$'; then echo "more rejects above"; exit 1; fi
     else g apply --3way --index $([ $l = restraint ] && echo --exclude=CHANGELOG.md) "$p" 2>&1 | grep -E "conflict|error" | sort -u || true; fi
     if g diff --name-only --diff-filter=U | grep .; then echo "conflicts above, in $l"; exit 1; fi
