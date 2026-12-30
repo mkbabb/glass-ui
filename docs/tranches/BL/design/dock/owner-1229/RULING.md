@@ -39,3 +39,11 @@ The redesign (ff630cb33) has a different second outline: `--_dock-current-edge`,
 ## Reading it on iOS Safari
 
 The iOS 26.5 simulator's iPhone 17 Pro (29E78A18-51C9-484E-B53C-DCB762606D59) is kept for this. The prototype's gates on motion and shape are read there too, beside Playwright's WebKit: boot it with `xcrun simctl boot`, never the Simulator app, through `guarded --exclusive webkit`, and shut it down in a finally. It shows iOS Safari's behaviour, not an iPhone's speed, so a frame time from it is never quoted as a phone's.
+
+## The orchestrator's rulings on the design, 2026-12-30
+
+1. The 3:1 bound covers the states that last (current, on, selected). A hover and a press pass, and WCAG 1.4.11 does not ask it of them; they must still be seen, and `DESIGN.md` section 2's strengths stand.
+2. Gate 13 is the folder's total: 4,877 code lines plus what pass 16 leaves outside `useDockBody.ts`, aiming at the owner's 4,741. It replaces the 400 added lines.
+3. Firm or frosted is the owner's, on pictures and a live page of both. Until the owner answers, neither arm lands on the branch. The words of 29 December ("glass-items should all be IOS 27 inspiried") are newer than O-260, so the frosted arm is built as a full candidate and not as a comparison made to lose.
+4. The status dot's `online` as one filled dot rides pass 17 as its own commit, if the owner does not say otherwise.
+5. The house session was asked on 2026-12-29 which "item" gets the aurora, and for the reading of the page's jump.
